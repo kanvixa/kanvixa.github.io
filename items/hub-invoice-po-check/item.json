@@ -1,0 +1,92 @@
+{
+  "slug": "hub-invoice-po-check",
+  "title": "Invoice vs Purchase Order Check",
+  "kind": "system-screen",
+  "category": "Business systems",
+  "description": "A three-way-match style screen that compares every supplier invoice with its purchase order as soon as the file arrives: price, quantity, totals, taxes, payment terms, freight and delivery. It surfaces mismatches before goods receipt, when it is still simple to call the buyer and the supplier.",
+  "tags": [
+    "invoices",
+    "purchase-orders",
+    "three-way-match",
+    "procurement",
+    "accounts-payable",
+    "validation",
+    "erp",
+    "business-hub",
+    "vanilla-js",
+    "no-build",
+    "bilingual"
+  ],
+  "tier": {
+    "value": "L",
+    "reason": "A list of checked invoices with filters and a detail view that compares invoice and purchase order field by field, with rules, tolerances and a follow-up record."
+  },
+  "free": false,
+  "requires": "business-hub",
+  "source": {
+    "folder": "demos/business-hub/demo/",
+    "files": [
+      "modulos_publicos/validacao_nfe_oc.js",
+      "core.js",
+      "core.css"
+    ],
+    "note": "The screen is one module of the business hub shell and does not run on its own. Sample data only; the module makes no network request. demos/hub-invoice-po-check/index.html only redirects to the hub route #/validacao_nfe_oc."
+  },
+  "files": [
+    {
+      "path": "src/{{brand}}/hub-invoice-po-check/validacao_nfe_oc.<ext>",
+      "from": "business-hub/demo/modulos_publicos/validacao_nfe_oc.js",
+      "role": "the whole screen: sample data, texts in Portuguese and English, its own style block (#vno-css) and the mount function registered with the hub; extension follows the detected stack"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "Sample data",
+      "where": "validacao_nfe_oc.js",
+      "type": "constants at the top of the module",
+      "default": "FORN (suppliers), NOTAS (invoices with ready-made check results), MAT, TRANSP, SIT, TRAT (follow-up states), CAMPO, REGRA, CRIT (fields, rules and severity), EXC1",
+      "note": "Replace with calls to your API. Results shown on screen are stored data."
+    },
+    {
+      "name": "Hub registration",
+      "where": "validacao_nfe_oc.js, Hub.registrar({...})",
+      "type": "{ id, ordem, grupo, icone, nome, resumo, manual, tour, montar(el, api) }",
+      "default": "id 'validacao_nfe_oc'",
+      "note": "The id is the route (#/validacao_nfe_oc) and the file name the shell loads on demand; change both together and add the id to the shell catalog."
+    },
+    {
+      "name": "Texts",
+      "where": "validacao_nfe_oc.js",
+      "type": "P(pt, en) pairs",
+      "default": "Portuguese and English",
+      "note": "The shell picks the language. Keep the pairs or collapse them to one language."
+    },
+    {
+      "name": "Styles",
+      "where": "validacao_nfe_oc.js, style block #vno-css",
+      "type": "CSS using --ph-* tokens",
+      "default": "tokens defined in core.css",
+      "note": "Map the tokens to your design system when the screen leaves the shell."
+    },
+    {
+      "name": "Shell kit pieces used",
+      "where": "validacao_nfe_oc.js",
+      "type": "api.ui.*",
+      "default": "cartao, tabela, chips, aviso, toast, select, campo, modal, marcar, busca, botao, badge, abas, vazio, backend, foraDaDemo",
+      "note": "Outside the shell each one needs an equivalent component."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "The module declares no motion rule of its own; any animation and its reduced-motion handling come from the shell.",
+    "other": [
+      "The comparison sits in a labelled role=region and icon-only controls carry aria-label.",
+      "A 640 px breakpoint restacks the side-by-side comparison."
+    ],
+    "gaps": [
+      "Tabs, tables, modals, toasts and form fields are built by the shell kit; their keyboard and focus behavior is defined in core.js, not in this module.",
+      "Tabs other than the main screen show a placeholder card; they are not implemented in this file.",
+      "Not run in a browser by the author: the module was syntax-checked with node --check and everything stated here is read from the code."
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Globe Arcs</title>
+<link rel="stylesheet" href="globe.css">
+</head>
+<body>
+<main class="stage" id="globe-arcs">
+  <section class="copy">
+    <p class="eyebrow">3D element · WebGL</p>
+    <h1>Every route,<br><span class="grad">one living globe.</span></h1>
+    <p class="lede">Ten cities, eleven routes and a 5 KB renderer. Pick a route to fly there, drag to spin, or let it drift.</p>
+
+    <div class="toolbar">
+      <button type="button" class="btn" id="toggle" aria-pressed="true">Pause rotation</button>
+      <span class="hint" id="hint">Drag or use the arrow keys on the globe</span>
+    </div>
+
+    <h2 class="list-title" id="routes-title">Routes</h2>
+    <ul class="routes" id="routes" aria-labelledby="routes-title"></ul>
+    <p class="sr-only" id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="visual" aria-label="Globe">
+    <div class="globe" id="globe">
+      <canvas id="canvas" tabindex="0" role="img"
+        aria-label="Globe with ten cities connected by eleven routes. Use the arrow keys to rotate it."></canvas>
+      <div class="pins" id="pins" aria-hidden="true"></div>
+      <p class="fallback" id="fallback" hidden>This browser has WebGL turned off, so the globe cannot be drawn. The route list still works as a plain list.</p>
+    </div>
+  </section>
+
+  <a class="credit" href="https://github.com/shuding/cobe" target="_blank" rel="noopener">Built on cobe (MIT)</a>
+</main>
+<script type="module" src="globe.js"></script>
+</body>
+</html>

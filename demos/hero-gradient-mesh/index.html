@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero Gradient Mesh · living color hero section</title>
+<link rel="stylesheet" href="hero-gradient-mesh.css">
+</head>
+<body>
+
+<!-- data-gradient-mesh becomes "webgl" or "css" once the script has run. -->
+<main class="mesh" data-gradient-mesh>
+  <!-- Background: CSS gradient underneath, WebGL canvas on top when available. -->
+  <div class="mesh__bg" aria-hidden="true">
+    <canvas class="mesh__canvas"></canvas>
+  </div>
+
+  <!-- Sample content: replace with your own. -->
+  <header class="mesh__nav">
+    <a class="mesh__brand" href="#">Huewell</a>
+    <nav class="mesh__links" aria-label="Primary">
+      <a href="#">Product</a>
+      <a href="#">Palettes</a>
+      <a href="#">Pricing</a>
+    </nav>
+    <a class="mesh__signin" href="#">Sign in</a>
+  </header>
+
+  <div class="mesh__content">
+    <p class="mesh__eyebrow">New · Color engine 3.0</p>
+    <h1>Paint every pixel with intent.</h1>
+    <p class="mesh__lead">One palette system for your product, your brand and your campaigns. Tuned by designers, shipped as tokens, live in every tool your team already uses.</p>
+    <div class="mesh__actions">
+      <a class="mesh__btn" href="#">Start free</a>
+      <a class="mesh__btn mesh__btn--ghost" href="#">Watch the film</a>
+    </div>
+  </div>
+
+  <div class="mesh__logos">
+    <p>Trusted by color-obsessed teams</p>
+    <ul>
+      <li>Halvern</li>
+      <li>quillo</li>
+      <li>TESSERA</li>
+      <li>Mondrake</li>
+      <li>Oxbow &amp; Finch</li>
+      <li>pellucid</li>
+    </ul>
+  </div>
+</main>
+
+<script src="hero-gradient-mesh.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Presentation Mode</title>
+  <link rel="stylesheet" href="presentation-mode.css">
+</head>
+<body>
+
+<div class="pm-app" id="pmApp">
+
+  <!-- Report view: the starting screen -->
+  <div class="pm-home" id="pmHome">
+    <header class="pm-head">
+      <div>
+        <p class="pm-eyebrow" id="pmEyebrow"></p>
+        <h1 id="pmTitle"></h1>
+        <p class="pm-meta" id="pmMeta"></p>
+      </div>
+      <div class="pm-actions">
+        <button class="pm-btn is-primary" type="button" id="pmPresent">Present</button>
+        <button class="pm-btn" type="button" id="pmOutline">Download outline</button>
+      </div>
+    </header>
+
+    <p class="pm-note" id="pmHomeNote" role="status"></p>
+
+    <div class="pm-body">
+      <main class="pm-report" id="pmReport" tabindex="0" aria-label="Report"></main>
+
+      <aside class="pm-side" aria-label="Slide preview">
+        <h2 class="pm-label">Slide preview</h2>
+        <div class="pm-slide pm-preview" id="pmPreview" aria-hidden="true"></div>
+        <p class="pm-side-text" id="pmPreviewText"></p>
+        <ul class="pm-strip" id="pmStrip"></ul>
+        <h2 class="pm-label">Keyboard</h2>
+        <dl class="pm-keys">
+          <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Previous or next slide</dd></div>
+          <div><dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>First or last slide</dd></div>
+          <div><dt><kbd>F</kbd></dt><dd>Full screen</dd></div>
+          <div><dt><kbd>N</kbd> <kbd>G</kbd></dt><dd>Notes or slide grid</dd></div>
+          <div><dt><kbd>Esc</kbd></dt><dd>Leave the presentation</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Presentation view: covers the container while presenting -->
+  <div class="pm-stage" id="pmStage" role="dialog" aria-modal="true" aria-label="Presentation" hidden>
+    <div class="pm-deck" id="pmDeck">
+      <div class="pm-progress" id="pmProgress" role="progressbar" aria-label="Slide progress" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1"><span id="pmProgressFill"></span></div>
+      <div class="pm-bar">
+        <span class="pm-count" id="pmCount" aria-hidden="true"></span>
+        <span class="pm-timer" id="pmTimer" role="timer" aria-label="Elapsed time">00:00</span>
+        <span class="pm-bar-space"></span>
+        <button class="pm-btn is-small" type="button" id="pmNotesBtn" aria-pressed="true" aria-controls="pmNotes">Notes</button>
+        <button class="pm-btn is-small" type="button" id="pmGridBtn" aria-expanded="false" aria-controls="pmGrid">Slides</button>
+        <button class="pm-btn is-small" type="button" id="pmFsBtn" aria-pressed="false">Full screen</button>
+        <button class="pm-btn is-small" type="button" id="pmExit">Exit</button>
+      </div>
+      <div class="pm-view" id="pmView">
+        <button class="pm-nav is-prev" type="button" id="pmPrev" aria-label="Previous slide">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="pm-slide pm-current" id="pmSlide" role="group" aria-roledescription="slide"></div>
+        <button class="pm-nav is-next" type="button" id="pmNext" aria-label="Next slide">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <p class="pm-note is-stage" id="pmStageNote" role="status"></p>
+      <aside class="pm-notes" id="pmNotes" tabindex="0" aria-label="Presenter notes">
+        <h2 class="pm-label">Presenter notes</h2>
+        <p id="pmNotesText"></p>
+      </aside>
+    </div>
+
+    <div class="pm-grid" id="pmGrid" hidden>
+      <div class="pm-grid-head">
+        <h2 id="pmGridTitle">All slides</h2>
+        <button class="pm-btn is-small" type="button" id="pmGridClose">Close</button>
+      </div>
+      <ul class="pm-grid-list" id="pmGridList" aria-labelledby="pmGridTitle"></ul>
+    </div>
+
+    <p class="pm-sr" id="pmLive" aria-live="polite"></p>
+  </div>
+
+</div>
+
+<script src="presentation-mode.js"></script>
+</body>
+</html>

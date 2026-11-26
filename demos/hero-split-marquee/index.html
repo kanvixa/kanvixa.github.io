@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero Split Marquee · two-tone hero with opposing text bands</title>
+<link rel="stylesheet" href="hero-split-marquee.css">
+</head>
+<body>
+
+<main class="split" data-split-marquee>
+  <!-- The real headline. The two bands repeat it as decoration. -->
+  <h1 class="split__sr">Loud color. Quiet desk. Meet the Sora One desk speaker.</h1>
+
+  <!-- Sample navigation: replace with your own. -->
+  <header class="split__nav">
+    <a class="split__brand" href="#">Sora Audio</a>
+    <a class="split__navlink" href="#">Find a store</a>
+  </header>
+
+  <!-- Each band holds one group of words; the script repeats it until the band is full. -->
+  <div class="split__half split__half--top">
+    <div class="split__band" aria-hidden="true">
+      <div class="split__track">
+        <span class="split__group"><span>Loud color</span><i>✦</i><span>Quiet desk</span><i>✦</i></span>
+      </div>
+    </div>
+  </div>
+  <div class="split__half split__half--bottom">
+    <div class="split__band" data-reverse aria-hidden="true">
+      <div class="split__track">
+        <span class="split__group"><span>Sora One</span><i>●</i><span>Out now</span><i>●</i></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sample product card: replace with your own. -->
+  <article class="split__card">
+    <svg class="split__art" viewBox="0 0 300 220" role="img" aria-label="Sora One speaker in magenta">
+      <defs>
+        <linearGradient id="split-body" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ff2d87"/><stop offset="1" stop-color="#ff7a1a"/>
+        </linearGradient>
+      </defs>
+      <rect width="300" height="220" rx="18" fill="#22d3ee"/>
+      <circle cx="238" cy="52" r="74" fill="#ffd60a"/>
+      <rect x="62" y="48" width="176" height="140" rx="30" fill="url(#split-body)"/>
+      <circle cx="118" cy="118" r="36" fill="#0a0a12"/>
+      <circle cx="118" cy="118" r="15" fill="#ffd60a"/>
+      <circle cx="192" cy="98" r="18" fill="#0a0a12"/>
+      <circle cx="192" cy="98" r="7" fill="#f7f5ff"/>
+      <rect x="170" y="140" width="46" height="10" rx="5" fill="#0a0a12"/>
+      <rect x="84" y="188" width="24" height="12" rx="4" fill="#0a0a12"/>
+      <rect x="192" y="188" width="24" height="12" rx="4" fill="#0a0a12"/>
+    </svg>
+    <div class="split__info">
+      <p class="split__tag">New · Limited run</p>
+      <h2>Sora One</h2>
+      <p class="split__desc">Room-filling sound in a body the size of a paperback. Twelve hours per charge.</p>
+      <div class="split__buy">
+        <span class="split__price">$149</span>
+        <a class="split__btn" href="#">Add to cart</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<script src="hero-split-marquee.js"></script>
+</body>
+</html>

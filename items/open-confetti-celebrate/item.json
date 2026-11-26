@@ -1,0 +1,119 @@
+{
+  "slug": "open-confetti-celebrate",
+  "title": "Open Confetti Celebrate",
+  "kind": "animation",
+  "category": "Feedback / celebration",
+  "description": "A success card with one Celebrate button and four confetti styles: burst, side cannons, stars and fireworks. The confetti is drawn on the item's own canvas over a still, seeded scatter of paper pieces, so the screen reads as a celebration even before anything moves.",
+  "tags": [
+    "confetti",
+    "celebration",
+    "success",
+    "button",
+    "canvas",
+    "micro-interaction",
+    "canvas-confetti",
+    "open-source",
+    "free"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "One button, one canvas and four short launch functions on top of a single library call."
+  },
+  "free": true,
+  "source": {
+    "folder": "demos/open-confetti-celebrate/",
+    "files": [
+      "index.html",
+      "celebrate.js",
+      "celebrate.css",
+      "THIRD_PARTY.md",
+      "vendor/LICENSE",
+      "vendor/confetti.module.mjs",
+      "vendor/package.json"
+    ],
+    "note": "The library is vendored in vendor/ at the exact version; no external requests at run time. Needs to be served over HTTP (ES modules)."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/open-confetti-celebrate.tsx",
+      "from": "index.html, celebrate.js",
+      "role": "markup and behavior (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/open-confetti-celebrate.css",
+      "from": "celebrate.css",
+      "role": "styles without the demo-page rules (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [
+    {
+      "package": "canvas-confetti",
+      "version": "1.9.4",
+      "license": "ISC",
+      "url": "https://github.com/catdad/canvas-confetti",
+      "note": "Imported as canvas-confetti; replaces ./vendor/confetti.module.mjs. TypeScript projects may add @types/canvas-confetti (MIT); the source does not use it."
+    }
+  ],
+  "props": [
+    {
+      "name": "COLORS",
+      "where": "celebrate.js",
+      "type": "string[] (hex)",
+      "default": "['#7c3aed', '#ff2d87', '#ff7a1a', '#22d3ee', '#ffd23f']"
+    },
+    {
+      "name": "AUTO_FIRE_ON_LOAD",
+      "where": "celebrate.js",
+      "type": "boolean",
+      "default": "true",
+      "note": "Skipped with reduced motion."
+    },
+    {
+      "name": "AUTO_FIRE_DELAY_MS",
+      "where": "celebrate.js",
+      "type": "number (ms)",
+      "default": "600"
+    },
+    {
+      "name": "STILL_PIECES",
+      "where": "celebrate.js",
+      "type": "number",
+      "default": "90"
+    },
+    {
+      "name": "STILL_SEED",
+      "where": "celebrate.js",
+      "type": "number",
+      "default": "7"
+    },
+    {
+      "name": "STYLES / LABELS",
+      "where": "celebrate.js",
+      "type": "{ [style]: () => void } / { [style]: string }",
+      "default": "burst, cannons, stars, fireworks",
+      "note": "Coupled with the radio inputs in index.html."
+    },
+    {
+      "name": "Colors",
+      "where": "celebrate.css, :root",
+      "type": "CSS custom properties",
+      "default": "--bg #f7f5ff, --card #ffffff, --line #e2dcf7, --text #14102b, --muted #5d5880, --violet #7c3aed, --magenta #ff2d87, --orange #ff7a1a, --cyan #22d3ee"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce no confetti is drawn (the library is created with disableForReducedMotion and the script returns before launching), the load burst is skipped, button transitions are off, and the status line states that motion is reduced.",
+    "other": [
+      "The trigger is a <button>; the styles are native radio inputs in a <fieldset> with a visually hidden legend, so arrow keys work.",
+      "Each launch updates a role=status, aria-live=polite line with the style name and the count.",
+      "The confetti canvas and the still scatter are aria-hidden and ignore pointer events.",
+      "The button, the checked radio chip and the credit link show a focus ring on :focus-visible."
+    ],
+    "gaps": [
+      "One burst fires 600 ms after load without user action unless reduced motion is set.",
+      "There is no control to stop confetti that is already falling.",
+      "The still scatter stays visible with reduced motion (it does not move).",
+      "Text over the gradient button was not measured for contrast.",
+      "Not run in a browser by the author: the code was syntax-checked (node --check) and read against the vendored library source only."
+    ]
+  }
+}

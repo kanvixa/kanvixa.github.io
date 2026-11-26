@@ -1,0 +1,150 @@
+{
+  "slug": "preloader-vinyl",
+  "title": "Preloader Vinyl",
+  "kind": "animation",
+  "category": "Preloaders",
+  "description": "A full-screen preloader built around a record that spins faster as progress grows while four step names light up one by one. At 100% ink spreads from the center of the record over the whole screen, then fades to reveal the page.",
+  "tags": [
+    "preloader",
+    "animation",
+    "vinyl",
+    "record",
+    "steps",
+    "ink",
+    "page-transition",
+    "progress",
+    "vivid",
+    "dark",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "A CSS-drawn record with progress-driven spin, stepped labels, a measured ink flood and a progress API."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/preloader-vinyl/",
+    "files": [
+      "index.html",
+      "preloader-vinyl.js",
+      "preloader-vinyl.css"
+    ],
+    "note": "Self-contained: no images, no fonts, no network requests; every picture is drawn in code. Syntax-checked with node --check and read through; not run in a browser by the author, so every mode below still needs to be seen once."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/preloader-vinyl/PreloaderVinyl.<ext>",
+      "from": "index.html",
+      "role": "markup: the preloader (record, progress ring, ink, four steps, percentage) and a sample page with a Replay button and a still preview; extension follows the detected stack"
+    },
+    {
+      "path": "components/{{brand}}/preloader-vinyl/preloader-vinyl.js",
+      "from": "preloader-vinyl.js",
+      "role": "options, spin integrated from progress, step lighting, measured ink flood, `start()/progress(n)/finish()` API, still copies, reduced motion"
+    },
+    {
+      "path": "components/{{brand}}/preloader-vinyl/preloader-vinyl.css",
+      "from": "preloader-vinyl.css",
+      "role": "colors, record drawn with gradients, progress ring, ink and exit transitions, container-unit sizing, sample page"
+    }
+  ],
+  "dependencies": [],
+  "media": [],
+  "props": [
+    {
+      "name": "MIN_RPM / MAX_RPM",
+      "where": "preloader-vinyl.js",
+      "type": "number (turns per minute)",
+      "default": "18 / 150",
+      "note": "Speed at 0% and at 100%."
+    },
+    {
+      "name": "AUTO / DURATION",
+      "where": "preloader-vinyl.js",
+      "type": "boolean / number (ms)",
+      "default": "true / 2800"
+    },
+    {
+      "name": "MAX_WAIT",
+      "where": "preloader-vinyl.js",
+      "type": "number (ms)",
+      "default": "8000",
+      "note": "Safety limit: the preloader finishes whatever progress() said."
+    },
+    {
+      "name": "SMOOTHING",
+      "where": "preloader-vinyl.js",
+      "type": "number 0 to 1 per frame",
+      "default": "0.1"
+    },
+    {
+      "name": "FLOOD_MS and --vinyl-flood",
+      "where": "preloader-vinyl.js and .css",
+      "type": "number (ms) / CSS time",
+      "default": "760 / 700ms",
+      "note": "Coupled: FLOOD_MS at least --vinyl-flood."
+    },
+    {
+      "name": "EXIT_MS and --vinyl-exit",
+      "where": "preloader-vinyl.js and .css",
+      "type": "number (ms) / CSS time",
+      "default": "500 / 450ms",
+      "note": "Coupled: EXIT_MS at least --vinyl-exit."
+    },
+    {
+      "name": "REDUCED_HOLD / STILL_ANGLE / AUTO_START",
+      "where": "preloader-vinyl.js",
+      "type": "ms / deg / boolean",
+      "default": "700 / 28 / true"
+    },
+    {
+      "name": "window.vinylLoader",
+      "where": "preloader-vinyl.js",
+      "type": "{ start(), progress(n: 0..100), finish() }",
+      "default": "created at load",
+      "note": "progress() never moves backwards; the vinyl:done event fires on the root when it is gone."
+    },
+    {
+      "name": "Steps",
+      "where": "index.html, .vinyl__steps li",
+      "type": "HTML list",
+      "default": "Sourcing, Mixing, Mastering, Pressing",
+      "note": "Any number; each lights at an equal share of the progress."
+    },
+    {
+      "name": "--vinyl-size",
+      "where": "preloader-vinyl.css, .vinyl",
+      "type": "CSS length",
+      "default": "min(48vmin, 400px); min(48cqmin, 400px) with container units"
+    },
+    {
+      "name": "--vinyl-bg / --vinyl-text",
+      "where": "preloader-vinyl.css, .vinyl",
+      "type": "color",
+      "default": "#0a0a12 / #ffffff"
+    },
+    {
+      "name": "--vinyl-ink / --vinyl-accent / --vinyl-label",
+      "where": "preloader-vinyl.css, .vinyl",
+      "type": "color / color / gradient",
+      "default": "#ff2d87 / #ffd60a / four-color conic gradient"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce start() skips the spin and the flood: the record is drawn once at 100% with every step lit, held for REDUCED_HOLD, then the preloader fades by opacity only (the ink element is not displayed).",
+    "pausing": "The loop exists only while the preloader is loading and ends at 100. It finishes by itself after DURATION (AUTO) and after MAX_WAIT at the latest, so it cannot trap the page; in a hidden tab the frames wait and it completes when the tab returns.",
+    "other": [
+      "The root has role=\"progressbar\" with aria-label and aria-valuenow updated on every whole number; the record, steps and percentage are aria-hidden.",
+      "The root ships with hidden and gets it back at the end, so without JavaScript the page is never covered.",
+      "The Replay control is a real <button> with a visible focus ring."
+    ],
+    "gaps": [
+      "Focus is not trapped or restored: content behind the overlay stays focusable while it is loading.",
+      "The step names are decorative (aria-hidden); assistive technology only gets the percentage.",
+      "Near MAX_RPM the label segments flicker quickly; lower MAX_RPM for audiences sensitive to fast motion.",
+      "Without container query units the still copy is sized from the viewport, not from its frame.",
+      "The source has no teardown; a single-page-app install must add one.",
+      "Syntax-checked with node --check and read through; not run in a browser by the author, so every mode above still needs to be seen once."
+    ]
+  }
+}

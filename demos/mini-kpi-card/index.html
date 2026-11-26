@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini KPI Card</title>
+<style>
+:root{--bg:#0b0c0a;--card:#151713;--line:#262a22;--text:#f1f3ec;--muted:#9aa090;--accent:#c8f060;--bad:#ff8a6b}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.5 "Mona Sans",ui-sans-serif,system-ui,"Segoe UI",sans-serif}
+.stage{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;padding:32px 16px}
+.intro{text-align:center;max-width:46ch}
+.intro h1{margin:0 0 6px;font-size:clamp(22px,4vw,30px);letter-spacing:-.02em}
+.intro p{margin:0;color:var(--muted)}
+.intro code{color:var(--text);font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.9em}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;width:min(100%,960px)}
+.kpi{--trend:var(--muted);min-width:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 16px}
+.kpi[data-trend="good"]{--trend:var(--accent)}
+.kpi[data-trend="bad"]{--trend:var(--bad)}
+.kpi:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.kpi__label{margin:0;font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kpi__value{margin:6px 0 8px;font-size:clamp(28px,3.4vw,38px);font-weight:650;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi__delta{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.kpi__pill{padding:2px 9px;border-radius:999px;border:1px solid var(--trend);color:var(--trend);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi__spark{display:block;width:100%;height:auto;margin-top:14px;color:var(--trend);overflow:visible}
+.kpi__line{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;animation:kpi-draw .9s ease-out both}
+.kpi__area{fill:currentColor;opacity:.12;animation:kpi-fade .5s .5s both}
+.kpi__dot{fill:currentColor;animation:kpi-fade .3s .8s both}
+@keyframes kpi-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes kpi-fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .kpi__line{animation:none;stroke-dasharray:none}
+  .kpi__area,.kpi__dot{animation:none}
+}
+</style>
+</head>
+<body>
+<main class="stage">
+  <header class="intro">
+    <h1>Mini KPI card</h1>
+    <p>Value, change and sparkline all come from one data series. Edit <code>CARDS</code> to plug in your own.</p>
+  </header>
+  <section class="kpi-grid" id="kpi-grid" aria-label="Key metrics"></section>
+</main>
+<script src="mini-kpi-card.js"></script>
+</body>
+</html>

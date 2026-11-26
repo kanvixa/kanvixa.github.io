@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backend Timeline</title>
+  <link rel="stylesheet" href="backend-timeline.css">
+</head>
+<body>
+
+<div class="bt-page">
+  <header class="bt-top">
+    <p class="bt-eyebrow">Product demonstration · Accounts payable</p>
+    <h1>What the server does when an invoice is approved</h1>
+  </header>
+
+  <div class="bt-cols">
+    <!-- A small screen with the action that starts the timeline -->
+    <section class="bt-screen" aria-labelledby="btInvTitle">
+      <div class="bt-screen-bar" aria-hidden="true"><i></i><i></i><i></i><span>Invoices</span></div>
+      <div class="bt-screen-body">
+        <div class="bt-inv-head">
+          <h2 id="btInvTitle">Invoice INV-1042</h2>
+          <span class="bt-badge" id="btBadge">Pending approval</span>
+        </div>
+        <dl class="bt-inv">
+          <div><dt>Vendor</dt><dd>Meridian Paper Goods</dd></div>
+          <div><dt>Amount</dt><dd>$12,480.00</dd></div>
+          <div><dt>Cost center</dt><dd>Operations</dd></div>
+          <div><dt>Due date</dt><dd>July 15, 2026</dd></div>
+          <div><dt>Requested by</dt><dd>Jordan Lee</dd></div>
+        </dl>
+        <button class="bt-btn is-primary" type="button" id="btApprove">Approve invoice</button>
+        <h3 class="bt-label" id="btScnLabel">Scenario</h3>
+        <div class="bt-scn" role="group" aria-labelledby="btScnLabel" id="btScenario"></div>
+        <p class="bt-hint">Select a scenario, then approve the invoice to play the server timeline again.</p>
+      </div>
+    </section>
+
+    <!-- playTimeline() writes the timeline here -->
+    <div class="bt-panel" id="btPanel"></div>
+  </div>
+</div>
+
+<script src="backend-timeline.js"></script>
+</body>
+</html>

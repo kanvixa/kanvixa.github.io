@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holographic Card</title>
+<style>
+:root{--bg:#0a0a12;--text:#f4f2ff;--muted:#a9a6c4}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:
+  radial-gradient(60% 50% at 50% 55%,rgba(124,58,237,.22),transparent 70%),
+  var(--bg);
+  color:var(--text);font:16px/1.5 "Mona Sans",ui-sans-serif,system-ui,"Segoe UI",sans-serif;overflow-x:hidden}
+.stage{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px;padding:32px 16px}
+.intro{text-align:center;max-width:50ch}
+.intro h1{margin:0 0 6px;font-size:clamp(24px,4vw,34px);letter-spacing:-.02em}
+.intro p{margin:0;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:40px;width:min(100%,1000px)}
+
+/* ---------- Holographic card ---------- */
+.holo{
+  --holo-a:#7c3aed;          /* top-left color of the card */
+  --holo-b:#ff2d87;          /* bottom-right color */
+  --holo-base:#14142a;
+  --holo-radius:22px;
+  --holo-foil:.6;            /* strength of the rainbow foil at full glow */
+  --px:50%;--py:50%;         /* light position, written by the script */
+  --rx:0deg;--ry:0deg;       /* tilt, written by the script */
+  --glow:0;                  /* 0 at rest, 1 while lit */
+  position:relative;isolation:isolate;display:block;overflow:hidden;
+  width:min(100%,260px);aspect-ratio:5/7;border-radius:var(--holo-radius);
+  color:#fff;text-decoration:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent;
+  background:
+    radial-gradient(120% 85% at 15% 0%,var(--holo-a),transparent 62%),
+    radial-gradient(120% 85% at 100% 100%,var(--holo-b),transparent 62%),
+    var(--holo-base);
+  box-shadow:0 30px 60px -28px var(--holo-b),0 0 0 1px rgba(255,255,255,.14) inset;
+  transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .4s;
+}
+.holo.is-live{transition:box-shadow .4s}
+.holo:hover,.holo:focus-visible,.holo.is-live{box-shadow:0 40px 80px -24px var(--holo-b),0 0 0 1px rgba(255,255,255,.3) inset}
+.holo:focus-visible{outline:3px solid #fff;outline-offset:5px}
+.holo > *{position:absolute;inset:0}
+
+/* Artwork under the foil, so the rainbow travels across it. */
+.holo__art{display:grid;place-items:center;padding-bottom:22%}
+.holo__art::before{content:"";width:58%;aspect-ratio:1;border-radius:50%;
+  background:conic-gradient(from 210deg,var(--holo-a),#fff 22%,var(--holo-b) 48%,var(--holo-base) 70%,var(--holo-a));
+  box-shadow:0 0 0 10px rgba(255,255,255,.08),0 0 0 22px rgba(255,255,255,.05),0 0 60px var(--holo-a)}
+.holo__art::after{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(125deg,rgba(255,255,255,.07) 0 2px,transparent 2px 9px)}
+
+.holo__foil{
+  background:repeating-linear-gradient(115deg,#ff2d87 0%,#ffd60a 10%,#2dd4a7 20%,#22d3ee 30%,#7c3aed 40%,#ff2d87 50%);
+  background-size:300% 300%;background-position:var(--px) var(--py);
+  mix-blend-mode:color-dodge;filter:brightness(.72) contrast(1.35);
+  opacity:calc(.12 + var(--glow) * var(--holo-foil));
+  transition:opacity .5s,background-position .6s;
+}
+.holo__glare{
+  background:radial-gradient(circle at var(--px) var(--py),rgba(255,255,255,.8),rgba(255,255,255,.12) 28%,transparent 55%);
+  mix-blend-mode:overlay;opacity:var(--glow);transition:opacity .5s;
+}
+.holo.is-live .holo__foil{transition:opacity .5s}
+
+.holo__content{inset:auto 0 0 0;display:flex;flex-direction:column;gap:2px;padding:64px 20px 18px;
+  background:linear-gradient(transparent,rgba(10,10,18,.92) 34%)}
+.holo__tag{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#e6e2ff}
+.holo__name{font-size:30px;line-height:1.1;letter-spacing:-.02em}
+.holo__meta{font-size:14px;color:#d3cff0;font-variant-numeric:tabular-nums}
+
+@media (prefers-reduced-motion:reduce){
+  .holo,.holo__foil,.holo__glare{transition:none}
+}
+</style>
+</head>
+<body>
+<main class="stage">
+  <header class="intro">
+    <h1>Holographic card</h1>
+    <p>Move the pointer across a card: the foil shifts through the rainbow and the card tilts toward the light. Tab to a card to see it orbit.</p>
+  </header>
+  <div class="row">
+    <a class="holo" href="#tide" data-holo style="--holo-a:#22d3ee;--holo-b:#3b82f6">
+      <span class="holo__art" aria-hidden="true"></span>
+      <span class="holo__foil" aria-hidden="true"></span>
+      <span class="holo__glare" aria-hidden="true"></span>
+      <span class="holo__content">
+        <span class="holo__tag">Series 01 &middot; Uncommon</span>
+        <strong class="holo__name">Tide</strong>
+        <span class="holo__meta">No. 112 / 900</span>
+      </span>
+    </a>
+    <a class="holo" href="#nova" data-holo data-holo-featured>
+      <span class="holo__art" aria-hidden="true"></span>
+      <span class="holo__foil" aria-hidden="true"></span>
+      <span class="holo__glare" aria-hidden="true"></span>
+      <span class="holo__content">
+        <span class="holo__tag">Series 01 &middot; Legendary</span>
+        <strong class="holo__name">Nova</strong>
+        <span class="holo__meta">No. 014 / 250</span>
+      </span>
+    </a>
+    <a class="holo" href="#solar" data-holo style="--holo-a:#ffd60a;--holo-b:#ff7a1a">
+      <span class="holo__art" aria-hidden="true"></span>
+      <span class="holo__foil" aria-hidden="true"></span>
+      <span class="holo__glare" aria-hidden="true"></span>
+      <span class="holo__content">
+        <span class="holo__tag">Series 02 &middot; Rare</span>
+        <strong class="holo__name">Solar</strong>
+        <span class="holo__meta">No. 047 / 500</span>
+      </span>
+    </a>
+  </div>
+</main>
+<script src="card-holographic.js"></script>
+</body>
+</html>

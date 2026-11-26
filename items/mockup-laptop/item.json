@@ -1,0 +1,116 @@
+{
+  "slug": "mockup-laptop",
+  "title": "Laptop Mockup",
+  "kind": "component",
+  "category": "Mockups",
+  "description": "A laptop drawn in CSS whose lid starts closed and opens when the laptop enters the viewport, with a screen slot that scrolls inside. Without the small script, or with reduced motion, the laptop is simply open.",
+  "tags": [
+    "mockup",
+    "laptop",
+    "device",
+    "frame",
+    "slot",
+    "3d-transform",
+    "scroll-reveal",
+    "intersection-observer",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "A CSS drawing with one 3D transform and a short IntersectionObserver script."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/mockup-laptop/",
+    "files": [
+      "index.html",
+      "mockup-laptop.css",
+      "mockup-laptop.js"
+    ],
+    "note": "The laptop is the .mlt block at the top of the stylesheet; the script only adds two classes. .demo, .dash and .hello are example content. No external requests."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/mockup-laptop.tsx",
+      "from": "index.html + mockup-laptop.js",
+      "role": "laptop markup with the slot content as children, and the open-on-enter observer (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/mockup-laptop.css",
+      "from": "mockup-laptop.css",
+      "role": "the `.mlt*` rules and variables only; fold into Tailwind classes when the project uses Tailwind"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "OPEN_AT",
+      "where": "mockup-laptop.js",
+      "type": "number (0 to 1)",
+      "default": "0.4",
+      "note": "Share of the laptop that must be on screen before it opens."
+    },
+    {
+      "name": "OPEN_DELAY_MS",
+      "where": "mockup-laptop.js",
+      "type": "number (ms)",
+      "default": "250"
+    },
+    {
+      "name": "REPLAY",
+      "where": "mockup-laptop.js",
+      "type": "boolean",
+      "default": "false",
+      "note": "true closes the laptop when it leaves the screen and reopens it on return."
+    },
+    {
+      "name": "LAPTOP_SELECTOR",
+      "where": "mockup-laptop.js",
+      "type": "CSS selector",
+      "default": "'.mlt'",
+      "note": "Every match on the page is observed."
+    },
+    {
+      "name": "--mlt-width / --mlt-ratio",
+      "where": "mockup-laptop.css, .mlt",
+      "type": "CSS length / aspect-ratio",
+      "default": "860px / 16 / 10",
+      "note": "The second laptop in the demo overrides the width to 620px inline."
+    },
+    {
+      "name": "--mlt-open-ms / --mlt-closed",
+      "where": "mockup-laptop.css, .mlt",
+      "type": "CSS time / angle",
+      "default": "1100ms / -88deg",
+      "note": "The screen fade starts at 45% of --mlt-open-ms."
+    },
+    {
+      "name": "--mlt-perspective",
+      "where": "mockup-laptop.css, .mlt",
+      "type": "CSS length",
+      "default": "calc(var(--mlt-width) * 4.6)",
+      "note": "Coupled to the width: below about 4 times the width the closed lid looks wider than the base."
+    },
+    {
+      "name": "Colors",
+      "where": "mockup-laptop.css, .mlt",
+      "type": "CSS custom properties",
+      "default": "--mlt-frame #14131f, --mlt-metal #d9d6ea, --mlt-metal-dark #a7a3c2, --mlt-screen #fff; --mlt-bezel 12px"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the script does nothing and a CSS media query forces the lid open with no transition, so the laptop is open from the first paint.",
+    "other": [
+      "Open is the default: without JavaScript or without IntersectionObserver the laptop is open and readable.",
+      "The screen is a focusable region (tabindex 0, role region, aria-label) with a visible focus outline, so it can be scrolled with the keyboard.",
+      "The base and the camera are aria-hidden.",
+      "The observer stops watching a laptop once it has opened, unless REPLAY is on."
+    ],
+    "gaps": [
+      "While the lid is closed the slot content is transparent but still in the accessibility tree and still focusable.",
+      "If reduced motion is turned off after load, laptops stay open; the setting is read once.",
+      "The laptop is a flat front view; the keyboard deck is not drawn.",
+      "Not run in a browser by the author: the code was checked for syntax and its selectors were read against the markup, nothing more."
+    ]
+  }
+}

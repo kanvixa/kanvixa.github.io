@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App Shell</title>
+  <link rel="stylesheet" href="app-shell.css">
+</head>
+<body>
+
+<!-- View 1: the application shell -->
+<div class="as-app" id="app">
+  <a class="as-skip" href="#main">Skip to main content</a>
+  <div class="as-scrim" id="scrim" hidden></div>
+
+  <aside class="as-side" id="side" aria-label="Sidebar">
+    <div class="as-brand">
+      <span class="as-logo" aria-hidden="true"></span>
+      <span class="as-brand-name" data-brand></span>
+      <button class="as-icon as-only-mobile" id="closeBtn" type="button" aria-label="Close navigation">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+      </button>
+    </div>
+    <nav class="as-nav" id="nav" aria-label="Primary"></nav>
+    <div class="as-usage" id="usage"></div>
+  </aside>
+
+  <div class="as-col">
+    <header class="as-top">
+      <button class="as-icon as-only-mobile" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="side">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+      </button>
+      <form class="as-search" role="search" id="searchForm">
+        <label class="as-sr" for="search">Search invoices and customers</label>
+        <input id="search" type="search" placeholder="Search invoices and customers" autocomplete="off">
+      </form>
+      <button class="as-link" id="toSignin" type="button">Sign-in screen</button>
+      <span class="as-avatar" id="avatar" role="img"></span>
+    </header>
+
+    <main class="as-main" id="main" tabindex="-1">
+      <div class="as-head">
+        <div>
+          <p class="as-crumb" id="crumb"></p>
+          <h1 id="pageTitle"></h1>
+        </div>
+        <p class="as-updated" id="updated"></p>
+      </div>
+
+      <ul class="as-cards" id="cards"></ul>
+
+      <section class="as-panel" aria-labelledby="tblTitle">
+        <div class="as-panel-head">
+          <h2 id="tblTitle">Recent invoices</h2>
+          <p id="count" aria-live="polite"></p>
+        </div>
+        <div class="as-table-wrap" tabindex="0" role="region" aria-labelledby="tblTitle">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Invoice</th>
+                <th scope="col">Customer</th>
+                <th scope="col" class="as-col-date">Issued</th>
+                <th scope="col" class="as-num">Amount</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- View 2: sign in -->
+<main class="as-signin" id="signin" hidden>
+  <div class="as-signin-aside" aria-hidden="true">
+    <span class="as-logo"></span>
+    <p class="as-signin-quote">Invoices, customers and reports in one calm workspace.</p>
+  </div>
+  <div class="as-signin-main">
+    <form class="as-form" id="signinForm" novalidate>
+      <p class="as-brand-name as-form-brand" data-brand></p>
+      <h1>Sign in to your workspace</h1>
+      <p class="as-form-lead">Enter the email address and password for your account.</p>
+
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" autocomplete="username" required placeholder="name@company.com">
+
+      <div class="as-form-row">
+        <label for="password">Password</label>
+        <button class="as-link" id="forgot" type="button">Forgot your password?</button>
+      </div>
+      <input id="password" name="password" type="password" autocomplete="current-password" required minlength="8">
+
+      <button class="as-btn" type="submit">Sign in</button>
+      <p class="as-form-status" id="signinStatus" role="status"></p>
+      <button class="as-link" id="toApp" type="button">Return to the workspace</button>
+    </form>
+  </div>
+</main>
+
+<script src="app-shell.js"></script>
+</body>
+</html>

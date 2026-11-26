@@ -1,0 +1,194 @@
+/* Route World Map — dark palette. Every color and measure is a variable below. */
+:root {
+  --bg: #0b0c0a;          /* page background */
+  --card: #151713;        /* cards and panels */
+  --card-hi: #1e211a;     /* highlighted row */
+  --line: #262a22;        /* borders, graticule */
+  --land: #1f231b;        /* country fill */
+  --land-line: #30352a;   /* country borders */
+  --text: #f1f3ec;
+  --muted: #9aa191;
+  --accent: #c8f060;      /* on-time routes, volume bars, pressed filter */
+  --alert: #ff7a45;       /* delayed routes */
+  --on-accent: #0b0c0a;   /* text on the accent color */
+
+  --panel-w: 340px;       /* route list width on desktop */
+  --list-max-h: 360px;    /* route list height once the layout stacks */
+  --min-h: 600px;         /* below this viewport height the page scrolls instead of squeezing */
+  --pad: 20px;
+  --stage-pad: 12px;      /* space around the map inside its card */
+  --gap: 16px;
+  --radius: 12px;
+  --touch: 44px;          /* minimum touch target */
+  --travel: 3.6s;         /* time a trace takes from origin to destination */
+  --pulse: 2.4s;          /* marker pulse period */
+  --font: "Mona Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body { font: 14px/1.45 var(--font); color: var(--text); background: var(--bg); }
+h1, h2, p, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+.rm-sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---------- layout ---------- */
+.rm-app {
+  display: flex; flex-direction: column; gap: var(--gap);
+  height: 100vh; height: 100dvh; min-height: var(--min-h);
+  padding: var(--pad);
+}
+.rm-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--gap); flex: none; }
+.rm-eyebrow { color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+h1 { font-size: 24px; line-height: 1.2; font-weight: 650; letter-spacing: -.01em; }
+h2 { font-size: 15px; font-weight: 600; }
+
+.rm-body {
+  flex: 1; min-height: 0;
+  display: grid; grid-template-columns: minmax(0, 1fr) var(--panel-w); grid-template-rows: minmax(0, 1fr); gap: var(--gap);
+}
+.rm-main { display: flex; flex-direction: column; gap: var(--gap); min-width: 0; min-height: 0; }
+.rm-card {
+  display: flex; flex-direction: column; min-width: 0; min-height: 0;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.rm-card-head {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px;
+  padding: 12px 16px; border-bottom: 1px solid var(--line); flex: none;
+}
+
+/* ---------- filter ---------- */
+.rm-filter { display: flex; padding: 3px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; }
+.rm-filter button {
+  min-height: var(--touch); padding: 0 16px;
+  background: none; border: 0; border-radius: 999px; color: var(--muted); cursor: pointer; white-space: nowrap;
+}
+.rm-filter button:hover { color: var(--text); }
+.rm-filter button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+
+/* ---------- totals ---------- */
+.rm-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); flex: none; }
+.rm-stat { padding: 12px 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.rm-stat dt { color: var(--muted); font-size: 12px; }
+.rm-stat dd { font-size: 26px; line-height: 1.25; font-weight: 650; font-variant-numeric: tabular-nums; }
+.rm-stat dd small { margin-left: 6px; color: var(--muted); font-size: 12px; font-weight: 400; }
+.rm-stat.is-alert dd { color: var(--alert); }
+
+/* ---------- map ---------- */
+.rm-map { flex: 1; }
+.rm-stage { flex: 1; min-height: 0; position: relative; }
+#map {
+  position: absolute; left: var(--stage-pad); top: var(--stage-pad);
+  width: calc(100% - 2 * var(--stage-pad)); height: calc(100% - 2 * var(--stage-pad)); overflow: hidden;
+}
+.rm-detail {
+  flex: none; padding: 10px 16px; min-height: 42px;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 13px;
+}
+.rm-detail b { color: var(--text); font-weight: 600; }
+
+.rm-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--muted); font-size: 12px; }
+.rm-legend li { display: flex; align-items: center; gap: 6px; }
+.rm-key { width: 18px; height: 0; border-top: 2px solid var(--accent); }
+.rm-key-late { border-top: 2px dashed var(--alert); }
+.rm-key-bar { width: 5px; height: 12px; border: 0; border-radius: 1px; background: var(--accent); }
+
+/* --k is set by the script: map units per screen pixel, so strokes keep their size on any width. */
+.rm-grat { fill: none; stroke: var(--line); stroke-width: 1px; vector-effect: non-scaling-stroke; opacity: .7; }
+.rm-land { fill: var(--land); stroke: var(--land-line); stroke-width: .7px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+
+.rm-route { transition: opacity .2s ease; cursor: pointer; }
+.rm-route.is-off, .rm-bar.is-off { display: none; }
+.rm-arc { fill: none; stroke: var(--accent); stroke-width: calc(1.2px * var(--k, 1)); stroke-linecap: round; opacity: .5; }
+.rm-route.is-delayed .rm-arc {
+  stroke: var(--alert);
+  stroke-dasharray: calc(4px * var(--k, 1)) calc(4px * var(--k, 1));
+}
+.rm-trace {
+  fill: none; stroke: var(--accent); stroke-width: calc(2.6px * var(--k, 1)); stroke-linecap: round;
+  stroke-dasharray: 10 110; stroke-dashoffset: 10;   /* in units of pathLength="100" */
+  animation: rm-travel var(--travel) linear infinite;
+}
+.rm-route.is-delayed .rm-trace { stroke: var(--alert); }
+.rm-hit { fill: none; stroke: transparent; stroke-width: calc(16px * var(--k, 1)); pointer-events: stroke; }
+
+.rm-app.has-active .rm-route { opacity: .15; }
+.rm-app.has-active .rm-route.is-active { opacity: 1; }
+.rm-route.is-active .rm-arc { opacity: 1; stroke-width: calc(2px * var(--k, 1)); }
+
+.rm-pin { transition: opacity .2s ease; pointer-events: none; }
+.rm-app.has-active .rm-pin { opacity: .3; }
+.rm-app.has-active .rm-pin.is-active { opacity: 1; }
+.rm-dot { fill: var(--text); }
+.rm-ring {
+  fill: none; stroke: var(--accent); stroke-width: 1px;
+  transform-box: fill-box; transform-origin: center;
+  animation: rm-pulse var(--pulse) ease-out infinite;
+}
+.rm-bar { fill: var(--accent); }
+.rm-label {
+  fill: var(--muted); font: 600 11px var(--font);
+  paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round;
+}
+.rm-pin.is-active .rm-label { fill: var(--text); }
+
+@keyframes rm-travel { to { stroke-dashoffset: -100; } }
+@keyframes rm-pulse {
+  from { transform: scale(1); opacity: .9; }
+  to { transform: scale(4.5); opacity: 0; }
+}
+/* Loops stop while the map is off screen or the tab is hidden. */
+.rm-app.is-paused .rm-trace, .rm-app.is-paused .rm-ring { animation-play-state: paused; }
+
+/* ---------- route list ---------- */
+.rm-count { color: var(--muted); font-size: 12px; }
+.rm-list { flex: 1; min-height: 0; overflow-y: auto; position: relative; overscroll-behavior: contain; }
+.rm-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 12px;
+  width: 100%; min-height: 60px; padding: 10px 16px;
+  background: none; border: 0; border-bottom: 1px solid var(--line);
+  text-align: left; cursor: pointer;
+}
+.rm-row:focus-visible { outline-offset: -2px; }
+.rm-row.is-active { background: var(--card-hi); box-shadow: inset 3px 0 0 var(--accent); }
+.rm-row.is-delayed.is-active { box-shadow: inset 3px 0 0 var(--alert); }
+.rm-row[aria-pressed="true"] .rm-row-id::after { content: " · pinned"; }
+.rm-row-path { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rm-row-path span { color: var(--muted); font-weight: 400; }
+.rm-row-vol { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.rm-row-id { color: var(--muted); font-size: 12px; }
+.rm-pill {
+  justify-self: end; padding: 1px 8px; border: 1px solid currentColor; border-radius: 999px;
+  color: var(--accent); font-size: 11px; font-weight: 600; white-space: nowrap;
+}
+.rm-pill.is-delayed { color: var(--alert); }
+.rm-empty { padding: 24px 16px; color: var(--muted); }
+
+/* ---------- stacked layout ---------- */
+@media (max-width: 860px) {
+  html, body { height: auto; }
+  .rm-app { height: auto; min-height: 0; --pad: 16px; }
+  .rm-head { flex-direction: column; align-items: stretch; }
+  .rm-filter button { flex: 1; padding: 0 8px; }
+  .rm-body { display: flex; flex-direction: column; }
+  .rm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .rm-map { flex: none; }
+  .rm-stage { flex: none; aspect-ratio: 1000 / 482; --stage-pad: 8px; }
+  .rm-list { flex: none; max-height: var(--list-max-h); }
+  .rm-label { display: none; }
+  .rm-pin.is-active .rm-label { display: block; }
+}
+
+/* Reduced motion: no travelling trace and no pulse; arcs and a static ring remain. */
+@media (prefers-reduced-motion: reduce) {
+  .rm-trace { animation: none; display: none; }
+  .rm-ring { animation: none; opacity: .45; transform: scale(2); }
+  .rm-route, .rm-pin { transition: none; }
+}

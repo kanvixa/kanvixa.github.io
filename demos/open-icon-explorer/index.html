@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Icon Explorer</title>
+<link rel="stylesheet" href="explorer.css">
+</head>
+<body>
+<main class="app" id="icon-explorer">
+  <header class="head">
+    <div>
+      <p class="eyebrow">Component · icon picker</p>
+      <h1><span id="total">2,000+</span> open icons. <span class="grad">Search, tune, copy.</span></h1>
+    </div>
+    <a class="credit" href="https://lucide.dev" target="_blank" rel="noopener">Built on Lucide (ISC)</a>
+  </header>
+
+  <div class="bar">
+    <label class="search">
+      <span class="sr-only">Search icons by name or tag</span>
+      <input type="search" id="q" placeholder="Search by name or tag, e.g. arrow, money, chart" autocomplete="off" spellcheck="false">
+    </label>
+    <label class="range">Size <output id="size-out">28</output>
+      <input type="range" id="size" min="16" max="48" step="2" value="28">
+    </label>
+    <label class="range">Stroke <output id="stroke-out">2</output>
+      <input type="range" id="stroke" min="1" max="3" step="0.25" value="2">
+    </label>
+    <fieldset class="colors">
+      <legend class="sr-only">Icon color</legend>
+      <label><input type="radio" name="color" value="currentColor" checked><span style="--c:#14102b"></span><span class="sr-only">Ink (currentColor)</span></label>
+      <label><input type="radio" name="color" value="#7c3aed"><span style="--c:#7c3aed"></span><span class="sr-only">Violet</span></label>
+      <label><input type="radio" name="color" value="#ff2d87"><span style="--c:#ff2d87"></span><span class="sr-only">Magenta</span></label>
+      <label><input type="radio" name="color" value="#ff7a1a"><span style="--c:#ff7a1a"></span><span class="sr-only">Orange</span></label>
+      <label><input type="radio" name="color" value="#0891b2"><span style="--c:#0891b2"></span><span class="sr-only">Cyan</span></label>
+    </fieldset>
+  </div>
+
+  <div class="body">
+    <section class="results" aria-label="Icons">
+      <p class="count" id="count" role="status" aria-live="polite">Loading icons…</p>
+      <ul class="grid" id="grid"></ul>
+      <button type="button" class="more" id="more" hidden>Show more</button>
+    </section>
+
+    <aside class="panel" aria-label="Selected icon">
+      <div class="preview" id="preview" aria-hidden="true"></div>
+      <h2 id="name">sparkles</h2>
+      <p class="tags" id="tags"></p>
+      <label class="sr-only" for="code">SVG markup</label>
+      <textarea id="code" readonly rows="6" spellcheck="false"></textarea>
+      <div class="actions">
+        <button type="button" class="primary" id="copy-svg">Copy SVG</button>
+        <button type="button" id="copy-name">Copy name</button>
+      </div>
+      <p class="toast" id="toast" role="status" aria-live="polite">Click any icon to copy its SVG.</p>
+    </aside>
+  </div>
+</main>
+<script type="module" src="explorer.js"></script>
+</body>
+</html>

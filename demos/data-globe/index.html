@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data globe · dots, arcs and pulsing markers</title>
+<link rel="stylesheet" href="data-globe.css">
+<!-- Only external dependency: three.js 0.185.0 (MIT), fixed version, no build step -->
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<main class="data-globe" id="stage">
+  <canvas role="img" aria-label="A rotating globe made of dots, with eight markers and seven animated routes between them. Sample data."></canvas>
+  <div class="data-globe__copy">
+    <p class="data-globe__eyebrow">3D element · Data globe</p>
+    <h1 class="data-globe__title">Every route on one live globe.</h1>
+    <p class="data-globe__hint">Drag or press the arrow keys to rotate. It keeps turning on its own.</p>
+  </div>
+  <p class="data-globe__fallback" data-fallback hidden>The 3D globe needs WebGL 2, which this browser does not provide. The rest of the page works as usual.</p>
+</main>
+
+<script type="module">
+  import { mount } from './data-globe.js';
+  // Test switches: ?nowebgl forces the fallback, ?reduced forces the still frame.
+  const q = new URLSearchParams(location.search);
+  mount(document.getElementById('stage'), { forceFallback: q.has('nowebgl'), reducedMotion: q.has('reduced') ? true : null });
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+{
+  "slug": "card-tilt-parallax",
+  "title": "Tilt Parallax Card",
+  "kind": "component",
+  "category": "Cards",
+  "description": "A card built from stacked layers that tilts in 3D toward the pointer while each layer slides by its own depth, so scenery, badge and title separate into planes. Keyboard focus gives the card a slow sway, and three CSS-only scenes are included.",
+  "tags": [
+    "card",
+    "tilt",
+    "parallax",
+    "layers",
+    "3d",
+    "depth",
+    "pointer",
+    "vivid",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "The script writes two numbers per card; tilt, layer travel and shadow are CSS calc()."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/card-tilt-parallax/",
+    "files": [
+      "index.html",
+      "card-tilt-parallax.js"
+    ],
+    "note": "Styles live in the <style> block of index.html. No external requests."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/card-tilt-parallax.tsx",
+      "from": "card-tilt-parallax.js",
+      "role": "a card component that takes layers as children with a depth prop each; an effect that runs the easing loop and writes --tx and --ty on a ref (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/card-tilt-parallax.css",
+      "from": "index.html",
+      "role": ".tilt, .tilt__clip, .tilt__layer, the scrim, badge and text rules (the .scene-* art only if wanted) (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "--depth",
+      "where": "index.html, inline on each .tilt__layer",
+      "type": "number (px of travel at full tilt)",
+      "default": "0 (demo: -10 to 40)",
+      "note": "Negative moves against the pointer. Keep scenery depth below the 34px overscan of the layers."
+    },
+    {
+      "name": "--tilt-max",
+      "where": "index.html, .tilt",
+      "type": "CSS angle",
+      "default": "13deg"
+    },
+    {
+      "name": "--tilt-radius / --tilt-shadow",
+      "where": "index.html, .tilt",
+      "type": "CSS length / color",
+      "default": "26px / rgba(124,58,237,.55)"
+    },
+    {
+      "name": "EASE",
+      "where": "card-tilt-parallax.js",
+      "type": "number 0 to 1",
+      "default": "0.14",
+      "note": "Share of the remaining distance covered per frame."
+    },
+    {
+      "name": "SWAY_MS / SWAY_AMOUNT",
+      "where": "card-tilt-parallax.js",
+      "type": "number (ms) / number 0 to 1",
+      "default": "4200 / 0.75",
+      "note": "Sway on keyboard focus."
+    },
+    {
+      "name": "STILL_POSE",
+      "where": "card-tilt-parallax.js",
+      "type": "{ x, y } from -1 to 1",
+      "default": "{ x: 0.65, y: -0.55 }",
+      "note": "Pose on hover and focus under reduced motion."
+    },
+    {
+      "name": "--tx / --ty",
+      "where": "written by card-tilt-parallax.js",
+      "type": "number -1 to 1",
+      "default": "0 / 0"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce there is no easing loop: hover and focus set one fixed pose (STILL_POSE) and leaving sets the card flat.",
+    "other": [
+      "Each card is a link and reachable with Tab; :focus-visible adds a 3px outline with a 6px offset and starts the sway as the keyboard equivalent of hovering.",
+      "Scenery layers are aria-hidden; kicker and title are real text over a dark scrim.",
+      "touch-action: pan-y keeps vertical scrolling on touch screens; pressing or dragging sideways tilts the card."
+    ],
+    "gaps": [
+      "The text and badge layers move up to 40 px, so text is not perfectly still while the card is tilted.",
+      "Device orientation is not used; on phones the card tilts only while it is touched.",
+      "The featured demo card sways on load until the first pointer or keyboard interaction.",
+      "Not run in a browser by the author; not tested with a screen reader."
+    ]
+  }
+}

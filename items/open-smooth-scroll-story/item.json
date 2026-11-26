@@ -1,0 +1,119 @@
+{
+  "slug": "open-smooth-scroll-story",
+  "title": "Open Smooth Scroll Story",
+  "kind": "section",
+  "category": "Scroll / storytelling",
+  "description": "A five-part scroll story on Lenis smooth scrolling, with a progress bar, a chapter nav that tracks the section in view, parallax shapes and fade-in reveals. A live meter reads the scroll velocity on every frame, and anchor links travel with the same easing.",
+  "tags": [
+    "smooth-scroll",
+    "scroll",
+    "parallax",
+    "storytelling",
+    "progress-bar",
+    "reveal",
+    "lenis",
+    "open-source",
+    "free"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "One Lenis instance, one scroll callback and two IntersectionObservers; the rest is CSS."
+  },
+  "free": true,
+  "source": {
+    "folder": "demos/open-smooth-scroll-story/",
+    "files": [
+      "index.html",
+      "story.js",
+      "story.css",
+      "THIRD_PARTY.md",
+      "vendor/LICENSE",
+      "vendor/lenis.css",
+      "vendor/lenis.mjs",
+      "vendor/package.json"
+    ],
+    "note": "The library is vendored in vendor/ at the exact version; no external requests at run time. Needs to be served over HTTP (ES modules)."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/open-smooth-scroll-story.tsx",
+      "from": "index.html, story.js",
+      "role": "markup and behavior (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/open-smooth-scroll-story.css",
+      "from": "story.css",
+      "role": "styles without the demo-page rules (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [
+    {
+      "package": "lenis",
+      "version": "1.3.29",
+      "license": "MIT",
+      "url": "https://github.com/darkroomengineering/lenis",
+      "note": "Imported as lenis, stylesheet lenis/dist/lenis.css; replace the two vendor/ files."
+    }
+  ],
+  "props": [
+    {
+      "name": "LERP",
+      "where": "story.js",
+      "type": "number 0..1",
+      "default": "0.085"
+    },
+    {
+      "name": "WHEEL_MULTIPLIER",
+      "where": "story.js",
+      "type": "number",
+      "default": "1"
+    },
+    {
+      "name": "REVEAL_THRESHOLD",
+      "where": "story.js",
+      "type": "number 0..1",
+      "default": "0.25"
+    },
+    {
+      "name": "METER_MAX",
+      "where": "story.js",
+      "type": "number (px per frame)",
+      "default": "60"
+    },
+    {
+      "name": "Lenis options",
+      "where": "story.js, new Lenis(...)",
+      "type": "LenisOptions",
+      "default": "autoRaf true, anchors true, lerp LERP, wheelMultiplier WHEEL_MULTIPLIER"
+    },
+    {
+      "name": "data-speed",
+      "where": "index.html, shapes in .orbs and .stack",
+      "type": "number",
+      "default": "0.18, -0.12, 0.3, -0.2 (hero); -0.06, 0.04, 0.12 (stack)"
+    },
+    {
+      "name": "Colors",
+      "where": "story.css, :root",
+      "type": "CSS custom properties",
+      "default": "--bg #0a0a12, --panel #12121f, --line #26263a, --text #f4f2ff, --muted #a3a0c2, --violet #7c3aed, --magenta #ff2d87, --orange #ff7a1a, --cyan #22d3ee"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce Lenis disables smoothing and makes scrollTo and anchor links instant (library default respectReducedMotion), the script skips the parallax transforms, CSS shows the reveal content without transition and stops the cue arrow animation. The progress bar and the velocity meter still update.",
+    "other": [
+      "A skip link is the first focusable element and becomes visible on focus.",
+      "Chapters are <section> elements with headings; the nav is a <nav> with an aria-label and marks the current chapter with aria-current.",
+      "Reveal content is only hidden after the script has started (class on <html>), so the text stays readable if the script fails.",
+      "Decorative shapes, chapter numbers and the progress bar are aria-hidden; the meter has role=img with a label.",
+      "Links and buttons show a 2 px focus ring on :focus-visible."
+    ],
+    "gaps": [
+      "The chapter nav is hidden below 820 px with no replacement.",
+      "After \"Back to the top\" keyboard focus stays on the button.",
+      "aria-current is set to \"true\" rather than \"location\".",
+      "The velocity number changes on every frame and is not announced.",
+      "Not run in a browser by the author: the code was syntax-checked (node --check) and read against the vendored library source only."
+    ]
+  }
+}

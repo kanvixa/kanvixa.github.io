@@ -1,0 +1,92 @@
+{
+  "slug": "hub-budget-planning",
+  "title": "Annual Budget Planning Grid",
+  "kind": "system-screen",
+  "category": "Business systems",
+  "description": "An annual budget grid where each manager fills accounts month by month with last year's actuals beside them, then submits for approval. It replaces emailed spreadsheets with one flow that keeps totals live and records who changed what.",
+  "tags": [
+    "budget",
+    "finance",
+    "planning",
+    "editable-grid",
+    "approval",
+    "spreadsheet",
+    "business-hub",
+    "vanilla-js",
+    "no-build",
+    "bilingual"
+  ],
+  "tier": {
+    "value": "L",
+    "reason": "An editable account-by-month grid with per-cell saving, live totals, fill-to-December, extra accounts, notes, history and a submit-for-approval flow."
+  },
+  "free": false,
+  "requires": "business-hub",
+  "source": {
+    "folder": "demos/business-hub/demo/",
+    "files": [
+      "modulos_publicos/planejamento_orcamentario.js",
+      "core.js",
+      "core.css"
+    ],
+    "note": "The screen is one module of the business hub shell and does not run on its own. Sample data only; the module makes no network request. demos/hub-budget-planning/index.html only redirects to the hub route #/planejamento_orcamentario."
+  },
+  "files": [
+    {
+      "path": "src/{{brand}}/hub-budget-planning/planejamento_orcamentario.<ext>",
+      "from": "business-hub/demo/modulos_publicos/planejamento_orcamentario.js",
+      "role": "the whole screen: sample data, texts in Portuguese and English, its own style block (#po-css) and the mount function registered with the hub; extension follows the detected stack"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "Sample data",
+      "where": "planejamento_orcamentario.js",
+      "type": "constants at the top of the module",
+      "default": "ANO (budget year), CONTAS (accounts), GER (management accounts), REALIZADO (last year's actuals), EU (signed-in manager)",
+      "note": "Replace with calls to your API. Results shown on screen are stored data."
+    },
+    {
+      "name": "Hub registration",
+      "where": "planejamento_orcamentario.js, Hub.registrar({...})",
+      "type": "{ id, ordem, grupo, icone, nome, resumo, manual, tour, montar(el, api) }",
+      "default": "id 'planejamento_orcamentario'",
+      "note": "The id is the route (#/planejamento_orcamentario) and the file name the shell loads on demand; change both together and add the id to the shell catalog."
+    },
+    {
+      "name": "Texts",
+      "where": "planejamento_orcamentario.js",
+      "type": "P(pt, en) pairs",
+      "default": "Portuguese and English",
+      "note": "The shell picks the language. Keep the pairs or collapse them to one language."
+    },
+    {
+      "name": "Styles",
+      "where": "planejamento_orcamentario.js, style block #po-css",
+      "type": "CSS using --ph-* tokens",
+      "default": "tokens defined in core.css",
+      "note": "Map the tokens to your design system when the screen leaves the shell."
+    },
+    {
+      "name": "Shell kit pieces used",
+      "where": "planejamento_orcamentario.js",
+      "type": "api.ui.*",
+      "default": "toast, aviso, modal, badge, botao, select, painel, kpis, chips, campo, busca, abas, vazio, backend, foraDaDemo",
+      "note": "Outside the shell each one needs an equivalent component."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "The module declares no motion rule of its own; any animation and its reduced-motion handling come from the shell.",
+    "other": [
+      "Cells carry aria-label; invalid input sets aria-invalid and is announced through role=alert; the save state is a role=status.",
+      "Row expanders use aria-expanded and the grid sits in a labelled role=region.",
+      "Breakpoints at 640 px and 480 px, plus a `pointer: coarse` rule for touch targets."
+    ],
+    "gaps": [
+      "Tabs, tables, modals, toasts and form fields are built by the shell kit; their keyboard and focus behavior is defined in core.js, not in this module.",
+      "Tabs other than the main screen show a placeholder card; they are not implemented in this file.",
+      "Not run in a browser by the author: the module was syntax-checked with node --check and everything stated here is read from the code."
+    ]
+  }
+}

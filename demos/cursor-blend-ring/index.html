@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursor Blend Ring</title>
+<link rel="stylesheet" href="cursor-blend-ring.css">
+</head>
+<body>
+
+<header class="cbr-nav">
+  <a class="cbr-brand" href="#top">Lumora</a>
+  <nav aria-label="Primary">
+    <a href="#work">Work</a>
+    <a href="#work">Studio</a>
+    <a href="#contact">Journal</a>
+    <a class="cbr-pill" href="#contact">Start a project</a>
+  </nav>
+</header>
+
+<main class="cbr-hero" id="top">
+  <p class="cbr-eyebrow">Cursor effect · blend ring</p>
+  <h1>Point at anything.<br><span>The ring flips its colors.</span></h1>
+  <p class="cbr-lead">A soft ring trails the pointer, grows over every link and inverts whatever sits underneath it. The normal cursor stays visible the whole time.</p>
+
+  <ul class="cbr-tiles" id="work">
+    <li><a href="#work" style="--c:var(--violet);--ink:#fff"><b>Brand systems</b><span>Identity that scales with the product.</span></a></li>
+    <li><a href="#work" style="--c:var(--magenta)"><b>Launch pages</b><span>One clear story, built to convert.</span></a></li>
+    <li><a href="#work" style="--c:var(--yellow)"><b>Motion kits</b><span>Small moves that make a screen feel alive.</span></a></li>
+    <li><a href="#work" style="--c:var(--cyan)"><b>Design ops</b><span>Tokens, reviews and handoff that hold up.</span></a></li>
+  </ul>
+
+  <p class="cbr-note" id="contact">On touch screens and with reduced motion the ring is switched off and the page works as usual.</p>
+</main>
+
+<!-- The ring. It is decorative: pointer-events are off and assistive technology ignores it. -->
+<div class="cbr-ring" aria-hidden="true"></div>
+
+<script src="cursor-blend-ring.js"></script>
+</body>
+</html>

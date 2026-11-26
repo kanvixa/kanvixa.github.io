@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text Split Reveal · headline that rises letter by letter from a mask</title>
+<link rel="stylesheet" href="text-split-reveal.css">
+</head>
+<body>
+
+<!-- Sample page: data-split-reveal="chars" or "words" on any text element.
+     Inline markup such as <mark> and <em> is kept. -->
+<main class="reveal-demo">
+  <header class="reveal-demo__nav">
+    <a class="reveal-demo__brand" href="#">Folio &amp; Field</a>
+    <button class="reveal-demo__replay" type="button" data-split-reveal-replay>Replay</button>
+  </header>
+
+  <section class="reveal-demo__hero">
+    <p class="reveal-demo__eyebrow reveal" data-split-reveal="words">Editorial design studio · Since 2019</p>
+    <h1 class="reveal-demo__title reveal" data-split-reveal="chars">Words that <mark>arrive</mark> with <em>intent.</em></h1>
+    <p class="reveal-demo__lead reveal" data-split-reveal="words">We design magazines, annual reports and launch pages for teams who still believe a good sentence can move people.</p>
+    <ul class="reveal-demo__tiles" aria-label="Studio numbers">
+      <li><strong>212</strong> issues shipped</li>
+      <li><strong>38</strong> awards won</li>
+      <li><strong>9</strong> languages set</li>
+    </ul>
+  </section>
+
+  <section class="reveal-demo__quote">
+    <blockquote class="reveal" data-split-reveal="words">“The first line has one job: make them read the second.”</blockquote>
+    <p class="reveal" data-split-reveal="words">Scroll back up and down to see it again, or press Replay.</p>
+  </section>
+</main>
+
+<script src="text-split-reveal.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+{
+  "slug": "hero-image-tube",
+  "title": "Hero Image Tube",
+  "kind": "section",
+  "category": "Hero sections",
+  "description": "A hero where fourteen panels, painted on 2D canvases, sit on a CSS 3D cylinder that turns on its own, with the page scroll and with the pointer. The headline shares the same 3D space, so panels pass behind it at the back and below it at the front.",
+  "tags": [
+    "hero",
+    "section",
+    "css-3d",
+    "cylinder",
+    "carousel",
+    "canvas",
+    "scroll",
+    "pointer",
+    "vivid",
+    "dark",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "A CSS 3D ring that shares its space with the headline, panel art generated on canvas, and scroll, pointer and auto rotation blended in one loop."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/hero-image-tube/",
+    "files": [
+      "index.html",
+      "hero-image-tube.js",
+      "hero-image-tube.css"
+    ],
+    "note": "Self-contained: no images, no fonts, no network requests; every picture is drawn in code. Syntax-checked with node --check and read through; not run in a browser by the author, so every mode below still needs to be seen once."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/hero-image-tube/HeroImageTube.<ext>",
+      "from": "index.html",
+      "role": "markup: root, scene, stage with the empty ring and the title, sample nav, hint and a next section; extension follows the detected stack"
+    },
+    {
+      "path": "components/{{brand}}/hero-image-tube/hero-image-tube.js",
+      "from": "hero-image-tube.js",
+      "role": "options, canvas panel art, ring rotation from time, scroll and pointer, depth fade, pause and reduced motion"
+    },
+    {
+      "path": "components/{{brand}}/hero-image-tube/hero-image-tube.css",
+      "from": "hero-image-tube.css",
+      "role": "sizes derived from one radius, perspective, 3D placement of ring and title, sample content"
+    }
+  ],
+  "dependencies": [],
+  "media": [],
+  "props": [
+    {
+      "name": "PANELS",
+      "where": "hero-image-tube.js",
+      "type": "integer",
+      "default": "14",
+      "note": "Coupled with --tube-panel-w in the CSS: fewer panels need a wider panel."
+    },
+    {
+      "name": "PALETTE / INK",
+      "where": "hero-image-tube.js",
+      "type": "hex[] / hex",
+      "default": "#7c3aed, #ff2d87, #ff7a1a, #ffd60a, #22d3ee, #2dd4a7, #3b82f6 / #0a0a12",
+      "note": "Colors of the generated panel art."
+    },
+    {
+      "name": "PANEL_PIXELS",
+      "where": "hero-image-tube.js",
+      "type": "number (px)",
+      "default": "320",
+      "note": "Canvas width of one panel."
+    },
+    {
+      "name": "AUTO_SPEED",
+      "where": "hero-image-tube.js",
+      "type": "number (deg/s)",
+      "default": "7",
+      "note": "0 leaves only scroll and pointer."
+    },
+    {
+      "name": "SCROLL_TURN",
+      "where": "hero-image-tube.js",
+      "type": "number (deg/px)",
+      "default": "0.3"
+    },
+    {
+      "name": "POINTER_TURN / POINTER_TILT",
+      "where": "hero-image-tube.js",
+      "type": "number (deg)",
+      "default": "24 / 5"
+    },
+    {
+      "name": "TILT / START_ANGLE",
+      "where": "hero-image-tube.js",
+      "type": "number (deg)",
+      "default": "-18 / 12",
+      "note": "START_ANGLE is also the still frame under reduced motion."
+    },
+    {
+      "name": "EASING / BACK_OPACITY",
+      "where": "hero-image-tube.js",
+      "type": "number 0 to 1",
+      "default": "0.08 / 0.34"
+    },
+    {
+      "name": "--tube-radius",
+      "where": "hero-image-tube.css, .tube",
+      "type": "CSS length",
+      "default": "min(44vw, 480px)",
+      "note": "Panel size, perspective and title size all derive from it."
+    },
+    {
+      "name": "--tube-center-y",
+      "where": "hero-image-tube.css, .tube",
+      "type": "CSS percentage",
+      "default": "52%"
+    },
+    {
+      "name": "Sample content",
+      "where": "index.html",
+      "type": "HTML",
+      "default": "nav, eyebrow, h1, hint, next section",
+      "note": "Placeholder copy; replace."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce no requestAnimationFrame loop runs; the ring is drawn once at START_ANGLE and TILT, and scroll and pointer no longer turn it. Changing the system setting while the page is open starts or stops the loop.",
+    "pausing": "The loop is cancelled while document.hidden is true or the hero is outside the viewport (IntersectionObserver).",
+    "other": [
+      "The ring and its canvases are aria-hidden; the headline is real text.",
+      "Panels have pointer-events: none, so they never block the links.",
+      "Sample links have a visible focus ring."
+    ],
+    "gaps": [
+      "The headline is drawn over moving color; a text shadow helps, but contrast was not measured.",
+      "Depth sorting between the title and the panels relies on the browser 3D sorting of a preserve-3d context.",
+      "With JavaScript off the ring is empty.",
+      "The source has no teardown; a single-page-app install must add one.",
+      "Syntax-checked with node --check and read through; not run in a browser by the author, so every mode above still needs to be seen once."
+    ]
+  }
+}

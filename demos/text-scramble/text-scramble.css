@@ -1,0 +1,72 @@
+/* 1. Demo page (not part of the component) */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: "Mona Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif; background: #0a0a12; color: #ffffff; }
+
+/* 2. Scramble (the product). The script adds these spans inside [data-scramble]. */
+:root {
+  --scramble-noise: #ff2d87;       /* color of the characters still scrambled */
+  --scramble-noise-opacity: 1;
+}
+.scr__sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.scr__noise { color: var(--scramble-noise); opacity: var(--scramble-noise-opacity); }
+
+/* 3. Sample content (replace with your own) */
+.scr-demo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  padding: clamp(24px, 5vw, 72px);
+  padding-bottom: clamp(120px, 24vh, 220px);
+  background:
+    radial-gradient(50% 60% at 88% 8%, rgb(124 58 237 / .55), transparent 70%),
+    radial-gradient(40% 50% at 4% 96%, rgb(34 211 238 / .28), transparent 70%),
+    #0a0a12;
+}
+.scr-demo__eyebrow {
+  margin: 0 0 1.25rem;
+  font-size: .875rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
+  color: #22d3ee;
+  --scramble-noise: #ffd60a;
+}
+.scr-demo__title {
+  margin: 0;
+  display: grid; justify-items: start; gap: .04em;
+  font-family: Impact, "Haettenschweiler", "Arial Narrow Bold", sans-serif;
+  font-size: clamp(3.25rem, 14.5vw, 12.5rem);
+  font-weight: 400;
+  line-height: .92;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.scr--accent { color: #ffd60a; --scramble-noise: #22d3ee; }
+.scr-demo__lead { margin: 1.75rem 0 0; max-width: 34rem; font-size: clamp(1rem, 1.4vw, 1.1875rem); line-height: 1.55; color: #d9d6ee; }
+.scr-demo__channels { display: flex; flex-wrap: wrap; gap: .625rem; margin-top: 1.75rem; }
+.scr-demo__channels a {
+  display: inline-flex; align-items: center; min-height: 46px; padding: 0 1.2rem;
+  border-radius: 999px; color: #0a0a12; text-decoration: none;
+  font-size: .875rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  --scramble-noise: #0a0a12; --scramble-noise-opacity: .55;
+}
+.scr-demo__channels a:nth-child(1) { background: #ff2d87; }
+.scr-demo__channels a:nth-child(2) { background: #ffd60a; }
+.scr-demo__channels a:nth-child(3) { background: #22d3ee; }
+.scr-demo__channels a:nth-child(4) { background: #2dd4a7; }
+.scr-demo__channels a:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
+.scr-demo__bars {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: -1;
+  height: clamp(90px, 20vh, 180px);
+  display: flex; align-items: flex-end; gap: clamp(3px, .6vw, 8px);
+  padding: 0 clamp(24px, 5vw, 72px);
+}
+.scr-demo__bars i { flex: 1; border-radius: 6px 6px 0 0; background: #7c3aed; height: 40%; }
+.scr-demo__bars i:nth-child(4n + 1) { background: #ff2d87; height: 72%; }
+.scr-demo__bars i:nth-child(4n + 2) { background: #ff7a1a; height: 34%; }
+.scr-demo__bars i:nth-child(4n + 3) { background: #ffd60a; height: 96%; }
+.scr-demo__bars i:nth-child(3n) { height: 58%; }
+.scr-demo__bars i:nth-child(5n) { background: #22d3ee; height: 22%; }
+.scr-demo__bars i:nth-child(7n) { background: #2dd4a7; height: 84%; }

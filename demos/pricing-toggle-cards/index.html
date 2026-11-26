@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing Toggle Cards</title>
+<link rel="stylesheet" href="pricing-toggle-cards.css">
+</head>
+<body>
+
+<section class="ptc" aria-labelledby="ptc-title">
+  <header class="ptc-head">
+    <p class="ptc-eyebrow">Pricing</p>
+    <h1 id="ptc-title">Pick a plan. <span>Change it any time.</span></h1>
+
+    <!-- Billing switch. Prices in the markup are the monthly ones, so the page is correct without JavaScript. -->
+    <div class="ptc-billing">
+      <span class="ptc-billing__side" data-side="monthly">Monthly</span>
+      <button class="ptc-switch" type="button" role="switch" aria-checked="false" aria-label="Annual billing">
+        <span class="ptc-switch__knob" aria-hidden="true"></span>
+      </button>
+      <span class="ptc-billing__side" data-side="annual">Annual <em>Save 20%</em></span>
+    </div>
+    <p class="ptc-sr" role="status" id="ptc-status"></p>
+  </header>
+
+  <ul class="ptc-cards">
+    <li class="ptc-card" id="starter" style="--c:var(--cyan)">
+      <h2>Starter</h2>
+      <p class="ptc-card__for">For a first project and a small team.</p>
+      <p class="ptc-price"><span class="ptc-price__cur">$</span><span class="ptc-price__num" data-monthly="0" data-annual="0">0</span><span class="ptc-price__per">per seat<br>each month</span></p>
+      <p class="ptc-billed" data-monthly="Free for up to 3 seats." data-annual="Free for up to 3 seats.">Free for up to 3 seats.</p>
+      <a class="ptc-cta" href="#starter">Start for free</a>
+      <ul class="ptc-list">
+        <li>3 seats and 2 projects</li>
+        <li>Community support</li>
+        <li>7 days of version history</li>
+      </ul>
+    </li>
+
+    <li class="ptc-card is-featured" id="team" style="--c:var(--yellow)">
+      <p class="ptc-badge">Most popular</p>
+      <h2>Team</h2>
+      <p class="ptc-card__for">For teams that ship every week.</p>
+      <p class="ptc-price"><span class="ptc-price__cur">$</span><span class="ptc-price__num" data-monthly="19" data-annual="15">19</span><span class="ptc-price__per">per seat<br>each month</span></p>
+      <p class="ptc-billed" data-monthly="Billed every month. Cancel any time." data-annual="Billed as $180 per seat each year.">Billed every month. Cancel any time.</p>
+      <a class="ptc-cta" href="#team">Start a 14-day trial</a>
+      <ul class="ptc-list">
+        <li>Unlimited seats and projects</li>
+        <li>Shared libraries and review links</li>
+        <li>90 days of version history</li>
+        <li>Email support within one business day</li>
+      </ul>
+    </li>
+
+    <li class="ptc-card" id="scale" style="--c:var(--magenta)">
+      <h2>Scale</h2>
+      <p class="ptc-card__for">For companies with security reviews.</p>
+      <p class="ptc-price"><span class="ptc-price__cur">$</span><span class="ptc-price__num" data-monthly="49" data-annual="39">49</span><span class="ptc-price__per">per seat<br>each month</span></p>
+      <p class="ptc-billed" data-monthly="Billed every month. Cancel any time." data-annual="Billed as $468 per seat each year.">Billed every month. Cancel any time.</p>
+      <a class="ptc-cta" href="#scale">Talk to sales</a>
+      <ul class="ptc-list">
+        <li>Everything in Team</li>
+        <li>Single sign-on and audit log</li>
+        <li>Unlimited version history</li>
+        <li>A named support contact</li>
+      </ul>
+    </li>
+  </ul>
+
+  <!-- Comparison table: a native <details>, so it opens with the keyboard and without JavaScript. -->
+  <details class="ptc-compare">
+    <summary>Compare every feature</summary>
+    <div class="ptc-table" tabindex="0" role="region" aria-label="Feature comparison table">
+      <table>
+        <thead>
+          <tr><th scope="col">Feature</th><th scope="col">Starter</th><th scope="col">Team</th><th scope="col">Scale</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Seats</th><td>Up to 3</td><td>Unlimited</td><td>Unlimited</td></tr>
+          <tr><th scope="row">Projects</th><td>2</td><td>Unlimited</td><td>Unlimited</td></tr>
+          <tr><th scope="row">Version history</th><td>7 days</td><td>90 days</td><td>Unlimited</td></tr>
+          <tr><th scope="row">Shared libraries</th><td>Not included</td><td>Included</td><td>Included</td></tr>
+          <tr><th scope="row">Review links</th><td>Not included</td><td>Included</td><td>Included</td></tr>
+          <tr><th scope="row">Single sign-on</th><td>Not included</td><td>Not included</td><td>Included</td></tr>
+          <tr><th scope="row">Audit log</th><td>Not included</td><td>Not included</td><td>Included</td></tr>
+          <tr><th scope="row">Support</th><td>Community</td><td>Email, one business day</td><td>Named contact</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<script src="pricing-toggle-cards.js"></script>
+</body>
+</html>

@@ -1,0 +1,345 @@
+/* Demo page only: remove or scope this rule when the item moves into a site. */
+html, body { margin: 0; background: #ddd2b4; }
+
+/* Without a state class this is the static layout: chapters stacked as blocks (no JavaScript, no WebGL,
+   reduced motion). The script adds is-live to pin the stage and let the scroll drive the camera. */
+.cpp {
+  --cpp-sand: #ddd2b4;
+  --cpp-sage: #a9b592;
+  --cpp-green: #46503c;
+  --cpp-ink: #1d231c;
+  --cpp-rust: #b5532a;
+  --cpp-light: #fbf7ea;
+  --cpp-pad: clamp(20px, 5vw, 72px);
+  --cpp-sans: "Mona Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --cpp-display: Impact, Haettenschweiler, "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif-condensed, sans-serif;
+  position: relative;
+  overflow-x: clip; /* clip, not hidden: hidden would break position: sticky */
+  background: var(--cpp-sand);
+  color: var(--cpp-ink);
+  font-family: var(--cpp-sans);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+.cpp, .cpp *, .cpp *::before, .cpp *::after { box-sizing: border-box; }
+.cpp :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* Header: lies over the top of the first chapter and scrolls away with it. */
+.cpp__header {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 3vw, 32px);
+  padding: 12px var(--cpp-pad);
+}
+.cpp__brand {
+  margin-right: auto;
+  color: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.cpp__nav { display: flex; gap: clamp(12px, 3vw, 32px); }
+.cpp__nav a {
+  padding: 10px 0;
+  color: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.cpp__nav a:hover, .cpp__brand:hover, .cpp__top:hover { text-decoration: underline; text-underline-offset: 4px; }
+.cpp__button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--cpp-ink);
+  color: var(--cpp-light);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Chapters, static layout */
+.cpp__stage { position: relative; }
+.cpp__stage canvas { display: none; }
+.cpp__chapter {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  gap: 24px;
+  min-height: min(100svh, 760px);
+  padding: 96px var(--cpp-pad) 64px;
+}
+.cpp__word {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scaleY(1.25);
+  color: rgba(29, 35, 28, 0.1); /* the script sets CONFIG.chapters[i].word */
+  font-family: var(--cpp-display);
+  font-size: 30vw;               /* the script fits it to the page width */
+  font-weight: 700;
+  font-synthesis: none;          /* fonts with one weight are not smeared into a fake bold */
+  line-height: 0.8;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+.cpp__caption { position: relative; z-index: 2; max-width: 34rem; }
+.cpp__num {
+  margin: 0 0 1em;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+}
+.cpp__title {
+  margin: 0;
+  font-size: clamp(2.1rem, 5.2vw, 4.6rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.cpp__text { max-width: 40ch; margin: 1.1em 0 0; font-size: clamp(1rem, 1.25vw, 1.125rem); }
+.cpp__shot {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  margin: 0 auto;
+}
+.cpp__hud, .cpp__controls { display: none; }
+.cpp__fallback {
+  margin: 0;
+  padding: 88px var(--cpp-pad) 20px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.cpp.is-fallback .cpp__chapter:first-of-type { padding-top: 40px; }
+@media (min-width: 860px) {
+  .cpp__chapter { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
+  .cpp__caption { grid-column: 1; grid-row: 1; }
+  .cpp__shot { grid-column: 2; grid-row: 1; max-width: none; }
+}
+
+/* Chapters, live layout: a tall area with the stage pinned to the top of the window. */
+.cpp.is-live .cpp__chapters {
+  height: calc(var(--cpp-screens, 5.6) * 100vh);
+  height: calc(var(--cpp-screens, 5.6) * 100svh);
+}
+.cpp.is-live .cpp__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--cpp-bg, var(--cpp-sand)); /* --cpp-bg is written by the script on every frame that moves */
+  transition: color 0.35s ease;
+}
+/* The chapter itself takes no space and makes no layer: word, canvas and caption stack inside the stage. */
+.cpp.is-live .cpp__chapter {
+  position: static;
+  display: block;
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+}
+.cpp.is-live .cpp__stage canvas {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y; /* vertical swipes keep scrolling the page */
+}
+.cpp.is-free canvas { cursor: grab; }
+.cpp.is-dragging canvas { cursor: grabbing; }
+.cpp.is-live canvas:focus-visible { outline-offset: -8px; }
+.cpp.is-live .cpp__word { top: 33%; opacity: 0; transition: opacity 0.6s ease; }
+/* Narrow: product above, caption below on a panel of the current background color. */
+.cpp.is-live .cpp__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-width: none;
+  padding: 32px var(--cpp-pad) 52px;
+  background: linear-gradient(to bottom, transparent, var(--cpp-bg, var(--cpp-sand)) 32px);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  pointer-events: none;
+}
+.cpp.is-live .is-active .cpp__word { opacity: 1; }
+.cpp.is-live .is-active .cpp__caption { opacity: 1; transform: none; }
+/* Wide: caption on the left, product on the right (CONFIG.offsetWide), word across the middle. */
+.cpp.is-wide .cpp__word { top: 50%; }
+.cpp.is-wide .cpp__caption {
+  top: 50%;
+  bottom: auto;
+  left: var(--cpp-pad);
+  right: auto;
+  width: 32%;
+  padding: 0;
+  background: none;
+  transform: translateY(calc(-50% + 14px));
+}
+.cpp.is-wide .is-active .cpp__caption { transform: translateY(-50%); }
+
+/* Last chapter: view buttons and the auto-rotate switch. */
+.cpp.is-live .cpp__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  pointer-events: auto;
+}
+.cpp__views { display: flex; gap: 8px; }
+.cpp__controls button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: 600 0.875rem/1 var(--cpp-sans);
+  cursor: pointer;
+}
+.cpp__views button:hover { background: rgba(128, 128, 128, 0.25); }
+.cpp__switch::before { /* the knob: left = off, right = on */
+  content: "";
+  width: 12px;
+  height: 12px;
+  margin-right: 12px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.cpp__switch[aria-checked="true"]::before { background: currentColor; transform: translateX(12px); }
+
+/* Progress bar and chapter dots */
+.cpp.is-live .cpp__hud { display: block; }
+.cpp__bar {
+  position: absolute;
+  z-index: 3;
+  left: var(--cpp-pad);
+  right: var(--cpp-pad);
+  bottom: 24px;
+  height: 2px;
+  background: rgba(128, 128, 128, 0.4);
+}
+.cpp__bar span {
+  display: block;
+  height: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.cpp__dots {
+  position: absolute;
+  z-index: 3;
+  top: 33%;
+  right: 6px;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(-50%);
+}
+.cpp.is-wide .cpp__dots { top: 50%; right: calc(var(--cpp-pad) - 12px); }
+.cpp__dot {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.cpp__dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.cpp__dot[aria-current]::before { background: currentColor; transform: scale(1.35); }
+
+/* The page after the chapters */
+.cpp__specs, .cpp__order { padding: clamp(64px, 10vw, 128px) var(--cpp-pad); }
+.cpp__heading {
+  margin: 0;
+  font-size: clamp(2rem, 4.4vw, 3.6rem);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+.cpp__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 32px 24px;
+  margin: clamp(32px, 5vw, 64px) 0 0;
+}
+.cpp__grid div { padding-top: 16px; border-top: 2px solid var(--cpp-ink); }
+.cpp__grid dt { font-size: 0.9375rem; font-weight: 500; }
+.cpp__grid dd {
+  margin: 4px 0 0;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.cpp__order { background: var(--cpp-green); color: var(--cpp-light); }
+.cpp__order p { max-width: 44ch; margin: 1.2em 0 2em; font-size: 1.0625rem; }
+.cpp__order .cpp__button { background: var(--cpp-sand); color: var(--cpp-ink); }
+
+.cpp__footer { overflow: hidden; padding-top: clamp(40px, 6vw, 80px); background: var(--cpp-ink); color: var(--cpp-light); }
+.cpp__mark {
+  margin: 0;
+  padding: 0 var(--cpp-pad);
+  color: var(--cpp-rust);
+  font-family: var(--cpp-display);
+  font-size: clamp(5rem, 30vw, 26rem);
+  font-weight: 700;
+  font-synthesis: none;
+  line-height: 0.85;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.cpp__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 24px var(--cpp-pad) 32px;
+  font-size: 0.9375rem;
+}
+.cpp__foot p { margin: 0; }
+.cpp__top { padding: 10px 0; color: inherit; font-weight: 600; text-decoration: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cpp *, .cpp *::before { transition: none !important; }
+}

@@ -1,0 +1,132 @@
+{
+  "slug": "open-globe-arcs",
+  "title": "Open Globe Arcs",
+  "kind": "3d-element",
+  "category": "3D / globes and maps",
+  "description": "A lightweight WebGL globe with ten city markers and eleven route arcs that drifts on its own, flies to the route picked from a list and can be dragged or turned with the arrow keys. Great-circle distances are computed from the coordinates, and city labels ride on CSS anchors where the browser supports them.",
+  "tags": [
+    "globe",
+    "webgl",
+    "arcs",
+    "markers",
+    "routes",
+    "map",
+    "cobe",
+    "open-source",
+    "free"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "One small module around a 13 KB renderer: data arrays, one render loop, pointer and key handlers."
+  },
+  "free": true,
+  "source": {
+    "folder": "demos/open-globe-arcs/",
+    "files": [
+      "index.html",
+      "globe.js",
+      "globe.css",
+      "THIRD_PARTY.md",
+      "vendor/LICENSE",
+      "vendor/index.d.ts",
+      "vendor/index.esm.js",
+      "vendor/package.json"
+    ],
+    "note": "The library is vendored in vendor/ at the exact version; no external requests at run time. Needs to be served over HTTP (ES modules)."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/open-globe-arcs.tsx",
+      "from": "index.html, globe.js",
+      "role": "markup and behavior (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/open-globe-arcs.css",
+      "from": "globe.css",
+      "role": "styles without the demo-page rules (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [
+    {
+      "package": "cobe",
+      "version": "2.0.1",
+      "license": "MIT",
+      "url": "https://github.com/shuding/cobe",
+      "note": "Imported as cobe; replaces ./vendor/index.esm.js."
+    }
+  ],
+  "props": [
+    {
+      "name": "CITIES",
+      "where": "globe.js",
+      "type": "{ [id]: { name, location: [lat, lng] } }",
+      "default": "10 cities"
+    },
+    {
+      "name": "ROUTES",
+      "where": "globe.js",
+      "type": "[fromId, toId][]",
+      "default": "11 routes"
+    },
+    {
+      "name": "START_VIEW",
+      "where": "globe.js",
+      "type": "[lat, lng]",
+      "default": "[18, -18]"
+    },
+    {
+      "name": "AUTO_SPEED",
+      "where": "globe.js",
+      "type": "number (radians per frame)",
+      "default": "0.0022"
+    },
+    {
+      "name": "FOCUS_EASE",
+      "where": "globe.js",
+      "type": "number 0..1",
+      "default": "0.07"
+    },
+    {
+      "name": "MAX_TILT",
+      "where": "globe.js",
+      "type": "number (radians)",
+      "default": "0.9"
+    },
+    {
+      "name": "COLORS",
+      "where": "globe.js",
+      "type": "{ base, glow, marker, arc, arcActive } as 0..1 RGB",
+      "default": "violet base and glow, cyan markers, magenta arcs, orange active arc",
+      "note": "Coupled with the :root variables in globe.css."
+    },
+    {
+      "name": "cobe options",
+      "where": "globe.js, createGlobe call",
+      "type": "COBEOptions",
+      "default": "dark 1, diffuse 1.25, mapSamples 16000, mapBrightness 6, arcWidth 0.6, arcHeight 0.28, markerElevation 0.02, marker size 0.035, devicePixelRatio capped at 2"
+    },
+    {
+      "name": "Globe size",
+      "where": "globe.css, .globe --s",
+      "type": "CSS length",
+      "default": "min(640px, 54vw, 82vh); min(420px, 100vw - 32px) below 860 px"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce (read once at load) the globe does not rotate on its own, the toggle starts as \"Play rotation\", and picking a route jumps to it without easing. The user can still start the rotation with the toggle.",
+    "other": [
+      "Routes are <button> elements with aria-pressed; the selection is announced through a visually hidden role=status line.",
+      "The rotation toggle is a <button> with aria-pressed and a text label that changes between \"Pause rotation\" and \"Play rotation\".",
+      "The canvas is focusable (tabindex=0), has role=img with an aria-label, and rotates with the four arrow keys.",
+      "Buttons, the canvas and the credit link show a 2 px focus ring on :focus-visible.",
+      "Without WebGL the canvas is hidden and a text note replaces it; the route list remains."
+    ],
+    "gaps": [
+      "The canvas has role=img but also handles arrow keys; screen readers may not pass the keys through.",
+      "City labels are aria-hidden and only appear in browsers with CSS anchor positioning; city names are otherwise available in the route list only.",
+      "A change of the reduced-motion setting after load is not picked up.",
+      "The render loop keeps running while the globe is paused.",
+      "Not run in a browser by the author: the code was syntax-checked (node --check) and read against the vendored library source only."
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursor Spotlight Reveal</title>
+<link rel="stylesheet" href="cursor-spotlight-reveal.css">
+</head>
+<body>
+
+<!-- .csr-stage is the component. Everything inside .csr-content is your own content, in full color.
+     The veil drains the color outside a circle; without JavaScript the veil never appears. -->
+<main class="csr-stage" id="stage">
+  <div class="csr-content">
+    <p class="csr-eyebrow">Cursor effect · spotlight reveal</p>
+    <h1>Bring your<br>own <span>light.</span></h1>
+    <p class="csr-lead">The page waits in grey. Color exists only inside the circle around the pointer, so every move uncovers something. On a touch screen, tap or drag to move the light.</p>
+    <div class="csr-actions">
+      <a class="csr-btn" href="#gallery">Explore the gallery</a>
+      <button class="csr-toggle" type="button" aria-pressed="false" hidden>Reveal all colors</button>
+    </div>
+
+    <ul class="csr-grid" id="gallery">
+      <li style="--a:var(--magenta);--b:var(--orange)"><b>Sunset run</b><span>Warm gradients for bold launches.</span></li>
+      <li style="--a:var(--violet);--b:var(--blue)"><b>Deep field</b><span>Cool tones for calm dashboards.</span></li>
+      <li style="--a:var(--yellow);--b:var(--mint)"><b>Citrus pop</b><span>High energy for campaign pages.</span></li>
+      <li style="--a:var(--cyan);--b:var(--violet)"><b>Neon tide</b><span>Electric accents for night themes.</span></li>
+      <li style="--a:var(--orange);--b:var(--yellow)"><b>Solar flare</b><span>Bright highlights for key numbers.</span></li>
+      <li style="--a:var(--mint);--b:var(--cyan)"><b>Fresh mint</b><span>Soft greens for success states.</span></li>
+    </ul>
+  </div>
+  <div class="csr-veil" aria-hidden="true"></div>
+</main>
+
+<script src="cursor-spotlight-reveal.js"></script>
+</body>
+</html>

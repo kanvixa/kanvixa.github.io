@@ -1,0 +1,111 @@
+{
+  "slug": "label-tape",
+  "title": "Label Maker Tape",
+  "kind": "animation",
+  "category": "Micro-animations / text",
+  "description": "A label-maker tape that prints a title one letter at a time, feeds out of the slot and is cut by a blade before settling. The cycle is CSS keyframes driven by two custom properties; the script only sets the text and restarts it.",
+  "tags": [
+    "label",
+    "tape",
+    "typewriter",
+    "css-animation",
+    "steps",
+    "heading",
+    "skeuomorphic",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "Three CSS keyframes and about fifty lines of script."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/label-tape/",
+    "files": [
+      "index.html",
+      "label-tape.js"
+    ],
+    "note": "Styles live in the <style> block of index.html. No external requests."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/label-tape.tsx",
+      "from": "label-tape.js",
+      "role": "rig markup, form, shelf and printLabel() (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/label-tape.css",
+      "from": "index.html",
+      "role": "rig, tape, printer, shelf rules and the four keyframes; keep this one as real CSS (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "DEFAULT_TEXT",
+      "where": "label-tape.js",
+      "type": "string",
+      "default": "'HANDLE WITH CARE'"
+    },
+    {
+      "name": "MAX_CHARS",
+      "where": "label-tape.js",
+      "type": "number",
+      "default": "18",
+      "note": "Sets input.maxLength and --max-cells (MAX_CHARS + 2). The tape window width follows."
+    },
+    {
+      "name": "STEP_MS",
+      "where": "label-tape.js (written to --step)",
+      "type": "number (ms)",
+      "default": "90",
+      "note": "Feed lasts (characters + 2) x STEP_MS; the cut starts 120 ms and the settle 400 ms after the feed ends (CSS)."
+    },
+    {
+      "name": "UPPERCASE",
+      "where": "label-tape.js",
+      "type": "boolean",
+      "default": "true"
+    },
+    {
+      "name": "AUTO_PRINT",
+      "where": "label-tape.js",
+      "type": "boolean",
+      "default": "true"
+    },
+    {
+      "name": "SHELF_SIZE",
+      "where": "label-tape.js",
+      "type": "number",
+      "default": "3"
+    },
+    {
+      "name": "Tape font",
+      "where": "index.html, .rig",
+      "type": "CSS font",
+      "default": "700 clamp(13px, 3.9vw, 34px) monospace stack",
+      "note": "Must be monospace."
+    },
+    {
+      "name": "Colors",
+      "where": "index.html, :root",
+      "type": "CSS custom properties",
+      "default": "--sand #ddd2b4, --card #e7dec4, --sage #a9b592, --ink #1d231c, --rust #b5532a, --tape #f6f1e1"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the script does not start the print cycle and the CSS disables the animations; the label appears complete at once and the status message is still set.",
+    "other": [
+      "The tape and the printer drawing are aria-hidden; a visually hidden role=status element receives 'Label printed: <text>' when the cycle ends.",
+      "The form has a visible <label>, a required text field with a length limit and a submit button; Enter in the field prints.",
+      "Earlier labels are a <ul> with the aria-label 'Printed labels'.",
+      "Field and button show a focus ring on keyboard focus."
+    ],
+    "gaps": [
+      "The letter-by-letter effect needs a monospace font; a glyph that falls back to a proportional font breaks the cell alignment.",
+      "With JavaScript off the tape is empty and only the two static shelf labels show.",
+      "The Print button stays enabled during a cycle; printing again restarts it.",
+      "The source has no teardown."
+    ]
+  }
+}

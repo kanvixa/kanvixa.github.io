@@ -1,0 +1,115 @@
+{
+  "slug": "card-flip-reveal",
+  "title": "Flip Reveal Card",
+  "kind": "component",
+  "category": "Cards",
+  "description": "A card that turns over in 3D to show a second side, by a click anywhere on it, by a button on each side, or with Escape to turn back. The hidden side is inert and out of the tab order, focus moves to the visible side, and the turn can run on either axis.",
+  "tags": [
+    "card",
+    "flip",
+    "3d",
+    "reveal",
+    "two-sided",
+    "pricing",
+    "inert",
+    "keyboard",
+    "vivid",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "One state attribute; CSS does the turn and a small function keeps inert and focus in step."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/card-flip-reveal/",
+    "files": [
+      "index.html",
+      "card-flip-reveal.js"
+    ],
+    "note": "Styles live in the <style> block of index.html. No external requests."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/card-flip-reveal.tsx",
+      "from": "card-flip-reveal.js",
+      "role": "a card component with front and back slots, a controlled or internal flipped state, an axis prop, and refs for the two toggle buttons (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/card-flip-reveal.css",
+      "from": "index.html",
+      "role": ".flip, .flip__inner, .flip__face rules and the reduced-motion block (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "data-flipped",
+      "where": "attribute on the card",
+      "type": "'true' | 'false'",
+      "default": "'false'",
+      "note": "Set to true in the markup to start on the back."
+    },
+    {
+      "name": "data-axis",
+      "where": "attribute on the card",
+      "type": "'x' or absent",
+      "default": "absent (turns on the Y axis)"
+    },
+    {
+      "name": "setFlipped(card, flipped, moveFocus)",
+      "where": "card-flip-reveal.js",
+      "type": "(HTMLElement, boolean, boolean) => void",
+      "default": "sets data-flipped, inert on the hidden side, and optionally focus"
+    },
+    {
+      "name": "FLIP_ON_CARD_CLICK",
+      "where": "card-flip-reveal.js",
+      "type": "boolean",
+      "default": "true",
+      "note": "Clicks on links, controls and [data-flip-ignore] never turn the card."
+    },
+    {
+      "name": "--flip-ms",
+      "where": "index.html, .flip",
+      "type": "CSS time",
+      "default": "700ms",
+      "note": "The hidden side becomes visibility: hidden after half of it."
+    },
+    {
+      "name": "--flip-front / --flip-front-text",
+      "where": "index.html, .flip",
+      "type": "CSS background / color",
+      "default": "linear-gradient(150deg,#7c3aed,#4c1d95) / #ffffff"
+    },
+    {
+      "name": "--flip-back / --flip-back-text / --flip-accent",
+      "where": "index.html, .flip",
+      "type": "CSS color",
+      "default": "#0a0a12 / #f4f2ff / #a78bfa"
+    },
+    {
+      "name": "--flip-radius / --flip-glow",
+      "where": "index.html, .flip",
+      "type": "CSS length / color",
+      "default": "26px / rgba(124,58,237,.55)",
+      "note": "Card size: min(100%, 290px) by 390px."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the rotation is removed and the two sides swap in place immediately; inert, focus movement and Escape work the same.",
+    "other": [
+      "Each side has a real <button> that turns the card; Enter and Space work, and Escape turns a flipped card back.",
+      "The side facing away has the inert attribute and visibility: hidden, so it is out of the tab order and the accessibility tree.",
+      "When the card is turned from the keyboard, focus moves (with preventScroll) to the toggle on the side that is now visible.",
+      "Each card is an <article> named by its plan title through aria-labelledby."
+    ],
+    "gaps": [
+      "Turning is not announced by a live region; screen reader users learn about the new side from where focus lands.",
+      "A pointer click on the card body does not move focus unless focus was already inside the card.",
+      "The toggle buttons carry no aria-expanded or aria-pressed state.",
+      "The 9 degree hover hint stays after a tap on touch screens until the next tap elsewhere.",
+      "Not run in a browser by the author; not tested with a screen reader."
+    ]
+  }
+}

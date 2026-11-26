@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text Scramble · text that decodes character by character</title>
+<link rel="stylesheet" href="text-scramble.css">
+</head>
+<body>
+
+<!-- Sample page: any element with data-scramble decodes when it enters the screen
+     and again on hover or focus. data-scramble-cycle="a|b|c" keeps cycling phrases. -->
+<main class="scr-demo">
+  <p class="scr-demo__eyebrow"><span data-scramble>Incoming transmission</span></p>
+
+  <h1 class="scr-demo__title">
+    <span class="scr" data-scramble>Decode</span>
+    <span class="scr scr--accent" data-scramble data-scramble-cycle="the signal|the noise|the static|the future">the signal</span>
+  </h1>
+
+  <p class="scr-demo__lead">Northbeam listens to every channel your customers use and turns the chatter into one clear answer: what to build next.</p>
+
+  <nav class="scr-demo__channels" aria-label="Channels">
+    <a href="#"><span data-scramble>Reviews</span></a>
+    <a href="#"><span data-scramble>Support tickets</span></a>
+    <a href="#"><span data-scramble>Sales calls</span></a>
+    <a href="#"><span data-scramble>Community</span></a>
+  </nav>
+
+  <!-- Decorative signal bars. -->
+  <div class="scr-demo__bars" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+</main>
+
+<script src="text-scramble.js"></script>
+</body>
+</html>

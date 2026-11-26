@@ -1,0 +1,108 @@
+{
+  "slug": "card-spotlight-grid",
+  "title": "Spotlight Card Grid",
+  "kind": "component",
+  "category": "Cards",
+  "description": "A grid of cards lit by a single spotlight that follows the pointer across the whole grid, so the borders of every nearby card catch the light, each in its own accent color. Keyboard focus moves the light to the focused card.",
+  "tags": [
+    "card",
+    "grid",
+    "spotlight",
+    "border-glow",
+    "pointer",
+    "features",
+    "bento",
+    "@property",
+    "vivid",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "One throttled listener on the grid writes two CSS variables per card."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/card-spotlight-grid/",
+    "files": [
+      "index.html",
+      "card-spotlight-grid.js"
+    ],
+    "note": "Styles live in the <style> block of index.html. No external requests."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/card-spotlight-grid.tsx",
+      "from": "card-spotlight-grid.js",
+      "role": "a grid component and a card component; one effect on the grid that binds the listeners and writes the variables on the card elements (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/card-spotlight-grid.css",
+      "from": "index.html",
+      "role": "the @property rule (global), .spot-grid, .spot, .spot__body and the icon rules (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "--spot-size",
+      "where": "index.html, .spot-grid",
+      "type": "CSS length",
+      "default": "340px",
+      "note": "Radius of the light on the borders; the inner glow uses 85% of it."
+    },
+    {
+      "name": "--spot-fill",
+      "where": "index.html, .spot-grid",
+      "type": "number 0 to 1",
+      "default": ".2",
+      "note": "Strength of the glow inside a card."
+    },
+    {
+      "name": "--spot-line / --spot-card / --spot-radius",
+      "where": "index.html, .spot-grid",
+      "type": "CSS color / color / length",
+      "default": "rgba(255,255,255,.1) / #12121e / 20px"
+    },
+    {
+      "name": "--accent",
+      "where": "index.html, .spot (six values by :nth-child)",
+      "type": "r g b, space separated",
+      "default": "124 58 237",
+      "note": "Used inside rgb(... / alpha); keep the three-number format."
+    },
+    {
+      "name": "IDLE_DRIFT / DRIFT_MS",
+      "where": "card-spotlight-grid.js",
+      "type": "boolean / number (ms)",
+      "default": "true / 9000",
+      "note": "The light wanders until the first interaction."
+    },
+    {
+      "name": "STILL_POINT",
+      "where": "card-spotlight-grid.js",
+      "type": "{ x, y } share of the grid",
+      "default": "{ x: 0.36, y: 0.4 }",
+      "note": "Parked light under reduced motion."
+    },
+    {
+      "name": "--lit / --x / --y",
+      "where": "written by card-spotlight-grid.js",
+      "type": "number 0 or 1 / px / px",
+      "default": "0 / -999px / -999px"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the idle drift is replaced by a light parked at STILL_POINT and the fade transition is removed; pointer and focus still move the light.",
+    "other": [
+      "Each card is a link and reachable with Tab; focus moves the light to that card and adds a 2px outline in its accent color.",
+      "Icons are aria-hidden glyphs; title and text are real text with calculated contrast above 4.5:1 on the card color.",
+      "The light is a background only: it never covers content and takes no pointer events."
+    ],
+    "gaps": [
+      "Positions are measured on pointer move, not on scroll or resize, so the light is stale until the pointer moves again.",
+      "Without @property support the light switches on and off with no fade.",
+      "The idle drift runs until the first pointer or keyboard interaction; set IDLE_DRIFT to false to remove it.",
+      "Not run in a browser by the author; not tested with a screen reader."
+    ]
+  }
+}

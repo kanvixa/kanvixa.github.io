@@ -1,0 +1,110 @@
+{
+  "slug": "command-palette",
+  "title": "Command Palette",
+  "kind": "component",
+  "category": "Navigation / overlays",
+  "description": "A command palette that opens with Ctrl+K, Cmd+K or a button, filters grouped commands as the user types and runs the selected one with Enter. It is built on the native dialog element with combobox and listbox semantics and no dependencies.",
+  "tags": [
+    "command-palette",
+    "cmdk",
+    "search",
+    "dialog",
+    "combobox",
+    "listbox",
+    "keyboard",
+    "accessible",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "Several interacting behaviors: modal, filter, grouped list, roving active option, hotkey and focus handling."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/command-palette/",
+    "files": [
+      "index.html",
+      "command-palette.js"
+    ],
+    "note": "Styles live in the <style> block of index.html. No external requests."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/command-palette.tsx",
+      "from": "command-palette.js",
+      "role": "dialog, search field, grouped list, keyboard handling; commands and onRun as props (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/command-palette.css",
+      "from": "index.html",
+      "role": "trigger, dialog, list and hint rules plus color variables; fold into Tailwind classes when the project uses Tailwind (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "COMMANDS",
+      "where": "command-palette.js",
+      "type": "{ id, group, label, hint?, keywords? }[]",
+      "default": "8 demo commands in 3 groups",
+      "note": "Entries of one group must be adjacent. id must be unique; it becomes the option's DOM id."
+    },
+    {
+      "name": "onRun",
+      "where": "command-palette.js",
+      "type": "(command) => void",
+      "default": "writes 'Ran: <label>' to #cp-status"
+    },
+    {
+      "name": "HOTKEY",
+      "where": "command-palette.js",
+      "type": "single key",
+      "default": "'k'",
+      "note": "Always combined with Ctrl or Cmd."
+    },
+    {
+      "name": "OPEN_ON_LOAD",
+      "where": "command-palette.js",
+      "type": "boolean",
+      "default": "true",
+      "note": "Demo only; set false in a product."
+    },
+    {
+      "name": "filterCommands",
+      "where": "command-palette.js",
+      "type": "(query) => command[]",
+      "default": "substring match of every word on label + group + keywords"
+    },
+    {
+      "name": "Panel size",
+      "where": "index.html, .cp and .cp__list",
+      "type": "CSS",
+      "default": "width min(560px, 100vw - 32px); margin-top 14vh; list max-height min(56vh, 440px)"
+    },
+    {
+      "name": "Colors",
+      "where": "index.html, :root",
+      "type": "CSS custom properties",
+      "default": "--bg #0b0c0a, --card #151713, --line #262a22, --text #f1f3ec, --muted #9aa090, --accent #c8f060"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the open animation (fade, 8 px slide and scale) is removed.",
+    "other": [
+      "Native <dialog> opened with showModal(): the page behind is inert, Esc closes it and the browser returns focus to the element that opened it. The dialog has an aria-label.",
+      "Tab and Shift+Tab are intercepted and cycle between the search field and the close button.",
+      "The field has role=combobox with aria-expanded, aria-controls and aria-autocomplete=list; aria-activedescendant follows the active option and is removed when nothing matches.",
+      "The list is role=listbox; sections are role=group labelled by their heading; rows are role=option with aria-selected.",
+      "Arrow Up and Down move with wrap-around and keep the active row scrolled into view; Enter runs it; pointer hover moves the active row and click runs it; mousedown on the list does not take focus from the field.",
+      "A visually hidden role=status line reports how many commands match.",
+      "The trigger button has aria-haspopup=dialog and aria-expanded."
+    ],
+    "gaps": [
+      "aria-expanded on the field stays true when no command matches, although the listbox is hidden then.",
+      "Home, End, Page Up and Page Down are not handled.",
+      "The hotkey listener is on document: inside an iframe it works only while the iframe has focus, and it overrides the browser's own Ctrl+K.",
+      "OPEN_ON_LOAD moves focus into the palette at page load.",
+      "Not tested with a screen reader."
+    ]
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "slug": "text-split-reveal",
+  "title": "Text Split Reveal",
+  "kind": "animation",
+  "category": "Text effects",
+  "description": "A headline or paragraph is split into letters or words, each inside its own mask, and rises into place when it scrolls into view. Inline markup survives the split, and a `<mark>` gets a color wipe that follows the letters.",
+  "tags": [
+    "text-effect",
+    "animation",
+    "split-text",
+    "reveal",
+    "mask",
+    "intersection-observer",
+    "scroll",
+    "vivid",
+    "light",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "A text splitter that keeps inline markup, an IntersectionObserver trigger and a handful of CSS rules."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/text-split-reveal/",
+    "files": [
+      "index.html",
+      "text-split-reveal.js",
+      "text-split-reveal.css"
+    ],
+    "note": "Self-contained: no images, no fonts, no network requests; every picture is drawn in code. Syntax-checked with node --check and read through; not run in a browser by the author, so every mode below still needs to be seen once."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/text-split-reveal/TextSplitReveal.<ext>",
+      "from": "index.html",
+      "role": "markup: sample page with a headline split by letters, texts split by words, a Replay button and a second section; extension follows the detected stack"
+    },
+    {
+      "path": "components/{{brand}}/text-split-reveal/text-split-reveal.js",
+      "from": "text-split-reveal.js",
+      "role": "options, the splitter (text nodes to word, mask and piece spans), screen-reader copy, IntersectionObserver, Replay"
+    },
+    {
+      "path": "components/{{brand}}/text-split-reveal/text-split-reveal.css",
+      "from": "text-split-reveal.css",
+      "role": "variables, mask and piece rules, the hidden and revealed states, the `<mark>` wipe, reduced motion, sample page"
+    }
+  ],
+  "dependencies": [],
+  "media": [],
+  "props": [
+    {
+      "name": "data-split-reveal",
+      "where": "index.html, any text element",
+      "type": "\"chars\" | \"words\"",
+      "default": "DEFAULT_MODE when empty",
+      "note": "Marks the element and picks the split mode."
+    },
+    {
+      "name": "DEFAULT_MODE",
+      "where": "text-split-reveal.js",
+      "type": "\"chars\" | \"words\"",
+      "default": "chars"
+    },
+    {
+      "name": "STAGGER_CHARS / STAGGER_WORDS",
+      "where": "text-split-reveal.js",
+      "type": "number (ms)",
+      "default": "28 / 55"
+    },
+    {
+      "name": "MAX_TOTAL",
+      "where": "text-split-reveal.js",
+      "type": "number (ms)",
+      "default": "900",
+      "note": "Long texts get a smaller stagger so the last piece starts no later than this."
+    },
+    {
+      "name": "THRESHOLD",
+      "where": "text-split-reveal.js",
+      "type": "number 0 to 1",
+      "default": "0.3"
+    },
+    {
+      "name": "ONCE",
+      "where": "text-split-reveal.js",
+      "type": "boolean",
+      "default": "false",
+      "note": "false replays every time the element comes back on screen."
+    },
+    {
+      "name": "--reveal-duration / --reveal-ease",
+      "where": "text-split-reveal.css, .reveal",
+      "type": "CSS time / easing",
+      "default": "900ms / cubic-bezier(.2, .8, .2, 1)"
+    },
+    {
+      "name": "--reveal-tilt",
+      "where": "text-split-reveal.css, .reveal",
+      "type": "CSS angle",
+      "default": "8deg"
+    },
+    {
+      "name": "--reveal-mark",
+      "where": "text-split-reveal.css, .reveal",
+      "type": "color",
+      "default": "#ffd60a",
+      "note": "Color wiped in behind <mark>."
+    },
+    {
+      "name": "data-split-reveal-replay",
+      "where": "index.html, any button",
+      "type": "attribute",
+      "default": "on the sample Replay button"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the CSS removes the transform and the transition of every piece and shows the <mark> color at once, so the text is static and fully visible.",
+    "pausing": "There is no loop. Each element animates once per entry into the viewport (or once in total with ONCE = true).",
+    "other": [
+      "Every element keeps its full text in a visually hidden span; the split copy is aria-hidden.",
+      "Without JavaScript the text is plain and visible: the hidden state needs the .is-split class the script adds.",
+      "The Replay button is a real <button> with a visible focus ring."
+    ],
+    "gaps": [
+      "Links inside a split text end up in the aria-hidden copy; keep links outside revealed text or do not hide the copy.",
+      "Splitting by letters turns off kerning and ligatures between letters.",
+      "Text below the fold stays hidden until 30% of it is on screen; very tall blocks on short screens may need a lower THRESHOLD.",
+      "The source has no teardown; a single-page-app install must add one.",
+      "Syntax-checked with node --check and read through; not run in a browser by the author, so every mode above still needs to be seen once."
+    ]
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "slug": "topo-lines",
+  "title": "Topo Lines",
+  "kind": "background",
+  "category": "Backgrounds / line art",
+  "description": "Slow contour lines, like a topographic map, that turn and breathe behind your content. The rings are generated once as SVG paths and animated with two CSS keyframes, so there is no animation loop in JavaScript.",
+  "tags": [
+    "background",
+    "svg",
+    "css-animation",
+    "contour",
+    "topographic",
+    "line-art",
+    "hero",
+    "no-dependencies",
+    "no-build"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "A single SVG, about 90 lines of script that run once, and two CSS keyframes."
+  },
+  "free": true,
+  "source": {
+    "folder": "demos/topo-lines/",
+    "files": [
+      "index.html",
+      "topo-lines.js",
+      "topo-lines.css"
+    ],
+    "note": "Self-contained: no images, no fonts, no network requests. Syntax-checked with node --check and read through; not yet run in a browser by the author, so every mode below still needs to be seen once."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/topo-lines/TopoLines.<ext>",
+      "from": "index.html",
+      "role": "markup: root, empty `<svg>`, a `children` slot instead of the sample content; extension follows the detected stack"
+    },
+    {
+      "path": "components/{{brand}}/topo-lines/topo-lines.js",
+      "from": "topo-lines.js",
+      "role": "options, ring generator, pause when hidden"
+    },
+    {
+      "path": "components/{{brand}}/topo-lines/topo-lines.css",
+      "from": "topo-lines.css",
+      "role": "colors, ring styles, the two keyframes, reduced motion, sample content"
+    }
+  ],
+  "dependencies": [],
+  "media": [],
+  "props": [
+    {
+      "name": "COLORS",
+      "where": "topo-lines.js",
+      "type": "{ background, line, accent } hex",
+      "default": "#ddd2b4 / #1d231c / #b5532a",
+      "note": "Written to --topo-bg, --topo-line, --topo-accent on the root. The sample text uses the line color."
+    },
+    {
+      "name": "LINE_OPACITY",
+      "where": "topo-lines.js",
+      "type": "number 0 to 1",
+      "default": "0.34",
+      "note": "Regular rings only; accent rings are fixed at 0.8 in the CSS."
+    },
+    {
+      "name": "LINE_WIDTH",
+      "where": "topo-lines.js",
+      "type": "number (px in the 1600 x 1000 drawing space)",
+      "default": "1.1",
+      "note": "Accent rings are 1.5 times this."
+    },
+    {
+      "name": "ACCENT_EVERY",
+      "where": "topo-lines.js",
+      "type": "integer",
+      "default": "5",
+      "note": "0 turns accent rings off."
+    },
+    {
+      "name": "ROTATE_SECONDS",
+      "where": "topo-lines.js",
+      "type": "number (s)",
+      "default": "240",
+      "note": "One full turn."
+    },
+    {
+      "name": "BREATHE_SECONDS",
+      "where": "topo-lines.js",
+      "type": "number (s)",
+      "default": "16",
+      "note": "Out and back. The CSS variable --topo-breathe holds half of it."
+    },
+    {
+      "name": "BREATHE_SCALE",
+      "where": "topo-lines.js",
+      "type": "number",
+      "default": "1.06"
+    },
+    {
+      "name": "WOBBLE",
+      "where": "topo-lines.js",
+      "type": "number",
+      "default": "0.16",
+      "note": "0 gives circles. Coupled with DRIFT and the ring gap: high values can make neighbouring rings cross."
+    },
+    {
+      "name": "DRIFT",
+      "where": "topo-lines.js",
+      "type": "number (radians per ring)",
+      "default": "0.07"
+    },
+    {
+      "name": "SEED",
+      "where": "topo-lines.js",
+      "type": "integer",
+      "default": "7",
+      "note": "Fixed seed: the same terrain on every visit."
+    },
+    {
+      "name": "PEAKS",
+      "where": "topo-lines.js",
+      "type": "{ x, y, rings, gap, direction }[]",
+      "default": "[{1090, 440, 28, 44, 1}, {250, 930, 7, 34, -1}]",
+      "note": "Coordinates in the SVG viewBox (0 0 1600 1000). Later peaks are drawn on top and hide the lines under them."
+    },
+    {
+      "name": "Sample content",
+      "where": "index.html, .topo__content and .topo__meta",
+      "type": "HTML",
+      "default": "eyebrow, h1, paragraph, two links, a map legend line",
+      "note": "Placeholder copy; replace."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the CSS sets animation: none on both animated groups. The rings are still generated and stay as a still drawing.",
+    "pausing": "While document.hidden is true or the root is outside the viewport (IntersectionObserver), the root gets data-paused and both animations are set to animation-play-state: paused.",
+    "other": [
+      "The SVG is aria-hidden and focusable=\"false\"; it holds no text.",
+      "The background sits at z-index -1 inside an isolated stacking context, behind the content.",
+      "Sample links have a visible focus ring; the sample button is 48 px tall.",
+      "JavaScript runs once at load; there is no requestAnimationFrame loop."
+    ],
+    "gaps": [
+      "With JavaScript off only the flat background color shows; no lines are drawn.",
+      "The source has no teardown; a single-page-app install must add one.",
+      "Syntax-checked with node --check and read through; not yet run in a browser by the author, so every mode below still needs to be seen once."
+    ]
+  }
+}

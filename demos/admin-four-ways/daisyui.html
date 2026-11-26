@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orders · daisyUI variant</title>
+<script src="data.js"></script>
+<script>
+  // Color mode before first paint. daisyUI themes are selected with data-theme.
+  document.documentElement.setAttribute('data-theme', ADMIN.theme());
+</script>
+<!-- daisyUI 4.12.10, MIT. The full style sheet works without a Tailwind build. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" onerror="document.documentElement.classList.add('cdn-failed')">
+<style>
+  /* The CDN file has the components but no Tailwind layout utilities (flex, grid, spacing),
+     so the layout of this screen is written here. Colors come from daisyUI's variables. */
+  :root { --afw-side-w: 240px; --afw-table-max-h: 420px; --afw-gap: 16px; }
+  *, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; }
+  html, body { height: 100%; }
+  body { margin: 0; font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif; line-height: 1.5; background-color: var(--fallback-b2, oklch(var(--b2)/1)); }
+  h1, h2, h3, p, ul { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  a { color: inherit; text-decoration: none; }
+  button, input, select { font: inherit; }
+  table { border-collapse: collapse; }
+  :focus-visible { outline: 2px solid var(--fallback-p, oklch(var(--p)/1)); outline-offset: 2px; }
+
+  .afw-app { display: grid; grid-template: "top top" auto "side main" 1fr / var(--afw-side-w) minmax(0, 1fr); height: 100dvh; }
+  .afw-top { grid-area: top; gap: 8px; border-bottom: 1px solid var(--fallback-b3, oklch(var(--b3)/1)); }
+  .afw-brand { padding: 0 8px; font-size: 1.125rem; font-weight: 700; }
+  .afw-grow { flex: 1; }
+  .afw-avatar { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 999px; font-weight: 600; }
+  .afw-user { margin-right: 8px; }
+  .afw-menu { display: none; }
+  .afw-side { grid-area: side; overflow-y: auto; border-right: 1px solid var(--fallback-b3, oklch(var(--b3)/1)); }
+  .afw-side .menu { width: 100%; }
+  .afw-main { grid-area: main; overflow-y: auto; padding: 24px; }
+  .afw-head { display: flex; align-items: center; justify-content: space-between; gap: var(--afw-gap); margin-bottom: var(--afw-gap); }
+  .afw-head h1 { font-size: 1.5rem; font-weight: 700; }
+  .afw-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--afw-gap); margin-bottom: var(--afw-gap); }
+  .afw-kpis .stats { display: grid; box-shadow: 0 1px 2px rgba(0, 0, 0, .08); }
+  .afw-kpis .stat-value { font-size: 1.75rem; line-height: 2.25rem; }
+  .afw-kpis .stat-desc { white-space: normal; }
+  .afw-scroll { max-height: var(--afw-table-max-h); overflow: auto; }
+  .afw-num { text-align: right; font-variant-numeric: tabular-nums; }
+  .afw-status { margin-top: 8px; font-size: .875rem; opacity: .8; }
+  .afw-field { margin-bottom: 8px; }
+  .afw-field .input, .afw-field .select { width: 100%; }
+  .afw-err { min-height: 1.25rem; padding: 2px 4px 0; font-size: .875rem; }
+  .afw-modal-title { margin-bottom: 12px; font-size: 1.125rem; font-weight: 700; }
+  /* daisyUI keeps a closed .modal in the layout (invisible); remove it so its fields cannot take focus. */
+  dialog.modal:not([open]) { display: none; }
+  .afw-cdn-note { display: none; margin: 16px; padding: 12px; border: 2px solid; }
+  .cdn-failed .afw-cdn-note { display: block; }
+
+  @media (max-width: 1100px) { .afw-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 860px) {
+    .afw-app { grid-template: "top" auto "side" auto "main" 1fr / minmax(0, 1fr); }
+    .afw-menu { display: inline-flex; }
+    .afw-user { display: none; }
+    .afw-side { display: none; max-height: 50dvh; border-right: 0; border-bottom: 1px solid var(--fallback-b3, oklch(var(--b3)/1)); }
+    .afw-side.is-open { display: block; }
+    .afw-main { padding: 16px; }
+  }
+  @media (max-width: 480px) { .afw-kpis { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<p class="afw-cdn-note" role="alert">The daisyUI style sheet did not load from the CDN, so this variant is shown without its styles.</p>
+<div class="afw-app">
+  <header class="navbar bg-base-100 afw-top">
+    <button type="button" class="btn btn-ghost btn-square afw-menu" id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="side">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+    </button>
+    <a class="afw-brand" href="#" id="brand"></a>
+    <div class="afw-grow"></div>
+    <span class="afw-user" id="user"></span>
+    <span class="afw-avatar bg-neutral text-neutral-content" id="avatar" aria-hidden="true"></span>
+  </header>
+
+  <nav class="afw-side bg-base-100" id="side" aria-label="Main">
+    <ul class="menu" id="nav"></ul>
+  </nav>
+
+  <main class="afw-main">
+    <div class="afw-head">
+      <h1>Orders</h1>
+      <button type="button" class="btn btn-primary" id="new-order">New order</button>
+    </div>
+    <div class="afw-kpis" id="kpis"></div>
+    <section class="card bg-base-100" aria-labelledby="orders-title">
+      <div class="card-body">
+        <h2 class="card-title" id="orders-title">Recent orders</h2>
+        <div class="afw-scroll" tabindex="0" role="region" aria-labelledby="orders-title">
+          <table class="table table-pin-rows">
+            <thead>
+              <tr>
+                <th scope="col">Order</th>
+                <th scope="col">Customer</th>
+                <th scope="col">Date</th>
+                <th scope="col" class="afw-num">Amount</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="afw-status" id="status" role="status">The table lists every order of this demo.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog class="modal" id="order-modal" aria-labelledby="order-modal-title">
+  <div class="modal-box">
+    <h2 class="afw-modal-title" id="order-modal-title">New order</h2>
+    <form id="order-form" novalidate>
+      <div class="form-control afw-field">
+        <label class="label" for="customer"><span class="label-text">Customer</span></label>
+        <input type="text" class="input input-bordered" id="customer" name="customer" autocomplete="off" maxlength="60" aria-required="true" aria-describedby="customer-error">
+        <p class="afw-err text-error" id="customer-error"></p>
+      </div>
+      <div class="form-control afw-field">
+        <label class="label" for="amount"><span class="label-text">Amount (USD)</span></label>
+        <input type="number" class="input input-bordered" id="amount" name="amount" min="0.01" step="0.01" inputmode="decimal" aria-required="true" aria-describedby="amount-error">
+        <p class="afw-err text-error" id="amount-error"></p>
+      </div>
+      <div class="form-control afw-field">
+        <label class="label" for="order-status"><span class="label-text">Status</span></label>
+        <select class="select select-bordered" id="order-status" name="status"></select>
+      </div>
+      <div class="modal-action">
+        <button type="button" class="btn" id="order-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Create order</button>
+      </div>
+    </form>
+  </div>
+  <form method="dialog" class="modal-backdrop"><button tabindex="-1">Close</button></form>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+  var D = ADMIN.data, el = ADMIN.el;
+  var BADGE = { Paid: 'badge-success', Pending: 'badge-warning', Shipped: 'badge-info', Cancelled: 'badge-error' };
+  var $ = function (id) { return document.getElementById(id); };
+
+  ADMIN.inertLinks();
+  $('brand').textContent = D.brand;
+  $('avatar').textContent = D.user.initials;
+  $('user').textContent = D.user.name;
+
+  D.nav.forEach(function (item) {
+    $('nav').appendChild(el('li', {}, [
+      el('a', { href: '#', class: item.current ? 'active' : null, 'aria-current': item.current ? 'page' : null, text: item.label })
+    ]));
+  });
+  D.statuses.forEach(function (s) { $('order-status').appendChild(el('option', { value: s, text: s })); });
+
+  function render() {
+    $('kpis').replaceChildren.apply($('kpis'), ADMIN.kpis().map(function (k) {
+      return el('div', { class: 'stats' }, [
+        el('div', { class: 'stat' }, [
+          el('div', { class: 'stat-title', text: k.label }),
+          el('div', { class: 'stat-value', text: k.value }),
+          el('div', { class: 'stat-desc', text: k.note })
+        ])
+      ]);
+    }));
+    $('rows').replaceChildren.apply($('rows'), D.orders.map(function (o) {
+      return el('tr', {}, [
+        el('td', { text: o.id }),
+        el('td', { text: o.customer }),
+        el('td', { text: ADMIN.date(o.date) }),
+        el('td', { class: 'afw-num', text: ADMIN.money(o.amount) }),
+        el('td', {}, [el('span', { class: 'badge ' + BADGE[o.status], text: o.status })])
+      ]);
+    }));
+  }
+
+  function setError(id, message) {
+    var input = $(id);
+    input.classList.toggle('input-error', !!message);
+    input.setAttribute('aria-invalid', message ? 'true' : 'false');
+    $(id + '-error').textContent = message || '';
+  }
+
+  // Navigation on small screens: the menu button shows and hides the list.
+  $('menu').addEventListener('click', function () {
+    var open = $('side').classList.toggle('is-open');
+    $('menu').setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  // Native <dialog>: showModal() traps focus, Escape closes it and focus returns to the opener.
+  var modal = $('order-modal'), form = $('order-form'), opener = null;
+  $('new-order').addEventListener('click', function () {
+    opener = document.activeElement;
+    modal.showModal();
+    $('customer').focus({ preventScroll: true });
+  });
+  $('order-cancel').addEventListener('click', function () { modal.close(); });
+  modal.addEventListener('close', function () {
+    form.reset();
+    setError('customer', ''); setError('amount', '');
+    if (opener) opener.focus({ preventScroll: true });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var result = ADMIN.addOrder({ customer: $('customer').value, amount: $('amount').value, status: $('order-status').value });
+    var errors = result.errors || {};
+    setError('customer', errors.customer);
+    setError('amount', errors.amount);
+    if (result.errors) {
+      $(errors.customer ? 'customer' : 'amount').focus({ preventScroll: true });
+      return;
+    }
+    render();
+    modal.close();
+    $('status').textContent = 'Order ' + result.order.id + ' for ' + result.order.customer + ' was created.';
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

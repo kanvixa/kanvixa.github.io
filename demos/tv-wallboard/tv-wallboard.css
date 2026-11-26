@@ -1,0 +1,198 @@
+/* TV Wallboard — earthy palette inverted for a television. Every color and measure is a variable below. */
+:root {
+  --ink: #1d231c;         /* background */
+  --card: #262d24;        /* cards, controls, bar tracks */
+  --line: #3a4336;        /* borders, grid lines */
+  --sand: #ddd2b4;        /* text */
+  --sage: #a9b592;        /* headings, bars, chart line */
+  --on-rust: #fffaf0;     /* icon on a rust button */
+  --rust: #b5532a;        /* accents: leader bar, alert border, chart dot (graphics only, 3.2:1 on ink) */
+
+  --pad: clamp(16px, 3vw, 56px);
+  --foot-h: clamp(48px, 7vh, 80px);
+  --radius: clamp(8px, 1vw, 18px);
+  --touch: 48px;                                  /* control buttons */
+  --slide-ms: .6s;                                /* slide transition */
+
+  /* Type scale for reading from a distance. */
+  --fs-hero: clamp(4.5rem, min(21vw, 32vh), 26rem);
+  --fs-h2: clamp(1.4rem, 3.2vw, 4rem);
+  --fs-body: clamp(1.05rem, 2vw, 2.5rem);
+  --fs-small: clamp(.9rem, 1.4vw, 1.8rem);
+  --font: "Mona Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body { font: var(--fs-body)/1.3 var(--font); color: var(--sand); background: var(--ink); overflow: hidden; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--sand); outline-offset: 3px; }
+
+.tw-sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---------- frame ---------- */
+.tw-board {
+  position: relative; display: flex; flex-direction: column;
+  height: 100vh; height: 100dvh; overflow: hidden; cursor: none;
+}
+.tw-board.is-awake { cursor: auto; }
+
+.tw-top {
+  flex: none; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 8px 24px; padding: calc(var(--pad) * .6) var(--pad);
+  font-size: var(--fs-small);
+}
+h1 { font-size: inherit; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--sage); }
+.tw-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; }
+.tw-stamp { font-variant-numeric: tabular-nums; }
+.tw-alert { padding: .25em .8em; border: 2px solid var(--rust); border-radius: 999px; font-weight: 600; }
+.tw-alert::before {
+  content: ""; display: inline-block; width: .6em; height: .6em; margin-right: .5em;
+  border-radius: 50%; background: var(--rust);
+}
+.tw-alert:empty { display: none; }
+
+/* ---------- slides ---------- */
+.tw-stage { flex: 1; min-height: 0; position: relative; }
+.tw-slide {
+  position: absolute; inset: 0; display: flex; flex-direction: column; gap: calc(var(--pad) * .5);
+  padding: 0 var(--pad);
+  opacity: 0; visibility: hidden; transform: translateX(3%);
+  transition: opacity var(--slide-ms) ease, transform var(--slide-ms) ease, visibility 0s linear var(--slide-ms);
+}
+.tw-slide.is-active { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.tw-slide h2 { flex: none; font-size: var(--fs-h2); line-height: 1.1; font-weight: 600; color: var(--sage); }
+/* Whatever does not fit scrolls inside the slide, never the page. */
+.tw-slide-body { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; }
+.tw-slide-body > * { margin-block: auto; }
+
+/* Slide 1: big number */
+.tw-kpi { display: flex; flex-direction: column; gap: calc(var(--pad) * .6); }
+.tw-kpi-value { font-size: var(--fs-hero); line-height: .9; padding-bottom: .12em; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.tw-kpi-unit { font-size: var(--fs-h2); font-weight: 500; letter-spacing: 0; color: var(--sage); }
+.tw-meter { height: clamp(12px, 2.2vh, 28px); background: var(--card); border-radius: 999px; overflow: hidden; }
+.tw-meter-fill { height: 100%; background: var(--sage); border-radius: inherit; }
+.tw-kpi-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 32px; }
+.tw-delta { font-weight: 600; }
+.tw-delta span { color: var(--sage); }
+.tw-delta.is-down span { color: var(--rust); }
+
+/* Slide 2: ranking */
+.tw-rank { display: flex; flex-direction: column; gap: clamp(10px, 2.4vh, 32px); }
+.tw-rank li {
+  display: grid; align-items: center; gap: 4px clamp(12px, 2vw, 40px);
+  grid-template-columns: 1.4em minmax(0, 1fr) minmax(0, 2fr) minmax(3ch, auto);
+}
+.tw-rank-pos { color: var(--sage); font-weight: 700; font-variant-numeric: tabular-nums; }
+.tw-rank-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tw-rank-bar { height: clamp(14px, 3.4vh, 44px); background: var(--card); border-radius: 6px; overflow: hidden; }
+.tw-rank-bar span { display: block; height: 100%; background: var(--sage); border-radius: inherit; }
+.tw-rank li:first-child .tw-rank-bar span { background: var(--rust); }
+.tw-rank-val { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Slide 3: line chart */
+.tw-line { display: flex; flex-direction: column; gap: calc(var(--pad) * .5); flex: 1 0 auto; margin-block: 0; }
+.tw-line-now b { font-size: 1.6em; font-variant-numeric: tabular-nums; }
+.tw-chart {
+  flex: 1; min-height: 140px;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto;
+  gap: .6em .8em; padding: .6em 1.6em .2em 0;
+  font-size: var(--fs-small); color: var(--sage); font-variant-numeric: tabular-nums;
+}
+.tw-chart-y { display: flex; flex-direction: column; justify-content: space-between; }
+.tw-chart-y span { height: 0; display: flex; align-items: center; justify-content: flex-end; }
+.tw-chart-plot { position: relative; }
+.tw-chart-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.tw-chart-grid { fill: none; stroke: var(--line); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.tw-chart-area { fill: var(--sage); opacity: .14; }
+.tw-chart-path {
+  fill: none; stroke: var(--sage); stroke-width: clamp(3px, .45vw, 7px);
+  stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke;
+}
+.tw-chart-dot {
+  position: absolute; width: clamp(12px, 1.5vw, 26px); aspect-ratio: 1; border-radius: 50%;
+  background: var(--rust); border: 3px solid var(--sand); transform: translate(-50%, -50%);
+}
+.tw-chart-x { grid-column: 2; display: flex; justify-content: space-between; }
+.tw-chart-x span { width: 0; display: flex; justify-content: center; white-space: nowrap; }
+
+/* Slide 4: announcements */
+.tw-notices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: calc(var(--pad) * .5); }
+.tw-notice {
+  display: flex; flex-direction: column; gap: .5em;
+  padding: calc(var(--pad) * .6); background: var(--card);
+  border-left: clamp(5px, .6vw, 10px) solid var(--sage); border-radius: var(--radius);
+}
+.tw-notice.is-alert { border-left-color: var(--rust); }
+.tw-tag { font-size: var(--fs-small); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--sage); }
+.tw-notice h3 { font-size: 1.15em; line-height: 1.2; font-weight: 700; }
+.tw-notice p:last-child { font-size: .85em; }
+
+/* Slide 5: clock and events */
+.tw-clock { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--pad); }
+.tw-clock-time { font-size: var(--fs-hero); line-height: .9; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.tw-clock-date { margin-top: .6em; color: var(--sage); }
+.tw-events h3 { margin-bottom: .6em; font-size: var(--fs-small); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--sage); }
+.tw-events li {
+  display: grid; grid-template-columns: 5ch minmax(0, 1fr); gap: 0 1em;
+  padding: .5em 0; border-top: 1px solid var(--line);
+}
+.tw-ev-time { font-weight: 700; font-variant-numeric: tabular-nums; }
+.tw-ev-title { font-weight: 600; }
+.tw-ev-place { grid-column: 2; font-size: .8em; color: var(--sage); }
+
+/* ---------- footer: progress and position ---------- */
+.tw-foot {
+  flex: none; height: var(--foot-h); display: flex; align-items: center; gap: clamp(12px, 2vw, 32px);
+  padding: 0 var(--pad); font-size: var(--fs-small); font-variant-numeric: tabular-nums;
+}
+.tw-progress { flex: 1; height: clamp(4px, .7vh, 8px); background: var(--card); border-radius: 999px; overflow: hidden; }
+.tw-progress-fill { height: 100%; background: var(--sage); transform: scaleX(0); transform-origin: left center; }
+.tw-state { font-weight: 600; color: var(--sage); }
+.tw-index { font-weight: 600; white-space: nowrap; }
+
+/* ---------- controls ---------- */
+.tw-controls {
+  position: absolute; left: 50%; bottom: calc(var(--foot-h) + 8px); transform: translateX(-50%);
+  display: flex; gap: 8px; padding: 8px; max-width: calc(100% - 32px);
+  background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .4);
+  opacity: 0; pointer-events: none; transition: opacity .25s ease;
+}
+.tw-board.is-awake .tw-controls { opacity: 1; pointer-events: auto; }
+.tw-controls button {
+  width: var(--touch); height: var(--touch); flex: none; display: grid; place-items: center;
+  background: none; border: 0; border-radius: 50%; cursor: pointer;
+}
+.tw-controls button:hover { background: var(--line); }
+.tw-controls svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tw-controls .tw-test { color: var(--sage); }
+.tw-controls .tw-test[aria-pressed="true"] { background: var(--rust); color: var(--on-rust); }
+.tw-note {
+  position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%);
+  width: max-content; max-width: calc(100vw - 32px); padding: 8px 14px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  font-size: 15px; line-height: 1.35; text-align: center;
+}
+.tw-note:empty { display: none; }
+
+/* ---------- narrow screens ---------- */
+@media (max-width: 720px) {
+  .tw-rank li { grid-template-columns: 1.4em minmax(0, 1fr) auto; }
+  .tw-rank-bar { grid-column: 1 / -1; grid-row: 2; }
+  .tw-clock { grid-template-columns: minmax(0, 1fr); }
+  .tw-chart-x span:nth-child(even) { display: none; }
+}
+
+/* Reduced motion: slides cut instead of sliding and the progress bar does not run. */
+@media (prefers-reduced-motion: reduce) {
+  .tw-slide { transition: none; transform: none; }
+  .tw-controls { transition: none; }
+  .tw-progress-fill { transform: none !important; opacity: .35; }
+}

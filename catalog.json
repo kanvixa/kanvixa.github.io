@@ -1,0 +1,1611 @@
+[
+ {
+  "slug": "admin-four-ways",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Admin Panel, Four Ways",
+  "kind": "system",
+  "tier": "XL",
+  "blurb": "The same administrative screen (header, side navigation, four KPIs, an orders table with status and a New order dialog) built four times with the idiomatic markup of four open-source component libraries: IBM Carbon, daisyUI, Tabler and Shoelace.",
+  "tags": [
+   "admin",
+   "dashboard",
+   "orders",
+   "kpi"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "ai-assistant-chat",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "AI Assistant Chat with Conversation History",
+  "kind": "system",
+  "tier": "M",
+  "blurb": "A two-column assistant screen: conversation history on the left, which becomes a drawer on phones, and the conversation on the right with message bubbles, an AI badge, suggested questions and a growing text field.",
+  "tags": [
+   "chat",
+   "ai-assistant",
+   "conversation-history",
+   "typing-effect"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "app-shell",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "SaaS App Shell with Sign-In",
+  "kind": "system",
+  "tier": "M",
+  "blurb": "A complete application frame: grouped sidebar with an active item, top bar with search and avatar, and a content area with summary cards and a table that scrolls inside its own panel.",
+  "tags": [
+   "app-shell",
+   "sidebar",
+   "drawer",
+   "navigation"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "asset-tag-portfolio",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Asset Tag Portfolio",
+  "kind": "page",
+  "tier": "XL",
+  "blurb": "A complete personal portfolio page styled as an equipment inventory: the name prints on yellow label-maker tape, every project is a brushed-aluminium asset tag with a generated barcode, and a red scanner laser reads the tags one by one.",
+  "tags": [
+   "page",
+   "portfolio",
+   "personal-site",
+   "resume"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "aurora-shader",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Aurora Shader",
+  "kind": "background",
+  "tier": "M",
+  "blurb": "Fluid curtains of light that drift across a dark sky, rendered by one fragment shader in plain WebGL with no library.",
+  "tags": [
+   "background",
+   "webgl",
+   "shader",
+   "glsl"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "backend-timeline",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Backend Timeline",
+  "kind": "component",
+  "tier": "M",
+  "blurb": "An animated timeline that shows what the server did for one action, request by request: each step enters in order with its method, route, duration and status, and opens to show a short request and response.",
+  "tags": [
+   "timeline",
+   "api",
+   "requests",
+   "waterfall"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "barcode-128",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Code 128 Barcode Generator",
+  "kind": "component",
+  "tier": "S",
+  "free": true,
+  "blurb": "A Code 128 (set B) barcode generator written from scratch that returns a standalone SVG with the correct check symbol and quiet zones.",
+  "tags": [
+   "barcode",
+   "code-128",
+   "svg",
+   "generator"
+  ],
+  "prompts": true,
+  "sources": [
+   "demos/barcode-128/barcode-128.js",
+   "demos/barcode-128/index.html"
+  ]
+ },
+ {
+  "slug": "business-hub",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Relay Hub: Twenty Business Systems in One Shell",
+  "kind": "system",
+  "tier": "XL",
+  "blurb": "A complete internal business portal in plain JavaScript: sign-in with four demo profiles, a dashboard, administration screens, a guided tour, search, three themes plus high contrast, and Portuguese/English switching.",
+  "tags": [
+   "portal",
+   "hub",
+   "app-shell",
+   "dashboard"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "button-gradient-border",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Gradient Border Button",
+  "kind": "component",
+  "tier": "S",
+  "blurb": "A button with a conic-gradient border that rotates around its edge and a blurred halo of the same colors pulsing behind it.",
+  "tags": [
+   "button",
+   "gradient",
+   "border",
+   "conic-gradient"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "button-liquid-fill",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Liquid Fill Button",
+  "kind": "component",
+  "tier": "S",
+  "blurb": "A button that fills with color behind a moving wave on hover, keyboard focus and press, with the label switching to a contrast color exactly where the liquid covers it.",
+  "tags": [
+   "button",
+   "hover",
+   "liquid",
+   "wave"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "button-loading-morph",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Loading Morph Button",
+  "kind": "component",
+  "tier": "S",
+  "free": true,
+  "blurb": "A button that folds into a circular progress ring while a task runs, then turns into a check or a cross and opens back into the button.",
+  "tags": [
+   "button",
+   "loading",
+   "progress",
+   "async"
+  ],
+  "prompts": true,
+  "sources": [
+   "demos/button-loading-morph/button-loading-morph.js",
+   "demos/button-loading-morph/index.html"
+  ]
+ },
+ {
+  "slug": "button-magnetic",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Magnetic Button",
+  "kind": "component",
+  "tier": "S",
+  "free": true,
+  "blurb": "A button that leans toward the pointer when it comes close and springs back when it leaves, with the label travelling a little further than the button.",
+  "tags": [
+   "button",
+   "magnetic",
+   "pointer",
+   "spring"
+  ],
+  "prompts": true,
+  "sources": [
+   "demos/button-magnetic/button-magnetic.js",
+   "demos/button-magnetic/index.html"
+  ]
+ },
+ {
+  "slug": "button-press-3d",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "3D Press Button",
+  "kind": "component",
+  "tier": "S",
+  "blurb": "A chunky key with an outline, a visible side and a hard floor shadow whose face travels down when it is clicked, tapped or pressed with Space or Enter, and springs back on release.",
+  "tags": [
+   "button",
+   "3d",
+   "press",
+   "keycap"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "button-spark-burst",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Spark Burst Button",
+  "kind": "component",
+  "tier": "S",
+  "blurb": "A button that throws sparks, confetti or both from the exact point of the click, drawn on one shared full-viewport canvas that never blocks input.",
+  "tags": [
+   "button",
+   "confetti",
+   "sparks",
+   "particles"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "card-flip-reveal",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Flip Reveal Card",
+  "kind": "component",
+  "tier": "S",
+  "blurb": "A card that turns over in 3D to show a second side, by a click anywhere on it, by a button on each side, or with Escape to turn back.",
+  "tags": [
+   "card",
+   "flip",
+   "3d",
+   "reveal"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "card-glass-profile",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Glass Profile Card",
+  "kind": "component",
+  "tier": "S",
+  "free": true,
+  "blurb": "A profile card of frosted glass, a blurred and tinted translucent panel, floating over large color blobs that drift slowly behind it.",
+  "tags": [
+   "card",
+   "glass",
+   "glassmorphism",
+   "backdrop-filter"
+  ],
+  "prompts": true,
+  "sources": [
+   "demos/card-glass-profile/card-glass-profile.js",
+   "demos/card-glass-profile/index.html"
+  ]
+ },
+ {
+  "slug": "card-holographic",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Holographic Card",
+  "kind": "component",
+  "tier": "S",
+  "blurb": "A collectible-style card with a rainbow foil and a glare that follow the pointer while the card tilts in 3D toward the light.",
+  "tags": [
+   "card",
+   "holographic",
+   "foil",
+   "tilt"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "card-spotlight-grid",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Spotlight Card Grid",
+  "kind": "component",
+  "tier": "S",
+  "blurb": "A grid of cards lit by a single spotlight that follows the pointer across the whole grid, so the borders of every nearby card catch the light, each in its own accent color.",
+  "tags": [
+   "card",
+   "grid",
+   "spotlight",
+   "border-glow"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "card-stack-swipe",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Swipe Card Stack",
+  "kind": "component",
+  "tier": "M",
+  "blurb": "A stack of cards where the top one is dragged right to keep or left to skip, with mouse, pen, touch, the arrow keys or two buttons, while the rest of the stack moves up.",
+  "tags": [
+   "card",
+   "stack",
+   "swipe",
+   "drag"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "card-tilt-parallax",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Tilt Parallax Card",
+  "kind": "component",
+  "tier": "S",
+  "blurb": "A card built from stacked layers that tilts in 3D toward the pointer while each layer slides by its own depth, so scenery, badge and title separate into planes.",
+  "tags": [
+   "card",
+   "tilt",
+   "parallax",
+   "layers"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "chaptered-product-page",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Chaptered Product Page",
+  "kind": "page",
+  "tier": "XL",
+  "blurb": "A complete product launch page where one 3D product crosses five numbered chapters and the scroll works as the camera, ending in a chapter where the visitor turns the product by drag.",
+  "tags": [
+   "three.js",
+   "3d",
+   "page",
+   "product-launch"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "command-palette",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Command Palette",
+  "kind": "component",
+  "tier": "M",
+  "blurb": "A command palette that opens with Ctrl+K, Cmd+K or a button, filters grouped commands as the user types and runs the selected one with Enter.",
+  "tags": [
+   "command-palette",
+   "cmdk",
+   "search",
+   "dialog"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "conversion-funnels",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Animated Conversion Funnels in Three Layouts",
+  "kind": "system",
+  "tier": "M",
+  "blurb": "One analytics screen with three animated views of the same funnel, switched by tabs: a classic funnel of SVG trapezoids, horizontal step bars with the rate between stages, and flow bands that show how many users left at each stage.",
+  "tags": [
+   "funnel",
+   "conversion",
+   "analytics",
+   "chart"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "cursor-blend-ring",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Cursor Blend Ring",
+  "kind": "animation",
+  "tier": "S",
+  "free": true,
+  "blurb": "A ring follows the pointer with a short delay, grows into a filled disc over links and buttons, and inverts the colors underneath it with mix-blend-mode.",
+  "tags": [
+   "cursor",
+   "pointer",
+   "follower",
+   "mix-blend-mode"
+  ],
+  "prompts": true,
+  "sources": [
+   "demos/cursor-blend-ring/cursor-blend-ring.css",
+   "demos/cursor-blend-ring/cursor-blend-ring.js",
+   "demos/cursor-blend-ring/index.html"
+  ]
+ },
+ {
+  "slug": "cursor-spotlight-reveal",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Cursor Spotlight Reveal",
+  "kind": "animation",
+  "tier": "S",
+  "blurb": "The section is shown grey and dimmed, and its real colors appear only inside a soft circle that follows the pointer.",
+  "tags": [
+   "cursor",
+   "pointer",
+   "spotlight",
+   "reveal"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "cursor-trail-ribbon",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Cursor Trail Ribbon",
+  "kind": "animation",
+  "tier": "S",
+  "blurb": "A colored ribbon drawn on a canvas follows the pointer and tapers into a soft tail that blends through a list of colors.",
+  "tags": [
+   "cursor",
+   "pointer",
+   "trail",
+   "ribbon"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "dashboard-viewer",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Dashboard Viewer",
+  "kind": "system",
+  "tier": "L",
+  "blurb": "A dashboard screen that draws only what a configuration object describes: a 12-column grid of KPI, line, bar, stacked bar, donut and table blocks, with two example dashboards (Sales and Support) behind a selector.",
+  "tags": [
+   "dashboard",
+   "analytics",
+   "chart",
+   "svg"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "data-globe",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Data Globe",
+  "kind": "3d",
+  "tier": "L",
+  "blurb": "A globe made of evenly spread dots with pulsing markers and arcs that travel between them.",
+  "tags": [
+   "three.js",
+   "3d",
+   "globe",
+   "data-visualization"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "dot-wave",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Dot Wave",
+  "kind": "background",
+  "tier": "M",
+  "blurb": "A grid of dots that rolls like a slow wave and reacts to the visitor: the pointer pushes the dots apart and lights them up, and a press or tap sends out a ripple.",
+  "tags": [
+   "background",
+   "canvas-2d",
+   "dots",
+   "grid"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "earth-gradient",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Earth Gradient",
+  "kind": "background",
+  "tier": "S",
+  "blurb": "A warm sage-to-sand gradient with three color fields that drift slowly and a fine film grain on top.",
+  "tags": [
+   "background",
+   "gradient",
+   "grain",
+   "noise"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "extruded-word",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Extruded Word",
+  "kind": "3d",
+  "tier": "M",
+  "blurb": "One giant word extruded in 3D stands behind an HTML headline, lit softly and casting a real shadow on the page background.",
+  "tags": [
+   "three.js",
+   "3d",
+   "typography",
+   "extruded-text"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "faq-accordion-search",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "FAQ Accordion with Search",
+  "kind": "section",
+  "tier": "M",
+  "blurb": "An FAQ built on native details elements, with a search field that filters the questions and highlights the typed term in questions and answers.",
+  "tags": [
+   "faq",
+   "accordion",
+   "details",
+   "search"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "footer-mega-reveal",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Mega Footer with Brand Reveal",
+  "kind": "section",
+  "tier": "M",
+  "blurb": "A large footer with a newsletter field that validates inline and sends nothing, four columns of links, and a giant brand name whose letters rise one by one when the visitor reaches the end of the page.",
+  "tags": [
+   "footer",
+   "mega-footer",
+   "newsletter",
+   "form-validation"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "guided-tour-kit",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Guided Tour Kit with Searchable Help",
+  "kind": "system",
+  "tier": "L",
+  "blurb": "A product tour that dims the screen, cuts a spotlight around each target marked with data-tour, and places a balloon with an arrow, a step counter and Next, Back and Skip controls.",
+  "tags": [
+   "tour",
+   "onboarding",
+   "spotlight",
+   "coach-marks"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "hero-gradient-mesh",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Hero Gradient Mesh",
+  "kind": "section",
+  "tier": "M",
+  "blurb": "A full hero whose background is a living gradient mesh: color points that wander over a warped plane and blend by distance, drawn by one fragment shader in plain WebGL with no library.",
+  "tags": [
+   "hero",
+   "section",
+   "webgl",
+   "shader"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "hero-image-tube",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Hero Image Tube",
+  "kind": "section",
+  "tier": "M",
+  "blurb": "A hero where fourteen panels, painted on 2D canvases, sit on a CSS 3D cylinder that turns on its own, with the page scroll and with the pointer.",
+  "tags": [
+   "hero",
+   "section",
+   "css-3d",
+   "cylinder"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "hero-kinetic-type",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Hero Kinetic Type",
+  "kind": "section",
+  "tier": "M",
+  "blurb": "A hero built around a kinetic headline: three rows of condensed type, each inside a color block.",
+  "tags": [
+   "hero",
+   "section",
+   "kinetic-typography",
+   "headline"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "hero-split-marquee",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Hero Split Marquee",
+  "kind": "section",
+  "tier": "M",
+  "blurb": "A two-tone hero split into an upper and a lower half, each crossed by a band of giant condensed text running in the opposite direction of the other.",
+  "tags": [
+   "hero",
+   "section",
+   "marquee",
+   "split"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "hub-ai-service-results",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "AI Customer Service Results",
+  "kind": "system",
+  "tier": "M",
+  "blurb": "A results dashboard that measures what each outbound messaging campaign returns, month by month: messages sent, replies, quotes, orders and revenue.",
+  "tags": [
+   "ai",
+   "customer-service",
+   "campaign-results",
+   "funnel"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "hub-available-to-sell",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Available-to-Sell Stock",
+  "kind": "system",
+  "tier": "M",
+  "blurb": "A stock-versus-orders view that crosses stock, the open order book and expected receipts and shows, order by order, what can be met on time, what is partly met and what can be invoiced today.",
+  "tags": [
+   "inventory",
+   "sales",
+   "order-promising",
+   "available-to-promise"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "hub-budget-control",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Budget Control",
+  "kind": "system",
+  "tier": "M",
+  "blurb": "A budget-versus-actual screen that shows, account by account, how much was planned, how much is committed in purchase orders and how much has been spent, so a manager knows what still fits before buying.",
+  "tags": [
+   "budget",
+   "budget-vs-actual",
+   "purchase-orders",
+   "invoices"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "hub-budget-planning",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Annual Budget Planning Grid",
+  "kind": "system",
+  "tier": "L",
+  "blurb": "An annual budget grid where each manager fills accounts month by month with last year's actuals beside them, then submits for approval.",
+  "tags": [
+   "budget",
+   "finance",
+   "planning",
+   "editable-grid"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "hub-climate-surveys",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Employee Climate Surveys",
+  "kind": "system",
+  "tier": "M",
+  "blurb": "A survey management list for HR and other departments: per-sector indicators, status filters, the invitation link and the life-cycle actions of each survey.",
+  "tags": [
+   "surveys",
+   "hr",
+   "people",
+   "enps"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "hub-coil-inventory",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Photo-Based Coil Inventory",
+  "kind": "system",
+  "tier": "L",
+  "blurb": "A shop-floor inventory screen where a phone app measures the wire on each coil from a photo and the readings land in the hub with weight, length, who measured and the picture.",
+  "tags": [
+   "inventory",
+   "warehouse",
+   "manufacturing",
+   "mobile-app"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "hub-crm-funnel-queue",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "CRM Funnel Queue",
+  "kind": "system",
+  "tier": "M",
+  "blurb": "A work queue that takes every customer reached by a messaging campaign and turns the contact into one opportunity in the right sales rep's funnel, with no duplicates.",
+  "tags": [
+   "crm",
+   "sales-funnel",
+   "queue",
+   "bulk-actions"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "hub-customer-reactivation",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Customer Reactivation Campaigns",
+  "kind": "system",
+  "tier": "M",
+  "blurb": "A campaign dashboard for winning back customers who stopped buying: who is eligible, how many messages went out today, and whether the messaging platform is healthy.",
+  "tags": [
+   "win-back",
+   "customer-reactivation",
+   "campaign",
+   "messaging"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "hub-customer-snapshot",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Customer Snapshot Board",
+  "kind": "system",
+  "tier": "L",
+  "blurb": "A pre-call customer summary: the salesperson types a tax ID and gets a board with an opportunity score, recent invoices, finances, top products, insights, the next action and a call script.",
+  "tags": [
+   "crm",
+   "sales",
+   "customer-360",
+   "score"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "hub-debit-notes",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Advance-Payment Debit Notes",
+  "kind": "system",
+  "tier": "M",
+  "blurb": "An issuing screen for debit notes on prepaid orders: pick an order, see the validations and the advance split across the items to the cent, then simulate or issue.",
+  "tags": [
+   "debit-note",
+   "finance",
+   "invoicing",
+   "advance-payment"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "hub-fleet-control",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Fleet Control",
+  "kind": "system",
+  "tier": "L",
+  "blurb": "A shared-vehicle booking screen where staff request a car, the group approver decides, and the fleet desk hands over and collects the key, so no vehicle is booked twice and every trip is traceable.",
+  "tags": [
+   "fleet",
+   "vehicle-booking",
+   "approval-flow",
+   "key-handover"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "hub-import-planning",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Import Purchase Planning",
+  "kind": "system",
+  "tier": "M",
+  "blurb": "A purchasing dashboard for imported items that says what to buy, how much and by when, from the sales schedule, the bill of materials, stock and orders on the way.",
+  "tags": [
+   "purchasing",
+   "supply-chain",
+   "imports",
+   "mrp"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "hub-invoice-entry",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Incoming Invoice Entry Board",
+  "kind": "system",
+  "tier": "L",
+  "blurb": "A posting board for incoming supplier invoices: each one is analysed by rules, simulated and then posted to the ERP with one click, or held back with the reason written out.",
+  "tags": [
+   "invoices",
+   "accounts-payable",
+   "finance",
+   "automation"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "hub-invoice-po-check",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Invoice vs Purchase Order Check",
+  "kind": "system",
+  "tier": "L",
+  "blurb": "A three-way-match style screen that compares every supplier invoice with its purchase order as soon as the file arrives: price, quantity, totals, taxes, payment terms, freight and delivery.",
+  "tags": [
+   "invoices",
+   "purchase-orders",
+   "three-way-match",
+   "procurement"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "hub-leads-campaigns",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Leads and Campaigns Dashboard",
+  "kind": "system",
+  "tier": "M",
+  "blurb": "A sales dashboard that shows how fast marketing leads are answered: sends per day, today's leads and the latest dispatches with their status.",
+  "tags": [
+   "leads",
+   "campaigns",
+   "sales",
+   "dashboard"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "hub-people-management",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "People Management Home",
+  "kind": "system",
+  "tier": "M",
+  "blurb": "An HR home screen that gathers what is due: exit interviews, 30 and 90 day check-ins, half-year feedback and vacations about to expire, ordered from the oldest deadline.",
+  "tags": [
+   "hr",
+   "people-management",
+   "pending-items",
+   "exit-interview"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "hub-sales-bi",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Sales BI Dashboards",
+  "kind": "system",
+  "tier": "L",
+  "blurb": "A self-service sales analytics screen where each department builds its own dashboards by dragging fields into rows, columns, values and filters, or by asking a simulated AI for a draft.",
+  "tags": [
+   "business-intelligence",
+   "dashboard",
+   "dashboard-builder",
+   "charts"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "hub-sales-crm",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Sales CRM Dashboard",
+  "kind": "system",
+  "tier": "M",
+  "blurb": "A daily cockpit for an international sales team: who to contact today and why, with a written briefing, the repeat-order tasks and the portfolio indicators per seller or for the whole sector.",
+  "tags": [
+   "crm",
+   "sales",
+   "daily-priorities",
+   "repeat-orders"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "hub-storeroom-stock",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Storeroom and PPE Stock",
+  "kind": "system",
+  "tier": "M",
+  "blurb": "A multi-branch storeroom screen for protective equipment, uniforms, tools and disposables, with one item register and a separate balance and minimum stock per branch.",
+  "tags": [
+   "inventory",
+   "storeroom",
+   "ppe",
+   "stock-levels"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "hub-tv-signage",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "TV Signage Carousel",
+  "kind": "system",
+  "tier": "M",
+  "blurb": "A digital signage console for internal communication: each department keeps its own playlist of images and videos, and the screen shows which TVs are on air and which lost signal.",
+  "tags": [
+   "digital-signage",
+   "tv",
+   "playlist",
+   "carousel"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "label-tape",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Label Maker Tape",
+  "kind": "animation",
+  "tier": "S",
+  "blurb": "A label-maker tape that prints a title one letter at a time, feeds out of the slot and is cut by a blade before settling.",
+  "tags": [
+   "label",
+   "tape",
+   "typewriter",
+   "css-animation"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "laptop-3d",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Laptop 3D",
+  "kind": "3d",
+  "tier": "L",
+  "blurb": "A laptop modeled entirely in code that turns slowly, leans toward the pointer and opens its lid on load.",
+  "tags": [
+   "three.js",
+   "3d",
+   "laptop",
+   "device-mockup"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "mini-kpi-card",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Mini KPI Card",
+  "kind": "component",
+  "tier": "S",
+  "free": true,
+  "blurb": "A compact metric card with the current value, the percentage change and an SVG sparkline, all computed from one data series.",
+  "tags": [
+   "kpi",
+   "metric",
+   "sparkline",
+   "svg"
+  ],
+  "prompts": true,
+  "sources": [
+   "demos/mini-kpi-card/index.html",
+   "demos/mini-kpi-card/mini-kpi-card.js"
+  ]
+ },
+ {
+  "slug": "mockup-browser",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Browser Mockup",
+  "kind": "component",
+  "tier": "S",
+  "blurb": "A browser-window frame in HTML and CSS only: window buttons, tabs, an address bar and a viewport slot that scrolls inside.",
+  "tags": [
+   "mockup",
+   "browser",
+   "window",
+   "frame"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "mockup-laptop",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Laptop Mockup",
+  "kind": "component",
+  "tier": "S",
+  "blurb": "A laptop drawn in CSS whose lid starts closed and opens when the laptop enters the viewport, with a screen slot that scrolls inside.",
+  "tags": [
+   "mockup",
+   "laptop",
+   "device",
+   "frame"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "mockup-phone",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Phone Mockup",
+  "kind": "component",
+  "tier": "S",
+  "free": true,
+  "blurb": "A phone frame in HTML and CSS only, with an island or a notch, a status bar, side buttons, a soft shadow and a screen slot that scrolls on its own.",
+  "tags": [
+   "mockup",
+   "phone",
+   "device",
+   "frame"
+  ],
+  "prompts": true,
+  "sources": [
+   "demos/mockup-phone/index.html",
+   "demos/mockup-phone/mockup-phone.css"
+  ]
+ },
+ {
+  "slug": "mockup-terminal",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Terminal Mockup",
+  "kind": "component",
+  "tier": "S",
+  "blurb": "A terminal window that types a configurable session: each command letter by letter, each output line in its own color, then a blinking cursor and an optional loop.",
+  "tags": [
+   "mockup",
+   "terminal",
+   "cli",
+   "typing"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "objects-landing-3d",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Five Objects Landing on a Platform",
+  "kind": "3d",
+  "tier": "L",
+  "blurb": "Five 3D objects float on screen, step forward one at a time as the visitor scrolls, then land together on a platform with an extruded word.",
+  "tags": [
+   "three.js",
+   "gsap",
+   "scrolltrigger",
+   "3d"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "open-confetti-celebrate",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Open Confetti Celebrate",
+  "kind": "animation",
+  "tier": "S",
+  "free": true,
+  "blurb": "A success card with one Celebrate button and four confetti styles: burst, side cannons, stars and fireworks.",
+  "tags": [
+   "confetti",
+   "celebration",
+   "success",
+   "button"
+  ],
+  "prompts": true,
+  "sources": [
+   "demos/open-confetti-celebrate/celebrate.css",
+   "demos/open-confetti-celebrate/celebrate.js",
+   "demos/open-confetti-celebrate/index.html",
+   "demos/open-confetti-celebrate/vendor/confetti.module.mjs",
+   "demos/open-confetti-celebrate/vendor/LICENSE",
+   "demos/open-confetti-celebrate/vendor/package.json"
+  ]
+ },
+ {
+  "slug": "open-globe-arcs",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Open Globe Arcs",
+  "kind": "3d",
+  "tier": "S",
+  "free": true,
+  "blurb": "A lightweight WebGL globe with ten city markers and eleven route arcs that drifts on its own, flies to the route picked from a list and can be dragged or turned with the arrow keys.",
+  "tags": [
+   "globe",
+   "webgl",
+   "arcs",
+   "markers"
+  ],
+  "prompts": true,
+  "sources": [
+   "demos/open-globe-arcs/globe.css",
+   "demos/open-globe-arcs/globe.js",
+   "demos/open-globe-arcs/index.html",
+   "demos/open-globe-arcs/vendor/index.d.ts",
+   "demos/open-globe-arcs/vendor/index.esm.js",
+   "demos/open-globe-arcs/vendor/LICENSE",
+   "demos/open-globe-arcs/vendor/package.json"
+  ]
+ },
+ {
+  "slug": "open-icon-explorer",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Open Icon Explorer",
+  "kind": "component",
+  "tier": "S",
+  "free": true,
+  "blurb": "A searchable explorer for the Lucide icon set: filter more than two thousand icons by name or tag, then set size, stroke width and color.",
+  "tags": [
+   "icons",
+   "icon-picker",
+   "search",
+   "svg"
+  ],
+  "prompts": true,
+  "sources": [
+   "demos/open-icon-explorer/explorer.css",
+   "demos/open-icon-explorer/explorer.js",
+   "demos/open-icon-explorer/index.html",
+   "demos/open-icon-explorer/vendor/icon-nodes.json",
+   "demos/open-icon-explorer/vendor/LICENSE",
+   "demos/open-icon-explorer/vendor/package.json",
+   "demos/open-icon-explorer/vendor/tags.json"
+  ]
+ },
+ {
+  "slug": "open-smooth-scroll-story",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Open Smooth Scroll Story",
+  "kind": "section",
+  "tier": "S",
+  "free": true,
+  "blurb": "A five-part scroll story on Lenis smooth scrolling, with a progress bar, a chapter nav that tracks the section in view, parallax shapes and fade-in reveals.",
+  "tags": [
+   "smooth-scroll",
+   "scroll",
+   "parallax",
+   "storytelling"
+  ],
+  "prompts": true,
+  "sources": [
+   "demos/open-smooth-scroll-story/index.html",
+   "demos/open-smooth-scroll-story/story.css",
+   "demos/open-smooth-scroll-story/story.js",
+   "demos/open-smooth-scroll-story/vendor/lenis.css",
+   "demos/open-smooth-scroll-story/vendor/lenis.mjs",
+   "demos/open-smooth-scroll-story/vendor/LICENSE",
+   "demos/open-smooth-scroll-story/vendor/package.json"
+  ]
+ },
+ {
+  "slug": "orbit-rings",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Orbit Rings",
+  "kind": "3d",
+  "tier": "M",
+  "blurb": "Concentric dotted rings tumble on different axes around a matte sphere while their dots travel along each ring.",
+  "tags": [
+   "three.js",
+   "3d",
+   "abstract",
+   "rings"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "preloader-counter-curtain",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Preloader Counter Curtain",
+  "kind": "animation",
+  "tier": "S",
+  "blurb": "A full-screen preloader with a giant counter that runs from 0 to 100, then three color curtains lift one after the other and reveal the page.",
+  "tags": [
+   "preloader",
+   "animation",
+   "counter",
+   "curtain"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "preloader-orbit-dots",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Preloader Orbit Dots",
+  "kind": "animation",
+  "tier": "M",
+  "blurb": "A full-screen preloader where six colored dots orbit the center, pull together and speed up as progress grows, then merge into a logo ring and fade away to reveal the page.",
+  "tags": [
+   "preloader",
+   "animation",
+   "orbit",
+   "dots"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "preloader-vinyl",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Preloader Vinyl",
+  "kind": "animation",
+  "tier": "M",
+  "blurb": "A full-screen preloader built around a record that spins faster as progress grows while four step names light up one by one.",
+  "tags": [
+   "preloader",
+   "animation",
+   "vinyl",
+   "record"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "presentation-mode",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Presentation Mode",
+  "kind": "system",
+  "tier": "L",
+  "blurb": "A report screen with a Present button that turns the title and each section of the report into a slide that fills the container, with presenter notes, a slide counter, a progress bar, a timer and a grid of thumbnails.",
+  "tags": [
+   "presentation",
+   "slides",
+   "report",
+   "fullscreen"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "pricing-toggle-cards",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Pricing Cards with Billing Toggle",
+  "kind": "section",
+  "tier": "M",
+  "blurb": "Three plan cards with a monthly / annual switch that counts each price to its new value, one highlighted plan and a feature list per plan.",
+  "tags": [
+   "pricing",
+   "plans",
+   "billing-toggle",
+   "switch"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "reading-scroll-effects",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Reading Scroll Effects",
+  "kind": "animation",
+  "tier": "M",
+  "blurb": "A long reading page with a set of scroll effects: masked headline reveals, feature bands where a mini screen assembles in 3D layers behind a giant number, a pinned horizontal strip, a timeline that draws itself, a progress bar with a section counter and a footer name that reacts to the pointer.",
+  "tags": [
+   "gsap",
+   "scrolltrigger",
+   "scroll",
+   "reveal"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "route-world-map",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Route World Map",
+  "kind": "system",
+  "tier": "L",
+  "blurb": "A dark world map drawn in plain SVG with arced routes, a trace that travels from origin to destination, pulsing city markers and bars proportional to the volume each destination receives.",
+  "tags": [
+   "world-map",
+   "routes",
+   "logistics",
+   "sales"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "screen-disassemble",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Screens That Break Apart and Reassemble",
+  "kind": "animation",
+  "tier": "M",
+  "blurb": "Four product screenshots swap as the visitor scrolls: each screen breaks into pieces, the pieces turn in 3D, and the next screen locks into place.",
+  "tags": [
+   "three.js",
+   "gsap",
+   "scrolltrigger",
+   "scroll"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "screen-dive",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Screen Dive",
+  "kind": "section",
+  "tier": "L",
+  "blurb": "A 3D laptop sits beside the headline; on a button press, or as the visitor scrolls, the camera flies into its screen and the picture on the screen becomes a live HTML demo app.",
+  "tags": [
+   "three.js",
+   "gsap",
+   "scrolltrigger",
+   "webgl"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "testimonials-marquee-wall",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Testimonials Marquee Wall",
+  "kind": "section",
+  "tier": "M",
+  "blurb": "A wall of testimonial cards in columns that scroll vertically in an endless loop, each at its own speed and one in the opposite direction.",
+  "tags": [
+   "testimonials",
+   "marquee",
+   "wall",
+   "social-proof"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "text-gradient-shine",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Text Gradient Shine",
+  "kind": "animation",
+  "tier": "S",
+  "free": true,
+  "blurb": "Real, selectable text filled with a gradient that keeps flowing, plus a glint of light that sweeps across it once per loop.",
+  "tags": [
+   "text-effect",
+   "animation",
+   "gradient-text",
+   "shine"
+  ],
+  "prompts": true,
+  "sources": [
+   "demos/text-gradient-shine/index.html",
+   "demos/text-gradient-shine/text-gradient-shine.css",
+   "demos/text-gradient-shine/text-gradient-shine.js"
+  ]
+ },
+ {
+  "slug": "text-scramble",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Text Scramble",
+  "kind": "animation",
+  "tier": "S",
+  "free": true,
+  "blurb": "Text that decodes from random characters to its real wording, left to right, when it enters the screen and again on hover or focus.",
+  "tags": [
+   "text-effect",
+   "animation",
+   "scramble",
+   "decode"
+  ],
+  "prompts": true,
+  "sources": [
+   "demos/text-scramble/index.html",
+   "demos/text-scramble/text-scramble.css",
+   "demos/text-scramble/text-scramble.js"
+  ]
+ },
+ {
+  "slug": "text-split-reveal",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Text Split Reveal",
+  "kind": "animation",
+  "tier": "S",
+  "blurb": "A headline or paragraph is split into letters or words, each inside its own mask, and rises into place when it scrolls into view.",
+  "tags": [
+   "text-effect",
+   "animation",
+   "split-text",
+   "reveal"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "text-variable-wave",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Text Variable Wave",
+  "kind": "animation",
+  "tier": "S",
+  "blurb": "A wave travels through the letters of a short line, making them heavier and wider at the crest through font-variation-settings when the font has a weight axis.",
+  "tags": [
+   "text-effect",
+   "animation",
+   "variable-font",
+   "font-variation-settings"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "theme-engine",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Theme Engine",
+  "kind": "component",
+  "tier": "M",
+  "blurb": "A theme switcher driven by CSS variables: three themes with clearly different characters (Slate, Paper and Signal) plus a high-contrast mode, applied with one attribute on the root element.",
+  "tags": [
+   "theming",
+   "css-variables",
+   "design-tokens",
+   "dark-mode"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "toast-stack",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Toast Stack",
+  "kind": "component",
+  "tier": "S",
+  "blurb": "Stacked notifications in three types (success, warning, error) with a close button, a progress bar and auto-dismiss that pauses while the pointer or keyboard focus is on the stack.",
+  "tags": [
+   "toast",
+   "notification",
+   "snackbar",
+   "alert"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "topo-lines",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Topo Lines",
+  "kind": "background",
+  "tier": "S",
+  "free": true,
+  "blurb": "Slow contour lines, like a topographic map, that turn and breathe behind your content.",
+  "tags": [
+   "background",
+   "svg",
+   "css-animation",
+   "contour"
+  ],
+  "prompts": true,
+  "sources": [
+   "demos/topo-lines/index.html",
+   "demos/topo-lines/topo-lines.css",
+   "demos/topo-lines/topo-lines.js"
+  ]
+ },
+ {
+  "slug": "tv-wallboard",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "TV Wallboard",
+  "kind": "system",
+  "tier": "L",
+  "blurb": "A full-screen office television board that rotates on its own through five slide types: a big number with target and change, a top-five ranking, a line chart drawn in SVG, announcement cards, and a clock with upcoming events.",
+  "tags": [
+   "wallboard",
+   "tv",
+   "signage",
+   "dashboard"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "vanilla-ui-kit",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Vanilla UI Kit",
+  "kind": "component",
+  "tier": "L",
+  "blurb": "Twenty interface components written as plain JavaScript functions that return DOM elements: buttons, badges, stats, alerts, charts, tabs, a sortable table, validated form fields, toasts, a drawer and stacking dialogs.",
+  "tags": [
+   "ui-kit",
+   "components",
+   "vanilla-js",
+   "no-build"
+  ],
+  "prompts": false,
+  "locked": true
+ }
+]

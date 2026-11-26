@@ -1,0 +1,128 @@
+{
+  "slug": "hero-split-marquee",
+  "title": "Hero Split Marquee",
+  "kind": "section",
+  "category": "Hero sections",
+  "description": "A two-tone hero split into an upper and a lower half, each crossed by a band of giant condensed text running in the opposite direction of the other. A tilted product card floats over the seam.",
+  "tags": [
+    "hero",
+    "section",
+    "marquee",
+    "split",
+    "product-card",
+    "typography",
+    "vivid",
+    "light",
+    "css-animation",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "Two self-filling seamless marquees with speed in pixels per second, pause handling, a still frame for reduced motion and a complete product card."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/hero-split-marquee/",
+    "files": [
+      "index.html",
+      "hero-split-marquee.js",
+      "hero-split-marquee.css"
+    ],
+    "note": "Self-contained: no images, no fonts, no network requests; every picture is drawn in code. Syntax-checked with node --check and read through; not run in a browser by the author, so every mode below still needs to be seen once."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/hero-split-marquee/HeroSplitMarquee.<ext>",
+      "from": "index.html",
+      "role": "markup: root, hidden headline, two halves with one band each, sample nav and product card with inline SVG art; extension follows the detected stack"
+    },
+    {
+      "path": "components/{{brand}}/hero-split-marquee/hero-split-marquee.js",
+      "from": "hero-split-marquee.js",
+      "role": "options, fills each band with repeated words, sets the loop duration from the speed, pauses off screen"
+    },
+    {
+      "path": "components/{{brand}}/hero-split-marquee/hero-split-marquee.css",
+      "from": "hero-split-marquee.css",
+      "role": "colors, split layout, band typography, the loop keyframes, sample nav and card"
+    }
+  ],
+  "dependencies": [],
+  "media": [],
+  "props": [
+    {
+      "name": "SPEED",
+      "where": "hero-split-marquee.js",
+      "type": "number (px/s)",
+      "default": "110",
+      "note": "Written per track as --split-duration, so both bands move at the same pace whatever their length."
+    },
+    {
+      "name": "MIN_COPIES",
+      "where": "hero-split-marquee.js",
+      "type": "integer",
+      "default": "2"
+    },
+    {
+      "name": "data-reverse",
+      "where": "index.html, .split__band",
+      "type": "attribute",
+      "default": "on the lower band",
+      "note": "Runs the band left to right."
+    },
+    {
+      "name": "Band words",
+      "where": "index.html, .split__group",
+      "type": "HTML",
+      "default": "Loud color ✦ Quiet desk ✦ / Sora One ● Out now ●",
+      "note": "Text spans and <i> separators; the script repeats them."
+    },
+    {
+      "name": "--split-size",
+      "where": "hero-split-marquee.css, .split",
+      "type": "CSS length",
+      "default": "clamp(5rem, 19vw, 16rem)"
+    },
+    {
+      "name": "--split-top / --split-top-ink",
+      "where": "hero-split-marquee.css, .split",
+      "type": "color",
+      "default": "#ffd60a / #0a0a12"
+    },
+    {
+      "name": "--split-bottom / --split-bottom-ink",
+      "where": "hero-split-marquee.css, .split",
+      "type": "color",
+      "default": "#7c3aed / #f7f5ff"
+    },
+    {
+      "name": "--split-accent",
+      "where": "hero-split-marquee.css, .split",
+      "type": "color",
+      "default": "#ff2d87"
+    },
+    {
+      "name": "Sample content",
+      "where": "index.html",
+      "type": "HTML",
+      "default": "hidden h1, nav, product card with inline SVG",
+      "note": "Fictional product; replace."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the CSS removes the band animation and the card float; the bands stay full of text at a fixed offset.",
+    "pausing": "The root gets data-paused while document.hidden is true or the hero is outside the viewport (IntersectionObserver); that pauses the bands and the card.",
+    "other": [
+      "Both bands are aria-hidden; the headline is a real, visually hidden <h1>.",
+      "The card art is an inline SVG with role=\"img\" and an aria-label.",
+      "Links have a visible focus ring; the button is 48 px tall."
+    ],
+    "gaps": [
+      "There is no control to pause the bands (WCAG 2.2.2); add one if the hero stays on screen for long.",
+      "The headline is only available to assistive technology; sighted users read it from the moving bands.",
+      "With JavaScript off each band shows its words once and does not fill the width.",
+      "The source has no teardown; a single-page-app install must add one.",
+      "Syntax-checked with node --check and read through; not run in a browser by the author, so every mode above still needs to be seen once."
+    ]
+  }
+}

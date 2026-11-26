@@ -1,0 +1,113 @@
+{
+  "slug": "button-gradient-border",
+  "title": "Gradient Border Button",
+  "kind": "component",
+  "category": "Buttons",
+  "description": "A button with a conic-gradient border that rotates around its edge and a blurred halo of the same colors pulsing behind it. Hover, keyboard focus or the is-active class speed the rotation up and strengthen the glow.",
+  "tags": [
+    "button",
+    "gradient",
+    "border",
+    "conic-gradient",
+    "glow",
+    "animated",
+    "@property",
+    "vivid",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "CSS-only animation on a registered custom property; the script only changes playback rate."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/button-gradient-border/",
+    "files": [
+      "index.html",
+      "button-gradient-border.js"
+    ],
+    "note": "Styles live in the <style> block of index.html. No external requests."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/button-gradient-border.tsx",
+      "from": "button-gradient-border.js",
+      "role": "a button component with the face span and an effect that sets the animation playback rate on a ref (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/button-gradient-border.css",
+      "from": "index.html",
+      "role": "the @property rule, .gbtn rules, the halo and both keyframes, as global CSS (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "--gb-colors",
+      "where": "index.html, .gbtn",
+      "type": "comma-separated color list",
+      "default": "#7c3aed,#ff2d87,#22d3ee,#7c3aed",
+      "note": "Repeat the first color at the end so the loop has no seam."
+    },
+    {
+      "name": "--gb-width",
+      "where": "index.html, .gbtn",
+      "type": "CSS length",
+      "default": "2px (.gbtn--thick: 4px)",
+      "note": "The face radius is --gb-radius minus --gb-width."
+    },
+    {
+      "name": "--gb-radius",
+      "where": "index.html, .gbtn",
+      "type": "CSS length",
+      "default": "18px (.gbtn--pill: 999px)"
+    },
+    {
+      "name": "--gb-speed",
+      "where": "index.html, .gbtn",
+      "type": "CSS time",
+      "default": "4s",
+      "note": "One full turn."
+    },
+    {
+      "name": "--gb-glow / --gb-blur",
+      "where": "index.html, .gbtn",
+      "type": "number 0 to 1 / CSS length",
+      "default": ".5 / 18px (hover, focus, is-active: 1 / 26px)"
+    },
+    {
+      "name": "--gb-face / --gb-face-hover",
+      "where": "index.html, .gbtn",
+      "type": "CSS color",
+      "default": "#11111c / #191930"
+    },
+    {
+      "name": "IDLE_RATE / ACTIVE_RATE",
+      "where": "button-gradient-border.js",
+      "type": "number",
+      "default": "1 / 3",
+      "note": "Playback rate of both animations."
+    },
+    {
+      "name": "ACTIVE_CLASS",
+      "where": "button-gradient-border.js",
+      "type": "string",
+      "default": "'is-active'",
+      "note": "Also styled in the stylesheet."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce both animations are removed. Hover, focus and is-active still raise the halo opacity and set the gradient angle to a fixed 140deg.",
+    "other": [
+      "Native <button>; the border and the halo are a background and a pseudo-element, so nothing extra is exposed to assistive technology.",
+      "White label on a #11111c face (calculated contrast above 15:1).",
+      ":focus-visible adds a 2px white outline with a 6px offset, outside the halo."
+    ],
+    "gaps": [
+      "Browsers without @property support (Firefox before 128) show a still gradient border.",
+      "Browsers without Element.getAnimations keep the resting speed on hover.",
+      "Outside reduced motion the rotation never stops and there is no pause control.",
+      "Not run in a browser by the author; not tested with a screen reader."
+    ]
+  }
+}

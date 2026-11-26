@@ -1,0 +1,59 @@
+{
+  "slug": "ai-assistant-chat",
+  "title": "AI Assistant Chat with Conversation History",
+  "kind": "system-screen",
+  "category": "System screens / AI assistant",
+  "description": "A two-column assistant screen: conversation history on the left, which becomes a drawer on phones, and the conversation on the right with message bubbles, an AI badge, suggested questions and a growing text field. Replies are simulated locally with a thinking indicator and a typing effect, and conversations can be created, renamed and deleted with confirmation, all in memory.",
+  "tags": ["chat", "ai-assistant", "conversation-history", "typing-effect", "suggestions", "drawer", "dialog", "responsive", "vanilla-js", "no-build", "no-dependencies"],
+  "tier": {
+    "value": "M",
+    "reason": "A complete chat screen with history management, dialogs and simulated replies, but one swap point (reply) and no persistence or streaming of its own."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/ai-assistant-chat/",
+    "files": ["index.html", "ai-assistant-chat.css", "ai-assistant-chat.js"],
+    "note": "Self-contained: no images, no network requests, no storage. Reloading the page restores the example conversations."
+  },
+  "files": [
+    { "path": "src/{{brand}}/ai-assistant-chat/AssistantChat.<ext>", "from": "index.html", "role": "markup: history column, conversation header, message log, suggestions, composer, rename and delete dialogs; extension follows the detected stack" },
+    { "path": "src/{{brand}}/ai-assistant-chat/ai-assistant-chat.css", "from": "ai-assistant-chat.css", "role": "variables, two-column layout, drawer, bubbles, thinking indicator, composer, dialogs, breakpoint" },
+    { "path": "src/{{brand}}/ai-assistant-chat/ai-assistant-chat.js", "from": "ai-assistant-chat.js", "role": "example data, reply(), rendering, sending and typing effect, conversation management, drawer with focus trap" }
+  ],
+  "dependencies": [],
+  "props": [
+    { "name": "reply(question)", "where": "ai-assistant-chat.js", "type": "function (string) => string", "default": "keyword match against DATA.replies, else DATA.fallback", "note": "The single swap point for a real assistant. It is synchronous in the source; make it asynchronous when it calls a service." },
+    { "name": "DATA.conversations", "where": "ai-assistant-chat.js", "type": "{ id, title, messages: { role: 'user' | 'ai', text }[] }[]", "default": "3 conversations; the first one has 4 messages and is selected on load", "note": "Must contain at least one conversation at load." },
+    { "name": "DATA.suggestions", "where": "ai-assistant-chat.js", "type": "string[]", "default": "3 questions", "note": "Each one has a matching entry in DATA.replies." },
+    { "name": "DATA.replies / DATA.fallback", "where": "ai-assistant-chat.js", "type": "{ match: string[], text }[] / string", "default": "4 simulated answers and one fallback", "note": "Demo only. Remove when reply() calls a real service." },
+    { "name": "DATA.timing", "where": "ai-assistant-chat.js", "type": "{ thinkMs, typeMs, typeChars }", "default": "{ 900, 16, 2 }", "note": "Delay before the reply, interval of the typing effect, characters added per tick. With reduced motion the delay is a fixed 250 ms and there is no typing." },
+    { "name": "DATA.brand / DATA.newTitle / DATA.thinkingLabel", "where": "ai-assistant-chat.js", "type": "string", "default": "'Brightdesk' / 'New conversation' / 'Thinking'", "note": "A conversation still named DATA.newTitle is renamed to the first 40 characters of its first message." },
+    { "name": "MOBILE_QUERY", "where": "ai-assistant-chat.js", "type": "media query string", "default": "'(max-width: 860px)'", "note": "Coupled with the @media (max-width: 860px) block in the CSS. Change both together." },
+    { "name": "Colors", "where": "ai-assistant-chat.css, :root", "type": "CSS color", "default": "--bg #0b0c0a, --card #151713, --line #262a22, --text #f1f3ec, --muted #9aa191, --accent #c8f060, --on-accent #0b0c0a, --danger #ff8a70" },
+    { "name": "Measures", "where": "ai-assistant-chat.css, :root", "type": "CSS length / time", "default": "--side-w 288px, --drawer-w 320px, --measure 760px, --bubble-max 78% (90% on phones), --input-max-h 160px, --radius 10px, --bubble-radius 16px, --touch 44px, --ease .22s ease" },
+    { "name": "Screen texts", "where": "index.html and ai-assistant-chat.js", "type": "string", "default": "placeholder, hint, dialog titles and buttons in the markup; empty state, delete warning and announcements in the script" }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the thinking dots stop moving, the reply appears whole after 250 ms instead of being typed, and the drawer opens without a slide.",
+    "other": [
+      "Enter sends and Shift+Enter adds a line; Enter is ignored while an input method is composing text.",
+      "Each message starts with visually hidden text ('You:' or 'Assistant:'); the AI badge is decorative.",
+      "The message area is a focusable role=log with live announcements turned off; a separate polite live region announces that a reply is being prepared and then the complete reply once, so the typing effect is not read character by character.",
+      "Send and the suggestion buttons are disabled while a reply is in progress.",
+      "The selected conversation carries aria-current; the history is a labelled list of buttons.",
+      "Rename and delete use native dialog elements opened with showModal, which trap focus, close with Escape and return focus to the button that opened them. Delete asks for confirmation and names the conversation.",
+      "On phones the history is a drawer: the menu button has aria-expanded and aria-controls, the drawer gets role=dialog and aria-modal while open, Tab cycles inside it, and Escape, the close button or a click on the scrim close it and return focus.",
+      "Message text is written with textContent, so nothing typed by a user is interpreted as HTML.",
+      "Buttons and fields are at least 44 px tall; focus is always visible."
+    ],
+    "gaps": [
+      "Replies are canned text chosen by keyword. There is no network call, no streaming and no error state.",
+      "Nothing is stored; a reload restores the example conversations.",
+      "A reply cannot be stopped once it has started, and messages cannot be edited or copied.",
+      "Switching conversation while a reply is pending keeps Send disabled until the delay (0.9 s) ends.",
+      "The content behind the open drawer is not made inert.",
+      "On phones the suggestion row scrolls sideways inside itself.",
+      "The author syntax-checked the script but did not run the demo in a browser; behavior described here is read from the code."
+    ]
+  }
+}

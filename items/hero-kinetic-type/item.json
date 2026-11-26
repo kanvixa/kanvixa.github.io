@@ -1,0 +1,127 @@
+{
+  "slug": "hero-kinetic-type",
+  "title": "Hero Kinetic Type",
+  "kind": "section",
+  "category": "Hero sections",
+  "description": "A hero built around a kinetic headline: three rows of condensed type, each inside a color block. On every step the words roll to the next one, the blocks change color and width, and the rows slide to a new arrangement.",
+  "tags": [
+    "hero",
+    "section",
+    "kinetic-typography",
+    "headline",
+    "word-swap",
+    "color-blocks",
+    "vivid",
+    "light",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "A step sequencer that swaps words inside masked blocks, measures them to animate width and position, and stays inside the title at every viewport."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/hero-kinetic-type/",
+    "files": [
+      "index.html",
+      "hero-kinetic-type.js",
+      "hero-kinetic-type.css"
+    ],
+    "note": "Self-contained: no images, no fonts, no network requests; every picture is drawn in code. Syntax-checked with node --check and read through; not run in a browser by the author, so every mode below still needs to be seen once."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/hero-kinetic-type/HeroKineticType.<ext>",
+      "from": "index.html",
+      "role": "markup: root, hidden sentence for screen readers, three rows with one block and one word each, sample nav, lead and buttons; extension follows the detected stack"
+    },
+    {
+      "path": "components/{{brand}}/hero-kinetic-type/hero-kinetic-type.js",
+      "from": "hero-kinetic-type.js",
+      "role": "options (words, colors, layouts, timing), word swap, block measuring and placement, cycle, pause and reduced motion"
+    },
+    {
+      "path": "components/{{brand}}/hero-kinetic-type/hero-kinetic-type.css",
+      "from": "hero-kinetic-type.css",
+      "role": "title typography, block transitions, roll keyframes, sample layout"
+    }
+  ],
+  "dependencies": [],
+  "media": [],
+  "props": [
+    {
+      "name": "ROWS",
+      "where": "hero-kinetic-type.js",
+      "type": "string[][]",
+      "default": "Design/Build/Launch/Scale; bolder/faster/louder/smarter; pages/brands/stories/products",
+      "note": "One list per row; the HTML needs the same number of rows and step 0 as its first words."
+    },
+    {
+      "name": "BLOCKS",
+      "where": "hero-kinetic-type.js",
+      "type": "[background, text][]",
+      "default": "seven pairs from the vivid palette",
+      "note": "Picked in turn; keep the text color readable on its background."
+    },
+    {
+      "name": "LAYOUTS",
+      "where": "hero-kinetic-type.js",
+      "type": "number[][] (0 to 1)",
+      "default": "four arrangements",
+      "note": "0 = left edge of the title, 1 = right edge."
+    },
+    {
+      "name": "TILTS",
+      "where": "hero-kinetic-type.js",
+      "type": "number[] (deg)",
+      "default": "0, -1.5, 1.5, 0, 1"
+    },
+    {
+      "name": "STEP_MS / STAGGER_MS",
+      "where": "hero-kinetic-type.js",
+      "type": "number (ms)",
+      "default": "2300 / 110"
+    },
+    {
+      "name": "MOVE_MS and --kin-move",
+      "where": "hero-kinetic-type.js and .css",
+      "type": "number (ms) / CSS time",
+      "default": "700 / 700ms",
+      "note": "Coupled: change both together."
+    },
+    {
+      "name": "--kin-size",
+      "where": "hero-kinetic-type.css, .kin",
+      "type": "CSS length",
+      "default": "clamp(3.5rem, min(15.5vw, 19vh), 12.5rem)"
+    },
+    {
+      "name": "--kin-bg / --kin-ink",
+      "where": "hero-kinetic-type.css, .kin",
+      "type": "color",
+      "default": "#f7f5ff / #0a0a12"
+    },
+    {
+      "name": "Sample content",
+      "where": "index.html",
+      "type": "HTML",
+      "default": "nav, eyebrow, hidden sentence, lead, two links",
+      "note": "Placeholder copy; replace."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the cycle never starts: step 0 is applied without animation and stays. Block transitions and roll animations are also removed in CSS.",
+    "pausing": "The step timer is cleared while document.hidden is true or the hero is outside the viewport (IntersectionObserver), and restarts when it returns.",
+    "other": [
+      "The moving rows are aria-hidden; the <h1> carries one stable, visually hidden sentence with every word combination.",
+      "Sample links have a visible focus ring; the button is 54 px tall."
+    ],
+    "gaps": [
+      "There is no control to pause the cycle (WCAG 2.2.2); add one if the hero stays on screen for long.",
+      "The hidden sentence is hand-written; it goes stale if ROWS changes and nobody updates it.",
+      "Word widths are measured in pixels; a late web-font swap needs one resize to refit.",
+      "The source has no teardown; a single-page-app install must add one.",
+      "Syntax-checked with node --check and read through; not run in a browser by the author, so every mode above still needs to be seen once."
+    ]
+  }
+}

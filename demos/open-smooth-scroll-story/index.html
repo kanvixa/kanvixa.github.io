@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Smooth Scroll Story</title>
+<link rel="stylesheet" href="vendor/lenis.css">
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<div class="story" id="story">
+  <a class="skip" href="#intro">Skip to the story</a>
+  <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+
+  <header class="top">
+    <strong class="mark">Drift</strong>
+    <nav aria-label="Chapters">
+      <a href="#intro">Intro</a>
+      <a href="#weight">Weight</a>
+      <a href="#depth">Depth</a>
+      <a href="#rhythm">Rhythm</a>
+      <a href="#land">Land</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="intro">
+      <div class="orbs" aria-hidden="true">
+        <i class="orb o1" data-speed="0.18"></i>
+        <i class="orb o2" data-speed="-0.12"></i>
+        <i class="orb o3" data-speed="0.3"></i>
+        <i class="ring" data-speed="-0.2"></i>
+      </div>
+      <p class="eyebrow">A scroll story in five parts</p>
+      <h1>Scroll that feels<br>like it has <span class="grad">weight.</span></h1>
+      <p class="lede">The wheel pushes, the page glides, and it settles where you meant to stop. Start scrolling.</p>
+      <a class="cue" href="#weight">Begin <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="chapter" id="weight">
+      <p class="num" aria-hidden="true">01</p>
+      <div class="text reveal">
+        <h2>Weight</h2>
+        <p>Every input is eased toward its target, so a flick of the wheel becomes one continuous glide instead of a row of jumps.</p>
+      </div>
+      <div class="art reveal" aria-hidden="true"><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    </section>
+
+    <section class="chapter flip" id="depth">
+      <p class="num" aria-hidden="true">02</p>
+      <div class="text reveal">
+        <h2>Depth</h2>
+        <p>Layers travel at their own speed. The shapes behind this text move slower than the page, and the ones in front move faster.</p>
+      </div>
+      <div class="art reveal" aria-hidden="true">
+        <div class="stack"><i data-speed="-0.06"></i><i data-speed="0.04"></i><i data-speed="0.12"></i></div>
+      </div>
+    </section>
+
+    <section class="chapter" id="rhythm">
+      <p class="num" aria-hidden="true">03</p>
+      <div class="text reveal">
+        <h2>Rhythm</h2>
+        <p>The meter reads the scroll velocity on every frame. Scroll fast and it stretches; stop and it comes to rest.</p>
+      </div>
+      <div class="art reveal">
+        <div class="meter" role="img" aria-label="Scroll velocity meter"><span id="needle"></span></div>
+        <p class="readout"><span id="speed">0</span> px per frame</p>
+      </div>
+    </section>
+
+    <section class="land" id="land">
+      <h2 class="reveal">And it lands<br><span class="grad">exactly here.</span></h2>
+      <p class="reveal">Anchor links and the button below travel with the same easing.</p>
+      <button type="button" class="btn reveal" id="top">Back to the top</button>
+      <a class="credit" href="https://github.com/darkroomengineering/lenis" target="_blank" rel="noopener">Built on Lenis (MIT)</a>
+    </section>
+  </main>
+</div>
+<script type="module" src="story.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "slug": "presentation-mode",
+  "title": "Presentation Mode",
+  "kind": "system-screen",
+  "category": "System screens / reports and presentations",
+  "description": "A report screen with a Present button that turns the title and each section of the report into a slide that fills the container, with presenter notes, a slide counter, a progress bar, a timer and a grid of thumbnails. Slides change with on-screen arrows, the keyboard or a swipe, focus stays inside the presentation until it is closed, and the outline with titles and notes downloads as a Markdown file.",
+  "tags": ["presentation", "slides", "report", "fullscreen", "presenter-notes", "keyboard", "swipe", "focus-trap", "thumbnails", "timer", "markdown-export", "svg", "vanilla-js", "no-build", "no-dependencies"],
+  "tier": {
+    "value": "L",
+    "reason": "Two views built from one data object, with slide navigation by keyboard, pointer and swipe, a focus trap, live announcements, full screen with a fallback, thumbnails, notes, a timer and an export."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/presentation-mode/",
+    "files": ["index.html", "presentation-mode.css", "presentation-mode.js"],
+    "note": "Self-contained: no slide library, no images, no network requests. The report, the slides and the small charts are HTML and inline SVG written by the script from REPORT."
+  },
+  "files": [
+    { "path": "src/{{brand}}/presentation-mode/PresentationMode.<ext>", "from": "index.html", "role": "markup: report view (heading, actions, report column, preview column) and presentation view (progress bar, toolbar, slide, navigation arrows, notes, slide grid, live region); extension follows the detected stack" },
+    { "path": "src/{{brand}}/presentation-mode/presentation-mode.css", "from": "presentation-mode.css", "role": "variables, report layout, figures, the slide scaled with container query units, thumbnails, presentation view, breakpoints" },
+    { "path": "src/{{brand}}/presentation-mode/presentation-mode.js", "from": "presentation-mode.js", "role": "example report, figure and slide markup, navigation, keyboard and focus handling, swipe, full screen, timer, slide grid, outline export" }
+  ],
+  "dependencies": [],
+  "extensions": [
+    { "name": "PowerPoint export", "status": "not included", "note": "The item exports only a Markdown outline. A .pptx export would need a library; pptxgenjs (MIT license) is a possible choice. Check the license and the current version at the source before adding it, and build the slides from buildSlides(REPORT)." }
+  ],
+  "props": [
+    { "name": "REPORT", "where": "presentation-mode.js", "type": "{ eyebrow, title, subtitle, author, date, notes, sections[] }", "default": "'Third quarter results' with 4 sections, which gives 5 slides", "note": "The title becomes the first slide and REPORT.notes are its presenter notes." },
+    { "name": "REPORT.sections[]", "where": "presentation-mode.js", "type": "{ title, text, kind, caption, notes, value | data, unit, target }", "default": "kinds number, bars, line, donut", "note": "kind 'number' shows value; the other kinds use data: [{ label, value }] with an optional unit; 'line' accepts a target drawn as a dashed line. text appears only in the report, caption and notes also in the slide and in the outline." },
+    { "name": "OPTIONS", "where": "presentation-mode.js", "type": "{ swipePx, noteMs, outlineFile }", "default": "{ 48, 6000, 'presentation-outline.md' }", "note": "swipePx is the horizontal distance that counts as a swipe; noteMs is how long a status message stays." },
+    { "name": "FIG_COLORS", "where": "presentation-mode.js", "type": "CSS color[]", "default": "['var(--accent)', 'var(--fig-2)', 'var(--fig-3)', 'var(--fig-4)']", "note": "Donut segments cycle through these four." },
+    { "name": "Colors", "where": "presentation-mode.css, :root", "type": "CSS color", "default": "--bg #0b0c0a, --card #151713, --line #262a22, --text #f1f3ec, --muted #9aa191, --accent #c8f060, --on-accent #0b0c0a, --fig-2 #7f9c3c, --fig-3 #4b5540, --fig-4 #9aa191" },
+    { "name": "Measures and timing", "where": "presentation-mode.css, :root", "type": "CSS length / time", "default": "--side-w 400px, --fig-h 136px, --notes-max-h 24%, --thumb-min 190px, --slide-ms 240ms, --gap 16px, --radius 12px, --touch 44px" },
+    { "name": "Slide scale", "where": "presentation-mode.css, .pm-slide-in", "type": "CSS font-size", "default": "min(2.1cqw, 3.73cqh); in the presentation clamp(11px, min(2.1cqw, 3.73cqh), 44px)", "note": "Every measure inside a slide is in em, so this one value scales the whole slide. The two factors are coupled for a 16:9 slide." },
+    { "name": "Texts", "where": "index.html and presentation-mode.js", "type": "string", "default": "'Present', 'Download outline', 'Notes', 'Slides', 'Full screen', 'Exit', the keyboard list, the live sentence 'Slide N of M: title', the full-screen warning" }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the slide entry animation and the progress bar transition are disabled, so each slide appears in its final state at once.",
+    "other": [
+      "The presentation is a container with role=dialog and aria-modal; while it is open the report view is inert and aria-hidden, Tab and Shift+Tab cycle inside the presentation, and closing it returns focus to the button that opened it.",
+      "A polite live region announces 'Slide 2 of 5: title' on every change; the slide is a group with aria-roledescription 'slide' and its position as the label.",
+      "Keyboard: Left and Right Arrow, Page Up and Page Down, Space (when focus is not on a button), Home and End change the slide; F toggles full screen, N toggles the notes, G toggles the slide grid, Escape closes the grid or leaves the presentation.",
+      "In the slide grid the arrows, Home and End move between thumbnails, the current slide has aria-current, and the rest of the presentation is inert while the grid is open.",
+      "Previous and next use aria-disabled at the ends so they keep the focus; the notes and the grid buttons expose aria-pressed and aria-expanded; the progress bar has role=progressbar and the timer role=timer.",
+      "Bar and line figures are images with a text alternative that lists every value; the donut exposes its values as a list.",
+      "A failed or unavailable full screen request shows a message with role=status and the presentation continues inside the container.",
+      "Focus moves use preventScroll and the grid scrolls its own list, so the page outside a frame does not move. Buttons are at least 44 px and focus is always visible."
+    ],
+    "gaps": [
+      "Thumbnails are decorative copies of the slides and leave out the small text; their accessible name is the slide number and title.",
+      "Escape in full screen is taken by the browser to leave full screen, so a second Escape is needed to leave the presentation.",
+      "Element full screen is not available on iPhone browsers and needs allow=\"fullscreen\" on an embedding frame; in both cases only the message is shown.",
+      "The slide scale uses container query units; a browser without them falls back to a fixed 16 px base and the thumbnails do not scale.",
+      "Swipe has no drag feedback: the slide changes when the pointer is released. Arrow Up and Arrow Down are not bound.",
+      "The single letter shortcuts F, N and G cannot be turned off or remapped.",
+      "The export is a Markdown outline only; there is no PowerPoint or PDF export.",
+      "The author syntax-checked the script and ran Node assertions on the pure functions (timer format, slide list, outline, slide markup), but the demo was not run in a browser by the author; layout, focus handling and full screen behavior described here are read from the code."
+    ]
+  }
+}

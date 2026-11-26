@@ -1,0 +1,114 @@
+{
+  "slug": "button-magnetic",
+  "title": "Magnetic Button",
+  "kind": "component",
+  "category": "Buttons",
+  "description": "A button that leans toward the pointer when it comes close and springs back when it leaves, with the label travelling a little further than the button. Works with mouse, pen and touch (press and hold), and keyboard focus gets a short spring hop.",
+  "tags": [
+    "button",
+    "magnetic",
+    "pointer",
+    "spring",
+    "hover",
+    "cta",
+    "micro-interaction",
+    "vivid",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "One shared pointer listener and a per-frame spring writing two CSS variables."
+  },
+  "free": true,
+  "source": {
+    "folder": "demos/button-magnetic/",
+    "files": [
+      "index.html",
+      "button-magnetic.js"
+    ],
+    "note": "Styles live in the <style> block of index.html. No external requests."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/button-magnetic.tsx",
+      "from": "button-magnetic.js",
+      "role": "a button component (or hook) that registers itself with one shared pointer listener and spring loop and writes --mx and --my on a ref (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/button-magnetic.css",
+      "from": "index.html",
+      "role": ".magnet, .magnet__label, .magnet--round and the hover, pulled and focus rules (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "RADIUS",
+      "where": "button-magnetic.js",
+      "type": "number (px)",
+      "default": "130",
+      "note": "Reach beyond half the larger side of the button."
+    },
+    {
+      "name": "STRENGTH",
+      "where": "button-magnetic.js",
+      "type": "number",
+      "default": "0.6",
+      "note": "Share of the pointer distance travelled; fades to 0 at the edge of the field."
+    },
+    {
+      "name": "STIFFNESS / DAMPING",
+      "where": "button-magnetic.js",
+      "type": "number / number",
+      "default": "0.14 / 0.72",
+      "note": "Tuned together; lower damping bounces more."
+    },
+    {
+      "name": "FOCUS_KICK",
+      "where": "button-magnetic.js",
+      "type": "number (px per frame)",
+      "default": "7",
+      "note": "Hop on keyboard focus."
+    },
+    {
+      "name": "--label-shift",
+      "where": "index.html, .magnet",
+      "type": "number",
+      "default": ".35",
+      "note": "Extra travel of the label as a share of the button travel."
+    },
+    {
+      "name": "--magnet-bg / --magnet-text / --magnet-glow",
+      "where": "index.html, .magnet",
+      "type": "CSS background / color / color",
+      "default": "linear-gradient(135deg,#7c3aed,#5b21b6) / #fff / rgba(124,58,237,.55)"
+    },
+    {
+      "name": "--mx / --my",
+      "where": "written by button-magnetic.js",
+      "type": "number (px, unitless)",
+      "default": "0 / 0"
+    },
+    {
+      "name": "INTRO_MS / INTRO_OFFSET",
+      "where": "button-magnetic.js",
+      "type": "demo only",
+      "default": "7000 / { x: 0.5, y: -1.15 }"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce aim() returns no pull, so buttons stay in place; the focus hop and the demo intro are skipped. The hover shadow and the focus outline remain.",
+    "other": [
+      "Native <button> elements; the movement is decorative and never changes what a click does.",
+      "Keyboard focus (:focus-visible) shows a 3px outline with a 5px offset and triggers one spring hop.",
+      "Touch pulls only while a finger is down and releases on pointerup or pointercancel.",
+      "The icon-only round button has an aria-label and its arrow glyph is aria-hidden."
+    ],
+    "gaps": [
+      "A pulled button moves its hit area with it, by up to about 40 px.",
+      "The spring is integrated per frame, so it runs faster on 120 Hz screens.",
+      "Every button is measured with getBoundingClientRect on each frame while the spring runs; fine for a few buttons, not for dozens.",
+      "Not run in a browser by the author; not tested with a screen reader."
+    ]
+  }
+}

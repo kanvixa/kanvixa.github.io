@@ -1,0 +1,226 @@
+{
+  "slug": "screen-dive",
+  "title": "Screen Dive",
+  "kind": "section",
+  "category": "Scroll animations / product showcase",
+  "description": "A 3D laptop sits beside the headline; on a button press, or as the visitor scrolls, the camera flies into its screen and the picture on the screen becomes a live HTML demo app. Inside, the demo app has its own transitions: a card that grows into a full view, staggered entrances, counting numbers and a step-by-step flow with pause and replay.",
+  "tags": [
+    "three.js",
+    "gsap",
+    "scrolltrigger",
+    "webgl",
+    "camera",
+    "laptop",
+    "view-transitions",
+    "scroll",
+    "product-showcase",
+    "no-build"
+  ],
+  "tier": {
+    "value": "L",
+    "reason": "A WebGL scene, one camera path driven by both a click and the scroll, a perspective-matched hand-over from texture to live HTML, and a small demo application with its own transitions and fallbacks."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/screen-dive/",
+    "files": [
+      "index.html",
+      "mergulho.js",
+      "hub.js",
+      "mergulho.css"
+    ],
+    "note": "mergulho.js loads tex_hub.png, tex_hub_cel.png and tex/tela_1_en.png by relative path, and index.html uses tex_hub.png for the no-WebGL picture. The two tex_hub files are screenshots of the demo app itself and must be re-shot when its markup or text changes."
+  },
+  "files": [
+    {
+      "path": "src/{{brand}}/screen-dive/screen-dive.js",
+      "from": "mergulho.js",
+      "role": "3D laptop, camera path, click and scroll drivers, texture-to-HTML hand-over, fallbacks; export `init(root, options)` that returns `destroy()`"
+    },
+    {
+      "path": "src/{{brand}}/screen-dive/demo-app.js",
+      "from": "hub.js",
+      "role": "the demo app inside the screen: view switch, staggered entrance, counting numbers, step flow, effects switch"
+    },
+    {
+      "path": "src/{{brand}}/screen-dive/screen-dive.css",
+      "from": "mergulho.css",
+      "role": "landing layout, fixed layers, demo app, mobile layout, reduced-motion rules"
+    },
+    {
+      "path": "src/{{brand}}/screen-dive/ScreenDive.<ext>",
+      "from": "index.html",
+      "role": "markup of both scenes (sky, canvas, fallback picture, `#portfolio`, `#hub`); extension follows the detected stack"
+    },
+    {
+      "path": "public/{{brand}}/screen-dive/screen-wide.png",
+      "from": "tex_hub.png",
+      "role": "screen texture, 2880 x 1800"
+    },
+    {
+      "path": "public/{{brand}}/screen-dive/screen-phone.png",
+      "from": "tex_hub_cel.png",
+      "role": "phone screen texture, 780 x 1920"
+    },
+    {
+      "path": "public/{{brand}}/screen-dive/screen-reserve.png",
+      "from": "tex/tela_1_en.png",
+      "role": "reserve texture, 1280 x 800"
+    }
+  ],
+  "dependencies": [
+    {
+      "package": "three",
+      "version": "0.185.0",
+      "license": "MIT",
+      "note": "core plus three/addons/environments/RoomEnvironment.js; both loaded with a dynamic import(), only after the WebGL2 test passes"
+    },
+    {
+      "package": "gsap",
+      "version": "3.15.1",
+      "license": "GSAP Standard License, no charge, not MIT",
+      "note": "core plus the ScrollTrigger plugin shipped in the same package; confirm the license terms at gsap.com before publishing"
+    },
+    {
+      "package": "@types/three",
+      "version": "matching three 0.185.x",
+      "license": "MIT",
+      "note": "TypeScript projects only; not referenced by the source"
+    }
+  ],
+  "media": [
+    {
+      "file": "tex_hub.png",
+      "type": "texture",
+      "size": "2880 x 1800 (16:10)",
+      "note": "Screenshot of the demo app itself (index.html?hub at 1440 x 900, scale 2). Per demos/README.md the shipped file still shows the Portuguese version of the app while the HTML is English, so the hand-over is visible until it is re-shot."
+    },
+    {
+      "file": "tex_hub_cel.png",
+      "type": "texture",
+      "size": "780 x 1920",
+      "note": "Screenshot of the demo app at 390 px wide, scale 2, full page. Same language caveat as tex_hub.png."
+    },
+    {
+      "file": "tex/tela_1_en.png",
+      "type": "texture",
+      "size": "1280 x 800 (16:10)",
+      "note": "Reserve only: loaded when tex_hub.png fails."
+    },
+    {
+      "file": "Mona Sans (variable, wdth 75..125, wght 200..900)",
+      "type": "web-font",
+      "source": "Google Fonts stylesheet linked in index.html",
+      "license": "SIL OFL 1.1 according to demos/README.md (not stated in the source; verify before publishing)"
+    }
+  ],
+  "props": [
+    {
+      "name": "Landing text",
+      "where": "index.html, #portfolio",
+      "type": "HTML",
+      "default": "h1 'Dive into the screen.', h2 'Scroll to enter.', one .sub each, button 'Open the hub', link 'Skip to scene 2', hint .dica"
+    },
+    {
+      "name": "SISTEMAS",
+      "where": "hub.js",
+      "type": "{ [key]: { nome, linha, cor, numeros: [number, label][], tabela: { titulo, colunas, linhas } } }",
+      "default": "5 systems: nfa, gria, rh, bi, crm",
+      "note": "Keys must match the data-ir values of the cards and menu buttons in index.html; the system view copies its icon from the card. A table cell that starts with ! is drawn as a warning, and the words posted, reconciled, scheduled, answered and moved up as a status pill. The step flow is shown only for the key nfa."
+    },
+    {
+      "name": "PASSOS / TEMPO_PASSO",
+      "where": "hub.js",
+      "type": "[title, detail][] / number (ms)",
+      "default": "6 steps / 1300",
+      "note": "The step flow shown in the nfa system."
+    },
+    {
+      "name": "POSE",
+      "where": "mergulho.js",
+      "type": "{ desk, cel }: { x, y, rx, ry, s, aberto }",
+      "default": "desk { .40, -1.1, .38, -.28, 1, 108 }; cel { .05, -.75, .38, -.28, .52, 108 }",
+      "note": "x is a share of the visible half width; cel is used below 760 px."
+    },
+    {
+      "name": "DIST / CAMPO",
+      "where": "mergulho.js",
+      "type": "number",
+      "default": "10 / 30",
+      "note": "Camera distance and field of view at the start of the path."
+    },
+    {
+      "name": "Laptop size",
+      "where": "mergulho.js, L, D, A, LT, AT",
+      "type": "number (scene units)",
+      "default": "L 3.2, D 2.15, A 2.1; screen LT = L - .16, AT = LT / 1.6",
+      "note": "The screen is 16:10 and the wide texture must have the same ratio."
+    },
+    {
+      "name": "EMENDA_DE / EMENDA_ATE",
+      "where": "mergulho.js",
+      "type": "number (0 to 1)",
+      "default": ".86 / .98",
+      "note": "Part of the path where the HTML is drawn over the 3D screen with a matching matrix3d."
+    },
+    {
+      "name": "LARG_LARGA / LARG_CEL",
+      "where": "mergulho.js",
+      "type": "number (px)",
+      "default": "1440 / 390",
+      "note": "Design widths of the demo app and the widths the textures were shot at. Exact match is used below 760 px wide, or from 1150 to 2160 px wide with an aspect of 1.6 or more; other windows get a crossfade with up to 6 px of blur."
+    },
+    {
+      "name": "Click dive",
+      "where": "mergulho.js, animarClique()",
+      "type": "seconds",
+      "default": "duration: 1.7, ease none (the easing is the cubic in mergulho())"
+    },
+    {
+      "name": "Scroll dive",
+      "where": "mergulho.css .demo.rolagem and mergulho.js daRolagem(), ligarRolagem()",
+      "type": "CSS length / numbers",
+      "default": "height: 420vh; camera between 5% and 75% of the section; scrub .4 (true with reduced motion)"
+    },
+    {
+      "name": "Effects mode",
+      "where": "index.html, #hub data-efeitos",
+      "type": "'demo' | 'trabalho'",
+      "default": "'demo'",
+      "note": "The on-page switch writes it. trabalho shows every view with no animation."
+    },
+    {
+      "name": "URL switches",
+      "where": "mergulho.js and hub.js, location.search",
+      "type": "query parameters",
+      "default": "none",
+      "note": "?hub starts inside the demo app; ?semvt forces the CSS alternative to the View Transitions API."
+    },
+    {
+      "name": "Colors",
+      "where": "mergulho.css and mergulho.js",
+      "type": "CSS and hex literals",
+      "default": "landing #A9B592, #DDD2B4, #1D231C; #hub --azul #1d4ed8, --fundo #eef2f7, --papel #fff, --borda #d5dce8, --texto #0f172a, --suave #475569, --ok #15803d; laptop 0x3a3d42 and 0x08090a",
+      "note": "textura() in mergulho.js repeats #eef2f7, #fff and #1d4ed8 for the phone texture."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the progress number snaps (below one half it is the landing, from one half it is the app), so entering and leaving are cuts; the 3D laptop is still loaded and drawn, without camera movement. The demo app turns off its entrances, counts and view transitions, and the CSS removes every animation and transition.",
+    "noWebGL": "If the webgl2 context test fails, or building the scene or loading throws, the canvas is hidden and a still picture of the screen (img.sem3d, with alt text) is shown; entering and leaving are cuts. When the test itself fails three.js is not downloaded.",
+    "other": [
+      "The demo app is inert until the dive ends and the landing becomes inert while the app is open, so only one of them can be reached at a time.",
+      "Focus moves to the back button on entry and to the open button on return, with preventScroll.",
+      "The canvas and the sky are aria-hidden; the demo app has an aria-label and its menu marks the current view with aria-current.",
+      "The effects switch is two buttons with aria-pressed; in the work mode every view appears with no animation.",
+      "Without the View Transitions API (or with ?semvt) the card opens with a clip-path animation instead.",
+      "The scroll version is a pure function of the scroll position, so scrolling back reverses it."
+    ],
+    "gaps": [
+      "If GSAP or ScrollTrigger fails to load, mergulho.js throws: there is no fallback for that case.",
+      "With JavaScript off only the landing text is shown; the laptop, the fallback picture and the demo app never appear.",
+      "The source has no teardown (listeners, tween, ScrollTrigger, renderer).",
+      "The shipped screen textures show the Portuguese version of the demo app, so the hand-over to the English HTML is visible until they are re-shot.",
+      "Not run in a browser by the author of this package: everything here was read from the source code and from demos/README.md."
+    ]
+  }
+}

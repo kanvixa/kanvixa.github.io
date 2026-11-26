@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal Mockup</title>
+<link rel="stylesheet" href="mockup-terminal.css">
+</head>
+<body>
+
+<main class="demo">
+  <header class="demo__head">
+    <p class="demo__eyebrow">Mockup · terminal</p>
+    <h1>A terminal that types your story.</h1>
+    <p>Give it a list of commands and outputs. It types each command, prints the result in color and starts again, with a blinking cursor and a pause button.</p>
+  </header>
+
+  <!-- ============ component ============ -->
+  <div class="mtm">
+    <div class="mtm__bar">
+      <span class="mtm__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="mtm__title">orbit-cli — deploy</span>
+      <button class="mtm__ctl" type="button" hidden>Pause</button>
+    </div>
+    <div class="mtm__body" tabindex="0" role="region" aria-label="Terminal session">
+      <div class="mtm__out" aria-hidden="true"></div>
+      <!-- The whole session as plain text, for screen readers and for when JavaScript is off. The script fills it from SCRIPT. -->
+      <pre class="mtm__text">Run the script to see the terminal session.</pre>
+    </div>
+  </div>
+</main>
+
+<script src="mockup-terminal.js"></script>
+</body>
+</html>

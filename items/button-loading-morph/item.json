@@ -1,0 +1,136 @@
+{
+  "slug": "button-loading-morph",
+  "title": "Loading Morph Button",
+  "kind": "component",
+  "category": "Buttons",
+  "description": "A button that folds into a circular progress ring while a task runs, then turns into a check or a cross and opens back into the button. It has four states (idle, loading, success, error), determinate or indeterminate progress, and a run() helper that drives them from a promise.",
+  "tags": [
+    "button",
+    "loading",
+    "progress",
+    "async",
+    "success",
+    "error",
+    "state",
+    "aria-busy",
+    "vivid",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "State lives in one data attribute; CSS does the morph and a small helper runs a promise."
+  },
+  "free": true,
+  "source": {
+    "folder": "demos/button-loading-morph/",
+    "files": [
+      "index.html",
+      "button-loading-morph.js"
+    ],
+    "note": "Styles live in the <style> block of index.html. No external requests."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/button-loading-morph.tsx",
+      "from": "button-loading-morph.js",
+      "role": "a button component with state and progress props (or an onClick that returns a promise), rendering the label, the ring, the check and the cross (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/button-loading-morph.css",
+      "from": "index.html",
+      "role": ".morph rules by data-state, ring and icon rules, morph-spin, morph-pop, morph-shake; keep the keyframes as real CSS (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "run(button, task)",
+      "where": "button-loading-morph.js",
+      "type": "(HTMLElement, (report: (value: number) => void) => Promise) => Promise",
+      "default": "idle -> loading -> success or error -> idle after RESET_MS",
+      "note": "Ignored while the button is not idle."
+    },
+    {
+      "name": "setState(button, state)",
+      "where": "button-loading-morph.js",
+      "type": "'idle' | 'loading' | 'success' | 'error'",
+      "default": "'idle'",
+      "note": "Also sets aria-busy and aria-disabled and announces the state."
+    },
+    {
+      "name": "setProgress(button, value)",
+      "where": "button-loading-morph.js",
+      "type": "number 0 to 1, or null for indeterminate",
+      "default": "0"
+    },
+    {
+      "name": "data-indeterminate",
+      "where": "attribute on the button",
+      "type": "boolean attribute",
+      "default": "absent",
+      "note": "Spinner instead of a progress arc."
+    },
+    {
+      "name": "measure(button)",
+      "where": "button-loading-morph.js",
+      "type": "(HTMLElement) => void",
+      "default": "writes --idle-w in px",
+      "note": "Call again after the label changes; only works in the idle state."
+    },
+    {
+      "name": "RESET_MS",
+      "where": "button-loading-morph.js",
+      "type": "number (ms)",
+      "default": "1800",
+      "note": "0 keeps the result on screen."
+    },
+    {
+      "name": "STATUS_TEXT",
+      "where": "button-loading-morph.js",
+      "type": "{ loading, success, error }",
+      "default": "'in progress', 'done', 'failed. Try again.'",
+      "note": "Spoken after the label."
+    },
+    {
+      "name": "--morph-color / --morph-text / --morph-surface",
+      "where": "index.html, .morph",
+      "type": "CSS color",
+      "default": "#7c3aed / #ffffff / #ffffff"
+    },
+    {
+      "name": "--morph-ok / --morph-fail / --morph-mark",
+      "where": "index.html, .morph",
+      "type": "CSS color",
+      "default": "#2dd4a7 / #ff3b5c / #0a0a12"
+    },
+    {
+      "name": "--morph-size / --morph-ms",
+      "where": "index.html, .morph",
+      "type": "CSS length / time",
+      "default": "60px / 420ms",
+      "note": "Size is both the height and the circle diameter."
+    },
+    {
+      "name": "DEMO_TASK_MS / DEMO_AUTORUN_MS",
+      "where": "button-loading-morph.js",
+      "type": "demo only",
+      "default": "2400 / 700"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce all transitions and animations on the button are removed: it switches shape at once, the indeterminate arc stands still, and the determinate arc still updates with the task.",
+    "other": [
+      "Native <button>; while busy it is aria-disabled and aria-busy rather than disabled, so keyboard focus is not lost.",
+      "One visually hidden role=status region announces '<label>: in progress', 'done' or 'failed. Try again.'.",
+      "Success and error differ by icon (check, cross) as well as by color.",
+      "The label stays in the accessibility tree in every state, so the button keeps its name while it is a circle."
+    ],
+    "gaps": [
+      "Progress percentages are not announced; only the start and the result are.",
+      "There is no per-error message: a failure always says what STATUS_TEXT.error says.",
+      "In indeterminate mode under reduced motion the arc is a still partial ring.",
+      "Custom colors are not checked for contrast.",
+      "Not run in a browser by the author; not tested with a screen reader."
+    ]
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "slug": "cursor-trail-ribbon",
+  "title": "Cursor Trail Ribbon",
+  "kind": "animation",
+  "category": "Cursors",
+  "description": "A colored ribbon drawn on a canvas follows the pointer and tapers into a soft tail that blends through a list of colors. It runs only with a fine pointer and without reduced motion, sleeps when the pointer rests, and never blocks a click.",
+  "tags": [
+    "cursor",
+    "pointer",
+    "trail",
+    "ribbon",
+    "canvas",
+    "2d",
+    "micro-interaction",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "One canvas and one script: a chain of points drawn as tapered curves."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/cursor-trail-ribbon/",
+    "files": [
+      "index.html",
+      "cursor-trail-ribbon.css",
+      "cursor-trail-ribbon.js"
+    ],
+    "note": "The effect is the .ctr-canvas element, its CSS block and the script. The rest of the page is demo content. No external requests."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/cursor-trail-ribbon.tsx",
+      "from": "cursor-trail-ribbon.js",
+      "role": "renders the canvas once and runs the ribbon loop; options as props (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/cursor-trail-ribbon.css",
+      "from": "cursor-trail-ribbon.css",
+      "role": "the `.ctr-canvas` rules and its two variables only; fold into Tailwind classes when the project uses Tailwind"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "POINTS",
+      "where": "cursor-trail-ribbon.js",
+      "type": "integer",
+      "default": "34",
+      "note": "Length of the chain. The color table is built once from it."
+    },
+    {
+      "name": "HEAD_EASE / TAIL_EASE",
+      "where": "cursor-trail-ribbon.js",
+      "type": "number (0 to 1)",
+      "default": "0.38 / 0.46",
+      "note": "Per frame at 60 fps, corrected for the real frame time."
+    },
+    {
+      "name": "MAX_WIDTH / GLOW",
+      "where": "cursor-trail-ribbon.js",
+      "type": "number (CSS px)",
+      "default": "30 / 22",
+      "note": "Width at the head, tapering to 0; canvas shadowBlur."
+    },
+    {
+      "name": "COLORS",
+      "where": "cursor-trail-ribbon.js",
+      "type": "string[] (#rrggbb)",
+      "default": "['#ff2d87', '#ff7a1a', '#ffd60a', '#2dd4a7', '#22d3ee', '#7c3aed']",
+      "note": "Head to tail. Needs at least two entries in 6-digit hex."
+    },
+    {
+      "name": "MAX_DPR",
+      "where": "cursor-trail-ribbon.js",
+      "type": "number",
+      "default": "2"
+    },
+    {
+      "name": "AUTOPILOT_DELAY_MS / AUTOPILOT_MS",
+      "where": "cursor-trail-ribbon.js",
+      "type": "number (ms)",
+      "default": "500 / 12000",
+      "note": "Idle wander for the thumbnail. 0 in AUTOPILOT_MS turns it off."
+    },
+    {
+      "name": "--ctr-z / --ctr-opacity",
+      "where": "cursor-trail-ribbon.css, :root",
+      "type": "integer / number",
+      "default": "0 / 1",
+      "note": "With --ctr-z 0 the page content must sit above the canvas."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the canvas is hidden by a CSS media query and the script removes its listeners and clears the canvas. It starts again if the setting changes while the page is open.",
+    "other": [
+      "Runs only when (pointer: fine) matches; pointer events of type touch are ignored.",
+      "The native cursor is never hidden.",
+      "The canvas is aria-hidden and has pointer-events: none.",
+      "The loop stops and the canvas is cleared when the ribbon has caught up; it also stops while the tab is hidden."
+    ],
+    "gaps": [
+      "The ribbon is decoration that moves with the pointer; there is no on-page switch to turn it off, only the system reduced-motion setting.",
+      "With --ctr-z 0 the ribbon passes behind text; with a higher value it passes in front and can cover text for a moment.",
+      "The glow uses canvas shadowBlur on every segment, which can be costly on large high-density screens.",
+      "Not run in a browser by the author: the code was checked for syntax and its selectors were read against the markup, nothing more."
+    ]
+  }
+}

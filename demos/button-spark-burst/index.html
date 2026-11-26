@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spark Burst Button</title>
+<style>
+:root{--bg:#0a0a12;--text:#f4f2ff;--muted:#a9a6c4}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:
+  radial-gradient(70% 55% at 50% 100%,rgba(124,58,237,.3),transparent 70%),
+  radial-gradient(40% 35% at 12% 12%,rgba(34,211,238,.14),transparent 70%),
+  var(--bg);
+  color:var(--text);font:16px/1.5 "Mona Sans",ui-sans-serif,system-ui,"Segoe UI",sans-serif;overflow-x:hidden}
+.stage{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:64px;padding:32px 16px}
+.intro{text-align:center;max-width:48ch}
+.intro h1{margin:0 0 6px;font-size:clamp(24px,4vw,34px);letter-spacing:-.02em}
+.intro p{margin:0;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:36px 44px;width:min(100%,1000px)}
+
+/* ---------- Spark burst button ---------- */
+.spark-btn{
+  --spark-bg:linear-gradient(135deg,#ffd60a,#ff7a1a);
+  --spark-text:#1a0f00;
+  --spark-glow:rgba(255,122,26,.6);
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:66px;max-width:100%;padding:0 38px;border:0;border-radius:20px;
+  background:var(--spark-bg);color:var(--spark-text);
+  font:inherit;font-weight:800;font-size:clamp(17px,2vw,20px);letter-spacing:.01em;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  box-shadow:0 16px 40px -12px var(--spark-glow),inset 0 1px 0 rgba(255,255,255,.45);
+  transition:box-shadow .2s,transform .12s;
+}
+.spark-btn:hover{box-shadow:0 20px 54px -8px var(--spark-glow),inset 0 1px 0 rgba(255,255,255,.45)}
+.spark-btn:active{transform:scale(.96)}
+.spark-btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.spark-btn.is-popped{animation:spark-pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes spark-pop{0%{transform:scale(.9)}55%{transform:scale(1.07)}100%{transform:scale(1)}}
+
+/* One canvas for the whole page, created by the script. It never takes clicks. */
+.spark-canvas{position:fixed;inset:0;z-index:10;width:100%;height:100%;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  /* No particles and no bounce: the click is confirmed by a still ring for a moment. */
+  .spark-btn{transition:none}
+  .spark-btn.is-popped{animation:none;box-shadow:0 0 0 4px var(--bg),0 0 0 8px var(--spark-glow)}
+}
+@media (max-width:480px){.spark-btn{width:100%}}
+</style>
+</head>
+<body>
+<main class="stage">
+  <header class="intro">
+    <h1>Spark burst button</h1>
+    <p>Every click throws sparks and confetti from the exact spot you pressed. Keyboard presses burst from the center.</p>
+  </header>
+  <div class="row">
+    <button class="spark-btn" type="button" data-spark="mix" data-spark-colors="#ffd60a,#ff7a1a,#ff2d87,#22d3ee,#2dd4a7,#ffffff">Claim your reward</button>
+    <button class="spark-btn" type="button" data-spark="sparks" data-spark-colors="#ff2d87,#ff8fc0,#ffd60a" style="--spark-bg:linear-gradient(135deg,#ff6aa9,#ff2d87);--spark-text:#14000a;--spark-glow:rgba(255,45,135,.6)"><span aria-hidden="true">&hearts;</span> Send love</button>
+    <button class="spark-btn" type="button" data-spark="confetti" data-spark-colors="#22d3ee,#2dd4a7,#3b82f6,#ffffff" style="--spark-bg:linear-gradient(135deg,#2dd4a7,#22d3ee);--spark-text:#03161a;--spark-glow:rgba(34,211,238,.55)">Ship it</button>
+    <button class="spark-btn" type="button" data-spark="sparks" data-spark-colors="#a78bfa,#7c3aed,#22d3ee,#ffffff" style="--spark-bg:linear-gradient(135deg,#7c3aed,#5b21b6);--spark-text:#ffffff;--spark-glow:rgba(124,58,237,.7)">Level up</button>
+  </div>
+</main>
+<script src="button-spark-burst.js"></script>
+</body>
+</html>

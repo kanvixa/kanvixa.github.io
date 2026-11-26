@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ Accordion with Search</title>
+<link rel="stylesheet" href="faq-accordion-search.css">
+</head>
+<body>
+
+<section class="faq" aria-labelledby="faq-title">
+  <header class="faq-head">
+    <p class="faq-eyebrow">Help center</p>
+    <h1 id="faq-title">Questions, <span>answered.</span></h1>
+    <div class="faq-search" role="search">
+      <label class="faq-sr" for="faq-q">Search the questions</label>
+      <input class="faq-search__input" id="faq-q" type="search" placeholder="Search, for example: invoice" autocomplete="off" spellcheck="false">
+      <button class="faq-search__clear" type="button" hidden>Clear</button>
+    </div>
+    <p class="faq-status" role="status" id="faq-status"></p>
+  </header>
+
+  <!-- Each question is a native <details>. Its id is the anchor: page.html#change-plan opens that answer. -->
+  <div class="faq-list">
+    <details class="faq-item" id="change-plan" open>
+      <summary><span class="faq-q">Can I change my plan later?</span></summary>
+      <div class="faq-a">
+        <p>Yes. You can move up or down at any time from the billing page. When you upgrade, the new limits apply at once and the next invoice shows the difference for the days that remain.</p>
+        <a class="faq-link" href="#change-plan">Link to this answer</a>
+      </div>
+    </details>
+
+    <details class="faq-item" id="invoices">
+      <summary><span class="faq-q">Where do I find my invoices?</span></summary>
+      <div class="faq-a">
+        <p>Every invoice is listed under Settings, then Billing. You can download each one as a PDF, and the workspace owner also receives a copy by email on the day it is issued.</p>
+        <a class="faq-link" href="#invoices">Link to this answer</a>
+      </div>
+    </details>
+
+    <details class="faq-item" id="payment-methods">
+      <summary><span class="faq-q">Which payment methods do you accept?</span></summary>
+      <div class="faq-a">
+        <p>We accept the major credit and debit cards. Annual plans can also be paid by bank transfer: ask for an invoice from the billing page and it arrives within one business day.</p>
+        <a class="faq-link" href="#payment-methods">Link to this answer</a>
+      </div>
+    </details>
+
+    <details class="faq-item" id="free-trial">
+      <summary><span class="faq-q">How does the free trial work?</span></summary>
+      <div class="faq-a">
+        <p>The trial lasts 14 days and includes every feature of the Team plan. You do not need a card to start. If you do nothing when it ends, the workspace moves to the free Starter plan.</p>
+        <a class="faq-link" href="#free-trial">Link to this answer</a>
+      </div>
+    </details>
+
+    <details class="faq-item" id="invite-team">
+      <summary><span class="faq-q">How do I invite my team?</span></summary>
+      <div class="faq-a">
+        <p>Open Members and enter the email addresses, one per line. Each person receives a link that is valid for seven days. New seats appear on the next invoice.</p>
+        <a class="faq-link" href="#invite-team">Link to this answer</a>
+      </div>
+    </details>
+
+    <details class="faq-item" id="data-export">
+      <summary><span class="faq-q">Can I export my data?</span></summary>
+      <div class="faq-a">
+        <p>Yes. Owners can export every project as a ZIP file with the original assets and a JSON file that describes the structure. The export is ready in a few minutes.</p>
+        <a class="faq-link" href="#data-export">Link to this answer</a>
+      </div>
+    </details>
+
+    <details class="faq-item" id="security">
+      <summary><span class="faq-q">How do you keep my work safe?</span></summary>
+      <div class="faq-a">
+        <p>Data is encrypted in transit and at rest, and backups run every hour. The Scale plan adds single sign-on and an audit log of who changed what.</p>
+        <a class="faq-link" href="#security">Link to this answer</a>
+      </div>
+    </details>
+
+    <details class="faq-item" id="cancel">
+      <summary><span class="faq-q">What happens when I cancel?</span></summary>
+      <div class="faq-a">
+        <p>Your plan stays active until the end of the period you paid for and no further invoice is issued. After that the workspace becomes read-only for 30 days, so you have time to export.</p>
+        <a class="faq-link" href="#cancel">Link to this answer</a>
+      </div>
+    </details>
+  </div>
+
+  <p class="faq-empty" hidden>No question matches that search. Try a shorter word, or clear the search to see every question.</p>
+</section>
+
+<script src="faq-accordion-search.js"></script>
+</body>
+</html>

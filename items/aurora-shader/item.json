@@ -1,0 +1,145 @@
+{
+  "slug": "aurora-shader",
+  "title": "Aurora Shader",
+  "kind": "background",
+  "category": "Backgrounds / WebGL",
+  "description": "Fluid curtains of light that drift across a dark sky, rendered by one fragment shader in plain WebGL with no library. When WebGL is missing or fails, a CSS gradient in the same colors takes over.",
+  "tags": [
+    "background",
+    "webgl",
+    "shader",
+    "glsl",
+    "aurora",
+    "dark",
+    "hero",
+    "css-fallback",
+    "no-dependencies",
+    "no-build"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "A hand-written fragment shader with raw WebGL setup, a CSS fallback, context-loss handling and visibility handling."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/aurora-shader/",
+    "files": [
+      "index.html",
+      "aurora-shader.js",
+      "aurora-shader.css"
+    ],
+    "note": "Self-contained: no images, no fonts, no network requests. Syntax-checked with node --check and read through; not yet run in a browser by the author, so every mode below still needs to be seen once."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/aurora-shader/AuroraShader.<ext>",
+      "from": "index.html",
+      "role": "markup: root, background wrapper with `<canvas>`, a `children` slot instead of the sample content; extension follows the detected stack"
+    },
+    {
+      "path": "components/{{brand}}/aurora-shader/aurora-shader.js",
+      "from": "aurora-shader.js",
+      "role": "options, both shaders as strings, WebGL setup, render loop, fallback, pause and reduced motion"
+    },
+    {
+      "path": "components/{{brand}}/aurora-shader/aurora-shader.css",
+      "from": "aurora-shader.css",
+      "role": "colors, canvas placement, CSS fallback gradient, shade behind the text, sample content"
+    }
+  ],
+  "dependencies": [],
+  "media": [],
+  "props": [
+    {
+      "name": "COLORS",
+      "where": "aurora-shader.js",
+      "type": "{ background: hex, bands: [hex, hex, hex] }",
+      "default": "#0b0c0a; #c8f060, #3fd0a4, #2c6e8a",
+      "note": "Six-digit hex only. bands runs from the lowest curtain to the highest and must have exactly three entries. Also written to --aurora-bg and --aurora-c0..c2 for the CSS fallback."
+    },
+    {
+      "name": "BANDS",
+      "where": "aurora-shader.js",
+      "type": "integer 1 to 6",
+      "default": "3",
+      "note": "Compiled into the shader source as a #define."
+    },
+    {
+      "name": "SPEED",
+      "where": "aurora-shader.js",
+      "type": "number",
+      "default": "1",
+      "note": "0 freezes the light."
+    },
+    {
+      "name": "INTENSITY",
+      "where": "aurora-shader.js",
+      "type": "number",
+      "default": "1"
+    },
+    {
+      "name": "FALLOFF",
+      "where": "aurora-shader.js",
+      "type": "number",
+      "default": "4.5",
+      "note": "Higher means shorter curtains."
+    },
+    {
+      "name": "HORIZON / SPREAD",
+      "where": "aurora-shader.js",
+      "type": "number 0 to 1",
+      "default": "0.56 / 0.2",
+      "note": "Height of the lowest curtain edge (0 = bottom) and the distance up to the highest. Tuned so the light sits above bottom-aligned text."
+    },
+    {
+      "name": "START_TIME",
+      "where": "aurora-shader.js",
+      "type": "number (s)",
+      "default": "14",
+      "note": "Shader time of the first frame; also the still frame under reduced motion."
+    },
+    {
+      "name": "MAX_DPR",
+      "where": "aurora-shader.js",
+      "type": "number",
+      "default": "1.5"
+    },
+    {
+      "name": "FORCE_FALLBACK",
+      "where": "aurora-shader.js",
+      "type": "boolean",
+      "default": "true when the page URL has ?fallback",
+      "note": "Test switch for the CSS fallback."
+    },
+    {
+      "name": "Fallback gradient",
+      "where": "aurora-shader.css, .aurora__bg::before and @keyframes aurora-drift",
+      "type": "CSS",
+      "default": "three radial gradients in the band colors, 22 s drift"
+    },
+    {
+      "name": "Sample content",
+      "where": "index.html, .aurora__content",
+      "type": "HTML",
+      "default": "eyebrow pill, h1, paragraph, two links",
+      "note": "Placeholder copy; replace."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce no requestAnimationFrame loop runs: one still frame is rendered at START_TIME and again on resize. In fallback mode the CSS drift animation is removed. Changing the system setting while the page is open starts or stops the loop.",
+    "noWebGL": "If no WebGL context can be created, or a shader fails to compile or link, the script logs one console.warn, sets data-aurora-shader=\"css\" on the root, hides the canvas and leaves the CSS gradient, which drifts slowly. A lost context switches to the same fallback without a warning. ?fallback in the URL forces it.",
+    "pausing": "The loop is cancelled while document.hidden is true or the root is outside the viewport (IntersectionObserver); the root also gets data-paused, which pauses the fallback animation.",
+    "other": [
+      "The background wrapper, canvas included, is aria-hidden.",
+      "Device pixel ratio is capped by MAX_DPR and the context asks for powerPreference: low-power.",
+      "A gradient shade and a text shadow keep the sample text readable under the light; sample links have a visible focus ring and the button is 48 px tall."
+    ],
+    "gaps": [
+      "After a lost WebGL context the item stays on the CSS fallback until the page reloads; there is no restore.",
+      "The fallback gradient uses color-mix(); browsers without it show the flat background color.",
+      "With JavaScript off the still CSS gradient shows.",
+      "The source has no teardown; a single-page-app install must add one.",
+      "Syntax-checked with node --check and read through; not yet run in a browser by the author, so every mode below still needs to be seen once. The shader in particular has not been compiled by a GPU driver yet."
+    ]
+  }
+}

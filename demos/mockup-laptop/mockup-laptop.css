@@ -1,0 +1,99 @@
+/* Laptop Mockup — the laptop is CSS only. The component is .mlt; everything after "demo page" is example content.
+   Without the script (or with reduced motion) the laptop is open. The script adds .is-armed (closed) and .is-open. */
+:root {
+  --violet: #7c3aed; --magenta: #ff2d87; --orange: #ff7a1a; --yellow: #ffd60a;
+  --cyan: #22d3ee; --mint: #2dd4a7; --blue: #3b82f6; --night: #0a0a12; --paper: #f7f5ff;
+  --font: "Mona Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+}
+
+/* ---------- the component ---------- */
+.mlt {
+  --mlt-width: 860px;          /* width of the base; the lid is 86% of it */
+  --mlt-ratio: 16 / 10;        /* screen shape */
+  --mlt-bezel: 12px;           /* frame around the screen */
+  --mlt-frame: #14131f;        /* lid color */
+  --mlt-metal: #d9d6ea;        /* base color */
+  --mlt-metal-dark: #a7a3c2;   /* base edge and hinge notch */
+  --mlt-screen: #fff;          /* screen background behind the slot */
+  --mlt-closed: -88deg;        /* lid angle when closed (0deg = open) */
+  --mlt-open-ms: 1100ms;       /* time the lid takes to open */
+  --mlt-perspective: calc(var(--mlt-width) * 4.6);   /* keep it above 4 x the width, or the closed lid looks wider than the base */
+  width: min(var(--mlt-width), 100%); margin-inline: auto;
+  perspective: var(--mlt-perspective); perspective-origin: 50% 100%;
+}
+.mlt__lid {
+  position: relative; width: 86%; margin-inline: auto; padding: var(--mlt-bezel);
+  border-radius: 18px 18px 0 0; background: var(--mlt-frame);
+  box-shadow: inset 0 0 0 2px #3a3850;
+  transform-origin: 50% 100%;
+}
+.mlt__cam { position: absolute; left: 50%; top: calc(var(--mlt-bezel) / 2 - 2px); width: 4px; height: 4px; border-radius: 50%; background: #4a4766; }
+/* The slot. It scrolls inside the screen and can be reached with the keyboard. */
+.mlt__screen {
+  aspect-ratio: var(--mlt-ratio); overflow: auto; border-radius: 4px; background: var(--mlt-screen);
+}
+.mlt__screen:focus-visible { outline: 3px solid var(--yellow); outline-offset: -3px; }
+.mlt__base {
+  position: relative; height: clamp(10px, 1.9vw, 18px); border-radius: 2px 2px 18px 18px;
+  background: linear-gradient(var(--mlt-metal), var(--mlt-metal-dark));
+  box-shadow: 0 30px 40px -18px rgba(10, 10, 40, .6);
+}
+.mlt__base::before {   /* the notch you open the lid by */
+  content: ""; position: absolute; left: 50%; top: 0; width: 14%; height: 45%;
+  border-radius: 0 0 10px 10px; background: var(--mlt-metal-dark); transform: translateX(-50%);
+}
+/* closed, waiting to enter the screen */
+.mlt.is-armed .mlt__lid { transform: rotateX(var(--mlt-closed)); }
+.mlt.is-armed .mlt__screen { opacity: 0; }
+/* opening: the transitions live here, so closing (arming) is instant and never seen */
+.mlt.is-armed.is-open .mlt__lid { transform: none; transition: transform var(--mlt-open-ms) cubic-bezier(.2, .7, .2, 1); }
+.mlt.is-armed.is-open .mlt__screen { opacity: 1; transition: opacity .5s calc(var(--mlt-open-ms) * .45); }
+@media (prefers-reduced-motion: reduce) {
+  .mlt .mlt__lid, .mlt .mlt__screen { transition: none !important; transform: none !important; opacity: 1 !important; }
+}
+
+/* ---------- demo page ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: #fff; font: 17px/1.5 var(--font); overflow-x: hidden;
+  background: linear-gradient(160deg, var(--blue) 0%, var(--violet) 48%, var(--magenta) 100%);
+}
+h1, h2, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+.demo { padding: clamp(20px, 4vh, 40px) clamp(16px, 5vw, 64px) 80px; }
+.demo__head { max-width: 760px; margin: 0 auto clamp(16px, 3vh, 28px); text-align: center; }
+.demo__eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--yellow); }
+.demo__head h1 { margin-top: 8px; font-size: clamp(30px, 4.6vw, 56px); line-height: 1.02; letter-spacing: -.035em; }
+.demo__head p:last-child { margin-top: 10px; }
+.demo__more { margin-top: clamp(120px, 40vh, 360px); text-align: center; }
+.demo__more h2 { font-size: clamp(26px, 3.6vw, 44px); letter-spacing: -.03em; }
+.demo__more p { max-width: 52ch; margin: 10px auto 36px; }
+
+/* Example content for the slot: a small dashboard drawn with CSS. */
+.dash { display: grid; grid-template-columns: 52px 1fr; min-height: 100%; background: var(--paper); color: var(--night); font-size: 13px; text-align: left; }
+.dash__side { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 14px 0; background: var(--night); }
+.dash__side b { width: 26px; height: 26px; border-radius: 9px; background: linear-gradient(135deg, var(--magenta), var(--yellow)); }
+.dash__side i { width: 20px; height: 20px; border-radius: 7px; background: #2a2840; }
+.dash__side i:first-of-type { background: var(--violet); }
+.dash__main { min-width: 0; padding: clamp(10px, 2vw, 20px); }
+.dash__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: clamp(15px, 1.8vw, 20px); font-weight: 800; letter-spacing: -.02em; }
+.dash__title span { font-size: 12px; font-weight: 600; letter-spacing: 0; color: #55516e; }
+.dash__kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+.dash__kpis li { padding: 10px 12px; border-radius: 12px; background: var(--c); }
+.dash__kpis b { display: block; font-size: clamp(15px, 2vw, 24px); letter-spacing: -.02em; }
+.dash__chart { display: flex; align-items: flex-end; gap: 2%; height: clamp(90px, 16vw, 190px); margin-top: 12px; padding: 12px; border-radius: 12px; background: var(--night); }
+.dash__chart i { flex: 1; height: var(--h); border-radius: 5px 5px 2px 2px; background: linear-gradient(var(--cyan), var(--violet)); }
+.dash__chart i:nth-child(n+10) { background: linear-gradient(var(--yellow), var(--magenta)); }
+.dash__rows { display: grid; gap: 8px; margin-top: 12px; }
+.dash__rows li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding: 10px 12px; border-radius: 10px; background: #fff; }
+.dash__rows span { color: #55516e; }
+@media (max-width: 560px) { .dash { grid-template-columns: 1fr; } .dash__side { display: none; } .dash__kpis { grid-template-columns: 1fr; } }
+
+.hello {
+  display: grid; place-content: center; gap: 8px; min-height: 100%; padding: 20px; text-align: center; color: var(--night);
+  background: linear-gradient(135deg, var(--yellow), var(--orange) 50%, var(--magenta));
+}
+.hello b { font-size: clamp(26px, 5vw, 56px); letter-spacing: -.04em; line-height: 1; }
+.hello span { max-width: 34ch; }

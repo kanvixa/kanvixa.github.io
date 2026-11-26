@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Confetti Celebrate</title>
+<link rel="stylesheet" href="celebrate.css">
+</head>
+<body>
+<main class="stage" id="celebrate">
+  <div class="still" id="still" aria-hidden="true"></div>
+
+  <section class="card">
+    <p class="eyebrow"><span class="tick" aria-hidden="true">✓</span> Order confirmed</p>
+    <h1>That deserves<br><span class="grad">a little noise.</span></h1>
+    <p class="lede">One button, four ways to celebrate. Pick a style and press it as often as you like.</p>
+
+    <fieldset class="styles">
+      <legend class="sr-only">Confetti style</legend>
+      <label><input type="radio" name="style" value="burst" checked><span>Burst</span></label>
+      <label><input type="radio" name="style" value="cannons"><span>Side cannons</span></label>
+      <label><input type="radio" name="style" value="stars"><span>Stars</span></label>
+      <label><input type="radio" name="style" value="fireworks"><span>Fireworks</span></label>
+    </fieldset>
+
+    <button type="button" class="fire" id="fire">Celebrate</button>
+    <p class="status" id="status" role="status" aria-live="polite">Ready when you are.</p>
+  </section>
+
+  <a class="credit" href="https://github.com/catdad/canvas-confetti" target="_blank" rel="noopener">Built on canvas-confetti (ISC)</a>
+  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+</main>
+<script type="module" src="celebrate.js"></script>
+</body>
+</html>

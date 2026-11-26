@@ -1,0 +1,110 @@
+{
+  "slug": "hub-people-management",
+  "title": "People Management Home",
+  "kind": "system-screen",
+  "category": "Business systems",
+  "description": "An HR home screen that gathers what is due: exit interviews, 30 and 90 day check-ins, half-year feedback and vacations about to expire, ordered from the oldest deadline. The HR team stops tracking dates in spreadsheets and starts the day from one prioritized list.",
+  "tags": [
+    "hr",
+    "people-management",
+    "pending-items",
+    "exit-interview",
+    "probation-check-in",
+    "vacations",
+    "kpi",
+    "hub-module",
+    "bilingual",
+    "vanilla-js",
+    "no-build"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "One working screen (indicators, pending list, vacations) in about 180 lines; the other tabs are placeholders."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/business-hub/demo/modulos_publicos/",
+    "files": [
+      "gestao_pessoas.js"
+    ],
+    "demo": "demos/hub-people-management/index.html",
+    "route": "#/gestao_pessoas",
+    "note": "One self-registering module of the Relay Hub shell. Sample data only, no network requests, no third-party library. Screen texts ship in English and Portuguese."
+  },
+  "files": [
+    {
+      "path": "src/{{brand}}/hub-people-management/Screen.<ext>",
+      "from": "business-hub/demo/modulos_publicos/gestao_pessoas.js",
+      "role": "the screen: markup built in montar(el, api), state and event handlers; extension follows the detected stack"
+    },
+    {
+      "path": "src/{{brand}}/hub-people-management/sample-data.<ext>",
+      "from": "business-hub/demo/modulos_publicos/gestao_pessoas.js",
+      "role": "the sample data constants at the top of the module, to be replaced by the customer API"
+    },
+    {
+      "path": "src/{{brand}}/hub-people-management/screen.css",
+      "from": "business-hub/demo/modulos_publicos/gestao_pessoas.js",
+      "role": "the CSS string the module injects (shell tokens --ph-*), moved to a stylesheet"
+    }
+  ],
+  "dependencies": [],
+  "requires": "business-hub",
+  "props": [
+    {
+      "name": "PENDENCIAS",
+      "where": "gestao_pessoas.js",
+      "type": "array",
+      "note": "Sample pending items: person, role, department, type and deadline. Replace with your HR API."
+    },
+    {
+      "name": "FERIAS",
+      "where": "gestao_pessoas.js",
+      "type": "array",
+      "note": "Sample vacations about to expire."
+    },
+    {
+      "name": "TIPO",
+      "where": "gestao_pessoas.js",
+      "type": "object",
+      "note": "Types of pending item and their labels."
+    },
+    {
+      "name": "CARGOS / SETORES",
+      "where": "gestao_pessoas.js",
+      "type": "arrays",
+      "note": "Roles and departments used by the sample rows."
+    },
+    {
+      "name": "ABAS",
+      "where": "gestao_pessoas.js",
+      "type": "array",
+      "note": "Tabs kept in the navigation; all but Home open the placeholder card."
+    },
+    {
+      "name": "Hub.registrar({ id, nome, resumo, manual, tour, montar })",
+      "where": "gestao_pessoas.js",
+      "type": "module definition",
+      "note": "id is \"gestao_pessoas\" and must match the file name and the route #/gestao_pessoas. manual feeds the About page of the shell, tour the guided tour."
+    },
+    {
+      "name": "P(pt, en)",
+      "where": "gestao_pessoas.js",
+      "type": "function",
+      "note": "Every visible string is a { pt, en } pair resolved by the shell language switch. Drop one side for a single-language product."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "No reduced-motion handling in this module; motion, if any, comes from the shell kit.",
+    "other": [
+      "Decorative icons are aria-hidden.",
+      "Tabs, buttons, dialogs, toasts, tables and form fields come from the hub shell kit (ui.*), so their keyboard and focus behavior is the shell's, not this file's."
+    ],
+    "gaps": [
+      "The module adds almost no ARIA of its own; structure and controls come from the shell kit.",
+      "The module has no reduced-motion rule of its own.",
+      "Areas other than the main screen open the shell placeholder card; they are not implemented.",
+      "The author syntax-checked the module with node --check; it was not run in a browser by the author. Behavior described here is read from the code."
+    ]
+  }
+}

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Effect study · screen dive and in-app transitions</title>
+<meta name="description" content="Effect study: the camera dives from a landing page into a live demo app, plus the animated transitions inside it. Sample data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
+<link rel="stylesheet" href="mergulho.css">
+
+<!-- GSAP e ScrollTrigger (versões fixas, as mesmas do protótipo). Sem build. -->
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<!-- three.js: só é baixado pelo mergulho.js quando há WebGL -->
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="hub.js"></script>
+<script type="module" src="mergulho.js"></script>
+</head>
+<body>
+
+<!-- ═════════════ CENA 1: o portfólio (paleta terrosa) ═════════════ -->
+<div class="ceu" aria-hidden="true"></div>
+<canvas id="cena" aria-hidden="true"></canvas>
+<!-- Sem WebGL: a mesma tela do hub, parada, numa moldura simples -->
+<img class="sem3d" src="tex_hub.png" alt="Laptop showing the hub home dashboard, with sample data" hidden>
+
+<main id="portfolio">
+  <section class="demo clique" aria-labelledby="t1">
+    <div class="texto">
+      <p class="rotulo">Effect study · scene 1</p>
+      <h1 id="t1">Dive into<br>the screen.</h1>
+      <p class="sub">The camera flies into the laptop and the picture on its screen becomes the real, working app.</p>
+      <div class="acoes">
+        <button class="botao" id="abrir" type="button">Open the hub <span aria-hidden="true">→</span></button>
+        <a class="direto" href="?hub">Skip to scene 2</a>
+      </div>
+      <p class="dica">Or scroll the page: the second demo is driven by scroll.</p>
+    </div>
+  </section>
+
+  <section class="demo rolagem" aria-labelledby="t2">
+    <div class="preso">
+      <div class="texto">
+        <p class="rotulo">Same transition · scroll-driven</p>
+        <h2 id="t2">Scroll to<br>enter.</h2>
+        <p class="sub">Scroll position is camera position. Scroll back up to fly back out.</p>
+        <div class="trilho" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ═════════════ CENA 2: o hub (visual do produto) ═════════════ -->
+<div id="hub" data-efeitos="demo" aria-label="Relay Hub, demo with sample data" inert>
+  <header class="barra">
+    <div class="marca"><i aria-hidden="true"></i><strong>Relay Hub</strong><span class="onde" id="onde">Home</span></div>
+    <div class="direita">
+      <div class="chave" role="group" aria-label="Effects">
+        <span class="chave-rotulo">Effects</span>
+        <button type="button" data-modo="demo" aria-pressed="true">demo</button>
+        <button type="button" data-modo="trabalho" aria-pressed="false">work</button>
+      </div>
+      <span class="selo">sample data</span>
+      <button class="sair" id="voltar" type="button"><span aria-hidden="true">←</span> Back to the page</button>
+    </div>
+  </header>
+
+  <nav class="lateral" aria-label="Hub menu">
+    <button type="button" class="item" data-ir="inicio" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>Home</button>
+    <p class="grupo">Main systems</p>
+    <button type="button" class="item" data-ir="nfa"><i style="--c:#1d4ed8"></i>Autonomous Invoice</button>
+    <button type="button" class="item" data-ir="gria"><i style="--c:#0b4a8f"></i>GRIA</button>
+    <button type="button" class="item" data-ir="rh"><i style="--c:#be185d"></i>People Management</button>
+    <button type="button" class="item" data-ir="bi"><i style="--c:#1e3a8a"></i>Sales BI</button>
+    <button type="button" class="item" data-ir="crm"><i style="--c:#0f766e"></i>AUTO CRM</button>
+    <p class="rodape-menu">21 systems on the same hub</p>
+  </nav>
+
+  <div class="conteudo" id="conteudo">
+    <!-- Painel inicial -->
+    <section class="vista inicio" id="inicio">
+      <div class="saudacao">
+        <h2>Good morning</h2>
+        <p>What is running right now across your systems.</p>
+      </div>
+      <ul class="numeros cascata">
+        <li><span data-conta="21">21</span><small>systems in the hub</small></li>
+        <li><span data-conta="128">128</span><small>invoices posted today</small></li>
+        <li><span data-conta="46">46</span><small>people online now</small></li>
+        <li><span data-conta="312">312</span><small>automated jobs today</small></li>
+      </ul>
+      <h3 class="titulo-secao">Main systems</h3>
+      <div class="cartoes cascata">
+        <button type="button" class="cartao" data-ir="nfa">
+          <i class="icone" style="--c:#1d4ed8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M10 12h5M10 16h5"/></svg></i>
+          <span class="nome">Autonomous Invoice</span><span class="linha">the bot posts the invoice</span>
+          <span class="pe"><b data-conta="128">128</b> invoices today</span>
+        </button>
+        <button type="button" class="cartao" data-ir="gria">
+          <i class="icone" style="--c:#0b4a8f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9 12 4l8 5M5 20h14M7 10v7M12 10v7M17 10v7"/></svg></i>
+          <span class="nome">GRIA</span><span class="linha">finance and accounting</span>
+          <span class="pe"><b data-conta="2314">2,314</b> entries this month</span>
+        </button>
+        <button type="button" class="cartao" data-ir="rh">
+          <i class="icone" style="--c:#be185d"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.700 6 6M16 5.200a3.200 3.200 0 0 1 0 5.600M18 14.500c1.800.9 3 2.900 3 5.500"/></svg></i>
+          <span class="nome">People Management</span><span class="linha">HR never misses a date</span>
+          <span class="pe"><b data-conta="38">38</b> check-ins on schedule</span>
+        </button>
+        <button type="button" class="cartao" data-ir="bi">
+          <i class="icone" style="--c:#1e3a8a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20v-7M11 20V5M16 20v-10M21 20v-4"/></svg></i>
+          <span class="nome">Sales BI</span><span class="linha">ask in plain English</span>
+          <span class="pe"><b data-conta="1284">1,284</b> orders this month</span>
+        </button>
+        <button type="button" class="cartao" data-ir="crm">
+          <i class="icone" style="--c:#0f766e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg></i>
+          <span class="nome">AUTO CRM</span><span class="linha">the pipeline moves itself</span>
+          <span class="pe"><b data-conta="356">356</b> cards in the pipeline</span>
+        </button>
+        <div class="cartao outros">
+          <i class="icone vazado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h.01M12 6h.01M18 6h.01M6 12h.01M12 12h.01M18 12h.01M6 18h.01M12 18h.01M18 18h.01"/></svg></i>
+          <span class="nome">16 more systems</span><span class="linha">on the same hub</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tela de um sistema: montada pelo hub.js a partir dos dados fictícios -->
+    <section class="vista sistema" id="sistema" hidden></section>
+  </div>
+</div>
+
+</body>
+</html>

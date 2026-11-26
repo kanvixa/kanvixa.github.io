@@ -1,0 +1,105 @@
+{
+  "slug": "toast-stack",
+  "title": "Toast Stack",
+  "kind": "component",
+  "category": "Feedback / notifications",
+  "description": "Stacked notifications in three types (success, warning, error) with a close button, a progress bar and auto-dismiss that pauses while the pointer or keyboard focus is on the stack. One call, toast({ type, title, message, duration }), adds a toast to an aria-live region.",
+  "tags": [
+    "toast",
+    "notification",
+    "snackbar",
+    "alert",
+    "aria-live",
+    "feedback",
+    "stack",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "One function, one delegated listener pair and CSS-driven timers."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/toast-stack/",
+    "files": [
+      "index.html",
+      "toast-stack.js"
+    ],
+    "note": "Styles live in the <style> block of index.html. No external requests."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/toast-stack.tsx",
+      "from": "toast-stack.js",
+      "role": "the region, mounted once, and an exported toast() function (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/toast-stack.css",
+      "from": "index.html",
+      "role": "region, toast, progress bar rules and the three keyframes; keep the keyframes as real CSS (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "toast(options)",
+      "where": "toast-stack.js",
+      "type": "{ type?, title?, message?, duration? } => HTMLElement",
+      "default": "type 'success', title '', message '', duration DURATION_MS"
+    },
+    {
+      "name": "DURATION_MS",
+      "where": "toast-stack.js (written to --toast-duration on each bar)",
+      "type": "number (ms)",
+      "default": "5000",
+      "note": "duration 0 = no bar, stays until closed."
+    },
+    {
+      "name": "MAX_VISIBLE",
+      "where": "toast-stack.js",
+      "type": "number",
+      "default": "4"
+    },
+    {
+      "name": "POSITION",
+      "where": "toast-stack.js (written to data-position on the region)",
+      "type": "'bottom-right' | 'bottom-left' | 'top-right' | 'top-left'",
+      "default": "'bottom-right'"
+    },
+    {
+      "name": "TYPES",
+      "where": "toast-stack.js",
+      "type": "{ [type]: { label, icon } }",
+      "default": "success, warning, error"
+    },
+    {
+      "name": "INITIAL_TOASTS / SAMPLES",
+      "where": "toast-stack.js",
+      "type": "demo content",
+      "default": "2 toasts shown on load with duration 20000; one sample per type"
+    },
+    {
+      "name": "Colors",
+      "where": "index.html, :root",
+      "type": "CSS custom properties",
+      "default": "--success #c8f060, --warning #f0c060, --error #ff8a6b, --bg #0b0c0a, --card #151713, --line #262a22, --text #f1f3ec, --muted #9aa090"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the enter and exit animations are cut to 1 ms and the progress bar is hidden; the auto-dismiss timer still runs.",
+    "other": [
+      "The stack is one container with role=region, the aria-label 'Notifications' and aria-live=polite (aria-relevant=additions), present in the DOM from page load.",
+      "Each toast carries its type as visually hidden text ('Success:', 'Warning:', 'Error:') and as an icon glyph, not only as color.",
+      "The close button is a <button> with the aria-label 'Dismiss notification: <title>' and a focus ring on keyboard focus.",
+      "Timers pause while the pointer is over a toast and while keyboard focus (:focus-visible) is inside the stack."
+    ],
+    "gaps": [
+      "Error toasts are announced politely like the others; there is no assertive role=alert.",
+      "After a toast is closed from the keyboard, focus is not moved to another element.",
+      "There is no keyboard shortcut to reach the stack or to dismiss everything.",
+      "The pause on keyboard focus relies on the CSS :has() selector.",
+      "Timers are CSS animations, so they also pause in background tabs.",
+      "Not tested with a screen reader."
+    ]
+  }
+}

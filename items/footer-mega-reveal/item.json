@@ -1,0 +1,117 @@
+{
+  "slug": "footer-mega-reveal",
+  "title": "Mega Footer with Brand Reveal",
+  "kind": "section",
+  "category": "Footers",
+  "description": "A large footer with a newsletter field that validates inline and sends nothing, four columns of links, and a giant brand name whose letters rise one by one when the visitor reaches the end of the page. Without the script or with reduced motion the brand is simply visible.",
+  "tags": [
+    "footer",
+    "mega-footer",
+    "newsletter",
+    "form-validation",
+    "brand",
+    "wordmark",
+    "scroll-reveal",
+    "intersection-observer",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "A full page section: validated form with announced messages, responsive link grid and a staggered reveal with a static fallback."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/footer-mega-reveal/",
+    "files": [
+      "index.html",
+      "footer-mega-reveal.css",
+      "footer-mega-reveal.js"
+    ],
+    "note": "The component is footer.fmr and the rules above the demo page comment; .page stands in for the end of the host page. The form never submits. No external requests."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/footer-mega-reveal.tsx",
+      "from": "index.html + footer-mega-reveal.js",
+      "role": "footer markup, reveal observer and newsletter validation; `brand`, `columns` and `onSubscribe` as props (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/footer-mega-reveal.css",
+      "from": "footer-mega-reveal.css",
+      "role": "the `.fmr*` rules and variables only; fold into Tailwind classes when the project uses Tailwind"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "Brand letters",
+      "where": "index.html, .fmr-mark",
+      "type": "HTML",
+      "default": "'NIMBRA', 6 spans",
+      "note": "Each span needs --i (0, 1, 2 ...) and may set --c. The aria-label on .fmr-mark holds the whole name."
+    },
+    {
+      "name": "--fmr-mark-size",
+      "where": "footer-mega-reveal.css, .fmr",
+      "type": "CSS length",
+      "default": "clamp(64px, 19.5vw, 300px)",
+      "note": "Coupled to the length of the brand: a longer name needs a smaller vw value, or it is clipped."
+    },
+    {
+      "name": "--fmr-reveal-ms / --fmr-stagger",
+      "where": "footer-mega-reveal.css, .fmr",
+      "type": "CSS time",
+      "default": "900ms / 70ms"
+    },
+    {
+      "name": "REVEAL_AT",
+      "where": "footer-mega-reveal.js",
+      "type": "number (0 to 1)",
+      "default": "0.35",
+      "note": "Share of the brand that must be on screen."
+    },
+    {
+      "name": "REPLAY",
+      "where": "footer-mega-reveal.js",
+      "type": "boolean",
+      "default": "true",
+      "note": "false reveals once and disconnects the observer."
+    },
+    {
+      "name": "MESSAGES",
+      "where": "footer-mega-reveal.js",
+      "type": "{ missing, invalid, done }",
+      "default": "'Enter your email address.' / 'That address looks incomplete. Use the format name@company.com.' / 'You are on the list. This demo did not send anything.'"
+    },
+    {
+      "name": "onSubscribe",
+      "where": "footer-mega-reveal.js",
+      "type": "(email: string) => void",
+      "default": "does nothing",
+      "note": "Called only with an address that passed validation. Nothing is sent by the source."
+    },
+    {
+      "name": "Colors",
+      "where": "footer-mega-reveal.css, .fmr",
+      "type": "CSS custom properties",
+      "default": "--fmr-bg #0a0a12, --fmr-ink #fff, --fmr-muted #b9b5d6, --fmr-line rgba(255,255,255,.16), --fmr-accent #ffd60a, --fmr-error #ff8fb8; --fmr-max 1240px"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the script does not arm the reveal and a CSS media query removes the transform and transition of the letters, so the brand is visible from the first paint.",
+    "other": [
+      "The brand is exposed as one image with the whole name as its label; the letter spans are aria-hidden.",
+      "The brand is visible by default: without JavaScript or without IntersectionObserver nothing is hidden.",
+      "The email field has a visible label and is described by the message line; errors set aria-invalid and return focus to the field without scrolling.",
+      "Messages are written to a role=status line; the error state is cleared as soon as the visitor types again.",
+      "The form never leaves the page and makes no request.",
+      "Link columns are inside a labelled nav; links are 40 px tall, 44 px at 860 px and below."
+    ],
+    "gaps": [
+      "Error messages use role=status (polite), not role=alert.",
+      "The email check is a simple pattern plus the browser's own check; real validation belongs to the service behind onSubscribe.",
+      "The contrast of the letter colors against the background was not measured.",
+      "Not run in a browser by the author: the code was checked for syntax and its selectors were read against the markup, nothing more."
+    ]
+  }
+}

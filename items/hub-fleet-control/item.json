@@ -1,0 +1,116 @@
+{
+  "slug": "hub-fleet-control",
+  "title": "Fleet Control",
+  "kind": "system-screen",
+  "category": "Business systems",
+  "description": "A shared-vehicle booking screen where staff request a car, the group approver decides, and the fleet desk hands over and collects the key, so no vehicle is booked twice and every trip is traceable. Each vehicle gets an animated side-view illustration generated from its body type and color.",
+  "tags": [
+    "fleet",
+    "vehicle-booking",
+    "approval-flow",
+    "key-handover",
+    "svg-illustration",
+    "web-animations",
+    "operations",
+    "hub-module",
+    "bilingual",
+    "vanilla-js",
+    "no-build"
+  ],
+  "tier": {
+    "value": "L",
+    "reason": "About 1,040 lines: a parametric SVG vehicle renderer with seven body types, Web Animations sequences for departure and return, and the booking flow."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/business-hub/demo/modulos_publicos/",
+    "files": [
+      "controle_veiculos.js"
+    ],
+    "demo": "demos/hub-fleet-control/index.html",
+    "route": "#/controle_veiculos",
+    "note": "One self-registering module of the Relay Hub shell. Sample data only, no network requests, no third-party library. Screen texts ship in English and Portuguese."
+  },
+  "files": [
+    {
+      "path": "src/{{brand}}/hub-fleet-control/Screen.<ext>",
+      "from": "business-hub/demo/modulos_publicos/controle_veiculos.js",
+      "role": "the screen: markup built in montar(el, api), state and event handlers; extension follows the detected stack"
+    },
+    {
+      "path": "src/{{brand}}/hub-fleet-control/sample-data.<ext>",
+      "from": "business-hub/demo/modulos_publicos/controle_veiculos.js",
+      "role": "the sample data constants at the top of the module, to be replaced by the customer API"
+    },
+    {
+      "path": "src/{{brand}}/hub-fleet-control/screen.css",
+      "from": "business-hub/demo/modulos_publicos/controle_veiculos.js",
+      "role": "the CSS string the module injects (shell tokens --ph-*), moved to a stylesheet"
+    }
+  ],
+  "dependencies": [],
+  "requires": "business-hub",
+  "props": [
+    {
+      "name": "FORMATOS / REGRAS_FORMATO",
+      "where": "controle_veiculos.js",
+      "type": "objects",
+      "note": "Body types (hatch, sedan, SUV, pickups, van) with their proportions, and the rules that pick one from the model text."
+    },
+    {
+      "name": "CORES",
+      "where": "controle_veiculos.js",
+      "type": "object",
+      "note": "Paint names to hex. Paint is illustration content, not interface color."
+    },
+    {
+      "name": "DURACAO_EVENTO_MS",
+      "where": "controle_veiculos.js",
+      "type": "{ saida, retorno }",
+      "note": "Default { 2800, 2600 }. Length of the departure and return animations."
+    },
+    {
+      "name": "STATUS / COMBUSTIVEL",
+      "where": "controle_veiculos.js",
+      "type": "objects",
+      "note": "Booking status and fuel level labels."
+    },
+    {
+      "name": "EU",
+      "where": "controle_veiculos.js",
+      "type": "string",
+      "note": "Signed-in fleet manager of the sample data. Replace with your session user."
+    },
+    {
+      "name": "db",
+      "where": "controle_veiculos.js",
+      "type": "object",
+      "note": "In-memory vehicles and bookings. Replace with your API."
+    },
+    {
+      "name": "Hub.registrar({ id, nome, resumo, manual, tour, montar })",
+      "where": "controle_veiculos.js",
+      "type": "module definition",
+      "note": "id is \"controle_veiculos\" and must match the file name and the route #/controle_veiculos. manual feeds the About page of the shell, tour the guided tour."
+    },
+    {
+      "name": "P(pt, en)",
+      "where": "controle_veiculos.js",
+      "type": "function",
+      "note": "Every visible string is a { pt, en } pair resolved by the shell language switch. Drop one side for a single-language product."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce, or with the shell high-contrast mode, the vehicle does not move and the transition is skipped.",
+    "other": [
+      "Each vehicle SVG has role=img and an aria-label built from its description.",
+      "Invalid odometer input sets aria-invalid; the current view is marked with aria-current.",
+      "Tabs, buttons, dialogs, toasts, tables and form fields come from the hub shell kit (ui.*), so their keyboard and focus behavior is the shell's, not this file's."
+    ],
+    "gaps": [
+      "Vehicle illustrations carry a text label but no long description of the animation.",
+      "Areas other than the main screen open the shell placeholder card; they are not implemented.",
+      "The author syntax-checked the module with node --check; it was not run in a browser by the author. Behavior described here is read from the code."
+    ]
+  }
+}

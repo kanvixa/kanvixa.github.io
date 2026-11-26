@@ -1,0 +1,91 @@
+{
+  "slug": "hub-import-planning",
+  "title": "Import Purchase Planning",
+  "kind": "system-screen",
+  "category": "Business systems",
+  "description": "A purchasing dashboard for imported items that says what to buy, how much and by when, from the sales schedule, the bill of materials, stock and orders on the way. It takes the import buying decision out of spreadsheets and into one queue ordered by deadline.",
+  "tags": [
+    "purchasing",
+    "supply-chain",
+    "imports",
+    "mrp",
+    "planning",
+    "dashboard",
+    "business-hub",
+    "vanilla-js",
+    "no-build",
+    "bilingual"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "One dashboard with a buying queue by deadline, alerts, status per family, a monthly chart and an item record panel."
+  },
+  "free": false,
+  "requires": "business-hub",
+  "source": {
+    "folder": "demos/business-hub/demo/",
+    "files": [
+      "modulos_publicos/planejamento_importados.js",
+      "core.js",
+      "core.css"
+    ],
+    "note": "The screen is one module of the business hub shell and does not run on its own. Sample data only; the module makes no network request. demos/hub-import-planning/index.html only redirects to the hub route #/planejamento_importados."
+  },
+  "files": [
+    {
+      "path": "src/{{brand}}/hub-import-planning/planejamento_importados.<ext>",
+      "from": "business-hub/demo/modulos_publicos/planejamento_importados.js",
+      "role": "the whole screen: sample data, texts in Portuguese and English, its own style block (#pimp-css) and the mount function registered with the hub; extension follows the detected stack"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "Sample data",
+      "where": "planejamento_importados.js",
+      "type": "constants at the top of the module",
+      "default": "FAMILIAS, PRODUTOS, ITENS (purchased items), OCS (purchase orders), SEM_ESTRUTURA, MM and LOC (month names)",
+      "note": "Replace with calls to your API. Results shown on screen are stored data."
+    },
+    {
+      "name": "Hub registration",
+      "where": "planejamento_importados.js, Hub.registrar({...})",
+      "type": "{ id, ordem, grupo, icone, nome, resumo, manual, tour, montar(el, api) }",
+      "default": "id 'planejamento_importados'",
+      "note": "The id is the route (#/planejamento_importados) and the file name the shell loads on demand; change both together and add the id to the shell catalog."
+    },
+    {
+      "name": "Texts",
+      "where": "planejamento_importados.js",
+      "type": "P(pt, en) pairs",
+      "default": "Portuguese and English",
+      "note": "The shell picks the language. Keep the pairs or collapse them to one language."
+    },
+    {
+      "name": "Styles",
+      "where": "planejamento_importados.js, style block #pimp-css",
+      "type": "CSS using --ph-* tokens",
+      "default": "tokens defined in core.css",
+      "note": "Map the tokens to your design system when the screen leaves the shell."
+    },
+    {
+      "name": "Shell kit pieces used",
+      "where": "planejamento_importados.js",
+      "type": "api.ui.*",
+      "default": "badge, aviso, toast, tabela, painel, kpis, cartao, botao, barras, abas, backend, foraDaDemo",
+      "note": "Outside the shell each one needs an equivalent component."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "The module declares no motion rule of its own; any animation and its reduced-motion handling come from the shell.",
+    "other": [
+      "The queue sits in a labelled role=region; decorative icons are aria-hidden.",
+      "A 640 px breakpoint restacks the dashboard."
+    ],
+    "gaps": [
+      "Tabs, tables, modals, toasts and form fields are built by the shell kit; their keyboard and focus behavior is defined in core.js, not in this module.",
+      "Tabs other than the main screen show a placeholder card; they are not implemented in this file.",
+      "Not run in a browser by the author: the module was syntax-checked with node --check and everything stated here is read from the code."
+    ]
+  }
+}

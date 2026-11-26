@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en" class="cds--white">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orders · Carbon variant</title>
+<script src="data.js"></script>
+<script>
+  // Color mode before first paint. Carbon themes are zone classes: White (light) and Gray 100 (dark).
+  document.documentElement.className = ADMIN.theme() === 'dark' ? 'cds--g100' : 'cds--white';
+</script>
+<!-- Carbon Design System, @carbon/styles 1.50.0, Apache-2.0. Compiled style sheet, no build step.
+     The style sheet declares IBM Plex with @font-face rules that point to IBM's font host. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@carbon/styles@1.50.0/css/styles.min.css" onerror="document.documentElement.classList.add('cdn-failed')">
+<style>
+  /* Local rules: page spacing, the KPI grid, the scrolling table and the small-screen navigation.
+     Carbon's own classes do the rest. Colors come from Carbon's --cds-* tokens. */
+  :root { --afw-side-w: 16rem; --afw-table-max-h: 420px; --afw-gap: 1rem; }
+  body { line-height: 1.4; }
+  #side-nav { inline-size: var(--afw-side-w); border-inline-end: 1px solid var(--cds-border-subtle, #e0e0e0); }
+  #main { margin-inline-start: var(--afw-side-w); padding: 2rem; outline: none; }
+  .afw-menu { display: none; align-items: center; justify-content: center; color: var(--cds-icon-primary, #161616); }
+  .afw-user { display: flex; align-items: center; padding-inline: 1rem; font-size: .875rem; color: var(--cds-text-secondary, #525252); }
+  .afw-head { display: flex; align-items: center; justify-content: space-between; gap: var(--afw-gap); margin-block-end: 1.5rem; }
+  .afw-head h1 { font-size: 2rem; font-weight: 300; line-height: 1.25; }
+  .afw-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--afw-gap); margin-block-end: 1.5rem; }
+  .afw-kpi-label { color: var(--cds-text-secondary, #525252); }
+  .afw-kpi-value { margin-block: .5rem .25rem; font-size: 1.75rem; font-weight: 300; line-height: 1.2; color: var(--cds-text-primary, #161616); }
+  .afw-kpi-note { font-size: .75rem; color: var(--cds-text-helper, #6f6f6f); }
+  .afw-scroll { max-block-size: var(--afw-table-max-h); overflow: auto; }
+  .afw-scroll:focus-visible { outline: 2px solid var(--cds-focus, #0f62fe); outline-offset: -2px; }
+  .afw-scroll thead th { position: sticky; inset-block-start: 0; z-index: 1; background-color: var(--cds-layer-accent, #e0e0e0); white-space: nowrap; }
+  .afw-scroll td { white-space: nowrap; }
+  .cds--data-table .afw-num { text-align: end; font-variant-numeric: tabular-nums; }
+  .afw-status { padding: .75rem 1rem; font-size: .875rem; color: var(--cds-text-secondary, #525252); background-color: var(--cds-layer, #f4f4f4); }
+  .afw-form { padding: 0 1rem 1rem; }
+  .afw-form .cds--form-item { margin-block-end: 1rem; }
+  .afw-err:empty { display: none; }
+  .afw-err:not(:empty) { display: block; max-block-size: none; overflow: visible; margin-block-start: .25rem; font-size: .75rem; color: var(--cds-text-error, #da1e28); }
+  .afw-cdn-note { display: none; margin: 16px; padding: 12px; border: 2px solid; font: 15px/1.4 system-ui, sans-serif; }
+  .cdn-failed .afw-cdn-note { display: block; }
+
+  @media (max-width: 1200px) { .afw-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 1055px) {
+    .afw-menu { display: inline-flex; }
+    #side-nav { inline-size: 0; visibility: hidden; border-inline-end: 0; }
+    #side-nav.is-open { inline-size: var(--afw-side-w); visibility: visible; box-shadow: 0 0 0 100vmax rgba(22, 22, 22, .5); }
+    #main { margin-inline-start: 0; padding: 1rem; }
+    .afw-user { display: none; }
+  }
+  @media (max-width: 480px) { .afw-kpis { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<p class="afw-cdn-note" role="alert">The Carbon style sheet did not load from the CDN, so this variant is shown without its styles.</p>
+
+<header class="cds--header" id="shell-header" aria-label="Application header">
+  <a class="cds--skip-to-content" href="#" data-skip="main" tabindex="0">Skip to main content</a>
+  <button type="button" class="cds--header__action cds--header__menu-trigger afw-menu" id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="side-nav">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16v1.5H2zM2 9.25h16v1.5H2zM2 14.5h16V16H2z"/></svg>
+  </button>
+  <a class="cds--header__name" href="#"><span class="cds--header__name--prefix" id="brand-prefix"></span>&nbsp;<span id="brand-name"></span></a>
+  <div class="cds--header__global">
+    <span class="afw-user" id="user"></span>
+  </div>
+</header>
+
+<nav class="cds--side-nav cds--side-nav__navigation cds--side-nav--expanded cds--side-nav--ux" id="side-nav" aria-label="Side navigation">
+  <ul class="cds--side-nav__items" id="nav"></ul>
+</nav>
+
+<main class="cds--content" id="main" tabindex="-1">
+  <div class="afw-head">
+    <h1>Orders</h1>
+    <button type="button" class="cds--btn cds--btn--primary" id="new-order">New order</button>
+  </div>
+  <div class="afw-kpis" id="kpis"></div>
+  <div class="cds--data-table-container">
+    <div class="cds--data-table-header">
+      <h2 class="cds--data-table-header__title" id="orders-title">Recent orders</h2>
+      <p class="cds--data-table-header__description">Newest orders appear first.</p>
+    </div>
+    <div class="cds--data-table-content afw-scroll" tabindex="0" role="region" aria-labelledby="orders-title">
+      <table class="cds--data-table">
+        <thead>
+          <tr>
+            <th scope="col"><div class="cds--table-header-label">Order</div></th>
+            <th scope="col"><div class="cds--table-header-label">Customer</div></th>
+            <th scope="col"><div class="cds--table-header-label">Date</div></th>
+            <th scope="col" class="afw-num"><div class="cds--table-header-label afw-num">Amount</div></th>
+            <th scope="col"><div class="cds--table-header-label">Status</div></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="afw-status" id="status" role="status">The table lists every order of this demo.</p>
+  </div>
+</main>
+
+<div class="cds--modal" id="order-modal" role="presentation">
+  <div class="cds--modal-container" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+    <div class="cds--modal-header">
+      <h2 class="cds--modal-header__heading" id="order-modal-title">New order</h2>
+      <div class="cds--modal-close-button">
+        <button type="button" class="cds--modal-close" id="order-close" aria-label="Close">
+          <svg class="cds--modal-close__icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 6.4 6.4 5 10 8.6 13.6 5 15 6.4 11.4 10 15 13.6 13.6 15 10 11.4 6.4 15 5 13.6 8.6 10z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="cds--modal-content">
+      <form class="afw-form" id="order-form" novalidate>
+        <div class="cds--form-item">
+          <label for="customer" class="cds--label">Customer</label>
+          <div class="cds--text-input__field-wrapper">
+            <input type="text" class="cds--text-input" id="customer" name="customer" autocomplete="off" maxlength="60" aria-required="true" aria-describedby="customer-error">
+          </div>
+          <div class="cds--form-requirement afw-err" id="customer-error"></div>
+        </div>
+        <div class="cds--form-item">
+          <label for="amount" class="cds--label">Amount (USD)</label>
+          <div class="cds--text-input__field-wrapper">
+            <input type="number" class="cds--text-input" id="amount" name="amount" min="0.01" step="0.01" inputmode="decimal" aria-required="true" aria-describedby="amount-error">
+          </div>
+          <div class="cds--form-requirement afw-err" id="amount-error"></div>
+        </div>
+        <div class="cds--form-item">
+          <div class="cds--select">
+            <label for="order-status" class="cds--label">Status</label>
+            <div class="cds--select-input__wrapper">
+              <select class="cds--select-input" id="order-status" name="status"></select>
+              <svg class="cds--select__arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 11 3 6l.7-.7L8 9.6l4.3-4.3.7.7z"/></svg>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="cds--modal-footer">
+      <button type="button" class="cds--btn cds--btn--secondary" id="order-cancel">Cancel</button>
+      <button type="submit" class="cds--btn cds--btn--primary" form="order-form">Create order</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var D = ADMIN.data, el = ADMIN.el;
+  var TAG = { Paid: 'cds--tag--green', Pending: 'cds--tag--purple', Shipped: 'cds--tag--blue', Cancelled: 'cds--tag--red' };
+  var NARROW = '(max-width: 1055px)';   // coupled with the @media (max-width: 1055px) block above
+  var $ = function (id) { return document.getElementById(id); };
+
+  ADMIN.inertLinks();
+  var words = D.brand.split(' ');
+  $('brand-prefix').textContent = words[0];
+  $('brand-name').textContent = words.slice(1).join(' ');
+  $('user').textContent = D.user.name;
+
+  D.nav.forEach(function (item) {
+    $('nav').appendChild(el('li', { class: 'cds--side-nav__item' }, [
+      el('a', { class: 'cds--side-nav__link' + (item.current ? ' cds--side-nav__link--current' : ''), href: '#', 'aria-current': item.current ? 'page' : null }, [
+        el('span', { class: 'cds--side-nav__link-text', text: item.label })
+      ])
+    ]));
+  });
+  D.statuses.forEach(function (s) { $('order-status').appendChild(el('option', { class: 'cds--select-option', value: s, text: s })); });
+
+  function render() {
+    $('kpis').replaceChildren.apply($('kpis'), ADMIN.kpis().map(function (k) {
+      return el('div', { class: 'cds--tile' }, [
+        el('div', { class: 'afw-kpi-label', text: k.label }),
+        el('div', { class: 'afw-kpi-value', text: k.value }),
+        el('div', { class: 'afw-kpi-note', text: k.note })
+      ]);
+    }));
+    $('rows').replaceChildren.apply($('rows'), D.orders.map(function (o) {
+      return el('tr', {}, [
+        el('td', { text: o.id }),
+        el('td', { text: o.customer }),
+        el('td', { text: ADMIN.date(o.date) }),
+        el('td', { class: 'afw-num', text: ADMIN.money(o.amount) }),
+        el('td', {}, [el('span', { class: 'cds--tag ' + TAG[o.status] }, [el('span', { class: 'cds--tag__label', text: o.status })])])
+      ]);
+    }));
+  }
+
+  function setError(id, message) {
+    var input = $(id);
+    input.classList.toggle('cds--text-input--invalid', !!message);
+    input.setAttribute('aria-invalid', message ? 'true' : 'false');
+    if (message) input.parentNode.setAttribute('data-invalid', ''); else input.parentNode.removeAttribute('data-invalid');
+    $(id + '-error').textContent = message || '';
+  }
+
+  // Small-screen navigation: the header button shows and hides the side navigation.
+  var nav = $('side-nav'), menu = $('menu');
+  function setNav(open) {
+    nav.classList.toggle('is-open', open);
+    menu.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  }
+  menu.addEventListener('click', function () { setNav(!nav.classList.contains('is-open')); });
+  matchMedia(NARROW).addEventListener('change', function () { setNav(false); });
+
+  // The compiled style sheet ships no script, so the dialog behavior is written here:
+  // the page behind becomes inert, Tab stays inside, Escape closes, focus returns to the opener.
+  var modal = $('order-modal'), form = $('order-form'), opener = null;
+  var behind = [$('shell-header'), nav, $('main')];
+
+  function focusable() {
+    return Array.prototype.slice.call(modal.querySelectorAll('button, input, select, a[href]'));
+  }
+  function openModal() {
+    opener = document.activeElement;
+    behind.forEach(function (node) { node.inert = true; });
+    document.body.classList.add('cds--body--with-modal-open');
+    modal.classList.add('is-visible');
+    $('customer').focus({ preventScroll: true });
+  }
+  function closeModal() {
+    if (!modal.classList.contains('is-visible')) return;
+    modal.classList.remove('is-visible');
+    document.body.classList.remove('cds--body--with-modal-open');
+    behind.forEach(function (node) { node.inert = false; });
+    form.reset();
+    setError('customer', ''); setError('amount', '');
+    if (opener) opener.focus({ preventScroll: true });
+  }
+
+  $('new-order').addEventListener('click', openModal);
+  $('order-close').addEventListener('click', closeModal);
+  $('order-cancel').addEventListener('click', closeModal);
+  modal.addEventListener('mousedown', function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (modal.classList.contains('is-visible')) closeModal();
+      else if (nav.classList.contains('is-open')) { setNav(false); menu.focus({ preventScroll: true }); }
+      return;
+    }
+    if (e.key !== 'Tab' || !modal.classList.contains('is-visible')) return;
+    var items = focusable(), first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus({ preventScroll: true }); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus({ preventScroll: true }); }
+    else if (!modal.contains(document.activeElement)) { e.preventDefault(); first.focus({ preventScroll: true }); }
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var result = ADMIN.addOrder({ customer: $('customer').value, amount: $('amount').value, status: $('order-status').value });
+    var errors = result.errors || {};
+    setError('customer', errors.customer);
+    setError('amount', errors.amount);
+    if (result.errors) {
+      $(errors.customer ? 'customer' : 'amount').focus({ preventScroll: true });
+      return;
+    }
+    render();
+    closeModal();
+    $('status').textContent = 'Order ' + result.order.id + ' for ' + result.order.customer + ' was created.';
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

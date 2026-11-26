@@ -1,0 +1,113 @@
+{
+  "slug": "button-liquid-fill",
+  "title": "Liquid Fill Button",
+  "kind": "component",
+  "category": "Buttons",
+  "description": "A button that fills with color behind a moving wave on hover, keyboard focus and press, with the label switching to a contrast color exactly where the liquid covers it. Each button can rest at any level from empty to full, set in CSS or with setLevel().",
+  "tags": [
+    "button",
+    "hover",
+    "liquid",
+    "wave",
+    "fill",
+    "svg",
+    "cta",
+    "vivid",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "CSS variables, two SVG waves and one small enhance function."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/button-liquid-fill/",
+    "files": [
+      "index.html",
+      "button-liquid-fill.js"
+    ],
+    "note": "Styles live in the <style> block of index.html. No external requests."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/button-liquid-fill.tsx",
+      "from": "button-liquid-fill.js",
+      "role": "a button component that renders the label, the fill layer with both SVG waves and the aria-hidden second label; props for color, on-color and resting level (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/button-liquid-fill.css",
+      "from": "index.html",
+      "role": ".liquid rules, the wave and clip-path rules and the liquid-slide keyframes; keep the keyframes as real CSS (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "--liquid-color",
+      "where": "index.html, .liquid",
+      "type": "CSS color",
+      "default": "#ff2d87",
+      "note": "Border, fill and glow."
+    },
+    {
+      "name": "--liquid-on",
+      "where": "index.html, .liquid",
+      "type": "CSS color",
+      "default": "#14000a",
+      "note": "Label color where the liquid covers it."
+    },
+    {
+      "name": "--rest",
+      "where": "index.html, .liquid (or setLevel)",
+      "type": "number 0 to 1",
+      "default": "0",
+      "note": "Resting level; hover, focus and press always fill to 1."
+    },
+    {
+      "name": "--fill-ms / --wave-speed",
+      "where": "index.html, .liquid",
+      "type": "CSS time",
+      "default": "700ms / 1.6s"
+    },
+    {
+      "name": "--wave-h",
+      "where": "index.html, .liquid",
+      "type": "CSS length",
+      "default": "14px",
+      "note": "Read by the fill travel and by the label clip-path; both must use the same value."
+    },
+    {
+      "name": "setLevel(button, level)",
+      "where": "button-liquid-fill.js",
+      "type": "(HTMLElement, number) => void",
+      "default": "writes --rest, clamped to 0..1"
+    },
+    {
+      "name": "enhance(button)",
+      "where": "button-liquid-fill.js",
+      "type": "(HTMLElement) => void",
+      "default": "runs once per [data-liquid] element"
+    },
+    {
+      "name": "WAVE_FRONT / WAVE_BACK",
+      "where": "button-liquid-fill.js",
+      "type": "SVG path data",
+      "default": "four 50-unit periods in a 200-unit viewBox",
+      "note": "Coupled to the -50% slide in liquid-slide."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the wave animation is removed and the fill, the label clip and the shadow change without a transition; hover, focus and press still fill the button.",
+    "other": [
+      "Native <button>; the fill, the SVG waves and the second label are aria-hidden, so the name is read once.",
+      ":focus-visible fills the button like hover and adds a 3px white outline with a 4px offset.",
+      "The label is white on the dark page and switches to --liquid-on over the fill; the four demo pairs were chosen for at least 4.5:1 by calculation."
+    ],
+    "gaps": [
+      "The color switch of the label follows a straight line at the mid height of the wave, so parts of some letters sit a few pixels on the wrong side while the level passes through the text.",
+      "On touch screens the filled state stays after a tap until focus or hover moves elsewhere.",
+      "Custom color pairs are not checked for contrast.",
+      "Not run in a browser by the author; not tested with a screen reader."
+    ]
+  }
+}

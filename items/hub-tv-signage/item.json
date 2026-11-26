@@ -1,0 +1,109 @@
+{
+  "slug": "hub-tv-signage",
+  "title": "TV Signage Carousel",
+  "kind": "system-screen",
+  "category": "Business systems",
+  "description": "A digital signage console for internal communication: each department keeps its own playlist of images and videos, and the screen shows which TVs are on air and which lost signal. A simulated TV player previews the playlist exactly as it will cycle on the wall.",
+  "tags": [
+    "digital-signage",
+    "tv",
+    "playlist",
+    "carousel",
+    "internal-communication",
+    "device-status",
+    "svg",
+    "hub-module",
+    "bilingual",
+    "vanilla-js",
+    "no-build"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "One working screen with rotating previews and a simulated player in about 440 lines; media library and settings are placeholders."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/business-hub/demo/modulos_publicos/",
+    "files": [
+      "carrossel_tv.js"
+    ],
+    "demo": "demos/hub-tv-signage/index.html",
+    "route": "#/carrossel_tv",
+    "note": "One self-registering module of the Relay Hub shell. Sample data only, no network requests, no third-party library. Screen texts ship in English and Portuguese."
+  },
+  "files": [
+    {
+      "path": "src/{{brand}}/hub-tv-signage/Screen.<ext>",
+      "from": "business-hub/demo/modulos_publicos/carrossel_tv.js",
+      "role": "the screen: markup built in montar(el, api), state and event handlers; extension follows the detected stack"
+    },
+    {
+      "path": "src/{{brand}}/hub-tv-signage/sample-data.<ext>",
+      "from": "business-hub/demo/modulos_publicos/carrossel_tv.js",
+      "role": "the sample data constants at the top of the module, to be replaced by the customer API"
+    },
+    {
+      "path": "src/{{brand}}/hub-tv-signage/screen.css",
+      "from": "business-hub/demo/modulos_publicos/carrossel_tv.js",
+      "role": "the CSS string the module injects (shell tokens --ph-*), moved to a stylesheet"
+    }
+  ],
+  "dependencies": [],
+  "requires": "business-hub",
+  "props": [
+    {
+      "name": "PREVIEW_MS",
+      "where": "carrossel_tv.js",
+      "type": "number (ms)",
+      "note": "Default 4000. Interval of the rotating preview on each card."
+    },
+    {
+      "name": "SLIDE_S",
+      "where": "carrossel_tv.js",
+      "type": "number (s)",
+      "note": "Default 6. Seconds per slide in the simulated TV."
+    },
+    {
+      "name": "SETORES",
+      "where": "carrossel_tv.js",
+      "type": "array",
+      "note": "Departments, one playlist each."
+    },
+    {
+      "name": "MID",
+      "where": "carrossel_tv.js",
+      "type": "object",
+      "note": "Sample media. Each \"image\" or \"video\" is drawn in SVG; swap for real media URLs."
+    },
+    {
+      "name": "CSS",
+      "where": "carrossel_tv.js",
+      "type": "string",
+      "note": "Style block; the simulated TV frame keeps its own look, the rest uses shell tokens."
+    },
+    {
+      "name": "Hub.registrar({ id, nome, resumo, manual, tour, montar })",
+      "where": "carrossel_tv.js",
+      "type": "module definition",
+      "note": "id is \"carrossel_tv\" and must match the file name and the route #/carrossel_tv. manual feeds the About page of the shell, tour the guided tour."
+    },
+    {
+      "name": "P(pt, en)",
+      "where": "carrossel_tv.js",
+      "type": "function",
+      "note": "Every visible string is a { pt, en } pair resolved by the shell language switch. Drop one side for a single-language product."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the card previews stay on the first slide and the TV transition is disabled.",
+    "other": [
+      "Decorative icons are aria-hidden; grouped controls use role=group with a label.",
+      "Tabs, buttons, dialogs, toasts, tables and form fields come from the hub shell kit (ui.*), so their keyboard and focus behavior is the shell's, not this file's."
+    ],
+    "gaps": [
+      "The simulated TV advances on a timer; verify in your port that the timer is cleared when the screen unmounts.",
+      "Areas other than the main screen open the shell placeholder card; they are not implemented.",
+      "The author syntax-checked the module with node --check; it was not run in a browser by the author. Behavior described here is read from the code."
+    ]
+  }
+}

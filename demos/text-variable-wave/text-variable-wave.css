@@ -1,0 +1,81 @@
+/* 1. Demo page (not part of the component) */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: "Mona Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif; background: #ffd60a; color: #0a0a12; }
+
+/* 2. Variable wave (the product). The script wraps every letter in .wave__ch
+      and writes --w on it: 0 at rest, 1 at the crest of the wave. */
+.wave {
+  /* Variable fonts first: the wave needs a weight axis to show its best version. */
+  --wave-font: "Mona Sans", "Segoe UI Variable Display", "Segoe UI Variable", "SF Pro Display", "Roboto Flex", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --wave-min-wght: 250;        /* weight at rest; the font clamps values outside its range */
+  --wave-max-wght: 900;        /* weight at the crest */
+  --wave-min-wdth: 100;        /* width axis at rest (ignored by fonts without it) */
+  --wave-max-wdth: 125;        /* width axis at the crest */
+  --wave-lift: -0.07em;        /* vertical travel at the crest; negative = up */
+  --wave-grow: 0.3;            /* extra height at the crest in the transform fallback */
+  --wave-color-rest: #0a0a12;
+  --wave-color-crest: #7c3aed;
+  font-family: var(--wave-font);
+  font-weight: var(--wave-min-wght);
+  white-space: nowrap;
+}
+.wave__sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wave__ch {
+  --w: 0;
+  display: inline-block;
+  color: var(--wave-color-rest);
+  color: color-mix(in srgb, var(--wave-color-crest) calc(var(--w) * 100%), var(--wave-color-rest));
+  transform: translateY(calc(var(--w) * var(--wave-lift)));
+  will-change: transform;
+}
+/* Variable mode: the font has a weight axis, so the letters really get heavier. */
+.wave[data-variable-wave="variable"] .wave__ch {
+  font-weight: calc(var(--wave-min-wght) + (var(--wave-max-wght) - var(--wave-min-wght)) * var(--w));
+  font-variation-settings:
+    "wght" calc(var(--wave-min-wght) + (var(--wave-max-wght) - var(--wave-min-wght)) * var(--w)),
+    "wdth" calc(var(--wave-min-wdth) + (var(--wave-max-wdth) - var(--wave-min-wdth)) * var(--w));
+}
+/* Transform mode: static font, so the wave is shown by lifting and stretching. */
+.wave[data-variable-wave="transform"] { font-weight: 800; }
+.wave[data-variable-wave="transform"] .wave__ch {
+  transform-origin: 50% 86%;
+  transform:
+    translateY(calc(var(--w) * var(--wave-lift)))
+    scale(calc(1 + var(--w) * var(--wave-grow) * .3), calc(1 + var(--w) * var(--wave-grow)));
+}
+.wave--berry { --wave-color-rest: #ff2d87; --wave-color-crest: #0a0a12; }
+
+/* 3. Sample content (replace with your own) */
+.wave-demo {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: clamp(16px, 2.6vw, 30px) clamp(20px, 5vw, 72px) clamp(24px, 4vh, 48px);
+  overflow: hidden;
+  background:
+    radial-gradient(42% 50% at 100% 0%, #ff7a1a, transparent 72%),
+    radial-gradient(36% 44% at 0% 100%, #2dd4a7, transparent 72%),
+    #ffd60a;
+}
+.wave-demo a { color: inherit; font-weight: 700; }
+.wave-demo a:focus-visible { outline: 3px solid #0a0a12; outline-offset: 3px; border-radius: 6px; }
+.wave-demo__nav { display: flex; align-items: center; justify-content: space-between; }
+.wave-demo__brand { font-size: 1.375rem; font-weight: 800; letter-spacing: -.03em; text-decoration: none; }
+.wave-demo__navlink { font-size: .9375rem; text-underline-offset: .3em; }
+.wave-demo__body { align-self: center; }
+.wave-demo__eyebrow { margin: 0 0 .5rem; font-size: .875rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.wave-demo__title {
+  margin: 0;
+  display: grid; justify-items: start;
+  font-size: clamp(3.25rem, min(15vw, 21vh), 13rem);
+  line-height: .98;
+  letter-spacing: -.04em;
+}
+.wave-demo__foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.25rem 3rem; margin-top: clamp(16px, 3vh, 32px); }
+.wave-demo__lead { margin: 0; max-width: 34rem; font-size: clamp(1rem, 1.4vw, 1.1875rem); line-height: 1.5; font-weight: 500; }
+.wave-demo a.wave-demo__btn {
+  display: inline-flex; align-items: center; min-height: 54px; padding: 0 1.9rem;
+  border-radius: 999px; background: #0a0a12; color: #ffffff; font-size: 1.0625rem; text-decoration: none;
+}

@@ -1,0 +1,1657 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Morgan · Software Engineer</title>
+<meta name="description" content="Portfolio template for Alex Morgan, a fictional software engineer: six projects presented as asset tags, with label-maker tape, barcodes and a laser scanner.">
+<meta name="theme-color" content="#111214">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111214'/%3E%3Crect x='3' y='9' width='26' height='14' fill='%23F2C500'/%3E%3Cpath d='M6 11h2v10H6zm4 0h1v10h-1zm3 0h3v10h-3zm5 0h1v10h-1zm3 0h2v10h-2zm4 0h1v10h-1z' fill='%23111214'/%3E%3C/svg%3E">
+<script>try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')}catch(e){}</script>
+<link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Archivo and Big Shoulders Display, served from assets/fonts/. */
+@font-face{font-family:'Archivo';font-style:normal;font-weight:400 800;font-stretch:62% 125%;font-display:swap;src:url(assets/fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:400 800;font-stretch:62% 125%;font-display:swap;src:url(assets/fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Big Shoulders Display';font-style:normal;font-weight:700 900;font-display:swap;src:url(assets/fonts/big-shoulders-display-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Big Shoulders Display';font-style:normal;font-weight:700 900;font-display:swap;src:url(assets/fonts/big-shoulders-display-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Theme: asset tag. Three colors by role (c1 tape and fields, c2 accents, c3 small labels); red only on the laser, amber only for the pending state. */
+:root{
+  --ink:#111214;
+  --ink-3:#2A2D31;
+  --line:#2E3136;
+  /* By default the three roles share one yellow. To recolor the tape, change --c1 and --on-c1 (the text on it); c2 and c3 follow only if you change them too. */
+  --c1:#F2C500;--on-c1:#111214;
+  --c2:#F2C500;--on-c2:#111214;
+  --c3:#F2C500;--on-c3:#111214;
+  --tape:var(--c1);
+  --tape-ink-2:color-mix(in srgb,var(--on-c1) 75%,var(--c1));
+  --c1-deep:color-mix(in srgb,var(--c1) 37%,#000);
+  --alu:#BFC4C9;
+  --alu-ink:#1A1C1F;
+  --alu-ink-2:#232528;
+  --paper:#F7F7F2;
+  --text:#E4E6E8;
+  --muted:#A3A9AF;
+  --laser:#E5231B;
+  --pendente:#F39200;
+  --rivet:#A2A8AE;
+  --idle:#ADB1B6;
+  --steel:#3A3E43;
+  --steel-2:#5A5F65;
+  --paper-2:#4D5156;
+  --cable-1:#41454B;
+  --cable-2:#1B1D20;
+  --laser-hot:#FF6B5E;
+  --g:clamp(16px,3.4vw,48px);
+  --maxw:1344px;
+  --bar-h:72px;
+  --nav-h:0px;
+  --f-d:"Big Shoulders Display","Archivo",system-ui,sans-serif;
+  --f-b:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --out:cubic-bezier(.16,1,.3,1);
+  --vis:28px;
+  --ph:200px;
+  --press-mt:clamp(10px,2.5vh,32px);
+  --edge:max(var(--g),calc((100vw - var(--maxw)) / 2));
+  --stack-w:clamp(340px,27vw,400px);
+  --art-r:.46;
+  --tape-fs:clamp(2.5rem,5.25vw,5.25rem);
+  --settle:translate(-12px,2px) rotate(-.35deg);
+  --brushed:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='240'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0032 .92' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .8 0 0 0 -.38'/%3E%3C/filter%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0022 .55' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .45 0 0 0 -.25'/%3E%3C/filter%3E%3Crect width='640' height='240' filter='url(%23a)'/%3E%3Crect width='640' height='240' filter='url(%23b)'/%3E%3C/svg%3E");
+  --anod:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='240'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0028 .8' numOctaves='3' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .4 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='640' height='240' filter='url(%23a)'/%3E%3C/svg%3E");
+  /* chalk mark: a broken stroke over the old value */
+  --chalk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24' preserveAspectRatio='none'%3E%3Cfilter id='c' x='-2%25' y='-40%25' width='104%25' height='180%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .35' numOctaves='2' seed='7' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='5' xChannelSelector='R' yChannelSelector='G' result='d'/%3E%3CfeColorMatrix in='n' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3.2 0 0 0 -1.15' result='m'/%3E%3CfeComposite in='d' in2='m' operator='in'/%3E%3C/filter%3E%3Cpath d='M4 15C60 10 150 13 236 8' fill='none' stroke='%23F7F7F2' stroke-width='7' stroke-linecap='round' filter='url(%23c)'/%3E%3C/svg%3E");
+  --arrow-r:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='12'%3E%3Cpath d='M0 6h41M35 1.5 41 6l-6 4.5' stroke='%23BFC4C9' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  --arrow-d:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='28'%3E%3Cpath d='M6 0v25M1.5 19 6 25l4.5-6' stroke='%23BFC4C9' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--steel) var(--ink);scrollbar-width:thin;scroll-padding-top:calc(var(--bar-h) + var(--nav-h) + 8px)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--ink)}
+::-webkit-scrollbar-thumb{background:var(--steel);border:2px solid var(--ink);border-radius:6px}
+::-webkit-scrollbar-thumb:hover{background:var(--alu)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{
+  margin:0;min-width:320px;overflow-x:clip;
+  background:var(--anod) 0 0/640px 240px,var(--ink);
+  color:var(--paper);
+  font:400 1.0625rem/1.55 var(--f-b);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  caret-color:var(--tape);
+}
+::selection{background:var(--tape);color:var(--on-c1)}
+:focus-visible{outline:2px solid var(--c2);outline-offset:3px}
+main:focus{outline:none}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.3em}
+img,svg{display:block}
+h1,h2,h3,h4,p{margin:0}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.wrap{width:100%;max-width:calc(var(--maxw) + 2 * var(--g));margin-inline:auto;padding-inline:var(--g)}
+.skip{position:absolute;left:var(--g);top:0;transform:translateY(-100%);z-index:60;background:var(--tape);color:var(--on-c1);padding:10px 14px;font-weight:700;text-decoration:none}
+.skip:focus{transform:translateY(12px)}
+.pend{outline:1px dashed var(--pendente)!important;outline-offset:3px}
+.field .pend{background-color:color-mix(in srgb,var(--pendente) 30%,transparent)}
+.ico{width:16px;height:16px;flex:none}
+
+/* Sticky top bar */
+.top{position:sticky;top:0;z-index:40;background:var(--anod) 0 0/640px 240px,var(--ink);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:28px;height:var(--bar-h)}
+.mark{margin-right:auto;font:800 1.375rem/1 var(--f-d);letter-spacing:.03em;text-transform:uppercase;text-decoration:none;color:var(--paper);white-space:nowrap}
+.nav{display:flex;gap:24px}
+.nav a{padding:8px 0;font:600 .9375rem/1 var(--f-b);color:var(--alu);text-decoration:none;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.nav a:hover{color:var(--paper);border-bottom-color:var(--c2)}
+.lang{display:flex;align-items:center;gap:4px}
+.lang button{appearance:none;border:0;border-radius:0;margin:0;background:transparent;color:var(--alu);cursor:pointer;padding:9px 10px 8px;font:700 .8125rem/1 var(--f-b);font-stretch:75%;letter-spacing:.14em;transition:background-color .3s var(--out),color .3s var(--out)}
+.lang button:hover{color:var(--paper)}
+.lang button[aria-pressed="true"]{background:var(--c2);color:var(--on-c2);cursor:default}
+.lang button.is-pending{background:transparent;color:var(--pendente);outline:1px dashed var(--pendente);outline-offset:2px}
+.lang-sep{color:var(--steel-2);font-size:.8125rem}
+
+/* First screen */
+.hero{position:relative;display:flex;flex-direction:column;min-height:calc(100vh - var(--bar-h) - var(--nav-h));min-height:calc(100svh - var(--bar-h) - var(--nav-h));padding-bottom:clamp(24px,4vh,40px)}
+.press{position:relative;display:flex;align-items:center;min-height:var(--ph);margin-top:var(--press-mt);overflow:hidden;overflow:clip visible}
+.feedline{position:relative;flex:1;min-width:0}
+.track{position:relative;z-index:2;margin-right:var(--vis);overflow:hidden;padding:6px 0 12px}
+.tape{
+  display:block;
+  padding:.2em 1.2em .19em calc(var(--g) + 12px);
+  background:var(--tape);color:var(--on-c1);
+  font-family:var(--f-d);font-weight:800;font-size:calc(var(--tape-fs) * var(--fit,1));line-height:1;
+  letter-spacing:.01em;text-transform:uppercase;white-space:nowrap;
+  transform:var(--settle);
+  box-shadow:0 3px 5px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 color-mix(in srgb,var(--c1-deep) 25%,transparent);
+}
+.tape ::selection{background:var(--ink);color:var(--tape)}
+.tape-text{display:inline-block;width:max-content}
+.t-sep{padding-inline:.28em}
+.rest{position:relative;flex:1;display:flex;flex-direction:column}
+.lede{margin-top:clamp(12px,2.5vh,28px)}
+.phrase{max-width:28ch;font:400 clamp(1.5rem,2.5vw,2.25rem)/1.18 var(--f-b);font-stretch:92%;letter-spacing:-.012em;color:var(--paper);text-wrap:balance}
+.apoio{max-width:60ch;margin-top:14px;font-size:clamp(1rem,1.2vw,1.125rem);line-height:1.55;color:var(--alu);text-wrap:pretty}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:15px 20px 14px 22px;background:var(--tape);color:var(--on-c1);font:800 1.1875rem/1 var(--f-d);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;box-shadow:0 2px 3px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .25s var(--out),box-shadow .25s var(--out)}
+.btn .ico{width:18px;height:18px;transition:transform .25s var(--out)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn:hover .ico--down{transform:translateY(2px)}
+.btn:hover .ico--right{transform:translateX(3px)}
+.btn:hover .ico--out{transform:translate(2px,-2px)}
+.btn:active{transform:none;box-shadow:0 1px 2px rgba(0,0,0,.5)}
+.btn--sm{padding:12px 16px 11px 18px;font-size:1.0625rem}
+.btn--ink{background:var(--ink);color:var(--c2);box-shadow:0 2px 3px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.12)}
+.btn--ink:hover{box-shadow:0 8px 14px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.12)}
+.ext{display:inline-flex;align-items:center;gap:8px;padding:10px 0;font:600 1rem/1 var(--f-b);color:var(--alu);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.32em;text-decoration-color:color-mix(in srgb,var(--alu) 45%,transparent);transition:color .2s,text-decoration-color .2s}
+.ext:hover{color:var(--paper);text-decoration-color:var(--c2)}
+.ext .ico{width:14px;height:14px}
+
+/* Row of tags */
+.row{margin-top:auto;padding-top:clamp(16px,3vh,36px)}
+.tags-wrap{position:relative}
+/* Six tags in one row. The column counts here and in the two media queries below are coupled to the number of tags. */
+.tags{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.tag,.pl{
+  position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;
+  padding:12px 14px 0;border-radius:6px;
+  background:var(--brushed) 0 0/640px 240px,var(--alu);
+  color:var(--alu-ink);text-shadow:0 1px 0 rgba(255,255,255,.35);
+  box-shadow:0 10px 20px -4px rgba(0,0,0,.6),0 2px 3px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(0,0,0,.25);
+}
+.tag{padding-inline:12px;transition:transform .3s var(--out),box-shadow .3s var(--out)}
+.tag:hover{transform:translateY(-3px);box-shadow:0 16px 26px -6px rgba(0,0,0,.65),0 2px 3px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(0,0,0,.25)}
+.tag:focus-within{outline:2px solid var(--c2);outline-offset:3px}
+.tag:nth-child(2){background-position:-180px -40px,0 0}
+.tag:nth-child(3){background-position:-360px -120px,0 0}
+.tag:nth-child(4){background-position:-90px -170px,0 0}
+.tag:nth-child(5){background-position:-270px -10px,0 0}
+.tag:nth-child(6){background-position:-450px -90px,0 0}
+.tag:nth-child(7){background-position:-540px -200px,0 0}
+.tag-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 .75rem/1 var(--f-b);font-stretch:75%;letter-spacing:.18em;text-transform:uppercase;color:var(--alu-ink-2)}
+.rivet{flex:none;width:9px;height:9px;border-radius:50%;background:var(--rivet);box-shadow:inset 0 1px 1.5px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.7)}
+.bc{height:40px;margin-top:10px;color:var(--ink)}
+.bc svg{width:100%;height:100%}
+.bc path{fill:currentColor}
+.tag-area{align-self:flex-start;margin-top:10px;padding:4px 7px 3px;border-radius:3px;background:var(--c3);color:var(--on-c3);text-shadow:none;font:700 .75rem/1.2 var(--f-b);font-stretch:75%;letter-spacing:.12em;text-transform:uppercase;box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--ink) 20%,transparent)}
+.tag-name{margin-top:12px;padding-top:11px;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent);font:700 .9375rem/1.3 var(--f-b);font-stretch:92%;text-wrap:balance}
+.tag-name a{text-decoration:none}
+.tag-name a::after{content:"";position:absolute;inset:0;z-index:1}
+.tag-name a:focus-visible{outline:none}
+.tag:hover .tag-name a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+.tag-measure{margin:6px 0 14px;font-size:.875rem;font-stretch:92%;line-height:1.4;color:var(--alu-ink-2)}
+.tag .tag-state{margin-inline:-12px;padding-inline:12px}
+.tag-state{display:flex;align-items:center;gap:8px;margin:auto -14px 0;padding:9px 14px 10px;background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--alu-ink-2);text-shadow:none;font:700 .75rem/1 var(--f-b);font-stretch:75%;letter-spacing:.16em;text-transform:uppercase;transition:background-color .45s var(--out),color .45s var(--out)}
+.tag-state::before{content:"";flex:none;width:8px;height:8px;border:1.5px solid currentColor;transition:background-color .45s var(--out),border-color .45s var(--out)}
+.st{display:none}
+.tag[data-state="idle"] .st-idle,.tag[data-state="read"] .st-read,.tag[data-state="prod"] .st-prod,.tag[data-state="impl"] .st-impl{display:inline}
+.tag[data-state="read"]{outline:2px dashed var(--pendente);outline-offset:3px}
+.tag[data-state]:focus-within{outline:2px solid var(--c2);outline-offset:3px}
+.tag[data-state="read"] .tag-state{background:var(--pendente);color:var(--ink)}
+.tag[data-state="read"] .tag-state::before{background:var(--ink);border-color:var(--ink)}
+.tag[data-state="prod"] .tag-state,.pl .tag-state{background:var(--ink);color:var(--c3)}
+.tag[data-state="prod"] .tag-state::before,.pl .tag-state::before{background:var(--c3);border-color:var(--c3)}
+.tag[data-state="idle"] .tag-state{background:var(--idle)}
+/* Rolling out: black strip with the amber of the pending state (row tag and sheet plate) */
+.tag[data-state="impl"] .tag-state,.pl--impl .tag-state{background:var(--ink);color:var(--pendente)}
+.tag[data-state="impl"] .tag-state::before,.pl--impl .tag-state::before{background:var(--pendente);border-color:var(--pendente)}
+.readout{margin-top:16px;font:700 .75rem/1 var(--f-b);font-stretch:75%;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-variant-numeric:tabular-nums}
+/* Short laptop screens: the tag keeps code, title and state so the row fits the first screen */
+@media (min-width:1000px) and (max-height:860px){
+  .tag-measure{display:none}
+  .tag-name{margin:10px 0 12px;padding-top:9px}
+  .apoio{margin-top:10px}
+  .actions{margin-top:16px}
+}
+
+/* Scanner laser: the only red on the page */
+.laser{position:absolute;z-index:4;left:0;top:0;width:var(--w,0px);height:2px;margin-top:-1px;transform:translate(var(--x,0px),var(--y,0px));opacity:0;pointer-events:none;transition:opacity .2s linear}
+.laser.on{opacity:1;transition:opacity .2s linear,transform .3s var(--out),width .3s var(--out)}
+.laser::before{content:"";position:absolute;inset:0;border-radius:2px;background:linear-gradient(90deg,transparent,var(--laser) 10%,var(--laser-hot) 50%,var(--laser) 90%,transparent)}
+.laser.on::before{animation:jit 90ms steps(2,end) infinite}
+.laser::after{content:"";position:absolute;left:6%;right:6%;top:-3px;height:8px;background:color-mix(in srgb,var(--laser) 16%,transparent);filter:blur(2px)}
+@keyframes jit{0%{transform:translateY(-.5px)}100%{transform:translateY(.5px)}}
+
+/* Section titles: printed tape that breaks into pieces */
+.label{position:relative;display:block;width:fit-content;max-width:100%;transform:rotate(-.8deg);transform-origin:0 50%;font:800 clamp(2.25rem,4.2vw,3.5rem)/1.14 var(--f-d);letter-spacing:.01em;text-transform:uppercase}
+/* Text zoomed to 200%: a long word wraps instead of overflowing */
+.label,.thesis,.groups dt,.flow li{overflow-wrap:anywhere}
+.label>span{padding:.1em .42em .05em;-webkit-box-decoration-break:clone;box-decoration-break:clone;box-shadow:0 3px 5px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.18)}
+.label--ink>span{background:var(--ink);color:var(--paper)}
+.label--paper>span{background:var(--paper);color:var(--ink)}
+.label--paper ::selection{background:var(--ink);color:var(--paper)}
+.mini-h{font:700 .75rem/1.3 var(--f-b);font-stretch:75%;letter-spacing:.16em;text-transform:uppercase;color:var(--tape)}
+.field .mini-h{color:var(--tape-ink-2)}
+.sub-h{font:800 1.625rem/1 var(--f-d);letter-spacing:.02em;text-transform:uppercase}
+
+/* Yellow fields */
+.field{position:relative;background:var(--tape);color:var(--on-c1)}
+.field ::selection{background:var(--ink);color:var(--tape)}
+.field :focus-visible{outline-color:var(--ink)}
+
+/* About */
+.about{overflow:hidden;padding-block:clamp(88px,11vw,144px)}
+.about-grid{display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1fr);gap:clamp(48px,7vw,112px);align-items:start}
+.badge-col{position:relative;display:flex;justify-content:center}
+.strap{position:absolute;z-index:0;left:50%;top:-400px;width:26px;height:434px;margin-left:-13px;background:var(--ink);box-shadow:inset 3px 0 0 rgba(255,255,255,.07),inset -3px 0 0 rgba(0,0,0,.35)}
+.badge{position:relative;z-index:1;width:100%;max-width:320px;margin-top:60px;background:var(--paper);border-radius:14px;transform:rotate(-2.5deg);transform-origin:50% 26px;box-shadow:0 22px 34px -6px rgba(0,0,0,.34),0 3px 6px rgba(0,0,0,.2)}
+.badge-band{position:relative;display:block;height:56px;background:var(--ink);border-radius:14px 14px 0 0}
+.badge-hole{position:absolute;left:50%;top:18px;width:64px;height:12px;margin-left:-32px;border-radius:6px;background:var(--tape);box-shadow:inset 0 2px 3px rgba(0,0,0,.45)}
+.clip{position:absolute;z-index:2;left:50%;top:-30px;width:30px;height:56px;margin-left:-15px;border-radius:8px 8px 5px 5px;background:var(--brushed) 0 0/640px 240px,var(--alu);box-shadow:0 3px 5px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(0,0,0,.2)}
+.badge-photo{position:relative;display:grid;place-items:center;margin:18px 18px 0;aspect-ratio:1/1.06;overflow:hidden;border-radius:3px;background:var(--ink)}
+/* Initials drawn in CSS where a photo would go */
+.badge-initials{font:900 8.5rem/1 var(--f-d);letter-spacing:.02em;color:var(--tape)}
+.badge-photo::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(color-mix(in srgb,var(--ink) 90%,transparent) .55px,transparent 1.15px);background-size:3px 3px;mix-blend-mode:multiply;opacity:.35}
+.badge-cap{display:grid;gap:4px;padding:16px 20px 0}
+.badge-name{font:800 1.875rem/.95 var(--f-d);letter-spacing:.01em;text-transform:uppercase}
+.badge-role{font:650 .9375rem/1.3 var(--f-b)}
+.badge-loc{font:500 .875rem/1.3 var(--f-b);color:var(--paper-2)}
+.bc--badge{height:34px;margin:14px 20px 0;padding-bottom:20px;box-sizing:content-box}
+.about-text{min-width:0;padding-top:12px}
+.about-copy{display:grid;gap:18px;max-width:62ch;margin:32px 0 56px}
+.about-copy p{font-size:clamp(1.0625rem,1.3vw,1.1875rem);line-height:1.55;text-wrap:pretty}
+.about-copy p:first-child{font-size:clamp(1.125rem,1.45vw,1.3125rem);line-height:1.5}
+.trail{list-style:none;margin:18px 0 0;padding:0;border-top:2px solid var(--ink)}
+.trail li{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:6px 28px;padding:18px 0 20px;border-bottom:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+.yr{padding-top:3px;font:700 1rem/1.35 var(--f-b);font-stretch:75%;letter-spacing:.06em;text-transform:uppercase;font-variant-numeric:tabular-nums lining-nums}
+.trail h4{font:700 1.125rem/1.3 var(--f-b)}
+.trail .org{font-weight:500}
+.trail p{max-width:62ch;margin-top:4px;color:var(--tape-ink-2);line-height:1.5}
+.edu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px 48px;margin-top:48px}
+.edu-list{list-style:none;margin:18px 0 0;padding:0;border-top:2px solid var(--ink)}
+.edu-list li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px;padding:14px 0 15px;border-bottom:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+.edu-list strong{font-weight:700}
+.edu-list span{color:var(--tape-ink-2);font-variant-numeric:tabular-nums}
+
+/* Cable labels */
+.cables{list-style:none;margin:16px 0 0;padding:0 14px;display:flex;flex-wrap:wrap;gap:14px 20px;isolation:isolate}
+.cables li{position:relative;padding:6px 10px 5px;background:var(--paper);color:var(--ink);border-radius:2px;font:600 .8125rem/1.25 var(--f-b);font-stretch:88%;box-shadow:0 2px 3px rgba(0,0,0,.45),inset 0 -1px 0 rgba(0,0,0,.12)}
+.cables li::before{content:"";position:absolute;z-index:-1;left:-14px;right:-14px;top:50%;height:6px;margin-top:-3px;border-radius:3px;background:linear-gradient(var(--cable-1),var(--cable-2));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 2px rgba(0,0,0,.5)}
+
+/* Projects: one sheet per row */
+.projects{position:relative;padding-block:clamp(72px,9vw,120px) clamp(48px,6vw,80px);border-top:1px solid var(--line)}
+.sec-p{max-width:60ch;margin-top:28px;font-size:1.125rem;line-height:1.55;color:var(--text)}
+.fichas{margin-top:clamp(40px,5vw,64px)}
+.ficha{display:grid;grid-template-columns:232px minmax(0,1fr);gap:clamp(32px,4.5vw,64px);padding-block:clamp(48px,6vw,80px);border-top:1px solid var(--line)}
+.ficha--r{grid-template-columns:minmax(0,1fr) 232px}
+.ficha--r .ficha-plate{order:2}
+.ficha-plate{position:sticky;top:calc(var(--bar-h) + var(--nav-h) + 28px);align-self:start}
+.pl{padding:14px 16px 0;border-radius:8px}
+.pl-name{margin-top:12px;padding-top:11px;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent);font:800 1.625rem/1 var(--f-d);letter-spacing:.02em;text-transform:uppercase;text-wrap:balance}
+.pl .tag-state{margin:16px -16px 0;padding:11px 16px 12px}
+.ficha-body{min-width:0;display:grid;gap:clamp(32px,3.4vw,44px);align-content:start}
+.ficha-title{max-width:22ch;font:800 clamp(2rem,3.4vw,3.125rem)/.98 var(--f-d);letter-spacing:.005em;text-transform:uppercase;text-wrap:balance}
+.ficha-line{max-width:56ch;margin-top:14px;font:400 clamp(1.125rem,1.5vw,1.3125rem)/1.45 var(--f-b);color:var(--alu);text-wrap:pretty}
+.spec{margin:0}
+.spec>div{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:8px 32px;padding:20px 0 22px;border-top:1px solid var(--line)}
+.spec:not(.spec--num)>div{grid-template-columns:minmax(0,1fr);gap:10px}
+.spec dt{padding-top:4px;font:700 .75rem/1.3 var(--f-b);font-stretch:75%;letter-spacing:.16em;text-transform:uppercase;color:var(--tape)}
+.spec dd{margin:0;max-width:68ch;color:var(--text);line-height:1.6;text-wrap:pretty}
+.spec .res{font-size:1.125rem;line-height:1.55;color:var(--paper)}
+.spec--split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,3.6vw,56px)}
+.spec--split>div{grid-template-columns:minmax(0,1fr);align-content:start;gap:10px}
+.spec--split>.sp-sit{grid-column:1 / -1}
+.spec--split>.sp-did{grid-column:1;grid-row:2 / span 2}
+.spec--split>.sp-how{grid-column:2;grid-row:2}
+.spec--split>.sp-res{grid-column:2;grid-row:3}
+.did{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:d}
+.did li{position:relative;padding-left:2.25rem;counter-increment:d}
+.did li::before{content:counter(d,decimal-leading-zero);position:absolute;left:0;top:.22em;font:700 .8125rem/1.3 var(--f-b);font-stretch:75%;letter-spacing:.06em;color:var(--muted);font-variant-numeric:tabular-nums}
+.did strong{font-weight:700;color:var(--paper)}
+.dd-p{margin-top:12px}
+/* Feature list: the filled square is live, the hollow one is still rolling out */
+.feat{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.feat li{position:relative;padding-left:1.375rem}
+.feat li::before{content:"";position:absolute;left:0;top:.56em;width:8px;height:8px;background:var(--c2)}
+.feat .is-next::before{background:none;border:1.5px solid var(--alu)}
+.stamp{display:inline-block;margin-left:.5em;padding:3px 7px 2px;border:1px solid color-mix(in srgb,var(--alu) 55%,transparent);color:var(--alu);font:700 .75rem/1.2 var(--f-b);font-stretch:75%;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;vertical-align:.14em}
+/* Measurements: the value takes the label column of the sheet */
+.mini-h+.spec{margin-top:14px}
+.spec--num>div{align-items:baseline}
+.spec--num dt{padding-top:0;font:800 clamp(1.5rem,2.2vw,1.875rem)/1.05 var(--f-b);font-stretch:72%;letter-spacing:-.005em;text-transform:none;color:var(--c2);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+
+.ba{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:24px 44px;margin-top:16px}
+.ba-item{padding-top:14px;border-top:1px solid var(--line)}
+.ba-k{font:700 .75rem/1.35 var(--f-b);font-stretch:75%;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ba-v{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin-top:14px;font-variant-numeric:tabular-nums lining-nums}
+.ba del{position:relative;text-decoration:none;color:var(--muted);font:600 1.375rem/1.1 var(--f-b);font-stretch:80%;white-space:nowrap}
+.ba del::after{content:"";position:absolute;left:-3%;right:-3%;top:50%;height:.4em;margin-top:-.2em;background:var(--chalk) 0 0/100% 100% no-repeat;opacity:.6;transform:rotate(-3deg);pointer-events:none}
+.ba ins{text-decoration:none;color:var(--c2);font:800 clamp(2rem,3.2vw,2.75rem)/1 var(--f-b);font-stretch:72%;letter-spacing:-.005em}
+.ba--lead ins{font-size:clamp(2.5rem,4.4vw,3.75rem)}
+
+.flow{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--tape);color:var(--on-c1);transform:rotate(-.25deg);box-shadow:0 3px 6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 color-mix(in srgb,var(--c1-deep) 25%,transparent)}
+.flow ::selection{background:var(--ink);color:var(--tape)}
+.flow li{position:relative;padding:12px 14px 16px;font:600 .9375rem/1.3 var(--f-b);font-stretch:92%}
+.flow li+li{border-left:2px dashed color-mix(in srgb,var(--ink) 40%,transparent)}
+.flow li+li::before,.flow li+li::after{content:"";position:absolute;left:-7px;width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.flow li+li::before{top:-6px}
+.flow li+li::after{bottom:-6px}
+.flow-n{display:block;margin-bottom:6px;font:700 .75rem/1 var(--f-b);font-stretch:75%;letter-spacing:.12em;color:var(--tape-ink-2);font-variant-numeric:tabular-nums}
+.flow--lg li{padding:16px 16px 20px;font-size:1.0625rem}
+
+.ficha-links{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.ficha-title .stamp{vertical-align:middle}
+
+/* Method */
+.eco{padding-block:clamp(88px,11vw,144px)}
+.eco-head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px 64px;align-items:end}
+.eco-lede{max-width:56ch;font-size:clamp(1.125rem,1.45vw,1.3125rem);line-height:1.5;text-wrap:pretty}
+.thesis-block{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 64px;align-items:end;margin-top:clamp(48px,6vw,80px)}
+.thesis{transform:rotate(-.6deg);transform-origin:0 50%;font:800 clamp(2rem,4.4vw,4rem)/1.12 var(--f-d);letter-spacing:.005em;text-transform:uppercase;text-wrap:balance}
+.thesis span{padding:.06em .3em .02em;background:var(--ink);color:var(--tape);-webkit-box-decoration-break:clone;box-decoration-break:clone;box-shadow:0 3px 6px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.14)}
+.thesis ::selection{background:var(--tape);color:var(--on-c1)}
+.thesis-p{max-width:52ch;font-size:1.125rem;line-height:1.55}
+.eco-map{margin:clamp(56px,7vw,96px) 0 0}
+.chain{position:relative;list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px}
+.chain::before{content:"";position:absolute;left:4%;right:4%;top:50%;height:10px;margin-top:-5px;border-radius:5px;background:var(--ink);box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 3px 4px color-mix(in srgb,var(--c1-deep) 35%,transparent)}
+.enode{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;padding:16px 18px 18px;border-radius:8px;background:var(--brushed) 0 0/640px 240px,var(--alu);color:var(--alu-ink);text-shadow:0 1px 0 rgba(255,255,255,.35);box-shadow:0 14px 24px -8px color-mix(in srgb,var(--c1-deep) 55%,transparent),0 2px 3px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(0,0,0,.25)}
+.enode:nth-child(2){background-position:-220px -60px,0 0}
+.enode:nth-child(3){background-position:-410px -150px,0 0}
+.enode+.enode::before{content:"";position:absolute;left:-32px;top:50%;margin-top:-9px;border-left:14px solid var(--ink);border-block:9px solid transparent}
+.enode-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.enode h4{font:800 1.375rem/1 var(--f-d);letter-spacing:.02em;text-transform:uppercase}
+.e-num{font-weight:800;font-variant-numeric:tabular-nums lining-nums}
+.e-d{font-size:1rem;line-height:1.42;color:var(--alu-ink-2)}
+.enode--end{background:var(--ink);color:var(--paper);text-shadow:none}
+.enode--end .e-d{color:var(--alu)}
+.enode--end .rivet{background:var(--steel);box-shadow:inset 0 1px 1.5px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.12)}
+.enode--end .e-num{color:var(--c2)}
+.enode--end ::selection{background:var(--tape);color:var(--on-c1)}
+
+/* Skills */
+.skills{position:relative;padding-block:clamp(88px,11vw,136px)}
+.groups{margin:clamp(40px,5vw,64px) 0 0;border-top:1px solid var(--line)}
+.groups>div{display:grid;grid-template-columns:17rem minmax(0,1fr);gap:16px 40px;align-items:center;padding:24px 0 26px;border-bottom:1px solid var(--line)}
+.groups dt{justify-self:start;padding:.12em .4em .06em;background:var(--c3);color:var(--on-c3);font:800 1.5rem/1.05 var(--f-d);letter-spacing:.02em;text-transform:uppercase;transform:rotate(-.6deg);box-shadow:0 2px 4px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+.groups dt ::selection,.groups dt::selection{background:var(--on-c3);color:var(--c3)}
+.groups dd{margin:0}
+/* Chips: a small single-color icon plus the name */
+.selos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 12px}
+.selo{display:inline-flex;align-items:center;gap:9px;padding:4px 12px 4px 4px;background:var(--paper);color:var(--ink);border-radius:2px;font:700 .9375rem/1.1 var(--f-b);font-stretch:85%;transform:rotate(-.4deg);box-shadow:0 2px 3px rgba(0,0,0,.45),inset 0 -1px 0 rgba(0,0,0,.12)}
+.selo:nth-child(even){transform:rotate(.35deg)}
+.selo:nth-child(3n){transform:rotate(-.15deg)}
+.selos ::selection{background:var(--ink);color:var(--paper)}
+.lg{position:relative;flex:none;width:30px;height:30px;border-radius:2px;background:var(--ink)}
+.lg::before{content:"";position:absolute;inset:4px;background:var(--c2);-webkit-mask:var(--m) center / contain no-repeat;mask:var(--m) center / contain no-repeat}
+.selo.gen{gap:8px;padding:8px 12px 7px 10px}
+.selo.gen .lg{width:18px;height:18px;background:none}
+.selo.gen .lg::before{inset:0;background:var(--paper-2)}
+
+/* Contact */
+.contact{padding-block:clamp(88px,11vw,144px)}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px;align-items:end}
+.contact-p{max-width:46ch;font-size:clamp(1.125rem,1.6vw,1.375rem);line-height:1.5}
+.contact-actions{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:14px}
+.foot{padding-block:28px 40px}
+.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 32px}
+.foot p{color:var(--muted);font-size:1rem}
+.foot a{color:var(--alu);font-size:1rem;text-decoration-color:color-mix(in srgb,var(--alu) 45%,transparent)}
+.foot a:hover{color:var(--paper);text-decoration-color:var(--c2)}
+.bc--foot{width:200px;height:26px;margin:0;color:var(--steel)}
+
+/* The tape settles into place: it is fully visible from the start, without waiting for the animation */
+@keyframes feed{
+  0%{transform:translate(calc(100% + 24px),0) rotate(0deg);animation-timing-function:linear}
+  74%{transform:translate(0,0) rotate(0deg)}
+  82%{transform:translate(0,0) rotate(0deg);animation-timing-function:cubic-bezier(.16,1,.3,1)}
+  100%{transform:var(--settle)}
+}
+@keyframes seam{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.motion .tape{animation:feed 3s linear .35s both}
+
+/* End-to-end stack: aluminium plates from the network (bottom) to AI (top).
+   Edge colors by group: l1 and l2 use c3, l3 and l4 use c1, l5 uses c2; axis and pulse use c2. */
+.stack{margin:0;container-type:inline-size}
+.stack .l1,.stack .l2{--lc:var(--c3)}
+.stack .l3,.stack .l4{--lc:var(--c1)}
+.stack .l5{--lc:var(--c2)}
+.stack-art{position:relative;height:calc(100cqw * var(--art-r) * 2.1)}
+.stack-art svg{position:absolute;left:0;top:0;width:auto;height:100%;overflow:visible}
+.stack .st-alu{fill:var(--alu)}
+.stack .topo-f{fill:url(#st-alu);stroke:color-mix(in srgb,var(--alu-ink) 55%,transparent);stroke-width:1;vector-effect:non-scaling-stroke}
+.stack .lado-d{fill:var(--lc)}
+.stack .lado-e{fill:color-mix(in srgb,var(--lc) 62%,var(--ink))}
+.stack .glifo *{fill:none;stroke:var(--alu-ink-2);stroke-width:1.25;vector-effect:non-scaling-stroke}
+.stack .glifo .cheio{fill:color-mix(in srgb,var(--alu-ink) 22%,transparent)}
+.stack .glifo .ac,.stack .glifo .ac-cheio{fill:var(--lc);stroke:var(--alu-ink)}
+.stack .glifo .tr{stroke-dasharray:2 3}
+.stack .glifo .riv{fill:var(--rivet);stroke:color-mix(in srgb,var(--ink) 55%,transparent)}
+.stack .guia{stroke:var(--steel);stroke-width:1;vector-effect:non-scaling-stroke}
+.stack .guia-p{fill:var(--lc)}
+.stack .eixo{stroke:color-mix(in srgb,var(--c2) 60%,transparent);stroke-width:1;stroke-dasharray:10 4 2 4;vector-effect:non-scaling-stroke}
+.stack .seta{fill:none;stroke:var(--c2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.stack .pulso{stroke:var(--c2);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:44 1200;stroke-dashoffset:44}
+.stack .no{fill:var(--c2)}
+.stack .no-anel{fill:var(--ink);stroke:var(--c2);stroke-width:1;vector-effect:non-scaling-stroke}
+.stack .ping{fill:none;stroke:var(--c2);stroke-width:1;vector-effect:non-scaling-stroke;opacity:0;transform-box:fill-box;transform-origin:center}
+.stack-rot{list-style:none;margin:0;padding:0}
+.stack-rot li{position:absolute;left:calc(var(--art-r) * 100%);right:0;top:var(--y);transform:translateY(-50%);padding-left:8px}
+.stack-rot .cod{display:inline-block;margin-right:7px;font:700 .75rem/1 var(--f-b);font-stretch:75%;letter-spacing:.1em;color:var(--lc);font-variant-numeric:tabular-nums lining-nums}
+.stack-rot b{font:700 1.0625rem/1.2 var(--f-b);color:var(--paper)}
+.stack-rot small{display:block;margin-top:3px;font-size:.8125rem;line-height:1.35;color:var(--alu)}
+.stack-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.8125rem;line-height:1.4;color:var(--muted)}
+.stack-btn{appearance:none;display:inline-flex;align-items:center;gap:8px;margin:0;padding:8px 10px 7px;border:1px solid var(--steel);border-radius:3px;background:transparent;color:var(--alu);font:700 .75rem/1 var(--f-b);font-stretch:75%;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:color .2s,border-color .2s}
+.stack-btn:hover{color:var(--paper);border-color:var(--c2)}
+.stack-btn svg{width:10px;height:10px;fill:currentColor}
+.stack-btn .when-paused,.stack-btn .i-play,.is-paused .stack-btn .when-run,.is-paused .stack-btn .i-pause{display:none}
+.is-paused .stack-btn .when-paused,.is-paused .stack-btn .i-play{display:inline}
+html:not(.motion) .stack-btn{display:none}
+@keyframes st-corre{0%{stroke-dashoffset:44}72%,100%{stroke-dashoffset:-640}}
+@keyframes st-ping{0%{opacity:0;transform:scale(1)}3%{opacity:.9}22%,100%{opacity:0;transform:scale(3.2)}}
+.motion .stack .pulso{animation:st-corre 6s linear infinite}
+.motion .stack .ping{animation:st-ping 6s ease-out infinite var(--d)}
+.stack.is-paused .pulso,.stack.is-paused .ping{animation-play-state:paused}
+/* From 901 px up the stack shares the first screen with the tape and the text, in its own column on the right */
+@media (min-width:901px){
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--stack-w) + var(--edge));grid-template-rows:auto 1fr auto}
+  .rest{display:contents}
+  .press{grid-area:1 / 1}
+  .lede{grid-area:2 / 1;align-self:start;max-width:none;margin-inline:0;padding-left:var(--edge);padding-right:clamp(24px,3vw,40px)}
+  .stack{grid-area:1 / 2 / 3 / 3;align-self:start;margin-top:var(--press-mt);padding-right:var(--edge)}
+  .row{grid-area:3 / 1 / 4 / -1}
+}
+/* Tape in two lines: on phones and when the stack shares the width with it (901 to 1180 px) */
+@media (max-width:720px),(min-width:901px) and (max-width:1180px){
+  .tape{white-space:normal;padding:.42em .9em .5em calc(var(--g) + 8px)}
+  .t-name{display:block;width:max-content;font-size:1.95em;line-height:.92}
+  .t-sep{display:none}
+  .t-tag{display:block;width:max-content;margin-top:.32em;letter-spacing:.03em}
+}
+@media (min-width:901px) and (max-width:1180px){
+  :root{--stack-w:clamp(280px,33vw,340px);--art-r:.4}
+  .tape{--tape-fs:clamp(24px,3.2vw,36px)}
+}
+
+/* Below 1180 px, two rows of three tags; on phones, three rows of two */
+@media (max-width:1180px){
+  .tags{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* Up to 1080 px the menu drops to a second row of the bar: aluminium tags on a cable, scrolling sideways when they do not fit */
+@media (max-width:1080px){
+  :root{--nav-h:2.75rem}
+  .bar{flex-wrap:wrap;height:auto;row-gap:0}
+  .mark{display:flex;align-items:center;height:var(--bar-h)}
+  .nav{order:9;flex:0 0 calc(100% + 2 * var(--g));align-items:center;gap:10px;height:var(--nav-h);margin-inline:calc(-1 * var(--g));padding-inline:var(--g);scroll-padding-inline:var(--g);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;border-top:1px solid var(--line);background:linear-gradient(var(--cable-1),var(--cable-2)) 0 50%/100% 6px no-repeat local}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{flex:none;padding:7px 10px 6px;border:0;border-radius:3px;background:var(--brushed) 0 0/640px 240px,var(--alu);color:var(--alu-ink);text-shadow:0 1px 0 rgba(255,255,255,.35);font:700 .75rem/1 var(--f-b);font-stretch:75%;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;box-shadow:0 2px 3px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(0,0,0,.25);transition:transform .2s var(--out),box-shadow .2s var(--out)}
+  .nav a:nth-child(2){background-position:-180px -40px,0 0}
+  .nav a:nth-child(3){background-position:-360px -120px,0 0}
+  .nav a:nth-child(4){background-position:-90px -170px,0 0}
+  .nav a:nth-child(5){background-position:-270px -10px,0 0}
+  .nav a:hover{color:var(--alu-ink);transform:translateY(-1px);box-shadow:0 5px 8px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(0,0,0,.25)}
+}
+@media (max-width:1000px){
+  .ficha,.ficha--r{grid-template-columns:minmax(0,1fr)}
+  .ficha--r .ficha-plate{order:0}
+  .ficha-plate{position:static;width:100%;max-width:300px}
+  .flow{grid-template-columns:minmax(0,1fr);max-width:560px}
+  .flow li{display:flex;gap:14px}
+  .flow li+li{border-left:0;border-top:2px dashed color-mix(in srgb,var(--ink) 40%,transparent)}
+  .flow li+li::before{left:-6px;top:-7px}
+  .flow li+li::after{left:auto;right:-6px;top:-7px;bottom:auto}
+  .flow-n{flex:none;min-width:2ch;margin:3px 0 0}
+  .chain{grid-template-columns:minmax(0,1fr);gap:40px;max-width:560px}
+  .chain::before{left:50%;right:auto;top:0;bottom:0;width:10px;height:auto;margin:0 0 0 -5px}
+  .enode+.enode::before{left:50%;top:-28px;margin:0 0 0 -9px;border-left:9px solid transparent;border-right:9px solid transparent;border-top:14px solid var(--ink);border-bottom:0}
+}
+@media (max-width:900px){
+  :root{--vis:var(--g);--art-r:.42}
+  .stack{margin:clamp(28px,5vw,40px) var(--g) 0;max-width:460px}
+  .about-grid{grid-template-columns:minmax(0,1fr);gap:56px}
+  .badge-col{width:min(100%,320px)}
+  .eco-head,.thesis-block,.contact-grid,.edu{grid-template-columns:minmax(0,1fr)}
+  .spec--split{grid-template-columns:minmax(0,1fr)}
+  .spec--split>.sp-did,.spec--split>.sp-how,.spec--split>.sp-res{grid-column:1;grid-row:auto}
+  .groups>div{grid-template-columns:minmax(0,1fr)}
+}
+/* Phones: the tape prints in two lines and becomes a thin line stitching the page */
+@media (max-width:720px){
+  :root{--ph:132px;--settle:translate(-8px,1px) rotate(-.6deg);--bar-h:60px}
+  .bar{column-gap:12px}
+  .mark{font-size:1.1875rem}
+  .lang button{padding:9px 8px 8px}
+  .tape{--tape-fs:22px}
+  .phrase{font-size:1.5rem}
+  .tags{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tag{padding:10px 12px 0}
+  .tag .tag-state{margin-inline:-12px;padding-inline:12px;letter-spacing:.12em}
+  .badge-col{margin-inline:auto}
+  .badge{max-width:264px}
+  .trail li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .spec>div{grid-template-columns:minmax(0,1fr);gap:8px}
+  .ba-v{gap:4px 16px}
+  .ficha{gap:20px}
+  .ficha-plate{max-width:196px}
+  .pl{padding:10px 12px 0}
+  .pl-name{font-size:1.375rem}
+  .pl .tag-state{margin:10px -12px 0;padding:8px 12px 9px}
+  .cables{padding-inline:10px;gap:12px 18px}
+  .cables li::before{left:-12px;right:-12px}
+  .rest::before,.about::before,.projects::before,.eco::before,.skills::before,.contact::before{content:"";position:absolute;z-index:0;left:6px;top:0;bottom:0;width:3px;background:var(--tape)}
+  .field::before{background:var(--ink)!important}
+  .rest::before{transform-origin:50% 0}
+  .motion .rest::before{animation:seam 1.2s cubic-bezier(.16,1,.3,1) .5s both}
+  .label::before{content:"";position:absolute;right:100%;top:50%;width:calc(var(--g) - 9px);height:3px;margin-top:-1.5px;background:var(--tape)}
+  .field .label::before{background:var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .stack-btn{display:none}
+  .laser{display:none}
+}
+/* Outcome cards at the top of a sheet: 2 to 4 in one row (4 become 2x2 below 1280 px; one column on phones) */
+.impacto-h{margin:22px 0 10px}
+.impacto{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}
+.impacto > div{background:var(--ink);border:1px solid var(--line);border-left:4px solid var(--tape);padding:14px 16px 13px}
+.impacto b{display:block;font:800 clamp(2rem,3.4vw,2.9rem)/1 var(--f-d);letter-spacing:.01em;color:var(--tape);text-wrap:balance;overflow-wrap:break-word}
+.impacto:has(> :nth-child(4)) b{font-size:clamp(2rem,2.7vw,2.4rem)}
+.impacto span{display:block;margin-top:8px;font-size:1rem;line-height:1.4;color:var(--text)}
+.impacto-frase{margin:12px 0 0;max-width:62ch;font-size:1.0625rem;line-height:1.5;color:var(--paper)}
+@media (max-width:1279px){.impacto:has(> :nth-child(4)){grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.impacto,.impacto:has(> :nth-child(4)){grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#content" data-i18n="skip">Skip to content</a>
+
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h15M12.5 5.5 19 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M8 16 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3.5 6h17v12h-17zM3.5 7l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="bar wrap">
+    <a class="mark" href="#top">Alex Morgan</a>
+    <nav class="nav" aria-label="Sections" data-i18n-attr="aria-label:nav_label">
+      <a href="#about" data-i18n="nav_about">About</a>
+      <a href="#projects" data-i18n="nav_projects">Projects</a>
+      <a href="#method" data-i18n="nav_method">Method</a>
+      <a href="#skills" data-i18n="nav_skills">Skills</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:lang_label">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <span class="lang-sep" aria-hidden="true">|</span>
+      <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+    </div>
+  </div>
+</header>
+
+<main id="content" tabindex="-1">
+  <section class="hero" aria-labelledby="title">
+    <div class="press">
+      <div class="feedline">
+        <div class="track">
+          <h1 class="tape" id="title"><span class="tape-text"><span class="t-name">Alex Morgan</span><span class="vh">, </span><span class="t-sep" aria-hidden="true">·</span><span class="t-tag" data-i18n="t_tag">Software Engineer</span></span></h1>
+        </div>
+      </div>
+    </div>
+
+    <div class="rest">
+      <div class="lede wrap">
+        <p class="phrase" data-i18n="phrase">I build the systems a business runs on.</p>
+        <p class="apoio" data-i18n="apoio">Eight years across backend, web and infrastructure. Every project below carries a tag, like a piece of equipment: what it is, what it does and where it stands today.</p>
+        <div class="actions">
+          <a class="btn" href="#projects"><span data-i18n="cta">See the projects</span><svg class="ico ico--down" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></a>
+          <a class="ext" href="#contact"><span data-i18n="cta2">Get in touch</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-right"/></svg></a>
+        </div>
+      </div>
+
+      <figure class="stack">
+        <div class="stack-art">
+          <svg viewBox="0 0 300 630" aria-hidden="true" focusable="false">
+            <defs>
+              <pattern id="st-alu" width="640" height="240" patternUnits="userSpaceOnUse" patternTransform="matrix(.433 .25 -.433 .25 0 0)">
+                <rect class="st-alu" width="640" height="240"/>
+                <image width="640" height="240" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='240'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0032 .92' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.3 0 0 0 -.6'/%3E%3C/filter%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0022 .55' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.1 0 0 0 -.58'/%3E%3C/filter%3E%3Crect width='640' height='240' filter='url(%23a)'/%3E%3Crect width='640' height='240' filter='url(%23b)'/%3E%3C/svg%3E"/>
+              </pattern>
+            </defs>
+            <!-- 01 Network -->
+            <g class="camada l1" transform="translate(140 532)">
+              <path class="lado-e" d="M-112.6 0 0 65v10l-112.6-65z"/>
+              <path class="lado-d" d="M0 65 112.6 0v10L0 75z"/>
+              <path class="topo-f" d="M0-65 112.6 0 0 65-112.6 0z"/>
+              <g class="glifo" transform="matrix(.866 .5 -.866 .5 0 0)">
+                <circle r="24" class="tr"/>
+                <path d="M0 0H38M0 0V38M0 0H-38M0 0V-38"/>
+                <rect x="38" y="-6" width="12" height="12" rx="1" class="ac"/>
+                <rect x="-6" y="38" width="12" height="12" rx="1" class="cheio"/>
+                <rect x="-50" y="-6" width="12" height="12" rx="1" class="cheio"/>
+                <rect x="-6" y="-50" width="12" height="12" rx="1" class="cheio"/>
+                <circle class="riv" cx="57" cy="57" r="3"/><circle class="riv" cx="57" cy="-57" r="3"/><circle class="riv" cx="-57" cy="57" r="3"/><circle class="riv" cx="-57" cy="-57" r="3"/>
+              </g>
+              <path class="guia" d="M112.6 0H150"/><circle class="guia-p" cx="150" r="2.6"/>
+            </g>
+            <!-- 02 Infrastructure -->
+            <g class="camada l2" transform="translate(140 422)">
+              <path class="lado-e" d="M-112.6 0 0 65v10l-112.6-65z"/>
+              <path class="lado-d" d="M0 65 112.6 0v10L0 75z"/>
+              <path class="topo-f" d="M0-65 112.6 0 0 65-112.6 0z"/>
+              <g class="glifo" transform="matrix(.866 .5 -.866 .5 0 0)">
+                <rect x="-46" y="12" width="92" height="11" rx="1" class="cheio"/>
+                <rect x="-46" y="29" width="92" height="11" rx="1" class="cheio"/>
+                <rect x="-46" y="46" width="92" height="11" rx="1" class="cheio"/>
+                <path d="M-30 12v11M-30 29v11M-30 46v11M-22 12v11M-22 29v11M-22 46v11"/>
+                <circle cx="36" cy="17.5" r="2.2" class="ac-cheio"/>
+                <circle cx="36" cy="34.5" r="2.2" class="ac-cheio"/>
+                <circle cx="36" cy="51.5" r="2.2"/>
+                <rect x="12" y="-46" width="11" height="40" rx="1"/>
+                <rect x="29" y="-46" width="11" height="40" rx="1"/>
+                <circle class="riv" cx="57" cy="57" r="3"/><circle class="riv" cx="57" cy="-57" r="3"/><circle class="riv" cx="-57" cy="57" r="3"/><circle class="riv" cx="-57" cy="-57" r="3"/>
+              </g>
+              <path class="guia" d="M112.6 0H150"/><circle class="guia-p" cx="150" r="2.6"/>
+            </g>
+            <!-- 03 Data -->
+            <g class="camada l3" transform="translate(140 312)">
+              <path class="lado-e" d="M-112.6 0 0 65v10l-112.6-65z"/>
+              <path class="lado-d" d="M0 65 112.6 0v10L0 75z"/>
+              <path class="topo-f" d="M0-65 112.6 0 0 65-112.6 0z"/>
+              <g class="glifo" transform="matrix(.866 .5 -.866 .5 0 0)">
+                <rect x="12" y="-46" width="10" height="92" class="cheio"/>
+                <rect x="12" y="-46" width="46" height="92" rx="1"/>
+                <path d="M31-46V46M40-46V46M49-46V46M12-15H58M12 16H58"/>
+                <rect x="-56" y="12" width="40" height="40" rx="1"/>
+                <path d="M-56 25H-16M-56 38H-16"/>
+                <rect x="-16" y="29" width="28" height="6" class="ac"/>
+                <circle class="riv" cx="57" cy="57" r="3"/><circle class="riv" cx="57" cy="-57" r="3"/><circle class="riv" cx="-57" cy="57" r="3"/><circle class="riv" cx="-57" cy="-57" r="3"/>
+              </g>
+              <path class="guia" d="M112.6 0H150"/><circle class="guia-p" cx="150" r="2.6"/>
+            </g>
+            <!-- 04 Services -->
+            <g class="camada l4" transform="translate(140 202)">
+              <path class="lado-e" d="M-112.6 0 0 65v10l-112.6-65z"/>
+              <path class="lado-d" d="M0 65 112.6 0v10L0 75z"/>
+              <path class="topo-f" d="M0-65 112.6 0 0 65-112.6 0z"/>
+              <g class="glifo" transform="matrix(.866 .5 -.866 .5 0 0)">
+                <rect x="-44.5" y="10" width="13" height="13" rx="1" class="ac"/>
+                <rect x="-25.5" y="10" width="13" height="13" rx="1"/>
+                <rect x="-6.5" y="10" width="13" height="13" rx="1" class="cheio"/>
+                <rect x="12.5" y="10" width="13" height="13" rx="1"/>
+                <rect x="31.5" y="10" width="13" height="13" rx="1" class="cheio"/>
+                <rect x="-44.5" y="29" width="13" height="13" rx="1" class="cheio"/>
+                <rect x="-25.5" y="29" width="13" height="13" rx="1"/>
+                <rect x="-6.5" y="29" width="13" height="13" rx="1"/>
+                <rect x="12.5" y="29" width="13" height="13" rx="1" class="cheio"/>
+                <rect x="31.5" y="29" width="13" height="13" rx="1"/>
+                <rect x="-44.5" y="48" width="13" height="13" rx="1"/>
+                <rect x="-25.5" y="48" width="13" height="13" rx="1" class="cheio"/>
+                <rect x="-6.5" y="48" width="13" height="13" rx="1"/>
+                <rect x="12.5" y="48" width="13" height="13" rx="1"/>
+                <rect x="31.5" y="48" width="13" height="13" rx="1" class="cheio"/>
+                <path d="M-50-40H50M-50-28H20" class="tr"/>
+                <circle class="riv" cx="57" cy="57" r="3"/><circle class="riv" cx="57" cy="-57" r="3"/><circle class="riv" cx="-57" cy="57" r="3"/><circle class="riv" cx="-57" cy="-57" r="3"/>
+              </g>
+              <path class="guia" d="M112.6 0H150"/><circle class="guia-p" cx="150" r="2.6"/>
+            </g>
+            <!-- 05 AI -->
+            <g class="camada l5" transform="translate(140 92)">
+              <path class="lado-e" d="M-112.6 0 0 65v10l-112.6-65z"/>
+              <path class="lado-d" d="M0 65 112.6 0v10L0 75z"/>
+              <path class="topo-f" d="M0-65 112.6 0 0 65-112.6 0z"/>
+              <g class="glifo" transform="matrix(.866 .5 -.866 .5 0 0)">
+                <circle r="42" class="tr"/>
+                <circle r="20"/>
+                <path d="M0 0 42 0M0 0 21 36.4M0 0-21 36.4M0 0-42 0M0 0-21-36.4M0 0 21-36.4"/>
+                <circle cx="42" r="4.5" class="ac-cheio"/>
+                <circle cx="21" cy="36.4" r="4" class="cheio"/>
+                <circle cx="-21" cy="36.4" r="4.5" class="ac-cheio"/>
+                <circle cx="-42" r="4" class="cheio"/>
+                <circle cx="-21" cy="-36.4" r="4" class="cheio"/>
+                <circle cx="21" cy="-36.4" r="4" class="cheio"/>
+                <circle class="riv" cx="57" cy="57" r="3"/><circle class="riv" cx="57" cy="-57" r="3"/><circle class="riv" cx="-57" cy="57" r="3"/><circle class="riv" cx="-57" cy="-57" r="3"/>
+              </g>
+              <path class="guia" d="M112.6 0H150"/><circle class="guia-p" cx="150" r="2.6"/>
+            </g>
+            <line class="eixo" x1="140" y1="620" x2="140" y2="16"/>
+            <path class="seta" d="M134 21l6-7 6 7"/>
+            <line class="pulso" x1="140" y1="620" x2="140" y2="16"/>
+            <g>
+              <circle class="ping" style="--d:.54s" cx="140" cy="532" r="5"/>
+              <circle class="ping" style="--d:1.33s" cx="140" cy="422" r="5"/>
+              <circle class="ping" style="--d:2.12s" cx="140" cy="312" r="5"/>
+              <circle class="ping" style="--d:2.92s" cx="140" cy="202" r="5"/>
+              <circle class="ping" style="--d:3.71s" cx="140" cy="92" r="5"/>
+              <circle class="no-anel" cx="140" cy="532" r="5.5"/><circle class="no" cx="140" cy="532" r="2.6"/>
+              <circle class="no-anel" cx="140" cy="422" r="5.5"/><circle class="no" cx="140" cy="422" r="2.6"/>
+              <circle class="no-anel" cx="140" cy="312" r="5.5"/><circle class="no" cx="140" cy="312" r="2.6"/>
+              <circle class="no-anel" cx="140" cy="202" r="5.5"/><circle class="no" cx="140" cy="202" r="2.6"/>
+              <circle class="no-anel" cx="140" cy="92" r="5.5"/><circle class="no" cx="140" cy="92" r="2.6"/>
+            </g>
+          </svg>
+          <ol class="stack-rot">
+            <li class="l1" style="--y:84.44%"><span class="cod">01</span><b data-i18n="sk1">Network</b><small data-i18n="sk1_t">DNS, TLS, load balancing</small></li>
+            <li class="l2" style="--y:66.98%"><span class="cod">02</span><b data-i18n="sk2">Infrastructure</b><small data-i18n="sk2_t">Linux, containers, CI/CD</small></li>
+            <li class="l3" style="--y:49.52%"><span class="cod">03</span><b data-i18n="sk3">Data</b><small data-i18n="sk3_t">PostgreSQL, Redis, queues</small></li>
+            <li class="l4" style="--y:32.06%"><span class="cod">04</span><b data-i18n="sk4">Services</b><small data-i18n="sk4_t">Go, TypeScript, gRPC</small></li>
+            <li class="l5" style="--y:14.6%"><span class="cod">05</span><b data-i18n="sk5">AI</b><small data-i18n="sk5_t">LLM APIs, agents, evals</small></li>
+          </ol>
+        </div>
+        <figcaption class="stack-bar"><span data-i18n="stack_cap">End to end: from the network up to AI, in layers.</span><button type="button" class="stack-btn"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path class="i-pause" d="M1.5 1h2.5v8H1.5zM6 1h2.5v8H6z"/><path class="i-play" d="M2 1l7 4-7 4z"/></svg><span class="when-run" data-i18n="stack_pause">Pause animation</span><span class="when-paused" data-i18n="stack_play">Resume animation</span></button></figcaption>
+      </figure>
+
+      <div class="row wrap">
+        <h2 class="vh" data-i18n="projects_h2">Projects in production and rolling out</h2>
+        <div class="tags-wrap">
+          <ol class="tags">
+            <li class="tag" data-state="prod">
+              <div class="tag-top"><span class="rivet"></span><span>AT-001</span><span class="rivet"></span></div>
+              <p class="tag-area" data-i18n="ar1">Finance</p>
+              <h3 class="tag-name"><a href="#p-ledger-sync">Ledger Sync</a></h3>
+              <p class="tag-measure" data-i18n="p1m">Matches bank payments to invoices and posts only what passes every check.</p>
+              <p class="tag-state"><span class="st st-idle" data-i18n="st_idle">Awaiting scan</span><span class="st st-read" data-i18n="st_read">Checking</span><span class="st st-prod" data-i18n="st_prod">In production</span></p>
+            </li>
+            <li class="tag" data-state="prod">
+              <div class="tag-top"><span class="rivet"></span><span>AT-002</span><span class="rivet"></span></div>
+              <p class="tag-area" data-i18n="ar2">Logistics</p>
+              <h3 class="tag-name"><a href="#p-fleet-board">Fleet Board</a></h3>
+              <p class="tag-measure" data-i18n="p2m">A live dispatch board: every vehicle, stop and delay on one screen.</p>
+              <p class="tag-state"><span class="st st-idle" data-i18n="st_idle">Awaiting scan</span><span class="st st-read" data-i18n="st_read">Checking</span><span class="st st-prod" data-i18n="st_prod">In production</span></p>
+            </li>
+            <li class="tag" data-state="prod">
+              <div class="tag-top"><span class="rivet"></span><span>AT-003</span><span class="rivet"></span></div>
+              <p class="tag-area" data-i18n="ar3">Support</p>
+              <h3 class="tag-name"><a href="#p-signal-desk">Signal Desk</a></h3>
+              <p class="tag-measure" data-i18n="p3m">Sorts incoming requests, drafts the first reply and hands over to a person.</p>
+              <p class="tag-state"><span class="st st-idle" data-i18n="st_idle">Awaiting scan</span><span class="st st-read" data-i18n="st_read">Checking</span><span class="st st-prod" data-i18n="st_prod">In production</span></p>
+            </li>
+            <li class="tag" data-state="prod">
+              <div class="tag-top"><span class="rivet"></span><span>AT-004</span><span class="rivet"></span></div>
+              <p class="tag-area" data-i18n="ar4">Warehouse</p>
+              <h3 class="tag-name"><a href="#p-stock-lens">Stock Lens</a></h3>
+              <p class="tag-measure" data-i18n="p4m">Counts stock from phone photos and keeps working without signal.</p>
+              <p class="tag-state"><span class="st st-idle" data-i18n="st_idle">Awaiting scan</span><span class="st st-read" data-i18n="st_read">Checking</span><span class="st st-prod" data-i18n="st_prod">In production</span></p>
+            </li>
+            <li class="tag" data-state="prod">
+              <div class="tag-top"><span class="rivet"></span><span>AT-005</span><span class="rivet"></span></div>
+              <p class="tag-area" data-i18n="ar5">People</p>
+              <h3 class="tag-name"><a href="#p-pulse-survey">Pulse Survey</a></h3>
+              <p class="tag-measure" data-i18n="p5m">Anonymous team surveys, with the report ready when the survey closes.</p>
+              <p class="tag-state"><span class="st st-idle" data-i18n="st_idle">Awaiting scan</span><span class="st st-read" data-i18n="st_read">Checking</span><span class="st st-prod" data-i18n="st_prod">In production</span></p>
+            </li>
+            <li class="tag" data-state="impl" data-final="impl">
+              <div class="tag-top"><span class="rivet"></span><span>AT-006</span><span class="rivet"></span></div>
+              <p class="tag-area" data-i18n="ar6">Planning</p>
+              <h3 class="tag-name"><a href="#p-route-planner">Route Planner</a></h3>
+              <p class="tag-measure" data-i18n="p6m">Will plan weekly delivery routes from orders, capacity and time windows.</p>
+              <p class="tag-state"><span class="st st-idle" data-i18n="st_idle">Awaiting scan</span><span class="st st-read" data-i18n="st_read">Checking</span><span class="st st-impl" data-i18n="st_impl">Rolling out</span></p>
+            </li>
+          </ol>
+          <div class="laser" aria-hidden="true"></div>
+        </div>
+        <p class="readout" data-readout>6 of 6 scanned · 5 in production, 1 rolling out</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about field" id="about" aria-labelledby="about-h">
+    <div class="wrap about-grid">
+      <div class="badge-col">
+        <span class="strap" aria-hidden="true"></span>
+        <div class="badge">
+          <span class="badge-band" aria-hidden="true"><span class="badge-hole"></span></span>
+          <span class="clip" aria-hidden="true"></span>
+          <div class="badge-photo" aria-hidden="true"><span class="badge-initials">AM</span></div>
+          <div class="badge-cap">
+            <span class="badge-name">Alex Morgan</span>
+            <span class="badge-role" data-i18n="role">Software Engineer</span>
+            <span class="badge-loc" data-i18n="loc">Riverton · Remote</span>
+          </div>
+          <div class="bc bc--badge" data-code="ALEX-MORGAN"></div>
+        </div>
+      </div>
+
+      <div class="about-text">
+        <h2 class="label label--ink" id="about-h"><span data-i18n="about_h">About</span></h2>
+        <div class="about-copy">
+          <p data-i18n="about_p1">I started on a support desk, answering the phone when a system went down. That is where I learned that software is judged at the moment someone depends on it, and it has shaped how I build ever since.</p>
+          <p data-i18n="about_p2">Today I design and build internal systems from the database to the screen. I gather the requirements with the people who will use the system, release in small steps and measure the result against what the team did before.</p>
+        </div>
+
+        <h3 class="sub-h" data-i18n="trail_h">Experience</h3>
+        <ol class="trail">
+          <li>
+            <span class="yr" data-i18n="tr1_y">2022 to today</span>
+            <div><h4><span data-i18n="tr1_r">Senior Software Engineer</span> · <span class="org">Halden Freight</span></h4><p data-i18n="tr1_d">Lead engineer for the internal platform: six systems in production, shared sign-in, one deployment pipeline and an on-call rotation that rarely rings.</p></div>
+          </li>
+          <li>
+            <span class="yr" data-i18n="tr2_y">2019 to 2022</span>
+            <div><h4><span data-i18n="tr2_r">Software Engineer</span> · <span class="org">Brightline Labs</span></h4><p data-i18n="tr2_d">Built the billing and reporting services of a subscription product and moved the nightly batch jobs to event-driven processing.</p></div>
+          </li>
+          <li>
+            <span class="yr" data-i18n="tr3_y">2017 to 2019</span>
+            <div><h4><span data-i18n="tr3_r">Web Developer</span> · <span class="org">Corvid Studio</span></h4><p data-i18n="tr3_d">Delivered web applications for small businesses, from the first sketch to hosting, and learned to write for the person who maintains the code next.</p></div>
+          </li>
+          <li>
+            <span class="yr" data-i18n="tr4_y">2016 to 2017</span>
+            <div><h4><span data-i18n="tr4_r">Support Analyst</span> · <span class="org" data-i18n="tr4_o">Regional internet provider</span></h4><p data-i18n="tr4_d">First line of support for business customers. A good network, like good software, is the one nobody notices.</p></div>
+          </li>
+        </ol>
+
+        <div class="edu">
+          <div>
+            <h3 class="sub-h" data-i18n="edu_h">Education</h3>
+            <ul class="edu-list">
+              <li><strong data-i18n="edu_course">B.Sc. in Computer Science</strong><span data-i18n="edu_end">State University · 2016</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="sub-h" data-i18n="cert_h">Certifications</h3>
+            <ul class="edu-list">
+              <li><strong data-i18n="cert1">Cloud Architecture, associate level</strong><span>2023</span></li>
+              <li><strong data-i18n="cert2">Container Orchestration Administrator</strong><span>2021</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects" id="projects" aria-labelledby="projects-h">
+    <div class="wrap">
+      <h2 class="label label--paper" id="projects-h"><span data-i18n="projects_h">Projects</span></h2>
+      <p class="sec-p" data-i18n="projects_p">Six systems, from the hardest to the simplest, the last one still rolling out. Each sheet says what the system does, what I did, how it was validated and what changed.</p>
+
+      <div class="fichas">
+        <!-- Sheet 1 · outcome cards and the cycle open the sheet; measurements as a table -->
+        <article class="ficha" id="p-ledger-sync" aria-labelledby="p1-h">
+          <div class="ficha-plate">
+            <div class="pl">
+              <div class="tag-top"><span class="rivet"></span><span>AT-001</span><span class="rivet"></span></div>
+              <div class="bc" data-code="AT-001"></div>
+              <p class="tag-area" data-i18n="ar1">Finance</p>
+              <p class="pl-name" aria-hidden="true">Ledger Sync</p>
+              <p class="tag-state"><span data-i18n="st_prod">In production</span></p>
+            </div>
+          </div>
+          <div class="ficha-body">
+            <header>
+              <h3 class="ficha-title" id="p1-h">Ledger Sync</h3>
+              <p class="ficha-line" data-i18n="p1l">A reconciliation service that reads bank statements, matches each payment to its invoice and prepares the ledger entry. It simulates before it writes and explains every decision.</p>
+            </header>
+            <div>
+              <h4 class="mini-h impacto-h" data-i18n="lbl_what">What the system does</h4>
+              <div class="impacto">
+                <div><b data-i18n="p1_i1n">Assisted</b><span data-i18n="p1_i1l">the service matches and prepares the entry, and a person confirms</span></div>
+                <div><b data-i18n="p1_i2n">Seconds</b><span data-i18n="p1_i2l">to build a complete entry, from the statement line to the ledger</span></div>
+                <div><b data-i18n="p1_i3n">By the source</b><span data-i18n="p1_i3l">the document and the master data decide before any heuristic does</span></div>
+                <div><b data-i18n="p1_i4n">Explained</b><span data-i18n="p1_i4l">every match keeps its reason, and every hold says why in plain words</span></div>
+              </div>
+            </div>
+            <div>
+              <h4 class="mini-h" data-i18n="lbl_cycle">Full cycle</h4>
+              <ol class="flow flow--lg">
+                <li><span class="flow-n" aria-hidden="true">01</span><span data-i18n="p1_f1">Bank statement</span></li>
+                <li><span class="flow-n" aria-hidden="true">02</span><span data-i18n="p1_f2">Layered matching</span></li>
+                <li><span class="flow-n" aria-hidden="true">03</span><span data-i18n="p1_f3">Dry run, nothing written</span></li>
+                <li><span class="flow-n" aria-hidden="true">04</span><span data-i18n="p1_f4">Limits and approvals</span></li>
+                <li><span class="flow-n" aria-hidden="true">05</span><span data-i18n="p1_f5">Ledger entry</span></li>
+                <li><span class="flow-n" aria-hidden="true">06</span><span data-i18n="p1_f6">Accuracy scoreboard</span></li>
+              </ol>
+            </div>
+            <dl class="spec">
+              <div><dt data-i18n="lbl_sit">Situation</dt><dd data-i18n="p1_sit">Posting a payment touches receivables, taxes, the ledger and the cash forecast at once. The team matched hundreds of lines by hand every day, and one mistake took hours to trace.</dd></div>
+              <div><dt data-i18n="lbl_did">What I did</dt><dd><ol class="did">
+                <li data-i18n="p1_d1">Gathered the matching rules with the finance team and wrote each one down before writing any code.</li>
+                <li data-i18n="p1_d2">Built the dry run: the complete plan of the entry, with every hold explained, without writing anything.</li>
+                <li data-i18n="p1_d3">Made the write all or nothing: the full entry goes in at once and, if one step fails, nothing is saved.</li>
+                <li data-i18n="p1_d4">Added a scoreboard that promotes or suspends each rule by its measured accuracy.</li>
+              </ol></dd></div>
+              <div><dt data-i18n="lbl_how">How it was validated</dt><dd data-i18n="p1_how">Two months in shadow mode: the service decided without writing, and every decision was compared with the entry a person made for the same payment.</dd></div>
+              <div><dt data-i18n="lbl_res">Result</dt><dd class="res" data-i18n="p1_res">In production in assisted mode. The service builds the entry in seconds and a person confirms it. Whatever fails a check is held, with the reason in plain words.</dd></div>
+            </dl>
+            <div>
+              <h4 class="mini-h" data-i18n="lbl_meas">Measurements</h4>
+              <dl class="spec spec--num">
+                <div><dt data-i18n="p1_m1v">Per rule</dt><dd data-i18n="p1_m1">every rule has its accuracy measured in shadow mode before it counts.</dd></div>
+                <div><dt data-i18n="p1_m2v">Gradual</dt><dd data-i18n="p1_m2">shadow, assisted and automatic modes, released one step at a time.</dd></div>
+              </dl>
+            </div>
+            <div>
+              <h4 class="mini-h" data-i18n="lbl_tech">Stack</h4>
+              <ul class="cables">
+                <li>Go</li><li>PostgreSQL</li><li data-i18n="t_queue">Message queue</li><li>React / TypeScript</li><li>OpenAPI</li>
+              </ul>
+            </div>
+            <div class="ficha-links">
+              <a class="btn btn--sm" href="#"><span data-i18n="open_sys">Open the project</span><svg class="ico ico--right" aria-hidden="true" focusable="false"><use href="#i-right"/></svg></a>
+              <a class="ext" href="#"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg><span data-i18n="read_doc">Read the write-up</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Sheet 2 · plate on the right; situation, work, validation and result in two columns; before and after -->
+        <article class="ficha ficha--r" id="p-fleet-board" aria-labelledby="p2-h">
+          <div class="ficha-plate">
+            <div class="pl">
+              <div class="tag-top"><span class="rivet"></span><span>AT-002</span><span class="rivet"></span></div>
+              <div class="bc" data-code="AT-002"></div>
+              <p class="tag-area" data-i18n="ar2">Logistics</p>
+              <p class="pl-name" aria-hidden="true">Fleet Board</p>
+              <p class="tag-state"><span data-i18n="st_prod">In production</span></p>
+            </div>
+          </div>
+          <div class="ficha-body">
+            <header>
+              <h3 class="ficha-title" id="p2-h">Fleet Board</h3>
+              <p class="ficha-line" data-i18n="p2l">A real-time board for dispatchers. Positions, stops and delays arrive as events, and the board redraws only what changed.</p>
+            </header>
+            <dl class="spec spec--split">
+              <div class="sp-sit"><dt data-i18n="lbl_sit">Situation</dt><dd data-i18n="p2_sit">Dispatchers worked from a spreadsheet refreshed every few minutes and from phone calls to drivers. A delay was noticed only when the customer called.</dd></div>
+              <div class="sp-did"><dt data-i18n="lbl_did">What I did</dt><dd><ol class="did">
+                <li data-i18n="p2_d1">Sat with the dispatchers for a week and listed the questions they ask most during a shift.</li>
+                <li data-i18n="p2_d2">Replaced the periodic full reload with a stream of events, so each vehicle updates on its own.</li>
+                <li data-i18n="p2_d3">Designed the delay alert with the team: it appears once, says what is late and by how much, and clears itself.</li>
+              </ol></dd></div>
+              <div class="sp-how"><dt data-i18n="lbl_how">How it was validated</dt><dd data-i18n="p2_how">The board ran next to the spreadsheet for three weeks. Each difference between the two was traced to its cause before the spreadsheet was retired.</dd></div>
+              <div class="sp-res"><dt data-i18n="lbl_res">Result</dt><dd class="res" data-i18n="p2_res">One screen for the whole shift. Dispatchers see a delay as it forms and call the customer first.</dd></div>
+            </dl>
+            <div>
+              <h4 class="mini-h" data-i18n="lbl_ba">Before and after</h4>
+              <div class="ba">
+                <div class="ba-item"><p class="ba-k" data-i18n="p2_b1k">Time to open the board with the full fleet</p><p class="ba-v"><del><span class="vh" data-i18n="ba_before">Before:</span> <span>9 s</span></del> <ins><span class="vh" data-i18n="ba_after">After:</span> <span data-i18n="p2_b1n">0.4 s</span></ins></p></div>
+                <div class="ba-item"><p class="ba-k" data-i18n="p2_b2k">Age of a vehicle position on screen</p><p class="ba-v"><del><span class="vh" data-i18n="ba_before">Before:</span> <span>5 min</span></del> <ins><span class="vh" data-i18n="ba_after">After:</span> <span>2 s</span></ins></p></div>
+              </div>
+            </div>
+            <div>
+              <h4 class="mini-h" data-i18n="lbl_tech">Stack</h4>
+              <ul class="cables">
+                <li>TypeScript</li><li>WebSockets</li><li>Redis</li><li>PostgreSQL</li><li data-i18n="t_tiles">Vector map tiles</li>
+              </ul>
+            </div>
+            <div class="ficha-links">
+              <a class="btn btn--sm" href="#"><span data-i18n="open_sys">Open the project</span><svg class="ico ico--right" aria-hidden="true" focusable="false"><use href="#i-right"/></svg></a>
+              <a class="ext" href="#"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg><span data-i18n="read_doc">Read the write-up</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Sheet 3 · three outcome cards, then two columns -->
+        <article class="ficha" id="p-signal-desk" aria-labelledby="p3-h">
+          <div class="ficha-plate">
+            <div class="pl">
+              <div class="tag-top"><span class="rivet"></span><span>AT-003</span><span class="rivet"></span></div>
+              <div class="bc" data-code="AT-003"></div>
+              <p class="tag-area" data-i18n="ar3">Support</p>
+              <p class="pl-name" aria-hidden="true">Signal Desk</p>
+              <p class="tag-state"><span data-i18n="st_prod">In production</span></p>
+            </div>
+          </div>
+          <div class="ficha-body">
+            <header>
+              <h3 class="ficha-title" id="p3-h">Signal Desk</h3>
+              <p class="ficha-line" data-i18n="p3l">Support triage with a language model kept on a short leash: it labels each request, drafts the first reply from the knowledge base and leaves the sending to a person.</p>
+            </header>
+            <div>
+              <h4 class="mini-h impacto-h" data-i18n="lbl_what">What the system does</h4>
+              <div class="impacto">
+                <div><b data-i18n="p3_i1n">Triage</b><span data-i18n="p3_i1l">each request is labeled by topic and urgency as it arrives</span></div>
+                <div><b data-i18n="p3_i2n">Draft</b><span data-i18n="p3_i2l">the first reply is prepared from the knowledge base and never sent on its own</span></div>
+                <div><b data-i18n="p3_i3n">Sources</b><span data-i18n="p3_i3l">the agent sees which articles are behind every suggestion</span></div>
+              </div>
+            </div>
+            <dl class="spec spec--split">
+              <div class="sp-sit"><dt data-i18n="lbl_sit">Situation</dt><dd data-i18n="p3_sit">Every request landed in one shared inbox. Urgent ones waited behind simple ones, and the same answers were typed again every day.</dd></div>
+              <div class="sp-did"><dt data-i18n="lbl_did">What I did</dt><dd><ol class="did">
+                <li data-i18n="p3_d1">Defined the topics and urgency levels with the support leads and labeled a sample by hand to measure against.</li>
+                <li data-i18n="p3_d2">Kept the model away from customer systems: it has no tools, answers in a fixed format and reads only the knowledge base.</li>
+                <li data-i18n="p3_d3">Set a daily spending limit that pauses the model and falls back to the plain queue.</li>
+              </ol></dd></div>
+              <div class="sp-how"><dt data-i18n="lbl_how">How it was validated</dt><dd data-i18n="p3_how">Labels were compared with the hand-labeled sample every week, and agents marked each draft as used, edited or discarded.</dd></div>
+              <div class="sp-res"><dt data-i18n="lbl_res">Result</dt><dd class="res" data-i18n="p3_res">Urgent requests reach a person first, and most simple ones start from a draft the agent only has to review.</dd></div>
+            </dl>
+            <div>
+              <h4 class="mini-h" data-i18n="lbl_tech">Stack</h4>
+              <ul class="cables">
+                <li>Python</li><li data-i18n="t_llm">Language model API</li><li data-i18n="t_vector">Vector search</li><li>PostgreSQL</li><li>React</li>
+              </ul>
+            </div>
+            <div class="ficha-links">
+              <a class="btn btn--sm" href="#"><span data-i18n="open_sys">Open the project</span><svg class="ico ico--right" aria-hidden="true" focusable="false"><use href="#i-right"/></svg></a>
+              <a class="ext" href="#"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg><span data-i18n="read_doc">Read the write-up</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Sheet 4 · plate on the right; the flow opens the sheet -->
+        <article class="ficha ficha--r" id="p-stock-lens" aria-labelledby="p4-h">
+          <div class="ficha-plate">
+            <div class="pl">
+              <div class="tag-top"><span class="rivet"></span><span>AT-004</span><span class="rivet"></span></div>
+              <div class="bc" data-code="AT-004"></div>
+              <p class="tag-area" data-i18n="ar4">Warehouse</p>
+              <p class="pl-name" aria-hidden="true">Stock Lens</p>
+              <p class="tag-state"><span data-i18n="st_prod">In production</span></p>
+            </div>
+          </div>
+          <div class="ficha-body">
+            <header>
+              <h3 class="ficha-title" id="p4-h">Stock Lens</h3>
+              <p class="ficha-line" data-i18n="p4l">A phone app for stock counts. The person photographs the shelf, the app counts the items on the device and the count syncs when the signal comes back.</p>
+            </header>
+            <div>
+              <h4 class="mini-h" data-i18n="lbl_flow">Flow</h4>
+              <ol class="flow">
+                <li><span class="flow-n" aria-hidden="true">01</span><span data-i18n="p4_f1">Photo of the shelf</span></li>
+                <li><span class="flow-n" aria-hidden="true">02</span><span data-i18n="p4_f2">Detection on the phone</span></li>
+                <li><span class="flow-n" aria-hidden="true">03</span><span data-i18n="p4_f3">Count and unit</span></li>
+                <li><span class="flow-n" aria-hidden="true">04</span><span data-i18n="p4_f4">Offline queue</span></li>
+                <li><span class="flow-n" aria-hidden="true">05</span><span data-i18n="p4_f5">Sync</span></li>
+                <li><span class="flow-n" aria-hidden="true">06</span><span data-i18n="p4_f6">Difference report</span></li>
+              </ol>
+            </div>
+            <dl class="spec spec--split">
+              <div class="sp-sit"><dt data-i18n="lbl_sit">Situation</dt><dd data-i18n="p4_sit">Counts were written on paper and typed in later. The warehouse has no signal between the racks, so an app that needs a connection was never an option.</dd></div>
+              <div class="sp-did"><dt data-i18n="lbl_did">What I did</dt><dd><ol class="did">
+                <li data-i18n="p4_d1">Walked the aisles with the team and photographed every kind of shelf before choosing an approach.</li>
+                <li data-i18n="p4_d2">Ran the detection on the phone, so a count never waits for the network.</li>
+                <li data-i18n="p4_d3">Stored each count locally with its photo and synced in order, without duplicates after a retry.</li>
+              </ol></dd></div>
+              <div class="sp-how"><dt data-i18n="lbl_how">How it was validated</dt><dd data-i18n="p4_how">Two full counts were done twice, on paper and in the app, and every difference was checked on the shelf.</dd></div>
+              <div class="sp-res"><dt data-i18n="lbl_res">Result</dt><dd class="res" data-i18n="p4_res">Counts are done in one pass and the difference report is ready the same day, with the photo behind each number.</dd></div>
+            </dl>
+            <div>
+              <h4 class="mini-h" data-i18n="lbl_ba">Before and after</h4>
+              <div class="ba ba--lead">
+                <div class="ba-item"><p class="ba-k" data-i18n="p4_b1k">Time to count one aisle</p><p class="ba-v"><del><span class="vh" data-i18n="ba_before">Before:</span> <span>45 min</span></del> <ins><span class="vh" data-i18n="ba_after">After:</span> <span>12 min</span></ins></p></div>
+              </div>
+            </div>
+            <div>
+              <h4 class="mini-h" data-i18n="lbl_tech">Stack</h4>
+              <ul class="cables">
+                <li data-i18n="t_pwa">Installable web app</li><li>TypeScript</li><li data-i18n="t_vision">On-device vision model</li><li>IndexedDB</li><li>Go</li>
+              </ul>
+            </div>
+            <div class="ficha-links">
+              <a class="btn btn--sm" href="#"><span data-i18n="open_sys">Open the project</span><svg class="ico ico--right" aria-hidden="true" focusable="false"><use href="#i-right"/></svg></a>
+              <a class="ext" href="#"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg><span data-i18n="read_doc">Read the write-up</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Sheet 5 · two feature lists side by side -->
+        <article class="ficha" id="p-pulse-survey" aria-labelledby="p5-h">
+          <div class="ficha-plate">
+            <div class="pl">
+              <div class="tag-top"><span class="rivet"></span><span>AT-005</span><span class="rivet"></span></div>
+              <div class="bc" data-code="AT-005"></div>
+              <p class="tag-area" data-i18n="ar5">People</p>
+              <p class="pl-name" aria-hidden="true">Pulse Survey</p>
+              <p class="tag-state"><span data-i18n="st_prod">In production</span></p>
+            </div>
+          </div>
+          <div class="ficha-body">
+            <header>
+              <h3 class="ficha-title" id="p5-h">Pulse Survey</h3>
+              <p class="ficha-line" data-i18n="p5l">Team surveys that people trust enough to answer honestly: answers are anonymous by design, and the report is ready the moment the survey closes.</p>
+            </header>
+            <dl class="spec spec--split">
+              <div class="sp-sit"><dt data-i18n="lbl_sit">Situation</dt><dd data-i18n="p5_sit">Surveys ran on forms that stored who answered, so few people did. Results took weeks to compile and arrived too late to act on.</dd></div>
+              <div><dt data-i18n="p5_k1">For whoever answers</dt><dd><ul class="feat">
+                <li data-i18n="p5_a1">One link, no sign-in, and no way to connect an answer to a person.</li>
+                <li data-i18n="p5_a2">Small groups are merged before reporting, so nobody can be singled out.</li>
+                <li data-i18n="p5_a3">Works on a phone, in under five minutes.</li>
+              </ul></dd></div>
+              <div><dt data-i18n="p5_k2">For whoever reads</dt><dd><ul class="feat">
+                <li data-i18n="p5_b1">Questionnaires built by the team itself, with scales, choices and free text.</li>
+                <li data-i18n="p5_b2">A report by theme, compared with the previous rounds.</li>
+                <li data-i18n="p5_b3">A slide view generated from the result, ready to present.</li>
+              </ul></dd></div>
+              <div><dt data-i18n="lbl_how">How it was validated</dt><dd data-i18n="p5_how">An outside reviewer tried to re-identify respondents from the stored data and from the reports, and could not.</dd></div>
+              <div><dt data-i18n="lbl_res">Result</dt><dd class="res" data-i18n="p5_res">Participation doubled in the first round, and the report now reaches the team in the same week the survey runs.</dd></div>
+            </dl>
+            <div>
+              <h4 class="mini-h" data-i18n="lbl_tech">Stack</h4>
+              <ul class="cables">
+                <li>TypeScript</li><li>Next.js</li><li>PostgreSQL</li><li data-i18n="t_jobs">Background jobs</li>
+              </ul>
+            </div>
+            <div class="ficha-links">
+              <a class="btn btn--sm" href="#"><span data-i18n="open_sys">Open the project</span><svg class="ico ico--right" aria-hidden="true" focusable="false"><use href="#i-right"/></svg></a>
+              <a class="ext" href="#"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg><span data-i18n="read_doc">Read the write-up</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Sheet 6 · still rolling out: amber state on the plate, stamp on the title, hollow squares for what comes next -->
+        <article class="ficha ficha--r" id="p-route-planner" aria-labelledby="p6-h">
+          <div class="ficha-plate">
+            <div class="pl pl--impl">
+              <div class="tag-top"><span class="rivet"></span><span>AT-006</span><span class="rivet"></span></div>
+              <div class="bc" data-code="AT-006"></div>
+              <p class="tag-area" data-i18n="ar6">Planning</p>
+              <p class="pl-name" aria-hidden="true">Route Planner</p>
+              <p class="tag-state"><span data-i18n="st_impl">Rolling out</span></p>
+            </div>
+          </div>
+          <div class="ficha-body">
+            <header>
+              <h3 class="ficha-title" id="p6-h"><span>Route Planner</span> <span class="stamp" data-i18n="st_impl">Rolling out</span></h3>
+              <p class="ficha-line" data-i18n="p6l">Weekly delivery planning: orders, vehicle capacity and customer time windows go in, and a proposed set of routes comes out for the planner to adjust.</p>
+            </header>
+            <dl class="spec spec--split">
+              <div class="sp-sit"><dt data-i18n="lbl_sit">Situation</dt><dd data-i18n="p6_sit">Routes are planned by one experienced person, from memory and a map. It works, until that person is on holiday.</dd></div>
+              <div><dt data-i18n="p6_k1">In the pilot today</dt><dd><ul class="feat">
+                <li data-i18n="p6_a1">Proposed routes for one depot, shown next to the routes planned by hand.</li>
+                <li data-i18n="p6_a2">Every proposal explains its trade-off: distance, load and time windows met.</li>
+              </ul></dd></div>
+              <div><dt data-i18n="p6_k2">Coming next</dt><dd><ul class="feat">
+                <li class="is-next" data-i18n="p6_n1">Manual adjustments that the next proposal learns from.</li>
+                <li class="is-next" data-i18n="p6_n2">The remaining depots, one at a time.</li>
+              </ul></dd></div>
+              <div><dt data-i18n="lbl_how_now">How it is being validated</dt><dd data-i18n="p6_how">In shadow mode: the planner keeps deciding, and each week the proposal is compared with what was actually driven.</dd></div>
+              <div><dt data-i18n="lbl_status">Status</dt><dd class="res" data-i18n="p6_res">Pilot running in one depot. It goes live when the proposal matches or beats the hand-made plan for four weeks in a row.</dd></div>
+            </dl>
+            <div>
+              <h4 class="mini-h" data-i18n="lbl_tech">Stack</h4>
+              <ul class="cables">
+                <li>Python</li><li data-i18n="t_solver">Constraint solver</li><li>PostgreSQL</li><li>React / TypeScript</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="eco field" id="method" aria-labelledby="method-h">
+    <div class="wrap">
+      <div class="eco-head">
+        <h2 class="label label--ink" id="method-h"><span data-i18n="eco_h">How I work</span></h2>
+        <p class="eco-lede" data-i18n="eco_lede">Every project left something for the next one: a checklist, a rule, a tool. I keep them the way I keep a system, written down and versioned, so the method survives the project.</p>
+      </div>
+
+      <div class="thesis-block">
+        <p class="thesis"><span data-i18n="eco_thesis">Nothing ships without a way back.</span></p>
+        <p class="thesis-p" data-i18n="eco_thesis_p">Anything that writes to a system of record starts in shadow mode, has a switch to turn it off and a tested path to undo it. Speed comes from knowing a mistake is cheap to reverse.</p>
+      </div>
+
+      <figure class="eco-map" aria-labelledby="eco-map-h">
+        <h3 class="mini-h" id="eco-map-h" data-i18n="eco_map_h">From the request to production</h3>
+        <ol class="chain">
+          <li class="enode">
+            <div class="enode-top"><h4 data-i18n="e1_k">Brief</h4><span class="rivet"></span></div>
+            <p class="e-d"><span class="e-num" data-i18n="e1_n">1 page</span> <span data-i18n="e1_d">per project: the problem, who has it and how we will know it is solved</span></p>
+          </li>
+          <li class="enode">
+            <div class="enode-top"><h4 data-i18n="e2_k">Build</h4><span class="rivet"></span></div>
+            <p class="e-d"><span class="e-num" data-i18n="e2_n">Daily</span> <span data-i18n="e2_d">merges behind a switch, each small enough to review in one sitting</span></p>
+          </li>
+          <li class="enode">
+            <div class="enode-top"><h4 data-i18n="e3_k">Shadow</h4><span class="rivet"></span></div>
+            <p class="e-d"><span class="e-num" data-i18n="e3_n">2 weeks</span> <span data-i18n="e3_d">at least, running next to the current process before anything is switched</span></p>
+          </li>
+          <li class="enode enode--end">
+            <div class="enode-top"><h4 data-i18n="e4_k">Production</h4><span class="rivet"></span></div>
+            <p class="e-d"><span class="e-num">6</span> <span data-i18n="e4_d">systems live, each with an owner, a runbook and a way to roll back</span></p>
+          </li>
+        </ol>
+      </figure>
+    </div>
+  </section>
+
+  <section class="skills" id="skills" aria-labelledby="skills-h">
+    <div class="wrap">
+      <h2 class="label label--paper" id="skills-h"><span data-i18n="skills_h">Skills</span></h2>
+      <dl class="groups">
+        <div><dt data-i18n="g1">Languages</dt><dd><ul class="selos"><li class="selo gen"><span class="lg" style="--m:url(assets/logos/generico-code.svg)" aria-hidden="true"></span>TypeScript</li><li class="selo gen"><span class="lg" style="--m:url(assets/logos/generico-code.svg)" aria-hidden="true"></span>Go</li><li class="selo gen"><span class="lg" style="--m:url(assets/logos/generico-code.svg)" aria-hidden="true"></span>Python</li><li class="selo gen"><span class="lg" style="--m:url(assets/logos/generico-database.svg)" aria-hidden="true"></span>SQL</li></ul></dd></div>
+        <div><dt data-i18n="g2">Backend and data</dt><dd><ul class="selos"><li class="selo gen"><span class="lg" style="--m:url(assets/logos/generico-database.svg)" aria-hidden="true"></span>PostgreSQL</li><li class="selo gen"><span class="lg" style="--m:url(assets/logos/generico-database.svg)" aria-hidden="true"></span>Redis</li><li class="selo gen"><span class="lg" style="--m:url(assets/logos/generico-activity.svg)" aria-hidden="true"></span><span data-i18n="g2_1">Event streams</span></li><li class="selo gen"><span class="lg" style="--m:url(assets/logos/generico-network.svg)" aria-hidden="true"></span>REST / gRPC</li><li class="selo gen"><span class="lg" style="--m:url(assets/logos/generico-gauge.svg)" aria-hidden="true"></span><span data-i18n="g2_2">Query tuning</span></li></ul></dd></div>
+        <div><dt data-i18n="g3">Web</dt><dd><ul class="selos"><li class="selo gen"><span class="lg" style="--m:url(assets/logos/generico-code.svg)" aria-hidden="true"></span>React</li><li class="selo gen"><span class="lg" style="--m:url(assets/logos/generico-code.svg)" aria-hidden="true"></span>Next.js</li><li class="selo gen"><span class="lg" style="--m:url(assets/logos/generico-users.svg)" aria-hidden="true"></span><span data-i18n="g3_1">Accessibility</span></li><li class="selo gen"><span class="lg" style="--m:url(assets/logos/generico-file-text.svg)" aria-hidden="true"></span><span data-i18n="g3_2">Design systems</span></li></ul></dd></div>
+        <div><dt data-i18n="g4">Cloud and delivery</dt><dd><ul class="selos"><li class="selo gen"><span class="lg" style="--m:url(assets/logos/generico-server.svg)" aria-hidden="true"></span>Linux</li><li class="selo gen"><span class="lg" style="--m:url(assets/logos/generico-server.svg)" aria-hidden="true"></span><span data-i18n="g4_1">Containers</span></li><li class="selo gen"><span class="lg" style="--m:url(assets/logos/generico-cloud.svg)" aria-hidden="true"></span><span data-i18n="g4_2">Infrastructure as code</span></li><li class="selo gen"><span class="lg" style="--m:url(assets/logos/generico-hard-drive-download.svg)" aria-hidden="true"></span>CI/CD</li></ul></dd></div>
+        <div><dt data-i18n="g5">Reliability</dt><dd><ul class="selos"><li class="selo gen"><span class="lg" style="--m:url(assets/logos/generico-activity.svg)" aria-hidden="true"></span><span data-i18n="g5_1">Observability</span></li><li class="selo gen"><span class="lg" style="--m:url(assets/logos/generico-life-buoy.svg)" aria-hidden="true"></span><span data-i18n="g5_2">Incident response</span></li><li class="selo gen"><span class="lg" style="--m:url(assets/logos/generico-shield-check.svg)" aria-hidden="true"></span><span data-i18n="g5_3">Security reviews</span></li></ul></dd></div>
+        <div><dt data-i18n="g6">Applied AI</dt><dd><ul class="selos"><li class="selo gen"><span class="lg" style="--m:url(assets/logos/generico-brain.svg)" aria-hidden="true"></span><span data-i18n="g6_1">Language model APIs</span></li><li class="selo gen"><span class="lg" style="--m:url(assets/logos/generico-bot.svg)" aria-hidden="true"></span><span data-i18n="g6_2">Agents</span></li><li class="selo gen"><span class="lg" style="--m:url(assets/logos/generico-gauge.svg)" aria-hidden="true"></span><span data-i18n="g6_3">Evaluations</span></li></ul></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="contact field" id="contact" aria-labelledby="contact-h">
+    <div class="wrap contact-grid">
+      <h2 class="label label--ink" id="contact-h"><span data-i18n="contact_h">Contact</span></h2>
+      <p class="contact-p" data-i18n="contact_p">I enjoy talking about backend systems, reliability and tools that make a team faster. If one of these projects caught your eye, write to me.</p>
+      <div class="contact-actions">
+        <a class="btn btn--ink" href="#"><span data-i18n="mail_btn">Email</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg></a>
+        <a class="btn btn--ink" href="#"><span data-i18n="profile_btn">Profile</span><svg class="ico ico--out" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p data-i18n="foot">Alex Morgan · Riverton · Every project, name and figure on this page is fictional.</p>
+    <div class="bc bc--foot" data-code="ALEXMORGAN.EXAMPLE"></div>
+    <a href="#top" data-i18n="top_link">Back to top</a>
+  </div>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const motion = root.classList.contains('motion');
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  /* Code 128, set B. Bar and space widths of each symbol, values 0 to 106. */
+  const C128 = ('212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 ' +
+    '221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 ' +
+    '221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 ' +
+    '212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 ' +
+    '231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 ' +
+    '231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 ' +
+    '314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 ' +
+    '112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 ' +
+    '111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 ' +
+    '214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 ' +
+    '114131 311141 411131 211412 211214 211232 2331112').split(' ');
+
+  function code128B(text) {
+    const vals = [104];
+    for (const ch of text) {
+      const c = ch.charCodeAt(0);
+      if (c < 32 || c > 126) throw new RangeError('Code 128B: character outside the set');
+      vals.push(c - 32);
+    }
+    const check = vals.reduce((sum, v, i) => sum + v * (i || 1), 0) % 103;
+    vals.push(check, 106);
+    return vals.map(v => C128[v]).join('');
+  }
+
+  function barcodeSVG(text) {
+    const widths = code128B(text);
+    let x = 10, d = '';
+    for (let i = 0; i < widths.length; i++) {
+      const w = +widths[i];
+      if (i % 2 === 0) d += 'M' + x + ' 0h' + w + 'v1h-' + w + 'z';
+      x += w;
+    }
+    return '<svg viewBox="0 0 ' + (x + 10) + ' 1" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path d="' + d + '"/></svg>';
+  }
+  $$('.bc[data-code]').forEach(el => { el.innerHTML = barcodeSVG(el.dataset.code); });
+
+  /* Language: English comes from the HTML itself (read once); Portuguese lives here.
+     To drop the second language, delete PT, the two buttons in .lang and the 'pt' entry of LIVE. */
+  const PT = {
+    title: "Alex Morgan · Engenharia de Software",
+    desc: "Modelo de portfólio de Alex Morgan, pessoa fictícia: seis projetos apresentados como plaquetas de patrimônio, com fita de etiquetadora, códigos de barras e leitor a laser.",
+    skip: "Pular para o conteúdo",
+    nav_label: "Seções",
+    nav_about: "Sobre",
+    nav_projects: "Projetos",
+    nav_method: "Método",
+    nav_skills: "Competências",
+    nav_contact: "Contato",
+    lang_label: "Idioma",
+    t_tag: "Engenharia de Software",
+    phrase: "Construo os sistemas que sustentam a operação de uma empresa.",
+    apoio: "Oito anos entre backend, web e infraestrutura. Cada projeto abaixo tem uma plaqueta, como um equipamento: o que é, o que faz e em que situação está hoje.",
+    cta: "Ver os projetos",
+    cta2: "Entrar em contato",
+    sk1: "Rede",
+    sk1_t: "DNS, TLS, balanceamento",
+    sk2: "Infraestrutura",
+    sk2_t: "Linux, contêineres, CI/CD",
+    sk3: "Dados",
+    sk3_t: "PostgreSQL, Redis, filas",
+    sk4: "Serviços",
+    sk4_t: "Go, TypeScript, gRPC",
+    sk5: "IA",
+    sk5_t: "APIs de LLM, agentes",
+    stack_cap: "De ponta a ponta: da rede à IA, em camadas.",
+    stack_pause: "Pausar animação",
+    stack_play: "Retomar animação",
+    projects_h2: "Projetos em produção e em implantação",
+    ar1: "Financeiro",
+    ar2: "Logística",
+    ar3: "Atendimento",
+    ar4: "Armazém",
+    ar5: "Pessoas",
+    ar6: "Planejamento",
+    p1m: "Concilia pagamentos do banco com as faturas e só lança o que passa em todas as conferências.",
+    p2m: "Painel de despacho ao vivo: cada veículo, parada e atraso numa só tela.",
+    p3m: "Classifica os pedidos que chegam, prepara a primeira resposta e passa para uma pessoa.",
+    p4m: "Conta o estoque pela foto do celular e continua funcionando sem sinal.",
+    p5m: "Pesquisas anônimas com a equipe, com o relatório pronto quando a pesquisa encerra.",
+    p6m: "Vai planejar as rotas de entrega da semana a partir de pedidos, capacidade e janelas de horário.",
+    st_idle: "Aguardando leitura",
+    st_read: "Conferindo",
+    st_prod: "Em produção",
+    st_impl: "Em implantação",
+    role: "Engenharia de Software",
+    loc: "Riverton · Remoto",
+    about_h: "Sobre",
+    about_p1: "Comecei no suporte, atendendo o telefone quando um sistema caía. Foi ali que aprendi que software é julgado no momento em que alguém depende dele, e isso orienta o meu jeito de construir desde então.",
+    about_p2: "Hoje projeto e construo sistemas internos, do banco de dados à tela. Levanto os requisitos com quem vai usar o sistema, libero em etapas pequenas e comparo o resultado com o que a equipe fazia antes.",
+    trail_h: "Trajetória",
+    tr1_y: "2022 até hoje",
+    tr1_r: "Engenharia de Software Sênior",
+    tr1_d: "Responsável técnico pela plataforma interna: seis sistemas em produção, login único, uma esteira de publicação e um plantão que raramente toca.",
+    tr2_y: "2019 a 2022",
+    tr2_r: "Engenharia de Software",
+    tr2_d: "Construí os serviços de cobrança e de relatórios de um produto por assinatura e troquei as rotinas noturnas em lote por processamento orientado a eventos.",
+    tr3_y: "2017 a 2019",
+    tr3_r: "Desenvolvimento Web",
+    tr3_d: "Entreguei aplicações web para pequenas empresas, do primeiro rascunho à hospedagem, e aprendi a escrever para quem vai manter o código depois.",
+    tr4_y: "2016 a 2017",
+    tr4_r: "Análise de Suporte",
+    tr4_o: "Provedor regional de internet",
+    tr4_d: "Primeiro nível de suporte a clientes empresariais. Rede boa, como software bom, é a que ninguém percebe.",
+    edu_h: "Formação",
+    edu_course: "Bacharelado em Ciência da Computação",
+    edu_end: "Universidade Estadual · 2016",
+    cert_h: "Certificações",
+    cert1: "Arquitetura em nuvem, nível associado",
+    cert2: "Administração de orquestração de contêineres",
+    projects_h: "Projetos",
+    projects_p: "Seis sistemas, do mais difícil para o mais simples, e o último ainda em implantação. Cada ficha diz o que o sistema faz, o que eu fiz, como foi validado e o que mudou.",
+    lbl_what: "O que o sistema faz",
+    lbl_cycle: "Ciclo completo",
+    lbl_flow: "Fluxo",
+    lbl_sit: "Situação",
+    lbl_did: "O que fiz",
+    lbl_how: "Como foi validado",
+    lbl_how_now: "Como está sendo validado",
+    lbl_res: "Resultado",
+    lbl_status: "Situação atual",
+    lbl_meas: "Medições",
+    lbl_tech: "Tecnologias",
+    lbl_ba: "Antes e depois",
+    ba_before: "Antes:",
+    ba_after: "Depois:",
+    open_sys: "Abrir o projeto",
+    read_doc: "Ler o relato",
+    p1l: "Um serviço de conciliação que lê o extrato bancário, liga cada pagamento à sua fatura e prepara o lançamento contábil. Simula antes de gravar e explica cada decisão.",
+    p1_i1n: "Assistido",
+    p1_i1l: "o serviço concilia e prepara o lançamento, e uma pessoa confirma",
+    p1_i2n: "Segundos",
+    p1_i2l: "para montar o lançamento completo, da linha do extrato ao razão",
+    p1_i3n: "Pela fonte",
+    p1_i3l: "o documento e o cadastro decidem antes de qualquer heurística",
+    p1_i4n: "Explicado",
+    p1_i4l: "cada conciliação guarda o seu motivo, e cada retenção diz o porquê em linguagem simples",
+    p1_f1: "Extrato bancário",
+    p1_f2: "Conciliação em camadas",
+    p1_f3: "Simulação, sem gravar",
+    p1_f4: "Limites e aprovações",
+    p1_f5: "Lançamento contábil",
+    p1_f6: "Placar de acerto",
+    p1_sit: "Lançar um pagamento mexe ao mesmo tempo em contas a receber, impostos, razão e previsão de caixa. A equipe conciliava centenas de linhas à mão todos os dias, e um erro levava horas para ser rastreado.",
+    p1_d1: "Levantei as regras de conciliação com o financeiro e escrevi cada uma antes de qualquer código.",
+    p1_d2: "Construí a simulação: o plano completo do lançamento, com cada retenção explicada, sem gravar nada.",
+    p1_d3: "Fiz a gravação no modelo tudo ou nada: o lançamento completo entra de uma vez e, se um passo falha, nada é gravado.",
+    p1_d4: "Criei um placar que promove ou suspende cada regra pelo acerto medido.",
+    p1_how: "Dois meses em modo sombra: o serviço decidia sem gravar, e cada decisão era comparada com o lançamento feito por uma pessoa para o mesmo pagamento.",
+    p1_res: "Em produção, no modo assistido. O serviço monta o lançamento em segundos e uma pessoa confirma. O que não passa numa conferência fica retido, com o motivo em linguagem simples.",
+    p1_m1v: "Por regra",
+    p1_m1: "cada regra tem o acerto medido em modo sombra antes de valer.",
+    p1_m2v: "Gradual",
+    p1_m2: "modos sombra, assistido e automático, liberados uma etapa por vez.",
+    t_queue: "Fila de mensagens",
+    p2l: "Um painel em tempo real para quem despacha. Posições, paradas e atrasos chegam como eventos, e o painel redesenha só o que mudou.",
+    p2_sit: "O despacho trabalhava com uma planilha atualizada a cada poucos minutos e com ligações para os motoristas. O atraso só era percebido quando o cliente ligava.",
+    p2_d1: "Acompanhei o despacho por uma semana e listei as perguntas mais feitas durante um turno.",
+    p2_d2: "Troquei a recarga completa periódica por um fluxo de eventos, e cada veículo passou a se atualizar sozinho.",
+    p2_d3: "Desenhei o alerta de atraso com a equipe: aparece uma vez, diz o que está atrasado e quanto, e some sozinho.",
+    p2_how: "O painel rodou ao lado da planilha por três semanas. Cada diferença entre os dois teve a causa rastreada antes de a planilha ser aposentada.",
+    p2_res: "Uma tela para o turno inteiro. O despacho vê o atraso se formando e liga antes para o cliente.",
+    p2_b1k: "Tempo para abrir o painel com a frota inteira",
+    p2_b1n: "0,4 s",
+    p2_b2k: "Idade da posição de um veículo na tela",
+    t_tiles: "Mapa em blocos vetoriais",
+    p3l: "Triagem de atendimento com um modelo de linguagem sob controle: ele classifica cada pedido, prepara a primeira resposta a partir da base de conhecimento e deixa o envio para uma pessoa.",
+    p3_i1n: "Triagem",
+    p3_i1l: "cada pedido é classificado por assunto e urgência assim que chega",
+    p3_i2n: "Rascunho",
+    p3_i2l: "a primeira resposta é preparada a partir da base de conhecimento e nunca é enviada sozinha",
+    p3_i3n: "Fontes",
+    p3_i3l: "quem atende vê quais artigos sustentam cada sugestão",
+    p3_sit: "Todo pedido caía numa mesma caixa compartilhada. Os urgentes esperavam atrás dos simples, e as mesmas respostas eram digitadas de novo todos os dias.",
+    p3_d1: "Defini os assuntos e os níveis de urgência com a liderança do atendimento e classifiquei uma amostra à mão para servir de referência.",
+    p3_d2: "Mantive o modelo longe dos sistemas do cliente: ele não tem ferramentas, responde num formato fechado e lê só a base de conhecimento.",
+    p3_d3: "Defini um teto diário de gasto que pausa o modelo e volta para a fila simples.",
+    p3_how: "As classificações eram comparadas toda semana com a amostra feita à mão, e a equipe marcava cada rascunho como usado, editado ou descartado.",
+    p3_res: "Os pedidos urgentes chegam primeiro a uma pessoa, e a maioria dos simples começa de um rascunho que só precisa de revisão.",
+    t_llm: "API de modelo de linguagem",
+    t_vector: "Busca vetorial",
+    p4l: "Um aplicativo de celular para a contagem de estoque. A pessoa fotografa a prateleira, o aplicativo conta os itens no próprio aparelho e a contagem sincroniza quando o sinal volta.",
+    p4_f1: "Foto da prateleira",
+    p4_f2: "Detecção no celular",
+    p4_f3: "Contagem e unidade",
+    p4_f4: "Fila sem conexão",
+    p4_f5: "Sincronização",
+    p4_f6: "Relatório de diferenças",
+    p4_sit: "As contagens eram anotadas em papel e digitadas depois. O armazém não tem sinal entre as estantes, então um aplicativo que dependesse de conexão nunca foi opção.",
+    p4_d1: "Percorri os corredores com a equipe e fotografei cada tipo de prateleira antes de escolher a abordagem.",
+    p4_d2: "Rodei a detecção no próprio celular, para a contagem nunca esperar pela rede.",
+    p4_d3: "Guardei cada contagem no aparelho com a sua foto e sincronizei em ordem, sem duplicar depois de uma nova tentativa.",
+    p4_how: "Duas contagens completas foram feitas duas vezes, no papel e no aplicativo, e cada diferença foi conferida na prateleira.",
+    p4_res: "A contagem é feita numa só passada e o relatório de diferenças fica pronto no mesmo dia, com a foto por trás de cada número.",
+    p4_b1k: "Tempo para contar um corredor",
+    t_pwa: "Aplicativo web instalável",
+    t_vision: "Modelo de visão no aparelho",
+    p5l: "Pesquisas com a equipe em que as pessoas confiam o bastante para responder com franqueza: as respostas são anônimas por construção, e o relatório fica pronto no momento em que a pesquisa encerra.",
+    p5_sit: "As pesquisas rodavam em formulários que guardavam quem respondeu, e por isso poucos respondiam. Os resultados levavam semanas para ser compilados e chegavam tarde demais para agir.",
+    p5_k1: "Para quem responde",
+    p5_a1: "Um link, sem login e sem como ligar uma resposta a uma pessoa.",
+    p5_a2: "Grupos pequenos são agrupados antes do relatório, para ninguém ser identificado.",
+    p5_a3: "Funciona no celular, em menos de cinco minutos.",
+    p5_k2: "Para quem lê",
+    p5_b1: "Questionários montados pela própria equipe, com escalas, escolhas e texto livre.",
+    p5_b2: "Relatório por tema, comparado com as rodadas anteriores.",
+    p5_b3: "Uma apresentação gerada a partir do resultado, pronta para exibir.",
+    p5_how: "Um revisor externo tentou reidentificar quem respondeu a partir dos dados guardados e dos relatórios, e não conseguiu.",
+    p5_res: "A participação dobrou na primeira rodada, e o relatório agora chega à equipe na mesma semana da pesquisa.",
+    t_jobs: "Rotinas em segundo plano",
+    p6l: "Planejamento semanal de entregas: entram os pedidos, a capacidade dos veículos e as janelas de horário dos clientes, e sai uma proposta de rotas para quem planeja ajustar.",
+    p6_sit: "As rotas são planejadas por uma pessoa experiente, de memória e com um mapa. Funciona, até essa pessoa sair de férias.",
+    p6_k1: "No piloto hoje",
+    p6_a1: "Rotas propostas para um centro de distribuição, mostradas ao lado das rotas planejadas à mão.",
+    p6_a2: "Cada proposta explica a sua troca: distância, carga e janelas de horário atendidas.",
+    p6_k2: "Próximos passos",
+    p6_n1: "Ajustes manuais com os quais a proposta seguinte aprende.",
+    p6_n2: "Os demais centros de distribuição, um de cada vez.",
+    p6_how: "Em modo sombra: quem planeja continua decidindo, e toda semana a proposta é comparada com o que foi rodado de fato.",
+    p6_res: "Piloto rodando em um centro de distribuição. Entra em produção quando a proposta igualar ou superar o plano feito à mão por quatro semanas seguidas.",
+    t_solver: "Solucionador de restrições",
+    eco_h: "Como trabalho",
+    eco_lede: "Cada projeto deixou alguma coisa para o próximo: um checklist, uma regra, uma ferramenta. Guardo tudo como guardo um sistema, escrito e versionado, para o método sobreviver ao projeto.",
+    eco_thesis: "Nada vai ao ar sem caminho de volta.",
+    eco_thesis_p: "Tudo que grava num sistema oficial começa em modo sombra, tem uma chave para desligar e um caminho testado para desfazer. A velocidade vem de saber que um erro é barato de reverter.",
+    eco_map_h: "Do pedido à produção",
+    e1_k: "Resumo",
+    e1_n: "1 página",
+    e1_d: "por projeto: o problema, quem tem o problema e como vamos saber que foi resolvido",
+    e2_k: "Construção",
+    e2_n: "Diárias",
+    e2_d: "entregas atrás de uma chave, cada uma pequena o bastante para revisar de uma vez",
+    e3_k: "Sombra",
+    e3_n: "2 semanas",
+    e3_d: "no mínimo, rodando ao lado do processo atual antes de qualquer troca",
+    e4_k: "Produção",
+    e4_d: "sistemas no ar, cada um com responsável, roteiro de operação e caminho de volta",
+    skills_h: "Competências",
+    g1: "Linguagens",
+    g2: "Backend e dados",
+    g2_1: "Fluxos de eventos",
+    g2_2: "Otimização de consultas",
+    g3: "Web",
+    g3_1: "Acessibilidade",
+    g3_2: "Sistemas de design",
+    g4: "Nuvem e entrega",
+    g4_1: "Contêineres",
+    g4_2: "Infraestrutura como código",
+    g5: "Confiabilidade",
+    g5_1: "Observabilidade",
+    g5_2: "Resposta a incidentes",
+    g5_3: "Revisões de segurança",
+    g6: "IA aplicada",
+    g6_1: "APIs de modelos de linguagem",
+    g6_2: "Agentes",
+    g6_3: "Avaliações",
+    contact_h: "Contato",
+    contact_p: "Gosto de conversar sobre sistemas de backend, confiabilidade e ferramentas que deixam uma equipe mais rápida. Se algum projeto daqui chamou a sua atenção, escreva para mim.",
+    mail_btn: "E-mail",
+    profile_btn: "Perfil",
+    foot: "Alex Morgan · Riverton · Todos os projetos, nomes e números desta página são fictícios.",
+    top_link: "Voltar ao topo"
+  };
+
+  const LIVE = {
+    en: { lang: 'en', readout: (n, t, k) => n + ' of ' + t + ' scanned' + (n === t ? (k ? ' · ' + (t - k) + ' in production, ' + k + ' rolling out' : ' · in production') : '') },
+    pt: { lang: 'pt-BR', readout: (n, t, k) => n + ' de ' + t + ' lidas' + (n === t ? (k ? ' · ' + (t - k) + ' em produção, ' + k + ' em implantação' : ' · em produção') : '') }
+  };
+
+  const textEls = $$('[data-i18n]');
+  const attrEls = $$('[data-i18n-attr]').map(el => ({ el, pairs: el.getAttribute('data-i18n-attr').split(';').map(p => p.split(':')) }));
+  const metaDesc = $('meta[name="description"]');
+  const EN = { title: document.title, desc: metaDesc ? metaDesc.content : '' };
+  textEls.forEach(el => { if (!(el.getAttribute('data-i18n') in EN)) EN[el.getAttribute('data-i18n')] = el.textContent; });
+  attrEls.forEach(({ el, pairs }) => pairs.forEach(([a, k]) => { if (!(k in EN)) EN[k] = el.getAttribute(a) || ''; }));
+  const DICT = { en: EN, pt: PT };
+
+  let lang = 'en';
+  const tape = $('.tape');
+  const tapeText = $('.tape-text');
+  const readout = $('[data-readout]');
+  const tags = $$('.tag');
+  const langBtns = $$('.lang button');
+  let scanned = tags.length;
+
+  const renderReadout = () => { if (readout) readout.textContent = LIVE[lang].readout(scanned, tags.length, tags.filter(t => t.dataset.final === 'impl').length); };
+
+  function setLang(next, animate) {
+    const d = DICT[next];
+    if (!d) return;
+    lang = next;
+    const changed = [];
+    textEls.forEach(el => {
+      const v = d[el.getAttribute('data-i18n')];
+      if (typeof v === 'string' && el.textContent !== v) { el.textContent = v; changed.push(el); }
+    });
+    attrEls.forEach(({ el, pairs }) => pairs.forEach(([a, k]) => { if (typeof d[k] === 'string') el.setAttribute(a, d[k]); }));
+    root.lang = LIVE[next].lang;
+    document.title = d.title;
+    if (metaDesc) metaDesc.setAttribute('content', d.desc);
+    langBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === next)));
+    renderReadout();
+    if (animate) {
+      /* Shadow mode: what changed shows in amber first and only then counts. */
+      const marked = changed.filter(el => !el.closest('.tape') && !el.closest('.vh') && !el.classList.contains('vh'));
+      marked.forEach(el => el.classList.add('pend'));
+      setTimeout(() => marked.forEach(el => el.classList.remove('pend')), 700);
+    }
+    try { localStorage.setItem('asset-tag-lang', next); } catch (e) { /* no storage (sandboxed frame, private mode): the choice lasts for this visit only */ }
+  }
+
+  /* The tape never wraps on wide screens: when the text is wider than the tape, the font shrinks to fit. */
+  function fitTape() {
+    if (!tape || !tapeText) return;
+    tape.style.removeProperty('--fit');
+    const cs = getComputedStyle(tape);
+    const avail = tape.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const w = tapeText.offsetWidth;
+    if (avail > 0 && w > avail) tape.style.setProperty('--fit', (avail / w).toFixed(3));
+  }
+
+  function reprint() {
+    if (!tape) return;
+    tape.style.animation = 'none';
+    void tape.offsetWidth;
+    tape.style.animation = '';
+  }
+
+  let busy = false;
+  langBtns.forEach(btn => btn.addEventListener('click', () => {
+    const next = btn.dataset.lang;
+    if (next === lang || busy) return;
+    busy = true;
+    btn.classList.add('is-pending');
+    const commit = () => { btn.classList.remove('is-pending'); setLang(next, true); fitTape(); busy = false; };
+    const heroVisible = tape && tape.getBoundingClientRect().bottom > 0;
+    if (!motion || !heroVisible || typeof tape.animate !== 'function') { setTimeout(commit, 260); return; }
+    /* The old label is cut and drops; the new one feeds out of the label maker in the other language. */
+    const drop = tape.animate([
+      { transform: getComputedStyle(tape).transform, opacity: 1 },
+      { transform: 'translate(-12px, 140%) rotate(-1.5deg)', opacity: 0 }
+    ], { duration: 320, easing: 'cubic-bezier(.55,0,.8,.2)', fill: 'forwards' });
+    drop.finished.then(() => { commit(); reprint(); drop.cancel(); }, commit);
+  }));
+
+  let stored = null;
+  try { stored = localStorage.getItem('asset-tag-lang'); } catch (e) { stored = null; }
+  if (stored === 'pt') setLang('pt', false); else renderReadout();
+
+  requestAnimationFrame(fitTape);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTape);
+  let raf = 0;
+  addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fitTape); });
+  /* Menu row that scrolls sideways (up to 1080 px): Chrome does not scroll a partly visible item into view on focus.
+     Only the sideways scroll of the menu; scrollIntoView would move the page because of scroll-padding-top. */
+  const nav = $('.nav');
+  if (nav) nav.addEventListener('focusin', e => {
+    const a = e.target.getBoundingClientRect(), n = nav.getBoundingClientRect(), m = 16;
+    if (a.left < n.left + m) nav.scrollLeft -= n.left + m - a.left;
+    else if (a.right > n.right - m) nav.scrollLeft += a.right - n.right + m;
+  });
+
+  /* Scanner: the laser crosses the state strip of each tag; the tag turns amber (checking) and then settles
+     (in production, or rolling out on the one that carries data-final="impl"). */
+  const wrapEl = $('.tags-wrap');
+  const laser = $('.laser');
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  function aim(tag) {
+    const bar = $('.tag-state', tag);
+    if (!bar) return;
+    const a = bar.getBoundingClientRect();
+    const b = wrapEl.getBoundingClientRect();
+    const over = Math.round(a.width * 0.1);
+    /* the beam goes a little past the strip but never leaves the row (otherwise the page gains sideways scroll on phones) */
+    const x0 = Math.max(0, a.left - b.left - over);
+    const x1 = Math.min(b.width, a.right - b.left + over);
+    laser.style.setProperty('--x', x0 + 'px');
+    laser.style.setProperty('--y', (a.top - b.top + a.height / 2) + 'px');
+    laser.style.setProperty('--w', (x1 - x0) + 'px');
+  }
+  async function scan() {
+    aim(tags[0]);
+    void laser.offsetWidth;
+    laser.classList.add('on');
+    for (let i = 0; i < tags.length; i++) {
+      if (i) aim(tags[i]);
+      await sleep(220);
+      tags[i].dataset.state = 'read';
+      await sleep(380);
+      tags[i].dataset.state = tags[i].dataset.final || 'prod';
+      scanned = i + 1;
+      renderReadout();
+      await sleep(120);
+    }
+    await sleep(260);
+    laser.classList.remove('on');
+  }
+  /* Stack in the first screen: the pulse can be paused (with reduced motion it never starts and the button is hidden). */
+  const stack = $('.stack');
+  const stackBtn = $('.stack-btn');
+  if (stack && stackBtn) stackBtn.addEventListener('click', () => stack.classList.toggle('is-paused'));
+
+  if (motion && wrapEl && laser && tags.length) {
+    tags.forEach(t => { t.dataset.state = 'idle'; });
+    scanned = 0;
+    renderReadout();
+    const t0 = performance.now();
+    const start = () => setTimeout(scan, Math.max(0, 3400 - (performance.now() - t0)));
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        if (entries.some(e => e.isIntersecting)) { io.disconnect(); start(); }
+      }, { threshold: 0.2 });
+      io.observe(wrapEl);
+    } else {
+      start();
+    }
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{
+  "slug": "orbit-rings",
+  "title": "Orbit Rings",
+  "kind": "3d-element",
+  "category": "3D elements / abstract",
+  "description": "Concentric dotted rings tumble on different axes around a matte sphere while their dots travel along each ring. The whole system leans toward the pointer and scales itself to any stage size.",
+  "tags": ["three.js", "3d", "abstract", "rings", "orbit", "particles", "hero", "background", "parallax", "no-build", "earthy"],
+  "tier": {
+    "value": "M",
+    "reason": "One lit sphere and a handful of point rings with independent motion; compact scene with fit, parallax and fallbacks."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/orbit-rings/",
+    "files": ["index.html", "orbit-rings.js", "orbit-rings.css"],
+    "note": "The module exports CONFIG, mount(root, options) and dispose(). mount returns a teardown function; index.html calls it from an inline module script."
+  },
+  "files": [
+    { "path": "src/{{brand}}/orbit-rings/orbit-rings.js", "from": "orbit-rings.js", "role": "scene, ring motion, parallax, loop, teardown" },
+    { "path": "src/{{brand}}/orbit-rings/orbit-rings.css", "from": "orbit-rings.css", "role": "stage, text overlay, fallback note, state classes" },
+    { "path": "src/{{brand}}/orbit-rings/OrbitRings.<ext>", "from": "index.html", "role": "markup (root, canvas, text, fallback note) plus mount and teardown; extension follows the detected stack (html, jsx, tsx, vue, svelte)" }
+  ],
+  "dependencies": [
+    { "package": "three", "version": "0.185.0", "license": "MIT", "note": "Core only." },
+    { "package": "@types/three", "version": "match three 0.185.x", "license": "MIT", "note": "Only for TypeScript projects. Not referenced by the source; version not pinned there." }
+  ],
+  "media": [],
+  "props": [
+    { "name": "--sand / --sage / --ink / --rust / --pad", "where": "orbit-rings.css, .orbit-rings", "type": "CSS custom properties", "default": "#ddd2b4 / #a9b592 / #1d231c / #b5532a / clamp(20px, 5vw, 72px)", "note": "Page gradient, text color, eyebrow color and the outer margin." },
+    { "name": "colors", "where": "orbit-rings.js, CONFIG", "type": "object of CSS colors", "default": "core #b5532a, dots #1d231c, accent #b5532a", "note": "Sphere, ring dots, dots of the accent ring. Partial overrides are merged." },
+    { "name": "rings / accentRing", "where": "orbit-rings.js, CONFIG", "type": "number", "default": "5 / 2", "note": "Ring count and the index of the ring drawn in the accent color (-1 = none)." },
+    { "name": "coreRadius / innerRadius / ringGap", "where": "orbit-rings.js, CONFIG", "type": "number (scene units)", "default": "0.85 / 1.3 / 0.3", "note": "Proportions only: the system is scaled so the outer ring (innerRadius + (rings - 1) * ringGap) fits the stage." },
+    { "name": "dotSpacing / dotSize", "where": "orbit-rings.js, CONFIG", "type": "number (scene units)", "default": "0.13 / 0.05", "note": "Distance between dots along a ring and the dot diameter." },
+    { "name": "spinSpeed / tumbleSpeed", "where": "orbit-rings.js, CONFIG", "type": "number (rad/s)", "default": "0.35 / 0.12", "note": "How fast dots travel along their ring, and how fast each ring plane turns on its own axis. Direction alternates per ring." },
+    { "name": "parallax / fill", "where": "orbit-rings.js, CONFIG", "type": "number", "default": "0.2 / 0.9", "note": "Lean toward the pointer (rad, mouse only) and the share of the free space the outer ring may take." },
+    { "name": "Ring planes and axes", "where": "orbit-rings.js, inside mount()", "type": "formulas on the ring index", "default": "pivot.rotation.set(0.35 + i * 0.5, 0, side * (0.25 + i * 0.22)); axis from sin/cos of i", "note": "Not in CONFIG. Edit the formulas to change how the rings are arranged." },
+    { "name": "Wide layout", "where": "orbit-rings.js layout() and orbit-rings.css .is-wide", "type": "coupled values", "default": "root at least 720 px wide and not taller than wide", "note": "The system moves right (halfW * 0.3) and the text takes 34% on the left. Change both together." },
+    { "name": "Text", "where": "index.html: .orbit-rings__eyebrow, .orbit-rings__title, .orbit-rings__hint", "type": "HTML", "default": "English placeholder copy", "note": "One eyebrow, one h1 and one instruction line. The hint is hidden in the still frame and in the fallback." },
+    { "name": "maxPixelRatio / reducedMotion / forceFallback", "where": "orbit-rings.js, CONFIG", "type": "number / null or boolean / boolean", "default": "2 / null / false", "note": "Upper limit for devicePixelRatio; null follows the OS setting (read once at mount), true or false forces it; true behaves as if WebGL 2 were missing." }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce (or ?reduced in the demo, or reducedMotion: true): one still frame, the rings stand in their starting planes; no animation loop, no input, the hint line is hidden and the root has is-still. The frame is drawn again on resize.",
+    "noWebGL": "The script probes for a WebGL2 context before creating the renderer. Without WebGL 2 (or ?nowebgl in the demo, or forceFallback: true): the canvas is hidden, the [data-fallback] note is visible and the root has is-fallback. Title and instruction text stay readable.",
+    "other": [
+      "The canvas is aria-hidden: the scene is decoration and title and instruction are real HTML text.",
+      "Parallax is mouse only; touch devices get the ring motion without it.",
+      "The loop pauses while the stage is off screen (IntersectionObserver).",
+      "Test switches in the demo URL: ?nowebgl and ?reduced."
+    ],
+    "gaps": [
+      "Not run in a browser by the author: the JavaScript passed a syntax check only. Force each mode once before publishing.",
+      "The reduced-motion setting is read once at mount; changing it in the OS while the page is open needs a remount.",
+      "With JavaScript off, or if the CDN fails without a bundler, the fallback note stays hidden: the stage shows only the background and the text."
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "slug": "testimonials-marquee-wall",
+  "title": "Testimonials Marquee Wall",
+  "kind": "section",
+  "category": "Social proof",
+  "description": "A wall of testimonial cards in columns that scroll vertically in an endless loop, each at its own speed and one in the opposite direction. It pauses on hover, on focus, off screen and with an accessible button, and becomes a plain grid with reduced motion.",
+  "tags": [
+    "testimonials",
+    "marquee",
+    "wall",
+    "social-proof",
+    "infinite-scroll",
+    "css-animation",
+    "pause",
+    "quotes",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "A full page section: seamless multi-column loop, four pause conditions, responsive column count and a static fallback."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/testimonials-marquee-wall/",
+    "files": [
+      "index.html",
+      "testimonials-marquee-wall.css",
+      "testimonials-marquee-wall.js"
+    ],
+    "note": "The movement is a CSS animation; the script copies the cards for the seamless loop and wires the pause button. Without it the wall is a static grid. No external requests."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/testimonials-marquee-wall.tsx",
+      "from": "index.html + testimonials-marquee-wall.js",
+      "role": "section markup, columns and pause button; the testimonials as a data prop (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/testimonials-marquee-wall.css",
+      "from": "testimonials-marquee-wall.css",
+      "role": "card, wall, animation and pause rules with the `--tmw-*` variables and the `tmw-up` keyframes"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "Testimonials",
+      "where": "index.html, ul.tmw-col > li > figure.tmw-card",
+      "type": "HTML",
+      "default": "3 columns of 4 cards",
+      "note": "blockquote for the quote; figcaption with initials (.tmw-avatar), name and role."
+    },
+    {
+      "name": "--tmw-duration",
+      "where": "index.html, style on each ul.tmw-col (fallback in :root)",
+      "type": "CSS time",
+      "default": "46s, 62s, 54s (fallback 50s)",
+      "note": "One full loop of a column."
+    },
+    {
+      "name": ".tmw-col--down",
+      "where": "index.html, class on a column",
+      "type": "class",
+      "default": "second column",
+      "note": "Reverses the direction."
+    },
+    {
+      "name": "Card color",
+      "where": "index.html, style on figure.tmw-card",
+      "type": "CSS custom properties --c, --ink",
+      "default": "plain white cards alternate with violet, yellow, magenta, cyan, mint and orange",
+      "note": "Only violet uses --ink #fff; the other colors keep dark text."
+    },
+    {
+      "name": "--tmw-height / --tmw-gap / --tmw-fade",
+      "where": "testimonials-marquee-wall.css, :root",
+      "type": "CSS length",
+      "default": "min(640px, 74vh) / 16px / 72px",
+      "note": "A column shorter than the wall height leaves an empty gap in the loop."
+    },
+    {
+      "name": "PAUSE_LABELS",
+      "where": "testimonials-marquee-wall.js",
+      "type": "{ running, paused }",
+      "default": "'Pause motion' / 'Play motion'"
+    },
+    {
+      "name": "START_PAUSED",
+      "where": "testimonials-marquee-wall.js",
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "Colors and layout",
+      "where": "testimonials-marquee-wall.css, :root",
+      "type": "CSS custom properties",
+      "default": "--tmw-bg #f7f5ff, --tmw-card #fff, --tmw-ink #0a0a12, --tmw-line #dcd8ee, --tmw-radius 22px, --tmw-max 1180px"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce a CSS media query removes the animation, the fixed height and the edge fade, hides the copies and the pause button, and shows every column: the wall is a plain grid of all cards.",
+    "other": [
+      "A real button pauses and resumes the motion; it carries aria-pressed and its label changes with the state.",
+      "The motion also pauses while the pointer is over the wall, while the wall has keyboard focus and while it is off screen.",
+      "The duplicated cards are aria-hidden, so each testimonial is read once.",
+      "Each testimonial is a figure with a blockquote and a figcaption, inside a list.",
+      "Without JavaScript the wall is a static grid with every card."
+    ],
+    "gaps": [
+      "While the wall moves on narrow screens, the third column (900 px and below) and the second column (560 px and below) are not displayed, so their testimonials are not available there.",
+      "While paused, cards outside the visible window cannot be scrolled to.",
+      "The wall is focusable only so that focus can pause it; it does not scroll.",
+      "Not run in a browser by the author: the code was checked for syntax and its selectors were read against the markup, nothing more."
+    ]
+  }
+}

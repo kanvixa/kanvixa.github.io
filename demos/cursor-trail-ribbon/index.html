@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursor Trail Ribbon</title>
+<link rel="stylesheet" href="cursor-trail-ribbon.css">
+</head>
+<body>
+
+<!-- The ribbon is drawn here. It sits behind the content and never receives pointer events. -->
+<canvas class="ctr-canvas" aria-hidden="true"></canvas>
+
+<main class="ctr-page">
+  <p class="ctr-eyebrow">Cursor effect · trail ribbon</p>
+  <h1>Leave a trail<br>of <span>pure color.</span></h1>
+  <p class="ctr-lead">A ribbon follows the pointer and thins out into a soft tail. It is drawn on one canvas, sleeps when the pointer rests and never blocks a click.</p>
+  <div class="ctr-actions">
+    <a class="ctr-btn ctr-btn--main" href="#details">See how it works</a>
+    <a class="ctr-btn" href="#details">Read the options</a>
+  </div>
+
+  <ul class="ctr-facts" id="details">
+    <li><b>34 points</b><span>Each point chases the one before it, which gives the tail its curve.</span></li>
+    <li><b>6 colors</b><span>The ribbon blends through a list of colors from head to tail.</span></li>
+    <li><b>0 idle work</b><span>The loop stops as soon as the ribbon has caught up with the pointer.</span></li>
+  </ul>
+</main>
+
+<script src="cursor-trail-ribbon.js"></script>
+</body>
+</html>

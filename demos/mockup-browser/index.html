@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browser Mockup</title>
+<link rel="stylesheet" href="mockup-browser.css">
+</head>
+<body>
+
+<main class="demo">
+  <header class="demo__head">
+    <p class="demo__eyebrow">Mockup · browser window</p>
+    <h1>Frame any page in a browser window.</h1>
+    <p>Tabs, address bar and a viewport that scrolls inside. It is HTML and CSS only, in a light and a dark theme.</p>
+  </header>
+
+  <div class="demo__stage">
+
+    <!-- ============ component: light theme ============ -->
+    <div class="mbr" data-theme="light">
+      <div class="mbr__tabs" aria-hidden="true">
+        <span class="mbr__dots"><i></i><i></i><i></i></span>
+        <span class="mbr__tab is-active"><i></i>Lumora · Launch faster</span>
+        <span class="mbr__tab"><i></i>Pricing</span>
+        <span class="mbr__tab mbr__tab--add">+</span>
+      </div>
+      <div class="mbr__bar" aria-hidden="true">
+        <span class="mbr__nav"><i></i><i></i><i></i></span>
+        <span class="mbr__url"><i></i>lumora.example/launch</span>
+        <span class="mbr__more"></span>
+      </div>
+      <!-- slot: put your own content inside .mbr__viewport -->
+      <div class="mbr__viewport" tabindex="0" role="region" aria-label="Preview of the Lumora launch page">
+        <div class="site">
+          <div class="site__nav"><b>Lumora</b><span>Product</span><span>Customers</span><span>Pricing</span></div>
+          <div class="site__hero">
+            <div>
+              <h2>Ship the launch page this week.</h2>
+              <p>Sections, motion and copy blocks that are ready to brand.</p>
+              <span class="site__cta">Start free</span>
+            </div>
+            <div class="site__art" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <ul class="site__cards">
+            <li><b>120+</b>sections ready to use</li>
+            <li><b>4 min</b>from clone to first deploy</li>
+            <li><b>0</b>runtime dependencies</li>
+          </ul>
+          <p class="site__more">Scroll inside the window: the page keeps its own scroll position, separate from the page around it.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ component: dark theme ============ -->
+    <div class="mbr" data-theme="dark">
+      <div class="mbr__tabs" aria-hidden="true">
+        <span class="mbr__dots"><i></i><i></i><i></i></span>
+        <span class="mbr__tab is-active"><i></i>Lumora · Night mode</span>
+        <span class="mbr__tab mbr__tab--add">+</span>
+      </div>
+      <div class="mbr__bar" aria-hidden="true">
+        <span class="mbr__nav"><i></i><i></i><i></i></span>
+        <span class="mbr__url"><i></i>lumora.example/night</span>
+        <span class="mbr__more"></span>
+      </div>
+      <div class="mbr__viewport" tabindex="0" role="region" aria-label="Preview of the Lumora night theme">
+        <div class="site site--night">
+          <div class="site__nav"><b>Lumora</b><span>Product</span><span>Customers</span><span>Pricing</span></div>
+          <div class="site__hero">
+            <div>
+              <h2>The same page, after dark.</h2>
+              <p>The frame follows the theme of the content it holds.</p>
+              <span class="site__cta">See the theme</span>
+            </div>
+            <div class="site__art" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <ul class="site__cards">
+            <li><b>2</b>themes in one stylesheet</li>
+            <li><b>auto</b>follows the system setting</li>
+            <li><b>16:10</b>viewport ratio by default</li>
+          </ul>
+          <p class="site__more">Set data-theme to light, dark or auto on the frame.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+</body>
+</html>

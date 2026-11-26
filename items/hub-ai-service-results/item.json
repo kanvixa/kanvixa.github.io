@@ -1,0 +1,110 @@
+{
+  "slug": "hub-ai-service-results",
+  "title": "AI Customer Service Results",
+  "kind": "system-screen",
+  "category": "Business systems",
+  "description": "A results dashboard that measures what each outbound messaging campaign returns, month by month: messages sent, replies, quotes, orders and revenue. Sales leaders read one trusted number per campaign and see it split by customer priority.",
+  "tags": [
+    "ai",
+    "customer-service",
+    "campaign-results",
+    "funnel",
+    "kpi",
+    "dashboard",
+    "messaging",
+    "hub-module",
+    "bilingual",
+    "vanilla-js",
+    "no-build"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "One working screen (monthly funnel, priority view, history) in about 320 lines; the other tabs are placeholders."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/business-hub/demo/modulos_publicos/",
+    "files": [
+      "dash_ia.js"
+    ],
+    "demo": "demos/hub-ai-service-results/index.html",
+    "route": "#/dash_ia",
+    "note": "One self-registering module of the Relay Hub shell. Sample data only, no network requests, no third-party library. Screen texts ship in English and Portuguese."
+  },
+  "files": [
+    {
+      "path": "src/{{brand}}/hub-ai-service-results/Screen.<ext>",
+      "from": "business-hub/demo/modulos_publicos/dash_ia.js",
+      "role": "the screen: markup built in montar(el, api), state and event handlers; extension follows the detected stack"
+    },
+    {
+      "path": "src/{{brand}}/hub-ai-service-results/sample-data.<ext>",
+      "from": "business-hub/demo/modulos_publicos/dash_ia.js",
+      "role": "the sample data constants at the top of the module, to be replaced by the customer API"
+    },
+    {
+      "path": "src/{{brand}}/hub-ai-service-results/screen.css",
+      "from": "business-hub/demo/modulos_publicos/dash_ia.js",
+      "role": "the CSS string the module injects (shell tokens --ph-*), moved to a stylesheet"
+    }
+  ],
+  "dependencies": [],
+  "requires": "business-hub",
+  "props": [
+    {
+      "name": "MESES",
+      "where": "dash_ia.js",
+      "type": "array",
+      "note": "Sample figures per month, newest first: sent, replied, quoted, ordered and revenue for three priority rows."
+    },
+    {
+      "name": "TRANSICAO / LEGADO_TRANSICAO",
+      "where": "dash_ia.js",
+      "type": "number",
+      "note": "Default 3 / 212. Index of the month where imported history meets live data, and the imported count."
+    },
+    {
+      "name": "CUSTO_MSG",
+      "where": "dash_ia.js",
+      "type": "number",
+      "note": "Default 0.95. Cost per message used in the return figures."
+    },
+    {
+      "name": "ABAS / TELAS_DEMO",
+      "where": "dash_ia.js",
+      "type": "arrays",
+      "note": "Tabs kept in the navigation and the demo-strip screens."
+    },
+    {
+      "name": "brl0",
+      "where": "dash_ia.js",
+      "type": "function",
+      "note": "Formats currency as BRL. Change the currency code for your market."
+    },
+    {
+      "name": "Hub.registrar({ id, nome, resumo, manual, tour, montar })",
+      "where": "dash_ia.js",
+      "type": "module definition",
+      "note": "id is \"dash_ia\" and must match the file name and the route #/dash_ia. manual feeds the About page of the shell, tour the guided tour."
+    },
+    {
+      "name": "P(pt, en)",
+      "where": "dash_ia.js",
+      "type": "function",
+      "note": "Every visible string is a { pt, en } pair resolved by the shell language switch. Drop one side for a single-language product."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "No reduced-motion handling in this module; motion, if any, comes from the shell kit.",
+    "other": [
+      "The tab strip uses role=tablist and role=tab; the current month is marked with aria-current.",
+      "Toggle buttons carry aria-pressed.",
+      "Tabs, buttons, dialogs, toasts, tables and form fields come from the hub shell kit (ui.*), so their keyboard and focus behavior is the shell's, not this file's."
+    ],
+    "gaps": [
+      "The module has no reduced-motion rule of its own.",
+      "Areas other than the main screen open the shell placeholder card; they are not implemented.",
+      "The author syntax-checked the module with node --check; it was not run in a browser by the author. Behavior described here is read from the code."
+    ]
+  }
+}

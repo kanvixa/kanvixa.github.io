@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora Shader · WebGL light-band background</title>
+<link rel="stylesheet" href="aurora-shader.css">
+</head>
+<body>
+
+<!-- data-aurora-shader becomes "webgl" or "css" once the script has run. -->
+<main class="aurora" data-aurora-shader>
+  <!-- Background: CSS gradient underneath, WebGL canvas on top when available. -->
+  <div class="aurora__bg" aria-hidden="true">
+    <canvas class="aurora__canvas"></canvas>
+  </div>
+
+  <!-- Sample content: replace with your own. -->
+  <div class="aurora__content">
+    <p class="aurora__eyebrow">Now in private beta</p>
+    <h1>Ship while the sky is still dark.</h1>
+    <p class="aurora__lead">Overnight build pipelines that finish before your first coffee, on hardware that only wakes up when you need it.</p>
+    <div class="aurora__actions">
+      <a class="aurora__btn" href="#">Request access</a>
+      <a class="aurora__link" href="#">See how it works</a>
+    </div>
+  </div>
+</main>
+
+<script src="aurora-shader.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+/* Mega Footer with Brand Reveal. The component is .fmr; .page is a stand-in for the end of your page.
+   Without the script (or with reduced motion) the brand is simply visible. The script adds .is-armed and .is-revealed. */
+:root {
+  --violet: #7c3aed; --magenta: #ff2d87; --orange: #ff7a1a; --yellow: #ffd60a;
+  --cyan: #22d3ee; --mint: #2dd4a7; --blue: #3b82f6; --night: #0a0a12; --paper: #f7f5ff;
+  --font: "Mona Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+}
+
+/* ---------- the component ---------- */
+.fmr {
+  --fmr-bg: var(--night);
+  --fmr-ink: #fff;
+  --fmr-muted: #b9b5d6;
+  --fmr-line: rgba(255, 255, 255, .16);
+  --fmr-accent: var(--yellow);         /* button, focus ring, link hover */
+  --fmr-error: #ff8fb8;
+  --fmr-mark-size: clamp(64px, 19.5vw, 300px);   /* size of the giant brand; tune it to the length of your name */
+  --fmr-reveal-ms: 900ms;              /* time each letter takes to rise */
+  --fmr-stagger: 70ms;                 /* delay between one letter and the next */
+  --fmr-max: 1240px;
+  position: relative; overflow: hidden; background: var(--fmr-bg); color: var(--fmr-ink);
+  padding: clamp(28px, 5vh, 56px) clamp(16px, 4vw, 48px) 0;
+  font: 16px/1.5 var(--font);
+}
+.fmr h2, .fmr h3, .fmr p, .fmr ul { margin: 0; }
+.fmr ul { padding: 0; list-style: none; }
+.fmr :focus-visible { outline: 3px solid var(--fmr-accent); outline-offset: 3px; border-radius: 8px; }
+
+.fmr-top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr); gap: clamp(24px, 5vw, 72px); max-width: var(--fmr-max); margin: 0 auto; }
+
+/* newsletter */
+.fmr-news h2 { font-size: clamp(24px, 2.6vw, 34px); line-height: 1.08; letter-spacing: -.03em; }
+.fmr-news > p { margin-top: 6px; color: var(--fmr-muted); }
+.fmr-news label { display: block; margin-top: 16px; font-size: 14px; font-weight: 700; }
+.fmr-field { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.fmr-field input {
+  flex: 1 1 200px; min-width: 0; height: 50px; padding: 0 16px; border: 2px solid var(--fmr-line); border-radius: 14px;
+  background: rgba(255, 255, 255, .06); color: inherit; font: inherit;
+}
+.fmr-field input::placeholder { color: #8d89ab; }
+.fmr-field input[aria-invalid="true"] { border-color: var(--fmr-error); }
+.fmr-field button {
+  flex: none; height: 50px; padding: 0 22px; border: 0; border-radius: 14px;
+  background: var(--fmr-accent); color: var(--night); font: inherit; font-weight: 800; cursor: pointer;
+}
+.fmr-field button:hover { filter: brightness(1.1); }
+.fmr .fmr-msg { min-height: 1.5em; margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--mint); }
+.fmr .fmr-msg.is-error { color: var(--fmr-error); }
+
+/* link columns */
+.fmr-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 16px; }
+.fmr-cols h3 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--fmr-muted); }
+.fmr-cols ul { margin-top: 6px; }
+.fmr-cols a { display: inline-flex; align-items: center; min-height: 40px; color: inherit; font-weight: 600; text-decoration: none; }
+.fmr-cols a:hover, .fmr-topLink:hover { color: var(--fmr-accent); }
+
+/* the giant brand */
+.fmr-mark {
+  display: flex; justify-content: center; overflow: hidden; margin-top: clamp(16px, 3vh, 36px); padding: .08em 0 .06em;
+  font-size: var(--fmr-mark-size); font-weight: 900; line-height: .8; letter-spacing: -.04em; white-space: nowrap; user-select: none;
+}
+.fmr-mark span {
+  display: block; color: var(--c, currentColor);
+  transition: transform var(--fmr-reveal-ms) cubic-bezier(.16, .84, .24, 1) calc(var(--i, 0) * var(--fmr-stagger));
+}
+.fmr.is-armed .fmr-mark span { transform: translateY(110%); }
+.fmr.is-armed.is-revealed .fmr-mark span { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .fmr .fmr-mark span { transition: none !important; transform: none !important; }
+}
+
+.fmr-bottom {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px;
+  max-width: var(--fmr-max); margin: 0 auto; padding: 6px 0; border-top: 1px solid var(--fmr-line);
+  font-size: 14px; color: var(--fmr-muted);
+}
+.fmr-topLink { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 700; }
+
+@media (max-width: 860px) {
+  .fmr-top { grid-template-columns: 1fr; }
+  .fmr-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fmr-cols a { min-height: 44px; }
+}
+
+/* ---------- demo page ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font: 17px/1.5 var(--font); background: var(--night); }
+.page {
+  flex: 1; display: flex; flex-direction: column; justify-content: center; padding: clamp(20px, 4vh, 40px) clamp(16px, 4vw, 48px);
+  color: var(--night); border-radius: 0 0 clamp(24px, 4vw, 48px) clamp(24px, 4vw, 48px);
+  background: linear-gradient(110deg, var(--yellow), var(--orange) 45%, var(--magenta));
+}
+.page p, .page h1 { margin: 0; }
+.page__eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.page h1 { margin-top: 6px; max-width: 22ch; font-size: clamp(28px, 4.2vw, 52px); line-height: 1.02; letter-spacing: -.04em; }
+.page h1 span { color: #fff; }

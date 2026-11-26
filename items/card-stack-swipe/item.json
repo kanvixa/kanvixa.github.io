@@ -1,0 +1,141 @@
+{
+  "slug": "card-stack-swipe",
+  "title": "Swipe Card Stack",
+  "kind": "component",
+  "category": "Cards",
+  "description": "A stack of cards where the top one is dragged right to keep or left to skip, with mouse, pen, touch, the arrow keys or two buttons, while the rest of the stack moves up. Dismissed cards go to the bottom of the stack or leave it for good, with a running count and a live status message.",
+  "tags": [
+    "card",
+    "stack",
+    "swipe",
+    "drag",
+    "touch",
+    "pointer-events",
+    "keyboard",
+    "aria-live",
+    "vivid",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "Pointer drag with threshold and flick, stack order, timers, keyboard path, live status and an empty state."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/card-stack-swipe/",
+    "files": [
+      "index.html",
+      "card-stack-swipe.js"
+    ],
+    "note": "Styles live in the <style> block of index.html. No external requests."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/card-stack-swipe.tsx",
+      "from": "card-stack-swipe.js",
+      "role": "a stack component that takes an array of items and a render function, with onKeep and onSkip callbacks, and the drag logic on refs (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/card-stack-swipe.css",
+      "from": "index.html",
+      "role": ".deck rules: stack, card transform and state classes, badges, buttons, empty state (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "LOOP",
+      "where": "card-stack-swipe.js",
+      "type": "boolean",
+      "default": "true",
+      "note": "false removes dismissed cards and shows the empty state with a reset button."
+    },
+    {
+      "name": "VISIBLE",
+      "where": "card-stack-swipe.js",
+      "type": "number",
+      "default": "3",
+      "note": "Cards shown at once."
+    },
+    {
+      "name": "THRESHOLD_PX / FLICK_VELOCITY",
+      "where": "card-stack-swipe.js",
+      "type": "number (px) / number (px per ms)",
+      "default": "110 / 0.55"
+    },
+    {
+      "name": "DRAG_LIFT",
+      "where": "card-stack-swipe.js",
+      "type": "number 0 to 1",
+      "default": "0.35",
+      "note": "Share of the vertical drag the card follows."
+    },
+    {
+      "name": "EXIT_MS and --exit-ms",
+      "where": "card-stack-swipe.js and index.html, .deck",
+      "type": "number (ms) / CSS time",
+      "default": "320 / 320ms",
+      "note": "Must be equal: the card is re-stacked by a timer."
+    },
+    {
+      "name": "LABELS",
+      "where": "card-stack-swipe.js",
+      "type": "{ keep, skip }",
+      "default": "'Kept', 'Skipped'",
+      "note": "Used in the count and in the status message."
+    },
+    {
+      "name": "--deck-width / --deck-height / --deck-radius",
+      "where": "index.html, .deck",
+      "type": "CSS length",
+      "default": "320px / 400px / 30px"
+    },
+    {
+      "name": "--stack-gap / --stack-scale / --stack-fan",
+      "where": "index.html, .deck",
+      "type": "CSS length / number / angle",
+      "default": "16px / .06 / 2.5deg"
+    },
+    {
+      "name": "--drag-rotate / --settle-ms",
+      "where": "index.html, .deck",
+      "type": "CSS angle per px / time",
+      "default": ".06deg / 420ms"
+    },
+    {
+      "name": "--card-bg / --card-text",
+      "where": "index.html, .deck__card",
+      "type": "CSS background / color",
+      "default": "linear-gradient(150deg,#ff2d87,#ff7a1a) / #14000a"
+    },
+    {
+      "name": "dismiss(direction) / reset()",
+      "where": "card-stack-swipe.js, returned by setup()",
+      "type": "(1 | -1) => void / () => void",
+      "default": "1 keeps, -1 skips"
+    },
+    {
+      "name": "INTRO_PEEK",
+      "where": "card-stack-swipe.js",
+      "type": "demo only",
+      "default": "{ dx: 86, dy: -10, delayMs: 500, holdMs: 5000 }"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce all card and button transitions are removed, the card is re-stacked immediately and the demo peek on load is skipped; drag, keys and buttons work the same.",
+    "other": [
+      "The stack is a focusable group (role=group, aria-roledescription 'card stack') whose label explains the arrow keys; Right keeps and Left skips.",
+      "Two real buttons do the same without dragging, so no gesture is required.",
+      "Only the top card is exposed to assistive technology; the others are aria-hidden.",
+      "A visually hidden role=status region announces the dismissed card and the one now showing.",
+      "touch-action: pan-y keeps vertical page scrolling on touch screens."
+    ],
+    "gaps": [
+      "There is no undo for a dismissed card.",
+      "With LOOP on, a kept card still returns to the bottom of the stack; keeping and skipping differ only in the count and the message.",
+      "The arrow keys work only while the stack itself has focus, not from the buttons.",
+      "The empty-state button sits inside the focusable group.",
+      "Not run in a browser by the author; not tested with a screen reader."
+    ]
+  }
+}

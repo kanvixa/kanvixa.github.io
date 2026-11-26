@@ -1,0 +1,88 @@
+/* 1. Demo page (not part of the component) */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: "Mona Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif; }
+
+/* 2. Split hero and its two bands (the product) */
+.split {
+  --split-top: #ffd60a;          /* upper half */
+  --split-top-ink: #0a0a12;
+  --split-bottom: #7c3aed;       /* lower half */
+  --split-bottom-ink: #f7f5ff;
+  --split-accent: #ff2d87;       /* separators between the words */
+  --split-size: clamp(5rem, 19vw, 16rem);   /* height of the band text */
+  --split-duration: 30s;         /* overwritten by the script from SPEED */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+}
+.split__sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.split__half { display: grid; align-items: center; min-width: 0; overflow: hidden; }
+.split__half--top { background: var(--split-top); color: var(--split-top-ink); padding-top: 3.5rem; }
+.split__half--bottom { background: var(--split-bottom); color: var(--split-bottom-ink); }
+.split__band { overflow: hidden; }
+.split__track { display: flex; width: max-content; will-change: transform; }
+.split__group {
+  display: flex; align-items: center; flex: none;
+  font-family: Impact, "Haettenschweiler", "Arial Narrow Bold", sans-serif;
+  font-size: var(--split-size);
+  line-height: .95;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.split__group > span { padding: 0 .16em; }
+.split__group > i { font-style: normal; font-size: .42em; color: var(--split-accent); }
+.split__half--bottom .split__group > i { color: var(--split-top); }
+
+/* The loop starts once the script has filled the bands (data-split-marquee="ready"). */
+.split[data-split-marquee="ready"] .split__track { animation: split-run var(--split-duration) linear infinite; }
+.split[data-split-marquee="ready"] .split__band[data-reverse] .split__track { animation-direction: reverse; }
+@keyframes split-run { to { transform: translate3d(-50%, 0, 0); } }
+.split[data-paused] .split__track,
+.split[data-paused] .split__card { animation-play-state: paused; }
+
+/* 3. Sample content (replace with your own) */
+.split__nav {
+  position: absolute; inset: 0 0 auto 0; z-index: 3;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: clamp(16px, 2.6vw, 30px) clamp(20px, 5vw, 72px);
+  color: #0a0a12;
+}
+.split a { color: inherit; font-weight: 700; }
+.split a:focus-visible { outline: 3px solid #0a0a12; outline-offset: 3px; border-radius: 6px; }
+.split__brand { font-size: 1.375rem; font-weight: 800; letter-spacing: -.03em; text-decoration: none; }
+.split__navlink { font-size: .9375rem; text-underline-offset: .3em; }
+.split__card {
+  position: absolute; left: 50%; top: 50%; z-index: 2;
+  width: min(84vw, 340px);
+  margin-top: 1.25rem;
+  transform: translate(-50%, -50%) rotate(-4deg);
+  padding: 12px;
+  border: 3px solid #0a0a12; border-radius: 26px;
+  background: #ffffff; color: #0a0a12;
+  box-shadow: 10px 10px 0 #0a0a12;
+  animation: split-float 6s ease-in-out infinite alternate;
+}
+@keyframes split-float { to { transform: translate(-50%, calc(-50% - 10px)) rotate(-1.5deg); } }
+.split__art { display: block; width: 100%; height: auto; border-radius: 16px; }
+.split__info { padding: 14px 8px 6px; }
+.split__tag { margin: 0; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6d28d9; }
+.split__card h2 { margin: .25rem 0 0; font-size: 1.875rem; font-weight: 800; letter-spacing: -.04em; line-height: 1.05; }
+.split__desc { margin: .5rem 0 0; font-size: .9375rem; line-height: 1.45; }
+.split__buy { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; }
+.split__price { font-size: 1.625rem; font-weight: 800; letter-spacing: -.03em; }
+.split a.split__btn {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.4rem;
+  border-radius: 999px; background: #0a0a12; color: #ffffff; font-size: .9375rem; text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Still frame: both bands stay full, shifted a little so the words are cut differently. */
+  .split[data-split-marquee="ready"] .split__track { animation: none; transform: translate3d(-6%, 0, 0); }
+  .split[data-split-marquee="ready"] .split__band[data-reverse] .split__track { transform: translate3d(-22%, 0, 0); }
+  .split__card { animation: none; }
+}

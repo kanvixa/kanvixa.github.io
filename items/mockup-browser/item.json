@@ -1,0 +1,104 @@
+{
+  "slug": "mockup-browser",
+  "title": "Browser Mockup",
+  "kind": "component",
+  "category": "Mockups",
+  "description": "A browser-window frame in HTML and CSS only: window buttons, tabs, an address bar and a viewport slot that scrolls inside. It ships a light and a dark theme, plus an auto mode that follows the system setting.",
+  "tags": [
+    "mockup",
+    "browser",
+    "window",
+    "frame",
+    "screenshot",
+    "slot",
+    "dark-mode",
+    "css-only",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "Static markup and one CSS block with theme variables; no script."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/mockup-browser/",
+    "files": [
+      "index.html",
+      "mockup-browser.css"
+    ],
+    "note": "No script. The component is the .mbr block at the top of the stylesheet; .demo and .site are example content. No external requests."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/mockup-browser.tsx",
+      "from": "index.html",
+      "role": "frame markup; `theme`, `tabs`, `url` and `label` as props and the slot content as children (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/mockup-browser.css",
+      "from": "mockup-browser.css",
+      "role": "the `.mbr*` rules and variables only; fold into Tailwind classes when the project uses Tailwind"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "data-theme",
+      "where": "index.html, .mbr",
+      "type": "'light' | 'dark' | 'auto'",
+      "default": "'light' (first frame), 'dark' (second frame)",
+      "note": "auto follows prefers-color-scheme. The dark values exist twice in the CSS."
+    },
+    {
+      "name": "Tab titles and address",
+      "where": "index.html, .mbr__tab and .mbr__url",
+      "type": "text",
+      "default": "'Lumora · Launch faster', 'Pricing', 'lumora.example/launch'",
+      "note": "Decorative: both bars are aria-hidden."
+    },
+    {
+      "name": "Viewport label",
+      "where": "index.html, .mbr__viewport aria-label",
+      "type": "string",
+      "default": "'Preview of the Lumora launch page'"
+    },
+    {
+      "name": "--mbr-ratio",
+      "where": "mockup-browser.css, .mbr",
+      "type": "CSS aspect-ratio",
+      "default": "16 / 10"
+    },
+    {
+      "name": "--mbr-radius",
+      "where": "mockup-browser.css, .mbr",
+      "type": "CSS length",
+      "default": "14px"
+    },
+    {
+      "name": "Chrome colors",
+      "where": "mockup-browser.css, .mbr",
+      "type": "CSS custom properties",
+      "default": "--mbr-chrome #eceaf6, --mbr-bar #fbfaff, --mbr-field #eceaf6, --mbr-line #d6d2e8, --mbr-ink #2a2740, --mbr-muted #6f6b8a, --mbr-page #fff",
+      "note": "Dark: #14131f, #22202f, #14131f, #34314a, #f1effc, #a09cbb, #0a0a12."
+    },
+    {
+      "name": "--mbr-shadow",
+      "where": "mockup-browser.css, .mbr",
+      "type": "CSS box-shadow",
+      "default": "0 30px 80px -20px rgba(20,10,60,.55), 0 0 0 1px rgba(20,10,60,.12)"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "The item has no animation and no transition, so there is nothing to reduce.",
+    "other": [
+      "The tab strip and the toolbar are aria-hidden: they are drawings, not controls.",
+      "The viewport is a focusable region (tabindex 0, role region, aria-label) with a visible focus outline, so it can be scrolled with the keyboard.",
+      "The slot content keeps its own semantics; the frame adds none to it."
+    ],
+    "gaps": [
+      "Tabs, navigation arrows and the address field cannot be operated.",
+      "The contrast of the chrome text was not measured.",
+      "Not run in a browser by the author: the code was checked for syntax and its selectors were read against the markup, nothing more."
+    ]
+  }
+}

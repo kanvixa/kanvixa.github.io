@@ -1,0 +1,86 @@
+/* 1. Demo page (not part of the component) */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: "Mona Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif; background: #0a0a12; color: #ffffff; }
+
+/* 2. Gradient shine (the product) */
+.shine {
+  /* The first and the last color must be the same so the flow loops without a seam. */
+  --shine-colors: #7c3aed, #ff2d87, #ff7a1a, #ffd60a, #ff2d87, #7c3aed;
+  --shine-solid: #ff2d87;                   /* plain color when clipping to text is not supported */
+  --shine-angle: 100deg;                    /* direction of the color flow */
+  --shine-glint: rgb(255 255 255 / .95);    /* color of the sweeping light */
+  --shine-glint-width: 5%;                  /* half width of the glint, as a share of its 300% layer */
+  --shine-duration: 6s;                     /* one color loop; the glint crosses during the first 45% of it */
+  color: var(--shine-solid);
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .shine {
+    /* Layer 1: the glint, a narrow band in the middle of a 300% wide image.
+       Layer 2: the colors, a repeating image twice as wide as the text. */
+    background-image:
+      linear-gradient(105deg, transparent calc(50% - var(--shine-glint-width)), var(--shine-glint) 50%, transparent calc(50% + var(--shine-glint-width))),
+      linear-gradient(var(--shine-angle), var(--shine-colors));
+    background-size: 300% 100%, 200% 100%;
+    background-repeat: no-repeat, repeat;
+    background-position: 100% 0, 0% 0;      /* glint parked off the left edge */
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    animation: shine-run var(--shine-duration) linear infinite;
+  }
+}
+/* Colors travel one full period (200%) per loop at constant speed.
+   The glint goes from off the left (100%) to off the right (0%) and waits there. */
+@keyframes shine-run {
+  0%   { background-position: 100% 0, 0% 0; }
+  45%  { background-position: 0% 0, 90% 0; }
+  100% { background-position: 0% 0, 200% 0; }
+}
+/* Set by the script while the element is off screen. */
+.shine[data-paused] { animation-play-state: paused; }
+
+/* Variants: only the variables change. */
+.shine--ice { --shine-colors: #22d3ee, #3b82f6, #7c3aed, #2dd4a7, #22d3ee; --shine-solid: #22d3ee; }
+.shine--sun { --shine-colors: #ffd60a, #ff7a1a, #ff2d87, #ffd60a; --shine-solid: #ffd60a; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Still frame: the gradient stays, the glint stays parked. */
+  .shine { animation: none; }
+}
+@media (forced-colors: active) {
+  .shine { background: none; color: CanvasText; -webkit-text-fill-color: CanvasText; animation: none; }
+}
+
+/* 3. Sample content (replace with your own) */
+.shine-demo {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  padding: clamp(24px, 5vw, 72px);
+  overflow: hidden;
+  background:
+    radial-gradient(45% 55% at 92% 100%, rgb(255 45 135 / .22), transparent 70%),
+    radial-gradient(40% 50% at 0% 0%, rgb(59 130 246 / .22), transparent 70%),
+    #0a0a12;
+}
+.shine-demo__eyebrow { margin: 0 0 1.25rem; font-size: .875rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #c9c4e6; }
+.shine-demo__title {
+  margin: 0;
+  display: grid; justify-items: start;
+  font-size: clamp(3rem, min(12vw, 17vh), 11.5rem);
+  font-weight: 800;
+  line-height: .98;
+  letter-spacing: -.055em;
+}
+/* Room for descenders and the tight tracking, so the clipped paint is not cut off. */
+.shine-demo__title .shine { padding: 0 .06em .08em 0; }
+.shine-demo__lead { margin: 1.5rem 0 0; max-width: 34rem; font-size: clamp(1rem, 1.4vw, 1.1875rem); line-height: 1.55; color: #d9d6ee; }
+.shine-demo__stats { display: flex; flex-wrap: wrap; gap: 1.25rem clamp(1.5rem, 5vw, 4.5rem); margin: 2rem 0 0; }
+.shine-demo__stats div { display: flex; flex-direction: column-reverse; }
+.shine-demo__stats dt { font-size: .8125rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #c9c4e6; }
+.shine-demo__stats dd { margin: 0; font-size: clamp(2.25rem, 5vw, 4rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.1; }

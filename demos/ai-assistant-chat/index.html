@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Assistant Chat</title>
+  <link rel="stylesheet" href="ai-assistant-chat.css">
+</head>
+<body>
+
+<div class="ac-app">
+  <div class="ac-scrim" id="scrim" hidden></div>
+
+  <aside class="ac-side" id="side" aria-label="Conversation history">
+    <div class="ac-side-head">
+      <span class="ac-logo" aria-hidden="true"></span>
+      <span class="ac-brand" id="brand"></span>
+      <button class="ac-btn ac-icon ac-only-mobile" id="closeBtn" type="button" aria-label="Close conversation history">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+      </button>
+    </div>
+    <button class="ac-btn ac-btn-accent" id="newBtn" type="button">New conversation</button>
+    <h2 class="ac-label" id="listLabel">Conversations</h2>
+    <ul class="ac-list" id="list" aria-labelledby="listLabel"></ul>
+    <p class="ac-note">Conversations are kept in memory and are cleared when the page is reloaded.</p>
+  </aside>
+
+  <section class="ac-main" aria-labelledby="title">
+    <header class="ac-head">
+      <button class="ac-btn ac-icon ac-only-mobile" id="menuBtn" type="button" aria-label="Open conversation history" aria-expanded="false" aria-controls="side">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+      </button>
+      <h1 id="title"></h1>
+      <button class="ac-btn" id="renameBtn" type="button">Rename</button>
+      <button class="ac-btn" id="deleteBtn" type="button">Delete</button>
+    </header>
+
+    <div class="ac-log" id="log" tabindex="0" role="log" aria-live="off" aria-label="Messages"></div>
+    <p class="ac-sr" id="live" aria-live="polite"></p>
+
+    <div class="ac-suggest" id="suggest" role="group" aria-label="Suggested questions"></div>
+
+    <form class="ac-composer" id="form">
+      <label class="ac-sr" for="input">Message to the assistant</label>
+      <textarea id="input" rows="1" placeholder="Ask a question about your workspace"></textarea>
+      <button class="ac-btn ac-btn-accent" id="sendBtn" type="submit">Send</button>
+    </form>
+    <p class="ac-hint">Press Enter to send and Shift + Enter to add a line. Replies are simulated in this demonstration.</p>
+  </section>
+</div>
+
+<dialog class="ac-dialog" id="renameDlg" aria-labelledby="renameTitle">
+  <form method="dialog">
+    <h2 id="renameTitle">Rename conversation</h2>
+    <label for="renameInput">Conversation name</label>
+    <input id="renameInput" type="text" maxlength="60" required autocomplete="off">
+    <div class="ac-actions">
+      <button class="ac-btn" type="submit" value="cancel" formnovalidate>Cancel</button>
+      <button class="ac-btn ac-btn-accent" type="submit" value="save">Save name</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="ac-dialog" id="deleteDlg" aria-labelledby="deleteTitle" aria-describedby="deleteText">
+  <form method="dialog">
+    <h2 id="deleteTitle">Delete this conversation?</h2>
+    <p id="deleteText"></p>
+    <div class="ac-actions">
+      <button class="ac-btn" type="submit" value="cancel">Cancel</button>
+      <button class="ac-btn ac-btn-danger" type="submit" value="delete">Delete conversation</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="ai-assistant-chat.js"></script>
+</body>
+</html>

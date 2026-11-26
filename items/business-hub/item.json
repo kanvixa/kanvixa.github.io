@@ -1,0 +1,66 @@
+{
+  "slug": "business-hub",
+  "title": "Relay Hub: Twenty Business Systems in One Shell",
+  "kind": "system-screen",
+  "category": "System screens / internal portal",
+  "description": "A complete internal business portal in plain JavaScript: sign-in with four demo profiles, a dashboard, administration screens, a guided tour, search, three themes plus high contrast, and Portuguese/English switching. Twenty business systems (finance, sales, people, operations) plug into the shell as lazy-loaded modules through one small registration contract.",
+  "tags": ["portal", "hub", "app-shell", "dashboard", "admin", "sign-in", "hash-router", "lazy-modules", "guided-tour", "themes", "high-contrast", "i18n", "bilingual", "vanilla-js", "no-build", "daisyui"],
+  "tier": {
+    "value": "XL",
+    "reason": "A whole application: a 3,400-line shell with router, UI kit, tour, themes and i18n, a 1,500-line stylesheet, and twenty separate system modules loaded on demand."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/business-hub/",
+    "files": ["index.html", "demo/index.html", "demo/core.js", "demo/core.css", "demo/modulos_publicos/", "assets/fonts/", "assets/vendor/daisyui/"],
+    "note": "Self-contained and offline: fonts and the daisyUI subset are vendored under assets/, and the shell makes no request to another domain. All data is fictional and nothing is sent anywhere. Identifiers, comments and class names in the source are in Portuguese; every visible text has a Portuguese and an English version."
+  },
+  "files": [
+    { "path": "public/{{brand}}/business-hub/index.html", "from": "index.html", "role": "redirect to demo/index.html that keeps the #hash" },
+    { "path": "public/{{brand}}/business-hub/demo/index.html", "from": "demo/index.html", "role": "static frame: drawer, top bar, side menu container, toast region, and the inline script that sets theme, contrast and language before first paint" },
+    { "path": "public/{{brand}}/business-hub/demo/core.js", "from": "demo/core.js", "role": "the shell: catalog, texts, hash router, sign-in, dashboard, administration, UI kit for modules, lazy module loader, guided tour; exposes window.Hub" },
+    { "path": "public/{{brand}}/business-hub/demo/core.css", "from": "demo/core.css", "role": "design tokens, the three themes and high contrast, layout, UI kit and tour styles" },
+    { "path": "public/{{brand}}/business-hub/demo/modulos_publicos/<id>.js", "from": "demo/modulos_publicos/", "role": "one file per system id; each calls Hub.registrar({ id, ..., montar(el, api) })" },
+    { "path": "public/{{brand}}/business-hub/assets/fonts/", "from": "assets/fonts/", "role": "fonts.css and 14 woff2 files, referenced as ../assets/fonts/ from the demo folder" },
+    { "path": "public/{{brand}}/business-hub/assets/vendor/daisyui/", "from": "assets/vendor/daisyui/", "role": "daisyui.css (subset, classes prefixed dy-) and the two license files" }
+  ],
+  "dependencies": [
+    { "name": "daisyUI", "version": "5.7.47", "license": "MIT", "how": "vendored CSS subset in assets/vendor/daisyui/daisyui.css with every class prefixed dy-; no package install" },
+    { "name": "Lucide icons", "version": "not stated in the source", "license": "ISC", "how": "icon paths are inlined in core.js; license text in assets/vendor/daisyui/LICENSE-lucide" },
+    { "name": "Archivo, Big Shoulders Display, IBM Plex Mono, Inter, Space Grotesk", "version": "woff2 subsets (latin, latin-ext)", "license": "SIL Open Font License", "how": "self-hosted in assets/fonts/; the license texts are not bundled, add them before redistribution" }
+  ],
+  "props": [
+    { "name": "CATALOGO", "where": "core.js", "type": "[id, group, icon, name{pt,en}, summary{pt,en}, tech{pt,en}, status?][]", "default": "20 systems: nf_autonoma, nota_debito, validacao_nfe_oc, controle_verba, planejamento_orcamentario, disparos, base, leads, exportacao, bi_vendas, raio_x, dash_ia, planejamento_importados, saldo_venda, gestao_pessoas, pesquisa_clima, estoque_epi, inventario_bobinas, controle_veiculos, carrossel_tv", "note": "The id is also the route (#/<id>) and the module file name. A catalog row with no file shows a load-failed state with a retry button." },
+    { "name": "GRUPOS", "where": "core.js", "type": "{ id, nome{pt,en}, icone, descricao{pt,en} }[]", "default": "fiscal, comercial, pessoas, operacao, conhecimento, outros", "note": "Departments of the side menu and the dashboard. Groups with no system are hidden in the menu." },
+    { "name": "data-modulos", "where": "demo/index.html, on the core.js script tag", "type": "folder path", "default": "'modulos_publicos/'", "note": "Each module is requested as <folder><id>.js when its route opens. Without the attribute, modules must be loaded by their own script tags." },
+    { "name": "Hub.registrar(def)", "where": "core.js, window.Hub", "type": "{ id, ordem, grupo, icone, nome, resumo, manual, montar(el, api), tour? }", "default": "called once by each module file", "note": "api carries the UI kit (api.ui), the language helper and api.publico." },
+    { "name": "VISUAIS / data-visual", "where": "core.js and core.css", "type": "'portfolio' | 'escuro' | 'claro' (plus 'contraste')", "default": "'portfolio' (shown as Asset tag); 'escuro' is Rack, 'claro' is Badge", "note": "Stored in localStorage 'ph-demo-visual'. The same ids are hard-coded in the inline script of demo/index.html and in core.css selectors; change all three together." },
+    { "name": "High contrast", "where": "core.js, altoContraste", "type": "boolean", "default": "follows prefers-contrast: more until the user chooses", "note": "Stored in localStorage 'ph-demo-contraste' ('1' or '0'); applied as data-visual=\"contraste\" over any theme." },
+    { "name": "Language", "where": "core.js, lang; inline script of demo/index.html", "type": "'en' | 'pt'", "default": "'en'", "note": "Stored in localStorage 'plaqueta-lang'. Every text is a P(pt, en) pair; shell texts live in TX." },
+    { "name": "PERFIS", "where": "core.js", "type": "{ rotulo, descricao, nome, email, admin, super, deptos, meus }", "default": "visitante, membro, gestor, super", "note": "The sign-in has no password: choosing a profile stores it in localStorage 'ph-demo-perfil'." },
+    { "name": "data-publico", "where": "demo/index.html, on <html>", "type": "attribute", "default": "present", "note": "Sets api.publico = true: backend traces show only title, type, state and time of each step, and manuals omit the section for other companies." },
+    { "name": "Brand", "where": "demo/index.html (.ph-marca-nome, twice) and core.js (login, texts in TX)", "type": "string", "default": "'Relay Hub', company 'EMPRESA DEMO' (TX.empresa and .ph-empresa)" },
+    { "name": "Design tokens", "where": "core.css, :root and :root[data-visual=...]", "type": "CSS custom properties prefixed --ph-", "default": "one token contract redefined per theme" }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce (or with high contrast on) the script skips the typed terminal, counters, chart and feed animations and uses instant scrolling; the tour runs in a reduced mode. The stylesheet has two reduced-motion blocks.",
+    "other": [
+      "A skip link jumps to the main content; it is made inert while the mobile menu is open.",
+      "Header buttons carry aria-expanded and aria-controls; popover panels close with Escape.",
+      "Modals and drawers use role=dialog with aria-modal, are labelled by their title, close with Escape, and make the app behind them inert.",
+      "The current menu item and the last breadcrumb carry aria-current=page.",
+      "Tabs use role=tablist; table counters, the search status, toasts and tour announcements are aria-live regions.",
+      "The language buttons expose aria-pressed and the script sets <html lang> to en or pt-BR.",
+      "A high-contrast mode follows prefers-contrast: more on the first visit and can be switched by hand.",
+      "A noscript message explains that JavaScript is required."
+    ],
+    "gaps": [
+      "Nothing renders without JavaScript beyond the static frame.",
+      "The shell has no teardown: it attaches listeners to window and document and assumes it owns the page.",
+      "Identifiers and comments are in Portuguese, which raises the cost of maintaining the code for other teams.",
+      "The company name 'EMPRESA DEMO' and the e-mail domains of the fictional users are not translated.",
+      "Contrast ratios of the three themes were not measured.",
+      "The script was syntax-checked with node --check, but the demo was not run in a browser by the author; behavior described here is read from the code."
+    ]
+  }
+}

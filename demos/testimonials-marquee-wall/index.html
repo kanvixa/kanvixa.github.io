@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testimonials Marquee Wall</title>
+<link rel="stylesheet" href="testimonials-marquee-wall.css">
+</head>
+<body>
+
+<section class="tmw" aria-labelledby="tmw-title">
+  <header class="tmw-head">
+    <div>
+      <p class="tmw-eyebrow">Customer stories</p>
+      <h1 id="tmw-title">Teams ship faster <span>with Orbit.</span></h1>
+    </div>
+    <button class="tmw-pause" type="button" aria-pressed="false" hidden>Pause motion</button>
+  </header>
+
+  <!-- Each <ul> is one column. --tmw-duration sets its speed; .tmw-col--down runs the other way.
+       The script copies the cards once per column so the loop has no seam; the copies are hidden from screen readers. -->
+  <div class="tmw-wall" tabindex="0" role="region" aria-label="Customer testimonials">
+    <ul class="tmw-col" style="--tmw-duration: 46s">
+      <li><figure class="tmw-card" style="--c:var(--violet);--ink:#fff">
+        <blockquote><p>We replaced three tools with Orbit and our release notes now write themselves.</p></blockquote>
+        <figcaption><span class="tmw-avatar" aria-hidden="true">MK</span><b>Maya Kessler</b><span>Head of Product, Northwind Labs</span></figcaption>
+      </figure></li>
+      <li><figure class="tmw-card">
+        <blockquote><p>Onboarding took one afternoon. By Friday the whole team had moved over without a single meeting.</p></blockquote>
+        <figcaption><span class="tmw-avatar" aria-hidden="true" style="--c:var(--cyan)">DO</span><b>Daniel Okafor</b><span>Engineering Lead, Harbor &amp; Pine</span></figcaption>
+      </figure></li>
+      <li><figure class="tmw-card" style="--c:var(--yellow)">
+        <blockquote><p>The review links alone saved us a week on the last launch.</p></blockquote>
+        <figcaption><span class="tmw-avatar" aria-hidden="true">LS</span><b>Lena Sorensen</b><span>Design Director, Vela Studio</span></figcaption>
+      </figure></li>
+      <li><figure class="tmw-card">
+        <blockquote><p>Support answered in twenty minutes and the fix shipped the same day. That is rare.</p></blockquote>
+        <figcaption><span class="tmw-avatar" aria-hidden="true" style="--c:var(--magenta)">RT</span><b>Rafael Tanaka</b><span>Founder, Quill Robotics</span></figcaption>
+      </figure></li>
+    </ul>
+
+    <ul class="tmw-col tmw-col--down" style="--tmw-duration: 62s">
+      <li><figure class="tmw-card" style="--c:var(--magenta)">
+        <blockquote><p>Our designers and engineers finally look at the same screen. Handoff stopped being a phase.</p></blockquote>
+        <figcaption><span class="tmw-avatar" aria-hidden="true">AP</span><b>Aisha Patel</b><span>VP of Design, Brightfold</span></figcaption>
+      </figure></li>
+      <li><figure class="tmw-card">
+        <blockquote><p>I was skeptical about another workspace. Two sprints later I asked to move the other squads too.</p></blockquote>
+        <figcaption><span class="tmw-avatar" aria-hidden="true" style="--c:var(--yellow)">JW</span><b>Jonas Weber</b><span>Staff Engineer, Tidewater Health</span></figcaption>
+      </figure></li>
+      <li><figure class="tmw-card" style="--c:var(--cyan)">
+        <blockquote><p>The audit log answered a compliance question in thirty seconds.</p></blockquote>
+        <figcaption><span class="tmw-avatar" aria-hidden="true">CN</span><b>Chloe Nguyen</b><span>Security Manager, Ledgerline</span></figcaption>
+      </figure></li>
+      <li><figure class="tmw-card">
+        <blockquote><p>It is fast. Pages open before I finish clicking, even on the train.</p></blockquote>
+        <figcaption><span class="tmw-avatar" aria-hidden="true" style="--c:var(--mint)">IB</span><b>Ibrahim Bello</b><span>Product Designer, Mosaic Travel</span></figcaption>
+      </figure></li>
+    </ul>
+
+    <ul class="tmw-col" style="--tmw-duration: 54s">
+      <li><figure class="tmw-card">
+        <blockquote><p>We cut our weekly status meeting. The board tells the story and nobody misses the slides.</p></blockquote>
+        <figcaption><span class="tmw-avatar" aria-hidden="true" style="--c:var(--orange)">SM</span><b>Sofia Marino</b><span>Operations Lead, Cedar Works</span></figcaption>
+      </figure></li>
+      <li><figure class="tmw-card" style="--c:var(--mint)">
+        <blockquote><p>Version history rescued a homepage the night before launch.</p></blockquote>
+        <figcaption><span class="tmw-avatar" aria-hidden="true">TH</span><b>Tom Hale</b><span>Marketing Manager, Pinecrest</span></figcaption>
+      </figure></li>
+      <li><figure class="tmw-card">
+        <blockquote><p>Pricing is clear and the invoice matches the quote. Finance approved it in one pass.</p></blockquote>
+        <figcaption><span class="tmw-avatar" aria-hidden="true" style="--c:var(--violet);--ink:#fff">EV</span><b>Elena Varga</b><span>Finance Partner, Corvid Media</span></figcaption>
+      </figure></li>
+      <li><figure class="tmw-card" style="--c:var(--orange)">
+        <blockquote><p>New hires contribute in their first week because everything they need is already in one place.</p></blockquote>
+        <figcaption><span class="tmw-avatar" aria-hidden="true">KA</span><b>Kofi Asante</b><span>CTO, Lumen Freight</span></figcaption>
+      </figure></li>
+    </ul>
+  </div>
+</section>
+
+<script src="testimonials-marquee-wall.js"></script>
+</body>
+</html>

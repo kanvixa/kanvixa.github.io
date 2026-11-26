@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topo Lines · animated contour background</title>
+<link rel="stylesheet" href="topo-lines.css">
+</head>
+<body>
+
+<main class="topo" data-topo-lines>
+  <!-- Background: the script fills this SVG with contour rings. -->
+  <svg class="topo__bg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"></svg>
+
+  <!-- Sample content: replace with your own. -->
+  <div class="topo__content">
+    <p class="topo__eyebrow">Field notes · Sheet 04</p>
+    <h1>Find the quiet route to the summit.</h1>
+    <p class="topo__lead">Trail maps, elevation profiles and weather windows for people who plan their weekends by contour interval.</p>
+    <div class="topo__actions">
+      <a class="topo__btn" href="#">Plan a route</a>
+      <a class="topo__link" href="#">Browse the atlas</a>
+    </div>
+  </div>
+  <p class="topo__meta" aria-hidden="true">Contour interval 20 m · Scale 1:25 000</p>
+</main>
+
+<script src="topo-lines.js"></script>
+</body>
+</html>

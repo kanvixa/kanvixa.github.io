@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chaptered Product Page · the scroll is the camera</title>
+<link rel="stylesheet" href="chaptered-product-page.css">
+<!-- Only external dependency: three.js 0.185.0 (MIT), fixed version, no build step -->
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<!-- Humbo and Humbo One are invented for this demo. Without JavaScript the chapters below read as plain blocks. -->
+<div class="cpp" id="top">
+
+  <header class="cpp__header">
+    <a class="cpp__brand" href="#top">Humbo</a>
+    <nav class="cpp__nav" aria-label="Main">
+      <a href="#chapters">Tour</a>
+      <a href="#specs">Specs</a>
+    </nav>
+    <a class="cpp__button" href="#order">Pre-order</a>
+  </header>
+
+  <main>
+    <section class="cpp__chapters" id="chapters" data-chapters aria-label="Product tour">
+      <p class="cpp__fallback" data-fallback hidden>The 3D tour needs WebGL 2, which this browser does not provide. The five chapters follow as text.</p>
+
+      <div class="cpp__stage" data-stage>
+        <canvas role="img" aria-label="The Humbo One portable speaker"></canvas>
+
+        <article class="cpp__chapter" data-chapter>
+          <span class="cpp__word" data-word aria-hidden="true">Humbo</span>
+          <div class="cpp__caption">
+            <p class="cpp__num">01 / 05</p>
+            <h1 class="cpp__title">Sound that carries.</h1>
+            <p class="cpp__text">Humbo One is a portable speaker with a woven shell, a leather strap and twenty hours of music on one charge.</p>
+          </div>
+        </article>
+
+        <article class="cpp__chapter" data-chapter>
+          <span class="cpp__word" data-word aria-hidden="true">Touch</span>
+          <div class="cpp__caption">
+            <p class="cpp__num">02 / 05</p>
+            <h2 class="cpp__title">One dial, three buttons.</h2>
+            <p class="cpp__text">Turn for volume, press to pause. Everything you need sits on top, where your hand already is.</p>
+          </div>
+        </article>
+
+        <article class="cpp__chapter" data-chapter>
+          <span class="cpp__word" data-word aria-hidden="true">Weave</span>
+          <div class="cpp__caption">
+            <p class="cpp__num">03 / 05</p>
+            <h2 class="cpp__title">Woven all the way round.</h2>
+            <p class="cpp__text">The grille has no front and no back, so the room hears the same thing from every side.</p>
+          </div>
+        </article>
+
+        <article class="cpp__chapter" data-chapter>
+          <span class="cpp__word" data-word aria-hidden="true">Power</span>
+          <div class="cpp__caption">
+            <p class="cpp__num">04 / 05</p>
+            <h2 class="cpp__title">Charged from behind.</h2>
+            <p class="cpp__text">A sealed port at the back fills the battery in two and a half hours. A rubber foot keeps it planted.</p>
+          </div>
+        </article>
+
+        <article class="cpp__chapter" data-chapter>
+          <span class="cpp__word" data-word aria-hidden="true">Yours</span>
+          <div class="cpp__caption">
+            <p class="cpp__num">05 / 05</p>
+            <h2 class="cpp__title">Take a look around.</h2>
+            <p class="cpp__text">Drag to turn it, or pick a view.</p>
+            <div class="cpp__controls" data-controls>
+              <div class="cpp__views" role="group" aria-label="View">
+                <button type="button" data-view="front">Front</button>
+                <button type="button" data-view="top">Top</button>
+                <button type="button" data-view="side">Side</button>
+              </div>
+              <button class="cpp__switch" type="button" role="switch" aria-checked="true" data-auto>Auto-rotate</button>
+            </div>
+          </div>
+        </article>
+
+        <div class="cpp__hud">
+          <div class="cpp__bar" aria-hidden="true"><span data-bar></span></div>
+          <nav class="cpp__dots" data-dots aria-label="Chapters"></nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="cpp__specs" id="specs" aria-labelledby="specs-title">
+      <h2 class="cpp__heading" id="specs-title">The short version.</h2>
+      <dl class="cpp__grid">
+        <div><dt>Playtime</dt><dd>20 h</dd></div>
+        <div><dt>Full charge</dt><dd>2.5 h</dd></div>
+        <div><dt>Weight</dt><dd>1.1 kg</dd></div>
+        <div><dt>Wireless range</dt><dd>30 m</dd></div>
+      </dl>
+    </section>
+
+    <section class="cpp__order" id="order" aria-labelledby="order-title">
+      <h2 class="cpp__heading" id="order-title">Take it outside.</h2>
+      <p>Humbo One ships in spring. Reserve yours today and pay when it leaves the workshop.</p>
+      <a class="cpp__button" href="#top">Pre-order Humbo One</a>
+    </section>
+  </main>
+
+  <footer class="cpp__footer">
+    <p class="cpp__mark" aria-hidden="true">Humbo</p>
+    <div class="cpp__foot">
+      <p>Humbo is a fictional brand made for this demo.</p>
+      <a class="cpp__top" href="#top">Back to top</a>
+    </div>
+  </footer>
+</div>
+
+<script type="module">
+  import { mount } from './chaptered-product-page.js';
+  // Test switches: ?nowebgl forces the text fallback, ?reduced forces the static chapters with still images.
+  const q = new URLSearchParams(location.search);
+  mount(document.getElementById('top'), { forceFallback: q.has('nowebgl'), reducedMotion: q.has('reduced') ? true : null });
+</script>
+</body>
+</html>

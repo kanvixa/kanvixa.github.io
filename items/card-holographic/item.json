@@ -1,0 +1,114 @@
+{
+  "slug": "card-holographic",
+  "title": "Holographic Card",
+  "kind": "component",
+  "category": "Cards",
+  "description": "A collectible-style card with a rainbow foil and a glare that follow the pointer while the card tilts in 3D toward the light. Keyboard focus makes the light orbit on its own, and a tap moves the light to the touched point.",
+  "tags": [
+    "card",
+    "holographic",
+    "foil",
+    "tilt",
+    "3d",
+    "pointer",
+    "blend-mode",
+    "collectible",
+    "vivid",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "One pose function writing five CSS variables; the foil and glare are two blended gradients."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/card-holographic/",
+    "files": [
+      "index.html",
+      "card-holographic.js"
+    ],
+    "note": "Styles live in the <style> block of index.html. No external requests."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/card-holographic.tsx",
+      "from": "card-holographic.js",
+      "role": "a card component (link or article) with art, foil, glare and content layers; an effect that binds pointer and focus and writes the CSS variables on a ref (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/card-holographic.css",
+      "from": "index.html",
+      "role": ".holo and its four layers; keep the foil and glare gradients as real CSS (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "MAX_TILT",
+      "where": "card-holographic.js",
+      "type": "number (degrees)",
+      "default": "14"
+    },
+    {
+      "name": "ORBIT_MS / ORBIT_RADIUS",
+      "where": "card-holographic.js",
+      "type": "number (ms) / share of the card",
+      "default": "5200 / 0.3",
+      "note": "Orbit of the light on keyboard focus."
+    },
+    {
+      "name": "STILL_POSE",
+      "where": "card-holographic.js",
+      "type": "{ x, y } from 0 to 1",
+      "default": "{ x: 0.7, y: 0.26 }",
+      "note": "Fixed light used under reduced motion and for the first paint of the featured card."
+    },
+    {
+      "name": "--holo-a / --holo-b / --holo-base",
+      "where": "index.html, .holo",
+      "type": "CSS color",
+      "default": "#7c3aed / #ff2d87 / #14142a"
+    },
+    {
+      "name": "--holo-foil",
+      "where": "index.html, .holo",
+      "type": "number 0 to 1",
+      "default": ".6",
+      "note": "Foil opacity added at full glow, on top of a resting .12."
+    },
+    {
+      "name": "--holo-radius",
+      "where": "index.html, .holo",
+      "type": "CSS length",
+      "default": "22px",
+      "note": "Card size: min(100%, 260px) wide, ratio 5 / 7."
+    },
+    {
+      "name": "--px / --py / --rx / --ry / --glow",
+      "where": "written by card-holographic.js",
+      "type": "percentage / percentage / angle / angle / number",
+      "default": "50% / 50% / 0deg / 0deg / 0"
+    },
+    {
+      "name": "FEATURED_SELECTOR",
+      "where": "card-holographic.js",
+      "type": "demo only",
+      "default": "'[data-holo-featured]'",
+      "note": "Orbits on load until the pointer enters a card."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce there is no orbit and no transition: focus (and the featured demo card) shows one fixed lit pose, and pointer movement repositions the light directly.",
+    "other": [
+      "Each card is a link, so it is reachable with Tab; :focus-visible adds a 3px white outline with a 5px offset and starts the orbit as the keyboard equivalent of hovering.",
+      "Art, foil and glare layers are aria-hidden; the text sits above them on a dark gradient so the foil cannot wash it out.",
+      "touch-action: pan-y keeps vertical page scrolling on touch screens; a tap moves the light to that point."
+    ],
+    "gaps": [
+      "Under reduced motion the card still tilts to follow the pointer (without easing); only self-running motion is removed.",
+      "The foil relies on mix-blend-mode: color-dodge; its strength was tuned on paper and may need adjusting per browser.",
+      "The featured demo card orbits on load until the pointer enters any card.",
+      "Not run in a browser by the author; not tested with a screen reader."
+    ]
+  }
+}

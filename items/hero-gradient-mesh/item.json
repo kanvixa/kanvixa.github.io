@@ -1,0 +1,132 @@
+{
+  "slug": "hero-gradient-mesh",
+  "title": "Hero Gradient Mesh",
+  "kind": "section",
+  "category": "Hero sections",
+  "description": "A full hero whose background is a living gradient mesh: color points that wander over a warped plane and blend by distance, drawn by one fragment shader in plain WebGL with no library. It ships with a giant headline, two buttons and a strip of text logos, and falls back to a CSS gradient when WebGL is missing.",
+  "tags": [
+    "hero",
+    "section",
+    "webgl",
+    "shader",
+    "glsl",
+    "gradient-mesh",
+    "vivid",
+    "dark",
+    "css-fallback",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "A hand-written fragment shader with raw WebGL setup, a CSS fallback, context-loss and visibility handling, plus a complete hero layout."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/hero-gradient-mesh/",
+    "files": [
+      "index.html",
+      "hero-gradient-mesh.js",
+      "hero-gradient-mesh.css"
+    ],
+    "note": "Self-contained: no images, no fonts, no network requests; every picture is drawn in code. Syntax-checked with node --check and read through; not run in a browser by the author, so every mode below still needs to be seen once."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/hero-gradient-mesh/HeroGradientMesh.<ext>",
+      "from": "index.html",
+      "role": "markup: root, background wrapper with `<canvas>`, sample nav, headline, two buttons, logo strip; extension follows the detected stack"
+    },
+    {
+      "path": "components/{{brand}}/hero-gradient-mesh/hero-gradient-mesh.js",
+      "from": "hero-gradient-mesh.js",
+      "role": "options, both shaders as strings, WebGL setup, render loop, fallback, pause and reduced motion"
+    },
+    {
+      "path": "components/{{brand}}/hero-gradient-mesh/hero-gradient-mesh.css",
+      "from": "hero-gradient-mesh.css",
+      "role": "colors, canvas placement, CSS fallback gradient, shade over the mesh, hero layout"
+    }
+  ],
+  "dependencies": [],
+  "media": [],
+  "props": [
+    {
+      "name": "COLORS",
+      "where": "hero-gradient-mesh.js",
+      "type": "{ base: hex, points: hex[2..8] }",
+      "default": "#0a0a12; #7c3aed, #ff2d87, #ff7a1a, #3b82f6, #22d3ee",
+      "note": "Six-digit hex only. The number of points is compiled into the shader. Also written to --mesh-base and --mesh-c0..c4 (first five) for the CSS fallback."
+    },
+    {
+      "name": "SPEED",
+      "where": "hero-gradient-mesh.js",
+      "type": "number",
+      "default": "1",
+      "note": "0 freezes the mesh."
+    },
+    {
+      "name": "WARP / SHARPNESS",
+      "where": "hero-gradient-mesh.js",
+      "type": "number",
+      "default": "0.16 / 2.2",
+      "note": "Bend of the plane and hardness of the borders between colors."
+    },
+    {
+      "name": "SATURATION / GRAIN",
+      "where": "hero-gradient-mesh.js",
+      "type": "number",
+      "default": "1.25 / 0.035"
+    },
+    {
+      "name": "START_TIME",
+      "where": "hero-gradient-mesh.js",
+      "type": "number (s)",
+      "default": "22",
+      "note": "Shader time of the first frame; also the still frame under reduced motion."
+    },
+    {
+      "name": "MAX_DPR",
+      "where": "hero-gradient-mesh.js",
+      "type": "number",
+      "default": "1.5"
+    },
+    {
+      "name": "FORCE_FALLBACK",
+      "where": "hero-gradient-mesh.js",
+      "type": "boolean",
+      "default": "true when the page URL has ?fallback",
+      "note": "Test switch for the CSS fallback."
+    },
+    {
+      "name": "--mesh-shade",
+      "where": "hero-gradient-mesh.css, .mesh",
+      "type": "number 0 to 1",
+      "default": ".24",
+      "note": "Opacity of the dark layer over the mesh; coupled with the text color."
+    },
+    {
+      "name": "Sample content",
+      "where": "index.html",
+      "type": "HTML",
+      "default": "nav, eyebrow, h1, lead, two buttons, six text logos",
+      "note": "Placeholder copy and fictional names; replace."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce no requestAnimationFrame loop runs: one still frame is rendered at START_TIME and again on resize. In fallback mode the CSS drift animation is removed, and the button hover transition is off. Changing the system setting while the page is open starts or stops the loop.",
+    "noWebGL": "If no WebGL context can be created, or a shader fails to compile or link, the script logs one console.warn, sets data-gradient-mesh=\"css\" on the root, hides the canvas and leaves the CSS gradient, which drifts slowly. A lost context switches to the same fallback without a warning. ?fallback in the URL forces it.",
+    "pausing": "The loop is cancelled while document.hidden is true or the root is outside the viewport (IntersectionObserver); the root also gets data-paused, which pauses the fallback animation.",
+    "other": [
+      "The background wrapper, canvas included, is aria-hidden.",
+      "All text is real DOM text; links have a visible focus ring and the buttons are 54 px tall.",
+      "Device pixel ratio is capped by MAX_DPR and the context asks for powerPreference: low-power."
+    ],
+    "gaps": [
+      "White text sits on moving color; --mesh-shade and a text shadow help, but contrast over the lightest colors was not measured.",
+      "After a lost WebGL context the item stays on the CSS fallback until the page reloads.",
+      "With JavaScript off the still CSS gradient shows.",
+      "The source has no teardown; a single-page-app install must add one.",
+      "Syntax-checked with node --check and read through; not run in a browser by the author, so every mode above still needs to be seen once. The shader in particular has not been compiled by a GPU driver yet."
+    ]
+  }
+}

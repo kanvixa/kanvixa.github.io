@@ -1,0 +1,158 @@
+{
+  "slug": "reading-scroll-effects",
+  "title": "Reading Scroll Effects",
+  "kind": "animation",
+  "category": "Scroll animations / long-form page",
+  "description": "A long reading page with a set of scroll effects: masked headline reveals, feature bands where a mini screen assembles in 3D layers behind a giant number, a pinned horizontal strip, a timeline that draws itself, a progress bar with a section counter and a footer name that reacts to the pointer. The page is complete and readable without the script; GSAP only adds the motion.",
+  "tags": [
+    "gsap",
+    "scrolltrigger",
+    "scroll",
+    "reveal",
+    "parallax",
+    "pinned-section",
+    "horizontal-scroll",
+    "progress-bar",
+    "long-form",
+    "no-build"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "Several coordinated scroll effects with three layout modes and a static fallback, but no WebGL and no assets: everything is HTML, CSS and GSAP."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/reading-scroll-effects/",
+    "files": [
+      "index.html",
+      "leitura.js",
+      "leitura.css"
+    ],
+    "note": "No images: the mini screens are HTML. The page content is placeholder portfolio copy written in the first person, with placeholder contact links. The script exits at once when GSAP or ScrollTrigger is missing."
+  },
+  "files": [
+    {
+      "path": "src/{{brand}}/reading-scroll-effects/reading-scroll-effects.js",
+      "from": "leitura.js",
+      "role": "progress, counter, background blend and all scroll animations; export `init(root)` that returns `destroy()`"
+    },
+    {
+      "path": "src/{{brand}}/reading-scroll-effects/reading-scroll-effects.css",
+      "from": "leitura.css",
+      "role": "static layout, mini screens, and the `.js`, `.anima`, `.trilho-preso`, `.escuro-topo` and `.escuro-baixo` states"
+    },
+    {
+      "path": "src/{{brand}}/reading-scroll-effects/ReadingScrollEffects.<ext>",
+      "from": "index.html",
+      "role": "page markup from the progress bar to the footer; extension follows the detected stack"
+    }
+  ],
+  "dependencies": [
+    {
+      "package": "gsap",
+      "version": "3.15.1",
+      "license": "GSAP Standard License, no charge, not MIT",
+      "note": "core plus the ScrollTrigger plugin shipped in the same package; confirm the license terms at gsap.com before publishing"
+    }
+  ],
+  "media": [
+    {
+      "file": "Mona Sans (variable, wdth 75..125, wght 200..900)",
+      "type": "web-font",
+      "source": "Google Fonts stylesheet linked in index.html",
+      "license": "SIL OFL 1.1 according to demos/README.md (not stated in the source; verify before publishing)"
+    },
+    {
+      "file": "Source Serif 4 (opsz 8..60, wght 700)",
+      "type": "web-font",
+      "source": "Google Fonts stylesheet linked in index.html",
+      "license": "SIL OFL 1.1 according to demos/README.md (not stated in the source; verify before publishing)"
+    }
+  ],
+  "props": [
+    {
+      "name": "Sections",
+      "where": "index.html, [data-secao]",
+      "type": "HTML attribute",
+      "default": "9 sections: Featured, five systems, All systems, About, Contact",
+      "note": "The counter reads the name from the attribute and counts 00 to 08 from the list."
+    },
+    {
+      "name": "Feature band",
+      "where": "index.html, section.faixa",
+      "type": "HTML + inline custom properties",
+      "default": "5 bands; --f and --disco set per band; class inv mirrors the layout",
+      "note": "Mini screen layers are picked by the selectors in camadasDe() in leitura.js."
+    },
+    {
+      "name": "Breakpoints",
+      "where": "leitura.js gsap.matchMedia() and leitura.css @media",
+      "type": "media queries",
+      "default": "min-width: 1180px, min-height: 620px, prefers-reduced-motion: no-preference, (hover: hover) and (pointer: fine)",
+      "note": "Coupled: script and stylesheet use the same 1180 px."
+    },
+    {
+      "name": "Scroll intensity",
+      "where": "leitura.js, const f",
+      "type": "number",
+      "default": "1 at 1180 px and wider, 0.45 below"
+    },
+    {
+      "name": "Scrub values",
+      "where": "leitura.js, scrollTrigger options",
+      "type": "seconds",
+      "default": "bands 0.5 (0.4 narrow), giant letters 0.6 (0.5 narrow), pinned strip 0.4, timeline 0.4"
+    },
+    {
+      "name": "Background blend",
+      "where": "leitura.js, quadro()",
+      "type": "viewport shares",
+      "default": "each boundary blends from 80% to 20% of the viewport height",
+      "note": "Reads the computed backgrounds of .chamada, .faixa and .todos before .anima makes them transparent."
+    },
+    {
+      "name": "Counter threshold",
+      "where": "leitura.js, quadro()",
+      "type": "viewport share",
+      "default": "0.5",
+      "note": "The current section is the last one whose top has passed the middle of the screen."
+    },
+    {
+      "name": "Colors",
+      "where": "leitura.css, :root",
+      "type": "CSS custom properties",
+      "default": "--tinta #1D231C, --verde #242E25, --creme #E6E0CC, --salvia #A9B592, --areia #DDD2B4, --rosado #E0CCBC"
+    },
+    {
+      "name": "--m / --esc",
+      "where": "leitura.css, :root",
+      "type": "CSS length / number",
+      "default": "16px / .55; from 1180 px: max(72px, calc(50vw - 648px)) / 1",
+      "note": "--esc shrinks the mini screen, which is drawn at 640 px, to fit a phone column."
+    },
+    {
+      "name": "Footer name",
+      "where": "index.html, #t-fim",
+      "type": "HTML",
+      "default": "'Your Name' as two span.pal",
+      "note": "Split into letters by the script; the pointer reaction runs only at 1180 px and wider with a fine pointer."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the script removes the anima and trilho-preso classes and creates no animation: nothing is hidden and nothing follows the scroll. The progress bar and the section counter still update, without transition, and smooth scrolling is off.",
+    "other": [
+      "The HTML is visible by default and the script hides only what it is about to animate, so the page is complete without JavaScript or when GSAP fails to load.",
+      "Scrolling is native; no scroll-smoothing library is used.",
+      "The progress bar and the counter are aria-hidden and appear only when the script runs.",
+      "The footer name keeps its full text as aria-label when it is split into letters, and the letters are aria-hidden.",
+      "Mini screens are exposed as images with a text description; decorative numbers and discs are aria-hidden.",
+      "Animations are rebuilt by gsap.matchMedia() when the window size or the motion preference changes."
+    ],
+    "gaps": [
+      "The source has no full teardown: the ticker callback, the load and toggle listeners and the classes on html remain.",
+      "The pinned horizontal strip changes the meaning of vertical scrolling for one section; it is used only at 1180 px wide and 620 px tall or more.",
+      "The page copy is placeholder portfolio text in the first person and must be replaced.",
+      "Not run in a browser by the author of this package: everything here was read from the source code and from demos/README.md."
+    ]
+  }
+}

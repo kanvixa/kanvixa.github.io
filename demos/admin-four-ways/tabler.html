@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orders · Tabler variant</title>
+<script src="data.js"></script>
+<script>
+  // Color mode before first paint. Tabler 1.0.0-beta20 reads data-bs-theme.
+  document.documentElement.setAttribute('data-bs-theme', ADMIN.theme());
+</script>
+<!-- Tabler 1.0.0-beta20, MIT -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/css/tabler.min.css" onerror="document.documentElement.classList.add('cdn-failed')">
+<style>
+  /* Local rules: only what Tabler does not provide for this screen. */
+  :root { --afw-table-max-h: 420px; }
+  .afw-scroll { max-height: var(--afw-table-max-h); overflow: auto; }
+  .afw-scroll thead th { position: sticky; top: 0; z-index: 1; }
+  .afw-cdn-note { display: none; margin: 16px; padding: 12px; border: 2px solid; font: 15px/1.4 system-ui, sans-serif; }
+  .cdn-failed .afw-cdn-note { display: block; }
+</style>
+</head>
+<body>
+<p class="afw-cdn-note" role="alert">The Tabler style sheet did not load from the CDN, so this variant is shown without its styles.</p>
+<div class="page">
+  <aside class="navbar navbar-vertical navbar-expand-lg" data-bs-theme="dark">
+    <div class="container-fluid">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar-menu" aria-controls="sidebar-menu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="navbar-brand navbar-brand-autodark"><a href="#" id="brand"></a></div>
+      <div class="collapse navbar-collapse" id="sidebar-menu">
+        <ul class="navbar-nav pt-lg-3" id="nav" aria-label="Main"></ul>
+      </div>
+    </div>
+  </aside>
+
+  <header class="navbar navbar-expand-md d-none d-lg-flex d-print-none">
+    <div class="container-xl">
+      <div class="navbar-nav flex-row ms-auto align-items-center">
+        <span class="avatar avatar-sm" id="avatar" aria-hidden="true"></span>
+        <span class="ms-2" id="user"></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-wrapper">
+    <div class="page-header d-print-none">
+      <div class="container-xl">
+        <div class="row g-2 align-items-center">
+          <div class="col">
+            <div class="page-pretitle">Sales</div>
+            <h1 class="page-title">Orders</h1>
+          </div>
+          <div class="col-auto ms-auto">
+            <button type="button" class="btn btn-primary" id="new-order" data-bs-toggle="modal" data-bs-target="#order-modal">New order</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main class="page-body">
+      <div class="container-xl">
+        <div class="row row-deck row-cards mb-3" id="kpis"></div>
+        <div class="row row-cards">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title" id="orders-title">Recent orders</h2>
+              </div>
+              <div class="table-responsive afw-scroll" tabindex="0" role="region" aria-labelledby="orders-title">
+                <table class="table card-table table-vcenter text-nowrap">
+                  <thead>
+                    <tr>
+                      <th scope="col">Order</th>
+                      <th scope="col">Customer</th>
+                      <th scope="col">Date</th>
+                      <th scope="col" class="text-end">Amount</th>
+                      <th scope="col">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rows"></tbody>
+                </table>
+              </div>
+              <div class="card-footer text-secondary" id="status" role="status">The table lists every order of this demo.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="modal modal-blur fade" id="order-modal" tabindex="-1" aria-labelledby="order-modal-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content" id="order-form" novalidate>
+      <div class="modal-header">
+        <h2 class="modal-title" id="order-modal-title">New order</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="order-close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label class="form-label required" for="customer">Customer</label>
+          <input type="text" class="form-control" id="customer" name="customer" autocomplete="off" maxlength="60" aria-describedby="customer-error">
+          <div class="invalid-feedback" id="customer-error"></div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label required" for="amount">Amount (USD)</label>
+          <input type="number" class="form-control" id="amount" name="amount" min="0.01" step="0.01" inputmode="decimal" aria-describedby="amount-error">
+          <div class="invalid-feedback" id="amount-error"></div>
+        </div>
+        <div>
+          <label class="form-label" for="order-status">Status</label>
+          <select class="form-select" id="order-status" name="status"></select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn me-auto" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Create order</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Tabler script (bundles Bootstrap 5): collapse for the sidebar, modal for the dialog. -->
+<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/js/tabler.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var D = ADMIN.data, el = ADMIN.el;
+  var BADGE = { Paid: 'bg-green-lt', Pending: 'bg-yellow-lt', Shipped: 'bg-azure-lt', Cancelled: 'bg-red-lt' };
+  var $ = function (id) { return document.getElementById(id); };
+
+  if (ADMIN.theme() === 'dark') document.body.classList.add('theme-dark');   // older Tabler builds
+  ADMIN.inertLinks();
+  $('brand').textContent = D.brand;
+  $('avatar').textContent = D.user.initials;
+  $('user').textContent = D.user.name;
+
+  D.nav.forEach(function (item) {
+    $('nav').appendChild(el('li', { class: 'nav-item' + (item.current ? ' active' : '') }, [
+      el('a', { class: 'nav-link', href: '#', 'aria-current': item.current ? 'page' : null }, [
+        el('span', { class: 'nav-link-title', text: item.label })
+      ])
+    ]));
+  });
+  D.statuses.forEach(function (s) { $('order-status').appendChild(el('option', { value: s, text: s })); });
+
+  function render() {
+    $('kpis').replaceChildren.apply($('kpis'), ADMIN.kpis().map(function (k) {
+      return el('div', { class: 'col-sm-6 col-lg-3' }, [
+        el('div', { class: 'card' }, [
+          el('div', { class: 'card-body' }, [
+            el('div', { class: 'subheader', text: k.label }),
+            el('div', { class: 'h1 mt-2 mb-1', text: k.value }),
+            el('div', { class: 'text-secondary', text: k.note })
+          ])
+        ])
+      ]);
+    }));
+    $('rows').replaceChildren.apply($('rows'), D.orders.map(function (o) {
+      return el('tr', {}, [
+        el('td', { class: 'text-secondary', text: o.id }),
+        el('td', { text: o.customer }),
+        el('td', { class: 'text-secondary', text: ADMIN.date(o.date) }),
+        el('td', { class: 'text-end', text: ADMIN.money(o.amount) }),
+        el('td', {}, [el('span', { class: 'badge ' + BADGE[o.status], text: o.status })])
+      ]);
+    }));
+  }
+
+  function setError(id, message) {
+    var input = $(id);
+    input.classList.toggle('is-invalid', !!message);
+    input.setAttribute('aria-invalid', message ? 'true' : 'false');
+    $(id + '-error').textContent = message || '';
+  }
+
+  var modal = $('order-modal'), form = $('order-form');
+
+  function closeModal() {
+    if (window.bootstrap && bootstrap.Modal) bootstrap.Modal.getOrCreateInstance(modal).hide();
+    else $('order-close').click();
+  }
+
+  modal.addEventListener('shown.bs.modal', function () { $('customer').focus({ preventScroll: true }); });
+  modal.addEventListener('hidden.bs.modal', function () {
+    form.reset();
+    setError('customer', ''); setError('amount', '');
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var result = ADMIN.addOrder({ customer: $('customer').value, amount: $('amount').value, status: $('order-status').value });
+    var errors = result.errors || {};
+    setError('customer', errors.customer);
+    setError('amount', errors.amount);
+    if (result.errors) {
+      $(errors.customer ? 'customer' : 'amount').focus({ preventScroll: true });
+      return;
+    }
+    render();
+    closeModal();
+    $('status').textContent = 'Order ' + result.order.id + ' for ' + result.order.customer + ' was created.';
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

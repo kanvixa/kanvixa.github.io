@@ -1,0 +1,106 @@
+/* 1. Demo page (not part of the component) */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: "Mona Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif; }
+
+/* 2. Background (the product). Colors are overwritten by hero-gradient-mesh.js. */
+.mesh {
+  --mesh-base: #0a0a12;
+  --mesh-c0: #7c3aed;
+  --mesh-c1: #ff2d87;
+  --mesh-c2: #ff7a1a;
+  --mesh-c3: #3b82f6;
+  --mesh-c4: #22d3ee;
+  --mesh-text: #ffffff;
+  --mesh-shade: .24;            /* darkening over the mesh so white text keeps contrast */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--mesh-base);
+}
+.mesh__bg { position: absolute; inset: 0; z-index: -2; overflow: hidden; background: var(--mesh-base); }
+.mesh__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* CSS fallback: shown when WebGL is missing, the shader fails, the context is
+   lost, or JavaScript is off (the canvas is then empty and transparent). */
+.mesh__bg::before {
+  content: "";
+  position: absolute; inset: -30%;
+  background:
+    radial-gradient(34% 38% at 24% 30%, var(--mesh-c1), transparent 72%),
+    radial-gradient(36% 40% at 74% 26%, var(--mesh-c3), transparent 72%),
+    radial-gradient(38% 40% at 66% 72%, var(--mesh-c2), transparent 72%),
+    radial-gradient(34% 36% at 30% 76%, var(--mesh-c4), transparent 72%),
+    radial-gradient(60% 60% at 50% 50%, var(--mesh-c0), transparent 80%);
+}
+.mesh[data-gradient-mesh="css"] .mesh__canvas { display: none; }
+.mesh[data-gradient-mesh="css"] .mesh__bg::before { animation: mesh-drift 18s ease-in-out infinite alternate; }
+@keyframes mesh-drift { to { transform: translate3d(6%, -5%, 0) rotate(24deg) scale(1.12); } }
+.mesh[data-paused] .mesh__bg::before { animation-play-state: paused; }
+/* Even shade over the whole mesh. */
+.mesh__bg::after { content: ""; position: absolute; inset: 0; background: var(--mesh-base); opacity: var(--mesh-shade); }
+@media (prefers-reduced-motion: reduce) {
+  .mesh[data-gradient-mesh="css"] .mesh__bg::before { animation: none; }
+}
+
+/* 3. Sample content (replace with your own) */
+.mesh {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: clamp(20px, 4vh, 48px);
+  padding: clamp(18px, 3vw, 36px) clamp(20px, 5vw, 72px) clamp(24px, 4vh, 44px);
+  color: var(--mesh-text);
+}
+.mesh a { color: inherit; text-decoration: none; }
+.mesh a:focus-visible { outline: 2px solid var(--mesh-text); outline-offset: 3px; border-radius: 6px; }
+.mesh__nav { display: flex; align-items: center; gap: 2rem; font-weight: 600; }
+.mesh__brand { font-size: 1.375rem; font-weight: 800; letter-spacing: -.03em; margin-right: auto; }
+.mesh__links { display: flex; gap: 1.75rem; font-size: .9375rem; }
+.mesh__signin { padding: .65rem 1.2rem; border: 1.5px solid rgb(255 255 255 / .7); border-radius: 999px; font-size: .9375rem; }
+
+.mesh__content { align-self: center; max-width: 78rem; }
+.mesh__eyebrow {
+  display: inline-block; margin: 0 0 1.25rem; padding: .45rem 1rem;
+  border-radius: 999px; background: rgb(10 10 18 / .55);
+  font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+}
+.mesh h1 {
+  margin: 0;
+  font-size: clamp(3rem, 9.2vw, 8.75rem);
+  font-weight: 800;
+  line-height: .9;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+  text-shadow: 0 2px 40px rgb(10 10 18 / .35);
+}
+.mesh__lead { margin: 1.75rem 0 0; max-width: 36rem; font-size: clamp(1rem, 1.5vw, 1.25rem); line-height: 1.5; font-weight: 500; text-shadow: 0 1px 18px rgb(10 10 18 / .45); }
+.mesh__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.mesh__btn {
+  display: inline-flex; align-items: center; min-height: 54px; padding: 0 1.9rem;
+  border-radius: 999px; background: #ffffff; font-size: 1.0625rem; font-weight: 700;
+  transition: transform .2s ease;
+}
+.mesh a.mesh__btn { color: #0a0a12; }
+.mesh a.mesh__btn--ghost { background: rgb(10 10 18 / .5); color: #ffffff; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .75); }
+.mesh__btn:hover { transform: translateY(-2px); }
+
+.mesh__logos { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2.5rem; padding-top: 1.25rem; border-top: 1px solid rgb(255 255 255 / .3); }
+.mesh__logos p { margin: 0; font-size: .8125rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+.mesh__logos ul { display: flex; flex-wrap: wrap; gap: .5rem 2.25rem; margin: 0; padding: 0; list-style: none; font-size: 1.25rem; font-weight: 800; }
+/* Each fictional logo is plain text with its own lettering. */
+.mesh__logos li:nth-child(1) { letter-spacing: -.04em; }
+.mesh__logos li:nth-child(2) { font-style: italic; font-weight: 600; }
+.mesh__logos li:nth-child(3) { letter-spacing: .28em; font-weight: 600; font-size: 1rem; align-self: center; }
+.mesh__logos li:nth-child(4) { font-family: Georgia, "Times New Roman", serif; font-weight: 700; }
+.mesh__logos li:nth-child(5) { font-family: Impact, "Haettenschweiler", "Arial Narrow Bold", sans-serif; font-weight: 400; letter-spacing: .02em; }
+.mesh__logos li:nth-child(6) { font-weight: 400; letter-spacing: .08em; }
+
+@media (max-width: 640px) {
+  .mesh__links { display: none; }
+  .mesh__logos ul { font-size: 1.0625rem; gap: .4rem 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mesh__btn { transition: none; }
+}

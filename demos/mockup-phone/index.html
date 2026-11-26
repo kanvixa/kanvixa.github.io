@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone Mockup</title>
+<link rel="stylesheet" href="mockup-phone.css">
+</head>
+<body>
+
+<main class="demo">
+  <header class="demo__head">
+    <p class="demo__eyebrow">Mockup · phone</p>
+    <h1>Your app, in a phone that scrolls.</h1>
+    <p>A phone frame in HTML and CSS only, with an island or a notch, a soft shadow and a screen that scrolls on its own. Put any content in the slot.</p>
+    <p class="demo__hint">Scroll inside either screen, with the wheel, a finger or the arrow keys.</p>
+  </header>
+
+  <div class="demo__stage">
+
+    <!-- ============ component: island ============ -->
+    <div class="mph" data-cutout="island">
+      <div class="mph__bezel">
+        <span class="mph__cutout" aria-hidden="true"></span>
+        <div class="mph__status" aria-hidden="true"><span>9:41</span><span class="mph__battery"></span></div>
+        <!-- slot: put your own content inside .mph__screen -->
+        <div class="mph__screen" tabindex="0" role="region" aria-label="Preview of the Pulse habits app">
+          <div class="app">
+            <p class="app__hello">Good morning, Maya</p>
+            <h2>You are on a 12-day streak.</h2>
+            <div class="app__ring" aria-hidden="true"><b>78%</b></div>
+            <p class="app__caption">Today's goals are 78% complete.</p>
+            <ul class="app__list">
+              <li style="--c:var(--magenta)"><b>Morning run</b><span>5.2 km · done</span></li>
+              <li style="--c:var(--yellow)"><b>Read 20 pages</b><span>14 of 20 pages</span></li>
+              <li style="--c:var(--cyan)"><b>Drink water</b><span>6 of 8 glasses</span></li>
+              <li style="--c:var(--mint)"><b>Stretch</b><span>10 minutes · done</span></li>
+              <li style="--c:var(--orange)"><b>Plan tomorrow</b><span>Not started yet</span></li>
+              <li style="--c:var(--blue)"><b>Sleep by 11 pm</b><span>Reminder set for 10:30 pm</span></li>
+            </ul>
+          </div>
+        </div>
+        <span class="mph__home" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <!-- ============ component: notch ============ -->
+    <div class="mph mph--tilt" data-cutout="notch">
+      <div class="mph__bezel">
+        <span class="mph__cutout" aria-hidden="true"></span>
+        <div class="mph__status" aria-hidden="true"><span>9:41</span><span class="mph__battery"></span></div>
+        <div class="mph__screen" tabindex="0" role="region" aria-label="Preview of the Pulse weekly summary">
+          <div class="app app--week">
+            <p class="app__hello">Weekly summary</p>
+            <h2>Your best week since March.</h2>
+            <div class="app__bars" aria-hidden="true"><i style="--h:46%"></i><i style="--h:62%"></i><i style="--h:38%"></i><i style="--h:80%"></i><i style="--h:71%"></i><i style="--h:94%"></i><i style="--h:58%"></i></div>
+            <p class="app__caption">Saturday was the strongest day, with 94% of goals complete.</p>
+            <ul class="app__list">
+              <li style="--c:var(--violet)"><b>31 goals completed</b><span>4 more than last week</span></li>
+              <li style="--c:var(--mint)"><b>6 active days</b><span>One rest day on Wednesday</span></li>
+              <li style="--c:var(--magenta)"><b>Longest run: 8.4 km</b><span>A new personal record</span></li>
+              <li style="--c:var(--yellow)"><b>92 pages read</b><span>Two chapters ahead of plan</span></li>
+            </ul>
+          </div>
+        </div>
+        <span class="mph__home" aria-hidden="true"></span>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+</body>
+</html>

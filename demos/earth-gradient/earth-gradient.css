@@ -1,0 +1,132 @@
+/* 1. Demo page (not part of the component) */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { font-family: "Mona Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif; }
+
+/* 2. Background (the product). Colors, timing and grain are overwritten by earth-gradient.js. */
+.earth {
+  --earth-sage: #a9b592;
+  --earth-sand: #ddd2b4;
+  --earth-moss: #7f9070;
+  --earth-cream: #efe7cf;
+  --earth-rust: #b5532a;
+  --earth-ink: #1d231c;
+  --earth-drift: 26s;
+  --earth-grain-size: 128px;
+  --earth-grain-opacity: .22;
+  --earth-grain-cycle: .5s;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.earth__bg {
+  position: absolute; inset: 0; z-index: -1;
+  overflow: hidden;
+  container-type: size;
+  background: linear-gradient(155deg, var(--earth-sage) 0%, var(--earth-sand) 72%);
+}
+.earth__blob {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--blob) 0%, transparent 100%);
+  will-change: transform;
+  animation: var(--earth-drift) ease-in-out infinite alternate;
+}
+.earth__blob--a {
+  --blob: var(--earth-moss);
+  width: 85vmax; height: 85vmax; width: 85cqmax; height: 85cqmax;
+  left: -30%; top: -45%;
+  animation-name: earth-a;
+}
+.earth__blob--b {
+  --blob: var(--earth-cream);
+  width: 75vmax; height: 75vmax; width: 75cqmax; height: 75cqmax;
+  right: -22%; bottom: -50%;
+  animation-name: earth-b;
+  animation-duration: calc(var(--earth-drift) * 1.3);
+}
+.earth__blob--c {
+  --blob: var(--earth-rust);
+  width: 46vmax; height: 46vmax; width: 46cqmax; height: 46cqmax;
+  right: 2%; top: -22%;
+  opacity: .42;
+  animation-name: earth-c;
+  animation-duration: calc(var(--earth-drift) * .8);
+}
+@keyframes earth-a { to { transform: translate(22%, 16%) scale(1.15); } }
+@keyframes earth-b { to { transform: translate(-26%, -14%) scale(.9); } }
+@keyframes earth-c { to { transform: translate(-34%, 30%) scale(1.25); } }
+
+/* Grain: a noise tile painted once on a canvas by the script, then stepped
+   through six offsets so it reads as film grain instead of a fixed texture. */
+.earth__grain {
+  position: absolute; inset: -64px;
+  background-image: var(--earth-grain-image, none);
+  background-size: var(--earth-grain-size) var(--earth-grain-size);
+  mix-blend-mode: overlay;
+  opacity: var(--earth-grain-opacity);
+  animation: earth-grain var(--earth-grain-cycle) steps(1) infinite;
+}
+@keyframes earth-grain {
+  0%     { transform: translate(0, 0); }
+  16.6%  { transform: translate(-37px, 23px); }
+  33.3%  { transform: translate(19px, -41px); }
+  50%    { transform: translate(-53px, -11px); }
+  66.6%  { transform: translate(29px, 47px); }
+  83.3%  { transform: translate(-13px, -59px); }
+}
+
+.earth[data-paused] .earth__blob,
+.earth[data-paused] .earth__grain { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .earth__blob, .earth__grain { animation: none; }
+}
+
+/* 3. Sample content (replace with your own) */
+.earth {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(24px, 6vw, 96px);
+  color: var(--earth-ink);
+  text-align: center;
+}
+.earth__content { max-width: 46rem; }
+.earth__eyebrow {
+  display: inline-block;
+  margin: 0 0 1.5rem;
+  padding: .5rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.earth h1 {
+  margin: 0;
+  font-size: clamp(2.375rem, 7vw, 5.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.earth__lead {
+  margin: 1.5rem auto 0;
+  max-width: 30rem;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.5;
+}
+.earth__actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .75rem 1.5rem; margin-top: 2.25rem; }
+.earth__btn, .earth__link { color: inherit; font-weight: 600; font-size: 1rem; }
+.earth__btn {
+  display: inline-flex; align-items: center;
+  min-height: 48px; padding: 0 1.6rem;
+  border-radius: 999px;
+  background: var(--earth-ink); color: var(--earth-cream);
+  text-decoration: none;
+}
+.earth__link { text-underline-offset: .3em; padding: .75rem 0; }
+.earth__btn:focus-visible, .earth__link:focus-visible { outline: 2px solid var(--earth-ink); outline-offset: 3px; }

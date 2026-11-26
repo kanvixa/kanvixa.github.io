@@ -1,0 +1,109 @@
+{
+  "slug": "hub-storeroom-stock",
+  "title": "Storeroom and PPE Stock",
+  "kind": "system-screen",
+  "category": "Business systems",
+  "description": "A multi-branch storeroom screen for protective equipment, uniforms, tools and disposables, with one item register and a separate balance and minimum stock per branch. Items below the minimum rise to the top with the quantity to reorder, and inbound and outbound entries record who received each item.",
+  "tags": [
+    "inventory",
+    "storeroom",
+    "ppe",
+    "stock-levels",
+    "restock-alert",
+    "multi-branch",
+    "operations",
+    "hub-module",
+    "bilingual",
+    "vanilla-js",
+    "no-build"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "One working tab (stock, branch bar, sample inbound and outbound) in about 310 lines; the other tabs are placeholders."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/business-hub/demo/modulos_publicos/",
+    "files": [
+      "estoque_epi.js"
+    ],
+    "demo": "demos/hub-storeroom-stock/index.html",
+    "route": "#/estoque_epi",
+    "note": "One self-registering module of the Relay Hub shell. Sample data only, no network requests, no third-party library. Screen texts ship in English and Portuguese."
+  },
+  "files": [
+    {
+      "path": "src/{{brand}}/hub-storeroom-stock/Screen.<ext>",
+      "from": "business-hub/demo/modulos_publicos/estoque_epi.js",
+      "role": "the screen: markup built in montar(el, api), state and event handlers; extension follows the detected stack"
+    },
+    {
+      "path": "src/{{brand}}/hub-storeroom-stock/sample-data.<ext>",
+      "from": "business-hub/demo/modulos_publicos/estoque_epi.js",
+      "role": "the sample data constants at the top of the module, to be replaced by the customer API"
+    },
+    {
+      "path": "src/{{brand}}/hub-storeroom-stock/screen.css",
+      "from": "business-hub/demo/modulos_publicos/estoque_epi.js",
+      "role": "the CSS string the module injects (shell tokens --ph-*), moved to a stylesheet"
+    }
+  ],
+  "dependencies": [],
+  "requires": "business-hub",
+  "props": [
+    {
+      "name": "UNIDADES",
+      "where": "estoque_epi.js",
+      "type": "array",
+      "note": "Branches: id, code and name."
+    },
+    {
+      "name": "CAT",
+      "where": "estoque_epi.js",
+      "type": "object",
+      "note": "Item categories (PPE, uniform, equipment, tool, disposable)."
+    },
+    {
+      "name": "ITENS",
+      "where": "estoque_epi.js",
+      "type": "array",
+      "note": "Sample items with balance and minimum per branch. Replace with your stock API."
+    },
+    {
+      "name": "FUNC",
+      "where": "estoque_epi.js",
+      "type": "array",
+      "note": "Sample employees who receive items on outbound entries."
+    },
+    {
+      "name": "SIT / ORD",
+      "where": "estoque_epi.js",
+      "type": "objects",
+      "note": "Stock situations and sort options."
+    },
+    {
+      "name": "Hub.registrar({ id, nome, resumo, manual, tour, montar })",
+      "where": "estoque_epi.js",
+      "type": "module definition",
+      "note": "id is \"estoque_epi\" and must match the file name and the route #/estoque_epi. manual feeds the About page of the shell, tour the guided tour."
+    },
+    {
+      "name": "P(pt, en)",
+      "where": "estoque_epi.js",
+      "type": "function",
+      "note": "Every visible string is a { pt, en } pair resolved by the shell language switch. Drop one side for a single-language product."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "No reduced-motion handling in this module; motion, if any, comes from the shell kit.",
+    "other": [
+      "The stock table sits in a labelled role=region; filter chips carry aria-pressed.",
+      "Tabs, buttons, dialogs, toasts, tables and form fields come from the hub shell kit (ui.*), so their keyboard and focus behavior is the shell's, not this file's."
+    ],
+    "gaps": [
+      "The module has no reduced-motion rule of its own.",
+      "Areas other than the main screen open the shell placeholder card; they are not implemented.",
+      "The author syntax-checked the module with node --check; it was not run in a browser by the author. Behavior described here is read from the code."
+    ]
+  }
+}

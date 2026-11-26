@@ -1,0 +1,115 @@
+{
+  "slug": "faq-accordion-search",
+  "title": "FAQ Accordion with Search",
+  "kind": "section",
+  "category": "FAQ",
+  "description": "An FAQ built on native details elements, with a search field that filters the questions and highlights the typed term in questions and answers. It can keep one answer open at a time, and each answer has its own anchor that opens it from the URL.",
+  "tags": [
+    "faq",
+    "accordion",
+    "details",
+    "search",
+    "filter",
+    "highlight",
+    "anchor-links",
+    "help-center",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "A full page section: native accordion, live filter with text-node highlighting, single-open rule, status line and hash links."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/faq-accordion-search/",
+    "files": [
+      "index.html",
+      "faq-accordion-search.css",
+      "faq-accordion-search.js"
+    ],
+    "note": "The accordion works without the script; the script adds search, highlight, the single-open rule and hash opening. INITIAL_QUERY pre-fills the search for the thumbnail. No external requests."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/faq-accordion-search.tsx",
+      "from": "index.html + faq-accordion-search.js",
+      "role": "section markup, search and accordion; the questions as a data prop (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/faq-accordion-search.css",
+      "from": "faq-accordion-search.css",
+      "role": "search, accordion, badge and `mark` rules with the `--faq-*` variables; fold into Tailwind classes when the project uses Tailwind"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "Questions",
+      "where": "index.html, details.faq-item",
+      "type": "HTML",
+      "default": "8 items",
+      "note": "Each needs a unique id (the anchor), .faq-q, at least one .faq-a p and a .faq-link pointing at its own id."
+    },
+    {
+      "name": "SINGLE_OPEN",
+      "where": "faq-accordion-search.js",
+      "type": "boolean",
+      "default": "true",
+      "note": "Suspended while a search is active, because every match is opened."
+    },
+    {
+      "name": "MIN_CHARS",
+      "where": "faq-accordion-search.js",
+      "type": "integer",
+      "default": "2"
+    },
+    {
+      "name": "INITIAL_QUERY",
+      "where": "faq-accordion-search.js",
+      "type": "string",
+      "default": "'invoice'",
+      "note": "Demo only, for the thumbnail. Use '' in a product. Ignored when the URL has a hash."
+    },
+    {
+      "name": "Texts",
+      "where": "index.html and faq-accordion-search.js",
+      "type": "text",
+      "default": "placeholder 'Search, for example: invoice'; status 'N of M questions match “term”.'; empty message in .faq-empty"
+    },
+    {
+      "name": "Colors",
+      "where": "faq-accordion-search.css, :root",
+      "type": "CSS custom properties",
+      "default": "--faq-bg #f7f5ff, --faq-card #fff, --faq-ink #0a0a12, --faq-muted #55516e, --faq-line #dcd8ee, --faq-accent #7c3aed, --faq-mark #ffd60a"
+    },
+    {
+      "name": "Layout",
+      "where": "faq-accordion-search.css, :root",
+      "type": "CSS lengths",
+      "default": "--faq-max 820px, --faq-radius 20px, --faq-row 64px"
+    },
+    {
+      "name": "Badge colors",
+      "where": "faq-accordion-search.css, .faq-item:nth-child(6n+k)",
+      "type": "CSS custom property --badge",
+      "default": "yellow, cyan, magenta, mint, orange, #a78bfa"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the only transition, the rotation of the plus / minus icon, is removed.",
+    "other": [
+      "Native details and summary: keyboard operation and expanded state come from the browser, and the accordion works without JavaScript.",
+      "The search field has a label (visually hidden), sits in a role=search container, and Esc or the Clear button empties it; Clear returns focus to the field without scrolling.",
+      "A role=status line reports how many questions match, and an empty result shows a message.",
+      "Matches are wrapped in mark elements inside the original text; the original HTML is restored before each new search.",
+      "Each answer has an anchor link; loading or changing the URL hash opens that answer, clearing the search first if it hid the target.",
+      "Question rows are at least 64 px tall and links 44 px."
+    ],
+    "gaps": [
+      "While a search is active every matching answer is open, so the one-at-a-time rule is suspended.",
+      "The search matches the phrase as typed: no stemming, no accent folding, no multi-word AND.",
+      "The status line updates on every keystroke.",
+      "Not run in a browser by the author: the code was checked for syntax and its selectors were read against the markup, nothing more."
+    ]
+  }
+}

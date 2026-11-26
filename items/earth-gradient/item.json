@@ -1,0 +1,119 @@
+{
+  "slug": "earth-gradient",
+  "title": "Earth Gradient",
+  "kind": "background",
+  "category": "Backgrounds / gradients",
+  "description": "A warm sage-to-sand gradient with three color fields that drift slowly and a fine film grain on top. The color is pure CSS; a short script paints the grain tile once on a 2D canvas.",
+  "tags": [
+    "background",
+    "gradient",
+    "grain",
+    "noise",
+    "css-animation",
+    "canvas-2d",
+    "earth-tones",
+    "hero",
+    "no-dependencies",
+    "no-build"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "CSS gradients and keyframes plus about 50 lines of script that run once."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/earth-gradient/",
+    "files": [
+      "index.html",
+      "earth-gradient.js",
+      "earth-gradient.css"
+    ],
+    "note": "Self-contained: no images, no fonts, no network requests. Syntax-checked with node --check and read through; not yet run in a browser by the author, so every mode below still needs to be seen once."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/earth-gradient/EarthGradient.<ext>",
+      "from": "index.html",
+      "role": "markup: root, three color fields, grain layer, a `children` slot instead of the sample content; extension follows the detected stack"
+    },
+    {
+      "path": "components/{{brand}}/earth-gradient/earth-gradient.js",
+      "from": "earth-gradient.js",
+      "role": "options, grain tile, pause when hidden"
+    },
+    {
+      "path": "components/{{brand}}/earth-gradient/earth-gradient.css",
+      "from": "earth-gradient.css",
+      "role": "gradient, color fields, grain animation, reduced motion, sample content"
+    }
+  ],
+  "dependencies": [],
+  "media": [],
+  "props": [
+    {
+      "name": "COLORS",
+      "where": "earth-gradient.js",
+      "type": "{ sage, sand, moss, cream, rust, ink } hex",
+      "default": "#a9b592 / #ddd2b4 / #7f9070 / #efe7cf / #b5532a / #1d231c",
+      "note": "Written to --earth-<name> on the root. sage and sand are the base gradient; moss, cream and rust are the three drifting fields; ink is the text."
+    },
+    {
+      "name": "DRIFT_SECONDS",
+      "where": "earth-gradient.js",
+      "type": "number (s)",
+      "default": "26",
+      "note": "One sweep; fields alternate back and forth. Fields b and c use 1.3 and 0.8 times this (CSS)."
+    },
+    {
+      "name": "GRAIN_SIZE",
+      "where": "earth-gradient.js",
+      "type": "number (px)",
+      "default": "128",
+      "note": "Side of the repeating tile. Painted at up to 2x for dense screens."
+    },
+    {
+      "name": "GRAIN_OPACITY",
+      "where": "earth-gradient.js",
+      "type": "number 0 to 1",
+      "default": "0.22",
+      "note": "0 skips painting the tile."
+    },
+    {
+      "name": "GRAIN_FPS",
+      "where": "earth-gradient.js",
+      "type": "number",
+      "default": "12",
+      "note": "The grain jumps through six fixed offsets; 0 keeps it still."
+    },
+    {
+      "name": "Field layout",
+      "where": "earth-gradient.css, .earth__blob--a/b/c and @keyframes earth-a/b/c",
+      "type": "CSS",
+      "default": "moss top left, cream bottom right, rust top right at 0.42 opacity"
+    },
+    {
+      "name": "Sample content",
+      "where": "index.html, .earth__content",
+      "type": "HTML",
+      "default": "eyebrow, h1, paragraph, two links",
+      "note": "Placeholder copy; replace."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the CSS sets animation: none on the three color fields and on the grain layer. Gradient, fields and grain stay visible as a still image.",
+    "pausing": "While document.hidden is true or the root is outside the viewport (IntersectionObserver), the root gets data-paused and all four animations are set to animation-play-state: paused.",
+    "other": [
+      "The whole background wrapper is aria-hidden.",
+      "If a 2D canvas context is not available the grain is skipped and the gradient still shows.",
+      "Sample text is ink on sage/sand; sample links have a visible focus ring and the button is 48 px tall.",
+      "JavaScript runs once at load; there is no requestAnimationFrame loop."
+    ],
+    "gaps": [
+      "With JavaScript off the gradient and fields still animate, but there is no grain and no pausing off screen.",
+      "Field sizes need container query units (cqmax); older browsers fall back to vmax, which follows the viewport instead of the block.",
+      "The grain tile is random on every load (not seeded).",
+      "The source has no teardown; a single-page-app install must add one.",
+      "Syntax-checked with node --check and read through; not yet run in a browser by the author, so every mode below still needs to be seen once."
+    ]
+  }
+}

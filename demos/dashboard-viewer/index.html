@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Viewer</title>
+  <link rel="stylesheet" href="dashboard-viewer.css">
+</head>
+<body>
+
+<div class="dv-page">
+  <header class="dv-head">
+    <div class="dv-heading">
+      <p class="dv-eyebrow" id="dvSub"></p>
+      <h1 id="dvTitle"></h1>
+    </div>
+    <div class="dv-controls">
+      <div class="dv-seg" role="group" aria-label="Dashboard" id="dvDash"></div>
+      <div class="dv-seg" role="group" aria-label="Period" id="dvPeriod"></div>
+      <div class="dv-actions">
+        <button class="dv-btn" type="button" id="dvPdf">Export PDF</button>
+        <button class="dv-btn" type="button" id="dvCsv">Export CSV</button>
+      </div>
+    </div>
+  </header>
+
+  <p class="dv-notice" id="dvNotice" role="status"></p>
+
+  <!-- Every block below is written by dashboard-viewer.js from the DASHBOARD configuration. -->
+  <main class="dv-grid" id="dvGrid" aria-label="Dashboard blocks"></main>
+
+  <p class="dv-sr" id="dvLive" aria-live="polite"></p>
+</div>
+
+<script src="dashboard-viewer.js"></script>
+</body>
+</html>

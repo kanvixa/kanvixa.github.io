@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glass Profile Card</title>
+<style>
+:root{--bg:#0a0a12;--text:#ffffff;--muted:#e3e0f5}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.5 "Mona Sans",ui-sans-serif,system-ui,"Segoe UI",sans-serif;overflow-x:hidden}
+.stage{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:32px 16px}
+.intro{text-align:center;max-width:54ch;padding:16px 24px;border-radius:22px;background:rgba(10,10,18,.58);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.intro h1{margin:0 0 6px;font-size:clamp(24px,4vw,34px);letter-spacing:-.02em}
+.intro p{margin:0;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;width:min(100%,1040px)}
+
+/* ---------- Moving color blobs (the backdrop the glass needs) ---------- */
+.blobs{
+  --blob-blur:70px;
+  --blob-speed:16s;
+  position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--bg);
+}
+.blobs i{position:absolute;width:46vmax;aspect-ratio:1;border-radius:50%;filter:blur(var(--blob-blur));opacity:.9;
+  animation:blob-drift var(--blob-speed) ease-in-out infinite alternate;will-change:transform}
+.blobs i:nth-child(1){left:-8%;top:-12%;background:#7c3aed;--bx:22vw;--by:16vh;--bs:1.25}
+.blobs i:nth-child(2){right:-10%;top:4%;background:#ff2d87;--bx:-20vw;--by:22vh;--bs:.8;animation-duration:calc(var(--blob-speed) * 1.3)}
+.blobs i:nth-child(3){left:18%;bottom:-22%;background:#22d3ee;--bx:18vw;--by:-20vh;--bs:1.15;animation-duration:calc(var(--blob-speed) * .85)}
+.blobs i:nth-child(4){right:6%;bottom:-18%;width:34vmax;background:#ff7a1a;--bx:-24vw;--by:-14vh;--bs:1.3;animation-duration:calc(var(--blob-speed) * 1.1)}
+@keyframes blob-drift{to{transform:translate3d(var(--bx),var(--by),0) scale(var(--bs))}}
+
+/* ---------- Glass profile card ---------- */
+.glass{
+  --glass-tint:10 10 18;     /* r g b of the glass */
+  --glass-alpha:.55;         /* keep at .5 or more so white text stays readable over bright blobs */
+  --glass-blur:22px;
+  --glass-radius:28px;
+  --glass-accent:#ffd60a;
+  --gx:50%;--gy:0%;          /* highlight position, written by the script */
+  position:relative;overflow:hidden;width:min(100%,310px);padding:26px 24px 24px;border-radius:var(--glass-radius);
+  background:rgb(var(--glass-tint) / var(--glass-alpha));
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(170%);backdrop-filter:blur(var(--glass-blur)) saturate(170%);
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.35);
+  text-align:center;
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass{--glass-alpha:.86}
+}
+.glass::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(circle 240px at var(--gx) var(--gy),rgba(255,255,255,.22),transparent 100%)}
+.glass:hover::before,.glass:focus-within::before{opacity:1}
+.glass > *{position:relative}
+.glass__avatar{display:grid;place-items:center;width:84px;height:84px;margin:0 auto 14px;border-radius:50%;
+  background:linear-gradient(135deg,var(--glass-accent),#ff2d87);color:#0a0a12;font-size:30px;font-weight:800;letter-spacing:-.02em;
+  box-shadow:0 0 0 4px rgba(255,255,255,.3),0 14px 30px -10px var(--glass-accent)}
+.glass__name{margin:0;font-size:22px;letter-spacing:-.02em}
+.glass__role{margin:2px 0 12px;color:var(--glass-accent);font-weight:600;font-size:15px}
+.glass__bio{margin:0 0 18px;color:var(--muted);font-size:15px}
+.glass__stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 20px;padding:12px 0;
+  border-top:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2)}
+.glass__stats div{display:flex;flex-direction:column-reverse}
+.glass__stats dt{color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.glass__stats dd{margin:0;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.glass__actions{display:flex;gap:10px}
+.glass__btn{flex:1;min-height:46px;padding:0 14px;border:2px solid #fff;border-radius:14px;background:transparent;color:#fff;
+  font:inherit;font-weight:700;font-size:15px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s,color .2s}
+.glass__btn:hover{background:rgba(255,255,255,.16)}
+.glass__btn--primary{background:#fff;color:#0a0a12}
+.glass__btn--primary:hover{background:#ecebf5}
+.glass__btn--primary[aria-pressed="true"]{background:var(--glass-accent);border-color:var(--glass-accent);color:#0a0a12}
+.glass__btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+@media (prefers-reduced-motion:reduce){
+  .blobs i{animation:none}
+  .glass::before,.glass__btn{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<main class="stage">
+  <header class="intro">
+    <h1>Glass profile card</h1>
+    <p>Frosted glass over slow, colorful blobs. A soft highlight follows the pointer, and Follow keeps its own count.</p>
+  </header>
+  <div class="row">
+    <article class="glass" data-glass style="--glass-tint:46 16 101;--glass-accent:#22d3ee" aria-labelledby="glass-name-1">
+      <div class="glass__avatar" aria-hidden="true">MO</div>
+      <h2 class="glass__name" id="glass-name-1">Mara Okafor</h2>
+      <p class="glass__role">Product designer</p>
+      <p class="glass__bio">Designs calm dashboards for busy teams. Collects riso prints.</p>
+      <dl class="glass__stats">
+        <div><dt>Projects</dt><dd>48</dd></div>
+        <div><dt>Followers</dt><dd data-glass-followers data-count="12480">12,480</dd></div>
+        <div><dt>Rating</dt><dd>4.9</dd></div>
+      </dl>
+      <div class="glass__actions">
+        <button class="glass__btn glass__btn--primary" type="button" data-glass-follow aria-pressed="false">Follow</button>
+        <button class="glass__btn" type="button">Message</button>
+      </div>
+    </article>
+    <article class="glass" data-glass aria-labelledby="glass-name-2">
+      <div class="glass__avatar" aria-hidden="true">IV</div>
+      <h2 class="glass__name" id="glass-name-2">Idris Vale</h2>
+      <p class="glass__role">Motion engineer</p>
+      <p class="glass__bio">Makes interfaces feel alive at sixty frames a second.</p>
+      <dl class="glass__stats">
+        <div><dt>Projects</dt><dd>112</dd></div>
+        <div><dt>Followers</dt><dd data-glass-followers data-count="30215">30,215</dd></div>
+        <div><dt>Rating</dt><dd>4.8</dd></div>
+      </dl>
+      <div class="glass__actions">
+        <button class="glass__btn glass__btn--primary" type="button" data-glass-follow aria-pressed="true">Following</button>
+        <button class="glass__btn" type="button">Message</button>
+      </div>
+    </article>
+    <article class="glass" data-glass style="--glass-tint:6 56 72;--glass-accent:#2dd4a7" aria-labelledby="glass-name-3">
+      <div class="glass__avatar" aria-hidden="true">LS</div>
+      <h2 class="glass__name" id="glass-name-3">Lena Sorvik</h2>
+      <p class="glass__role">Brand illustrator</p>
+      <p class="glass__bio">Draws bold characters for apps, packaging and murals.</p>
+      <dl class="glass__stats">
+        <div><dt>Projects</dt><dd>76</dd></div>
+        <div><dt>Followers</dt><dd data-glass-followers data-count="8932">8,932</dd></div>
+        <div><dt>Rating</dt><dd>5.0</dd></div>
+      </dl>
+      <div class="glass__actions">
+        <button class="glass__btn glass__btn--primary" type="button" data-glass-follow aria-pressed="false">Follow</button>
+        <button class="glass__btn" type="button">Message</button>
+      </div>
+    </article>
+  </div>
+</main>
+<script src="card-glass-profile.js"></script>
+</body>
+</html>

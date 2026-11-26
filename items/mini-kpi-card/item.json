@@ -1,0 +1,109 @@
+{
+  "slug": "mini-kpi-card",
+  "title": "Mini KPI Card",
+  "kind": "component",
+  "category": "Data display / dashboards",
+  "description": "A compact metric card with the current value, the percentage change and an SVG sparkline, all computed from one data series. The demo shows three cards side by side: a rising good metric, a falling good metric and a rising bad one.",
+  "tags": [
+    "kpi",
+    "metric",
+    "sparkline",
+    "svg",
+    "dashboard",
+    "card",
+    "stat",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "One small card with a pure geometry helper and no interaction."
+  },
+  "free": true,
+  "source": {
+    "folder": "demos/mini-kpi-card/",
+    "files": [
+      "index.html",
+      "mini-kpi-card.js"
+    ],
+    "note": "Styles live in the <style> block of index.html. No external requests."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/mini-kpi-card.tsx",
+      "from": "mini-kpi-card.js",
+      "role": "sparkline helper and card markup, with label, series, format, caption and lowerIsBetter as props (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/mini-kpi-card.css",
+      "from": "index.html",
+      "role": "card, pill and sparkline rules plus color variables; fold into Tailwind classes when the project uses Tailwind (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "CARDS",
+      "where": "mini-kpi-card.js",
+      "type": "{ label, caption, format, series, lowerIsBetter? }[]",
+      "default": "3 demo cards with 12 points each",
+      "note": "Value = last point of series. Change = (last - first) / |first|."
+    },
+    {
+      "name": "SPARK_WIDTH / SPARK_HEIGHT",
+      "where": "mini-kpi-card.js",
+      "type": "number (viewBox units)",
+      "default": "240 / 56",
+      "note": "The SVG is width: 100%, so these set the aspect ratio, not the pixel size."
+    },
+    {
+      "name": "SPARK_PADDING",
+      "where": "mini-kpi-card.js",
+      "type": "number (viewBox units)",
+      "default": "4"
+    },
+    {
+      "name": "STROKE_WIDTH",
+      "where": "mini-kpi-card.js",
+      "type": "number",
+      "default": "2"
+    },
+    {
+      "name": "SHOW_AREA",
+      "where": "mini-kpi-card.js",
+      "type": "boolean",
+      "default": "true"
+    },
+    {
+      "name": "SHOW_LAST_DOT",
+      "where": "mini-kpi-card.js",
+      "type": "boolean",
+      "default": "true"
+    },
+    {
+      "name": "LOCALE",
+      "where": "mini-kpi-card.js",
+      "type": "BCP 47 string",
+      "default": "'en-US'"
+    },
+    {
+      "name": "Colors",
+      "where": "index.html, :root",
+      "type": "CSS custom properties",
+      "default": "--bg #0b0c0a, --card #151713, --line #262a22, --text #f1f3ec, --muted #9aa090, --accent #c8f060, --bad #ff8a6b"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the line-draw and fade animations are removed in CSS and the sparkline is shown complete.",
+    "other": [
+      "Each card is an <article> labelled by its heading through aria-labelledby.",
+      "The sparkline SVG has role=img and a generated aria-label with the point count and the first, last, lowest and highest values.",
+      "The arrow and percentage pill is aria-hidden; a visually hidden text says Up, Down or No change with the percentage.",
+      "Direction is carried by the arrow glyph as well as by color."
+    ],
+    "gaps": [
+      "The card is static: nothing is focusable and there is no tooltip or per-point readout.",
+      "Individual data points are not exposed to assistive technology, only the summary.",
+      "Color contrast was chosen by eye for the dark palette and not measured with a tool."
+    ]
+  }
+}

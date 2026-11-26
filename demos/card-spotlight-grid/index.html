@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spotlight Card Grid</title>
+<style>
+:root{--bg:#0a0a12;--text:#f4f2ff;--muted:#a9a6c4}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.5 "Mona Sans",ui-sans-serif,system-ui,"Segoe UI",sans-serif;overflow-x:hidden}
+.stage{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:32px 16px}
+.intro{text-align:center;max-width:50ch}
+.intro h1{margin:0 0 6px;font-size:clamp(24px,4vw,34px);letter-spacing:-.02em}
+.intro p{margin:0;color:var(--muted)}
+
+/* ---------- Spotlight card grid ---------- */
+/* Registered so the light fades in and out. Without @property it switches at once. */
+@property --lit{syntax:'<number>';inherits:true;initial-value:0}
+
+.spot-grid{
+  --spot-size:340px;        /* radius of the light on the borders */
+  --spot-fill:.2;           /* strength of the glow inside a card, 0 to 1 */
+  --spot-line:rgba(255,255,255,.1);  /* border color away from the light */
+  --spot-card:#12121e;
+  --spot-radius:20px;
+  --lit:0;                  /* 0 = dark, 1 = lit; written by the script */
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;width:min(100%,980px);
+  transition:--lit .45s;
+}
+.spot{
+  --accent:124 58 237;      /* r g b of this card's light */
+  --x:-999px;--y:-999px;    /* light position relative to this card, written by the script */
+  position:relative;display:block;padding:1px;border-radius:var(--spot-radius);
+  color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;
+  background:
+    radial-gradient(circle var(--spot-size) at var(--x) var(--y),rgb(var(--accent) / var(--lit)),transparent 100%),
+    var(--spot-line);
+}
+.spot:nth-child(6n+2){--accent:255 45 135}
+.spot:nth-child(6n+3){--accent:255 122 26}
+.spot:nth-child(6n+4){--accent:255 214 10}
+.spot:nth-child(6n+5){--accent:34 211 238}
+.spot:nth-child(6n+6){--accent:45 212 167}
+.spot:focus-visible{outline:2px solid rgb(var(--accent));outline-offset:4px}
+.spot__body{position:relative;display:flex;flex-direction:column;gap:8px;height:100%;min-height:168px;padding:22px;overflow:hidden;
+  border-radius:calc(var(--spot-radius) - 1px);background:var(--spot-card)}
+.spot__body::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle calc(var(--spot-size) * .85) at calc(var(--x) - 1px) calc(var(--y) - 1px),rgb(var(--accent) / calc(var(--lit) * var(--spot-fill))),transparent 100%)}
+.spot__icon{display:grid;place-items:center;width:44px;height:44px;margin-bottom:6px;border-radius:13px;
+  background:rgb(var(--accent) / .16);color:rgb(var(--accent));font-size:22px;font-weight:800;line-height:1;
+  box-shadow:0 0 0 1px rgb(var(--accent) / .35) inset;transition:box-shadow .3s,background-color .3s}
+.spot:hover .spot__icon,.spot:focus-visible .spot__icon{background:rgb(var(--accent) / .28);box-shadow:0 0 0 1px rgb(var(--accent)) inset,0 0 26px rgb(var(--accent) / .55)}
+.spot__title{position:relative;font-size:18px;font-weight:700;letter-spacing:-.01em}
+.spot__text{position:relative;color:var(--muted);font-size:15px}
+
+@media (prefers-reduced-motion:reduce){.spot-grid,.spot__icon{transition:none}}
+</style>
+</head>
+<body>
+<main class="stage">
+  <header class="intro">
+    <h1>Spotlight card grid</h1>
+    <p>One light follows the pointer across the whole grid and catches the borders of every card it gets close to.</p>
+  </header>
+  <div class="spot-grid" data-spotlight>
+    <a class="spot" href="#sync"><span class="spot__body"><span class="spot__icon" aria-hidden="true">&#8644;</span><span class="spot__title">Realtime sync</span><span class="spot__text">Every change reaches the whole team in under a second.</span></span></a>
+    <a class="spot" href="#history"><span class="spot__body"><span class="spot__icon" aria-hidden="true">&#8634;</span><span class="spot__title">Version history</span><span class="spot__text">Step back to any moment and restore it with one click.</span></span></a>
+    <a class="spot" href="#roles"><span class="spot__body"><span class="spot__icon" aria-hidden="true">&#9670;</span><span class="spot__title">Role presets</span><span class="spot__text">Give each teammate the right access without a checklist.</span></span></a>
+    <a class="spot" href="#search"><span class="spot__body"><span class="spot__icon" aria-hidden="true">/</span><span class="spot__title">Instant search</span><span class="spot__text">Find a file, a person or a comment as fast as you type.</span></span></a>
+    <a class="spot" href="#alerts"><span class="spot__body"><span class="spot__icon" aria-hidden="true">&#9650;</span><span class="spot__title">Usage alerts</span><span class="spot__text">Hear about a spike before it shows up on the invoice.</span></span></a>
+    <a class="spot" href="#export"><span class="spot__body"><span class="spot__icon" aria-hidden="true">&#8599;</span><span class="spot__title">One-click export</span><span class="spot__text">Take your data with you as CSV, JSON or a clean PDF.</span></span></a>
+  </div>
+</main>
+<script src="card-spotlight-grid.js"></script>
+</body>
+</html>

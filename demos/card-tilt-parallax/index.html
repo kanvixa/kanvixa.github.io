@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tilt Parallax Card</title>
+<style>
+:root{--bg:#f7f5ff;--text:#14122b;--muted:#5b5878;--ink:#0a0a12}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:
+  radial-gradient(45% 40% at 8% 10%,rgba(255,122,26,.16),transparent 70%),
+  radial-gradient(45% 40% at 95% 90%,rgba(124,58,237,.16),transparent 70%),
+  var(--bg);
+  color:var(--text);font:16px/1.5 "Mona Sans",ui-sans-serif,system-ui,"Segoe UI",sans-serif;overflow-x:hidden}
+.stage{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:48px;padding:32px 16px}
+.intro{text-align:center;max-width:50ch}
+.intro h1{margin:0 0 6px;font-size:clamp(24px,4vw,34px);letter-spacing:-.02em}
+.intro p{margin:0;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:48px;width:min(100%,1040px)}
+
+/* ---------- Tilt parallax card ---------- */
+.tilt{
+  --tilt-max:13deg;          /* tilt at the card edge */
+  --tilt-radius:26px;
+  --tilt-shadow:rgba(124,58,237,.55);
+  --tx:0;--ty:0;             /* -1 to 1, written by the script */
+  position:relative;display:block;width:min(100%,280px);aspect-ratio:4/5;border-radius:var(--tilt-radius);
+  color:#fff;text-decoration:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent;
+  transform:perspective(900px) rotateX(calc(var(--ty) * var(--tilt-max) * -1)) rotateY(calc(var(--tx) * var(--tilt-max)));
+  box-shadow:calc(var(--tx) * -18px) calc(26px + var(--ty) * -14px) 50px -22px var(--tilt-shadow);
+}
+.tilt:focus-visible{outline:3px solid var(--ink);outline-offset:6px}
+/* Scenery is clipped to the card. Layers outside .tilt__clip may pop past the edge. */
+.tilt__clip{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+/* --depth is the travel in px at full tilt. Negative values move against the pointer (far away). */
+.tilt__layer{position:absolute;inset:-34px;
+  transform:translate3d(calc(var(--tx) * var(--depth,0) * 1px),calc(var(--ty) * var(--depth,0) * 1px),0)}
+.tilt__scrim{position:absolute;inset:auto 0 0 0;height:52%;background:linear-gradient(transparent,rgba(10,10,18,.82) 62%)}
+.tilt__text{inset:auto 0 0 0;display:flex;flex-direction:column;gap:2px;padding:0 22px 20px}
+.tilt__kicker{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#ebe8ff}
+.tilt__title{font-size:26px;line-height:1.15;letter-spacing:-.02em}
+.tilt__badge{inset:16px 16px auto auto;padding:6px 12px;border-radius:999px;background:#fff;color:var(--ink);
+  font-size:13px;font-weight:700;box-shadow:0 8px 18px -8px rgba(10,10,18,.6)}
+
+/* Scene 1: dunes at sunset */
+.scene-dunes .sky{background:linear-gradient(#7c3aed,#ff2d87 48%,#ff7a1a 78%,#ffd60a)}
+.scene-dunes .sun{inset:auto;left:50%;top:26%;width:46%;aspect-ratio:1;margin-left:-23%;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#fff7c2,#ffd60a 55%,#ff7a1a);box-shadow:0 0 70px 18px rgba(255,214,10,.55)}
+.scene-dunes .far{background:#c2185b;clip-path:polygon(0 62%,18% 54%,38% 63%,58% 50%,78% 60%,100% 52%,100% 100%,0 100%)}
+.scene-dunes .near{background:#4c1d95;clip-path:polygon(0 78%,22% 68%,46% 80%,70% 66%,100% 76%,100% 100%,0 100%)}
+
+/* Scene 2: reef */
+.scene-reef{--tilt-shadow:rgba(34,211,238,.6)}
+.scene-reef .sky{background:linear-gradient(#22d3ee,#3b82f6 55%,#1e1b6b)}
+.scene-reef .sun{background:
+  radial-gradient(circle at 24% 30%,rgba(255,255,255,.55) 0 9px,transparent 10px),
+  radial-gradient(circle at 70% 20%,rgba(255,255,255,.4) 0 14px,transparent 15px),
+  radial-gradient(circle at 82% 52%,rgba(255,255,255,.5) 0 6px,transparent 7px),
+  radial-gradient(circle at 34% 58%,rgba(255,255,255,.35) 0 11px,transparent 12px)}
+.scene-reef .far{inset:auto;left:14%;top:20%;width:60%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#b9fff0,#2dd4a7 60%,#0e9f85);box-shadow:0 0 60px rgba(45,212,167,.7)}
+.scene-reef .near{inset:auto;right:6%;top:40%;width:34%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff3a8,#ffd60a 60%,#ff7a1a);box-shadow:0 0 40px rgba(255,214,10,.6)}
+
+/* Scene 3: orbit */
+.scene-orbit{--tilt-shadow:rgba(255,45,135,.55)}
+.scene-orbit .sky{background:
+  radial-gradient(circle,#fff 0 1.2px,transparent 1.6px) 0 0/46px 46px,
+  radial-gradient(circle,rgba(255,255,255,.7) 0 1px,transparent 1.4px) 23px 17px/62px 62px,
+  linear-gradient(160deg,#1b0b4a,#0a0a12 60%,#3b0a45)}
+.scene-orbit .sun{inset:auto;left:20%;top:16%;width:60%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#ffb0d3,#ff2d87 50%,#7c3aed);box-shadow:0 0 70px rgba(255,45,135,.6)}
+.scene-orbit .far{inset:auto;left:2%;top:33%;width:96%;height:22%;border-radius:50%;border:5px solid #ffd60a;
+  border-top-color:transparent;transform:translate3d(calc(var(--tx) * var(--depth,0) * 1px),calc(var(--ty) * var(--depth,0) * 1px),0) rotate(-14deg)}
+.scene-orbit .near{inset:auto;right:12%;top:12%;width:15%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,#22d3ee);box-shadow:0 0 24px rgba(34,211,238,.8)}
+</style>
+</head>
+<body>
+<main class="stage">
+  <header class="intro">
+    <h1>Tilt parallax card</h1>
+    <p>Each card is a stack of layers. Tilt it with the pointer, a finger or keyboard focus and the layers slide at different depths.</p>
+  </header>
+  <div class="row">
+    <a class="tilt scene-reef" href="#reef" data-tilt>
+      <span class="tilt__clip" aria-hidden="true">
+        <span class="tilt__layer sky" style="--depth:-8"></span>
+        <span class="tilt__layer sun" style="--depth:8"></span>
+        <span class="tilt__layer far" style="--depth:16"></span>
+        <span class="tilt__layer near" style="--depth:30"></span>
+        <span class="tilt__scrim"></span>
+      </span>
+      <span class="tilt__layer tilt__badge" style="--depth:40">New</span>
+      <span class="tilt__layer tilt__text" style="--depth:22"><span class="tilt__kicker">Course &middot; 8 lessons</span><strong class="tilt__title">Color for interfaces</strong></span>
+    </a>
+    <a class="tilt scene-dunes" href="#dunes" data-tilt data-tilt-featured>
+      <span class="tilt__clip" aria-hidden="true">
+        <span class="tilt__layer sky" style="--depth:-8"></span>
+        <span class="tilt__layer sun" style="--depth:6"></span>
+        <span class="tilt__layer far" style="--depth:16"></span>
+        <span class="tilt__layer near" style="--depth:28"></span>
+        <span class="tilt__scrim"></span>
+      </span>
+      <span class="tilt__layer tilt__badge" style="--depth:40">Live</span>
+      <span class="tilt__layer tilt__text" style="--depth:22"><span class="tilt__kicker">Festival &middot; June 14</span><strong class="tilt__title">Dunes after dark</strong></span>
+    </a>
+    <a class="tilt scene-orbit" href="#orbit" data-tilt>
+      <span class="tilt__clip" aria-hidden="true">
+        <span class="tilt__layer sky" style="--depth:-10"></span>
+        <span class="tilt__layer sun" style="--depth:10"></span>
+        <span class="tilt__layer far" style="--depth:20"></span>
+        <span class="tilt__layer near" style="--depth:34"></span>
+        <span class="tilt__scrim"></span>
+      </span>
+      <span class="tilt__layer tilt__badge" style="--depth:40">Top rated</span>
+      <span class="tilt__layer tilt__text" style="--depth:22"><span class="tilt__kicker">Podcast &middot; 42 min</span><strong class="tilt__title">Signals from orbit</strong></span>
+    </a>
+  </div>
+</main>
+<script src="card-tilt-parallax.js"></script>
+</body>
+</html>

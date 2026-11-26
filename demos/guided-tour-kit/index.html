@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guided Tour Kit</title>
+  <link rel="stylesheet" href="guided-tour-kit.css">
+</head>
+<body>
+
+<!-- Example screen. The tour only needs the data-tour attributes. -->
+<div class="gt-app">
+  <header class="gt-top">
+    <span class="gt-logo" aria-hidden="true"></span>
+    <span class="gt-brand" id="brand"></span>
+    <button class="gt-btn" id="restartBtn" type="button">Restart tour</button>
+    <button class="gt-btn gt-btn-accent" id="helpBtn" type="button" data-tour="help" aria-expanded="false" aria-controls="help">Help</button>
+  </header>
+
+  <main class="gt-main" id="main">
+    <h1>Projects</h1>
+    <ul class="gt-metrics" id="metrics" data-tour="metrics"></ul>
+
+    <div class="gt-grid">
+      <section class="gt-panel" aria-labelledby="projTitle">
+        <div class="gt-panel-head">
+          <h2 id="projTitle">Active projects</h2>
+          <div class="gt-tools">
+            <label class="gt-sr" for="search">Search projects</label>
+            <input id="search" type="search" placeholder="Search projects" autocomplete="off" data-tour="search">
+            <label class="gt-sr" for="filter">Filter by status</label>
+            <select id="filter" data-tour="filter">
+              <option value="">All statuses</option>
+              <option>On track</option>
+              <option>At risk</option>
+              <option>Paused</option>
+            </select>
+          </div>
+        </div>
+        <ul class="gt-list" id="projects" tabindex="0" aria-labelledby="projTitle"></ul>
+        <p class="gt-sr" id="projCount" aria-live="polite"></p>
+      </section>
+
+      <section class="gt-panel" aria-labelledby="actTitle" data-tour="activity">
+        <div class="gt-panel-head"><h2 id="actTitle">Recent activity</h2></div>
+        <ol class="gt-list gt-activity" id="activity" tabindex="0" aria-labelledby="actTitle"></ol>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- Help panel: searchable list of the tour steps -->
+<aside class="gt-help" id="help" role="dialog" aria-labelledby="helpTitle" hidden>
+  <div class="gt-help-head">
+    <h2 id="helpTitle">Help</h2>
+    <button class="gt-btn gt-icon" id="helpClose" type="button" aria-label="Close help">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+    </button>
+  </div>
+  <p class="gt-help-lead">Search the guide, then choose a topic to start the tour from that step.</p>
+  <label class="gt-sr" for="helpSearch">Search help topics</label>
+  <input id="helpSearch" type="search" placeholder="Search help topics" autocomplete="off">
+  <ol class="gt-help-list" id="helpList"></ol>
+  <p class="gt-help-empty" id="helpEmpty" hidden>No help topics match your search.</p>
+</aside>
+
+<!-- Tour layer: click blocker, spotlight and balloon -->
+<div class="gt-layer" id="layer" hidden>
+  <div class="gt-spot" id="spot"></div>
+  <div class="gt-pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popTitle" aria-describedby="popBody">
+    <span class="gt-arrow" id="arrow" aria-hidden="true"></span>
+    <p class="gt-count" id="popCount"></p>
+    <h2 id="popTitle"></h2>
+    <p id="popBody"></p>
+    <div class="gt-pop-actions">
+      <button class="gt-btn gt-btn-quiet" id="skipBtn" type="button">Skip tour</button>
+      <button class="gt-btn" id="backBtn" type="button">Back</button>
+      <button class="gt-btn gt-btn-accent" id="nextBtn" type="button">Next</button>
+    </div>
+  </div>
+</div>
+<p class="gt-sr" id="live" aria-live="polite"></p>
+
+<script src="guided-tour-kit.js"></script>
+</body>
+</html>

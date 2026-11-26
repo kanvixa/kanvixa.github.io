@@ -1,0 +1,114 @@
+{
+  "slug": "barcode-128",
+  "title": "Code 128 Barcode Generator",
+  "kind": "component",
+  "category": "Utilities / generators",
+  "description": "A Code 128 (set B) barcode generator written from scratch that returns a standalone SVG with the correct check symbol and quiet zones. The demo redraws the barcode on every keystroke and reports the check symbol and module count.",
+  "tags": [
+    "barcode",
+    "code-128",
+    "svg",
+    "generator",
+    "checksum",
+    "labels",
+    "inventory",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "One pure encoder function, one SVG builder and a text field."
+  },
+  "free": true,
+  "source": {
+    "folder": "demos/barcode-128/",
+    "files": [
+      "index.html",
+      "barcode-128.js"
+    ],
+    "note": "Styles live in the <style> block of index.html. No external requests."
+  },
+  "files": [
+    {
+      "path": "lib/{{brand}}/code128.ts",
+      "from": "barcode-128.js",
+      "role": "PATTERNS, encodeCode128B, escapeXml, barcodeSvg and selfTest, exported, with no DOM access (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/barcode-128.tsx",
+      "from": "barcode-128.js",
+      "role": "field, output and message line (the block guarded by typeof document) (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/barcode-128.css",
+      "from": "index.html",
+      "role": "field, output and message rules plus color variables; fold into Tailwind classes when the project uses Tailwind (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "DEFAULT_VALUE",
+      "where": "barcode-128.js",
+      "type": "string",
+      "default": "'KVX-2048-A7'"
+    },
+    {
+      "name": "MODULE_WIDTH",
+      "where": "barcode-128.js; barcodeSvg option moduleWidth",
+      "type": "number (px)",
+      "default": "2"
+    },
+    {
+      "name": "BAR_HEIGHT",
+      "where": "barcode-128.js; barcodeSvg option barHeight",
+      "type": "number (px)",
+      "default": "88"
+    },
+    {
+      "name": "QUIET_ZONE",
+      "where": "barcode-128.js; barcodeSvg option quietZone",
+      "type": "number (modules)",
+      "default": "10",
+      "note": "Standard minimum is 10 modules per side."
+    },
+    {
+      "name": "SHOW_TEXT",
+      "where": "barcode-128.js; barcodeSvg option showText",
+      "type": "boolean",
+      "default": "true"
+    },
+    {
+      "name": "BAR_COLOR / BACKGROUND",
+      "where": "barcode-128.js; barcodeSvg options barColor, background",
+      "type": "CSS color",
+      "default": "'#1d231c' / '#fbf8ee'"
+    },
+    {
+      "name": "Field length",
+      "where": "index.html, #barcode-input maxlength",
+      "type": "number",
+      "default": "32"
+    },
+    {
+      "name": "Colors (page)",
+      "where": "index.html, :root",
+      "type": "CSS custom properties",
+      "default": "--sand #ddd2b4, --card #e7dec4, --sage #a9b592, --ink #1d231c, --rust #b5532a, --paper #fbf8ee"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "The item has no animation, so the preference changes nothing.",
+    "other": [
+      "The field has a visible <label> and aria-describedby pointing at the message line.",
+      "The message line is aria-live=polite and reports the check symbol, character count and module count, or the error text.",
+      "Unsupported characters set aria-invalid=true on the field and clear the barcode.",
+      "The SVG has role=img and the aria-label 'Code 128 barcode: <value>'; the value is also printed under the bars when SHOW_TEXT is true."
+    ],
+    "gaps": [
+      "The live message updates on every keystroke, which can be chatty in a screen reader.",
+      "When CSS scales the SVG down on a narrow screen the bars stop being whole pixels; scanning at that size was not tested.",
+      "Not tested with a hardware scanner. The encoder is covered by the built-in self-test only: two hand-calculated check symbols and structural checks of the table.",
+      "Only set B is implemented: printable ASCII 32 to 126, no control characters and no set C compaction of digit runs."
+    ]
+  }
+}

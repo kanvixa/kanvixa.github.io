@@ -1,0 +1,84 @@
+/* 1. Demo page (not part of the component) */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: "Mona Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif; background: #0a0a12; }
+
+/* 2. Tube (the product) */
+.tube {
+  --tube-bg: #0a0a12;
+  --tube-text: #ffffff;
+  --tube-accent: #ffd60a;
+  --tube-radius: min(44vw, 480px);                     /* radius of the ring; everything else scales from it */
+  --tube-panel-w: calc(var(--tube-radius) * 0.385);    /* fits 14 panels; widen when PANELS goes down */
+  --tube-panel-h: calc(var(--tube-panel-w) * 1.08);
+  --tube-perspective: calc(var(--tube-radius) * 2.9);
+  --tube-center-y: 52%;                                /* vertical position of the ring inside the hero */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+  background:
+    radial-gradient(60% 50% at 50% 58%, rgb(124 58 237 / .38), transparent 70%),
+    var(--tube-bg);
+  color: var(--tube-text);
+}
+.tube__scene { position: absolute; inset: 0; perspective: var(--tube-perspective); perspective-origin: 50% var(--tube-center-y); }
+.tube__stage { position: absolute; inset: 0; transform-style: preserve-3d; }
+.tube__ring {
+  position: absolute; left: 50%; top: var(--tube-center-y);
+  width: 0; height: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(-18deg) rotateY(12deg);           /* overwritten by the script every frame */
+  will-change: transform;
+}
+.tube__panel {
+  position: absolute;
+  left: calc(var(--tube-panel-w) / -2); top: calc(var(--tube-panel-h) / -2);
+  width: var(--tube-panel-w); height: var(--tube-panel-h);
+  border-radius: calc(var(--tube-panel-w) * .07);
+  display: block;
+  pointer-events: none;
+}
+/* The title sits on the plane z = 0, in the middle of the tube. */
+.tube__title {
+  position: absolute; left: 50%; top: var(--tube-center-y);
+  width: min(92vw, calc(var(--tube-radius) * 1.9));
+  transform: translate(-50%, calc(-50% - var(--tube-radius) * .2));
+  text-align: center;
+}
+.tube__title h1 {
+  margin: 0;
+  font-family: Impact, "Haettenschweiler", "Arial Narrow Bold", sans-serif;
+  font-size: clamp(2.5rem, calc(var(--tube-radius) * .22), 7rem);
+  font-weight: 400;
+  line-height: .92;
+  text-transform: uppercase;
+  letter-spacing: .005em;
+  text-wrap: balance;
+  text-shadow: 0 4px 30px rgb(10 10 18 / .85), 0 0 2px rgb(10 10 18 / .9);
+}
+.tube__eyebrow {
+  display: inline-block; margin: 0 0 .9rem; padding: .4rem .9rem;
+  border-radius: 999px; background: var(--tube-accent); color: #0a0a12;
+  font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+}
+
+/* 3. Sample content (replace with your own) */
+.tube__nav {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: clamp(18px, 3vw, 36px) clamp(20px, 5vw, 72px);
+}
+.tube a { color: inherit; text-decoration: none; font-weight: 700; }
+.tube a:focus-visible { outline: 2px solid var(--tube-accent); outline-offset: 3px; border-radius: 6px; }
+.tube__brand { font-size: 1.375rem; letter-spacing: -.03em; }
+.tube a.tube__cta { display: inline-flex; align-items: center; min-height: 46px; padding: 0 1.4rem; border-radius: 999px; background: #ff2d87; color: #ffffff; font-size: .9375rem; }
+.tube__hint {
+  position: absolute; left: 0; right: 0; bottom: clamp(14px, 3vh, 28px); z-index: 2;
+  margin: 0; text-align: center; font-size: .8125rem; font-weight: 600; letter-spacing: .04em; opacity: .8;
+  text-shadow: 0 1px 10px rgb(10 10 18 / .9);
+}
+.tube-next { padding: clamp(64px, 12vh, 140px) clamp(20px, 5vw, 72px); background: #f7f5ff; color: #0a0a12; }
+.tube-next h2 { margin: 0; font-size: clamp(2rem, 5vw, 4rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+.tube-next p { margin: 1.25rem 0 0; max-width: 34rem; font-size: 1.125rem; line-height: 1.55; }

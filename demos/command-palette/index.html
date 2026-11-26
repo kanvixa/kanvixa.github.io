@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Command Palette</title>
+<style>
+:root{--bg:#0b0c0a;--card:#151713;--line:#262a22;--text:#f1f3ec;--muted:#9aa090;--accent:#c8f060}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.5 "Mona Sans",ui-sans-serif,system-ui,"Segoe UI",sans-serif}
+.stage{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:32px 16px}
+.intro{text-align:center;max-width:46ch}
+.intro h1{margin:0 0 6px;font-size:clamp(22px,4vw,30px);letter-spacing:-.02em}
+.intro p{margin:0;color:var(--muted)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+kbd{display:inline-block;padding:1px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--muted);font:500 12px/1.5 ui-monospace,Consolas,Menlo,monospace;white-space:nowrap}
+
+.cp-trigger{display:inline-flex;align-items:center;gap:12px;padding:11px 14px 11px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font:inherit;cursor:pointer}
+.cp-trigger:hover{border-color:var(--muted)}
+.cp-trigger:focus-visible,.cp__close:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.cp-status{margin:0;min-height:1.5em;color:var(--muted);font-size:14px}
+
+.cp{width:min(560px,calc(100vw - 32px));max-width:none;margin:14vh auto auto;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);box-shadow:0 24px 80px rgba(0,0,0,.6);overflow:hidden}
+.cp::backdrop{background:rgba(5,6,4,.62)}
+.cp[open]{animation:cp-in .16s ease-out}
+@keyframes cp-in{from{opacity:0;transform:translateY(-8px) scale(.98)}}
+@media (prefers-reduced-motion:reduce){.cp[open]{animation:none}}
+
+.cp__search{display:flex;align-items:center;gap:10px;padding:0 12px 0 16px;border-bottom:1px solid var(--line)}
+.cp__search svg{flex:none;color:var(--muted)}
+.cp__input{flex:1;min-width:0;padding:16px 0;border:0;background:none;color:var(--text);font:inherit;font-size:17px;outline:none}
+.cp__input::placeholder{color:var(--muted)}
+.cp__search:focus-within{box-shadow:inset 0 -2px 0 var(--accent)}
+.cp__close{flex:none;padding:3px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--muted);font:500 12px/1.5 ui-monospace,Consolas,Menlo,monospace;cursor:pointer}
+
+.cp__list{position:relative;max-height:min(56vh,440px);overflow-y:auto;padding:6px 8px 8px}
+.cp__group-label{padding:10px 10px 4px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cp__option{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;padding:6px 10px;border-radius:8px;cursor:pointer}
+.cp__option[aria-selected="true"]{background:var(--accent);color:#0b0c0a}
+.cp__option[aria-selected="true"] kbd{border-color:rgba(11,12,10,.35);background:transparent;color:#0b0c0a}
+.cp__empty{margin:0;padding:28px 16px;text-align:center;color:var(--muted)}
+.cp__hints{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<main class="stage">
+  <header class="intro">
+    <h1>Command palette</h1>
+    <p>Press <kbd data-shortcut>Ctrl K</kbd> or use the button. Arrow keys move, Enter runs, Esc closes.</p>
+  </header>
+  <button type="button" class="cp-trigger" id="cp-trigger" aria-haspopup="dialog">Search commands <kbd data-shortcut>Ctrl K</kbd></button>
+  <p class="cp-status" id="cp-status" role="status">No command run yet.</p>
+</main>
+
+<dialog class="cp" id="cp" aria-label="Command palette">
+  <div class="cp__search">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.2"/><path d="M12 12l4 4"/></svg>
+    <input class="cp__input" id="cp-input" type="text" role="combobox" aria-expanded="true" aria-controls="cp-list" aria-autocomplete="list" aria-label="Search commands" placeholder="Type a command or search" autocomplete="off" spellcheck="false">
+    <button type="button" class="cp__close" id="cp-close" aria-label="Close command palette">Esc</button>
+  </div>
+  <div class="cp__list" id="cp-list" role="listbox" aria-label="Commands"></div>
+  <p class="cp__empty" id="cp-empty" hidden>No commands match your search.</p>
+  <p class="sr-only" id="cp-count" role="status"></p>
+  <div class="cp__hints" aria-hidden="true">
+    <span><kbd>&uarr;</kbd> <kbd>&darr;</kbd> Navigate</span>
+    <span><kbd>Enter</kbd> Run</span>
+    <span><kbd>Esc</kbd> Close</span>
+  </div>
+</dialog>
+<script src="command-palette.js"></script>
+</body>
+</html>

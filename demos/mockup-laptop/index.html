@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laptop Mockup</title>
+<link rel="stylesheet" href="mockup-laptop.css">
+</head>
+<body>
+
+<main class="demo">
+  <header class="demo__head">
+    <p class="demo__eyebrow">Mockup · laptop</p>
+    <h1>A laptop that opens as it arrives.</h1>
+    <p>Drawn in CSS only. The lid lifts when the laptop enters the screen, and the content sits in a slot that scrolls inside.</p>
+  </header>
+
+  <!-- ============ component ============ -->
+  <div class="mlt">
+    <div class="mlt__lid">
+      <span class="mlt__cam" aria-hidden="true"></span>
+      <!-- slot: put your own content inside .mlt__screen -->
+      <div class="mlt__screen" tabindex="0" role="region" aria-label="Preview of the Orbit analytics dashboard">
+        <div class="dash">
+          <aside class="dash__side" aria-hidden="true"><b></b><i></i><i></i><i></i><i></i></aside>
+          <div class="dash__main">
+            <p class="dash__title">Revenue overview <span>Sample data</span></p>
+            <ul class="dash__kpis">
+              <li style="--c:var(--magenta)"><b>$84.2k</b><span>Monthly revenue</span></li>
+              <li style="--c:var(--yellow)"><b>1,284</b><span>New customers</span></li>
+              <li style="--c:var(--mint)"><b>97.4%</b><span>Retention rate</span></li>
+            </ul>
+            <div class="dash__chart" role="img" aria-label="Bar chart of revenue by month, rising from January to December.">
+              <i style="--h:28%"></i><i style="--h:36%"></i><i style="--h:33%"></i><i style="--h:48%"></i><i style="--h:44%"></i><i style="--h:58%"></i>
+              <i style="--h:54%"></i><i style="--h:69%"></i><i style="--h:64%"></i><i style="--h:80%"></i><i style="--h:76%"></i><i style="--h:94%"></i>
+            </div>
+            <ul class="dash__rows">
+              <li><b>Northwind Labs</b><span>Upgraded to the Scale plan</span></li>
+              <li><b>Harbor &amp; Pine</b><span>Added 12 seats</span></li>
+              <li><b>Vela Studio</b><span>Renewed for one year</span></li>
+              <li><b>Quill Robotics</b><span>Started a trial</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mlt__base" aria-hidden="true"></div>
+  </div>
+
+  <section class="demo__more">
+    <h2>Scroll down for a second one.</h2>
+    <p>Each laptop waits closed and opens when it enters the screen. With reduced motion, or without JavaScript, it is simply open.</p>
+
+    <div class="mlt" style="--mlt-width: 620px">
+      <div class="mlt__lid">
+        <span class="mlt__cam" aria-hidden="true"></span>
+        <div class="mlt__screen" tabindex="0" role="region" aria-label="Preview of a welcome screen">
+          <div class="hello">
+            <b>Hello, Orbit.</b>
+            <span>The slot takes any HTML: a screenshot, a video or a live component.</span>
+          </div>
+        </div>
+      </div>
+      <div class="mlt__base" aria-hidden="true"></div>
+    </div>
+  </section>
+</main>
+
+<script src="mockup-laptop.js"></script>
+</body>
+</html>

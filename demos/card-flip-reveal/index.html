@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flip Reveal Card</title>
+<style>
+:root{--bg:#f7f5ff;--text:#14122b;--muted:#5b5878;--ink:#0a0a12}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:
+  radial-gradient(45% 40% at 90% 8%,rgba(255,45,135,.14),transparent 70%),
+  radial-gradient(45% 40% at 6% 92%,rgba(34,211,238,.2),transparent 70%),
+  var(--bg);
+  color:var(--text);font:16px/1.5 "Mona Sans",ui-sans-serif,system-ui,"Segoe UI",sans-serif;overflow-x:hidden}
+.stage{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px;padding:32px 16px}
+.intro{text-align:center;max-width:50ch}
+.intro h1{margin:0 0 6px;font-size:clamp(24px,4vw,34px);letter-spacing:-.02em}
+.intro p{margin:0;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:36px;width:min(100%,1000px)}
+
+/* ---------- Flip reveal card ---------- */
+.flip{
+  --flip-ms:700ms;
+  --flip-radius:26px;
+  --flip-front:linear-gradient(150deg,#7c3aed,#4c1d95);
+  --flip-front-text:#ffffff;
+  --flip-back:#0a0a12;
+  --flip-back-text:#f4f2ff;
+  --flip-accent:#a78bfa;      /* highlights on the back */
+  --flip-glow:rgba(124,58,237,.55);
+  width:min(100%,290px);height:390px;perspective:1200px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.flip__inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;
+  transition:transform var(--flip-ms) cubic-bezier(.3,1.25,.5,1)}
+.flip:hover .flip__inner{transform:rotateY(9deg)}
+.flip[data-axis="x"]:hover .flip__inner{transform:rotateX(9deg)}
+.flip[data-flipped="true"] .flip__inner{transform:rotateY(180deg)}
+.flip[data-flipped="true"]:hover .flip__inner{transform:rotateY(171deg)}
+.flip[data-axis="x"][data-flipped="true"] .flip__inner{transform:rotateX(180deg)}
+.flip[data-axis="x"][data-flipped="true"]:hover .flip__inner{transform:rotateX(171deg)}
+.flip__face{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;padding:26px;border-radius:var(--flip-radius);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 30px 60px -30px var(--flip-glow);
+  /* the hidden side leaves the tab order and the accessibility tree halfway through the turn */
+  transition:visibility 0s linear calc(var(--flip-ms) / 2)}
+.flip__face--front{background:var(--flip-front);color:var(--flip-front-text)}
+.flip__face--back{background:var(--flip-back);color:var(--flip-back-text);transform:rotateY(180deg)}
+.flip[data-axis="x"] .flip__face--back{transform:rotateX(180deg)}
+.flip[data-flipped="true"] .flip__face--front,.flip[data-flipped="false"] .flip__face--back{visibility:hidden}
+
+.flip__kicker{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.flip__title{margin:auto 0 0;font-size:46px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.flip__title small{font-size:17px;font-weight:600;letter-spacing:0}
+.flip__lead{margin:10px 0 22px;font-size:16px}
+.flip__orb{position:absolute;right:-50px;top:-50px;width:210px;height:210px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.55),rgba(255,255,255,0) 68%);pointer-events:none}
+.flip__list{margin:16px 0 auto;padding:0;list-style:none;display:grid;gap:10px;font-size:15px}
+.flip__list li{display:flex;gap:10px}
+.flip__list li::before{content:"";flex:none;width:9px;height:9px;margin-top:7px;border-radius:50%;background:var(--flip-accent)}
+.flip__back-title{margin:0;font-size:20px;letter-spacing:-.01em;color:var(--flip-accent)}
+.flip__actions{display:flex;gap:10px;margin-top:18px}
+.flip__toggle,.flip__cta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:14px;
+  font:inherit;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}
+.flip__toggle{border:2px solid currentColor;background:transparent;color:inherit}
+.flip__face--front .flip__toggle{align-self:flex-start}
+.flip__cta{flex:1;border:0;background:var(--flip-accent);color:#0a0a12}
+.flip__toggle:focus-visible,.flip__cta:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.flip__cta:focus-visible{outline-color:#fff}
+
+@media (prefers-reduced-motion:reduce){
+  /* No turn: the two sides swap in place. */
+  .flip .flip__inner{transition:none;transform:none!important}
+  .flip .flip__face{transition:none}
+  .flip .flip__face--back{transform:none!important}
+}
+</style>
+</head>
+<body>
+<main class="stage">
+  <header class="intro">
+    <h1>Flip reveal card</h1>
+    <p>Click a card or use its button to turn it over. Both sides hold real content, and Escape turns it back.</p>
+  </header>
+  <div class="row">
+    <article class="flip" data-flip data-flipped="false" aria-labelledby="flip-starter">
+      <div class="flip__inner">
+        <div class="flip__face flip__face--front">
+          <span class="flip__orb" aria-hidden="true"></span>
+          <span class="flip__kicker" id="flip-starter">Starter</span>
+          <p class="flip__title">$12 <small>/ month</small></p>
+          <p class="flip__lead">For a first product and a small audience.</p>
+          <button class="flip__toggle" type="button" data-flip-toggle>See what is included</button>
+        </div>
+        <div class="flip__face flip__face--back">
+          <h2 class="flip__back-title">Starter includes</h2>
+          <ul class="flip__list"><li>3 projects</li><li>10,000 visits a month</li><li>Email support</li><li>Community templates</li></ul>
+          <div class="flip__actions"><a class="flip__cta" href="#starter">Choose Starter</a><button class="flip__toggle" type="button" data-flip-toggle>Back</button></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="flip" data-flip data-flipped="true" aria-labelledby="flip-studio"
+      style="--flip-front:linear-gradient(150deg,#ff2d87,#ff7a1a);--flip-front-text:#14000a;--flip-accent:#ffd60a;--flip-glow:rgba(255,45,135,.55)">
+      <div class="flip__inner">
+        <div class="flip__face flip__face--front">
+          <span class="flip__orb" aria-hidden="true"></span>
+          <span class="flip__kicker" id="flip-studio">Studio</span>
+          <p class="flip__title">$39 <small>/ month</small></p>
+          <p class="flip__lead">For teams that ship something every week.</p>
+          <button class="flip__toggle" type="button" data-flip-toggle>See what is included</button>
+        </div>
+        <div class="flip__face flip__face--back">
+          <h2 class="flip__back-title">Studio includes</h2>
+          <ul class="flip__list"><li>Unlimited projects</li><li>250,000 visits a month</li><li>Priority support in 4 hours</li><li>Custom domains and roles</li></ul>
+          <div class="flip__actions"><a class="flip__cta" href="#studio">Choose Studio</a><button class="flip__toggle" type="button" data-flip-toggle>Back</button></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="flip" data-flip data-flipped="false" data-axis="x" aria-labelledby="flip-scale"
+      style="--flip-front:linear-gradient(150deg,#22d3ee,#2dd4a7);--flip-front-text:#03161a;--flip-accent:#22d3ee;--flip-glow:rgba(34,211,238,.6)">
+      <div class="flip__inner">
+        <div class="flip__face flip__face--front">
+          <span class="flip__orb" aria-hidden="true"></span>
+          <span class="flip__kicker" id="flip-scale">Scale</span>
+          <p class="flip__title">$99 <small>/ month</small></p>
+          <p class="flip__lead">For products with traffic that never sleeps.</p>
+          <button class="flip__toggle" type="button" data-flip-toggle>See what is included</button>
+        </div>
+        <div class="flip__face flip__face--back">
+          <h2 class="flip__back-title">Scale includes</h2>
+          <ul class="flip__list"><li>Everything in Studio</li><li>2 million visits a month</li><li>Single sign-on</li><li>A dedicated success manager</li></ul>
+          <div class="flip__actions"><a class="flip__cta" href="#scale">Choose Scale</a><button class="flip__toggle" type="button" data-flip-toggle>Back</button></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</main>
+<script src="card-flip-reveal.js"></script>
+</body>
+</html>

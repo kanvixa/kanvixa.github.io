@@ -1,0 +1,112 @@
+{
+  "slug": "cursor-spotlight-reveal",
+  "title": "Cursor Spotlight Reveal",
+  "kind": "animation",
+  "category": "Cursors",
+  "description": "The section is shown grey and dimmed, and its real colors appear only inside a soft circle that follows the pointer. On touch screens a tap or drag moves the light, keyboard focus moves it too, and a button reveals everything.",
+  "tags": [
+    "cursor",
+    "pointer",
+    "spotlight",
+    "reveal",
+    "mask",
+    "backdrop-filter",
+    "touch",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "One veil element with a CSS mask and a small script that moves two CSS variables."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/cursor-spotlight-reveal/",
+    "files": [
+      "index.html",
+      "cursor-spotlight-reveal.css",
+      "cursor-spotlight-reveal.js"
+    ],
+    "note": "The component is .csr-stage with .csr-veil as its last child and an optional .csr-toggle button. .csr-content is demo content. No external requests."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/cursor-spotlight-reveal.tsx",
+      "from": "cursor-spotlight-reveal.js",
+      "role": "stage wrapper with the content as children, the veil, the optional toggle and the light loop (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/cursor-spotlight-reveal.css",
+      "from": "cursor-spotlight-reveal.css",
+      "role": "the `.csr-stage`, `.csr-veil` and `.csr-toggle` layer rules with the `--csr-*` variables"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "--csr-radius / --csr-edge",
+      "where": "cursor-spotlight-reveal.css, .csr-stage",
+      "type": "CSS length / percentage",
+      "default": "230px / 58%",
+      "note": "Radius is 170px at 900 px and below and 140px at 480 px and below."
+    },
+    {
+      "name": "--csr-dim",
+      "where": "cursor-spotlight-reveal.css, .csr-stage",
+      "type": "number (0 to 1)",
+      "default": ".55",
+      "note": "Brightness of the content outside the circle. Lower values reduce text contrast."
+    },
+    {
+      "name": "--csr-x / --csr-y",
+      "where": "cursor-spotlight-reveal.css, .csr-stage",
+      "type": "CSS length",
+      "default": "50% / 42%",
+      "note": "Light position before the script runs; the script writes pixels."
+    },
+    {
+      "name": "FOLLOW_EASE",
+      "where": "cursor-spotlight-reveal.js",
+      "type": "number (0 to 1)",
+      "default": "0.2"
+    },
+    {
+      "name": "FOLLOW_FOCUS",
+      "where": "cursor-spotlight-reveal.js",
+      "type": "boolean",
+      "default": "true",
+      "note": "Uses :focus-visible, so mouse clicks do not trigger it."
+    },
+    {
+      "name": "STAGE_SELECTOR / TOGGLE_SELECTOR",
+      "where": "cursor-spotlight-reveal.js",
+      "type": "CSS selector",
+      "default": "'.csr-stage' / '.csr-toggle'",
+      "note": "The toggle is looked up inside the stage and is optional."
+    },
+    {
+      "name": "AUTOPILOT_DELAY_MS / AUTOPILOT_MS",
+      "where": "cursor-spotlight-reveal.js",
+      "type": "number (ms)",
+      "default": "500 / 10000",
+      "note": "Idle wander for the thumbnail. 0 in AUTOPILOT_MS turns it off."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the script never adds .is-spot, a CSS media query also hides the veil, and the reveal button is hidden: the section is shown in full color.",
+    "other": [
+      "The content exists once in the DOM; the grey look is a visual filter, so nothing is duplicated or hidden from assistive technology.",
+      "The veil is aria-hidden and has pointer-events: none.",
+      "A button with aria-pressed turns the veil off and on for everyone.",
+      "Keyboard focus (focus-visible) moves the light to the focused element.",
+      "Touch: a tap or a drag moves the light; touch-action: pan-y keeps vertical scrolling.",
+      "The native cursor is never hidden. The loop sleeps when the light has arrived, while the stage is off screen and while the tab is hidden.",
+      "Without JavaScript the veil never appears and the button stays hidden."
+    ],
+    "gaps": [
+      "Outside the circle the text is grey and dimmed to --csr-dim (0.55 by default); its contrast was not measured.",
+      "On touch screens a vertical gesture belongs to the page scroll, so the browser may stop sending moves to the light during it.",
+      "backdrop-filter combined with mask-image on the same element was not verified in any browser.",
+      "Not run in a browser by the author: the code was checked for syntax and its selectors were read against the markup, nothing more."
+    ]
+  }
+}

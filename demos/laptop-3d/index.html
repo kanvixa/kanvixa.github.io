@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laptop 3D · modeled in code</title>
+<link rel="stylesheet" href="laptop-3d.css">
+<!-- Only external dependency: three.js 0.185.0 (MIT), fixed version, no build step -->
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<main class="laptop-3d" id="stage">
+  <canvas role="img" aria-label="A 3D laptop showing a sample dashboard"></canvas>
+  <div class="laptop-3d__copy">
+    <p class="laptop-3d__eyebrow">3D element · Laptop</p>
+    <h1 class="laptop-3d__title">A laptop built entirely in code.</h1>
+    <p class="laptop-3d__hint">Drag or press the arrow keys to spin. Move the pointer to tilt.</p>
+  </div>
+  <p class="laptop-3d__fallback" data-fallback hidden>The 3D preview needs WebGL 2, which this browser does not provide. The rest of the page works as usual.</p>
+</main>
+
+<script type="module">
+  import { mount } from './laptop-3d.js';
+  // Test switches: ?nowebgl forces the fallback, ?reduced forces the still frame.
+  const q = new URLSearchParams(location.search);
+  mount(document.getElementById('stage'), { forceFallback: q.has('nowebgl'), reducedMotion: q.has('reduced') ? true : null });
+</script>
+</body>
+</html>

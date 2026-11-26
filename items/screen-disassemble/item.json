@@ -1,0 +1,69 @@
+{
+  "slug": "screen-disassemble",
+  "title": "Screens That Break Apart and Reassemble",
+  "kind": "animation",
+  "category": "Scroll animations / product showcase",
+  "description": "Four product screenshots swap as the visitor scrolls: each screen breaks into pieces, the pieces turn in 3D, and the next screen locks into place. Two variants ship together, a flipping tile grid and a version cut along the real blocks of the interface.",
+  "tags": ["three.js", "gsap", "scrolltrigger", "scroll", "sticky-section", "screenshots", "product-showcase", "tiles", "transition", "no-build"],
+  "tier": {
+    "value": "M",
+    "reason": "An elaborate scroll animation with two variants and a clean fallback, but flat textured planes only and the customer supplies the screenshots."
+  },
+  "source": {
+    "folder": "demos/screen-disassemble/",
+    "files": ["index.html", "desmontar.js", "desmontar.css"],
+    "note": "desmontar.js and index.html load the screenshots from '../../tex/tela_N.png'. Ship the four images with the item and fix the paths when installing."
+  },
+  "files": [
+    { "path": "src/{{brand}}/screen-disassemble/screen-disassemble.js", "from": "desmontar.js", "role": "scroll mapping, text swap, 3D scene, variants A and B, fallbacks" },
+    { "path": "src/{{brand}}/screen-disassemble/screen-disassemble.css", "from": "desmontar.css", "role": "sticky layout, text, stage box, variant switch, mobile layout" },
+    { "path": "src/{{brand}}/screen-disassemble/ScreenDisassemble.<ext>", "from": "index.html", "role": "markup: label, four titles, stage with four images, canvas, variant switch; extension follows the detected stack" },
+    { "path": "public/{{brand}}/screen-disassemble/screen-1.png", "from": "tela_1.png", "role": "screenshot 1, 1280 x 800" },
+    { "path": "public/{{brand}}/screen-disassemble/screen-2.png", "from": "tela_2.png", "role": "screenshot 2, 1280 x 800" },
+    { "path": "public/{{brand}}/screen-disassemble/screen-3.png", "from": "tela_3.png", "role": "screenshot 3, 1280 x 800" },
+    { "path": "public/{{brand}}/screen-disassemble/screen-4.png", "from": "tela_4.png", "role": "screenshot 4, 1280 x 800" }
+  ],
+  "dependencies": [
+    { "package": "three", "version": "0.185.0", "license": "MIT", "note": "Core only. Loaded with a dynamic import, so it is not downloaded in the simple mode." },
+    { "package": "gsap", "version": "3.15.1", "license": "GSAP Standard License (no charge, not MIT)", "note": "Core plus the ScrollTrigger plugin shipped in the same package. Confirm the license terms at gsap.com before publishing." },
+    { "package": "@types/three", "version": "match three 0.185.x", "license": "MIT", "note": "Only for TypeScript projects. Not referenced by the source; version not pinned there." }
+  ],
+  "media": [
+    { "file": "tela_1.png, tela_2.png, tela_3.png, tela_4.png", "type": "texture", "size": "1280 x 800 each (16:10)", "note": "Demo screenshots with fictional data and Portuguese interface text. English versions (tela_N_en.png) exist in the archive; the variant B cut map was drawn for the Portuguese set and has not been checked against the English set." },
+    { "file": "Mona Sans (variable, wdth 75..125, wght 200..900)", "type": "web-font", "source": "Google Fonts stylesheet linked in index.html", "license": "SIL OFL 1.1 (not stated in the source; verify before publishing)" }
+  ],
+  "props": [
+    { "name": "Titles and sentences", "where": "index.html, <ol class=\"titulos\">", "type": "HTML", "default": "four <li>, each with an h2 and a p; Portuguese placeholder copy", "note": "One per screen. The '/ 04' in the label is hard-coded text." },
+    { "name": "Image alt texts", "where": "index.html, .palco img", "type": "string", "default": "one description per screenshot" },
+    { "name": "TELAS", "where": "desmontar.js", "type": "string[]", "default": "4 URLs: ../../tex/tela_1.png to tela_4.png", "note": "Must match the <img> list in the markup." },
+    { "name": "LARG / ALT", "where": "desmontar.js", "type": "number (px)", "default": "1280 / 800", "note": "Texture size. The tile grid and the CSS aspect-ratio assume 16:10." },
+    { "name": "PAUSA", "where": "desmontar.js", "type": "number (0 to 0.5)", "default": "0.18", "note": "Share of each scroll segment where the screen sits still, at both ends." },
+    { "name": "SANGRIA", "where": "desmontar.js", "type": "number (px)", "default": "0.3", "note": "Overlap between neighbouring pieces to hide seams." },
+    { "name": "Tile grid (variant A)", "where": "desmontar.js, const colunas", "type": "number", "default": "16 columns x 10 rows (160 tiles); 8 x 5 (40 tiles) when innerWidth < 760", "note": "Read once at start, not on resize. Rows are derived as columns * 10 / 16." },
+    { "name": "BLOCOS (variant B cut map)", "where": "desmontar.js", "type": "[x, y, width, height][] per screen, texture pixels", "default": "10, 9, 11 and 12 pieces for screens 1 to 4", "note": "Each screen's rectangles must tile the full 1280 x 800 area; a console.assert checks the summed area. Must be redrawn for new screenshots." },
+    { "name": "Default variant", "where": "desmontar.js, location.hash", "type": "'a' | 'b'", "default": "a (b when the URL hash is #b)", "note": "The on-page switch writes the choice to the hash." },
+    { "name": "Colors (CSS)", "where": "desmontar.css, literal values, no custom properties", "type": "CSS color", "default": "sage #A9B592, sand #DDD2B4, ink #1D231C, cream #E6E0CC" },
+    { "name": "Colors (scene)", "where": "desmontar.js", "type": "hex", "default": "frame behind the screen 0x1D231C; back of variant B pieces 0xE6E0CC; floor shadow rgba(29,35,28,.55)" },
+    { "name": "Scroll length", "where": "desmontar.css, .pista", "type": "CSS length", "default": "height: 520vh" },
+    { "name": "Scroll feel", "where": "desmontar.js, ScrollTrigger options", "type": "object", "default": "scrub .8; snap to 1/3, duration .3 to .9 s, delay .12 s, power2.inOut" },
+    { "name": "Random seed", "where": "desmontar.js, let semente", "type": "integer", "default": "20261126", "note": "Fixed seed: the scatter is identical on every visit and every device." },
+    { "name": "Rest tilt", "where": "desmontar.js, enquadra()", "type": "{ rx, ry } radians", "default": "{ .02, -.07 } at 760 px and wider; flat below" }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the 3D scene never starts and three.js is not downloaded. Scrolling crossfades the image and the title for the current position. The CSS removes the title slide; the opacity fades (.3 s title, .5 s image) remain.",
+    "noWebGL": "If creating the WebGL renderer or loading a texture throws, the script logs one console.warn and falls back to the same crossfade mode. The same mode is used when GSAP or ScrollTrigger is missing.",
+    "other": [
+      "The stage box that holds the images is also what positions the 3D screen, so both modes share one layout.",
+      "The four images keep their alt texts and stay in the DOM when the canvas takes over; the canvas is aria-hidden.",
+      "A visually hidden h1 names the section; inactive titles get aria-hidden.",
+      "The variant switch is two buttons with aria-pressed, 44 px minimum height and a visible focus ring; it is hidden when 3D is off.",
+      "The animation is a pure function of scroll position, so scrolling back reverses it exactly.",
+      "Test switches in the URL: ?simples forces the crossfade mode, ?foto disables snap and smoothing."
+    ],
+    "gaps": [
+      "With JavaScript off only the first image and the first title are visible; the other three titles stay at opacity 0.",
+      "The scroll snaps to the four stops; there is no setting to turn snapping off other than editing the ScrollTrigger options.",
+      "The source has no teardown (listeners, ScrollTrigger, renderer). A single-page-app install must add one."
+    ]
+  }
+}

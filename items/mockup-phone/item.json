@@ -1,0 +1,105 @@
+{
+  "slug": "mockup-phone",
+  "title": "Phone Mockup",
+  "kind": "component",
+  "category": "Mockups",
+  "description": "A phone frame in HTML and CSS only, with an island or a notch, a status bar, side buttons, a soft shadow and a screen slot that scrolls on its own. Size, shape and colors are CSS variables.",
+  "tags": [
+    "mockup",
+    "phone",
+    "device",
+    "frame",
+    "notch",
+    "island",
+    "slot",
+    "css-only",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "Static markup and one CSS block with size variables; no script."
+  },
+  "free": true,
+  "source": {
+    "folder": "demos/mockup-phone/",
+    "files": [
+      "index.html",
+      "mockup-phone.css"
+    ],
+    "note": "No script. The component is the .mph block at the top of the stylesheet; .demo and .app are example content. No external requests."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/mockup-phone.tsx",
+      "from": "index.html",
+      "role": "phone markup; `cutout`, `time` and `label` as props and the slot content as children (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/mockup-phone.css",
+      "from": "mockup-phone.css",
+      "role": "the `.mph*` rules and variables only; fold into Tailwind classes when the project uses Tailwind"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "data-cutout",
+      "where": "index.html, .mph",
+      "type": "'island' | 'notch' | 'none'",
+      "default": "'island' (first phone), 'notch' (second phone)"
+    },
+    {
+      "name": "--mph-width / --mph-ratio",
+      "where": "mockup-phone.css, .mph",
+      "type": "CSS length / aspect-ratio",
+      "default": "300px / 9 / 19",
+      "note": "The phone is never wider than its container. The second side button is offset from --mph-width."
+    },
+    {
+      "name": "--mph-radius / --mph-bezel",
+      "where": "mockup-phone.css, .mph",
+      "type": "CSS length",
+      "default": "46px / 10px",
+      "note": "Coupled: the screen radius is radius minus bezel."
+    },
+    {
+      "name": "Colors",
+      "where": "mockup-phone.css, .mph",
+      "type": "CSS custom properties",
+      "default": "--mph-frame #16151f, --mph-edge #3a3850, --mph-screen #fff, --mph-ink #0a0a12"
+    },
+    {
+      "name": "--mph-status",
+      "where": "mockup-phone.css, .mph",
+      "type": "CSS length",
+      "default": "44px",
+      "note": "Height of the status bar above the slot."
+    },
+    {
+      "name": "--mph-shadow",
+      "where": "mockup-phone.css, .mph",
+      "type": "CSS box-shadow",
+      "default": "0 40px 70px -24px rgba(20,10,60,.6), 0 18px 30px -18px rgba(20,10,60,.5)"
+    },
+    {
+      "name": "Time and screen label",
+      "where": "index.html, .mph__status and .mph__screen aria-label",
+      "type": "text",
+      "default": "'9:41', 'Preview of the Pulse habits app'"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "The item has no animation and no transition, so there is nothing to reduce.",
+    "other": [
+      "The cutout, status bar and home indicator are aria-hidden: they are drawings.",
+      "The screen is a focusable region (tabindex 0, role region, aria-label) with a visible focus outline, so it can be scrolled with the keyboard.",
+      "overscroll-behavior: contain keeps the page from scrolling when the slot reaches its end."
+    ],
+    "gaps": [
+      "The scrollbar of the slot is hidden, so nothing shows that the screen scrolls.",
+      "The time and the battery are static drawings.",
+      "The home indicator is drawn over the bottom of the slot; leave space at the end of the content.",
+      "Not run in a browser by the author: the code was checked for syntax and its selectors were read against the markup, nothing more."
+    ]
+  }
+}

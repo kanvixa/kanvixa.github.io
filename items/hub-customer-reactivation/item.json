@@ -1,0 +1,110 @@
+{
+  "slug": "hub-customer-reactivation",
+  "title": "Customer Reactivation Campaigns",
+  "kind": "system-screen",
+  "category": "Business systems",
+  "description": "A campaign dashboard for winning back customers who stopped buying: who is eligible, how many messages went out today, and whether the messaging platform is healthy. The team sees sends, delivery problems and outcomes in one place before the next batch goes out.",
+  "tags": [
+    "win-back",
+    "customer-reactivation",
+    "campaign",
+    "messaging",
+    "kpi",
+    "dashboard",
+    "delivery-health",
+    "hub-module",
+    "bilingual",
+    "vanilla-js",
+    "no-build"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "One working dashboard with a demo strip that simulates sends and an outage, in about 355 lines; the other menu screens are placeholders."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/business-hub/demo/modulos_publicos/",
+    "files": [
+      "disparos.js"
+    ],
+    "demo": "demos/hub-customer-reactivation/index.html",
+    "route": "#/disparos",
+    "note": "One self-registering module of the Relay Hub shell. Sample data only, no network requests, no third-party library. Screen texts ship in English and Portuguese."
+  },
+  "files": [
+    {
+      "path": "src/{{brand}}/hub-customer-reactivation/Screen.<ext>",
+      "from": "business-hub/demo/modulos_publicos/disparos.js",
+      "role": "the screen: markup built in montar(el, api), state and event handlers; extension follows the detected stack"
+    },
+    {
+      "path": "src/{{brand}}/hub-customer-reactivation/sample-data.<ext>",
+      "from": "business-hub/demo/modulos_publicos/disparos.js",
+      "role": "the sample data constants at the top of the module, to be replaced by the customer API"
+    },
+    {
+      "path": "src/{{brand}}/hub-customer-reactivation/screen.css",
+      "from": "business-hub/demo/modulos_publicos/disparos.js",
+      "role": "the CSS string the module injects (shell tokens --ph-*), moved to a stylesheet"
+    }
+  ],
+  "dependencies": [],
+  "requires": "business-hub",
+  "props": [
+    {
+      "name": "db / semear()",
+      "where": "disparos.js",
+      "type": "object / function",
+      "note": "In-memory sample state. Replace with your campaign API."
+    },
+    {
+      "name": "NAV",
+      "where": "disparos.js",
+      "type": "array",
+      "note": "Menu entries of the module; all but the dashboard open the placeholder card."
+    },
+    {
+      "name": "ROT_P",
+      "where": "disparos.js",
+      "type": "object",
+      "note": "Labels of the three priority bands."
+    },
+    {
+      "name": "WA",
+      "where": "disparos.js",
+      "type": "pt/en label",
+      "note": "Name shown for the messaging platform."
+    },
+    {
+      "name": "CSS",
+      "where": "disparos.js",
+      "type": "string",
+      "note": "Scoped style block, shell tokens only."
+    },
+    {
+      "name": "Hub.registrar({ id, nome, resumo, manual, tour, montar })",
+      "where": "disparos.js",
+      "type": "module definition",
+      "note": "id is \"disparos\" and must match the file name and the route #/disparos. manual feeds the About page of the shell, tour the guided tour."
+    },
+    {
+      "name": "P(pt, en)",
+      "where": "disparos.js",
+      "type": "function",
+      "note": "Every visible string is a { pt, en } pair resolved by the shell language switch. Drop one side for a single-language product."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "No reduced-motion handling in this module; motion, if any, comes from the shell kit.",
+    "other": [
+      "Platform status is exposed with role=status; the current menu entry carries aria-current.",
+      "Charts drawn in SVG have role=img.",
+      "Tabs, buttons, dialogs, toasts, tables and form fields come from the hub shell kit (ui.*), so their keyboard and focus behavior is the shell's, not this file's."
+    ],
+    "gaps": [
+      "The module has no reduced-motion rule of its own.",
+      "Areas other than the main screen open the shell placeholder card; they are not implemented.",
+      "The author syntax-checked the module with node --check; it was not run in a browser by the author. Behavior described here is read from the code."
+    ]
+  }
+}

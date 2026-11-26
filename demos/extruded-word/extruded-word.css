@@ -1,0 +1,78 @@
+/* Demo page only: remove or scope these two rules when the item moves into a site. */
+html, body { margin: 0; height: 100%; background: #ddd2b4; }
+
+.extruded-word {
+  --sand: #ddd2b4;
+  --sage: #a9b592;
+  --ink: #1d231c;
+  --rust: #b5532a;
+  --pad: clamp(20px, 5vw, 72px);
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 420px;
+  overflow: hidden;
+  background: linear-gradient(168deg, var(--sand) 30%, var(--sage) 118%);
+  color: var(--ink);
+  font-family: "Mona Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+}
+.extruded-word *, .extruded-word { box-sizing: border-box; }
+
+.extruded-word canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The text sits above the canvas, over the lower half of the word, and lets the pointer through. */
+.extruded-word__copy {
+  position: absolute;
+  top: 67%;
+  left: var(--pad);
+  right: var(--pad);
+  text-align: center;
+  pointer-events: none;
+}
+.extruded-word__eyebrow {
+  margin: 0 0 1.1em;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rust);
+}
+.extruded-word__title {
+  max-width: 16ch;
+  margin: 0 auto;
+  font-size: clamp(2.1rem, 5.6vw, 4.75rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.extruded-word__hint {
+  margin: 1.4em 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: rgba(29, 35, 28, 0.72);
+}
+
+/* Fallback note: shown by the script when WebGL 2 is missing. */
+.extruded-word__fallback {
+  position: absolute;
+  top: var(--pad);
+  left: var(--pad);
+  right: var(--pad);
+  max-width: 46ch;
+  margin: 0;
+  padding: 16px 20px;
+  border: 1px solid rgba(29, 35, 28, 0.3);
+  border-radius: 12px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.extruded-word.is-fallback canvas,
+.extruded-word.is-fallback .extruded-word__hint,
+.extruded-word.is-still .extruded-word__hint { display: none; }

@@ -1,0 +1,104 @@
+{
+  "slug": "hub-crm-funnel-queue",
+  "title": "CRM Funnel Queue",
+  "kind": "system-screen",
+  "category": "Business systems",
+  "description": "A work queue that takes every customer reached by a messaging campaign and turns the contact into one opportunity in the right sales rep's funnel, with no duplicates. Sales operations can search, filter, select in bulk, send to the funnel and export the queue as CSV.",
+  "tags": [
+    "crm",
+    "sales-funnel",
+    "queue",
+    "bulk-actions",
+    "filters",
+    "csv-export",
+    "messaging-campaign",
+    "hub-module",
+    "bilingual",
+    "vanilla-js",
+    "no-build"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "One working screen (queue, filters, bulk send, export) in about 330 lines; the other sections are placeholders."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/business-hub/demo/modulos_publicos/",
+    "files": [
+      "base.js"
+    ],
+    "demo": "demos/hub-crm-funnel-queue/index.html",
+    "route": "#/base",
+    "note": "One self-registering module of the Relay Hub shell. Sample data only, no network requests, no third-party library. Screen texts ship in English and Portuguese."
+  },
+  "files": [
+    {
+      "path": "src/{{brand}}/hub-crm-funnel-queue/Screen.<ext>",
+      "from": "business-hub/demo/modulos_publicos/base.js",
+      "role": "the screen: markup built in montar(el, api), state and event handlers; extension follows the detected stack"
+    },
+    {
+      "path": "src/{{brand}}/hub-crm-funnel-queue/sample-data.<ext>",
+      "from": "business-hub/demo/modulos_publicos/base.js",
+      "role": "the sample data constants at the top of the module, to be replaced by the customer API"
+    },
+    {
+      "path": "src/{{brand}}/hub-crm-funnel-queue/screen.css",
+      "from": "business-hub/demo/modulos_publicos/base.js",
+      "role": "the CSS string the module injects (shell tokens --ph-*), moved to a stylesheet"
+    }
+  ],
+  "dependencies": [],
+  "requires": "business-hub",
+  "props": [
+    {
+      "name": "VEND",
+      "where": "base.js",
+      "type": "object: rep code to name",
+      "note": "Sales reps shown in the queue and in the rep filter."
+    },
+    {
+      "name": "FILA / RESERVA",
+      "where": "base.js",
+      "type": "array of rows",
+      "note": "Sample queue and the reserve rows that enter later. Replace with your CRM or API response."
+    },
+    {
+      "name": "STATUS",
+      "where": "base.js",
+      "type": "object",
+      "note": "Labels of the routine status shown beside the queue."
+    },
+    {
+      "name": "CSS",
+      "where": "base.js",
+      "type": "string",
+      "note": "Scoped style block of the screen; uses only the shell tokens (--ph-*)."
+    },
+    {
+      "name": "Hub.registrar({ id, nome, resumo, manual, tour, montar })",
+      "where": "base.js",
+      "type": "module definition",
+      "note": "id is \"base\" and must match the file name and the route #/base. manual feeds the About page of the shell, tour the guided tour."
+    },
+    {
+      "name": "P(pt, en)",
+      "where": "base.js",
+      "type": "function",
+      "note": "Every visible string is a { pt, en } pair resolved by the shell language switch. Drop one side for a single-language product."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "No reduced-motion handling in this module; motion, if any, comes from the shell kit.",
+    "other": [
+      "Status text is exposed with role=status and icons with role=img or aria-hidden.",
+      "Icon-only controls carry aria-label.",
+      "Tabs, buttons, dialogs, toasts, tables and form fields come from the hub shell kit (ui.*), so their keyboard and focus behavior is the shell's, not this file's."
+    ],
+    "gaps": [
+      "The module has no reduced-motion rule of its own.",
+      "Areas other than the main screen open the shell placeholder card; they are not implemented.",
+      "The author syntax-checked the module with node --check; it was not run in a browser by the author. Behavior described here is read from the code."
+    ]
+  }
+}

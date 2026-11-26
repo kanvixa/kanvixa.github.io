@@ -1,0 +1,109 @@
+{
+  "slug": "hub-budget-control",
+  "title": "Budget Control",
+  "kind": "system-screen",
+  "category": "Business systems",
+  "description": "A budget-versus-actual screen that shows, account by account, how much was planned, how much is committed in purchase orders and how much has been spent, so a manager knows what still fits before buying. The account statement lists purchase orders and invoices, and an activity bell reports every automated check.",
+  "tags": [
+    "budget",
+    "budget-vs-actual",
+    "purchase-orders",
+    "invoices",
+    "finance",
+    "cost-control",
+    "statement",
+    "hub-module",
+    "bilingual",
+    "vanilla-js",
+    "no-build"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "One working screen (panel, statement, activity bell) in about 415 lines."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/business-hub/demo/modulos_publicos/",
+    "files": [
+      "controle_verba.js"
+    ],
+    "demo": "demos/hub-budget-control/index.html",
+    "route": "#/controle_verba",
+    "note": "One self-registering module of the Relay Hub shell. Sample data only, no network requests, no third-party library. Screen texts ship in English and Portuguese."
+  },
+  "files": [
+    {
+      "path": "src/{{brand}}/hub-budget-control/Screen.<ext>",
+      "from": "business-hub/demo/modulos_publicos/controle_verba.js",
+      "role": "the screen: markup built in montar(el, api), state and event handlers; extension follows the detected stack"
+    },
+    {
+      "path": "src/{{brand}}/hub-budget-control/sample-data.<ext>",
+      "from": "business-hub/demo/modulos_publicos/controle_verba.js",
+      "role": "the sample data constants at the top of the module, to be replaced by the customer API"
+    },
+    {
+      "path": "src/{{brand}}/hub-budget-control/screen.css",
+      "from": "business-hub/demo/modulos_publicos/controle_verba.js",
+      "role": "the CSS string the module injects (shell tokens --ph-*), moved to a stylesheet"
+    }
+  ],
+  "dependencies": [],
+  "requires": "business-hub",
+  "props": [
+    {
+      "name": "CONTAS",
+      "where": "controle_verba.js",
+      "type": "array of rows",
+      "note": "Sample accounts with planned, committed and actual amounts. Replace with your finance API."
+    },
+    {
+      "name": "UNS / PESO_UN",
+      "where": "controle_verba.js",
+      "type": "array / object",
+      "note": "Business units and the share of each one in the totals. Coupled: change both together."
+    },
+    {
+      "name": "SINO",
+      "where": "controle_verba.js",
+      "type": "array",
+      "note": "Sample activity entries of the bell."
+    },
+    {
+      "name": "HOJE / ANO",
+      "where": "controle_verba.js",
+      "type": "Date / number",
+      "note": "The period filter starts at the current month; amounts are formatted by the shell in its configured currency."
+    },
+    {
+      "name": "CSS",
+      "where": "controle_verba.js",
+      "type": "string",
+      "note": "Style block #cvb-css scoped to .cvb, shell tokens only."
+    },
+    {
+      "name": "Hub.registrar({ id, nome, resumo, manual, tour, montar })",
+      "where": "controle_verba.js",
+      "type": "module definition",
+      "note": "id is \"controle_verba\" and must match the file name and the route #/controle_verba. manual feeds the About page of the shell, tour the guided tour."
+    },
+    {
+      "name": "P(pt, en)",
+      "where": "controle_verba.js",
+      "type": "function",
+      "note": "Every visible string is a { pt, en } pair resolved by the shell language switch. Drop one side for a single-language product."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce every transition inside .cvb is disabled.",
+    "other": [
+      "Consumption bars are exposed with role=img and a text label; filter groups use role=toolbar and role=group.",
+      "Expandable rows and the bell carry aria-expanded.",
+      "Tabs, buttons, dialogs, toasts, tables and form fields come from the hub shell kit (ui.*), so their keyboard and focus behavior is the shell's, not this file's."
+    ],
+    "gaps": [
+      "Areas other than the main screen open the shell placeholder card; they are not implemented.",
+      "The author syntax-checked the module with node --check; it was not run in a browser by the author. Behavior described here is read from the code."
+    ]
+  }
+}

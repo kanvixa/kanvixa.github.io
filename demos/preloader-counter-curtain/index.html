@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preloader Counter Curtain · giant counter and a rising color curtain</title>
+<link rel="stylesheet" href="preloader-counter-curtain.css">
+</head>
+<body>
+
+<!-- The preloader. It starts hidden so the page is never trapped when the script
+     does not run; the script shows it, counts to 100 and lifts the curtain. -->
+<div class="cc cc--screen" data-counter-curtain role="progressbar" aria-label="Loading page" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
+  <div class="cc__layer cc__layer--c" aria-hidden="true"></div>
+  <div class="cc__layer cc__layer--b" aria-hidden="true"></div>
+  <div class="cc__face" aria-hidden="true">
+    <p class="cc__label">Kiln &amp; Co. · firing up the studio</p>
+    <p class="cc__count"><span class="cc__num">0</span><span class="cc__pct">%</span></p>
+    <div class="cc__bar"><i></i></div>
+  </div>
+</div>
+
+<!-- Sample page revealed by the curtain: replace with your own. -->
+<main class="cc-page">
+  <header class="cc-page__nav">
+    <a class="cc-page__brand" href="#">Kiln &amp; Co.</a>
+    <a class="cc-page__navlink" href="#">Visit the studio</a>
+  </header>
+  <div class="cc-page__hero">
+    <div class="cc-page__copy">
+      <p class="cc-page__eyebrow">Handmade ceramics, small batches</p>
+      <h1>Worth the three-second wait.</h1>
+      <p class="cc-page__lead">The counter you just saw runs from 0 to 100 while the page gets ready, then a curtain in three colors lifts out of the way.</p>
+      <button class="cc-page__replay" type="button" data-counter-curtain-replay>Replay the preloader</button>
+    </div>
+    <!-- A still copy of the preloader at 64%, filled in by the script. Decorative. -->
+    <div class="cc-page__preview" aria-hidden="true">
+      <div class="cc" data-counter-curtain-still="64"></div>
+    </div>
+  </div>
+</main>
+
+<script src="preloader-counter-curtain.js"></script>
+</body>
+</html>

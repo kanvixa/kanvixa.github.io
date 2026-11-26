@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Effect study: scroll effects for a reading page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&family=Source+Serif+4:opsz,wght@8..60,700&display=swap">
+<link rel="stylesheet" href="leitura.css">
+</head>
+<body id="topo">
+<!-- Barra de progresso e contador de seção: só aparecem quando o script roda -->
+<div class="progresso" aria-hidden="true"><i></i></div>
+<p class="contador caixa" aria-hidden="true"><b>00 / 08</b><span>Featured</span></p>
+<main>
+
+<section class="chamada" data-secao="Featured" aria-labelledby="t-cinco">
+  <div>
+    <p class="caixa">Featured systems</p>
+    <h2 class="peso" id="t-cinco"><span class="mascara"><span>The top</span></span><span class="mascara"><span>five.</span></span></h2>
+  </div>
+  <p class="serifa">Five systems I designed and built.<br>In all of them, the rule comes first and a person confirms.</p>
+</section>
+
+<!-- 01 -->
+<section class="faixa" data-secao="Autonomous Invoice" style="--f:var(--salvia);--disco:var(--rosado)" aria-labelledby="s1">
+  <div>
+    <p class="cab caixa"><b>01</b> / 05 &nbsp;·&nbsp; Tax</p>
+    <h3 class="peso" id="s1">Autonomous Invoice</h3>
+    <p class="serifa">Reads the XML, decides from the document and the master data, and prepares the incoming-invoice entry, with every decision explained.</p>
+    <dl class="sabe">
+      <div><dt class="caixa">Rule</dt><dd>Document and master data decide before any statistics.</dd></div>
+      <div><dt class="caixa">AI</dt><dd>Steps in only for the ambiguous case, and the line is flagged.</dd></div>
+      <div><dt class="caixa">Person</dt><dd>Sees the full simulation and confirms before anything is saved.</dd></div>
+    </dl>
+    <div class="acoes">
+      <a class="acao" href="#">Open in the hub <span aria-hidden="true">↗</span></a>
+      <details open>
+        <summary>Read the full case</summary>
+        <div class="caso">
+          <p>Posting an incoming invoice touches inventory, taxes, the tax ledger, accounts payable, the purchase order and the budget, all at once. It is the hardest project I have led: automating without losing control.</p>
+          <p>I gathered the requirements with the teams that use it and turned their answers into written rules. The system reads the XML, decides from the source, simulates the full entry and only writes to the company's ERP what passes every check. Whatever does not pass is held, with the reason in writing.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+  <div class="palco">
+    <i class="disco" aria-hidden="true"></i><span class="num peso" aria-hidden="true">01</span>
+    <div class="moldura"><div class="tela" role="img" aria-label="Mini screen of Autonomous Invoice with sample data: the steps of an invoice, from the XML arriving to the person's confirmation.">
+      <div class="barra"><i></i><b>Relay Hub</b><span>Autonomous Invoice</span><span class="selo">sample data</span></div>
+      <div class="corpo">
+        <h4>Invoice 000.123</h4>
+        <div class="linha">The invoice XML arrives <em class="ok">✓ done</em></div>
+        <div class="linha">Supplier and items <em>source: document</em></div>
+        <div class="linha">Operation type <em>source: master data</em></div>
+        <div class="linha">Account for item 3 <em class="ia">AI: ambiguous case</em></div>
+        <div class="linha vez">A person confirms only the exception <em>Confirm</em></div>
+        <div class="linha">The entry is posted to the ERP <em>queued</em></div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="faixa inv" data-secao="GRIA" style="--f:var(--areia);--disco:var(--salvia)" aria-labelledby="s2">
+  <div>
+    <p class="cab caixa"><b>02</b> / 05 &nbsp;·&nbsp; Finance and accounting</p>
+    <h3 class="peso" id="s2">GRIA</h3>
+    <p class="serifa">A complete accounting-office system, with clients, obligations, tax, accounting and payroll, built inside the hub.</p>
+    <dl class="sabe">
+      <div><dt class="caixa">Office</dt><dd>Clients, obligations and due dates on a single dashboard.</dd></div>
+      <div><dt class="caixa">AI</dt><dd>Drafts the entry straight from the document.</dd></div>
+      <div><dt class="caixa">Person</dt><dd>The accountant reviews and confirms before closing.</dd></div>
+    </dl>
+    <div class="acoes">
+      <a class="acao" href="#">Open in the hub <span aria-hidden="true">↗</span></a>
+      <details>
+        <summary>Read the full case</summary>
+        <div class="caso"><p>The full GRIA case goes here: where the office stood, what I built and how each module talks to the others.</p></div>
+      </details>
+    </div>
+  </div>
+  <div class="palco">
+    <i class="disco" aria-hidden="true"></i><span class="num peso" aria-hidden="true">02</span>
+    <div class="moldura"><div class="tela" role="img" aria-label="Mini screen of GRIA with sample data: the module menu and the list of obligations by client.">
+      <div class="barra"><i></i><b>Relay Hub</b><span>GRIA</span><span class="selo">sample data</span></div>
+      <div class="corpo duas">
+        <ul class="menu">
+          <li>Clients</li><li class="aqui">Obligations</li><li>Tax</li><li>Accounting</li><li>Payroll</li>
+        </ul>
+        <div>
+          <h4>This week's obligations</h4>
+          <div class="linha">Client A · Monthly tax return <em class="ok">✓ filed</em></div>
+          <div class="linha">Client B · Monthly payroll <em class="ia">draft ready</em></div>
+          <div class="linha vez">Client C · Month-end close <em>Review</em></div>
+          <div class="linha">Client D · Tax slip <em>document missing</em></div>
+          <div class="linha">Client E · Monthly tax return <em>queued</em></div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="faixa" data-secao="People Management" style="--f:var(--rosado);--disco:var(--salvia)" aria-labelledby="s3">
+  <div>
+    <p class="cab caixa"><b>03</b> / 05 &nbsp;·&nbsp; People</p>
+    <h3 class="peso" id="s3">People Management</h3>
+    <p class="serifa">Working from payroll, it opens interviews and probation check-ins on time, and HR records what was discussed.</p>
+    <dl class="sabe">
+      <div><dt class="caixa">Payroll</dt><dd>A hire or an exit becomes a conversation in the queue, with a due date.</dd></div>
+      <div><dt class="caixa">AI</dt><dd>Analyzes the answers with no names and no personal identifiers.</dd></div>
+      <div><dt class="caixa">Person</dt><dd>HR leads the conversation and records what was said.</dd></div>
+    </dl>
+    <div class="acoes">
+      <a class="acao" href="#">Open in the hub <span aria-hidden="true">↗</span></a>
+      <details>
+        <summary>Read the full case</summary>
+        <div class="caso"><p>Interviews and follow-up conversations depend on dates that change with every hire and every exit. The system takes care of the calendar and the queues, and the HR team keeps the conversation.</p></div>
+      </details>
+    </div>
+  </div>
+  <div class="palco">
+    <i class="disco" aria-hidden="true"></i><span class="num peso" aria-hidden="true">03</span>
+    <div class="moldura"><div class="tela" role="img" aria-label="Mini screen of People Management with sample data: HR's queue of conversations by due date.">
+      <div class="barra"><i></i><b>Relay Hub</b><span>People Management</span><span class="selo">sample data</span></div>
+      <div class="corpo">
+        <h4>Pending, by due date</h4>
+        <div class="linha vez">Employee A · Probation check-in <em>Record</em></div>
+        <div class="linha">Employee B · Exit interview <em>due this week</em></div>
+        <div class="linha">Employee C · Probation check-in <em>opened from payroll</em></div>
+        <div class="linha">Employee D · Feedback to manager <em class="ok">✓ done</em></div>
+        <div class="linha">Period analysis <em class="ia">AI: answers without names</em></div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="faixa inv" data-secao="Sales BI" style="--f:var(--creme);--disco:var(--rosado)" aria-labelledby="s4">
+  <div>
+    <p class="cab caixa"><b>04</b> / 05 &nbsp;·&nbsp; Sales</p>
+    <h3 class="peso" id="s4">Sales BI</h3>
+    <p class="serifa">Sales analytics inside the hub: the department builds its own dashboards and every number explains how it is calculated.</p>
+    <dl class="sabe">
+      <div><dt class="caixa">Rule</dt><dd>Every number shows its formula and where the data comes from.</dd></div>
+      <div><dt class="caixa">AI</dt><dd>Drafts a dashboard from a written request.</dd></div>
+      <div><dt class="caixa">Person</dt><dd>The department adjusts and saves its own dashboard.</dd></div>
+    </dl>
+    <div class="acoes">
+      <a class="acao" href="#">Open in the hub <span aria-hidden="true">↗</span></a>
+      <details>
+        <summary>Read the full case</summary>
+        <div class="caso"><p>The full Sales BI case goes here: why the analytics engine lives inside the hub, how a written question becomes a draft and how every number is checked.</p></div>
+      </details>
+    </div>
+  </div>
+  <div class="palco">
+    <i class="disco" aria-hidden="true"></i><span class="num peso" aria-hidden="true">04</span>
+    <div class="moldura"><div class="tela" role="img" aria-label="Mini screen of Sales BI with sample data: a written request and the chart draft prepared by the AI.">
+      <div class="barra"><i></i><b>Relay Hub</b><span>Sales BI</span><span class="selo">sample data</span></div>
+      <div class="corpo">
+        <div class="pedido"><small>Written request</small>Sales by region, compared with the previous period</div>
+        <div class="barras">
+          <ul>
+            <li>Region A <u style="width:86%"></u></li>
+            <li>Region B <u style="width:64%"></u></li>
+            <li>Region C <u style="width:47%"></u></li>
+            <li>Region D <u style="width:28%"></u></li>
+          </ul>
+          <p>How it is calculated: sum of invoiced orders in the period, by customer region.</p>
+        </div>
+        <div class="linha vez">AI draft ready for review <em>Save</em></div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="faixa" data-secao="AUTO CRM" style="--f:var(--salvia);--disco:var(--areia)" aria-labelledby="s5">
+  <div>
+    <p class="cab caixa"><b>05</b> / 05 &nbsp;·&nbsp; Sales</p>
+    <h3 class="peso" id="s5">AUTO CRM</h3>
+    <p class="serifa">The CRM that managers set up themselves: pipeline, targets and cadences on screen, accounts and prospecting in one place.</p>
+    <dl class="sabe">
+      <div><dt class="caixa">Rule</dt><dd>Every logged contact already sets the date of the next one.</dd></div>
+      <div><dt class="caixa">AI</dt><dd>Writes the follow-up message and sums up the customer before the visit.</dd></div>
+      <div><dt class="caixa">Person</dt><dd>The sales rep reviews, sends and leads the negotiation.</dd></div>
+    </dl>
+    <div class="acoes">
+      <a class="acao" href="#">Open in the hub <span aria-hidden="true">↗</span></a>
+      <details>
+        <summary>Read the full case</summary>
+        <div class="caso"><p>I mapped with the sales team how accounts and prospecting worked, then designed and built the system, from the database to the screen. Columns, targets, cadences and message templates are configured on screen, with no code.</p></div>
+      </details>
+    </div>
+  </div>
+  <div class="palco">
+    <i class="disco" aria-hidden="true"></i><span class="num peso" aria-hidden="true">05</span>
+    <div class="moldura"><div class="tela" role="img" aria-label="Mini screen of AUTO CRM with sample data: the sales rep's pipeline in four columns.">
+      <div class="barra"><i></i><b>Relay Hub</b><span>AUTO CRM</span><span class="selo">sample data</span></div>
+      <div class="corpo">
+        <h4>My pipeline</h4>
+        <div class="funil">
+          <ul><li style="all:unset"><strong>New lead</strong></li><li>Company A<small>from the campaign</small></li><li>Company B<small>first contact</small></li></ul>
+          <ul><li style="all:unset"><strong>In contact</strong></li><li>Company C<small>follow-up today</small></li><li>Company D<small>AI summary ready</small></li><li>Company E<small>follow-up overdue</small></li></ul>
+          <ul><li style="all:unset"><strong>Quote</strong></li><li>Company F<small>awaiting reply</small></li></ul>
+          <ul><li style="all:unset"><strong>Closed</strong></li><li>Company G<small>order placed</small></li><li>Company H<small>new cycle</small></li></ul>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- Todos os sistemas -->
+<section class="todos" data-secao="All systems" aria-labelledby="t-todos">
+  <p class="gigante peso" aria-hidden="true">All systems</p>
+  <div class="trilho">
+  <div class="abre">
+    <p class="caixa">The whole hub</p>
+    <h2 class="peso" id="t-todos"><span class="mascara"><span>All</span></span><span class="mascara"><span>systems.</span></span></h2>
+    <p class="serifa">The rest, by department.<br>All open with the same login.</p>
+  </div>
+    <div class="grupo">
+      <h3 class="caixa">Tax</h3>
+      <ul>
+        <li><b>Debit Note</b><span>Creates the note from the order.</span></li>
+        <li><b>Invoice × order matching</b><span>Checks invoice against order, to the cent.</span></li>
+        <li><b>Budget control</b><span>Shows the budget before the purchase goes out.</span></li>
+        <li><b>Budget planning</b><span>Each manager builds the year's budget.</span></li>
+      </ul>
+    </div>
+    <div class="grupo">
+      <h3 class="caixa">Sales</h3>
+      <ul>
+        <li><b>Customer win-back</b><span>Finds inactive customers and restarts contact.</span></li>
+        <li><b>CRM pipelines</b><span>Each team tracks its own pipeline.</span></li>
+        <li><b>Leads and campaigns</b><span>Takes the campaign lead and routes it.</span></li>
+        <li><b>Customer X-ray</b><span>Gathers each customer's history and purchases.</span></li>
+        <li><b>AI customer service</b><span>Replies on WhatsApp and hands over to a person.</span></li>
+        <li><b>Available to sell</b><span>Shows what can be delivered on time.</span></li>
+      </ul>
+    </div>
+    <div class="grupo">
+      <h3 class="caixa">People</h3>
+      <ul>
+        <li><b>Engagement survey</b><span>Anonymous surveys with an instant report.</span></li>
+        <li><b>TV Carousel</b><span>The right message on each department's TV.</span></li>
+      </ul>
+    </div>
+    <div class="grupo">
+      <h3 class="caixa">Operations</h3>
+      <ul>
+        <li><b>Import planning</b><span>Tells what to buy and by when.</span></li>
+        <li><b>Reel inventory</b><span>Measures the wire on a reel from a photo.</span></li>
+        <li><b>Stockroom</b><span>Logs material check-outs and returns.</span></li>
+        <li><b>Vehicle control</b><span>Books vehicles and logs every trip.</span></li>
+      </ul>
+    </div>
+    <div class="grupo">
+      <h3 class="caixa">Knowledge</h3>
+      <ul>
+        <li><b>Knowledge base</b><span>Keeps each area's rules and answers.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Quem sou -->
+<section class="quem" data-secao="About" aria-labelledby="t-quem">
+  <div class="cima">
+    <div>
+      <p class="caixa">About</p>
+      <h2 class="peso" id="t-quem"><span class="mascara"><span>Software</span></span><span class="mascara"><span>engineer.</span></span></h2>
+    </div>
+    <div class="texto">
+      <p>I graduated in Software Engineering in 2026. I design and build AI-powered systems that already run in production at a manufacturing company, with human oversight.</p>
+      <p>Before code, I worked in infrastructure and in financial control. That helps me follow a problem from the server to the business rule and to the screen the team uses.</p>
+    </div>
+  </div>
+  <div class="trajeto"><i class="fio" aria-hidden="true"></i>
+  <ol class="passos">
+    <li><span class="peso" aria-hidden="true">01</span><b class="caixa">Infrastructure</b><p>I started out looking after networks and servers.</p></li>
+    <li><span class="peso" aria-hidden="true">02</span><b class="caixa">Financial control</b><p>I learned how a company measures budget and results.</p></li>
+    <li><span class="peso" aria-hidden="true">03</span><b class="caixa">Software Engineering</b><p>I studied and began writing the systems the teams asked for.</p></li>
+    <li><span class="peso" aria-hidden="true">04</span><b class="caixa">AI-powered systems</b><p>Today I design and build the hub and the systems that live in it.</p></li>
+  </ol></div>
+</section>
+
+</main>
+
+<!-- Contato e rodapé -->
+<footer data-secao="Contact" aria-labelledby="t-fim">
+  <p class="caixa">Contact</p>
+  <h2 class="peso" id="t-fim"><span class="pal">Your</span> <span class="pal">Name</span></h2>
+  <div class="fim">
+    <p class="serifa">To talk about AI-powered systems,<br>drop me a line.</p>
+    <nav aria-label="Contact">
+      <a class="acao" href="#">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a class="acao" href="#">Email <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+  <div class="pe">
+    <span class="caixa">Your Name · Your role</span>
+    <a class="caixa" href="#topo">Back to top ↑</a>
+  </div>
+</footer>
+<!-- GSAP só anima: sem ele (ou sem script) a página fica como está, legível -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="leitura.js"></script>
+</body>
+</html>

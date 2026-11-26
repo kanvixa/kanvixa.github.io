@@ -1,0 +1,124 @@
+/* Browser Mockup — HTML and CSS only. The component is .mbr; everything after "demo page" is example content.
+   Theme: data-theme="light" | "dark" | "auto" (auto follows prefers-color-scheme). */
+:root {
+  --violet: #7c3aed; --magenta: #ff2d87; --orange: #ff7a1a; --yellow: #ffd60a;
+  --cyan: #22d3ee; --mint: #2dd4a7; --blue: #3b82f6; --night: #0a0a12; --paper: #f7f5ff;
+  --font: "Mona Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+}
+
+/* ---------- the component ---------- */
+.mbr {
+  --mbr-ratio: 16 / 10;        /* viewport shape; set to auto and give .mbr__viewport a height for a free size */
+  --mbr-radius: 14px;          /* window corners */
+  --mbr-chrome: #eceaf6;       /* tab strip */
+  --mbr-bar: #fbfaff;          /* toolbar and active tab */
+  --mbr-field: #eceaf6;        /* address field */
+  --mbr-line: #d6d2e8;         /* hairlines */
+  --mbr-ink: #2a2740;          /* tab and address text */
+  --mbr-muted: #6f6b8a;        /* inactive tabs, icons */
+  --mbr-page: #fff;            /* viewport background behind the slot */
+  --mbr-shadow: 0 30px 80px -20px rgba(20, 10, 60, .55), 0 0 0 1px rgba(20, 10, 60, .12);
+  display: flex; flex-direction: column; min-width: 0;
+  border-radius: var(--mbr-radius); overflow: hidden;
+  background: var(--mbr-chrome); box-shadow: var(--mbr-shadow);
+  color: var(--mbr-ink); font: 13px/1.3 var(--font);
+}
+.mbr[data-theme="dark"] {
+  --mbr-chrome: #14131f; --mbr-bar: #22202f; --mbr-field: #14131f; --mbr-line: #34314a;
+  --mbr-ink: #f1effc; --mbr-muted: #a09cbb; --mbr-page: #0a0a12;
+}
+@media (prefers-color-scheme: dark) {
+  .mbr[data-theme="auto"] {
+    --mbr-chrome: #14131f; --mbr-bar: #22202f; --mbr-field: #14131f; --mbr-line: #34314a;
+    --mbr-ink: #f1effc; --mbr-muted: #a09cbb; --mbr-page: #0a0a12;
+  }
+}
+
+.mbr__tabs { display: flex; align-items: flex-end; gap: 4px; height: 40px; padding: 0 10px; overflow: hidden; }
+.mbr__dots { display: flex; gap: 7px; align-self: center; margin-right: 10px; }
+.mbr__dots i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+.mbr__dots i:nth-child(2) { background: #febc2e; }
+.mbr__dots i:nth-child(3) { background: #28c840; }
+.mbr__tab {
+  display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 210px; height: 32px; padding: 0 12px;
+  border-radius: 9px 9px 0 0; color: var(--mbr-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.mbr__tab i { flex: none; width: 12px; height: 12px; border-radius: 4px; background: linear-gradient(135deg, var(--magenta), var(--violet)); }
+.mbr__tab.is-active { background: var(--mbr-bar); color: var(--mbr-ink); font-weight: 600; }
+.mbr__tab--add { flex: none; padding: 0 8px; font-size: 18px; }
+
+.mbr__bar { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; background: var(--mbr-bar); border-bottom: 1px solid var(--mbr-line); }
+.mbr__nav { display: flex; gap: 12px; flex: none; }
+.mbr__nav i { width: 9px; height: 9px; border: solid var(--mbr-muted); border-width: 2px 0 0 2px; transform: rotate(-45deg); }
+.mbr__nav i:nth-child(2) { transform: rotate(135deg); opacity: .45; }
+.mbr__nav i:nth-child(3) { width: 12px; height: 12px; border-width: 2px; border-right-color: transparent; border-radius: 50%; transform: none; }
+.mbr__url {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px;
+  border-radius: 99px; background: var(--mbr-field); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.mbr__url i { flex: none; width: 9px; height: 8px; border-radius: 2px; background: var(--mint); box-shadow: 0 -4px 0 -2px var(--mbr-bar), 0 -5px 0 0 var(--mint); }
+.mbr__more { flex: none; width: 4px; height: 4px; border-radius: 50%; background: var(--mbr-muted); box-shadow: 0 -7px 0 var(--mbr-muted), 0 7px 0 var(--mbr-muted); margin: 0 6px; }
+
+/* The slot. It scrolls inside the frame and can be reached with the keyboard. */
+.mbr__viewport { aspect-ratio: var(--mbr-ratio); overflow: auto; background: var(--mbr-page); color-scheme: light; }
+.mbr[data-theme="dark"] .mbr__viewport { color-scheme: dark; }
+.mbr__viewport:focus-visible { outline: 3px solid var(--yellow); outline-offset: -3px; }
+
+/* ---------- demo page ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; color: #fff; font: 17px/1.5 var(--font);
+  background: linear-gradient(125deg, var(--violet) 0%, var(--magenta) 52%, var(--orange) 100%);
+}
+h1, h2, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+.demo { padding: clamp(24px, 5vh, 48px) clamp(16px, 4vw, 56px) 56px; }
+.demo__head { max-width: 760px; }
+.demo__eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--yellow); }
+.demo__head h1 { margin-top: 8px; font-size: clamp(30px, 4.4vw, 54px); line-height: 1.02; letter-spacing: -.035em; }
+.demo__head p:last-child { margin-top: 10px; }
+.demo__stage { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(16px, 3vw, 40px); align-items: start; margin-top: clamp(20px, 4vh, 36px); }
+.demo__stage .mbr:nth-child(2) { margin-top: 56px; }
+@media (max-width: 860px) {
+  .demo__stage { grid-template-columns: 1fr; }
+  .demo__stage .mbr:nth-child(2) { margin-top: 0; }
+}
+
+/* Example content for the slot: a small landing page drawn with CSS. */
+.site { min-height: 100%; padding: 18px clamp(14px, 3vw, 28px) 24px; background: #fff; color: var(--night); font-size: 14px; }
+.site__nav { display: flex; align-items: center; gap: 18px; color: #55516e; }
+.site__nav b { margin-right: auto; font-size: 17px; letter-spacing: -.02em; color: var(--night); }
+.site__hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; align-items: center; margin-top: 22px; }
+.site h2 { font-size: clamp(22px, 2.6vw, 34px); line-height: 1.05; letter-spacing: -.03em; }
+.site__hero p { margin-top: 10px; color: #55516e; }
+.site__cta { display: inline-block; margin-top: 14px; padding: 9px 18px; border-radius: 99px; background: var(--violet); color: #fff; font-weight: 700; }
+.site__art { position: relative; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: linear-gradient(135deg, var(--yellow), var(--orange) 55%, var(--magenta)); }
+.site__art i { position: absolute; border-radius: 50%; }
+.site__art i:nth-child(1) { width: 62%; aspect-ratio: 1; left: -12%; bottom: -24%; background: var(--violet); }
+.site__art i:nth-child(2) { width: 40%; aspect-ratio: 1; right: 8%; top: 10%; background: var(--cyan); }
+.site__art i:nth-child(3) { width: 30%; height: 12%; right: 12%; bottom: 14%; border-radius: 99px; background: #fff; }
+.site__cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
+.site__cards li { padding: 14px; border-radius: 14px; background: var(--paper); color: #55516e; }
+.site__cards b { display: block; font-size: 22px; letter-spacing: -.02em; color: var(--violet); }
+.site__cards li:nth-child(2) b { color: #d6116a; }
+.site__cards li:nth-child(3) b { color: #0b7a5e; }
+.site__more { margin-top: 24px; padding: 14px; border-radius: 14px; border: 2px dashed #d6d2e8; color: #55516e; }
+
+.site--night { background: var(--night); color: #fff; }
+.site--night .site__nav, .site--night .site__hero p, .site--night .site__cards li, .site--night .site__more { color: #c9c5e3; }
+.site--night .site__nav b { color: #fff; }
+.site--night .site__cta { background: var(--yellow); color: var(--night); }
+.site--night .site__art { background: linear-gradient(135deg, var(--blue), var(--violet) 55%, var(--magenta)); }
+.site--night .site__art i:nth-child(1) { background: var(--cyan); }
+.site--night .site__art i:nth-child(2) { background: var(--yellow); }
+.site--night .site__cards li { background: #17162a; }
+.site--night .site__cards b { color: var(--cyan); }
+.site--night .site__cards li:nth-child(2) b { color: var(--yellow); }
+.site--night .site__cards li:nth-child(3) b { color: var(--mint); }
+.site--night .site__more { border-color: #34314a; }
+@media (max-width: 520px) {
+  .site__nav span { display: none; }
+  .site__hero, .site__cards { grid-template-columns: 1fr; }
+}

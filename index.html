@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanvixa ·Interfaces for developers and AI builders</title>
+<meta name="description" content="Prototype storefront: pages, sections, components, 3D and system screens. Every item ships with live demo, source code and ready prompts for AI agents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,300..800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="app.css?v=mwy4mruz">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#/" aria-label="Kanvixa, home"><span class="mark" aria-hidden="true"></span><span data-brand>Kanvixa</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#/" data-nav="explore">Explore</a>
+    <a href="#/pricing" data-nav="pricing">Pricing</a>
+    <a href="#/license" data-nav="license">License</a>
+  </nav>
+  <div class="top-right">
+    <div class="theme" role="group" aria-label="Visual direction">
+      <button type="button" data-theme-btn="dark" aria-pressed="true">Dark</button>
+      <button type="button" data-theme-btn="earth" aria-pressed="false">Earth</button>
+    </div>
+    <a class="btn btn-solid" href="#/pricing">Get access</a>
+  </div>
+</header>
+<main id="main" tabindex="-1"></main>
+<footer class="foot">
+  <p><span data-brand>Kanvixa</span> prototype with sample data: prices, counts and availability are placeholders.</p>
+</footer>
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <header><h2 id="sheet-title"></h2><button type="button" class="btn" data-close>Close</button></header>
+  <pre id="sheet-body" tabindex="0"></pre>
+  <footer><span id="sheet-note"></span><button type="button" class="btn btn-solid" data-copy>Copy</button></footer>
+</dialog>
+<script src="app.js?v=mwy4mruz"></script>
+</body>
+</html>

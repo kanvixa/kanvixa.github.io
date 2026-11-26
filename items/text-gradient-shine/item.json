@@ -1,0 +1,122 @@
+{
+  "slug": "text-gradient-shine",
+  "title": "Text Gradient Shine",
+  "kind": "animation",
+  "category": "Text effects",
+  "description": "Real, selectable text filled with a gradient that keeps flowing, plus a glint of light that sweeps across it once per loop. The effect is pure CSS; a tiny script only staggers the elements and pauses them off screen.",
+  "tags": [
+    "text-effect",
+    "animation",
+    "gradient-text",
+    "shine",
+    "background-clip",
+    "css-only",
+    "vivid",
+    "dark",
+    "free",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "One CSS class with variables and a single keyframe; the script is optional."
+  },
+  "free": true,
+  "source": {
+    "folder": "demos/text-gradient-shine/",
+    "files": [
+      "index.html",
+      "text-gradient-shine.js",
+      "text-gradient-shine.css"
+    ],
+    "note": "Self-contained: no images, no fonts, no network requests; every picture is drawn in code. Syntax-checked with node --check and read through; not run in a browser by the author, so every mode below still needs to be seen once."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/text-gradient-shine/TextGradientShine.<ext>",
+      "from": "index.html",
+      "role": "markup: sample page with a three-line headline and three stat numbers using `.shine` and its variants; extension follows the detected stack"
+    },
+    {
+      "path": "components/{{brand}}/text-gradient-shine/text-gradient-shine.js",
+      "from": "text-gradient-shine.js",
+      "role": "optional: staggers the animation start and pauses every `[data-gradient-shine]` while it is off screen"
+    },
+    {
+      "path": "components/{{brand}}/text-gradient-shine/text-gradient-shine.css",
+      "from": "text-gradient-shine.css",
+      "role": "the effect: variables, two background layers clipped to the text, one keyframe, variants, reduced-motion and forced-colors rules, sample page"
+    }
+  ],
+  "dependencies": [],
+  "media": [],
+  "props": [
+    {
+      "name": "--shine-colors",
+      "where": "text-gradient-shine.css, .shine",
+      "type": "color list",
+      "default": "#7c3aed, #ff2d87, #ff7a1a, #ffd60a, #ff2d87, #7c3aed",
+      "note": "First and last color must be equal."
+    },
+    {
+      "name": "--shine-solid",
+      "where": "text-gradient-shine.css, .shine",
+      "type": "color",
+      "default": "#ff2d87",
+      "note": "Plain color when clipping to text is unsupported."
+    },
+    {
+      "name": "--shine-angle",
+      "where": "text-gradient-shine.css, .shine",
+      "type": "CSS angle",
+      "default": "100deg"
+    },
+    {
+      "name": "--shine-glint / --shine-glint-width",
+      "where": "text-gradient-shine.css, .shine",
+      "type": "color / percentage",
+      "default": "rgb(255 255 255 / .95) / 5%"
+    },
+    {
+      "name": "--shine-duration",
+      "where": "text-gradient-shine.css, .shine",
+      "type": "CSS time",
+      "default": "6s",
+      "note": "One color loop; the glint crosses in the first 45% (see @keyframes shine-run)."
+    },
+    {
+      "name": ".shine--ice / .shine--sun",
+      "where": "text-gradient-shine.css",
+      "type": "modifier classes",
+      "default": "cool and warm variants",
+      "note": "Only variables change."
+    },
+    {
+      "name": "STAGGER",
+      "where": "text-gradient-shine.js",
+      "type": "number (s)",
+      "default": "0.35",
+      "note": "0 keeps all elements in step."
+    },
+    {
+      "name": "ROOT_MARGIN",
+      "where": "text-gradient-shine.js",
+      "type": "CSS margin string",
+      "default": "80px"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the CSS removes the animation; the gradient is still and the glint stays parked outside the text.",
+    "pausing": "The script sets data-paused (animation-play-state: paused) on each element while it is outside the viewport plus ROOT_MARGIN.",
+    "other": [
+      "The text is ordinary DOM text: readable by screen readers, selectable and searchable; nothing is duplicated.",
+      "In forced-colors mode the gradient is dropped and the text uses CanvasText.",
+      "Where background-clip: text is unsupported the text falls back to --shine-solid."
+    ],
+    "gaps": [
+      "Contrast depends on the colors chosen and on where the gradient is at a given moment; the lighter stops were not measured against every background.",
+      "The loop has no pause control (WCAG 2.2.2) other than reduced motion.",
+      "A gradient at an angle other than 90deg can show a faint seam where the pattern repeats.",
+      "Syntax-checked with node --check and read through; not run in a browser by the author, so every mode above still needs to be seen once."
+    ]
+  }
+}

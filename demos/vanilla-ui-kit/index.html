@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vanilla UI Kit</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+/* Showcase page only. The kit itself is kit.css and kit.js; colors come from the kit's tokens. */
+:root { --vk-nav-w: 208px; --vk-top-h: 60px; --vk-gap: 16px; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: grid; grid-template-rows: var(--vk-top-h) minmax(0, 1fr);
+  height: 100dvh; overflow: hidden;   /* the page never scrolls; the navigation and the content do */
+  background: var(--ui-bg); color: var(--ui-text); font: 15px/1.5 var(--ui-font);
+}
+.vk-top { display: flex; align-items: center; gap: 12px; padding: 0 20px; border-bottom: 1px solid var(--ui-line); }
+.vk-top h1 { margin: 0; font-size: 18px; font-weight: 650; letter-spacing: -.01em; white-space: nowrap; }
+.vk-top p { flex: 1; min-width: 0; margin: 0; overflow: hidden; color: var(--ui-muted); font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+
+.vk-shell { display: grid; grid-template-columns: var(--vk-nav-w) minmax(0, 1fr); min-height: 0; }
+.vk-nav { overflow-y: auto; padding: 14px 10px; border-right: 1px solid var(--ui-line); }
+.vk-nav h2 { margin: 0 0 6px; padding: 0 10px; color: var(--ui-muted); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.vk-nav ul { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; }
+.vk-nav__link { display: block; padding: 5px 10px; border-radius: 6px; color: var(--ui-muted); font-size: 14px; text-decoration: none; }
+.vk-nav__link:hover { background: var(--ui-card); color: var(--ui-text); }
+.vk-nav__link:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: -2px; }
+
+.vk-main { position: relative; overflow-y: auto; padding: 16px 20px 32px; }
+.vk-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--vk-gap); align-items: start; }
+.vk-sec { grid-column: span 6; min-width: 0; padding: 14px 16px 16px; border: 1px solid var(--ui-line); border-radius: 12px; }
+.vk-span-2 { grid-column: span 2; }
+.vk-span-3 { grid-column: span 3; }
+.vk-sec__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.vk-sec__title { margin: 0; font-size: 15px; font-weight: 650; outline: none; }
+.vk-sec__title:focus-visible { text-decoration: underline; text-decoration-color: var(--ui-accent); text-underline-offset: 4px; }
+.vk-sec__call { color: var(--ui-muted); font: 12px/1.5 var(--ui-mono); white-space: nowrap; }
+.vk-sec__body { display: grid; gap: 12px; min-width: 0; }
+
+.vk-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.vk-stack { display: grid; gap: 12px; min-width: 0; }
+.vk-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.vk-toolbar { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); align-items: center; gap: 12px; }
+.vk-note { margin: 0; color: var(--ui-muted); font-size: 13px; }
+.vk-text { margin: 0; }
+.vk-label { margin-bottom: -6px; color: var(--ui-muted); font-size: 13px; }
+.vk-list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.vk-scroll { max-height: 168px; overflow-y: auto; }
+.vk-person { padding: 6px 10px; border-radius: 6px; background: var(--ui-card); font-size: 14px; }
+.vk-trend { display: grid; grid-template-columns: minmax(0, 1fr) auto 64px; align-items: center; gap: 12px; padding: 4px 0; font-size: 14px; }
+.vk-trend strong { text-align: right; font-variant-numeric: tabular-nums; }
+.vk-swap { min-height: 46px; }
+
+@media (max-width: 1100px) {
+  .vk-span-2 { grid-column: span 3; }
+  .vk-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  body { grid-template-rows: auto minmax(0, 1fr); }
+  .vk-top { flex-wrap: wrap; gap: 2px 12px; padding: 10px 16px; }
+  .vk-top p { flex-basis: 100%; white-space: normal; }
+  .vk-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .vk-nav { overflow: auto hidden; padding: 8px 12px; border-right: 0; border-bottom: 1px solid var(--ui-line); }
+  .vk-nav h2 { display: none; }
+  .vk-nav ul { display: flex; gap: 4px; }
+  .vk-nav__link { white-space: nowrap; border: 1px solid var(--ui-line); padding: 6px 12px; }
+  .vk-main { padding: 12px 12px 24px; }
+  .vk-sec, .vk-span-2, .vk-span-3 { grid-column: span 6; }
+  .vk-toolbar { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+  .vk-stats { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<header class="vk-top">
+  <h1>Vanilla UI Kit</h1>
+  <p>Plain JavaScript functions that return DOM elements. There is no build step and no dependency.</p>
+  <span class="ui-badge ui-badge--accent" id="vk-count"></span>
+</header>
+<div class="vk-shell">
+  <nav class="vk-nav" aria-label="Components">
+    <h2>Components</h2>
+    <ul id="vk-nav-list"></ul>
+  </nav>
+  <main class="vk-main" id="vk-main" tabindex="-1">
+    <div class="vk-grid" id="vk-grid"></div>
+    <noscript><p>This showcase is built with JavaScript. Enable JavaScript to see the components.</p></noscript>
+  </main>
+</div>
+<script src="kit.js"></script>
+<script src="showcase.js"></script>
+</body>
+</html>

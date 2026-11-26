@@ -1,0 +1,62 @@
+{
+  "slug": "route-world-map",
+  "title": "Route World Map",
+  "kind": "system-screen",
+  "category": "System screens / maps and logistics",
+  "description": "A dark world map drawn in plain SVG with arced routes, a trace that travels from origin to destination, pulsing city markers and bars proportional to the volume each destination receives. A scrolling route list, a status filter and four totals are linked to the map, so pointing at a route on either side highlights it on the other.",
+  "tags": ["world-map", "routes", "logistics", "sales", "dashboard", "svg", "arcs", "equirectangular", "filter", "dark", "responsive", "vanilla-js", "no-build", "no-dependencies"],
+  "tier": {
+    "value": "L",
+    "reason": "A full screen with its own projection and SVG renderer, animated routes, a linked list with filter and totals, and a bundled data file of country outlines."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/route-world-map/",
+    "files": ["index.html", "route-world-map.css", "route-world-map.js", "world-countries.js"],
+    "note": "Self-contained: no map library, no tiles, no fonts to download, no network requests. Cities are real capitals used as geographic points; routes, volumes and statuses are invented."
+  },
+  "files": [
+    { "path": "src/{{brand}}/route-world-map/RouteWorldMap.<ext>", "from": "index.html", "role": "markup of the screen (#app): heading, status filter, totals, map card with legend and detail line, route list panel; extension follows the detected stack" },
+    { "path": "src/{{brand}}/route-world-map/route-world-map.css", "from": "route-world-map.css", "role": "variables, layout, filter, totals, SVG map styles and animations, route list, stacked layout, reduced motion" },
+    { "path": "src/{{brand}}/route-world-map/route-world-map.js", "from": "route-world-map.js", "role": "example data (DATA), projection, arc geometry, SVG rendering, filter, linked highlight, marker scaling, pause when hidden" },
+    { "path": "src/{{brand}}/route-world-map/world-countries.js", "from": "world-countries.js", "role": "country outlines as data (window.KX_WORLD); convert to a module export in a bundled project" }
+  ],
+  "dependencies": [],
+  "media": [
+    { "path": "world-countries.js", "format": "JavaScript data file, 176 country outlines, about 122 KB", "source": "Natural Earth 110m Admin 0 countries (naturalearthdata.com), coordinates rounded to 0.1 degree, Antarctica omitted", "license": "Public domain" }
+  ],
+  "props": [
+    { "name": "DATA.cities", "where": "route-world-map.js", "type": "{ [code]: { name, lon, lat } }", "default": "10 capitals", "note": "lon and lat in decimal degrees, west and south negative." },
+    { "name": "DATA.routes", "where": "route-world-map.js", "type": "{ id, from, to, volume, status }[]", "default": "12 routes", "note": "from and to are keys of DATA.cities. status is 'on-time' or 'delayed'; it selects the label in STATUS and the class is-delayed." },
+    { "name": "DATA.unit", "where": "route-world-map.js", "type": "string", "default": "'containers'", "note": "Shown after volumes in the totals, the list and the detail line." },
+    { "name": "STATUS", "where": "route-world-map.js", "type": "{ [status]: label }", "default": "{ 'on-time': 'On time', delayed: 'Delayed' }", "note": "Coupled with the data-filter values of the three filter buttons in index.html." },
+    { "name": "MAP.width / MAP.height", "where": "route-world-map.js", "type": "number (SVG units)", "default": "1000 / 610", "note": "Equirectangular projection with a standard parallel near 35 degrees. Use 1000 / 500 for a plain plate carree, and review the crop values with it." },
+    { "name": "MAP.cropTop / MAP.cropHeight", "where": "route-world-map.js", "type": "number (SVG units)", "default": "20 / 482", "note": "The visible band of the map. Coupled with aspect-ratio: 1000 / 482 in the stacked layout of the CSS." },
+    { "name": "MAP.arcLift / MAP.barMax / MAP.graticule", "where": "route-world-map.js", "type": "number", "default": "0.24 / 44 / 30", "note": "Arc height as a share of its length, tallest bar in SVG units, degrees between grid lines." },
+    { "name": "Colors", "where": "route-world-map.css, :root", "type": "CSS color", "default": "--bg #0b0c0a, --card #151713, --card-hi #1e211a, --line #262a22, --land #1f231b, --land-line #30352a, --text #f1f3ec, --muted #9aa191, --accent #c8f060, --alert #ff7a45, --on-accent #0b0c0a" },
+    { "name": "Measures and timing", "where": "route-world-map.css, :root", "type": "CSS length / time", "default": "--panel-w 340px, --list-max-h 360px, --min-h 600px, --pad 20px, --stage-pad 12px, --gap 16px, --radius 12px, --touch 44px, --travel 3.6s, --pulse 2.4s", "note": "The 860px breakpoint is written once, in the CSS." },
+    { "name": "Screen texts", "where": "index.html and route-world-map.js (drawStats, applyFilter, paint)", "type": "string", "default": "heading, filter labels, legend, total labels, count, empty message and detail line, all in English" }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the travelling traces are removed, the marker rings stop pulsing and stay as a static ring, and the highlight changes without a fade. Arcs, bars and markers remain.",
+    "other": [
+      "Every route is a button in the list; focusing it highlights the route on the map and selecting it pins the highlight (aria-pressed).",
+      "The filter is a labelled group of three buttons with aria-pressed; the visible count is announced through aria-live=polite, and an empty result shows a message.",
+      "Status is never color alone: the list carries the text On time or Delayed and delayed arcs are dashed.",
+      "The map is a single role=img with a label that points to the list, which carries the same information as text.",
+      "Totals are a description list; the arrow between cities is hidden from assistive technology and replaced by the word to.",
+      "The list scrolls inside its panel and a row is brought into view by setting scrollTop, so the host page never moves.",
+      "Filter buttons are 44 px tall and rows 60 px; focus is always visible.",
+      "The CSS loops pause while the map is off screen or the tab is hidden."
+    ],
+    "gaps": [
+      "Routes on the map itself react to the pointer only; keyboard and screen-reader users reach them through the list.",
+      "Under 860 px the city labels are hidden until a route is highlighted, and the map is small (about 340 by 165 px on a 375 px phone).",
+      "The volume bars have no text of their own; the per-destination sum is not shown as a number.",
+      "The totals describe all routes and do not change with the filter.",
+      "Arcs are quadratic curves, not true great circles, and a route never wraps across the antimeridian.",
+      "Text contrast was chosen from the palette values and not measured with a tool.",
+      "Not run in a browser by the author: the scripts were syntax-checked and the projection was tested in Node, but layout, animation and pointer behavior are described from the code."
+    ]
+  }
+}

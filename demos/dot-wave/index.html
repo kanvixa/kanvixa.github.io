@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dot Wave · interactive dot grid background</title>
+<link rel="stylesheet" href="dot-wave.css">
+</head>
+<body>
+
+<main class="dots" data-dot-wave>
+  <!-- Background: the script draws the dot grid here. -->
+  <canvas class="dots__bg" aria-hidden="true"></canvas>
+
+  <!-- Sample content: replace with your own. -->
+  <div class="dots__content">
+    <p class="dots__eyebrow">Realtime telemetry</p>
+    <h1>Every signal, the moment it moves.</h1>
+    <p class="dots__lead">Stream metrics from ten thousand devices into one live surface, and spot the ripple before it becomes an outage.</p>
+    <div class="dots__actions">
+      <a class="dots__btn" href="#">Start streaming</a>
+      <a class="dots__link" href="#">Read the docs</a>
+    </div>
+    <p class="dots__hint">Move the pointer over the grid, or tap it.</p>
+  </div>
+</main>
+
+<script src="dot-wave.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{
+  "slug": "dashboard-viewer",
+  "title": "Dashboard Viewer",
+  "kind": "system-screen",
+  "category": "System screens / analytics and charts",
+  "description": "A dashboard screen that draws only what a configuration object describes: a 12-column grid of KPI, line, bar, stacked bar, donut and table blocks, with two example dashboards (Sales and Support) behind a selector. The charts are hand-drawn SVG with axes, grid lines, legends and tooltips for pointer and keyboard, a 7, 30 or 90 day filter recalculates every block from seeded data, and the screen exports to PDF through the print style sheet and to CSV.",
+  "tags": ["dashboard", "analytics", "chart", "svg", "config-driven", "kpi", "line-chart", "bar-chart", "donut", "data-table", "csv-export", "print", "vanilla-js", "no-build", "no-dependencies"],
+  "tier": {
+    "value": "L",
+    "reason": "A configuration-driven viewer with six block types, four SVG chart renderers with tooltips and keyboard reading, a period filter over a seeded data set, and print and CSV export."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/dashboard-viewer/",
+    "files": ["index.html", "dashboard-viewer.css", "dashboard-viewer.js"],
+    "note": "Self-contained: no chart library, no images, no network requests. The blocks are HTML and inline SVG written by the script from the configuration."
+  },
+  "files": [
+    { "path": "src/{{brand}}/dashboard-viewer/DashboardViewer.<ext>", "from": "index.html", "role": "markup: heading, dashboard selector, period selector, export buttons, status message, empty grid and live region; extension follows the detected stack" },
+    { "path": "src/{{brand}}/dashboard-viewer/dashboard-viewer.css", "from": "dashboard-viewer.css", "role": "variables, page layout, 12-column grid, block styles, chart marks, tooltip, table, breakpoints and the print style sheet" },
+    { "path": "src/{{brand}}/dashboard-viewer/dashboard-viewer.js", "from": "dashboard-viewer.js", "role": "the two example configurations, seeded data, block models, the four chart renderers, tooltip and keyboard handling, period filter, PDF and CSV export" }
+  ],
+  "dependencies": [],
+  "props": [
+    { "name": "DASHBOARDS", "where": "dashboard-viewer.js", "type": "{ [key]: { name, title, subtitle, seed, metrics, dimensions, blocks } }", "default": "two entries: sales (9 blocks) and support (7 blocks)", "note": "Each key becomes a button in the dashboard selector. DASHBOARD is the entry on screen; state.dash ('sales') and state.days (30) choose the first view." },
+    { "name": "blocks[]", "where": "dashboard-viewer.js, inside each dashboard", "type": "{ type, span, title, metric | metrics, by, axis, goodWhen }", "default": "types kpi, line, bars, stacked, donut, table; span 1 to 12", "note": "kpi uses metric and optional goodWhen 'down'; line uses metrics[]; bars, stacked and donut use metric and by; table uses metrics[] and by. Blocks split by a dimension need metrics with agg 'sum'. An unknown type renders a message instead of failing." },
+    { "name": "metrics", "where": "dashboard-viewer.js, inside each dashboard", "type": "{ label, format, agg, base, trend, weekend, noise, decimals }", "default": "sales: revenue, cost, orders, conversion, refunds; support: tickets, resolved, firstResponse, satisfaction", "note": "format is 'currency', 'number', 'percent' or 'minutes'; agg is 'sum' or 'avg'. base, trend, weekend and noise only feed the example generator makeSeries()." },
+    { "name": "dimensions", "where": "dashboard-viewer.js, inside each dashboard", "type": "{ [key]: { label, weight }[] }", "default": "sales: channel, region, product; support: priority, channel, topic", "note": "weight feeds the example generator makeShares(). The charts use four categories because the fifth series color has low contrast." },
+    { "name": "PERIODS / BUCKET_DAYS / HISTORY_DAYS / END_DATE", "where": "dashboard-viewer.js", "type": "number[] / object / number / timestamp", "default": "[7, 30, 90] / { 7: 1, 30: 3, 90: 9 } / 180 / June 30, 2026 (UTC)", "note": "Coupled: HISTORY_DAYS must be at least twice the longest period, because every KPI and table compares with the previous period. BUCKET_DAYS sets the days per column of a stacked chart." },
+    { "name": "PAD / SERIES_COLORS", "where": "dashboard-viewer.js", "type": "object (px) / number", "default": "{ top 10, right 12, bottom 26, left 46 } / 5", "note": "SERIES_COLORS must match the number of --s variables in the CSS." },
+    { "name": "Series colors", "where": "dashboard-viewer.css, :root", "type": "CSS color", "default": "--s1 ink #1d231c, --s2 rust #b5532a, --s3 moss #5f7048, --s4 ochre #9a7428, --s5 sage #a9b592" },
+    { "name": "Colors", "where": "dashboard-viewer.css, :root", "type": "CSS color", "default": "--sand #ddd2b4, --card #e7dec4, --line #b9ae8c, --sage #a9b592, --ink #1d231c, --rust #b5532a, --moss #5f7048, --ochre #9a7428, --rust-ink #8a3a18, --moss-ink #3f4d36, --muted #4d5546" },
+    { "name": "Measures", "where": "dashboard-viewer.css, :root", "type": "CSS length", "default": "--chart-h 190px, --table-max-h 216px, --gap 16px, --radius 10px, --touch 44px, --tip-w 240px", "note": "The print style sheet overrides --chart-h (42mm) and --gap (3mm) and sets @page to A4 landscape with a 10mm margin." },
+    { "name": "Texts", "where": "index.html and dashboard-viewer.js", "type": "string", "default": "'Export PDF', 'Export CSV', PRINT_BLOCKED, TYPE_NAMES, 'vs. previous N days', table headings 'Share' and 'Change', the CSV headings in tableCsvRows()" }
+  ],
+  "a11y": {
+    "reducedMotion": "The viewer has no animation of its own: blocks and charts are drawn in their final state. With prefers-reduced-motion: reduce the style sheet also disables any transition or animation, so the screen is the same.",
+    "other": [
+      "Each chart is one tab stop: a focusable group whose label names the chart type, the number of values and how to read them. Left, Right, Up and Down Arrow, Home and End move through the values, and Escape hides the tooltip.",
+      "The tooltip opens on pointer hover or tap and on keyboard focus, and the value reached with the keyboard is also written to a polite live region.",
+      "Every chart is followed by a visually hidden data table with a caption and th scope that holds the same figures; the SVG itself is hidden from assistive technology.",
+      "The dashboard and period selectors are button groups with aria-pressed; a change announces the dashboard title and the period.",
+      "KPI and table changes carry an arrow, the hidden words Up or Down and a color, so direction does not depend on color.",
+      "A table block sits in a focusable labelled region that scrolls inside the block.",
+      "Export results and the blocked-print warning are written to an element with role=status.",
+      "Buttons are at least 44 px tall and focus is always visible."
+    ],
+    "gaps": [
+      "A focusable group that answers arrow keys is a custom pattern; a screen reader in browse mode may not pass the keys through. The hidden data table is the dependable path.",
+      "With 90 days the line chart has 90 values and the keyboard moves one value at a time; only Home and End jump.",
+      "Series in line, stacked and donut charts are told apart by color, the legend order and the tooltip. The fifth series color (--s5) has low contrast against the card; the examples use four.",
+      "Export PDF relies on the browser print dialog. The one-page layout was sized for the two example dashboards on A4 landscape; more blocks or other paper settings can spill onto a second page. Print rescales the screen drawing of each chart instead of redrawing it.",
+      "Inside a sandboxed frame from another origin the script cannot read the sandbox, so it calls print() and reports the refusal afterwards; the browser may write its own console message for the ignored call.",
+      "Export CSV writes only the first table block, cannot detect a download blocked by a sandboxed frame, and does not neutralize cells that start with =, +, - or @.",
+      "On touch screens a tooltip stays open until the chart loses focus.",
+      "The author syntax-checked the script and ran Node assertions on the pure functions (seeded generator, scales, CSV, block markup), but the demo was not run in a browser by the author; layout, print output and interaction described here are read from the code."
+    ]
+  }
+}

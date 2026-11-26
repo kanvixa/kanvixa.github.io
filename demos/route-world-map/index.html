@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Route World Map</title>
+  <link rel="stylesheet" href="route-world-map.css">
+</head>
+<body>
+
+<div class="rm-app" id="app">
+  <header class="rm-head">
+    <div>
+      <p class="rm-eyebrow">Logistics overview</p>
+      <h1>Global route map</h1>
+    </div>
+    <div class="rm-filter" id="filter" role="group" aria-label="Filter routes by status">
+      <button type="button" data-filter="all" aria-pressed="true">All routes</button>
+      <button type="button" data-filter="on-time" aria-pressed="false">On time</button>
+      <button type="button" data-filter="delayed" aria-pressed="false">Delayed</button>
+    </div>
+  </header>
+
+  <div class="rm-body">
+    <div class="rm-main">
+      <dl class="rm-stats" id="stats"></dl>
+
+      <section class="rm-card rm-map" aria-labelledby="mapTitle">
+        <div class="rm-card-head">
+          <h2 id="mapTitle">Network map</h2>
+          <ul class="rm-legend" aria-label="Map legend">
+            <li><span class="rm-key rm-key-ok" aria-hidden="true"></span>On time</li>
+            <li><span class="rm-key rm-key-late" aria-hidden="true"></span>Delayed</li>
+            <li><span class="rm-key rm-key-bar" aria-hidden="true"></span>Volume received</li>
+          </ul>
+        </div>
+        <div class="rm-stage">
+          <svg id="map" role="img" aria-label="World map of the routes listed in the Routes panel." preserveAspectRatio="xMidYMid meet">
+            <path class="rm-grat" id="graticule"/>
+            <path class="rm-land" id="land"/>
+            <g id="arcs"></g>
+            <g id="pins"></g>
+          </svg>
+        </div>
+        <p class="rm-detail" id="detail"></p>
+      </section>
+    </div>
+
+    <aside class="rm-card rm-panel" aria-labelledby="listTitle">
+      <div class="rm-card-head">
+        <h2 id="listTitle">Routes</h2>
+        <p class="rm-count" id="count" aria-live="polite"></p>
+      </div>
+      <ul class="rm-list" id="list" aria-labelledby="listTitle"></ul>
+      <p class="rm-empty" id="empty" hidden>No routes match this filter.</p>
+    </aside>
+  </div>
+</div>
+
+<script src="world-countries.js"></script>
+<script src="route-world-map.js"></script>
+</body>
+</html>

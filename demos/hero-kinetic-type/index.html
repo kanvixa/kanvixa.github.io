@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero Kinetic Type · headline that swaps words and color blocks</title>
+<link rel="stylesheet" href="hero-kinetic-type.css">
+</head>
+<body>
+
+<main class="kin" data-kinetic-type>
+  <!-- Sample navigation: replace with your own. -->
+  <header class="kin__nav">
+    <a class="kin__brand" href="#">Loudmouth</a>
+    <a class="kin__navlink" href="#">Book a demo</a>
+  </header>
+
+  <div class="kin__body">
+    <p class="kin__eyebrow">Campaign studio for small teams</p>
+
+    <!-- Screen readers get one stable sentence; the moving rows are decorative.
+         The words here are the first step of ROWS in hero-kinetic-type.js. -->
+    <h1 class="kin__title">
+      <span class="kin__sr">Design bolder pages. Build faster brands. Launch louder stories. Scale smarter products.</span>
+      <span class="kin__row" aria-hidden="true"><span class="kin__block"><span class="kin__word">Design</span></span></span>
+      <span class="kin__row" aria-hidden="true"><span class="kin__block"><span class="kin__word">bolder</span></span></span>
+      <span class="kin__row" aria-hidden="true"><span class="kin__block"><span class="kin__word">pages</span></span></span>
+    </h1>
+
+    <div class="kin__foot">
+      <p class="kin__lead">Write once, publish in every format. Loudmouth turns one idea into landing pages, launch posts and pitch decks that look like they came from the same brand.</p>
+      <div class="kin__actions">
+        <a class="kin__btn" href="#">Start for free</a>
+        <a class="kin__link" href="#">See real campaigns</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="hero-kinetic-type.js"></script>
+</body>
+</html>

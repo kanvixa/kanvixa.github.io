@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Theme Engine</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="demo.css">
+<!-- Loaded here, without defer, so data-theme is set before the first paint. -->
+<script src="theme-engine.js"></script>
+</head>
+<body>
+<header class="td-top">
+  <div class="td-brand">
+    <span class="td-logo" aria-hidden="true"></span>
+    <span id="td-brand"></span>
+  </div>
+  <fieldset class="td-switch" id="td-switch">
+    <legend class="td-sr">Theme</legend>
+  </fieldset>
+  <button type="button" class="td-btn td-btn--quiet" id="td-system" aria-pressed="false">Match system</button>
+</header>
+
+<div class="td-layout">
+  <main class="td-main">
+    <div class="td-head">
+      <div>
+        <h1>Team overview</h1>
+        <p class="td-sub" id="td-updated"></p>
+      </div>
+      <div class="td-actions">
+        <button type="button" class="td-btn">Export</button>
+        <button type="button" class="td-btn td-btn--primary">New request</button>
+      </div>
+    </div>
+
+    <section class="td-kpis" id="td-kpis" aria-label="Key figures"></section>
+
+    <div class="td-cols">
+      <section class="td-card" aria-labelledby="td-form-title">
+        <h2 id="td-form-title">Invite a teammate</h2>
+        <form class="td-form" id="td-form" novalidate>
+          <div class="td-field">
+            <label for="td-name">Full name</label>
+            <input id="td-name" name="name" type="text" autocomplete="off" placeholder="Jordan Blake">
+          </div>
+          <div class="td-field">
+            <label for="td-email">Work email</label>
+            <input id="td-email" name="email" type="email" autocomplete="off" placeholder="jordan@example.com" aria-describedby="td-email-hint">
+            <p class="td-hint" id="td-email-hint">The invitation is sent to this address.</p>
+          </div>
+          <div class="td-field">
+            <label for="td-role">Role</label>
+            <select id="td-role" name="role">
+              <option>Member</option>
+              <option>Manager</option>
+              <option>Administrator</option>
+            </select>
+          </div>
+          <label class="td-check"><input type="checkbox" name="digest" checked> Send the weekly summary to this person.</label>
+          <div class="td-actions">
+            <button type="reset" class="td-btn">Clear</button>
+            <button type="submit" class="td-btn td-btn--primary">Send invitation</button>
+          </div>
+          <p class="td-note" id="td-form-status" role="status"></p>
+        </form>
+      </section>
+
+      <section class="td-card" aria-labelledby="td-table-title">
+        <h2 id="td-table-title">Recent requests</h2>
+        <div class="td-scroll" tabindex="0" role="region" aria-labelledby="td-table-title">
+          <table class="td-table">
+            <thead>
+              <tr><th scope="col">Request</th><th scope="col">Owner</th><th scope="col">Status</th></tr>
+            </thead>
+            <tbody id="td-rows"></tbody>
+          </table>
+        </div>
+        <p class="td-note">Read the <a href="#" id="td-link">status guide</a> to learn what each status means.</p>
+      </section>
+    </div>
+  </main>
+
+  <aside class="td-panel" aria-labelledby="td-panel-title">
+    <div class="td-panel__head">
+      <h2 id="td-panel-title">Tokens</h2>
+      <span class="td-pill" id="td-active"></span>
+    </div>
+
+    <h3>Contrast</h3>
+    <ul class="td-pairs" id="td-pairs"></ul>
+
+    <h3>Variables</h3>
+    <ul class="td-tokens" id="td-tokens"></ul>
+
+    <div class="td-copy">
+      <button type="button" class="td-btn td-btn--primary" id="td-copy">Copy CSS block</button>
+      <p class="td-note" id="td-copy-status" role="status"></p>
+      <label class="td-sr" for="td-css">CSS block of the active theme</label>
+      <textarea class="td-css" id="td-css" rows="5" readonly spellcheck="false"></textarea>
+    </div>
+  </aside>
+</div>
+
+<script src="demo.js"></script>
+</body>
+</html>

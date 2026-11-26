@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mega Footer with Brand Reveal</title>
+<link rel="stylesheet" href="footer-mega-reveal.css">
+</head>
+<body>
+
+<!-- Stand-in for the end of your page. -->
+<main class="page" id="top">
+  <p class="page__eyebrow">Section · mega footer</p>
+  <h1>Every page ends somewhere. <span>Make the ending count.</span></h1>
+</main>
+
+<!-- ============ component ============ -->
+<footer class="fmr" id="footer">
+  <div class="fmr-top">
+    <form class="fmr-news" novalidate>
+      <h2>Product notes, once a month.</h2>
+      <p>New sections, short tutorials and nothing else.</p>
+      <label for="fmr-email">Work email</label>
+      <div class="fmr-field">
+        <input id="fmr-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com" aria-describedby="fmr-msg">
+        <button type="submit">Subscribe</button>
+      </div>
+      <p class="fmr-msg" id="fmr-msg" role="status"></p>
+    </form>
+
+    <nav class="fmr-cols" aria-label="Footer">
+      <div>
+        <h3>Product</h3>
+        <ul>
+          <li><a href="#footer">Overview</a></li>
+          <li><a href="#footer">Templates</a></li>
+          <li><a href="#footer">Integrations</a></li>
+          <li><a href="#footer">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <ul>
+          <li><a href="#footer">About</a></li>
+          <li><a href="#footer">Customers</a></li>
+          <li><a href="#footer">Careers</a></li>
+          <li><a href="#footer">Press kit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Resources</h3>
+        <ul>
+          <li><a href="#footer">Documentation</a></li>
+          <li><a href="#footer">Guides</a></li>
+          <li><a href="#footer">Community</a></li>
+          <li><a href="#footer">System status</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="#footer">Privacy</a></li>
+          <li><a href="#footer">Terms</a></li>
+          <li><a href="#footer">Security</a></li>
+          <li><a href="#footer">Cookies</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+
+  <!-- The giant brand. One <span> per letter; --i is its place in the stagger and --c its color. -->
+  <div class="fmr-mark" role="img" aria-label="Nimbra">
+    <span aria-hidden="true" style="--i:0;--c:var(--magenta)">N</span><span aria-hidden="true" style="--i:1;--c:var(--orange)">I</span><span aria-hidden="true" style="--i:2;--c:var(--yellow)">M</span><span aria-hidden="true" style="--i:3;--c:var(--mint)">B</span><span aria-hidden="true" style="--i:4;--c:var(--cyan)">R</span><span aria-hidden="true" style="--i:5;--c:#a78bfa">A</span>
+  </div>
+
+  <div class="fmr-bottom">
+    <p>© 2026 Nimbra Labs, a fictional company.</p>
+    <a href="#top" class="fmr-topLink">Back to top</a>
+  </div>
+</footer>
+
+<script src="footer-mega-reveal.js"></script>
+</body>
+</html>

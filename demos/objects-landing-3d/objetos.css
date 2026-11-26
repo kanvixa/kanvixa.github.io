@@ -1,0 +1,45 @@
+/* Estudo: objetos 3D dos sistemas. Paleta terrosa do protótipo. */
+:root{--tinta:#1D231C;--salvia:#A9B592;--areia:#DDD2B4;--margem:72px}
+*{box-sizing:border-box}
+html{background:var(--areia)}
+body{margin:0;color:var(--tinta);font:500 12px/1.2 "Mona Sans",ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.caixa{letter-spacing:.14em;text-transform:uppercase}
+
+/* Base (sem JavaScript ou sem WebGL): blocos empilhados sobre o degradê */
+.palco{position:relative;background:linear-gradient(180deg,var(--salvia),var(--areia))}
+#cena{display:none}
+.topo{margin:0;padding:36px var(--margem) 0;font-weight:600;font-size:11px}
+.cap{position:relative;padding:72px var(--margem)}
+.rotulo{margin:0 0 20px;font-weight:600}
+.titulo{margin:0;font:900 min(100px,13.2vw)/.88 "Mona Sans",sans-serif;font-stretch:75%;letter-spacing:-.005em;text-transform:uppercase}
+.frase{margin:24px 0 0;max-width:19em;font:700 min(24px,5.4vw)/1.25 "Source Serif 4",Georgia,serif}
+.progresso{display:none}
+.fim{padding:48px var(--margem);font-weight:600;font-size:11px}
+
+/* Texto no canto de baixo à esquerda, nos dois modos com cena (rolagem guiada e fotos paradas) */
+.tem-3d .cap,.foto-3d .cap{padding:0;height:100vh;height:100svh}
+.tem-3d .bloco,.foto-3d .bloco{position:absolute;left:var(--margem);bottom:112px}
+
+/* Rolagem guiada: palco preso, canvas atrás, os sete blocos sobrepostos (o JS acende um por vez) */
+.tem-3d .palco{height:100vh;height:100svh;overflow:hidden}
+.tem-3d #cena{display:block;position:absolute;inset:0;width:100%;height:100%}
+.tem-3d .topo{position:absolute;top:0;left:0;z-index:2}
+.tem-3d .cap{position:absolute;inset:0;pointer-events:none}
+.tem-3d .bloco{opacity:0;will-change:opacity,transform}
+.tem-3d .progresso{display:block;position:absolute;right:var(--margem);bottom:48px;width:200px;height:1px;background:rgba(29,35,28,.25)}
+.progresso i{display:block;height:2px;margin-top:-.5px;background:var(--tinta);transform-origin:0 50%;transform:scaleX(0)}
+
+/* Movimento reduzido: uma tela parada por bloco, com a foto da cena naquela pose */
+.foto-3d .palco{background:none}
+.foto-3d .topo{position:absolute;top:0;left:0;z-index:2}
+.foto-3d .cap{background:linear-gradient(180deg,var(--salvia),var(--areia))}
+.foto-3d .cap img{position:absolute;inset:0;width:100%;height:100%}
+
+@media (max-width:719px){
+  :root{--margem:24px}
+  .topo{padding-top:24px;font-size:9.5px}
+  .rotulo{font-size:11px;margin-bottom:14px}
+  .frase{margin-top:16px}
+  .tem-3d .bloco,.foto-3d .bloco{right:var(--margem);bottom:64px}
+  .tem-3d .progresso{left:var(--margem);right:var(--margem);bottom:32px;width:auto}
+}

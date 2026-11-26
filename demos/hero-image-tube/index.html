@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero Image Tube · 3D reel of panels around a headline</title>
+<link rel="stylesheet" href="hero-image-tube.css">
+</head>
+<body>
+
+<main class="tube" data-image-tube>
+  <!-- Sample navigation: replace with your own. -->
+  <header class="tube__nav">
+    <a class="tube__brand" href="#">Reelhaus</a>
+    <a class="tube__cta" href="#">Start a board</a>
+  </header>
+
+  <!-- The scene sets the perspective; the ring and the title share one 3D space,
+       so panels at the back pass behind the title and panels at the front pass below it. -->
+  <div class="tube__scene">
+    <div class="tube__stage">
+      <!-- The script fills the ring with canvas panels. Decorative. -->
+      <div class="tube__ring" aria-hidden="true"></div>
+      <div class="tube__title">
+        <p class="tube__eyebrow">Moodboards in motion</p>
+        <h1>Every frame, in orbit.</h1>
+      </div>
+    </div>
+  </div>
+
+  <p class="tube__hint">Scroll or move the pointer to spin the reel.</p>
+</main>
+
+<!-- Sample section so the page has room to scroll. -->
+<section class="tube-next">
+  <h2>Pin it, spin it, share it.</h2>
+  <p>Drop stills, swatches and type samples onto one reel. Your whole direction turns in front of the team, one frame at a time.</p>
+</section>
+
+<script src="hero-image-tube.js"></script>
+</body>
+</html>

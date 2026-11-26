@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barcode 128</title>
+<style>
+:root{--sand:#ddd2b4;--card:#e7dec4;--sage:#a9b592;--ink:#1d231c;--rust:#b5532a;--muted:#4a5245;--paper:#fbf8ee}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--sand);color:var(--ink);font:16px/1.5 "Mona Sans",ui-sans-serif,system-ui,"Segoe UI",sans-serif}
+.stage{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;padding:32px 16px}
+.intro{text-align:center;max-width:46ch}
+.intro h1{margin:0 0 6px;font-size:clamp(22px,4vw,30px);letter-spacing:-.02em}
+.intro p{margin:0;color:var(--muted)}
+
+.barcode{width:min(100%,520px);background:var(--card);border:1px solid var(--sage);border-radius:16px;padding:20px}
+.barcode__label{display:block;margin-bottom:6px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.barcode__input{width:100%;padding:12px 14px;border:1px solid var(--ink);border-radius:10px;background:var(--paper);color:var(--ink);font:500 17px/1.2 ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace}
+.barcode__input:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.barcode__input[aria-invalid="true"]{border-color:var(--rust);box-shadow:0 0 0 1px var(--rust)}
+.barcode__output{display:flex;align-items:center;justify-content:center;min-height:152px;margin-top:16px;padding:8px;background:var(--paper);border-radius:10px;border:1px dashed var(--sage)}
+.barcode__output svg{display:block;max-width:100%;height:auto}
+.barcode__msg{min-height:1.5em;margin:10px 0 0;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.barcode__msg[data-state="error"]{color:#8f3d1c;font-weight:600}
+</style>
+</head>
+<body>
+<main class="stage">
+  <header class="intro">
+    <h1>Code 128 barcode</h1>
+    <p>Type anything in printable ASCII. The barcode redraws as you type, check symbol included.</p>
+  </header>
+  <section class="barcode" aria-label="Barcode generator">
+    <label class="barcode__label" for="barcode-input">Value to encode</label>
+    <input class="barcode__input" id="barcode-input" type="text" maxlength="32" autocomplete="off" spellcheck="false" aria-describedby="barcode-msg">
+    <div class="barcode__output" id="barcode-output"></div>
+    <p class="barcode__msg" id="barcode-msg" aria-live="polite"></p>
+  </section>
+</main>
+<script src="barcode-128.js"></script>
+</body>
+</html>

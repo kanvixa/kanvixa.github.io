@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gradient Border Button</title>
+<style>
+:root{--bg:#0a0a12;--text:#f4f2ff;--muted:#a9a6c4}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.5 "Mona Sans",ui-sans-serif,system-ui,"Segoe UI",sans-serif;overflow-x:hidden}
+.stage{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:56px;padding:32px 16px}
+.intro{text-align:center;max-width:48ch}
+.intro h1{margin:0 0 6px;font-size:clamp(24px,4vw,34px);letter-spacing:-.02em}
+.intro p{margin:0;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:44px;width:min(100%,1000px)}
+
+/* ---------- Gradient border button ---------- */
+/* Registering the angle lets the browser interpolate it. Where @property is missing the border is a still gradient. */
+@property --gb-angle{syntax:'<angle>';inherits:true;initial-value:0deg}
+
+.gbtn{
+  --gb-colors:#7c3aed,#ff2d87,#22d3ee,#7c3aed;  /* repeat the first color at the end for a seamless loop */
+  --gb-width:2px;
+  --gb-radius:18px;
+  --gb-speed:4s;
+  --gb-glow:.5;        /* peak opacity of the blurred halo */
+  --gb-blur:18px;
+  --gb-face:#11111c;
+  --gb-face-hover:#191930;
+  position:relative;isolation:isolate;display:inline-block;max-width:100%;
+  padding:var(--gb-width);border:0;border-radius:var(--gb-radius);
+  background:conic-gradient(from var(--gb-angle),var(--gb-colors));
+  color:#fff;font:inherit;font-weight:700;font-size:clamp(17px,2vw,20px);letter-spacing:.01em;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  animation:gb-spin var(--gb-speed) linear infinite;
+}
+.gbtn::before{content:"";position:absolute;inset:-3px;z-index:-1;border-radius:inherit;
+  background:conic-gradient(from var(--gb-angle),var(--gb-colors));
+  filter:blur(var(--gb-blur));opacity:var(--gb-glow);
+  animation:gb-pulse 2.6s ease-in-out infinite}
+.gbtn__face{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;padding:0 36px;
+  border-radius:calc(var(--gb-radius) - var(--gb-width));background:var(--gb-face);transition:background-color .25s}
+.gbtn--pill{--gb-radius:999px}
+.gbtn--thick{--gb-width:4px}
+.gbtn:hover,.gbtn:focus-visible,.gbtn.is-active{--gb-glow:1;--gb-blur:26px}
+.gbtn:hover .gbtn__face,.gbtn:focus-visible .gbtn__face,.gbtn.is-active .gbtn__face{background:var(--gb-face-hover)}
+.gbtn:focus-visible{outline:2px solid #fff;outline-offset:6px}
+.gbtn:active{transform:scale(.98)}
+
+@keyframes gb-spin{to{--gb-angle:360deg}}
+@keyframes gb-pulse{
+  0%,100%{opacity:calc(var(--gb-glow) * .55);transform:scale(.97)}
+  50%{opacity:var(--gb-glow);transform:scale(1.05)}
+}
+@media (prefers-reduced-motion:reduce){
+  .gbtn,.gbtn::before{animation:none}
+  .gbtn:hover,.gbtn:focus-visible,.gbtn.is-active{--gb-angle:140deg}
+}
+@media (max-width:480px){.gbtn{width:100%}}
+</style>
+</head>
+<body>
+<main class="stage">
+  <header class="intro">
+    <h1>Gradient border button</h1>
+    <p>A conic gradient travels around the edge while a soft halo pulses behind it. Hover or focus to speed it up.</p>
+  </header>
+  <div class="row">
+    <button class="gbtn gbtn--thick is-active" type="button" data-gradient-border style="--gb-colors:#ff2d87,#ff7a1a,#ffd60a,#2dd4a7,#22d3ee,#7c3aed,#ff2d87"><span class="gbtn__face"><span aria-hidden="true">&#10022;</span> Generate</span></button>
+    <button class="gbtn gbtn--pill" type="button" data-gradient-border><span class="gbtn__face">Join the waitlist</span></button>
+    <button class="gbtn" type="button" data-gradient-border style="--gb-colors:#ffd60a,#ff7a1a,#ff2d87,#ffd60a;--gb-speed:3s"><span class="gbtn__face">Go live</span></button>
+    <button class="gbtn gbtn--pill" type="button" data-gradient-border style="--gb-colors:#2dd4a7,#22d3ee,#3b82f6,#2dd4a7;--gb-speed:6s"><span class="gbtn__face">Connect wallet</span></button>
+  </div>
+</main>
+<script src="button-gradient-border.js"></script>
+</body>
+</html>

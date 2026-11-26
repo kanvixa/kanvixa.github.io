@@ -1,0 +1,115 @@
+{
+  "slug": "button-press-3d",
+  "title": "3D Press Button",
+  "kind": "component",
+  "category": "Buttons",
+  "description": "A chunky key with an outline, a visible side and a hard floor shadow whose face travels down when it is clicked, tapped or pressed with Space or Enter, and springs back on release. Buttons with aria-pressed work as toggle keys that stay partly down.",
+  "tags": [
+    "button",
+    "3d",
+    "press",
+    "keycap",
+    "hard-shadow",
+    "toggle",
+    "aria-pressed",
+    "vivid",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "One CSS number drives the whole press; the script adds keyboard, touch and toggle state."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/button-press-3d/",
+    "files": [
+      "index.html",
+      "button-press-3d.js"
+    ],
+    "note": "Styles live in the <style> block of index.html. No external requests."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/button-press-3d.tsx",
+      "from": "button-press-3d.js",
+      "role": "a button component with the face span, an optional pressed / onPressedChange pair for toggle keys, and the press handlers (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/button-press-3d.css",
+      "from": "index.html",
+      "role": ".key, .key__top, .key--square and the state rules; keep .key__top as real CSS (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "--key-color / --key-side / --key-text",
+      "where": "index.html, .key",
+      "type": "CSS color",
+      "default": "#ffd60a / #c79a00 / #1a1500",
+      "note": "Face, visible side, label."
+    },
+    {
+      "name": "--key-ink / --key-shadow",
+      "where": "index.html, .key",
+      "type": "CSS color",
+      "default": "#0a0a12 / rgba(124,58,237,.3)",
+      "note": "Outline and hard floor shadow."
+    },
+    {
+      "name": "--key-depth",
+      "where": "index.html, .key",
+      "type": "CSS length",
+      "default": "12px",
+      "note": "Travel of the face; also the bottom padding that reserves room for it."
+    },
+    {
+      "name": "--key-throw / --key-line / --key-radius",
+      "where": "index.html, .key",
+      "type": "CSS length",
+      "default": "8px / 3px / 18px"
+    },
+    {
+      "name": "--key-toggle-travel",
+      "where": "index.html, .key",
+      "type": "number 0 to 1",
+      "default": ".7",
+      "note": "Resting travel of a toggle with aria-pressed=\"true\"."
+    },
+    {
+      "name": "--key-on",
+      "where": "index.html, inline on toggle keys",
+      "type": "CSS color",
+      "default": "falls back to --key-color",
+      "note": "Face color of a toggle that is on."
+    },
+    {
+      "name": "--travel",
+      "where": "index.html, state rules",
+      "type": "number 0 to 1",
+      "default": "0 (hover .14, pressed 1)",
+      "note": "The face translate and all four shadows are calc() on it."
+    },
+    {
+      "name": "PRESS_KEYS / MIN_DOWN_MS / DOWN_CLASS",
+      "where": "button-press-3d.js",
+      "type": "string[] / number (ms) / string",
+      "default": "[' ', 'Enter'] / 90 / 'is-down'"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the face and the shadow change with no transition; every state is still shown.",
+    "other": [
+      "Native <button> elements; Space and Enter show the same pressed look as a pointer press.",
+      "Toggle keys expose their state with aria-pressed, and the pressed state is shown by position and by a color change, not by color alone.",
+      "Icon-only keys carry an aria-label and hide their glyph; the demo group is a <fieldset> with a visually hidden <legend>.",
+      ":focus-visible draws a 3px violet outline with a 6px offset around the whole key including its travel."
+    ],
+    "gaps": [
+      "The hover hint (14% travel) can stick after a tap on touch browsers until the next tap elsewhere.",
+      "There is no disabled style.",
+      "Custom color pairs are not checked for contrast.",
+      "Not run in a browser by the author; not tested with a screen reader."
+    ]
+  }
+}

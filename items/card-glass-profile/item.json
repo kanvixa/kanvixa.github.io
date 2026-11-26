@@ -1,0 +1,130 @@
+{
+  "slug": "card-glass-profile",
+  "title": "Glass Profile Card",
+  "kind": "component",
+  "category": "Cards",
+  "description": "A profile card of frosted glass, a blurred and tinted translucent panel, floating over large color blobs that drift slowly behind it. A soft highlight follows the pointer, and the Follow button is a real toggle that updates the follower count.",
+  "tags": [
+    "card",
+    "glass",
+    "glassmorphism",
+    "backdrop-filter",
+    "profile",
+    "blobs",
+    "gradient",
+    "toggle",
+    "vivid",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "CSS backdrop blur and keyframes; the script is a toggle and a highlight position."
+  },
+  "free": true,
+  "source": {
+    "folder": "demos/card-glass-profile/",
+    "files": [
+      "index.html",
+      "card-glass-profile.js"
+    ],
+    "note": "Styles live in the <style> block of index.html. No external requests."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/card-glass-profile.tsx",
+      "from": "card-glass-profile.js",
+      "role": "a profile card component with props for name, role, bio, stats and following / onFollowChange; a separate backdrop component for the blobs (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/card-glass-profile.css",
+      "from": "index.html",
+      "role": ".blobs, blob-drift, .glass and its parts; keep the keyframes as real CSS (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "--glass-tint",
+      "where": "index.html, .glass",
+      "type": "r g b, space separated",
+      "default": "10 10 18",
+      "note": "Used inside rgb(... / alpha); keep the three-number format."
+    },
+    {
+      "name": "--glass-alpha",
+      "where": "index.html, .glass",
+      "type": "number 0 to 1",
+      "default": ".55 (.86 without backdrop-filter)",
+      "note": "Keep at .5 or more so white text stays readable over bright blobs."
+    },
+    {
+      "name": "--glass-blur / --glass-radius",
+      "where": "index.html, .glass",
+      "type": "CSS length",
+      "default": "22px / 28px"
+    },
+    {
+      "name": "--glass-accent",
+      "where": "index.html, .glass",
+      "type": "CSS color",
+      "default": "#ffd60a",
+      "note": "Role text, avatar gradient and the Following state."
+    },
+    {
+      "name": "--blob-blur / --blob-speed",
+      "where": "index.html, .blobs",
+      "type": "CSS length / time",
+      "default": "70px / 16s",
+      "note": "Each blob scales the speed by its own factor."
+    },
+    {
+      "name": "--bx / --by / --bs",
+      "where": "index.html, .blobs i:nth-child(n)",
+      "type": "length / length / number",
+      "default": "four sets",
+      "note": "Travel and end scale of each blob."
+    },
+    {
+      "name": "FOLLOW_LABELS",
+      "where": "card-glass-profile.js",
+      "type": "{ off, on }",
+      "default": "'Follow', 'Following'"
+    },
+    {
+      "name": "LOCALE",
+      "where": "card-glass-profile.js",
+      "type": "BCP 47 tag",
+      "default": "'en-US'",
+      "note": "Formats the follower count."
+    },
+    {
+      "name": "data-count",
+      "where": "attribute on [data-glass-followers]",
+      "type": "integer",
+      "default": "per card",
+      "note": "The count as it is now; the toggle adds or removes 1."
+    },
+    {
+      "name": "--gx / --gy",
+      "where": "written by card-glass-profile.js",
+      "type": "CSS length",
+      "default": "50% / 0% (no pointer)"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the blob animation is removed (the backdrop is a still image) and highlight and button transitions are off; the Follow toggle works the same.",
+    "other": [
+      "Follow is a native <button> with aria-pressed, and its text changes between Follow and Following, so the state is not shown by color alone.",
+      "Each card is an <article> named by the person through aria-labelledby; stats are a <dl> with term and value pairs.",
+      "The glass tint is dark at 55% so white text keeps a calculated contrast above 4.5:1 over the brightest demo blob; without backdrop-filter the alpha rises to 86%.",
+      "The blob layer is aria-hidden and takes no pointer events; buttons have a 3px white focus outline."
+    ],
+    "gaps": [
+      "The follower count change is not announced by a live region.",
+      "The contrast figure is a calculation for the demo colors; brighter blobs or a lower --glass-alpha can break it.",
+      "Backdrop blur over large animated layers is costly on low-end devices.",
+      "The Message button does nothing in the demo.",
+      "Not run in a browser by the author; not tested with a screen reader."
+    ]
+  }
+}

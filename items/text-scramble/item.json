@@ -1,0 +1,122 @@
+{
+  "slug": "text-scramble",
+  "title": "Text Scramble",
+  "kind": "animation",
+  "category": "Text effects",
+  "description": "Text that decodes from random characters to its real wording, left to right, when it enters the screen and again on hover or focus. An optional attribute keeps one line cycling through several phrases.",
+  "tags": [
+    "text-effect",
+    "animation",
+    "scramble",
+    "decode",
+    "hover",
+    "intersection-observer",
+    "vivid",
+    "dark",
+    "free",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "One small script and two CSS rules; no layout of its own."
+  },
+  "free": true,
+  "source": {
+    "folder": "demos/text-scramble/",
+    "files": [
+      "index.html",
+      "text-scramble.js",
+      "text-scramble.css"
+    ],
+    "note": "Self-contained: no images, no fonts, no network requests; every picture is drawn in code. Syntax-checked with node --check and read through; not run in a browser by the author, so every mode below still needs to be seen once."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/text-scramble/TextScramble.<ext>",
+      "from": "index.html",
+      "role": "markup: sample page with a headline, a cycling line and four hover links, all marked `data-scramble`; extension follows the detected stack"
+    },
+    {
+      "path": "components/{{brand}}/text-scramble/text-scramble.js",
+      "from": "text-scramble.js",
+      "role": "options, the decode loop, screen-reader copy, IntersectionObserver trigger, hover and focus replay, phrase cycling"
+    },
+    {
+      "path": "components/{{brand}}/text-scramble/text-scramble.css",
+      "from": "text-scramble.css",
+      "role": "two variables, the hidden-text rule and the color of scrambled characters, sample page"
+    }
+  ],
+  "dependencies": [],
+  "media": [],
+  "props": [
+    {
+      "name": "data-scramble",
+      "where": "index.html, any text element",
+      "type": "attribute",
+      "default": "none",
+      "note": "Marks the element; its text content is the target string."
+    },
+    {
+      "name": "data-scramble-cycle",
+      "where": "index.html",
+      "type": "string, phrases split by |",
+      "default": "the signal|the noise|the static|the future",
+      "note": "Optional; keeps the element cycling."
+    },
+    {
+      "name": "CHARSET",
+      "where": "text-scramble.js",
+      "type": "string",
+      "default": "capitals without M and W, digits, #%&/<>*+=",
+      "note": "Wide letters are left out to limit width changes."
+    },
+    {
+      "name": "DURATION / FLICKER_MS",
+      "where": "text-scramble.js",
+      "type": "number (ms)",
+      "default": "1100 / 45"
+    },
+    {
+      "name": "THRESHOLD",
+      "where": "text-scramble.js",
+      "type": "number 0 to 1",
+      "default": "0.4"
+    },
+    {
+      "name": "ONCE / HOVER",
+      "where": "text-scramble.js",
+      "type": "boolean",
+      "default": "true / true"
+    },
+    {
+      "name": "CYCLE_PAUSE",
+      "where": "text-scramble.js",
+      "type": "number (ms)",
+      "default": "2200"
+    },
+    {
+      "name": "--scramble-noise / --scramble-noise-opacity",
+      "where": "text-scramble.css, :root",
+      "type": "color / number",
+      "default": "#ff2d87 / 1",
+      "note": "Inherited, so any ancestor can override them."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce play() writes the final text at once: no requestAnimationFrame, no hover replay and no phrase cycling.",
+    "pausing": "Each decode ends by itself after DURATION. A cycling element clears its timer when it leaves the viewport and postpones the next phrase while document.hidden is true.",
+    "other": [
+      "Every element keeps its real text in a visually hidden span; the animated copy is aria-hidden.",
+      "Replay also happens on keyboard focus of the closest link or button.",
+      "Sample links have a visible focus ring and are 46 px tall."
+    ],
+    "gaps": [
+      "A cycling line changes its hidden text without a live region, so the change is not announced.",
+      "A cycling line has no pause control (WCAG 2.2.2).",
+      "Character widths differ, so a line can change width slightly while it decodes.",
+      "The source has no teardown; a single-page-app install must add one.",
+      "Syntax-checked with node --check and read through; not run in a browser by the author, so every mode above still needs to be seen once."
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "slug": "hub-sales-bi",
+  "title": "Sales BI Dashboards",
+  "kind": "system-screen",
+  "category": "Business systems",
+  "description": "A self-service sales analytics screen where each department builds its own dashboards by dragging fields into rows, columns, values and filters, or by asking a simulated AI for a draft. Readers explore without changing the original, managers edit targets in place, and access and exports are controlled per dashboard.",
+  "tags": [
+    "business-intelligence",
+    "dashboard",
+    "dashboard-builder",
+    "charts",
+    "svg",
+    "pivot",
+    "sales-targets",
+    "access-control",
+    "export",
+    "hub-module",
+    "bilingual",
+    "vanilla-js",
+    "no-build"
+  ],
+  "tier": {
+    "value": "L",
+    "reason": "About 1,400 lines: an in-memory query engine, four chart types drawn in SVG, a drag-and-drop builder, target editing, access control and export."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/business-hub/demo/modulos_publicos/",
+    "files": [
+      "bi_vendas.js"
+    ],
+    "demo": "demos/hub-sales-bi/index.html",
+    "route": "#/bi_vendas",
+    "note": "One self-registering module of the Relay Hub shell. Sample data only, no network requests, no third-party library. Screen texts ship in English and Portuguese."
+  },
+  "files": [
+    {
+      "path": "src/{{brand}}/hub-sales-bi/Screen.<ext>",
+      "from": "business-hub/demo/modulos_publicos/bi_vendas.js",
+      "role": "the screen: markup built in montar(el, api), state and event handlers; extension follows the detected stack"
+    },
+    {
+      "path": "src/{{brand}}/hub-sales-bi/sample-data.<ext>",
+      "from": "business-hub/demo/modulos_publicos/bi_vendas.js",
+      "role": "the sample data constants at the top of the module, to be replaced by the customer API"
+    },
+    {
+      "path": "src/{{brand}}/hub-sales-bi/screen.css",
+      "from": "business-hub/demo/modulos_publicos/bi_vendas.js",
+      "role": "the CSS string the module injects (shell tokens --ph-*), moved to a stylesheet"
+    }
+  ],
+  "dependencies": [],
+  "requires": "business-hub",
+  "props": [
+    {
+      "name": "VENDEDORES / CLIENTES / PRODUTOS / LINHAS",
+      "where": "bi_vendas.js",
+      "type": "arrays",
+      "note": "Sample sales reps, customers, products and product lines that feed the in-memory query engine. Replace with your data source."
+    },
+    {
+      "name": "DIM / SOMA / MED",
+      "where": "bi_vendas.js",
+      "type": "objects",
+      "note": "Catalog of dimensions and measures offered in the builder."
+    },
+    {
+      "name": "TIPOS / ZONAS",
+      "where": "bi_vendas.js",
+      "type": "objects",
+      "note": "Visual types and the drop zones each one accepts. Coupled: a new type needs its zones."
+    },
+    {
+      "name": "PERIODOS",
+      "where": "bi_vendas.js",
+      "type": "array",
+      "note": "Period presets of the page filter."
+    },
+    {
+      "name": "MODELOS / PRONTOS / AJUSTES",
+      "where": "bi_vendas.js",
+      "type": "objects",
+      "note": "Canned requests the simulated AI recognizes. Replace with a call to your own model endpoint."
+    },
+    {
+      "name": "DADO_PESSOAL",
+      "where": "bi_vendas.js",
+      "type": "RegExp",
+      "note": "Blocks requests that contain personal data before they are sent to the AI."
+    },
+    {
+      "name": "CSS",
+      "where": "bi_vendas.js",
+      "type": "string",
+      "note": "Style block #biv-css, every selector scoped to .biv, shell tokens only."
+    },
+    {
+      "name": "Hub.registrar({ id, nome, resumo, manual, tour, montar })",
+      "where": "bi_vendas.js",
+      "type": "module definition",
+      "note": "id is \"bi_vendas\" and must match the file name and the route #/bi_vendas. manual feeds the About page of the shell, tour the guided tour."
+    },
+    {
+      "name": "P(pt, en)",
+      "where": "bi_vendas.js",
+      "type": "function",
+      "note": "Every visible string is a { pt, en } pair resolved by the shell language switch. Drop one side for a single-language product."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "No reduced-motion handling in this module; motion, if any, comes from the shell kit.",
+    "other": [
+      "Charts are exposed with role=img and a text label; sortable table headers use aria-sort.",
+      "The builder toolbar uses role=toolbar and role=group; invalid inputs set aria-invalid and errors use role=alert.",
+      "Expandable panels carry aria-expanded; toggle buttons carry aria-pressed.",
+      "Focus is returned to the redrawn control after the screen repaints.",
+      "Tabs, buttons, dialogs, toasts, tables and form fields come from the hub shell kit (ui.*), so their keyboard and focus behavior is the shell's, not this file's."
+    ],
+    "gaps": [
+      "Field placement in the builder relies on drag and drop; check in your port whether every drop has a keyboard alternative.",
+      "The module has no reduced-motion rule of its own.",
+      "Areas other than the main screen open the shell placeholder card; they are not implemented.",
+      "The author syntax-checked the module with node --check; it was not run in a browser by the author. Behavior described here is read from the code."
+    ]
+  }
+}

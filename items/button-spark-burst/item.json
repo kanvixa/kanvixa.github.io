@@ -1,0 +1,128 @@
+{
+  "slug": "button-spark-burst",
+  "title": "Spark Burst Button",
+  "kind": "component",
+  "category": "Buttons",
+  "description": "A button that throws sparks, confetti or both from the exact point of the click, drawn on one shared full-viewport canvas that never blocks input. Keyboard activation bursts from the button center, and colors and particle kind are set per button with data attributes.",
+  "tags": [
+    "button",
+    "confetti",
+    "sparks",
+    "particles",
+    "canvas",
+    "celebration",
+    "click",
+    "vivid",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "One canvas, one particle array and one draw loop that stops when the array is empty."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/button-spark-burst/",
+    "files": [
+      "index.html",
+      "button-spark-burst.js"
+    ],
+    "note": "Styles live in the <style> block of index.html. No external requests."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/button-spark-burst.tsx",
+      "from": "button-spark-burst.js",
+      "role": "a button component plus a module-level canvas and particle loop shared by every instance; exports burst() (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/button-spark-burst.css",
+      "from": "index.html",
+      "role": ".spark-btn, .is-popped, spark-pop and .spark-canvas; keep the keyframes as real CSS (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "data-spark",
+      "where": "attribute on the button",
+      "type": "'sparks' | 'confetti' | 'mix'",
+      "default": "'mix'"
+    },
+    {
+      "name": "data-spark-colors",
+      "where": "attribute on the button",
+      "type": "comma-separated colors",
+      "default": "DEFAULT_COLORS (#ff2d87, #ffd60a, #22d3ee, #2dd4a7, #7c3aed)"
+    },
+    {
+      "name": "burst(x, y, options)",
+      "where": "button-spark-burst.js",
+      "type": "(number, number, { colors?, kind?, count? }) => void",
+      "default": "colors DEFAULT_COLORS, kind mix, count PARTICLES_PER_BURST",
+      "note": "x and y are viewport coordinates."
+    },
+    {
+      "name": "PARTICLES_PER_BURST / MAX_PARTICLES",
+      "where": "button-spark-burst.js",
+      "type": "number",
+      "default": "48 / 700"
+    },
+    {
+      "name": "SPEED_MIN / SPEED_MAX / LIFT",
+      "where": "button-spark-burst.js",
+      "type": "number (px per frame at 60 fps)",
+      "default": "3 / 13 / 3.5"
+    },
+    {
+      "name": "GRAVITY / DRAG",
+      "where": "button-spark-burst.js",
+      "type": "number",
+      "default": "0.28 / 0.972"
+    },
+    {
+      "name": "LIFE_MIN_MS / LIFE_MAX_MS",
+      "where": "button-spark-burst.js",
+      "type": "number (ms)",
+      "default": "700 / 1600"
+    },
+    {
+      "name": "SPARK_STREAK / CONFETTI_SIZE",
+      "where": "button-spark-burst.js",
+      "type": "number / [min, max] px",
+      "default": "2.4 / [5, 11]"
+    },
+    {
+      "name": "POP_MS",
+      "where": "button-spark-burst.js",
+      "type": "number (ms)",
+      "default": "450",
+      "note": "Keep equal to the spark-pop duration (.45s)."
+    },
+    {
+      "name": "--spark-bg / --spark-text / --spark-glow",
+      "where": "index.html, .spark-btn",
+      "type": "CSS background / color / color",
+      "default": "linear-gradient(135deg,#ffd60a,#ff7a1a) / #1a0f00 / rgba(255,122,26,.6)"
+    },
+    {
+      "name": "INTRO_BURSTS",
+      "where": "button-spark-burst.js",
+      "type": "demo only: [button index, delay ms][]",
+      "default": "six bursts in the first 4.1 s"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce burst() returns before creating the canvas and the bounce animation is removed; the click is confirmed by a still ring that stays for POP_MS.",
+    "other": [
+      "Native <button> elements; the canvas is aria-hidden and has pointer-events: none.",
+      "Keyboard activation (a click with no pointer position) bursts from the button center.",
+      "Demo label and background pairs were chosen for at least 4.5:1 by calculation; :focus-visible adds a 3px white outline."
+    ],
+    "gaps": [
+      "The burst is decoration only: nothing is announced to assistive technology, so the real result of the action needs its own message.",
+      "The demo fires six bursts on load without user action (INTRO_BURSTS); remove them in production.",
+      "A click at viewport position 0, 0 is treated as a keyboard click and bursts from the center.",
+      "Not run in a browser by the author; not tested with a screen reader."
+    ]
+  }
+}

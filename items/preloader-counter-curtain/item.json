@@ -1,0 +1,140 @@
+{
+  "slug": "preloader-counter-curtain",
+  "title": "Preloader Counter Curtain",
+  "kind": "animation",
+  "category": "Preloaders",
+  "description": "A full-screen preloader with a giant counter that runs from 0 to 100, then three color curtains lift one after the other and reveal the page. It can run on a timer or follow real progress through a three-method API, and always ends by itself.",
+  "tags": [
+    "preloader",
+    "animation",
+    "counter",
+    "curtain",
+    "page-transition",
+    "progress",
+    "vivid",
+    "light",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "One overlay, a counting loop with a small API and CSS transitions for the exit."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/preloader-counter-curtain/",
+    "files": [
+      "index.html",
+      "preloader-counter-curtain.js",
+      "preloader-counter-curtain.css"
+    ],
+    "note": "Self-contained: no images, no fonts, no network requests; every picture is drawn in code. Syntax-checked with node --check and read through; not run in a browser by the author, so every mode below still needs to be seen once."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/preloader-counter-curtain/PreloaderCounterCurtain.<ext>",
+      "from": "index.html",
+      "role": "markup: the preloader (three layers, label, counter, bar) and a sample page with a Replay button and a still preview; extension follows the detected stack"
+    },
+    {
+      "path": "components/{{brand}}/preloader-counter-curtain/preloader-counter-curtain.js",
+      "from": "preloader-counter-curtain.js",
+      "role": "options, counting loop, `start()/progress(n)/finish()` API, exit timing, still copies, reduced motion"
+    },
+    {
+      "path": "components/{{brand}}/preloader-counter-curtain/preloader-counter-curtain.css",
+      "from": "preloader-counter-curtain.css",
+      "role": "colors, counter sized from its box, curtain transitions, reduced-motion fade, sample page"
+    }
+  ],
+  "dependencies": [],
+  "media": [],
+  "props": [
+    {
+      "name": "AUTO",
+      "where": "preloader-counter-curtain.js",
+      "type": "boolean",
+      "default": "true",
+      "note": "true counts by itself over DURATION; false waits for progress(n)."
+    },
+    {
+      "name": "DURATION",
+      "where": "preloader-counter-curtain.js",
+      "type": "number (ms)",
+      "default": "2400"
+    },
+    {
+      "name": "MAX_WAIT",
+      "where": "preloader-counter-curtain.js",
+      "type": "number (ms)",
+      "default": "8000",
+      "note": "Safety limit: the preloader finishes whatever progress() said."
+    },
+    {
+      "name": "SMOOTHING",
+      "where": "preloader-counter-curtain.js",
+      "type": "number 0 to 1 per frame",
+      "default": "0.14"
+    },
+    {
+      "name": "EXIT_MS, --cc-exit and --cc-gap",
+      "where": "preloader-counter-curtain.js and .css",
+      "type": "number (ms) / CSS time",
+      "default": "1150 / 850ms / 130ms",
+      "note": "Coupled: EXIT_MS must be at least --cc-exit + 2 x --cc-gap."
+    },
+    {
+      "name": "REDUCED_HOLD",
+      "where": "preloader-counter-curtain.js",
+      "type": "number (ms)",
+      "default": "700"
+    },
+    {
+      "name": "AUTO_START",
+      "where": "preloader-counter-curtain.js",
+      "type": "boolean",
+      "default": "true"
+    },
+    {
+      "name": "window.counterCurtain",
+      "where": "preloader-counter-curtain.js",
+      "type": "{ start(), progress(n: 0..100), finish() }",
+      "default": "created at load",
+      "note": "progress() never moves backwards; the counter-curtain:done event fires on the root when it is gone."
+    },
+    {
+      "name": "--cc-bg / --cc-ink",
+      "where": "preloader-counter-curtain.css, .cc",
+      "type": "color",
+      "default": "#7c3aed / #ffd60a"
+    },
+    {
+      "name": "--cc-layer-b / --cc-layer-c",
+      "where": "preloader-counter-curtain.css, .cc",
+      "type": "color",
+      "default": "#ff2d87 / #ff7a1a"
+    },
+    {
+      "name": "data-counter-curtain-still",
+      "where": "index.html",
+      "type": "number 0 to 100",
+      "default": "64",
+      "note": "Demo preview: a frozen copy inside any positioned box."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce start() skips the counting loop: the face shows 100 for REDUCED_HOLD, the color layers are not displayed and the face fades out by opacity only.",
+    "pausing": "The loop exists only while the preloader is loading and ends at 100. It finishes by itself after DURATION (AUTO) and after MAX_WAIT at the latest, so it cannot trap the page; in a hidden tab the frames wait and it completes when the tab returns.",
+    "other": [
+      "The root has role=\"progressbar\" with aria-label and aria-valuenow updated on every whole number; the visual parts are aria-hidden.",
+      "The root ships with hidden and gets it back at the end, so without JavaScript the page is never covered.",
+      "The Replay control is a real <button> with a visible focus ring."
+    ],
+    "gaps": [
+      "Focus is not trapped or restored: content behind the overlay stays focusable while it is loading.",
+      "The counter is sized with container query units; browsers without them fall back to viewport units, which breaks the small still copy.",
+      "SMOOTHING is applied per frame, so the number settles a little faster on high refresh-rate screens.",
+      "The source has no teardown; a single-page-app install must add one.",
+      "Syntax-checked with node --check and read through; not run in a browser by the author, so every mode above still needs to be seen once."
+    ]
+  }
+}

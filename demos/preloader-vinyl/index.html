@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preloader Vinyl · a record that spins up until the ink takes the screen</title>
+<link rel="stylesheet" href="preloader-vinyl.css">
+</head>
+<body>
+
+<!-- The preloader. It starts hidden so the page is never trapped when the script
+     does not run; the script shows it, spins the record and drives the progress. -->
+<div class="vinyl vinyl--screen" data-vinyl role="progressbar" aria-label="Loading page" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
+  <div class="vinyl__inner" aria-hidden="true">
+    <div class="vinyl__deck">
+      <div class="vinyl__disc"><div class="vinyl__label"></div></div>
+      <svg class="vinyl__ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48.5" pathLength="100"/></svg>
+      <div class="vinyl__ink"></div>
+    </div>
+    <!-- One step lights up for each quarter of the progress. -->
+    <ol class="vinyl__steps">
+      <li>Sourcing</li>
+      <li>Mixing</li>
+      <li>Mastering</li>
+      <li>Pressing</li>
+    </ol>
+    <p class="vinyl__pct"><span class="vinyl__num">0</span>%</p>
+  </div>
+</div>
+
+<!-- Sample page revealed by the preloader: replace with your own. -->
+<main class="vinyl-page">
+  <header class="vinyl-page__nav">
+    <a class="vinyl-page__brand" href="#">Sidewinder Records</a>
+    <a class="vinyl-page__navlink" href="#">Shop the drop</a>
+  </header>
+  <div class="vinyl-page__hero">
+    <div class="vinyl-page__copy">
+      <p class="vinyl-page__eyebrow">Pressed to order · 180 gram</p>
+      <h1>Side A starts when you do.</h1>
+      <p class="vinyl-page__lead">The record you just saw spins faster as the page loads, lights one step per quarter and floods the screen with ink at 100%.</p>
+      <button class="vinyl-page__replay" type="button" data-vinyl-replay>Replay the preloader</button>
+    </div>
+    <!-- A still copy of the preloader at 58%, filled in by the script. Decorative. -->
+    <div class="vinyl-page__preview" aria-hidden="true">
+      <div class="vinyl" data-vinyl-still="58"></div>
+    </div>
+  </div>
+</main>
+
+<script src="preloader-vinyl.js"></script>
+</body>
+</html>

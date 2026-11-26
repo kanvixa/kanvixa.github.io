@@ -1,0 +1,80 @@
+/* 1. Demo page (not part of the component) */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: "Mona Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif; }
+
+/* 2. Kinetic title (the product) */
+.kin {
+  --kin-bg: #f7f5ff;
+  --kin-ink: #0a0a12;
+  --kin-size: clamp(3.5rem, min(15.5vw, 19vh), 12.5rem); /* height of one row of type */
+  --kin-move: 700ms;                                   /* coupled with MOVE_MS in the script */
+  --kin-ease: cubic-bezier(.7, 0, .2, 1);
+  background: var(--kin-bg);
+  color: var(--kin-ink);
+  overflow: hidden;
+}
+.kin__sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.kin__title {
+  position: relative;
+  margin: 0;
+  display: grid; gap: .07em;
+  font-family: Impact, "Haettenschweiler", "Arial Narrow Bold", sans-serif;
+  font-size: var(--kin-size);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.kin__row { display: block; height: 1.02em; }
+/* One color block per row. --bg, --fg, --tx and --rot are written by the script. */
+.kin__block {
+  --bg: #7c3aed; --fg: #ffffff; --tx: 0px; --rot: 0deg;
+  position: relative;
+  display: inline-block; vertical-align: top;
+  height: 1.02em;
+  padding: 0 .13em;
+  overflow: hidden;
+  border-radius: .1em;
+  background: var(--bg); color: var(--fg);
+  transform: translateX(var(--tx)) rotate(var(--rot));
+  transition: transform var(--kin-move) var(--kin-ease), width var(--kin-move) var(--kin-ease),
+              background-color var(--kin-move) linear, color var(--kin-move) linear;
+}
+/* Colors and offsets of the first step, for the moment before the script runs. */
+.kin__row:nth-child(3) .kin__block { --bg: #ffd60a; --fg: #0a0a12; }
+.kin__row:nth-child(4) .kin__block { --bg: #ff7a1a; --fg: #0a0a12; }
+.kin__word { display: block; line-height: 1.06em; white-space: nowrap; }
+/* Live mode: words are stacked so one can leave while the next arrives. */
+.kin[data-kinetic-type="live"] .kin__word { position: absolute; left: .13em; top: 0; }
+.kin__word.is-in { animation: kin-in var(--kin-move) var(--kin-ease) both; }
+.kin__word.is-out { animation: kin-out var(--kin-move) var(--kin-ease) both; }
+@keyframes kin-in { from { transform: translateY(105%); } }
+@keyframes kin-out { to { transform: translateY(-105%); } }
+@media (prefers-reduced-motion: reduce) {
+  .kin__block { transition: none; }
+  .kin__word.is-in, .kin__word.is-out { animation: none; }
+}
+
+/* 3. Sample content (replace with your own) */
+.kin {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: clamp(16px, 2.6vw, 30px) clamp(16px, 5vw, 72px) clamp(24px, 4vh, 48px);
+}
+.kin a { color: inherit; font-weight: 700; }
+.kin a:focus-visible { outline: 3px solid #7c3aed; outline-offset: 3px; border-radius: 6px; }
+.kin__nav { display: flex; align-items: center; justify-content: space-between; }
+.kin__brand { font-size: 1.375rem; font-weight: 800; letter-spacing: -.03em; text-decoration: none; }
+.kin__navlink { font-size: .9375rem; text-underline-offset: .3em; }
+.kin__body { align-self: center; padding-top: clamp(12px, 3vh, 32px); }
+.kin__eyebrow { margin: 0 0 1rem; font-size: .875rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #6d28d9; }
+.kin__foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.25rem 3rem; margin-top: clamp(20px, 4vh, 40px); }
+.kin__lead { margin: 0; max-width: 34rem; font-size: clamp(1rem, 1.4vw, 1.1875rem); line-height: 1.5; }
+.kin__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+.kin a.kin__btn {
+  display: inline-flex; align-items: center; min-height: 54px; padding: 0 1.9rem;
+  border-radius: 999px; background: #0a0a12; color: #ffffff; font-size: 1.0625rem; text-decoration: none;
+}
+.kin__link { text-underline-offset: .3em; padding: .75rem 0; }

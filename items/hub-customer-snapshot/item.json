@@ -1,0 +1,92 @@
+{
+  "slug": "hub-customer-snapshot",
+  "title": "Customer Snapshot Board",
+  "kind": "system-screen",
+  "category": "Business systems",
+  "description": "A pre-call customer summary: the salesperson types a tax ID and gets a board with an opportunity score, recent invoices, finances, top products, insights, the next action and a call script. It gets the seller into the conversation already knowing what the customer buys and what must be solved first.",
+  "tags": [
+    "crm",
+    "sales",
+    "customer-360",
+    "score",
+    "call-script",
+    "board",
+    "business-hub",
+    "vanilla-js",
+    "no-build",
+    "bilingual"
+  ],
+  "tier": {
+    "value": "L",
+    "reason": "A search by tax ID that builds a board of eleven reorderable notes with a score, rule-written insights, next action and a call script."
+  },
+  "free": false,
+  "requires": "business-hub",
+  "source": {
+    "folder": "demos/business-hub/demo/",
+    "files": [
+      "modulos_publicos/raio_x.js",
+      "core.js",
+      "core.css"
+    ],
+    "note": "The screen is one module of the business hub shell and does not run on its own. Sample data only; the module makes no network request. demos/hub-customer-snapshot/index.html only redirects to the hub route #/raio_x."
+  },
+  "files": [
+    {
+      "path": "src/{{brand}}/hub-customer-snapshot/raio_x.<ext>",
+      "from": "business-hub/demo/modulos_publicos/raio_x.js",
+      "role": "the whole screen: sample data, texts in Portuguese and English, its own style block (#raiox-real-css) and the mount function registered with the hub; extension follows the detected stack"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "Sample data",
+      "where": "raio_x.js",
+      "type": "constants at the top of the module",
+      "default": "CLIENTES (five customers with ready-made results), PERFIL, SCORE_ROT, PROD, ORDEM_PADRAO (default note order), MOTIVO, PRIO, NAO_CADASTRADO",
+      "note": "Replace with calls to your API. Results shown on screen are stored data."
+    },
+    {
+      "name": "Hub registration",
+      "where": "raio_x.js, Hub.registrar({...})",
+      "type": "{ id, ordem, grupo, icone, nome, resumo, manual, tour, montar(el, api) }",
+      "default": "id 'raio_x'",
+      "note": "The id is the route (#/raio_x) and the file name the shell loads on demand; change both together and add the id to the shell catalog."
+    },
+    {
+      "name": "Texts",
+      "where": "raio_x.js",
+      "type": "P(pt, en) pairs",
+      "default": "Portuguese and English",
+      "note": "The shell picks the language. Keep the pairs or collapse them to one language."
+    },
+    {
+      "name": "Styles",
+      "where": "raio_x.js, style block #raiox-real-css",
+      "type": "CSS using --ph-* tokens",
+      "default": "tokens defined in core.css",
+      "note": "Map the tokens to your design system when the screen leaves the shell."
+    },
+    {
+      "name": "Shell kit pieces used",
+      "where": "raio_x.js",
+      "type": "api.ui.*",
+      "default": "botao, badge, select, modal, cartao, busca, aviso, vazio, erp, backend",
+      "note": "Outside the shell each one needs an equivalent component."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "The module's own style block has a `prefers-reduced-motion: reduce` rule for the board animation.",
+    "other": [
+      "Each note has a move handle with an aria-label for reordering with the arrow keys, besides drag and drop.",
+      "The result area is aria-live with a role=status message; the score graphic is a role=img with aria-label.",
+      "The board is labelled through aria-labelledby; decorative parts are aria-hidden."
+    ],
+    "gaps": [
+      "Tabs, tables, modals, toasts and form fields are built by the shell kit; their keyboard and focus behavior is defined in core.js, not in this module.",
+      "The screen is read-only: it writes nothing back to the ERP.",
+      "Not run in a browser by the author: the module was syntax-checked with node --check and everything stated here is read from the code."
+    ]
+  }
+}

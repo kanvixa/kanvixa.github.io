@@ -1,0 +1,114 @@
+{
+  "slug": "mockup-terminal",
+  "title": "Terminal Mockup",
+  "kind": "component",
+  "category": "Mockups",
+  "description": "A terminal window that types a configurable session: each command letter by letter, each output line in its own color, then a blinking cursor and an optional loop. It has a pause button, stops while off screen and prints everything at once with reduced motion.",
+  "tags": [
+    "mockup",
+    "terminal",
+    "cli",
+    "typing",
+    "typewriter",
+    "code",
+    "loop",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "One window and one small typing engine driven by a list of steps."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/mockup-terminal/",
+    "files": [
+      "index.html",
+      "mockup-terminal.css",
+      "mockup-terminal.js"
+    ],
+    "note": "The component is the .mtm block at the top of the stylesheet and the script. .demo is the page around it. No external requests."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/mockup-terminal.tsx",
+      "from": "index.html + mockup-terminal.js",
+      "role": "window markup and the typing engine; `script` and the timings as props (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/mockup-terminal.css",
+      "from": "mockup-terminal.css",
+      "role": "the `.mtm*` rules, the `mtm-blink` keyframes and the variables only"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "SCRIPT",
+      "where": "mockup-terminal.js",
+      "type": "{ cmd: string, out?: (string | { text, tone })[] }[]",
+      "default": "3 commands with 3, 4 and 6 output lines",
+      "note": "tone is 'ok', 'warn', 'accent' or 'dim'. Lines are plain text; markup is not parsed."
+    },
+    {
+      "name": "PROMPT",
+      "where": "mockup-terminal.js",
+      "type": "string",
+      "default": "'$'"
+    },
+    {
+      "name": "TYPE_MS / OUTPUT_MS / STEP_PAUSE_MS / START_DELAY_MS",
+      "where": "mockup-terminal.js",
+      "type": "number (ms)",
+      "default": "34 / 150 / 650 / 300"
+    },
+    {
+      "name": "LOOP / LOOP_PAUSE_MS",
+      "where": "mockup-terminal.js",
+      "type": "boolean / number (ms)",
+      "default": "true / 3200",
+      "note": "With LOOP false the button reads Replay when the session ends."
+    },
+    {
+      "name": "TERMINAL_SELECTOR",
+      "where": "mockup-terminal.js",
+      "type": "CSS selector",
+      "default": "'.mtm'",
+      "note": "One terminal per page: the script takes the first match."
+    },
+    {
+      "name": "--mtm-width / --mtm-height",
+      "where": "mockup-terminal.css, .mtm",
+      "type": "CSS length",
+      "default": "860px / min(520px, 62vh)",
+      "note": "Longer sessions scroll inside the text area."
+    },
+    {
+      "name": "Colors",
+      "where": "mockup-terminal.css, .mtm",
+      "type": "CSS custom properties",
+      "default": "--mtm-bg #0a0a12, --mtm-bar #1b1a2b, --mtm-ink #f1effc, --mtm-dim #9c98b8, --mtm-prompt #ff2d87, --mtm-ok #2dd4a7, --mtm-warn #ffd60a, --mtm-accent #22d3ee, --mtm-cursor #ffd60a"
+    },
+    {
+      "name": "--mtm-blink / --mtm-font-size",
+      "where": "mockup-terminal.css, .mtm",
+      "type": "CSS time / length",
+      "default": "1s / clamp(13px, 1.5vw, 17px)"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the whole session is printed at once, nothing loops, the pause button is hidden and the cursor blink is removed by CSS. The setting is followed if it changes while the page is open.",
+    "other": [
+      "The animated lines are aria-hidden; the same session is in the DOM once as plain text for screen readers.",
+      "A real button pauses and resumes the typing (Pause, Play, or Replay when the loop is off); it is 44 px tall.",
+      "Typing stops while the terminal is off screen and while the tab is hidden.",
+      "The text area is a focusable region (tabindex 0, role region, aria-label) and scrolls inside the window.",
+      "Before the script runs, the plain-text element is visible, so the window is not empty without JavaScript."
+    ],
+    "gaps": [
+      "Without JavaScript the plain-text element shows a one-line placeholder, because the session lives in the script.",
+      "The pause button stops the typing but not the cursor blink (one blink per second).",
+      "The source has no teardown.",
+      "Not run in a browser by the author: the code was checked for syntax and its selectors were read against the markup, nothing more."
+    ]
+  }
+}

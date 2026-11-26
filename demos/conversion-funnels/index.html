@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conversion Funnels</title>
+  <link rel="stylesheet" href="conversion-funnels.css">
+</head>
+<body>
+
+<div class="cf-page">
+  <header class="cf-head">
+    <div>
+      <p class="cf-eyebrow" id="eyebrow"></p>
+      <h1 id="title"></h1>
+    </div>
+    <div class="cf-tabs" role="tablist" aria-label="Funnel layout">
+      <button class="cf-tab" role="tab" type="button" id="tab-classic" aria-controls="panel-classic" aria-selected="true">Classic funnel</button>
+      <button class="cf-tab" role="tab" type="button" id="tab-bars" aria-controls="panel-bars" aria-selected="false" tabindex="-1">Step bars</button>
+      <button class="cf-tab" role="tab" type="button" id="tab-flow" aria-controls="panel-flow" aria-selected="false" tabindex="-1">Flow bands</button>
+    </div>
+  </header>
+
+  <div class="cf-body">
+    <section class="cf-chart" aria-label="Funnel chart">
+      <div class="cf-panel" role="tabpanel" id="panel-classic" aria-labelledby="tab-classic" tabindex="0"></div>
+      <div class="cf-panel" role="tabpanel" id="panel-bars" aria-labelledby="tab-bars" tabindex="0" hidden></div>
+      <div class="cf-panel" role="tabpanel" id="panel-flow" aria-labelledby="tab-flow" tabindex="0" hidden></div>
+    </section>
+
+    <aside class="cf-side" aria-label="Summary">
+      <div class="cf-box cf-total">
+        <h2>Overall conversion</h2>
+        <p class="cf-total-num"><span id="total" aria-hidden="true"></span><span class="cf-sr" id="totalSr"></span></p>
+        <p class="cf-total-note" id="totalNote"></p>
+      </div>
+      <div class="cf-box">
+        <h2>Legend</h2>
+        <ul class="cf-legend" id="legend"></ul>
+      </div>
+      <div class="cf-box cf-table-box">
+        <h2 id="tblTitle">Funnel data</h2>
+        <div class="cf-table-wrap" tabindex="0" role="region" aria-labelledby="tblTitle">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Stage</th>
+                <th scope="col" class="cf-num" id="unitHead"></th>
+                <th scope="col" class="cf-num">From previous</th>
+                <th scope="col" class="cf-num">Of first stage</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script src="conversion-funnels.js"></script>
+</body>
+</html>

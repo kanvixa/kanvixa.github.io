@@ -1,0 +1,210 @@
+/* Estudo de efeitos da parte de leitura.
+   Regra geral: este arquivo sozinho deixa a página pronta e legível (sem script e com movimento reduzido).
+   O script liga três classes no <html>:
+     .js            barra de progresso e contador
+     .anima         movimento permitido: fundo contínuo, faixa presa, camadas em 3D
+     .trilho-preso  "Todos os sistemas" vira faixa horizontal presa (só tela larga) */
+:root{--tinta:#1D231C;--verde:#242E25;--creme:#E6E0CC;--salvia:#A9B592;--areia:#DDD2B4;--rosado:#E0CCBC;--m:16px;--esc:.55}
+/* Fator que encolhe a mini-tela (desenhada com 640 px) para caber na coluna do celular */
+@supports (width:calc(1px*tan(atan2(1px,1px)))){:root{--esc:min(1,tan(atan2(100vw - 32px,640px)))}}
+@media (min-width:1180px){:root{--m:max(72px,calc(50vw - 648px));--esc:1}}
+
+*{box-sizing:border-box}
+html{background:var(--salvia)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--salvia);color:var(--tinta);font:500 16px/1.45 "Mona Sans",ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{overflow-x:clip}
+h1,h2,h3,p,dl,dd,ol,ul{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit;text-decoration:none}
+a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.caixa{font:600 12px/14px "Mona Sans",sans-serif;text-transform:uppercase;letter-spacing:.14em}
+.peso{font-family:"Mona Sans",sans-serif;font-weight:900;font-stretch:75%;text-transform:uppercase;letter-spacing:-.005em;line-height:.9}
+.serifa{font:700 19px/1.3 "Source Serif 4",Georgia,serif}
+.acao{display:inline-flex;gap:12px;padding-bottom:7px;border-bottom:2px solid currentColor;font:700 12px/20px "Mona Sans",sans-serif;text-transform:uppercase;letter-spacing:.12em}
+section,footer{padding:0 var(--m);color:var(--tinta);background:var(--f)}
+/* Máscara de título: cada linha é uma janela, e o texto sobe por dentro dela */
+.mascara{display:block;overflow:hidden;padding-top:.16em;margin-top:-.16em}
+.mascara>span{display:block}
+
+/* ---------- Barra de progresso e contador ---------- */
+.progresso,.contador{display:none}
+.js .progresso{display:block;position:fixed;z-index:20;left:0;right:0;top:0;height:3px;pointer-events:none}
+.progresso i{position:absolute;inset:0;background:var(--tinta);transform-origin:0 50%;transform:scaleX(0)}
+.escuro-topo .progresso i{background:#E6E0CC}
+.js .contador{display:flex;gap:10px;position:fixed;z-index:20;right:12px;bottom:12px;padding:7px 12px;border-radius:99px;background:rgba(230,224,204,.9);color:#1D231C;font-size:10px;pointer-events:none}
+.contador b{font-weight:800}
+.contador span::before{content:"· ";font-weight:400}
+
+/* ---------- Chamada dos 5 ---------- */
+.chamada{--f:var(--salvia);padding-top:96px}
+.chamada h2{font-size:clamp(60px,21.5vw,132px);margin-top:20px}
+.chamada .serifa{margin-top:28px;max-width:520px}
+
+/* ---------- Faixa de cada sistema ---------- */
+.faixa{--num:#EFEADB;padding-top:64px;padding-bottom:80px;display:grid;grid-template-columns:minmax(0,1fr);gap:44px}
+.faixa[aria-labelledby="s4"]{--num:#D2C8A8}
+.faixa .palco{order:-1}
+.cab b{font-weight:800}
+.faixa h3{font-size:clamp(46px,5.8vw,84px);margin-top:18px}
+.faixa .serifa{margin-top:20px}
+.sabe{margin-top:32px;border-bottom:1px solid rgba(29,35,28,.35)}
+.sabe div{display:grid;grid-template-columns:96px 1fr;padding:15px 0;border-top:1px solid rgba(29,35,28,.35)}
+.sabe dt{padding-top:4px}
+.acoes{position:relative;margin-top:36px}
+.acoes .acao{position:absolute;left:0;top:0}
+.acoes details{padding-top:52px}
+.acoes summary{width:max-content;cursor:pointer;list-style:none;display:flex;gap:12px;padding-bottom:7px;border-bottom:2px solid transparent;font:700 12px/20px "Mona Sans",sans-serif;text-transform:uppercase;letter-spacing:.12em}
+.acoes summary::-webkit-details-marker{display:none}
+.acoes summary::after{content:"+";font-size:16px}
+.acoes details[open] summary::after{transform:rotate(45deg)}
+.caso{margin-top:20px;padding-top:24px;border-top:2px solid currentColor}
+.caso p+p{margin-top:16px}
+
+/* Palco: disco de cor, número gigante atrás e a mini-tela na frente */
+.palco{position:relative;padding-top:min(33vw,210px)}
+.disco{position:absolute;z-index:0;width:min(64vw,420px);aspect-ratio:1;border-radius:50%;background:var(--disco);right:-20vw;top:7vw}
+.inv .disco{right:auto;left:-20vw}
+.num{position:absolute;z-index:0;left:-.03em;top:0;font-size:min(50vw,330px);line-height:.78;color:var(--num);pointer-events:none;user-select:none}
+.inv .num{left:auto;right:-.03em}
+/* A moldura guarda a perspectiva; a mini-tela é sempre desenhada com 640 px e encolhida pelo zoom */
+.moldura{position:relative;z-index:1;width:640px;zoom:var(--esc);perspective:1500px}
+.tela{position:relative;border:10px solid #1B1D20;border-radius:14px;background:#F3F5F9;color:#16181B;font:500 13px/1.3 "Mona Sans",sans-serif;box-shadow:0 30px 60px -30px rgba(18,20,16,.6)}
+.barra{display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;background:#fff;border-bottom:2px solid #1D4ED8;border-radius:4px 4px 0 0}
+.barra i{width:14px;height:14px;border-radius:3px;background:#1D4ED8}
+.barra b{font-weight:800}
+.barra span{color:#55595F;padding-left:10px;border-left:1px solid #C3C7CB}
+.barra .selo{margin-left:auto;padding:3px 10px;border:1px solid #B9770E;border-radius:99px;background:#FCE9B8;color:#5A3A00;font-size:11px;font-weight:700}
+.corpo{min-height:356px;padding:18px 16px}
+.corpo h4{margin:0 0 12px;font:700 17px/1.2 ui-monospace,Consolas,monospace}
+.linha{display:flex;align-items:center;gap:10px;min-height:38px;margin-top:6px;padding:0 12px;background:#fff;border:1px solid #D5D9DF;border-radius:6px}
+.linha em{margin-left:auto;font-style:normal;font-size:11px;color:#55595F}
+.linha em.ok{color:#0B6146}
+.linha em.ia{padding:2px 8px;border:1px solid #1D4ED8;border-radius:99px;color:#1D4ED8}
+.linha.vez{background:#1D4ED8;border-color:#1D4ED8;color:#fff;font-weight:700;min-height:46px}
+.linha.vez em{padding:6px 12px;border-radius:5px;background:#fff;color:#1D4ED8;font-weight:800;font-size:12px}
+.duas{display:grid;grid-template-columns:150px 1fr;gap:14px}
+.menu li{padding:9px 12px;border-radius:6px;color:#3A3F45}
+.menu li.aqui{background:#1D4ED8;color:#fff;font-weight:700}
+.pedido{padding:12px 14px;background:#fff;border:1px solid #1D4ED8;border-radius:6px}
+.pedido small{display:block;margin-bottom:4px;font-size:11px;color:#1D4ED8;font-weight:700}
+.barras{margin-top:14px;padding:14px;background:#fff;border:1px solid #D5D9DF;border-radius:6px}
+.barras li{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:10px;height:30px}
+.barras u{display:block;height:14px;border-radius:3px;background:#1D4ED8}
+.barras p{margin-top:10px;padding-top:10px;border-top:1px solid #D5D9DF;font-size:11px;color:#55595F}
+.funil{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.funil strong{display:block;margin-bottom:8px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#3A3F45}
+.funil li{margin-top:6px;padding:9px 10px;background:#fff;border:1px solid #D5D9DF;border-radius:6px}
+.funil small{display:block;margin-top:3px;font-size:11px;color:#55595F}
+
+/* ---------- Todos os sistemas (forma parada: grade que quebra linha) ---------- */
+.todos{--f:var(--areia);position:relative;overflow:hidden;padding-top:96px;padding-bottom:96px}
+.gigante{display:none}
+.trilho{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:44px 48px}
+.abre{grid-column:1/-1;max-width:520px}
+.todos h2{font-size:clamp(52px,5vw,72px);margin-top:20px}
+.todos .serifa{margin-top:24px}
+.grupo{padding-top:20px;border-top:2px solid var(--tinta)}
+.grupo h3{padding-bottom:12px}
+.grupo li{padding:11px 0;border-bottom:1px solid rgba(29,35,28,.35)}
+.grupo b{display:block;font:800 24px/1.1 "Mona Sans",sans-serif;font-stretch:75%;text-transform:uppercase;letter-spacing:.01em}
+.grupo span{display:block;margin-top:3px;font-size:15px}
+
+/* ---------- Quem sou ---------- */
+.quem{--f:var(--verde);--tinta:#E6E0CC;padding-top:96px;padding-bottom:96px}
+.quem .cima{display:grid;gap:36px}
+.quem h2{font-size:clamp(52px,7vw,100px);margin-top:20px}
+.quem .texto p{font:700 19px/1.4 "Source Serif 4",Georgia,serif}
+.quem .texto p+p{margin-top:20px}
+/* Trajetória: no celular a linha desce pela esquerda; na tela larga corre por cima dos 4 passos */
+.trajeto{position:relative;margin-top:72px}
+.trajeto::before,.fio{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--salvia)}
+.trajeto::before{opacity:.25}
+.fio{transform-origin:0 0}
+.passos{display:grid;gap:36px}
+.passos li{position:relative;padding-left:30px}
+.passos li::before{content:"";position:absolute;left:-5px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--salvia)}
+.passos .peso{display:block;font-size:44px;color:var(--salvia)}
+.passos b{display:block;margin-top:18px}
+.passos p{margin-top:8px;font-size:15px}
+
+/* ---------- Contato e rodapé ---------- */
+footer{--f:var(--creme);padding-top:96px;padding-bottom:64px;overflow:hidden}
+footer h2{font-size:24.5vw;line-height:.86;margin-top:24px}
+.pal{display:block;overflow:hidden;padding-top:.2em;margin-top:-.2em;white-space:nowrap}
+.l{display:inline-block;transform-origin:50% 100%}
+.fim{margin-top:40px;display:grid;gap:32px}
+.fim nav{display:flex;gap:44px}
+.pe{margin-top:64px;padding-top:20px;border-top:1px solid rgba(29,35,28,.35);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+
+/* ================= Tela larga ================= */
+@media (min-width:1180px){
+  .serifa{font-size:24px}
+  .js .contador{right:auto;left:27px;bottom:36px;padding:0;border-radius:0;background:none;color:var(--tinta);font-size:11px;writing-mode:vertical-rl;transform:rotate(180deg)}
+  .escuro-baixo .contador{color:#E6E0CC}
+  .contador span::before{content:"· "}
+  .chamada{padding-top:140px;display:flex;justify-content:space-between;align-items:flex-end}
+  .chamada .serifa{width:520px;margin:0;padding-bottom:10px}
+  .faixa{padding-top:128px;padding-bottom:128px;grid-template-columns:minmax(0,584px) 640px;justify-content:space-between;align-items:start;gap:0}
+  .faixa .palco{order:0}
+  .faixa.inv .palco{order:-1}
+  .faixa h3{margin-top:24px}
+  .faixa .serifa{margin-top:24px}
+  .sabe{margin-top:40px}
+  .sabe div{grid-template-columns:132px 1fr}
+  .acoes{margin-top:40px}
+  .acoes details{padding-top:0}
+  .acoes summary{margin-left:212px}
+  .caso{margin-top:28px;padding-top:28px}
+  .palco{--topo:clamp(120px,25vh,226px);padding-top:var(--topo)}
+  .num{font-size:calc(var(--topo)*1.62);left:-58px}
+  .inv .num{right:-58px}
+  .disco{width:420px;right:-110px;top:calc(var(--topo) - 110px)}
+  .inv .disco{left:-110px}
+  .todos{padding-top:140px;padding-bottom:140px}
+  .quem{padding-top:150px;padding-bottom:150px}
+  .quem .cima{grid-template-columns:minmax(0,584px) minmax(0,600px);justify-content:space-between;align-items:end;gap:0}
+  .quem .texto p{font-size:22px}
+  .trajeto{margin-top:110px}
+  .trajeto::before,.fio{right:0;bottom:auto;width:auto;height:2px}
+  .passos{grid-template-columns:repeat(4,1fr);gap:32px}
+  .passos li{padding:30px 0 0}
+  .passos li::before{left:0;top:-5px}
+  footer{padding-top:120px;padding-bottom:48px}
+  footer h2{font-size:min(216px,15vw);line-height:.82;white-space:nowrap}
+  .pal{display:inline-block;vertical-align:bottom}
+  .fim{margin-top:56px;display:flex;justify-content:space-between;align-items:flex-end}
+  .fim .serifa{width:520px}
+  .pe{margin-top:96px}
+}
+
+/* ================= Só com movimento ligado ================= */
+/* O fundo passa a ser um só (o do body) e o script mistura a cor entre uma faixa e a outra */
+.anima .chamada,.anima .faixa,.anima .todos{background:transparent}
+/* As camadas da mini-tela precisam de profundidade de verdade */
+.anima .tela,.anima .corpo,.anima .corpo>div,.anima .funil,.anima .funil ul{transform-style:preserve-3d}
+/* Passos da trajetória: apagados até a linha chegar */
+.anima .passos li{opacity:.26;transform:translateY(12px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.anima .passos li::before{transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.anima .passos li.aceso{opacity:1;transform:none}
+.anima .passos li.aceso::before{transform:scale(1)}
+/* Letras gigantes atrás de "Todos os sistemas" */
+.anima .gigante{display:block;position:absolute;z-index:0;left:0;top:18px;font-size:46vw;line-height:.8;white-space:nowrap;color:#EAE4D2;pointer-events:none;user-select:none}
+
+@media (min-width:1180px){
+  /* Faixa mais alta que a tela: o palco (número, disco e mini-tela) fica preso no meio enquanto o texto sobe */
+  .anima .faixa{min-height:140vh}
+  .anima .faixa>div:not(.palco){align-self:center}
+  .anima .palco{position:sticky;top:max(64px,calc(50vh - (var(--topo) + 436px)/2))}
+}
+
+/* "Todos os sistemas" como faixa horizontal presa */
+.trilho-preso .todos{height:100vh;padding:0;-webkit-mask-image:linear-gradient(90deg,transparent 46px,#000 72px);mask-image:linear-gradient(90deg,transparent 46px,#000 72px)} /* a margem esquerda fica livre para o contador */
+.trilho-preso .gigante{top:15vh;font-size:66vh}
+.trilho-preso .trilho{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:88px;width:max-content;height:100%;padding:clamp(84px,17vh,160px) var(--m) 0}
+.trilho-preso .abre{flex:none;width:420px}
+.trilho-preso .grupo{flex:none;width:470px}
+.trilho-preso .grupo h3{padding-bottom:clamp(8px,1.6vh,16px)}
+.trilho-preso .grupo li{padding:clamp(7px,1.5vh,14px) 0}
+.trilho-preso .grupo b{font-weight:900;font-size:clamp(25px,4.3vh,40px);line-height:1}
+.trilho-preso .grupo span{margin-top:5px}

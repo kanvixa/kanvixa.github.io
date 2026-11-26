@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Magnetic Button</title>
+<style>
+:root{--bg:#f7f5ff;--text:#14122b;--muted:#5b5878;--ink:#0a0a12}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:
+  radial-gradient(circle,rgba(124,58,237,.22) 1.5px,transparent 1.6px) 0 0/28px 28px,
+  radial-gradient(55% 45% at 85% 10%,rgba(255,45,135,.16),transparent 70%),
+  radial-gradient(55% 45% at 10% 95%,rgba(34,211,238,.2),transparent 70%),
+  var(--bg);
+  color:var(--text);font:16px/1.5 "Mona Sans",ui-sans-serif,system-ui,"Segoe UI",sans-serif;overflow-x:hidden}
+.stage{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:64px;padding:32px 16px}
+.intro{text-align:center;max-width:48ch}
+.intro h1{margin:0 0 6px;font-size:clamp(24px,4vw,34px);letter-spacing:-.02em}
+.intro p{margin:0;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:56px 64px;width:min(100%,1000px)}
+
+/* ---------- Magnetic button ---------- */
+.magnet{
+  --magnet-bg:linear-gradient(135deg,#7c3aed,#5b21b6);
+  --magnet-text:#fff;
+  --magnet-glow:rgba(124,58,237,.55);
+  --label-shift:.35;   /* extra travel of the label, as a share of the button's own travel */
+  --mx:0;--my:0;       /* written by the script, in px */
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:68px;padding:0 40px;border:0;border-radius:999px;
+  background:var(--magnet-bg);color:var(--magnet-text);
+  font:inherit;font-weight:700;font-size:clamp(17px,2vw,20px);letter-spacing:.01em;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  box-shadow:0 14px 30px -10px var(--magnet-glow);
+  transform:translate3d(calc(var(--mx) * 1px),calc(var(--my) * 1px),0);
+  transition:box-shadow .25s;
+  will-change:transform;
+}
+.magnet--round{width:92px;height:92px;min-height:0;padding:0;font-size:30px}
+.magnet__label{display:inline-block;pointer-events:none;
+  transform:translate3d(calc(var(--mx) * var(--label-shift) * 1px),calc(var(--my) * var(--label-shift) * 1px),0)}
+.magnet:hover,.magnet.is-pulled{box-shadow:0 26px 50px -12px var(--magnet-glow),0 0 0 8px rgba(255,255,255,.55)}
+.magnet:focus-visible{outline:3px solid var(--ink);outline-offset:5px;box-shadow:0 26px 50px -12px var(--magnet-glow)}
+
+/* Demo only: a stand-in pointer that shows the pull before anyone moves the mouse. */
+.ghost-pointer{position:fixed;left:0;top:0;z-index:5;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;
+  background:var(--ink);box-shadow:0 0 0 7px rgba(10,10,18,.14);pointer-events:none}
+.ghost-pointer[hidden]{display:none}
+/* The pull itself is switched off in the script when motion is reduced. */
+@media (prefers-reduced-motion:reduce){.magnet{transition:none}}
+</style>
+</head>
+<body>
+<main class="stage">
+  <header class="intro">
+    <h1>Magnetic button</h1>
+    <p>Bring the pointer close and the button leans toward it, then springs back when you leave. On touch, press and hold.</p>
+  </header>
+  <div class="row">
+    <button class="magnet" type="button" data-magnetic><span class="magnet__label">Get early access</span></button>
+    <button class="magnet" type="button" data-magnetic style="--magnet-bg:linear-gradient(135deg,#ffd60a,#ff7a1a);--magnet-text:#1a0f00;--magnet-glow:rgba(255,122,26,.6)"><span class="magnet__label">Start a project</span></button>
+    <button class="magnet" type="button" data-magnetic style="--magnet-bg:linear-gradient(135deg,#22d3ee,#2dd4a7);--magnet-text:#03161a;--magnet-glow:rgba(34,211,238,.6)"><span class="magnet__label">Watch the tour</span></button>
+    <button class="magnet magnet--round" type="button" data-magnetic aria-label="Next" style="--magnet-bg:#0a0a12;--magnet-text:#ffd60a;--magnet-glow:rgba(10,10,18,.5);--label-shift:.6"><span class="magnet__label" aria-hidden="true">&rarr;</span></button>
+  </div>
+</main>
+<span class="ghost-pointer" id="ghost-pointer" aria-hidden="true" hidden></span>
+<script src="button-magnetic.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preloader Orbit Dots · orbiting dots that merge into a logo ring</title>
+<link rel="stylesheet" href="preloader-orbit-dots.css">
+</head>
+<body>
+
+<!-- The preloader. It starts hidden so the page is never trapped when the script
+     does not run; the script shows it, fills the dots and drives the progress. -->
+<div class="od od--screen" data-orbit-dots role="progressbar" aria-label="Loading page" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
+  <div class="od__stage" aria-hidden="true">
+    <div class="od__dots"></div>
+    <div class="od__logo"></div>
+  </div>
+  <p class="od__text" aria-hidden="true">Gathering your workspace · <span class="od__num">0</span>%</p>
+  <!-- Filter that makes dots flow into each other when they touch. -->
+  <svg class="od__defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="od-goo">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur"/>
+      <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"/>
+    </filter>
+  </svg>
+</div>
+
+<!-- Sample page revealed by the preloader: replace with your own. -->
+<main class="od-page">
+  <header class="od-page__nav">
+    <a class="od-page__brand" href="#"><i class="od-page__mark" aria-hidden="true"></i>Roundtable</a>
+    <a class="od-page__navlink" href="#">Open the app</a>
+  </header>
+  <div class="od-page__hero">
+    <div class="od-page__copy">
+      <p class="od-page__eyebrow">One workspace for the whole team</p>
+      <h1>Six tools walk in. One comes out.</h1>
+      <p class="od-page__lead">The dots you just saw circle while the page loads, pull together as the progress grows and land as the logo in the corner.</p>
+      <button class="od-page__replay" type="button" data-orbit-dots-replay>Replay the preloader</button>
+    </div>
+    <!-- A still copy of the preloader at 46%, filled in by the script. Decorative. -->
+    <div class="od-page__preview" aria-hidden="true">
+      <div class="od" data-orbit-dots-still="46"></div>
+    </div>
+  </div>
+</main>
+
+<script src="preloader-orbit-dots.js"></script>
+</body>
+</html>

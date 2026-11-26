@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit rings · dotted rings around a matte sphere</title>
+<link rel="stylesheet" href="orbit-rings.css">
+<!-- Only external dependency: three.js 0.185.0 (MIT), fixed version, no build step -->
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<main class="orbit-rings" id="stage">
+  <canvas aria-hidden="true"></canvas>
+  <div class="orbit-rings__copy">
+    <p class="orbit-rings__eyebrow">3D element · Orbit rings</p>
+    <h1 class="orbit-rings__title">Everything in steady orbit.</h1>
+    <p class="orbit-rings__hint">Move the pointer to lean the whole system.</p>
+  </div>
+  <p class="orbit-rings__fallback" data-fallback hidden>The 3D scene needs WebGL 2, which this browser does not provide. The rest of the page works as usual.</p>
+</main>
+
+<script type="module">
+  import { mount } from './orbit-rings.js';
+  // Test switches: ?nowebgl forces the fallback, ?reduced forces the still frame.
+  const q = new URLSearchParams(location.search);
+  mount(document.getElementById('stage'), { forceFallback: q.has('nowebgl'), reducedMotion: q.has('reduced') ? true : null });
+</script>
+</body>
+</html>

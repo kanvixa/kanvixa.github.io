@@ -1,0 +1,55 @@
+{
+  "slug": "conversion-funnels",
+  "title": "Animated Conversion Funnels in Three Layouts",
+  "kind": "system-screen",
+  "category": "System screens / analytics and charts",
+  "description": "One analytics screen with three animated views of the same funnel, switched by tabs: a classic funnel of SVG trapezoids, horizontal step bars with the rate between stages, and flow bands that show how many users left at each stage. Numbers count up from zero on entry, and a legend, the overall conversion rate and an equivalent data table sit beside the chart.",
+  "tags": ["funnel", "conversion", "analytics", "chart", "svg", "sankey", "tabs", "count-up", "data-table", "vanilla-js", "no-build", "no-dependencies"],
+  "tier": {
+    "value": "M",
+    "reason": "Three chart layouts drawn from one data array with animation, tabs, legend and table, but static data and no interaction inside the charts."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/conversion-funnels/",
+    "files": ["index.html", "conversion-funnels.css", "conversion-funnels.js"],
+    "note": "Self-contained: no chart library, no images, no network requests. The charts are HTML and inline SVG written by the script."
+  },
+  "files": [
+    { "path": "src/{{brand}}/conversion-funnels/ConversionFunnels.<ext>", "from": "index.html", "role": "markup: heading, tab list, three tab panels, summary column with total, legend and data table; extension follows the detected stack" },
+    { "path": "src/{{brand}}/conversion-funnels/conversion-funnels.css", "from": "conversion-funnels.css", "role": "variables, page layout, tabs, the three chart layouts and their transitions, table, breakpoints" },
+    { "path": "src/{{brand}}/conversion-funnels/conversion-funnels.js", "from": "conversion-funnels.js", "role": "example data, the three renderers, legend, table, count-up, tab keyboard handling" }
+  ],
+  "dependencies": [],
+  "props": [
+    { "name": "DATA.stages", "where": "conversion-funnels.js", "type": "{ label, short, value }[]", "default": "5 stages: 48,200 / 12,650 / 7,320 / 3,980 / 1,840", "note": "Values must not increase from one stage to the next; the flow layout computes losses as a difference. short is the label used in the flow chart." },
+    { "name": "DATA.title / DATA.eyebrow / DATA.unit", "where": "conversion-funnels.js", "type": "string", "default": "'Trial-to-paid conversion' / 'Growth analytics · Last 30 days' / 'Users'", "note": "unit is the table column heading and appears in the sentence under the total." },
+    { "name": "DATA.countMs", "where": "conversion-funnels.js", "type": "number (ms)", "default": "1200", "note": "Duration of the count-up. The shape animation time is the CSS variable --anim." },
+    { "name": "FLOW", "where": "conversion-funnels.js", "type": "object (SVG user units)", "default": "{ width 720, height 320, top 52, maxBar 180, node 14, left 24, right 80, lossRun 100, lossDrop 36 }", "note": "Sized for five stages with short labels. More stages or longer labels need a larger width, and --flow-min-w in the CSS should follow." },
+    { "name": "Stage colors", "where": "conversion-funnels.css, :root", "type": "CSS color", "default": "--s1 #1d231c, --s2 #3f4d36, --s3 #66774f, --s4 #8c6a2f, --s5 #b5532a, --keep #66774f", "note": "The script cycles through --s1 to --s5; a sixth stage reuses --s1. To add colors, add variables and change the 5 in color()." },
+    { "name": "Colors", "where": "conversion-funnels.css, :root", "type": "CSS color", "default": "--sand #ddd2b4, --card #e7dec4, --line #b9ae8c, --sage #a9b592, --ink #1d231c, --rust #b5532a, --rust-ink #8a3a18, --muted #4d5546" },
+    { "name": "Measures and timing", "where": "conversion-funnels.css, :root", "type": "CSS length / time", "default": "--row-h 62px, --row-max-h 108px, --side-w 380px, --table-max-h 240px, --flow-min-w 640px, --anim .7s, --stagger 90ms, --radius 10px, --gap 16px, --touch 44px" },
+    { "name": "Tab labels and static texts", "where": "index.html", "type": "HTML", "default": "'Classic funnel', 'Step bars', 'Flow bands', table headings, box headings" },
+    { "name": "Chart sentences", "where": "conversion-funnels.js, the three render functions and LEGENDS", "type": "string", "default": "'% of previous', 'Entry stage', 'continued to the next step', '% left here', the flow note and the flow legend" }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the numbers are written at their final value with no count-up and every transition is disabled, so shapes appear at full size at once.",
+    "other": [
+      "The three layouts are a tab list with role=tab, aria-selected, aria-controls and a roving tabindex; Left Arrow, Right Arrow, Home and End move between tabs and select them, and each panel is a focusable role=tabpanel labelled by its tab.",
+      "Each chart is exposed as a single image (role=img) whose label points to the data table, so the animated numbers are not read while they count.",
+      "The data table is always present with th scope, sits in a focusable labelled scroll region, and lists users, the rate from the previous stage and the share of the first stage for every stage.",
+      "The overall conversion rate has a visually hidden static copy; the animated one is hidden from assistive technology.",
+      "The legend is text beside color swatches and changes with the selected layout.",
+      "The flow chart sits in a focusable group that scrolls sideways inside itself on narrow screens.",
+      "Tabs are at least 44 px tall; focus is always visible."
+    ],
+    "gaps": [
+      "The classic funnel draws widths on a square-root scale so small stages stay visible; widths are therefore not proportional to the values. Step bars and flow bands are linear.",
+      "The charts have no tooltips, hover states or selectable stages.",
+      "Stage colors alone do not distinguish stages for every form of color blindness; the labels beside each row carry the meaning.",
+      "The flow chart geometry is fixed for five stages; other counts need FLOW adjusted by hand.",
+      "The SVG gradient id cf-loss-fade is document-wide; two instances on one page would share it.",
+      "The author syntax-checked the script but did not run the demo in a browser; behavior described here is read from the code."
+    ]
+  }
+}

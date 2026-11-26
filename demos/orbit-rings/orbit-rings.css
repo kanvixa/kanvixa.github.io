@@ -1,0 +1,82 @@
+/* Demo page only: remove or scope these two rules when the item moves into a site. */
+html, body { margin: 0; height: 100%; background: #ddd2b4; }
+
+.orbit-rings {
+  --sand: #ddd2b4;
+  --sage: #a9b592;
+  --ink: #1d231c;
+  --rust: #b5532a;
+  --pad: clamp(20px, 5vw, 72px);
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 420px;
+  overflow: hidden;
+  background: radial-gradient(120% 100% at 72% 50%, var(--sand) 0%, var(--sand) 34%, var(--sage) 112%);
+  color: var(--ink);
+  font-family: "Mona Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+}
+.orbit-rings *, .orbit-rings { box-sizing: border-box; }
+
+.orbit-rings canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The text sits above the canvas and lets the pointer through. */
+.orbit-rings__copy {
+  position: absolute;
+  top: var(--pad);
+  left: var(--pad);
+  right: var(--pad);
+  pointer-events: none;
+}
+.orbit-rings.is-wide .orbit-rings__copy {
+  top: 50%;
+  right: auto;
+  width: 34%;
+  transform: translateY(-50%);
+}
+.orbit-rings__eyebrow {
+  margin: 0 0 1.1em;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rust);
+}
+.orbit-rings__title {
+  margin: 0;
+  font-size: clamp(2.1rem, 5.2vw, 4.5rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.orbit-rings__hint {
+  margin: 1.4em 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: rgba(29, 35, 28, 0.72);
+}
+
+/* Fallback note: shown by the script when WebGL 2 is missing. */
+.orbit-rings__fallback {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: var(--pad);
+  max-width: 46ch;
+  margin: 0;
+  padding: 16px 20px;
+  border: 1px solid rgba(29, 35, 28, 0.3);
+  border-radius: 12px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.orbit-rings.is-fallback canvas,
+.orbit-rings.is-fallback .orbit-rings__hint,
+.orbit-rings.is-still .orbit-rings__hint { display: none; }

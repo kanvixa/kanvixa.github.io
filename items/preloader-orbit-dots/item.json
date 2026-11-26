@@ -1,0 +1,150 @@
+{
+  "slug": "preloader-orbit-dots",
+  "title": "Preloader Orbit Dots",
+  "kind": "animation",
+  "category": "Preloaders",
+  "description": "A full-screen preloader where six colored dots orbit the center, pull together and speed up as progress grows, then merge into a logo ring and fade away to reveal the page. Progress comes from a timer or from the start(), progress(n) and finish() API.",
+  "tags": [
+    "preloader",
+    "animation",
+    "orbit",
+    "dots",
+    "gooey",
+    "svg-filter",
+    "logo",
+    "progress",
+    "vivid",
+    "light",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "An orbit driven by progress, an SVG filter that fuses the dots, a merge-to-logo sequence and a progress API."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/preloader-orbit-dots/",
+    "files": [
+      "index.html",
+      "preloader-orbit-dots.js",
+      "preloader-orbit-dots.css"
+    ],
+    "note": "Self-contained: no images, no fonts, no network requests; every picture is drawn in code. Syntax-checked with node --check and read through; not run in a browser by the author, so every mode below still needs to be seen once."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/preloader-orbit-dots/PreloaderOrbitDots.<ext>",
+      "from": "index.html",
+      "role": "markup: the preloader (stage, dots holder, logo ring, text, inline SVG filter) and a sample page with a Replay button and a still preview; extension follows the detected stack"
+    },
+    {
+      "path": "components/{{brand}}/preloader-orbit-dots/preloader-orbit-dots.js",
+      "from": "preloader-orbit-dots.js",
+      "role": "options, dot placement from progress and time, `start()/progress(n)/finish()` API, merge and exit sequence, still copies, reduced motion"
+    },
+    {
+      "path": "components/{{brand}}/preloader-orbit-dots/preloader-orbit-dots.css",
+      "from": "preloader-orbit-dots.css",
+      "role": "colors, sizes from one variable, the logo ring, merge and exit transitions, container-unit sizing, sample page"
+    }
+  ],
+  "dependencies": [],
+  "media": [],
+  "props": [
+    {
+      "name": "COLORS",
+      "where": "preloader-orbit-dots.js",
+      "type": "hex[]",
+      "default": "#7c3aed, #ff2d87, #ff7a1a, #ffd60a, #2dd4a7, #22d3ee",
+      "note": "One dot per color."
+    },
+    {
+      "name": "ORBIT / WOBBLE",
+      "where": "preloader-orbit-dots.js",
+      "type": "number (share of the stage)",
+      "default": "0.38 / 0.06",
+      "note": "ORBIT plus half of --od-dot must stay under 0.5 or the filter clips the dots."
+    },
+    {
+      "name": "TURNS / TURNS_FULL",
+      "where": "preloader-orbit-dots.js",
+      "type": "number (turns per second)",
+      "default": "0.35 / 1.1"
+    },
+    {
+      "name": "AUTO / DURATION",
+      "where": "preloader-orbit-dots.js",
+      "type": "boolean / number (ms)",
+      "default": "true / 2600"
+    },
+    {
+      "name": "MAX_WAIT",
+      "where": "preloader-orbit-dots.js",
+      "type": "number (ms)",
+      "default": "8000",
+      "note": "Safety limit: the preloader finishes whatever progress() said."
+    },
+    {
+      "name": "SMOOTHING",
+      "where": "preloader-orbit-dots.js",
+      "type": "number 0 to 1 per frame",
+      "default": "0.1"
+    },
+    {
+      "name": "MERGE_MS and --od-merge",
+      "where": "preloader-orbit-dots.js and .css",
+      "type": "number (ms) / CSS time",
+      "default": "750 / 600ms",
+      "note": "Coupled: MERGE_MS at least --od-merge."
+    },
+    {
+      "name": "EXIT_MS and --od-exit",
+      "where": "preloader-orbit-dots.js and .css",
+      "type": "number (ms) / CSS time",
+      "default": "600 / 550ms",
+      "note": "Coupled: EXIT_MS at least --od-exit."
+    },
+    {
+      "name": "REDUCED_HOLD / STILL_TIME / AUTO_START",
+      "where": "preloader-orbit-dots.js",
+      "type": "ms / s / boolean",
+      "default": "700 / 0.6 / true"
+    },
+    {
+      "name": "window.orbitDots",
+      "where": "preloader-orbit-dots.js",
+      "type": "{ start(), progress(n: 0..100), finish() }",
+      "default": "created at load",
+      "note": "progress() never moves backwards; the orbit-dots:done event fires on the root when it is gone."
+    },
+    {
+      "name": "--od-size / --od-dot",
+      "where": "preloader-orbit-dots.css, .od",
+      "type": "CSS length / percentage",
+      "default": "min(46vmin, 320px) / 15%",
+      "note": "--od-dot must stay a percentage: the script reads it."
+    },
+    {
+      "name": "--od-bg / --od-ink / --od-ring",
+      "where": "preloader-orbit-dots.css, .od",
+      "type": "color / color / gradient",
+      "default": "#f7f5ff / #0a0a12 / conic gradient of seven colors"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce start() skips the orbit: the logo ring is shown without transition for REDUCED_HOLD, then the preloader fades by opacity only.",
+    "pausing": "The loop exists only while the preloader is loading and ends at 100. It finishes by itself after DURATION (AUTO) and after MAX_WAIT at the latest, so it cannot trap the page; in a hidden tab the frames wait and it completes when the tab returns.",
+    "other": [
+      "The root has role=\"progressbar\" with aria-label and aria-valuenow updated on every whole number; the visual parts are aria-hidden.",
+      "The root ships with hidden and gets it back at the end, so without JavaScript the page is never covered.",
+      "The Replay control is a real <button> with a visible focus ring."
+    ],
+    "gaps": [
+      "Focus is not trapped or restored: content behind the overlay stays focusable while it is loading.",
+      "The SVG filter has a fixed blur of 7 px, tuned for the full-screen size; much smaller stages need a smaller value.",
+      "Without container query units the still copy is sized from the viewport, not from its frame.",
+      "The source has no teardown; a single-page-app install must add one.",
+      "Syntax-checked with node --check and read through; not run in a browser by the author, so every mode above still needs to be seen once."
+    ]
+  }
+}

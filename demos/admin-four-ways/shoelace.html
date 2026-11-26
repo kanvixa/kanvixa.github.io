@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orders · Shoelace variant</title>
+<script src="data.js"></script>
+<script>
+  // Color mode before first paint. Shoelace's dark theme is scoped to .sl-theme-dark.
+  if (ADMIN.theme() === 'dark') document.documentElement.classList.add('sl-theme-dark');
+</script>
+<!-- Shoelace 2.20.1, MIT. The autoloader fetches each component the first time it appears. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/themes/light.css" onerror="document.documentElement.classList.add('cdn-failed')">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/themes/dark.css">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/shoelace-autoloader.js" onerror="document.documentElement.classList.add('cdn-failed')"></script>
+<style>
+  /* Shoelace has components and design tokens but no page layout, so the layout is written here
+     with Shoelace's tokens. */
+  :root { --afw-side-w: 240px; --afw-top-h: 56px; --afw-table-max-h: 420px; --afw-gap: var(--sl-spacing-medium, 16px); }
+  *, ::before, ::after { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; font-family: var(--sl-font-sans, system-ui, sans-serif); font-size: var(--sl-font-size-medium, 16px); line-height: 1.5;
+    background: var(--sl-color-neutral-50, #f9f9fa); color: var(--sl-color-neutral-900, #18181b);
+  }
+  h1, h2, p, ul { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  html:not(.cdn-failed) :not(:defined) { visibility: hidden; }   /* no flash of unstyled components */
+
+  .afw-app { display: grid; grid-template: "top top" var(--afw-top-h) "side main" 1fr / var(--afw-side-w) minmax(0, 1fr); height: 100dvh; }
+  .afw-top {
+    grid-area: top; display: flex; align-items: center; gap: 8px; padding: 0 16px;
+    background: var(--sl-color-neutral-0, #fff); border-bottom: 1px solid var(--sl-color-neutral-200, #e4e4e7);
+  }
+  .afw-brand { font-size: var(--sl-font-size-large, 1.25rem); font-weight: var(--sl-font-weight-semibold, 600); }
+  .afw-grow { flex: 1; }
+  /* A native button, so aria-expanded sits on the focusable element itself. */
+  .afw-menu {
+    display: none; min-height: 40px; padding: 0 12px; border: 1px solid var(--sl-color-neutral-300, #d4d4d8); border-radius: var(--sl-border-radius-medium, 4px);
+    background: var(--sl-color-neutral-0, #fff); color: inherit; font: inherit; cursor: pointer;
+  }
+  .afw-menu:focus-visible { outline: var(--sl-focus-ring, 3px solid #0ea5e9); outline-offset: 1px; }
+  .afw-side { grid-area: side; overflow-y: auto; padding: 12px; background: var(--sl-color-neutral-0, #fff); border-right: 1px solid var(--sl-color-neutral-200, #e4e4e7); }
+  .afw-link {
+    display: block; padding: 8px 12px; border-radius: var(--sl-border-radius-medium, 4px);
+    color: var(--sl-color-neutral-700, #3f3f46); text-decoration: none;
+  }
+  .afw-link:hover { background: var(--sl-color-neutral-100, #f4f4f5); }
+  .afw-link[aria-current="page"] { background: var(--sl-color-primary-100, #e0f2fe); color: var(--sl-color-primary-800, #075985); font-weight: var(--sl-font-weight-semibold, 600); }
+  .afw-link:focus-visible { outline: var(--sl-focus-ring, 3px solid #0ea5e9); outline-offset: 1px; }
+  .afw-main { grid-area: main; overflow-y: auto; padding: 24px; }
+  .afw-head { display: flex; align-items: center; justify-content: space-between; gap: var(--afw-gap); margin-bottom: var(--afw-gap); }
+  .afw-head h1 { font-size: var(--sl-font-size-x-large, 1.5rem); font-weight: var(--sl-font-weight-semibold, 600); }
+  .afw-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--afw-gap); margin-bottom: var(--afw-gap); }
+  .afw-kpis sl-card, .afw-orders { display: block; width: 100%; }
+  .afw-kpi-label { color: var(--sl-color-neutral-600, #52525b); font-size: var(--sl-font-size-small, .875rem); }
+  .afw-kpi-value { font-size: var(--sl-font-size-x-large, 1.5rem); font-weight: var(--sl-font-weight-semibold, 600); }
+  .afw-kpi-note { color: var(--sl-color-neutral-600, #52525b); font-size: var(--sl-font-size-small, .875rem); }
+  .afw-orders::part(body) { padding: 0; }
+  .afw-scroll { max-height: var(--afw-table-max-h); overflow: auto; }
+  .afw-scroll:focus-visible { outline: var(--sl-focus-ring, 3px solid #0ea5e9); outline-offset: -3px; }
+  .afw-table { width: 100%; border-collapse: collapse; font-size: var(--sl-font-size-small, .875rem); white-space: nowrap; }
+  .afw-table th, .afw-table td { padding: 10px 16px; text-align: left; border-bottom: 1px solid var(--sl-color-neutral-200, #e4e4e7); }
+  .afw-table thead th { position: sticky; top: 0; z-index: 1; background: var(--sl-color-neutral-100, #f4f4f5); color: var(--sl-color-neutral-700, #3f3f46); font-weight: var(--sl-font-weight-semibold, 600); }
+  .afw-table .afw-num { text-align: right; font-variant-numeric: tabular-nums; }
+  .afw-status { padding: 10px 16px; color: var(--sl-color-neutral-600, #52525b); font-size: var(--sl-font-size-small, .875rem); }
+  .afw-form { display: grid; gap: var(--afw-gap); }
+  .afw-invalid::part(form-control-help-text) { color: var(--sl-color-danger-700, #b91c1c); }
+  .afw-cdn-note { display: none; margin: 16px; padding: 12px; border: 2px solid; }
+  .cdn-failed .afw-cdn-note { display: block; }
+
+  @media (max-width: 1100px) { .afw-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 860px) {
+    .afw-app { grid-template: "top" var(--afw-top-h) "side" auto "main" 1fr / minmax(0, 1fr); }
+    .afw-menu { display: inline-block; }
+    .afw-user { display: none; }
+    .afw-side { display: none; max-height: 50dvh; border-right: 0; border-bottom: 1px solid var(--sl-color-neutral-200, #e4e4e7); }
+    .afw-side.is-open { display: block; }
+    .afw-main { padding: 16px; }
+  }
+  @media (max-width: 480px) { .afw-kpis { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<p class="afw-cdn-note" role="alert">Shoelace did not load from the CDN, so this variant is shown without its components.</p>
+<div class="afw-app">
+  <header class="afw-top">
+    <button type="button" class="afw-menu" id="menu" aria-expanded="false" aria-controls="side">Menu</button>
+    <span class="afw-brand" id="brand"></span>
+    <div class="afw-grow"></div>
+    <span class="afw-user" id="user"></span>
+    <sl-avatar id="avatar" label="Signed-in user" style="--size: 2.25rem;"></sl-avatar>
+  </header>
+
+  <nav class="afw-side" id="side" aria-label="Main">
+    <ul id="nav"></ul>
+  </nav>
+
+  <main class="afw-main">
+    <div class="afw-head">
+      <h1>Orders</h1>
+      <sl-button variant="primary" id="new-order">New order</sl-button>
+    </div>
+    <div class="afw-kpis" id="kpis"></div>
+    <sl-card class="afw-orders">
+      <h2 slot="header" id="orders-title" style="font-size: var(--sl-font-size-large); font-weight: var(--sl-font-weight-semibold);">Recent orders</h2>
+      <div class="afw-scroll" tabindex="0" role="region" aria-label="Recent orders">
+        <table class="afw-table">
+          <thead>
+            <tr>
+              <th scope="col">Order</th>
+              <th scope="col">Customer</th>
+              <th scope="col">Date</th>
+              <th scope="col" class="afw-num">Amount</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="afw-status" id="status" role="status">The table lists every order of this demo.</p>
+    </sl-card>
+  </main>
+</div>
+
+<sl-dialog label="New order" id="order-modal">
+  <form class="afw-form" id="order-form" novalidate>
+    <sl-input id="customer" name="customer" label="Customer" maxlength="60" autocomplete="off" required autofocus></sl-input>
+    <sl-input id="amount" name="amount" label="Amount (USD)" type="number" min="0.01" step="0.01" inputmode="decimal" required></sl-input>
+    <sl-select id="order-status" name="status" label="Status" value="Paid" hoist></sl-select>
+  </form>
+  <sl-button slot="footer" id="order-cancel">Cancel</sl-button>
+  <sl-button slot="footer" variant="primary" id="order-submit">Create order</sl-button>
+</sl-dialog>
+
+<script>
+(function () {
+  'use strict';
+  var D = ADMIN.data, el = ADMIN.el;
+  var VARIANT = { Paid: 'success', Pending: 'warning', Shipped: 'primary', Cancelled: 'danger' };
+  var $ = function (id) { return document.getElementById(id); };
+
+  ADMIN.inertLinks();
+  $('brand').textContent = D.brand;
+  $('avatar').setAttribute('initials', D.user.initials);
+  $('user').textContent = D.user.name;
+
+  D.nav.forEach(function (item) {
+    $('nav').appendChild(el('li', {}, [
+      el('a', { class: 'afw-link', href: '#', 'aria-current': item.current ? 'page' : null, text: item.label })
+    ]));
+  });
+  D.statuses.forEach(function (s) { $('order-status').appendChild(el('sl-option', { value: s, text: s })); });
+
+  function render() {
+    $('kpis').replaceChildren.apply($('kpis'), ADMIN.kpis().map(function (k) {
+      return el('sl-card', {}, [
+        el('div', { class: 'afw-kpi-label', text: k.label }),
+        el('div', { class: 'afw-kpi-value', text: k.value }),
+        el('div', { class: 'afw-kpi-note', text: k.note })
+      ]);
+    }));
+    $('rows').replaceChildren.apply($('rows'), D.orders.map(function (o) {
+      return el('tr', {}, [
+        el('td', { text: o.id }),
+        el('td', { text: o.customer }),
+        el('td', { text: ADMIN.date(o.date) }),
+        el('td', { class: 'afw-num', text: ADMIN.money(o.amount) }),
+        el('td', {}, [el('sl-badge', { variant: VARIANT[o.status], pill: true, text: o.status })])
+      ]);
+    }));
+  }
+
+  // The message goes to the component's help text, which Shoelace links to the field.
+  function setError(id, message) {
+    var input = $(id);
+    input.classList.toggle('afw-invalid', !!message);
+    input.setAttribute('help-text', message || '');
+  }
+
+  $('menu').addEventListener('click', function () {
+    var open = $('side').classList.toggle('is-open');
+    $('menu').setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  // <sl-dialog> traps focus, closes on Escape and returns focus to the button that opened it.
+  // The open attribute is used instead of show() so the code also works before the component is defined.
+  var modal = $('order-modal'), form = $('order-form');
+  function resetForm() {
+    $('customer').value = ''; $('amount').value = ''; $('order-status').value = D.statuses[0];
+    setError('customer', ''); setError('amount', '');
+  }
+  $('new-order').addEventListener('click', function () { modal.setAttribute('open', ''); });
+  $('order-cancel').addEventListener('click', function () { modal.removeAttribute('open'); });
+  modal.addEventListener('sl-after-hide', function (e) { if (e.target === modal) resetForm(); });
+
+  function submit() {
+    var result = ADMIN.addOrder({ customer: $('customer').value, amount: $('amount').value, status: $('order-status').value });
+    var errors = result.errors || {};
+    setError('customer', errors.customer);
+    setError('amount', errors.amount);
+    if (result.errors) {
+      $(errors.customer ? 'customer' : 'amount').focus({ preventScroll: true });
+      return;
+    }
+    render();
+    modal.removeAttribute('open');
+    $('status').textContent = 'Order ' + result.order.id + ' for ' + result.order.customer + ' was created.';
+  }
+  $('order-submit').addEventListener('click', submit);
+  form.addEventListener('submit', function (e) { e.preventDefault(); submit(); });   // Enter inside a field
+
+  render();
+})();
+</script>
+</body>
+</html>

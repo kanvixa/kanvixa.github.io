@@ -1,0 +1,74 @@
+/* 1. Demo page (not part of the component) */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: "Mona Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif; background: #f7f5ff; color: #0a0a12; }
+
+/* 2. Split reveal (the product). The script builds the spans and adds .is-split,
+      then .is-in when the element is on screen. Without the script the text simply shows. */
+.reveal {
+  --reveal-duration: 900ms;                       /* rise of one piece */
+  --reveal-stagger: 28ms;                         /* delay between one piece and the next; overwritten per element by the script */
+  --reveal-ease: cubic-bezier(.2, .8, .2, 1);
+  --reveal-tilt: 8deg;                            /* rotation a piece starts with */
+  --reveal-mark: #ffd60a;                         /* color wiped in behind <mark> */
+}
+.reveal__sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.reveal__word { display: inline-block; white-space: nowrap; }
+/* The mask is a little taller than the line so descenders and accents are not cut. */
+.reveal__mask { display: inline-block; vertical-align: top; overflow: hidden; padding: .1em .06em .16em; margin: -.1em -.06em -.16em; }
+.reveal__piece { display: inline-block; }
+.reveal.is-split .reveal__piece {
+  transform: translateY(118%) rotate(var(--reveal-tilt));
+  transform-origin: 0 100%;
+  transition: transform var(--reveal-duration) var(--reveal-ease);
+  transition-delay: calc(var(--i) * var(--reveal-stagger));
+}
+.reveal.is-split.is-in .reveal__piece { transform: none; }
+/* When it leaves the screen it resets at once, ready for the next entry. */
+.reveal.is-split:not(.is-in) .reveal__piece { transition: none; }
+
+/* <mark> inside a revealed text gets a color wipe that follows the letters. */
+.reveal mark { color: inherit; background: none; }
+.reveal.is-split mark {
+  background: linear-gradient(var(--reveal-mark), var(--reveal-mark)) no-repeat 0 62% / 0% 78%;
+  transition: background-size var(--reveal-duration) var(--reveal-ease) 250ms;
+  border-radius: .08em;
+}
+.reveal.is-split.is-in mark { background-size: 100% 78%; }
+.reveal.is-split:not(.is-in) mark { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal.is-split .reveal__piece { transform: none; transition: none; }
+  .reveal.is-split mark { background-size: 100% 78%; transition: none; }
+}
+
+/* 3. Sample content (replace with your own) */
+.reveal-demo { overflow: hidden; }
+.reveal-demo__nav { display: flex; align-items: center; justify-content: space-between; padding: clamp(16px, 2.6vw, 30px) clamp(20px, 5vw, 72px); }
+.reveal-demo__brand { color: inherit; font-size: 1.375rem; font-weight: 800; letter-spacing: -.03em; text-decoration: none; }
+.reveal-demo__replay {
+  min-height: 46px; padding: 0 1.4rem; border: 0; border-radius: 999px;
+  background: #0a0a12; color: #ffffff; font: inherit; font-size: .9375rem; font-weight: 700; cursor: pointer;
+}
+.reveal-demo__replay:focus-visible, .reveal-demo__brand:focus-visible { outline: 3px solid #7c3aed; outline-offset: 3px; }
+.reveal-demo__hero { min-height: calc(100vh - 90px); display: grid; align-content: center; padding: clamp(8px, 2vh, 24px) clamp(20px, 5vw, 72px) clamp(28px, 5vh, 56px); }
+.reveal-demo__eyebrow { margin: 0 0 1rem; font-size: .875rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6d28d9; --reveal-tilt: 0deg; }
+.reveal-demo__title {
+  margin: 0; max-width: 15ch;
+  font-size: clamp(3rem, min(10.5vw, 16vh), 10.5rem);
+  font-weight: 800;
+  line-height: .96;
+  letter-spacing: -.055em;
+}
+.reveal-demo__title em { font-style: italic; color: #ff2d87; }
+.reveal-demo__title mark { --reveal-mark: #ffd60a; }
+.reveal-demo__lead { margin: 1.5rem 0 0; max-width: 36rem; font-size: clamp(1rem, 1.5vw, 1.25rem); line-height: 1.5; --reveal-tilt: 0deg; }
+.reveal-demo__tiles { display: flex; flex-wrap: wrap; gap: .75rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.reveal-demo__tiles li { padding: .9rem 1.25rem 1rem; border-radius: 18px; font-size: .9375rem; font-weight: 600; }
+.reveal-demo__tiles strong { display: block; font-size: 2.25rem; font-weight: 800; letter-spacing: -.04em; line-height: 1.1; }
+.reveal-demo__tiles li:nth-child(1) { background: #7c3aed; color: #ffffff; }
+.reveal-demo__tiles li:nth-child(2) { background: #22d3ee; }
+.reveal-demo__tiles li:nth-child(3) { background: #ff7a1a; }
+.reveal-demo__quote { padding: clamp(72px, 16vh, 180px) clamp(20px, 5vw, 72px); background: #7c3aed; color: #ffffff; }
+.reveal-demo__quote blockquote { margin: 0; max-width: 20ch; font-size: clamp(2.25rem, 7vw, 6rem); font-weight: 800; line-height: 1; letter-spacing: -.045em; }
+.reveal-demo__quote p { margin: 2rem 0 0; font-size: 1.0625rem; font-weight: 600; --reveal-tilt: 0deg; }

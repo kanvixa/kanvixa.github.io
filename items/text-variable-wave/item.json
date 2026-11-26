@@ -1,0 +1,137 @@
+{
+  "slug": "text-variable-wave",
+  "title": "Text Variable Wave",
+  "kind": "animation",
+  "category": "Text effects",
+  "description": "A wave travels through the letters of a short line, making them heavier and wider at the crest through font-variation-settings when the font has a weight axis. With a static font the same wave lifts and stretches the letters with a transform instead.",
+  "tags": [
+    "text-effect",
+    "animation",
+    "variable-font",
+    "font-variation-settings",
+    "wave",
+    "typography",
+    "vivid",
+    "light",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "One frame loop writing a single custom property per letter, a font-axis check and two CSS modes."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/text-variable-wave/",
+    "files": [
+      "index.html",
+      "text-variable-wave.js",
+      "text-variable-wave.css"
+    ],
+    "note": "Self-contained: no images, no fonts, no network requests; every picture is drawn in code. Syntax-checked with node --check and read through; not run in a browser by the author, so every mode below still needs to be seen once."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/text-variable-wave/TextVariableWave.<ext>",
+      "from": "index.html",
+      "role": "markup: sample page with a three-line headline, each line marked `data-variable-wave`; extension follows the detected stack"
+    },
+    {
+      "path": "components/{{brand}}/text-variable-wave/text-variable-wave.js",
+      "from": "text-variable-wave.js",
+      "role": "options, weight-axis detection, per-letter spans with a screen-reader copy, the wave loop, pause and reduced motion"
+    },
+    {
+      "path": "components/{{brand}}/text-variable-wave/text-variable-wave.css",
+      "from": "text-variable-wave.css",
+      "role": "variables, per-letter rules for the variable mode and the transform fallback, color mixing, sample page"
+    }
+  ],
+  "dependencies": [],
+  "media": [],
+  "props": [
+    {
+      "name": "SPEED",
+      "where": "text-variable-wave.js",
+      "type": "number (rad/s)",
+      "default": "1.7",
+      "note": "0 freezes the wave."
+    },
+    {
+      "name": "PHASE",
+      "where": "text-variable-wave.js",
+      "type": "number (rad per letter)",
+      "default": "0.55",
+      "note": "Larger means a shorter wave."
+    },
+    {
+      "name": "SHARPNESS",
+      "where": "text-variable-wave.js",
+      "type": "number",
+      "default": "1.6",
+      "note": "1 is a soft sine; higher narrows the crest."
+    },
+    {
+      "name": "START_TIME",
+      "where": "text-variable-wave.js",
+      "type": "number (s)",
+      "default": "0.9",
+      "note": "The first frame and the still frame under reduced motion."
+    },
+    {
+      "name": "MODE",
+      "where": "text-variable-wave.js",
+      "type": "\"auto\" | \"variable\" | \"transform\"",
+      "default": "auto, or the ?mode= value of the page URL"
+    },
+    {
+      "name": "--wave-min-wght / --wave-max-wght",
+      "where": "text-variable-wave.css, .wave",
+      "type": "number",
+      "default": "250 / 900",
+      "note": "The font clamps values outside its own range."
+    },
+    {
+      "name": "--wave-min-wdth / --wave-max-wdth",
+      "where": "text-variable-wave.css, .wave",
+      "type": "number",
+      "default": "100 / 125",
+      "note": "Ignored by fonts without a width axis."
+    },
+    {
+      "name": "--wave-lift / --wave-grow",
+      "where": "text-variable-wave.css, .wave",
+      "type": "CSS length / number",
+      "default": "-0.07em / 0.3",
+      "note": "--wave-grow is used only by the transform fallback."
+    },
+    {
+      "name": "--wave-color-rest / --wave-color-crest",
+      "where": "text-variable-wave.css, .wave",
+      "type": "color",
+      "default": "#0a0a12 / #7c3aed"
+    },
+    {
+      "name": "--wave-font",
+      "where": "text-variable-wave.css, .wave",
+      "type": "font-family list",
+      "default": "Mona Sans, Segoe UI Variable Display, Segoe UI Variable, SF Pro Display, Roboto Flex, system fonts",
+      "note": "Variable fonts first."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce no requestAnimationFrame loop runs; the letters are painted once at START_TIME. Changing the system setting while the page is open starts or stops the loop.",
+    "pausing": "The loop is cancelled while document.hidden is true or while no wave element is in the viewport (IntersectionObserver); letters of an off-screen element are not updated.",
+    "other": [
+      "Every element keeps its real text in a visually hidden span; the per-letter copy is aria-hidden.",
+      "When the font has no weight axis the script switches to a transform-only mode instead of failing."
+    ],
+    "gaps": [
+      "In variable mode the letters change width every frame, which reflows the line; keep it to short headlines.",
+      "Which system font is picked, and whether it is variable, depends on the device; the demo ships no font file.",
+      "The per-letter color uses color-mix(); browsers without it show the rest color only.",
+      "The loop has no pause control (WCAG 2.2.2) other than reduced motion.",
+      "The source has no teardown; a single-page-app install must add one.",
+      "Syntax-checked with node --check and read through; not run in a browser by the author, so every mode above still needs to be seen once."
+    ]
+  }
+}

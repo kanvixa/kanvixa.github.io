@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Effect study: screens that break apart and reassemble</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
+<link rel="stylesheet" href="desmontar.css">
+
+<!-- GSAP e ScrollTrigger: clássicos, com defer (rodam antes do módulo abaixo). Mesmas versões do protótipo. -->
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<!-- three.js: só é baixado pelo desmontar.js quando há movimento permitido e WebGL -->
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.min.js" } }
+</script>
+<script type="module" src="desmontar.js"></script>
+</head>
+<body>
+
+<!-- Sem JavaScript, sem WebGL ou com movimento reduzido, a página é isto: texto e as quatro imagens, trocadas com fade. -->
+<main>
+  <section class="pista" aria-label="Four screens of the systems hub">
+    <div class="fixo">
+
+      <div class="texto">
+        <p class="rotulo"><span><b>01</b> / 04</span> <i aria-hidden="true"><s></s></i></p>
+        <h1 class="so-leitor">Screens that break apart and reassemble</h1>
+        <ol class="titulos">
+          <li class="ativo"><h2>It all runs in one hub.</h2><p>One dashboard opens every system.</p></li>
+          <li><h2>The invoice posts itself.</h2><p>The bot reads, decides and posts. A person confirms only the exception.</p></li>
+          <li><h2>Finance and accounting.</h2><p>A full accounting office inside the hub.</p></li>
+          <li><h2>People, on time.</h2><p>HR records the conversation and the AI sums it up.</p></li>
+        </ol>
+      </div>
+
+      <!-- A caixa .palco define ONDE a tela fica. O 3D lê esta caixa e monta a tela exatamente em cima dela. -->
+      <div class="palco">
+        <img class="ativo" src="tex/tela_1_en.png" width="1280" height="800" alt="Hub home dashboard, with the systems shown as cards. Sample data.">
+        <img src="tex/tela_2_en.png" width="1280" height="800" alt="An incoming invoice moving through the steps of the flow. Sample data." loading="lazy">
+        <img src="tex/tela_3_en.png" width="1280" height="800" alt="Finance and accounting office dashboard. Sample data." loading="lazy">
+        <img src="tex/tela_4_en.png" width="1280" height="800" alt="30 and 90-day conversations in people management. Sample data." loading="lazy">
+      </div>
+
+      <canvas aria-hidden="true"></canvas>
+
+      <!-- Seletor discreto das duas variantes do estudo -->
+      <div class="seletor" role="group" aria-label="Effect variant">
+        <button type="button" data-v="a" aria-pressed="true">A <span>tiles</span></button>
+        <button type="button" data-v="b" aria-pressed="false">B <span>blocks</span></button>
+      </div>
+
+      <p class="dica" aria-hidden="true">scroll the page</p>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>

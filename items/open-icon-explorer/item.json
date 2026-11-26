@@ -1,0 +1,119 @@
+{
+  "slug": "open-icon-explorer",
+  "title": "Open Icon Explorer",
+  "kind": "component",
+  "category": "Pickers / icons",
+  "description": "A searchable explorer for the Lucide icon set: filter more than two thousand icons by name or tag, then set size, stroke width and color. One click selects an icon, shows it large with its markup and copies the SVG to the clipboard.",
+  "tags": [
+    "icons",
+    "icon-picker",
+    "search",
+    "svg",
+    "copy-to-clipboard",
+    "lucide",
+    "open-source",
+    "free"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "One module: two data files, a filter, paged tiles and a clipboard call."
+  },
+  "free": true,
+  "source": {
+    "folder": "demos/open-icon-explorer/",
+    "files": [
+      "index.html",
+      "explorer.js",
+      "explorer.css",
+      "THIRD_PARTY.md",
+      "vendor/LICENSE",
+      "vendor/icon-nodes.json",
+      "vendor/package.json",
+      "vendor/tags.json"
+    ],
+    "note": "The library is vendored in vendor/ at the exact version; no external requests at run time. Needs to be served over HTTP (ES modules and fetch)."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/open-icon-explorer.tsx",
+      "from": "index.html, explorer.js",
+      "role": "markup and behavior (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/open-icon-explorer.css",
+      "from": "explorer.css",
+      "role": "styles without the demo-page rules (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [
+    {
+      "package": "lucide-static",
+      "version": "1.81.0",
+      "license": "ISC",
+      "url": "https://github.com/lucide-icons/lucide",
+      "note": "Data files lucide-static/icon-nodes.json and lucide-static/tags.json; replace the two vendor/ files. The license file also carries the MIT notice for the icons derived from Feather."
+    }
+  ],
+  "props": [
+    {
+      "name": "NODES_URL / TAGS_URL",
+      "where": "explorer.js",
+      "type": "string (URL)",
+      "default": "'./vendor/icon-nodes.json' / './vendor/tags.json'"
+    },
+    {
+      "name": "PAGE_SIZE",
+      "where": "explorer.js",
+      "type": "number",
+      "default": "180"
+    },
+    {
+      "name": "INITIAL_ICON",
+      "where": "explorer.js",
+      "type": "string (icon name)",
+      "default": "'sparkles'"
+    },
+    {
+      "name": "BASE_ATTRS",
+      "where": "explorer.js",
+      "type": "object (SVG root attributes)",
+      "default": "width 24, height 24, viewBox 0 0 24 24, fill none, stroke currentColor, stroke-width 2, round caps and joins"
+    },
+    {
+      "name": "Size / stroke ranges",
+      "where": "index.html, #size and #stroke",
+      "type": "input range",
+      "default": "size 16..48 step 2, value 28; stroke 1..3 step 0.25, value 2",
+      "note": "Coupled with --icon-size and --icon-stroke defaults in explorer.css."
+    },
+    {
+      "name": "Color radios",
+      "where": "index.html, input[name=color]",
+      "type": "CSS color values",
+      "default": "currentColor, #7c3aed, #ff2d87, #ff7a1a, #0891b2"
+    },
+    {
+      "name": "Colors",
+      "where": "explorer.css, :root",
+      "type": "CSS custom properties",
+      "default": "--bg #f7f5ff, --card #ffffff, --line #e2dcf7, --text #14102b, --muted #5d5880, --violet #7c3aed, --magenta #ff2d87, --orange #ff7a1a, --cyan #22d3ee"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "The item has no animation or transition, so prefers-reduced-motion has nothing to change.",
+    "other": [
+      "The search field is a labelled <input type=search>; the result count is a role=status line.",
+      "Each icon is a <button> with an aria-label (\"<name>, copy SVG\"), a title and aria-pressed for the selected one; the inner SVG is aria-hidden.",
+      "Size and stroke are native range inputs with visible labels and values; colors are native radio inputs in a <fieldset> with a hidden legend and hidden text names.",
+      "Copy results (success or blocked) are written to a role=status line as text, not only as color.",
+      "Inputs, buttons, the textarea and the credit link show a focus ring on :focus-visible."
+    ],
+    "gaps": [
+      "Every visible tile is a tab stop (180 per page); there is no arrow-key navigation in the grid.",
+      "After \"Show more\" focus stays on the button, not on the first new tile.",
+      "The markup textarea is hidden below 860 px.",
+      "Tile size is the chosen icon size inside a fixed 60 to 72 px square; light icon colors on white were not measured for contrast.",
+      "Not run in a browser by the author: the code was syntax-checked (node --check) and read against the vendored library source only."
+    ]
+  }
+}

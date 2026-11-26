@@ -1,0 +1,115 @@
+{
+  "slug": "pricing-toggle-cards",
+  "title": "Pricing Cards with Billing Toggle",
+  "kind": "section",
+  "category": "Pricing",
+  "description": "Three plan cards with a monthly / annual switch that counts each price to its new value, one highlighted plan and a feature list per plan. An expandable comparison table sits below and scrolls sideways inside its own box on narrow screens.",
+  "tags": [
+    "pricing",
+    "plans",
+    "billing-toggle",
+    "switch",
+    "count-up",
+    "comparison-table",
+    "details",
+    "saas",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "A full page section: switch with announced state, animated prices, three card layouts and a responsive comparison table."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/pricing-toggle-cards/",
+    "files": [
+      "index.html",
+      "pricing-toggle-cards.css",
+      "pricing-toggle-cards.js"
+    ],
+    "note": "Prices live in the markup (data-monthly / data-annual); the script only switches and counts. The comparison table is a native details element. No external requests."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/pricing-toggle-cards.tsx",
+      "from": "index.html + pricing-toggle-cards.js",
+      "role": "section markup, billing switch and price count; the plans as a data prop (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/pricing-toggle-cards.css",
+      "from": "pricing-toggle-cards.css",
+      "role": "switch, card, highlighted plan and table rules with the `--ptc-*` variables; fold into Tailwind classes when the project uses Tailwind"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "Plan data",
+      "where": "index.html, li.ptc-card",
+      "type": "HTML",
+      "default": "3 plans: Starter $0 / $0, Team $19 / $15, Scale $49 / $39",
+      "note": "data-monthly and data-annual on .ptc-price__num (numbers) and .ptc-billed (sentences). The visible text is the monthly value."
+    },
+    {
+      "name": "Highlighted plan",
+      "where": "index.html, .is-featured and .ptc-badge",
+      "type": "class",
+      "default": "Team",
+      "note": "The third table column is tinted to match; move both together."
+    },
+    {
+      "name": "COUNT_MS",
+      "where": "pricing-toggle-cards.js",
+      "type": "number (ms)",
+      "default": "600",
+      "note": "0 swaps the numbers at once. Prices are rounded to whole numbers while counting."
+    },
+    {
+      "name": "START_ANNUAL",
+      "where": "pricing-toggle-cards.js",
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "STATUS_TEXT",
+      "where": "pricing-toggle-cards.js",
+      "type": "{ monthly, annual }",
+      "default": "'Showing monthly prices.' / 'Showing annual prices, per seat each month.'"
+    },
+    {
+      "name": "Card accent",
+      "where": "index.html, style on li.ptc-card",
+      "type": "CSS custom property --c",
+      "default": "cyan, yellow, magenta"
+    },
+    {
+      "name": "Colors",
+      "where": "pricing-toggle-cards.css, :root",
+      "type": "CSS custom properties",
+      "default": "--ptc-bg #f7f5ff, --ptc-card #fff, --ptc-ink #0a0a12, --ptc-muted #55516e, --ptc-line #dcd8ee, --ptc-featured linear-gradient(150deg, #7c3aed, #4c1d95), --ptc-switch-on #7c3aed"
+    },
+    {
+      "name": "Layout",
+      "where": "pricing-toggle-cards.css, :root",
+      "type": "CSS lengths",
+      "default": "--ptc-radius 24px, --ptc-max 1120px, --ptc-table-min 560px, --ptc-touch 44px",
+      "note": "Cards stack in one column at 900 px and below."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the prices are swapped at once with no count, and the CSS removes the transitions of the switch, the labels and the chevron.",
+    "other": [
+      "The billing control is a button with role switch, aria-checked and an aria-label; it works with Space and Enter and is 44 px tall.",
+      "Each change is announced through a visually hidden role=status line.",
+      "The comparison table is a native details element, with column and row headers (scope) and a focusable scroll region around it.",
+      "Without JavaScript the monthly prices are shown and the table still opens.",
+      "Visible focus outlines, yellow inside the highlighted card."
+    ],
+    "gaps": [
+      "The Monthly and Annual labels are not clickable; only the switch is.",
+      "During the count the price text passes through intermediate numbers.",
+      "Prices are whole numbers in plain text: no decimals and no locale formatting.",
+      "Not run in a browser by the author: the code was checked for syntax and its selectors were read against the markup, nothing more."
+    ]
+  }
+}

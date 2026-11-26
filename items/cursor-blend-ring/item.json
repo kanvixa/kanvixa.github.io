@@ -1,0 +1,114 @@
+{
+  "slug": "cursor-blend-ring",
+  "title": "Cursor Blend Ring",
+  "kind": "animation",
+  "category": "Cursors",
+  "description": "A ring follows the pointer with a short delay, grows into a filled disc over links and buttons, and inverts the colors underneath it with mix-blend-mode. It runs only with a fine pointer and without reduced motion, and the native cursor always stays visible.",
+  "tags": [
+    "cursor",
+    "pointer",
+    "follower",
+    "mix-blend-mode",
+    "difference",
+    "hover",
+    "micro-interaction",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "One element, one CSS rule and one small script that follows the pointer."
+  },
+  "free": true,
+  "source": {
+    "folder": "demos/cursor-blend-ring/",
+    "files": [
+      "index.html",
+      "cursor-blend-ring.css",
+      "cursor-blend-ring.js"
+    ],
+    "note": "The ring is the .cbr-ring element, the first block of the stylesheet and the script. The rest of the page is demo content. No external requests."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/cursor-blend-ring.tsx",
+      "from": "cursor-blend-ring.js",
+      "role": "renders the ring element once and runs the follow loop; options as props (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/cursor-blend-ring.css",
+      "from": "cursor-blend-ring.css",
+      "role": "the `--cbr-*` variables and the `.cbr-ring` rules only; fold into Tailwind classes when the project uses Tailwind"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "HOVER_SELECTOR",
+      "where": "cursor-blend-ring.js",
+      "type": "CSS selector",
+      "default": "'a, button, [data-cursor-grow]'",
+      "note": "Elements the ring grows over and fills."
+    },
+    {
+      "name": "FOLLOW_EASE",
+      "where": "cursor-blend-ring.js",
+      "type": "number (0 to 1)",
+      "default": "0.16",
+      "note": "Share of the remaining distance per frame at 60 fps; corrected for the real frame time."
+    },
+    {
+      "name": "HOVER_SCALE / PRESS_SCALE",
+      "where": "cursor-blend-ring.js",
+      "type": "number",
+      "default": "2.4 / 0.8"
+    },
+    {
+      "name": "AUTOPILOT_DELAY_MS / AUTOPILOT_MS",
+      "where": "cursor-blend-ring.js",
+      "type": "number (ms)",
+      "default": "600 / 9000",
+      "note": "Idle wander for the thumbnail. 0 in AUTOPILOT_MS turns it off."
+    },
+    {
+      "name": "RING_SELECTOR",
+      "where": "cursor-blend-ring.js",
+      "type": "CSS selector",
+      "default": "'.cbr-ring'"
+    },
+    {
+      "name": "--cbr-size / --cbr-stroke",
+      "where": "cursor-blend-ring.css, :root",
+      "type": "CSS length",
+      "default": "52px / 3px"
+    },
+    {
+      "name": "--cbr-color / --cbr-blend",
+      "where": "cursor-blend-ring.css, :root",
+      "type": "CSS color / blend mode",
+      "default": "#fff / difference",
+      "note": "Coupled: white with difference is an exact inversion."
+    },
+    {
+      "name": "--cbr-fade",
+      "where": "cursor-blend-ring.css, :root",
+      "type": "CSS time",
+      "default": ".25s",
+      "note": "Fade when the pointer enters or leaves the page."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the ring is hidden by a CSS media query and the script removes its listeners. It starts again if the setting changes while the page is open.",
+    "other": [
+      "Runs only when (pointer: fine) matches; pointer events of type touch are ignored.",
+      "The native cursor is never hidden; the ring is an addition to it.",
+      "The ring is aria-hidden and has pointer-events: none, so it never takes a click or covers a focus outline for input.",
+      "The animation loop stops when the ring has caught up with the pointer and while the tab is hidden."
+    ],
+    "gaps": [
+      "Keyboard focus does not move the ring.",
+      "The inversion can lower the contrast of the text under the ring while the ring is over it.",
+      "There is no on-page switch to turn the ring off; only the system reduced-motion setting does.",
+      "Not run in a browser by the author: the code was checked for syntax and its selectors were read against the markup, nothing more."
+    ]
+  }
+}
