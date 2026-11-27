@@ -8,9 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&family=Source+Serif+4:opsz,wght@8..60,700&display=swap">
 <link rel="stylesheet" href="objetos.css">
-<!-- Mesmas versões fixas do protótipo: GSAP 3.15.1 + ScrollTrigger e three.js 0.185.0, sem build -->
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<!-- Única dependência externa: three.js 0.185.0, versão fixa, sem build -->
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.min.js",
@@ -22,8 +20,9 @@
 <body>
 
 <!-- Sem JavaScript ou sem WebGL a página é isto: sete blocos de texto empilhados.
-     Com WebGL, o objetos.js prende o palco e a rolagem conduz os cinco objetos até o hub.
+     Com WebGL, o trilho fica alto, o palco gruda no topo (position: sticky) e a rolagem conduz os cinco objetos até o hub.
      Com movimento reduzido, cada bloco vira uma tela parada com a foto da cena naquela pose. -->
+<div class="trilho" id="trilho">
 <main class="palco" id="palco">
   <canvas id="cena" aria-hidden="true"></canvas>
   <p class="topo caixa">Effect study · 3D objects</p>
@@ -45,7 +44,7 @@
   <section class="cap">
     <div class="bloco">
       <p class="rotulo caixa">02 / 06 · Finance and accounting</p>
-      <h2 class="titulo">GRIA</h2>
+      <h2 class="titulo">Ledgra</h2>
       <p class="frase">The whole ledger in one place, from first entry to month-end close.</p>
     </div>
   </section>
@@ -80,6 +79,7 @@
 
   <div class="progresso" aria-hidden="true"><i id="progresso"></i></div>
 </main>
+</div>
 
 <footer class="fim caixa">End of the study</footer>
 </body>

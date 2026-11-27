@@ -1,5 +1,5 @@
 // CENA 1: o mergulho na tela. Notebook 3D (copiado do protótipo, sem as letras de cenário) e a câmera que entra nele.
-// Dependências em tempo de execução: three.js 0.185.0 (importmap) e GSAP 3.15.1 com ScrollTrigger (CDN, versões fixas).
+// Dependência em tempo de execução: só three.js 0.185.0 (importmap). O tempo e a rolagem são código deste arquivo.
 //
 // Como a emenda some:
 //   1) a textura da tela (tex_hub.png) é uma foto do próprio hub HTML em repouso, tirada pelo roteiro de fotos;
@@ -15,6 +15,14 @@
 const rad = g => g * Math.PI / 180;
 const limita = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const cubica = f => (f < .5 ? 4 * f * f * f : 1 - 4 * (1 - f) ** 3); // acelera e freia, bem plana nas pontas
+// Amortecimento: anda de "atual" para "alvo" a fração que cabe em dt segundos (exponencial, igual em qualquer taxa de quadros).
+// tau = tempo, em segundos, para vencer 63% do que falta; tau 0 = sem amortecimento. Bem perto do alvo, crava nele.
+const aproxima = (atual, alvo, dt, tau) => {
+  const v = tau > 0 ? atual + (alvo - atual) * (1 - Math.exp(-dt / tau)) : alvo;
+  return Math.abs(alvo - v) < .0004 ? alvo : v;
+};
+const DURA_CLIQUE = 1.7;   // segundos do mergulho pelo botão (linear; a curva é a cúbica de mergulho())
+const TAU_ROLAGEM = .08;   // amortecimento da rolagem; com movimento reduzido vale 0 (segue a rolagem na hora)
 
 const canvas = document.getElementById('cena');
 const portfolio = document.getElementById('portfolio');
@@ -301,13 +309,20 @@ function ajustar() {
 }
 
 // ───────────────────────── clique: abrir e voltar ─────────────────────────
+// Leva pClique do valor atual até "destino" em DURA_CLIQUE segundos. Um clique no meio cancela o anterior e parte de onde está.
+let quadroClique = 0;
 function animarClique(destino, depois) {
-  gsap.killTweensOf(estado);
+  cancelAnimationFrame(quadroClique);
   if (corteSeco()) { pClique = destino; aplicar(); depois?.(); return; }
-  estado.v = pClique;
-  gsap.to(estado, { v: destino, duration: 1.7, ease: 'none', onUpdate() { pClique = estado.v; aplicar(); }, onComplete: depois });
+  const de = pClique, inicio = performance.now();
+  const passo = agora => {
+    const t = limita((agora - inicio) / (DURA_CLIQUE * 1000));
+    pClique = de + (destino - de) * t;
+    aplicar();
+    if (t < 1) quadroClique = requestAnimationFrame(passo); else depois?.();
+  };
+  quadroClique = requestAnimationFrame(passo);
 }
-const estado = { v: 0 };
 
 // A página de trás não é travada (a barra de rolagem fica onde está, e a largura não muda no meio do mergulho);
 // se ela rolar enquanto o hub está aberto, a volta começa repondo a rolagem de onde se saiu.
@@ -330,14 +345,29 @@ document.getElementById('voltar').addEventListener('click', () => {
 // ───────────────────────── rolagem com scrub ─────────────────────────
 // A câmera percorre o caminho entre 5 e 75 centésimos da rolagem da seção; o resto é folga dentro do hub.
 const daRolagem = f => limita((f - .05) / .7);
+// Fração rolada da seção: 0 quando o topo dela encosta no topo da janela, 1 quando o fim encosta no fim.
+// O quadro .preso fica parado nesse trecho por position: sticky (CSS), não por JavaScript.
+function fracaoRolada() {
+  const r = secaoRolagem.getBoundingClientRect(), curso = r.height - innerHeight;
+  return curso > 0 ? limita(-r.top / curso) : 0;
+}
+// O ouvinte de rolagem só anota o alvo; os quadros andam até ele e param (seção fora da tela = alvo parado = nenhum quadro).
 function ligarRolagem() {
-  gsap.registerPlugin(ScrollTrigger);
-  const alvo = { f: 0 };
-  gsap.to(alvo, {
-    f: 1, ease: 'none',
-    scrollTrigger: { trigger: secaoRolagem, start: 'top top', end: 'bottom bottom', scrub: reduz.matches ? true : .4 },
-    onUpdate() { pRolagem = daRolagem(alvo.f); aplicar(); },
-  });
+  let alvo = fracaoRolada(), f = alvo, quadro = 0, antes = 0;
+  const mostrar = () => { pRolagem = daRolagem(f); aplicar(); };
+  const passo = agora => {
+    const dt = limita((agora - antes) / 1000, 0, .1); antes = agora;
+    f = aproxima(f, alvo, dt, reduz.matches ? 0 : TAU_ROLAGEM);
+    mostrar();
+    quadro = f === alvo ? 0 : requestAnimationFrame(passo);
+  };
+  const ler = () => {
+    alvo = fracaoRolada();
+    if (!quadro && alvo !== f) { antes = performance.now() - 16; quadro = requestAnimationFrame(passo); }
+  };
+  addEventListener('scroll', ler, { passive: true });
+  addEventListener('resize', ler);
+  mostrar();   // página aberta já rolada: começa no ponto certo, sem animar até lá
 }
 
 // ───────────────────────── partida ─────────────────────────

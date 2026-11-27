@@ -74,7 +74,7 @@
       "name": "Band words",
       "where": "index.html, .split__group",
       "type": "HTML",
-      "default": "Loud color ✦ Quiet desk ✦ / Sora One ● Out now ●",
+      "default": "Loud color ✦ Quiet desk ✦ / Ondavel One ● Out now ●",
       "note": "Text spans and <i> separators; the script repeats them."
     },
     {

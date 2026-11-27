@@ -4,6 +4,13 @@ const BRAND = 'Kanvixa'; // owner's candidate (kanvixa.ai), checks in docs/NOMES
 document.title = `${BRAND} · Interfaces for developers and AI builders`;
 document.querySelector('.brand').setAttribute('aria-label', `${BRAND}, home`);
 
+// Language: saved choice, else the browser language. English is in the markup; pt.js carries Portuguese.
+let LANG = null; try { LANG = localStorage.getItem('lang'); } catch {}
+if (LANG !== 'pt' && LANG !== 'en') LANG = /^pt/i.test(navigator.language || '') ? 'pt' : 'en';
+const PT = LANG === 'pt' && window.PT ? window.PT : null;
+document.documentElement.lang = PT ? 'pt-BR' : 'en';
+const blurbOf = it => PT?.items[it.slug] || it.blurb;
+
 const KINDS = { page: 'Pages', section: 'Sections', component: 'Components', animation: 'Animations', background: 'Backgrounds', '3d': '3D elements', system: 'System screens' };
 const CREDITS = { S: 10, M: 20, L: 40, XL: 75 };
 const TOOLS = [
@@ -63,7 +70,7 @@ const thumb = it => it.thumb ? `<img src="demos/${it.slug}/${it.thumb}" alt="" l
 function card(it) {
   return `<a class="card" href="#/item/${it.slug}">
     <div class="thumb">${it.thumb ? thumb(it) : preview(it)}<span class="badge ${it.demo ? 'live' : ''}">${it.free ? 'Free · live demo' : it.demo ? 'Live demo' : KINDS[it.kind].replace(/s$/, '')}</span></div>
-    <div class="meta"><div><b>${esc(it.title)}</b><br><small>${esc(it.blurb)}</small></div><span class="price">${priceLabel(it)}</span></div>
+    <div class="meta"><div><b>${esc(it.title)}</b><br><small>${esc(blurbOf(it))}</small></div><span class="price">${priceLabel(it)}</span></div>
   </a>`;
 }
 
@@ -89,7 +96,7 @@ function explore() {
   <div class="grid"></div>`;
   const draw = () => {
     const q = filter.q.toLowerCase();
-    const list = ITEMS.filter(it => (filter.kind === 'all' || it.kind === filter.kind) && (!q || (it.title + it.blurb + it.tags.join(' ')).toLowerCase().includes(q)));
+    const list = ITEMS.filter(it => (filter.kind === 'all' || it.kind === filter.kind) && (!q || (it.title + it.blurb + blurbOf(it) + it.tags.join(' ')).toLowerCase().includes(q)));
     $('.grid').innerHTML = list.map(card).join('') || '<p class="lede">No items match this filter.</p>';
     $('.count').textContent = `${list.length} of ${ITEMS.length} items`;
   };
@@ -125,7 +132,7 @@ async function item(slug) {
     <aside class="side">
       <span class="eyebrow">${KINDS[it.kind]}</span>
       <h1 class="h1">${esc(it.title)}</h1>
-      <p>${esc(info?.description || it.blurb)}</p>
+      <p>${esc(PT ? blurbOf(it) : info?.description || it.blurb)}</p>
       <div class="tags">${(info?.tags || it.tags).map(t => `<span>${esc(t)}</span>`).join('')}</div>
       <div class="box">
         <header><span>Copy and integrate</span><span class="price">${priceLabel(it)}</span></header>
@@ -222,6 +229,33 @@ const forced = new URLSearchParams(location.search).get('theme'); // compare.htm
 if (forced) document.documentElement.dataset.theme = forced === 'earth' ? 'earth' : 'dark';
 else setTheme(saved === 'earth' ? 'earth' : 'dark');
 document.querySelectorAll('[data-brand]').forEach(n => n.textContent = BRAND);
+document.querySelectorAll('[data-lang]').forEach(b => {
+  b.setAttribute('aria-pressed', b.dataset.lang === LANG);
+  b.onclick = () => { try { localStorage.setItem('lang', b.dataset.lang); } catch {} location.reload(); };
+});
+// Portuguese: every text node and label that enters the page goes through the table. No match = stays in English.
+if (PT) {
+  const kind = k => PT.ui[k] || k;
+  const say = s => {
+    const k = s.trim(); if (!k) return s;
+    let m, out = PT.ui[k];
+    if (!out && (m = k.match(/^(\d+) of (\d+) items$/))) out = `${m[1]} de ${m[2]} itens`;
+    if (!out && (m = k.match(/^(\d+) credits$/))) out = `${m[1]} créditos`;
+    if (!out && (m = k.match(/^\/ (.+?) \/ (.+)$/))) out = `/ ${kind(m[1])} / ${m[2]}`;
+    return out ? s.replace(k, out) : s;
+  };
+  const walk = root => {
+    if (root.nodeType === 3) { root.nodeValue = say(root.nodeValue); return; }
+    if (root.nodeType !== 1) return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let n; (n = w.nextNode());) { const v = say(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }
+    for (const el of [root, ...root.querySelectorAll('[placeholder],[aria-label]')])
+      for (const a of ['placeholder', 'aria-label']) if (el.hasAttribute?.(a)) el.setAttribute(a, say(el.getAttribute(a)));
+  };
+  walk(document.body);
+  new MutationObserver(list => list.forEach(m => m.addedNodes.forEach(walk))).observe(document.body, { childList: true, subtree: true });
+  document.title = `${BRAND} · Interfaces para desenvolvedores e para quem constrói com IA`;
+}
 // catalog.json (node tools/build-catalog.mjs) lists the items that really exist; it overrides and extends the planned list above.
 fetch('catalog.json').then(r => r.ok ? r.json() : []).catch(() => []).then(real => {
   for (const r of real) {

@@ -126,7 +126,7 @@
   "slug": "business-hub",
   "demo": true,
   "thumb": "thumb.png",
-  "title": "Relay Hub: Twenty Business Systems in One Shell",
+  "title": "Nortiq Hub: Twenty Business Systems in One Shell",
   "kind": "system",
   "tier": "XL",
   "blurb": "A complete internal business portal in plain JavaScript: sign-in with four demo profiles, a dashboard, administration screens, a guided tour, search, three themes plus high contrast, and Portuguese/English switching.",
@@ -1143,9 +1143,9 @@
   "blurb": "Five 3D objects float on screen, step forward one at a time as the visitor scrolls, then land together on a platform with an extruded word.",
   "tags": [
    "three.js",
-   "gsap",
-   "scrolltrigger",
-   "3d"
+   "3d",
+   "scroll",
+   "pinned-section"
   ],
   "prompts": false,
   "locked": true
@@ -1170,6 +1170,7 @@
    "demos/open-confetti-celebrate/celebrate.css",
    "demos/open-confetti-celebrate/celebrate.js",
    "demos/open-confetti-celebrate/index.html",
+   "demos/open-confetti-celebrate/THIRD_PARTY.md",
    "demos/open-confetti-celebrate/vendor/confetti.module.mjs",
    "demos/open-confetti-celebrate/vendor/LICENSE",
    "demos/open-confetti-celebrate/vendor/package.json"
@@ -1195,6 +1196,7 @@
    "demos/open-globe-arcs/globe.css",
    "demos/open-globe-arcs/globe.js",
    "demos/open-globe-arcs/index.html",
+   "demos/open-globe-arcs/THIRD_PARTY.md",
    "demos/open-globe-arcs/vendor/index.d.ts",
    "demos/open-globe-arcs/vendor/index.esm.js",
    "demos/open-globe-arcs/vendor/LICENSE",
@@ -1221,6 +1223,7 @@
    "demos/open-icon-explorer/explorer.css",
    "demos/open-icon-explorer/explorer.js",
    "demos/open-icon-explorer/index.html",
+   "demos/open-icon-explorer/THIRD_PARTY.md",
    "demos/open-icon-explorer/vendor/icon-nodes.json",
    "demos/open-icon-explorer/vendor/LICENSE",
    "demos/open-icon-explorer/vendor/package.json",
@@ -1247,6 +1250,7 @@
    "demos/open-smooth-scroll-story/index.html",
    "demos/open-smooth-scroll-story/story.css",
    "demos/open-smooth-scroll-story/story.js",
+   "demos/open-smooth-scroll-story/THIRD_PARTY.md",
    "demos/open-smooth-scroll-story/vendor/lenis.css",
    "demos/open-smooth-scroll-story/vendor/lenis.mjs",
    "demos/open-smooth-scroll-story/vendor/LICENSE",
@@ -1364,10 +1368,10 @@
   "tier": "M",
   "blurb": "A long reading page with a set of scroll effects: masked headline reveals, feature bands where a mini screen assembles in 3D layers behind a giant number, a pinned horizontal strip, a timeline that draws itself, a progress bar with a section counter and a footer name that reacts to the pointer.",
   "tags": [
-   "gsap",
-   "scrolltrigger",
-   "scroll",
-   "reveal"
+   "no-dependencies",
+   "intersection-observer",
+   "position-sticky",
+   "scroll"
   ],
   "prompts": false,
   "locked": true
@@ -1399,9 +1403,9 @@
   "blurb": "Four product screenshots swap as the visitor scrolls: each screen breaks into pieces, the pieces turn in 3D, and the next screen locks into place.",
   "tags": [
    "three.js",
-   "gsap",
-   "scrolltrigger",
-   "scroll"
+   "scroll",
+   "sticky-section",
+   "screenshots"
   ],
   "prompts": false,
   "locked": true
@@ -1416,9 +1420,9 @@
   "blurb": "A 3D laptop sits beside the headline; on a button press, or as the visitor scrolls, the camera flies into its screen and the picture on the screen becomes a live HTML demo app.",
   "tags": [
    "three.js",
-   "gsap",
-   "scrolltrigger",
-   "webgl"
+   "webgl",
+   "camera",
+   "laptop"
   ],
   "prompts": false,
   "locked": true

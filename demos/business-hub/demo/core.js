@@ -1,4 +1,4 @@
-/* Relay Hub de demonstração · núcleo 3.3.0
+/* Nortiq Hub de demonstração · núcleo 3.3.0
    Casca (login, painel, administração, menu, cabeçalho), roteador por hash, idioma, três temas (Rack, Crachá, Plaqueta), o alto contraste de acessibilidade,
    a moldura que envolve cada sistema e o kit de UI para os módulos.
    JavaScript puro, sem framework e sem build. Componentes com as classes do daisyUI 5 (prefixo "dy-"). Todos os dados são fictícios.
@@ -61,21 +61,21 @@
     ['validacao_nfe_oc', 'fiscal', 'shield-check', P('Validação NF-e × OC', 'Invoice × PO check'), P('Confere cada nota de fornecedor contra a ordem de compra assim que o XML chega e de novo na entrada: preço, quantidade, totais, dados fiscais, pagamento e frete, ao centavo, com nota e pedido lado a lado.', 'Checks every supplier invoice against the purchase order as soon as the XML arrives and again at receipt: price, quantity, totals, tax data, payment and freight, to the cent, with invoice and order side by side.'), T3(['C# / .NET', 'SQL Server', 'Next.js / React'])],
     ['controle_verba', 'fiscal', 'wallet', P('Controle de verba', 'Budget control'), P('A camada inteligente sobre o ERP para a verba de cada conta: planejado, previsto, realizado e saldo, cofre de reservas mantido por um robô e aviso de estouro.', 'The intelligent layer on top of the ERP for the budget of each account: planned, committed, actual and balance, a reservation vault kept by a robot and overrun alerts.'), T3(['C# / .NET', 'SQL Server', 'Next.js / React'])],
     ['planejamento_orcamentario', 'fiscal', 'calculator', P('Planejamento orçamentário', 'Budget planning'), P('O orçamento anual de cada gestor no lugar da planilha: grade de contas por mês com o realizado do ano anterior como referência, envio para aprovação e pedidos de verba entre gestores.', 'Each manager\'s annual budget in place of the spreadsheet: an accounts-by-month grid with last year\'s actuals as a reference, submission for approval and budget requests between managers.'), T3(['C# / .NET', 'SQL Server', 'Next.js / React'])],
-    ['disparos', 'comercial', 'refresh-cw', P('Reativação de clientes', 'Customer reactivation'), P('Reativa a base de clientes pelo WhatsApp e mede quanto virou orçamento e compra no funil do vendedor.', 'Reactivates the customer base on WhatsApp and measures how much turned into quotes and orders in the sales rep\'s funnel.'), T3(['C# / .NET', 'SQL Server', 'Next.js / React'])],
-    ['base', 'comercial', 'funnel', P('Funis do CRM', 'CRM funnels'), P('A camada inteligente sobre o ERP que leva ao funil de vendas todo cliente tocado pelas campanhas de WhatsApp, pela Regra do Ciclo: um card por cliente, para o vendedor certo, sem duplicar.', 'The intelligent layer on top of the ERP that takes every customer touched by WhatsApp campaigns to the sales funnel, using the Cycle Rule: one card per customer, for the right sales rep, with no duplicates.'), T3(['C# / .NET', 'SQL Server', 'Next.js / React'])],
-    ['leads', 'comercial', 'megaphone', P('Leads e campanhas', 'Leads and campaigns'), P('Responde ao lead do marketing em minutos pelo WhatsApp, avança a oportunidade no ERP, manda o lead de exportação para o setor certo e dispara campanhas por lista.', 'Answers the marketing lead within minutes on WhatsApp, moves the opportunity forward in the ERP, routes export leads to the right team and runs list campaigns.'), T3(['Next.js / React', 'TypeScript', 'C# / .NET'])],
-    ['exportacao', 'comercial', 'bot', P('AUTO CRM', 'AUTO CRM'), P('CRM comercial por setor: funil de cada vendedor, leads com cadência, mapa de mercados e gerencial que une ERP e hub.', 'Sales CRM by sector: each seller\'s funnel, leads with a cadence, market map and a management report joining ERP and hub.'), T3(['Next.js', 'React', 'TypeScript'])],
+    ['disparos', 'comercial', 'refresh-cw', P('Reativação de clientes', 'Customer reactivation'), P('Reativa a base de clientes por mensagem e mede quanto virou orçamento e compra no funil do vendedor.', 'Reactivates the customer base by chat message and measures how much turned into quotes and orders in the sales rep\'s funnel.'), T3(['C# / .NET', 'SQL Server', 'Next.js / React'])],
+    ['base', 'comercial', 'funnel', P('Funis do CRM', 'CRM funnels'), P('A camada inteligente sobre o ERP que leva ao funil de vendas todo cliente tocado pelas campanhas de mensagens, pela Regra do Ciclo: um card por cliente, para o vendedor certo, sem duplicar.', 'The intelligent layer on top of the ERP that takes every customer touched by messaging campaigns to the sales funnel, using the Cycle Rule: one card per customer, for the right sales rep, with no duplicates.'), T3(['C# / .NET', 'SQL Server', 'Next.js / React'])],
+    ['leads', 'comercial', 'megaphone', P('Leads e campanhas', 'Leads and campaigns'), P('Responde ao lead do marketing em minutos por mensagem, avança a oportunidade no ERP, manda o lead de exportação para o setor certo e dispara campanhas por lista.', 'Answers the marketing lead within minutes by chat message, moves the opportunity forward in the ERP, routes export leads to the right team and runs list campaigns.'), T3(['Next.js / React', 'TypeScript', 'C# / .NET'])],
+    ['exportacao', 'comercial', 'bot', P('Velto CRM', 'Velto CRM'), P('CRM comercial por setor: funil de cada vendedor, leads com cadência, mapa de mercados e gerencial que une ERP e hub.', 'Sales CRM by sector: each seller\'s funnel, leads with a cadence, market map and a management report joining ERP and hub.'), T3(['Next.js', 'React', 'TypeScript'])],
     ['bi_vendas', 'comercial', 'chart-column', P('BI de Vendas', 'Sales BI'), P('Motor próprio de análise de vendas sobre o ERP: cada departamento monta os próprios dashboards, uma IA transforma um pedido escrito em painel, as metas são ajustadas no próprio dashboard e cada número vem explicado.', 'An in-house sales analytics engine on top of the ERP: each department builds its own dashboards, an AI turns a written request into a dashboard, targets are adjusted inside the dashboard and every number comes explained.'), T3(['C# / .NET', 'SQL Server', 'API de IA generativa'], ['C# / .NET', 'SQL Server', 'Generative AI API'])],
     ['raio_x', 'comercial', 'id-card', P('Raio-X do cliente', 'Customer X-ray'), P('Digite o CNPJ ou o CPF e receba o resumo do cliente pronto para a ligação, em um mural de adesivos: score, notas, financeiro, produtos, insights, próxima ação e script.', 'Type in a tax ID and get the customer summary ready for the call on a sticky-note board: score, invoices, finances, products, insights, next action and script.'), T3(['Next.js / React', 'TypeScript', 'C# / .NET'])],
-    ['dash_ia', 'comercial', 'bot-message-square', P('Atendimento com IA', 'AI customer service'), P('A camada inteligente sobre o ERP que mede o que cada disparo de WhatsApp devolve, leva o cliente ao vendedor da carteira e protege a IA de atendimento contra robô conversando com robô.', 'The intelligent layer on top of the ERP that measures what every WhatsApp message returns, routes the customer to the rep who owns the portfolio and protects the AI assistant from bots talking to bots.'), T3(['Next.js / React', 'C# / .NET', 'SQL Server'])],
+    ['dash_ia', 'comercial', 'bot-message-square', P('Atendimento com IA', 'AI customer service'), P('A camada inteligente sobre o ERP que mede o que cada disparo de mensagem devolve, leva o cliente ao vendedor da carteira e protege a IA de atendimento contra robô conversando com robô.', 'The intelligent layer on top of the ERP that measures what every campaign message returns, routes the customer to the rep who owns the portfolio and protects the AI assistant from bots talking to bots.'), T3(['Next.js / React', 'C# / .NET', 'SQL Server'])],
     ['planejamento_importados', 'comercial', 'ship', P('Planejamento de importados', 'Import planning'), P('Diz o que comprar de importados, quanto e até quando: programação por produto vendido, explosão da estrutura para os componentes, estoque de segurança e o prazo de cada fornecedor.', 'Tells what to buy from abroad, how much and by when: a schedule per product sold, structure explosion for the components, safety stock and each supplier lead time.'), T3(['C# / .NET', 'SQL Server', 'Next.js / React']), 'implantacao'],
     ['saldo_venda', 'comercial', 'chart-line', P('Saldo para venda', 'Available to sell'), P('Cruza estoque, carteira e entradas previstas e mostra, pedido a pedido, o que pode ser atendido no prazo, o que atende em parte e o que já pode faturar hoje.', 'Crosses stock, order book and expected receipts and shows, order by order, what can be delivered on time, what can be partly delivered and what can be invoiced today.'), T3(['C# / .NET', 'SQL Server', 'Next.js / React'])],
     ['gestao_pessoas', 'pessoas', 'users', P('Gestão de Pessoas', 'People management'), P('O sistema do RH no hub: entrevistas de desligamento e conversas de 30 e 90 dias criadas sozinhas a partir da folha, feedbacks semestrais por equipe, vagas com perfil de permanência por cargo, indicadores, análises por IA e um assistente só de leitura.', 'The HR system in the hub: exit interviews and 30 and 90-day conversations created on their own from payroll, semiannual feedback by team, openings with a retention profile by role, indicators, AI analyses and a read-only assistant.'), T3(['C# / .NET', 'SQL Server', 'API de IA generativa'], ['C# / .NET', 'SQL Server', 'Generative AI API'])],
-    ['pesquisa_clima', 'pessoas', 'clipboard-list', P('Pesquisa de clima', 'Climate survey'), P('Pesquisas por setor do começo ao fim: questionário em sessões, convite por WhatsApp ou link, relatório com favorabilidade e eNPS, comparativo, análise por IA e apresentação em slides. Para clientes, a pesquisa identificada com link próprio por contato e NPS de 0 a 10.', 'Surveys per sector from start to finish: questionnaire in sections, invitation through WhatsApp or a link, report with favorability and eNPS, comparison, AI analysis and slide presentation. For customers, the identified survey with an own link per contact and a 0 to 10 NPS.'), T3(['Next.js', 'React', 'TypeScript'])],
+    ['pesquisa_clima', 'pessoas', 'clipboard-list', P('Pesquisa de clima', 'Climate survey'), P('Pesquisas por setor do começo ao fim: questionário em sessões, convite por mensagem ou link, relatório com favorabilidade e eNPS, comparativo, análise por IA e apresentação em slides. Para clientes, a pesquisa identificada com link próprio por contato e NPS de 0 a 10.', 'Surveys per sector from start to finish: questionnaire in sections, invitation by chat message or a link, report with favorability and eNPS, comparison, AI analysis and slide presentation. For customers, the identified survey with an own link per contact and a 0 to 10 NPS.'), T3(['Next.js', 'React', 'TypeScript'])],
     ['estoque_epi', 'operacao', 'hard-hat', P('Almoxarifado', 'Stockroom'), P('EPI, uniformes, ferramentas e descartáveis de cada unidade em um só lugar: saldo, estoque mínimo e reposição, entrega em lote por funcionário, listas configuráveis e funcionários sincronizados com o RH.', 'PPE, uniforms, tools and disposables for every branch in one place: balance, minimum stock and restocking, batch delivery per employee, configurable lists and employees synced with HR.'), T3(['Next.js / React', 'C# / .NET', 'SQL Server'])],
     ['inventario_bobinas', 'operacao', 'circle-dashed', P('Inventário de bobinas', 'Coil inventory'), P('Aplicativo de celular que mede pela foto o fio de cada bobina: a IA de visão localiza e mede, a calibração por tipo de fio converte em peso e comprimento, e a contagem segue mesmo sem sinal.', 'A mobile app that measures the wire on each coil from a photo: vision AI finds and measures it, calibration per wire type converts it into weight and length, and counting keeps going even offline.'), T3(['PWA / JavaScript', 'C# / .NET', 'API de IA de visão'], ['PWA / JavaScript', 'C# / .NET', 'Vision AI API'])],
     ['controle_veiculos', 'operacao', 'truck', P('Controle de veículos', 'Fleet control'), P('Reserva, aprovação pelo grupo, entrega e devolução da chave, frota e manutenção, com a ilustração animada de cada carro gerada pela descrição.', 'Booking, group approval, key handover and return, fleet and maintenance, with an animated illustration of each car generated from its description.'), T3(['Next.js', 'React', 'TypeScript'])],
-    ['carrossel_tv', 'operacao', 'tv', P('Carrossel TV', 'TV Carousel'), P('Comunicação interna nas TVs da empresa: biblioteca de mídias, uma grade por setor, a TV que se atualiza e se defende sozinha, player para PC e aplicativo Android.', 'Internal communication on the company TVs: a media library, one grid per department, a TV that updates and defends itself, a PC player and an Android app.'), T3(['React / Next.js', 'ASP.NET Core (.NET)', 'SQL Server'])],
+    ['carrossel_tv', 'operacao', 'tv', P('Carrossel TV', 'TV Carousel'), P('Comunicação interna nas TVs da empresa: biblioteca de mídias, uma grade por setor, a TV que se atualiza e se defende sozinha, player para PC e aplicativo para TV Box.', 'Internal communication on the company TVs: a media library, one grid per department, a TV that updates and defends itself, a PC player and a TV box app.'), T3(['React / Next.js', 'ASP.NET Core (.NET)', 'SQL Server'])],
   ].map(([id, grupo, icone, nome, resumo, tecs, situacao], i) => ({ id, grupo, icone, nome, resumo, tecs, situacao: situacao || 'producao', ordem: i + 1 }));
 
   /* ---------- textos da casca ---------- */
@@ -103,7 +103,7 @@
     painelInicial: P('Painel inicial', 'Home dashboard'),
     vocEsta: P('Você está em', 'You are here'),
     voltar: P('Voltar', 'Back'),
-    tituloSufixo: P('Relay Hub (demonstração)', 'Relay Hub (demo)'),
+    tituloSufixo: P('Nortiq Hub (demonstração)', 'Nortiq Hub (demo)'),
     empresa: 'DEMO CO.',
     motorOnline: P('Motor central · online', 'Core engine · online'),
     buscarHub: P('Buscar sistemas e páginas', 'Search systems and pages'),
@@ -139,7 +139,7 @@
     tecnologias: P('Tecnologias', 'Technologies'),
     informacoes: P('Informações', 'Details'),
     tipo: P('Tipo', 'Type'),
-    tipoValor: P('Sistema web interno do Relay Hub', 'Internal web system in Relay Hub'),
+    tipoValor: P('Sistema web interno do Nortiq Hub', 'Internal web system in Nortiq Hub'),
     grupo: P('Departamento', 'Department'),
     dadosRotulo: P('Dados desta demonstração', 'Data in this demo'),
     dadosValor: P('Fictícios, criados para a demonstração', 'Fictitious, created for this demo'),
@@ -203,7 +203,7 @@
     fecharAviso: P('Fechar aviso', 'Close notice'),
     acessoRestrito: P('Acesso restrito', 'Restricted access'),
     acessoRestritoTexto: P('Esta área é do Gestor do departamento e do Super admin. Entre com outro perfil para ver.', 'This area belongs to the Department manager and the Super admin. Sign in with another profile to see it.'),
-    bemVindoToast: P(p => 'Bem-vindo ao Relay Hub. Você entrou como ' + p + '.', p => 'Welcome to Relay Hub. You are signed in as ' + p + '.'),
+    bemVindoToast: P(p => 'Bem-vindo ao Nortiq Hub. Você entrou como ' + p + '.', p => 'Welcome to Nortiq Hub. You are signed in as ' + p + '.'),
     sessaoEncerrada: P('Sessão encerrada. Escolha um perfil para entrar de novo.', 'Signed out. Choose a profile to sign in again.'),
     temaAplicado: P(n => 'Tema ' + n + ' aplicado.', n => n + ' theme applied.'),
     avisos: P('Avisos', 'Notices'),
@@ -238,7 +238,7 @@
     sql: { icone: 'banco', cor: 'teal', rotulo: P('Banco de dados', 'Database') },
     erp: { icone: 'erp', cor: 'rosa', rotulo: P('ERP', 'ERP') },
     ia: { icone: 'ia', cor: 'violeta', rotulo: P('IA', 'AI') },
-    whatsapp: { icone: 'whatsapp', cor: 'verde', rotulo: P('WhatsApp', 'WhatsApp') },
+    whatsapp: { icone: 'whatsapp', cor: 'verde', rotulo: P('Mensagem', 'Messaging') },
     sefaz: { icone: 'sefaz', cor: 'ambar', rotulo: P('SEFAZ', 'SEFAZ (tax authority)') },
     email: { icone: 'email', cor: 'azul', rotulo: P('E-mail', 'Email') },
     arquivo: { icone: 'arquivo', cor: 'teal', rotulo: P('Arquivo', 'File') },
@@ -474,7 +474,7 @@
     return h('span', { class: cls('ph-barras-cod', classe), 'aria-hidden': 'true', html: '<svg viewBox="0 0 ' + (x + 10) + ' 1" preserveAspectRatio="none" shape-rendering="crispEdges" focusable="false"><path d="' + d + '"/></svg>' });
   }
 
-  /* Marca do Relay Hub (nós em volta de um losango), colorida pelos tokens do tema. */
+  /* Marca do Nortiq Hub (nós em volta de um losango), colorida pelos tokens do tema. */
   let seqMarca = 0;
   function marca(grande) {
     const id = 'phm' + (++seqMarca);
@@ -647,12 +647,12 @@
     ['Robô NF', P('Nota lançada', 'Invoice posted'), 'ok', P('NF 48230 de Parafusos Amostra Ltda lançada na produção', 'Invoice 48230 from Parafusos Amostra Ltda posted to production'), 'nf_autonoma', true],
     ['Robô Verba', P('Previsão consumida', 'Commitment used'), 'info', P('OC 7802 consumiu R$ 4.120,00 da conta G-2101 Matéria-prima', 'PO 7802 used BRL 4,120.00 of account G-2101 Raw material'), 'controle_verba'],
     ['Robô NF', P('Conferência', 'Check'), 'info', P('NF 66120 conferida antes do lançamento: sem bloqueios', 'Invoice 66120 checked before posting: no blocks'), 'nf_autonoma'],
-    ['Atendimento IA', P('Resposta enviada', 'Reply sent'), 'neutro', P('Cliente 4471 recebeu a segunda via do boleto pelo WhatsApp', 'Customer 4471 got a copy of the bank slip on WhatsApp'), 'dash_ia'],
+    ['Atendimento IA', P('Resposta enviada', 'Reply sent'), 'neutro', P('Cliente 4471 recebeu a segunda via do boleto por mensagem', 'Customer 4471 got a copy of the bank slip by chat message'), 'dash_ia'],
     ['Renato Alves', P('Campanha agendada', 'Campaign scheduled'), 'info', P('Reativação: 120 clientes inativos na campanha', 'Reactivation: 120 inactive customers in the campaign'), 'disparos'],
     ['Robô NF', P('Nota lançada', 'Invoice posted'), 'ok', P('NF 7735 de Química Demo S.A. lançada na produção', 'Invoice 7735 from Química Demo S.A. posted to production'), 'nf_autonoma', true],
     ['Davi Pacheco', P('Entrega registrada', 'Delivery logged'), 'neutro', P('4 capacetes de segurança entregues à manutenção', '4 safety helmets delivered to maintenance'), 'estoque_epi'],
     ['Robô Frota', P('Alerta', 'Alert'), 'alerta', P('Veículo DEM-2A41 com revisão vencendo', 'Vehicle DEM-2A41 has a service coming due'), 'controle_veiculos'],
-    ['AUTO CRM', P('Lead qualificado', 'Lead qualified'), 'ok', P('Usinagem Modelo Ltda entrou no funil como oportunidade', 'Usinagem Modelo Ltda entered the funnel as an opportunity'), 'exportacao'],
+    ['Velto CRM', P('Lead qualificado', 'Lead qualified'), 'ok', P('Usinagem Modelo Ltda entrou no funil como oportunidade', 'Usinagem Modelo Ltda entered the funnel as an opportunity'), 'exportacao'],
     ['Robô NF', P('Nota lançada', 'Invoice posted'), 'ok', P('NF 15510 de Fornecedor A Ltda lançada na produção', 'Invoice 15510 from Fornecedor A Ltda posted to production'), 'nf_autonoma', true],
     ['Juliana Rocha', P('Manual publicado', 'Manual published'), 'info', P('Procedimento de recebimento de notas, versão 3', 'Invoice receiving procedure, version 3'), 'nf_autonoma'],
     ['Robô NF', P('Pendência', 'Pending'), 'alerta', P('NF 3318 aguarda conferência do comprador', 'Invoice 3318 is waiting for the buyer\'s review'), 'nf_autonoma'],
@@ -1999,7 +1999,7 @@
     const segLang = h('div', { class: 'ph-seg dy-join', role: 'group', 'aria-label': TX.idioma },
       ['pt', 'en'].map(l => h('button', { type: 'button', class: 'dy-join-item dy-btn dy-btn-sm', 'data-lang': l, 'aria-pressed': String(l === lang), onclick: () => trocarLang(l) }, l.toUpperCase())));
     const linhasTerm = [
-      ['$', 'relayhub start --company "DEMO CO."', ''],
+      ['$', 'nortiqhub start --company "DEMO CO."', ''],
       ['>', P('conectando ao motor central ....... ', 'connecting to the core engine ..... '), 'ok'],
       ['>', P(CATALOGO.length + ' sistemas em 5 departamentos .... ', CATALOGO.length + ' systems in 5 departments ....... '), 'ok'],
       ['>', P('robô de notas fiscais ............. ', 'invoice robot ..................... '), P('em execução', 'running')],
@@ -2010,20 +2010,20 @@
     const nums = [[CATALOGO.length, P('sistemas', 'systems')], [5, P('departamentos', 'departments')], [42, P('lançamentos hoje', 'postings today')]];
     const el = h('div', { class: 'ph-login' },
       h('div', { class: 'ph-login-topo' },
-        h('span', { class: 'ph-marca-txt' }, marca(false), h('span', null, 'Relay Hub')),
+        h('span', { class: 'ph-marca-txt' }, marca(false), h('span', null, 'Nortiq Hub')),
         h('div', { class: 'ph-linha' }, segLang)),
       h('div', { class: 'ph-login-meio' },
         h('section', { class: 'ph-heroi', 'aria-labelledby': 'ph-h1' },
           h('div', { class: 'ph-heroi-marca' }, marca(true),
             h('div', null,
-              h('h1', { id: 'ph-h1', class: 'ph-heroi-titulo', tabindex: '-1', 'data-foco': '' }, 'Relay', h('b', null, 'Hub')),
+              h('h1', { id: 'ph-h1', class: 'ph-heroi-titulo', tabindex: '-1', 'data-foco': '' }, 'Nortiq', h('b', null, 'Hub')),
               h('p', { class: 'ph-empresa-g' }, TX.empresa))),
           h('p', { class: 'ph-lema' }, P('Os sistemas da empresa em um só lugar: notas fiscais, comercial, pessoas, operação e conhecimento, com robôs trabalhando por trás de cada tela.', 'The company systems in one place: invoices, sales, people, operations and knowledge, with robots working behind every screen.')),
           term,
           h('div', { class: 'ph-heroi-nums' }, nums.map(([n, r]) => h('div', null, h('strong', { class: 'ph-num', 'data-contador': String(n) }, String(n)), h('span', null, r))))),
         h('section', { class: 'ph-login-cartao dy-card', 'aria-labelledby': 'ph-login-t' },
           h('div', { class: 'dy-card-body' },
-            h('h2', { id: 'ph-login-t', class: 'ph-login-titulo' }, P('Acesse o Relay Hub', 'Sign in to Relay Hub')),
+            h('h2', { id: 'ph-login-t', class: 'ph-login-titulo' }, P('Acesse o Nortiq Hub', 'Sign in to Nortiq Hub')),
             h('p', { class: 'ph-texto-mudo' }, TX.empresa, P(' · ambiente de demonstração', ' · demo environment')),
             formEl,
             h('div', { class: 'dy-divider ph-ou' }, P('ou explore sem senha', 'or explore without a password')),
@@ -2031,7 +2031,7 @@
             temas,
             h('button', { type: 'button', class: 'ph-btn dy-btn dy-btn-outline dy-btn-primary dy-btn-block', 'data-acao': 'entrar-visitante', onclick: entrarJa }, icone('log-in'), h('span', null, P('Entrar como visitante', 'Enter as visitor'))),
             aviso(h('span', null, h('strong', null, TX.faixa), h('br'), P('Nenhuma tela acessa sistemas reais e nenhuma senha é guardada.', 'No screen reaches real systems and no password is stored.')), 'info')))),
-      h('p', { class: 'ph-login-rodape' }, 'Relay Hub ' + new Date().getFullYear() + ' · ' + TX.empresa));
+      h('p', { class: 'ph-login-rodape' }, 'Nortiq Hub ' + new Date().getFullYear() + ' · ' + TX.empresa));
     return {
       el, titulo: P('Entrar', 'Sign in'), migalhas: [], semCasca: true,
       depois() {
@@ -2081,7 +2081,7 @@
     return dias;
   }
   function itemFeed(a, novo) {
-    const ehRobo = /^(Robô|AUTO CRM|Atendimento IA)/.test(a.quem);
+    const ehRobo = /^(Robô|Velto CRM|Atendimento IA)/.test(a.quem);
     const sis = a.sistema && itemPorId(a.sistema);
     return h('li', { class: cls('ph-feed-item', novo && 'ph-novo') },
       ehRobo ? h('span', { class: 'ph-av ph-av-robo', 'aria-hidden': 'true' }, icone('bot')) : h('span', { class: 'ph-av', 'aria-hidden': 'true' }, iniciais(a.quem)),
@@ -2214,7 +2214,7 @@
       cabecalho({
         kicker: [TX.painelInicial, ' · ', TX.empresa],
         titulo: t(saud) + ', ' + primeiroNome,
-        sub: [TX.bemVindo, ' Relay Hub. ', P('O que está rodando agora, o que precisa de atenção e onde estão os seus sistemas.', 'What is running now, what needs attention and where your systems are.')],
+        sub: [TX.bemVindo, ' Nortiq Hub. ', P('O que está rodando agora, o que precisa de atenção e onde estão os seus sistemas.', 'What is running now, what needs attention and where your systems are.')],
         lado: [chipVivo(P('4 robôs em execução', '4 robots running')), h('span', { class: 'ph-chip-vivo' }, icone('clock'), h('span', null, dataHoje))],
         rodape: h('p', { class: 'ph-cab-meta' }, h('span', { class: 'ph-hero-ponto', 'aria-hidden': 'true' }), h('span', null, tx('heroContagem', prontos, lista.length))),
       }),

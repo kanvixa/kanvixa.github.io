@@ -34,7 +34,7 @@ const SISTEMAS = {
     ] },
   },
   gria: {
-    nome: 'GRIA', linha: 'Finance and accounting in one place, with month-end close in sight.', cor: '#0b4a8f',
+    nome: 'Ledgra', linha: 'Finance and accounting in one place, with month-end close in sight.', cor: '#0b4a8f',
     numeros: [[2314, 'entries this month'], [96, 'accounts reconciled'], [7, 'open issues'], [3, 'days to close']],
     tabela: { titulo: "Today's reconciliation", colunas: ['Account', 'Transactions', 'Status', 'Owner'], linhas: [
       ['Main bank account', '184', 'reconciled', 'Marina'],
@@ -67,7 +67,7 @@ const SISTEMAS = {
     ] },
   },
   crm: {
-    nome: 'AUTO CRM', linha: 'The pipeline moves itself: every contact moves the card to the next stage.', cor: '#0f766e',
+    nome: 'Velto CRM', linha: 'The pipeline moves itself: every contact moves the card to the next stage.', cor: '#0f766e',
     numeros: [[356, 'cards in the pipeline'], [84, 'contacts today'], [29, 'follow-ups scheduled'], [14, 'deals won this week']],
     tabela: { titulo: 'Pipeline moves', colunas: ['Customer', 'From', 'To', 'Status'], linhas: [
       ['Broadfield Agro', 'Contact', 'Proposal', 'moved up'],

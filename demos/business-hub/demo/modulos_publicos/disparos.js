@@ -8,7 +8,7 @@
   const pad = n => String(n).padStart(2, '0');
   const dm = d => pad(d.getDate()) + '/' + pad(d.getMonth() + 1);
   const ROT_P = { P1: P('P1 · Crítico', 'P1 · Critical'), P2: P('P2 · Alta', 'P2 · High'), P3: P('P3 · Baixa', 'P3 · Low') };
-  const WA = P('Plataforma de WhatsApp', 'WhatsApp platform');
+  const WA = P('Plataforma de mensagens', 'Messaging platform');
 
   /* números de exemplo, sempre os mesmos */
   let db = null;
@@ -36,7 +36,7 @@
     ['config', P('Configurações', 'Settings'), 'ajustes'],
     { sep: P('Medição', 'Measurement') },
     ['resultados', P('Resultados', 'Results'), 'barras'],
-    ['dashia', 'Dash IA', 'atividade', { tag: P('legado', 'legacy'), titulo: P('Dash IA (legado)', 'Dash IA (legacy)') }],
+    ['dashia', 'Dashvane', 'atividade', { tag: P('legado', 'legacy'), titulo: P('Dashvane (legado)', 'Dashvane (legacy)') }],
     { sep: 'CRM' },
     ['crm', P('Automação CRM', 'CRM automation'), 'radio'],
     { sep: P('Integração IA', 'AI integration') },
@@ -119,38 +119,38 @@
     icone: '<path d="M4 5h16v11H9l-5 4z"/><path d="M9.2 12.2a3 3 0 1 0 .9-2.6M9.6 7.8v1.9h1.9"/>',
     nome: P('Reativação de clientes', 'Customer reactivation'),
     resumo: P(
-      'Reativa quem parou de comprar e prospecta empresas novas pelo WhatsApp, com modelos aprovados, e acompanha cada contato até o pedido no funil do vendedor.',
-      'Reactivates customers who stopped buying and prospects new companies over WhatsApp, with approved templates, and follows each contact through to the order in the sales rep funnel.'
+      'Reativa quem parou de comprar e prospecta empresas novas por mensagem, com modelos aprovados, e acompanha cada contato até o pedido no funil do vendedor.',
+      'Reactivates customers who stopped buying and prospects new companies by chat message, with approved templates, and follows each contact through to the order in the sales rep funnel.'
     ),
     manual: {
       pt: {
-        destaque: 'Reativa quem parou de comprar e prospecta empresas novas pelo WhatsApp, com modelos de mensagem aprovados pela plataforma, e acompanha cada contato até o pedido, abrindo a oportunidade no funil do vendedor sem ninguém digitar.',
+        destaque: 'Reativa quem parou de comprar e prospecta empresas novas por mensagem, com modelos de mensagem aprovados pela plataforma, e acompanha cada contato até o pedido, abrindo a oportunidade no funil do vendedor sem ninguém digitar.',
         oque: 'O que é. Um módulo do hub que cuida da base de clientes de ponta a ponta: reativa quem parou de comprar e prospecta quem ainda não é cliente, sem ninguém montar lista, sem planilha e sem copiar e colar. O hub não é um ERP: é a camada sobre o ERP, que lê os dados de cliente e devolve só o registro do contato e a oportunidade no funil. Quem pede para sair nunca mais recebe.\n\nNesta demonstração, o Painel está aberto com dados fictícios; as outras telas ficam fora da demonstração.',
         finalidade: 'O que faz. A regra de quem recebe é ajustável na tela, cada contato tem rastro do início ao fim e cada disparo é acompanhado até o pedido, dentro de uma janela configurável.',
         alcance: [
           'Regras de elegibilidade, prioridade, horários e janelas ajustáveis pela tela, sem mexer no código',
           'Proteções contra envio repetido, queda da plataforma e envio fora de hora',
           'A prospecção nunca grava no ERP e respeita quem pediu para sair',
-          'Telas: Painel, Disparar, Execução, Exclusões, Configurações, Resultados, Dash IA (legado), Automação CRM, Carteiras e, na Prospecção, Painel, Regras, Leads e Configurações',
+          'Telas: Painel, Disparar, Execução, Exclusões, Configurações, Resultados, Dashvane (legado), Automação CRM, Carteiras e, na Prospecção, Painel, Regras, Leads e Configurações',
         ],
         tecnologias: ['JavaScript', 'HTML', 'CSS', 'SVG'],
       },
       en: {
-        destaque: 'Reactivates customers who stopped buying and prospects new companies over WhatsApp, with message templates approved by the platform, and follows each contact through to the order, opening the opportunity in the sales rep funnel with nobody typing.',
+        destaque: 'Reactivates customers who stopped buying and prospects new companies by chat message, with message templates approved by the platform, and follows each contact through to the order, opening the opportunity in the sales rep funnel with nobody typing.',
         oque: 'What it is. A hub module that looks after the customer base end to end: it reactivates customers who stopped buying and prospects companies that are not customers yet, with nobody building lists, no spreadsheets and no copy and paste. The hub is not an ERP: it is the layer on top of the ERP, reading customer data and writing back only the contact record and the funnel opportunity. Whoever opts out never receives again.\n\nIn this demo, the Dashboard is open with fictitious data; the other screens are not part of the demo.',
         finalidade: 'What it does. The rule for who gets a message is adjustable on screen, every contact is traceable end to end and each send is followed through to the order, within a configurable window.',
         alcance: [
           'Eligibility, priority, schedule and window rules adjustable on screen, without touching the code',
           'Safeguards against repeated sending, platform outages and sending outside business hours',
           'Prospecting never writes to the ERP and respects whoever opted out',
-          'Screens: Dashboard, Send, Execution, Exclusions, Settings, Results, Dash IA (legacy), CRM automation, Portfolios and, under Prospecting, Dashboard, Rules, Leads and Settings',
+          'Screens: Dashboard, Send, Execution, Exclusions, Settings, Results, Dashvane (legacy), CRM automation, Portfolios and, under Prospecting, Dashboard, Rules, Leads and Settings',
         ],
         tecnologias: ['JavaScript', 'HTML', 'CSS', 'SVG'],
       },
     },
     /* mini tour: só ganchos do módulo (.dspr, data-k), nada que dependa do idioma; o 1o passo volta ao Painel */
     tour: [
-      { alvo: '.dspr [data-k="nav-painel"]', acao: 'clicar', titulo: P('Clientes de volta pelo WhatsApp', 'Customers back through WhatsApp'),
+      { alvo: '.dspr [data-k="nav-painel"]', acao: 'clicar', titulo: P('Clientes de volta por mensagem', 'Customers back by chat message'),
         texto: P('Quem parou de comprar recebe uma mensagem com modelo aprovado, e cada contato é acompanhado até o pedido, no funil do vendedor. O Painel mostra o dia.',
           'Customers who stopped buying get a message with an approved template, and each contact is followed through to the order, in the sales rep funnel. The Dashboard shows the day.') },
       { alvo: '.dspr .kpis', titulo: P('O dia em números', 'The day in numbers'),
@@ -275,7 +275,7 @@
           passos: [
             { tipo: 'job', ms: 40, titulo: P('Pega o próximo cliente da fila', 'Takes the next customer in the queue') },
             { tipo: 'regra', ms: 20, titulo: P('Confere as proteções antes do envio', 'Checks the safeguards before sending') },
-            { tipo: 'whatsapp', ms: 480, titulo: P('Envia o modelo aprovado pela plataforma de WhatsApp', 'Sends the approved template through the WhatsApp platform') },
+            { tipo: 'whatsapp', ms: 480, titulo: P('Envia o modelo aprovado pela plataforma de mensagens', 'Sends the approved template through the messaging platform') },
             { tipo: 'sql', ms: 30, titulo: P('Registra o resultado', 'Records the result') },
           ],
           resumo: P('Mensagem enviada. O Painel já soma este envio.', 'Message sent. The Dashboard already counts this send.'),
@@ -315,7 +315,7 @@
         const bd = (texto, fn, o) => btn(texto, fn, Object.assign({}, o, { cls: (o.cls || '') + ' sm' }));
         faixaCorpo.replaceChildren(...Array.from(h('div', null,
           h('span', { class: 'estado' + (db.queda ? ' al' : ''), role: 'status' }, db.queda
-            ? P('Plataforma de WhatsApp fora do ar (simulação). Envio pausado com segurança; retoma sozinho quando a plataforma volta.', 'WhatsApp platform down (simulation). Sending paused safely; it resumes on its own when the platform is back.')
+            ? P('Plataforma de mensagens fora do ar (simulação). Envio pausado com segurança; retoma sozinho quando a plataforma volta.', 'Messaging platform down (simulation). Sending paused safely; it resumes on its own when the platform is back.')
             : t(P('Horário comercial: a fila do dia está em envio, com ', 'Business hours: the day queue is being sent, with ')) + fmt.num(db.aguardando) + t(P(' clientes aguardando.', ' customers waiting.'))),
           bd(P('Ver o próximo envio passo a passo', 'See the next send step by step'), proximoEnvio, { cls: 'primary', ic: 'play', k: 'd-passo', dis: db.queda || db.aguardando < 1 }),
           bd(db.queda ? P('Restabelecer a plataforma', 'Restore the platform') : P('Simular queda da plataforma', 'Simulate a platform outage'), alternarQueda, { ic: db.queda ? 'okc' : 'alerta', k: 'd-plat' }),

@@ -1,5 +1,6 @@
 // Estudo de efeito: cinco objetos 3D (um por sistema) flutuam, ganham a frente um por vez e se encaixam no hub.
-// Sem build. three.js 0.185.0 e GSAP 3.15.1 + ScrollTrigger, mesmas versões e mesmo jeito de carregar do protótipo.
+// Sem build. Única dependência: three.js 0.185.0. A rolagem é código próprio: palco preso por position: sticky,
+// progresso lido do retângulo do trilho e suavizado por quadro.
 // Ordem do arquivo: 1) roteiro e medidas  2) cena e ferramentas  3) os cinco objetos e o hub  4) poses  5) modos.
 
 // ───────────────────────── 1. ROTEIRO E MEDIDAS ─────────────────────────
@@ -10,15 +11,18 @@
 //   s      = escala; ry, rz = radianos
 const VOLTA = Math.PI * 2;
 const PARADAS = 7, TRECHOS = PARADAS - 1;
-const ALTURAS_DE_ROLAGEM = 6;
+const ALTURAS_DE_ROLAGEM = 6;                     // quantas alturas de janela a rolagem presa percorre
+const PESO = 7;                                   // suavização da rolagem, por segundo: maior = segue mais de perto
+const ENTRADA = 1.2;                              // segundos da abertura (texto e vida entram juntos)
+const PALAVRA = 'HUB';                            // palavra extrudada na plataforma (só letras que existem no nome_fonte.js)
 const LAYOUT = {
   desk: {
     //        x     y     z    s    ry    rz        (parada 0: espalhados, o texto fica embaixo à esquerda)
     solto: [[-.10, 1.30, -1.0, .80, .35, -.08],   // NF Autônoma
-            [.80, -1.25, .2, .80, .50, .06],      // GRIA
+            [.80, -1.25, .2, .80, .50, .06],      // Ledgra
             [.78, 1.05, -2.0, .85, -.40, .10],    // RH
             [.30, -.30, 1.0, .80, -.50, 0],       // BI de Vendas
-            [-.62, 1.45, -3.2, .90, .30, .12]],   // AUTO CRM
+            [-.62, 1.45, -3.2, .90, .30, .12]],   // Velto CRM
     heroi: { x: .42, y: .05, z: 1.5, s: 1.3 },    // o objeto da vez
     //        x     y     z                         (os outros quatro, recuados e esmaecidos pela névoa)
     fundo: [[-.25, 3.0, -8], [.80, 3.5, -9], [1.48, 2.9, -8], [1.42, -2.7, -7.5]],
@@ -48,7 +52,13 @@ const CHAO = .35;                                       // inclinação do chão
 
 const limita = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const suave = f => (f < .5 ? 2 * f * f : 1 - 2 * (1 - f) * (1 - f)); // acelera e freia
+const freia = f => 1 - (1 - f) * (1 - f);                            // só freia (quadrática de saída)
 const mistura = (a, b, f) => Object.fromEntries(Object.keys(a).map(k => [k, a[k] + (b[k] - a[k]) * f]));
+// Os cinco encaixes no tampo do hub: ângulo no arco e posição (x, z).
+const ENCAIXES = Array.from({ length: 5 }, (_, i) => {
+  const a = rad((i - 2) * ABERTURA_ENCAIXE);
+  return { a, x: Math.sin(a) * RAIO_ENCAIXE, z: -Math.cos(a) * RAIO_ENCAIXE };
+});
 
 // ───────────────────────── 2. CENA E FERRAMENTAS ─────────────────────────
 async function montarCena(canvas) {
@@ -205,7 +215,7 @@ async function montarCena(canvas) {
     return { grupo: g, base: H / 2, heroi: [.08, -.42] };
   }
 
-  // 2. GRIA: livro-razão de capa dura, lombada com nervuras, cadernos de páginas, divisórias, elástico e marcador.
+  // 2. Ledgra: livro-razão de capa dura, lombada com nervuras, cadernos de páginas, divisórias, elástico e marcador.
   function livro() {
     const g = new THREE.Group();
     const W = 1.12, H = 1.5, D = .3, C = .045, q = .012;
@@ -305,7 +315,7 @@ async function montarCena(canvas) {
     return { grupo: g, base: -topo + .1, heroi: [.2, -.5] };
   }
 
-  // 5. AUTO CRM: funil em quatro anéis que afunilam, com os contatos (esferas) chegando por cima.
+  // 5. Velto CRM: funil em quatro anéis que afunilam, com os contatos (esferas) chegando por cima.
   function funil() {
     const g = new THREE.Group();
     [[.78, .62, .26, .43, M.creme], [.56, .43, .24, .12, M.rosado], [.38, .27, .22, -.17, M.salvia], [.2, .165, .3, -.49, M.verde]]
@@ -327,26 +337,23 @@ async function montarCena(canvas) {
     const aro = malha(g, new THREE.RingGeometry(1.91, 1.94, 120).rotateX(-Math.PI / 2), M.salvia, 0, .002, 0);
     aro.castShadow = false;
     malha(g, disco(.2, .04, .015), M.salvia, 0, .02, -.1);     // miolo: de onde saem os raios
-    const encaixes = [];
-    for (let i = 0; i < 5; i++) {
-      const a = rad((i - 2) * ABERTURA_ENCAIXE), sx = Math.sin(a), sz = -Math.cos(a);
-      malha(g, disco(.44, ALTURA_ENCAIXE, .015), M.salvia, sx * RAIO_ENCAIXE, ALTURA_ENCAIXE / 2, sz * RAIO_ENCAIXE);
+    ENCAIXES.forEach(e => {
+      malha(g, disco(.44, ALTURA_ENCAIXE, .015), M.salvia, e.x, ALTURA_ENCAIXE / 2, e.z);
       // Raio do miolo (0, -.1) até a borda do encaixe.
-      const dx = sx * RAIO_ENCAIXE, dz = sz * RAIO_ENCAIXE + .1, d = Math.hypot(dx, dz), meio = (.2 + d - .44) / 2 / d;
+      const dx = e.x, dz = e.z + .1, d = Math.hypot(dx, dz), meio = (.2 + d - .44) / 2 / d;
       const raio = malha(g, new THREE.BoxGeometry(.03, .008, d - .64), M.creme, dx * meio, .004, -.1 + dz * meio);
       raio.rotation.y = Math.atan2(dx, dz);
-      encaixes.push({ a, x: sx * RAIO_ENCAIXE, z: sz * RAIO_ENCAIXE });
-    }
+    });
     // Letras: uma malha por letra, de pé na borda da frente; crescem do tampo quando o hub chega.
-    const ALT = .8, larg = avanco('HUB') * ALT, matLetra = [M.creme, M.linha];   // frente clara, lateral mais escura
+    const ALT = .8, larg = avanco(PALAVRA) * ALT, matLetra = [M.creme, M.linha];   // frente clara, lateral mais escura
     let x = -larg / 2;
-    const letras = [...'HUB'].map(ch => {
+    const letras = [...PALAVRA].map(ch => {
       const geo = new TextGeometry(ch, { font: fonte, size: UM * ALT, depth: .16, curveSegments: 8 });
       const m = malha(g, geo, matLetra, x, 0, 1.0);
       x += avanco(ch) * ALT;
       return m;
     });
-    return { grupo: g, encaixes, letras };
+    return { grupo: g, letras };
   }
 
   const objetos = [nota(), livro(), cracha(), grafico(), funil()];
@@ -364,36 +371,7 @@ async function montarCena(canvas) {
   objetos.forEach(o => { cena.add(o.grupo); o.sombra = novaSombra(); });
   hub.sombra = novaSombra();
 
-  // ───────────────────────── 4. POSES ─────────────────────────
-  let meiaLargura = MEIA_ALTURA, L = LAYOUT.desk, POSES = [], HUB_FORA, HUB_NO_LUGAR;
-
-  // Pose de um objeto pousado no encaixe, com a plataforma tombada "tomba" e girada "gira" (reação ao ponteiro).
-  function noHub(i, tomba, gira) {
-    const e = hub.encaixes[ENCAIXE[i]], S = L.hub.s;
-    const cg = Math.cos(gira), sg = Math.sin(gira), ct = Math.cos(tomba), st = Math.sin(tomba);
-    const lx = e.x * cg + e.z * sg, lz = -e.x * sg + e.z * cg, ly = ALTURA_ENCAIXE + objetos[i].base * ESCALA_NO_HUB;
-    return {
-      x: L.hub.x * meiaLargura + S * lx, y: L.hub.y + S * (ly * ct - lz * st), z: S * (ly * st + lz * ct),
-      s: S * ESCALA_NO_HUB, rx: tomba, ry: VOLTA + gira - e.a * .45, rz: 0, flut: 0, sombra: 0, hub: 1,
-    };
-  }
-  // Monta a tabela de poses (parada x objeto) para a largura atual.
-  function montarPoses() {
-    L = LAYOUT[meiaLargura < MEIA_ALTURA * .8 ? 'cel' : 'desk'];
-    const mw = meiaLargura;
-    POSES = Array.from({ length: PARADAS }, (_, k) => objetos.map((o, i) => {
-      const [x, y, z, s, ry, rz] = L.solto[i];
-      if (k === 0) return { x: x * mw, y, z, s, rx: .12, ry, rz, flut: 1, sombra: .55, hub: 0 };
-      if (k === PARADAS - 1) return noHub(i, L.hub.tomba, 0);
-      const vez = k - 1;                     // objeto que está na frente nesta parada
-      // Chega dando uma volta inteira; quem já teve a sua vez guarda essa volta (não desgira ao recuar).
-      if (i === vez) return { x: L.heroi.x * mw, y: L.heroi.y, z: L.heroi.z, s: L.heroi.s, rx: o.heroi[0], ry: o.heroi[1] + VOLTA, rz: 0, flut: .5, sombra: .7, hub: 0 };
-      const [fx, fy, fz] = L.fundo[i < vez ? i : i - 1];
-      return { x: fx * mw, y: fy, z: fz, s: L.sFundo, rx: .12, ry: ry + (i < vez ? VOLTA : 0), rz, flut: 1, sombra: 0, hub: 0 };
-    }));
-    HUB_NO_LUGAR = { x: L.hub.x * mw, y: L.hub.y, s: L.hub.s, tomba: L.hub.tomba, ry: 0, sombra: .6 };
-    HUB_FORA = { ...HUB_NO_LUGAR, y: -MEIA_ALTURA - 3.2 * L.hub.s, tomba: .15, ry: -1.3, sombra: 0 };
-  }
+  let T;   // tabela de poses da largura atual (ver a parte 4)
 
   return {
     canvas,
@@ -402,24 +380,18 @@ async function montarCena(canvas) {
       render.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      meiaLargura = MEIA_ALTURA * camera.aspect;
-      montarPoses();
+      T = montarPoses(MEIA_ALTURA * camera.aspect, objetos);
     },
     // Desenha a cena no ponto p da rolagem (0 a 1). t = segundos (flutuação; 0 e vida = 0 dão a pose parada).
     // ponteiro = { x, y } de -1 a 1; vida = 0 desliga flutuação e reação.
     desenhar(p, t = 0, ponteiro = { x: 0, y: 0 }, vida = 1) {
-      const pk = limita(p) * TRECHOS, k = Math.min(TRECHOS - 1, Math.floor(pk)), lin = pk - k;
-      const chegando = k === TRECHOS - 1;                         // último trecho: o hub sobe e todos pousam
-      const mx = ponteiro.x * vida, my = ponteiro.y * vida;
+      const L = T.L, mx = ponteiro.x * vida, my = ponteiro.y * vida;
       const gira = mx * .16, tomba = L.hub.tomba + my * .05;
       const balanco = Math.sin(t * .5) * .035 * L.hub.s * vida;   // o conjunto do hub sobe e desce junto
+      const agora = pose(p, T, gira, tomba), h = agora.hub;
 
       objetos.forEach((o, i) => {
-        // Cada objeto parte um pouco depois do anterior: o movimento ganha peso e os pousos não são simultâneos.
-        const f = suave(limita((lin - i * .045) / .82));
-        const a = POSES[k][i], b = chegando ? noHub(i, tomba, gira) : POSES[k + 1][i];
-        const q = mistura(a, b, f);
-        if (chegando) q.y += Math.sin(Math.PI * f) * 1.3 * b.s;   // vem por cima e desce no encaixe
+        const q = agora.objetos[i];
         const livre = (1 - q.hub) * vida, fl = q.flut * vida;
         const g = o.grupo;
         g.position.set(
@@ -437,12 +409,11 @@ async function montarCena(canvas) {
         o.sombra.material.opacity = q.sombra * .6;
       });
 
-      const h = chegando ? mistura(HUB_FORA, HUB_NO_LUGAR, suave(limita(lin / .85))) : HUB_FORA;
-      hub.grupo.visible = chegando && lin > 0;
+      hub.grupo.visible = h.visivel;
       hub.grupo.position.set(h.x, h.y + balanco, 0);
-      hub.grupo.rotation.set(h.tomba + (chegando ? my * .05 : 0), h.ry + gira, 0);
+      hub.grupo.rotation.set(h.tomba + (agora.chegando ? my * .05 : 0), h.ry + gira, 0);
       hub.grupo.scale.setScalar(h.s);
-      hub.letras.forEach((m, j) => { m.scale.y = Math.max(.001, suave(limita(lin * 2.4 - 1.2 - j * .1))); });
+      hub.letras.forEach((m, j) => { m.scale.y = agora.letras[j]; });
       hub.sombra.position.set(h.x, h.y - .75 * h.s, 0);
       hub.sombra.scale.setScalar(h.s * 5.6);
       hub.sombra.material.opacity = h.sombra * .6;
@@ -461,6 +432,68 @@ function texturaSombra(THREE) {
   return new THREE.CanvasTexture(c);
 }
 
+// ───────────────────────── 4. POSES E ROLAGEM (contas puras) ─────────────────────────
+// Nada aqui toca em three.js nem no DOM: entra número, sai número. Dá para testar em node.
+
+// Pose de um objeto pousado no encaixe, com a plataforma tombada "tomba" e girada "gira" (reação ao ponteiro).
+function noHub(T, i, tomba, gira) {
+  const e = ENCAIXES[ENCAIXE[i]], S = T.L.hub.s;
+  const cg = Math.cos(gira), sg = Math.sin(gira), ct = Math.cos(tomba), st = Math.sin(tomba);
+  const lx = e.x * cg + e.z * sg, lz = -e.x * sg + e.z * cg, ly = ALTURA_ENCAIXE + T.pecas[i].base * ESCALA_NO_HUB;
+  return {
+    x: T.L.hub.x * T.mw + S * lx, y: T.L.hub.y + S * (ly * ct - lz * st), z: S * (ly * st + lz * ct),
+    s: S * ESCALA_NO_HUB, rx: tomba, ry: VOLTA + gira - e.a * .45, rz: 0, flut: 0, sombra: 0, hub: 1,
+  };
+}
+
+// Monta a tabela de poses (parada x objeto) para a meia largura visível. pecas[i] = { base, heroi: [rx, ry] }.
+function montarPoses(meiaLargura, pecas) {
+  const L = LAYOUT[meiaLargura < MEIA_ALTURA * .8 ? 'cel' : 'desk'], mw = meiaLargura;
+  const T = { L, mw, pecas };
+  T.poses = Array.from({ length: PARADAS }, (_, k) => pecas.map((o, i) => {
+    const [x, y, z, s, ry, rz] = L.solto[i];
+    if (k === 0) return { x: x * mw, y, z, s, rx: .12, ry, rz, flut: 1, sombra: .55, hub: 0 };
+    if (k === PARADAS - 1) return noHub(T, i, L.hub.tomba, 0);
+    const vez = k - 1;                     // objeto que está na frente nesta parada
+    // Chega dando uma volta inteira; quem já teve a sua vez guarda essa volta (não desgira ao recuar).
+    if (i === vez) return { x: L.heroi.x * mw, y: L.heroi.y, z: L.heroi.z, s: L.heroi.s, rx: o.heroi[0], ry: o.heroi[1] + VOLTA, rz: 0, flut: .5, sombra: .7, hub: 0 };
+    const [fx, fy, fz] = L.fundo[i < vez ? i : i - 1];
+    return { x: fx * mw, y: fy, z: fz, s: L.sFundo, rx: .12, ry: ry + (i < vez ? VOLTA : 0), rz, flut: 1, sombra: 0, hub: 0 };
+  }));
+  T.hubNoLugar = { x: L.hub.x * mw, y: L.hub.y, s: L.hub.s, tomba: L.hub.tomba, ry: 0, sombra: .6 };
+  T.hubFora = { ...T.hubNoLugar, y: -MEIA_ALTURA - 3.2 * L.hub.s, tomba: .15, ry: -1.3, sombra: 0 };
+  return T;
+}
+
+// A linha do tempo inteira numa função: progresso da rolagem (0 a 1) -> valores de cada objeto, do hub e das letras.
+// O progresso é cortado em TRECHOS; dentro do trecho, cada objeto vai da pose da parada k à da parada k + 1.
+function pose(progresso, T, gira = 0, tomba = T.L.hub.tomba) {
+  const pk = limita(progresso) * TRECHOS, k = Math.min(TRECHOS - 1, Math.floor(pk)), lin = pk - k;
+  const chegando = k === TRECHOS - 1;                         // último trecho: o hub sobe e todos pousam
+  const objetos = T.pecas.map((_, i) => {
+    // Cada objeto parte um pouco depois do anterior: o movimento ganha peso e os pousos não são simultâneos.
+    const f = suave(limita((lin - i * .045) / .82));
+    const a = T.poses[k][i], b = chegando ? noHub(T, i, tomba, gira) : T.poses[k + 1][i];
+    const q = mistura(a, b, f);
+    if (chegando) q.y += Math.sin(Math.PI * f) * 1.3 * b.s;   // vem por cima e desce no encaixe
+    return q;
+  });
+  const hub = chegando ? mistura(T.hubFora, T.hubNoLugar, suave(limita(lin / .85))) : { ...T.hubFora };
+  hub.visivel = chegando && lin > 0;
+  const letras = [...PALAVRA].map((_, j) => Math.max(.001, suave(limita(lin * 2.4 - 1.2 - j * .1))));   // crescem do tampo
+  return { objetos, hub, letras, chegando };
+}
+
+// Progresso da rolagem a partir do retângulo do trilho (getBoundingClientRect) em relação à janela:
+// 0 quando o topo do trilho encosta no topo da janela, 1 quando o palco preso (alturaPresa) chega ao fim do trilho.
+function progressoDaRolagem(ret, alturaPresa) {
+  const curso = ret.height - alturaPresa;
+  return curso > 0 ? limita(-ret.top / curso) : 0;
+}
+const naTela = (ret, alturaJanela) => ret.bottom > 0 && ret.top < alturaJanela;
+
+export { pose, montarPoses, progressoDaRolagem, naTela };   // só para teste; a página não importa nada daqui
+
 // ───────────────────────── 5. MODOS ─────────────────────────
 // Só para teste: "?sem3d" força o caminho sem WebGL e "?reduzido" força o de movimento reduzido.
 const html = document.documentElement;
@@ -478,7 +511,7 @@ if (cena && movimentoReduzido) fotosParadas(cena);
 else if (cena) rolagemGuiada(cena);
 window.__pronto = true;   // aviso para o roteiro de fotos
 
-// Movimento reduzido: sem laço e sem scrub. Cada bloco vira uma tela com a foto da cena na pose daquela parada.
+// Movimento reduzido: sem laço e sem rolagem guiada. Cada bloco vira uma tela com a foto da cena na pose daquela parada.
 function fotosParadas(cena) {
   html.classList.add('foto-3d');
   const imagens = blocos.map(b => {
@@ -498,9 +531,9 @@ function fotosParadas(cena) {
 
 function rolagemGuiada(cena) {
   html.classList.add('tem-3d');
-  const { gsap, ScrollTrigger } = window;
-  gsap.registerPlugin(ScrollTrigger);
-  ScrollTrigger.config({ ignoreMobileResize: true });
+  // O palco fica preso por CSS (position: sticky) dentro do trilho, que tem 1 + ALTURAS_DE_ROLAGEM janelas de altura.
+  const trilho = document.getElementById('trilho');
+  trilho.style.setProperty('--alturas', ALTURAS_DE_ROLAGEM);
 
   const estado = { p: 0, entrada: 0 };
   const alvo = { x: 0, y: 0 }, ponteiro = { x: 0, y: 0 };
@@ -517,11 +550,18 @@ function rolagemGuiada(cena) {
     barra.style.transform = `scaleX(${estado.p.toFixed(4)})`;
   }
 
-  // Laço de quadros: a flutuação ociosa nunca para, então a cena é redesenhada sempre (o navegador pausa em aba oculta).
-  // ponytail: laço contínuo; se o palco virar um trecho de uma página maior, pausar com IntersectionObserver.
-  let antes = performance.now();
+  // Laço de quadros: com o trilho na tela a cena é redesenhada sempre (a flutuação ociosa não para).
+  // Fora da tela o laço se encerra; o ouvinte de rolagem o acorda de novo.
+  let rodando = false, antes = 0, inicio = 0;
   function quadro(agora) {
-    const dt = Math.min(.05, (agora - antes) / 1000); antes = agora;
+    const ret = trilho.getBoundingClientRect();
+    if (!naTela(ret, innerHeight)) { rodando = false; return; }
+    const dt = Math.min(.05, Math.max(0, agora - antes) / 1000); antes = agora;
+    // A rolagem dá o alvo; o valor desenhado vai atrás dele um pouco por quadro (peso), sem depender da taxa de quadros.
+    const alvoP = progressoDaRolagem(ret, palco.offsetHeight);
+    if (!inicio) { inicio = agora; estado.p = alvoP; }           // primeiro quadro: já nasce no ponto da rolagem
+    estado.p += (alvoP - estado.p) * (1 - Math.exp(-dt * PESO));
+    estado.entrada = freia(limita((agora - inicio) / 1000 / ENTRADA));   // abertura: texto e vida entram juntos
     const k = Math.min(1, dt * 3.5);                 // o ponteiro é seguido com atraso: reação leve, sem tremor
     ponteiro.x += (alvo.x - ponteiro.x) * k;
     ponteiro.y += (alvo.y - ponteiro.y) * k;
@@ -535,17 +575,13 @@ function rolagemGuiada(cena) {
     alvo.y = e.clientY / innerHeight * 2 - 1;
   });
 
+  const acordar = () => {
+    if (rodando) return;
+    rodando = true; antes = performance.now();
+    requestAnimationFrame(quadro);
+  };
   cena.tamanho();
-  addEventListener('resize', () => cena.tamanho());
-  requestAnimationFrame(quadro);
-  gsap.to(estado, { entrada: 1, duration: 1.2, ease: 'power2.out' });   // abertura: texto e vida entram juntos
-
-  // Rolagem: o palco fica preso, a rolagem percorre as paradas com atraso (peso) e encaixa na mais próxima ao soltar.
-  gsap.to(estado, {
-    p: 1, ease: 'none',
-    scrollTrigger: {
-      trigger: palco, start: 'top top', end: () => '+=' + innerHeight * ALTURAS_DE_ROLAGEM, pin: true, scrub: 1, invalidateOnRefresh: true,
-      snap: { snapTo: 1 / TRECHOS, inertia: false, duration: { min: .35, max: .9 }, delay: .15, ease: 'power2.inOut' },
-    },
-  });
+  addEventListener('scroll', acordar, { passive: true });
+  addEventListener('resize', () => { cena.tamanho(); acordar(); });
+  acordar();
 }

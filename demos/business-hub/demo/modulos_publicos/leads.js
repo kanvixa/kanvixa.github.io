@@ -37,42 +37,42 @@
     icone: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l7-7M16 5h3v3"/>',
     nome: P('Leads e campanhas', 'Leads and campaigns'),
     resumo: P(
-      'Responde ao lead do marketing em minutos pelo WhatsApp, avança a oportunidade no ERP, manda o lead de exportação para o setor certo e dispara campanhas por lista em WhatsApp e e-mail.',
-      'Answers the marketing lead within minutes on WhatsApp, moves the opportunity forward in the ERP, routes export leads to the right team and runs list campaigns on WhatsApp and email.'
+      'Responde ao lead do marketing em minutos por mensagem, avança a oportunidade no ERP, manda o lead de exportação para o setor certo e dispara campanhas por lista por mensagem e e-mail.',
+      'Answers the marketing lead within minutes by chat message, moves the opportunity forward in the ERP, routes export leads to the right team and runs list campaigns by chat message and email.'
     ),
     manual: {
       pt: {
-        destaque: 'Leads e campanhas responde ao lead do marketing enquanto o interesse está quente: quem baixa um catálogo no site recebe pelo WhatsApp a mensagem da divisão certa, a oportunidade avança no ERP e cada envio fica registrado. Na mesma tela, a equipe dispara campanhas para listas de clientes por WhatsApp e por e-mail.',
+        destaque: 'Leads e campanhas responde ao lead do marketing enquanto o interesse está quente: quem baixa um catálogo no site recebe no celular a mensagem da divisão certa, a oportunidade avança no ERP e cada envio fica registrado. Na mesma tela, a equipe dispara campanhas para listas de clientes por mensagem e por e-mail.',
         oque: 'O que é. Uma tela do hub com seis abas: Dashboard, Leads, Log de Disparos, Disparos, Exportação e Configurações. Mostra os envios do período, os leads do dia, os que aguardam e os erros, e guarda o histórico de cada contato.\n\nO desafio. Responder ao lead enquanto o interesse está quente, levar cada um ao setor certo e registrar cada envio de campanha.\n\nNesta demonstração. A tela principal funciona com dados fictícios; as outras abas ficam fora da demonstração pública.',
         finalidade: 'Para que serve. Responder ao lead em minutos, sem depender de alguém copiar contato de um sistema para outro e sem interromper o vendedor que já conversa com o cliente. Levar o lead de exportação direto ao setor certo. Disparar campanhas com registro de cada envio.',
         alcance: [
           'Cada lead novo recebe o modelo da sua divisão, sem interromper atendimento em andamento',
           'Lead de exportação encaminhado ao CRM de exportação, sem duplicar a oportunidade',
           'Oportunidade atualizada no ERP depois de cada contato',
-          'Campanhas por lista em WhatsApp e e-mail, com fila em segundo plano',
+          'Campanhas por lista por mensagem e e-mail, com fila em segundo plano',
           'Painel e histórico de envios, com exportação em planilha',
         ],
-        tecnologias: ['Next.js / React', 'TypeScript', 'C# / .NET', 'SQL Server', 'API REST', 'Plataforma de WhatsApp', 'E-mail'],
+        tecnologias: ['Next.js / React', 'TypeScript', 'C# / .NET', 'SQL Server', 'API REST', 'Plataforma de mensagens', 'E-mail'],
       },
       en: {
-        destaque: 'Leads and campaigns answers the marketing lead while interest is still warm: whoever downloads a catalogue on the website gets the right division message on WhatsApp, the opportunity moves forward in the ERP and every send is logged. On the same screen, the team runs campaigns for customer lists on WhatsApp and email.',
+        destaque: 'Leads and campaigns answers the marketing lead while interest is still warm: whoever downloads a catalogue on the website gets the right division message by chat message, the opportunity moves forward in the ERP and every send is logged. On the same screen, the team runs campaigns for customer lists by chat message and email.',
         oque: 'What it is. A hub screen with six tabs: Dashboard, Leads, Send Log, Sends, Export and Settings. It shows the sends in the period, today\'s leads, the ones waiting and the errors, and keeps the history of every contact.\n\nThe challenge. Answering the lead while interest is fresh, routing each one to the right team and logging every campaign send.\n\nIn this demo. The main screen runs on fictitious data; the other tabs are not part of the public demo.',
         finalidade: 'What it is for. Answering the lead within minutes, without anyone copying contacts from one system to another and without interrupting a sales rep who is already talking to the customer. Sending the export lead straight to the right team. Running campaigns with a record of every send.',
         alcance: [
           'Every new lead gets the template of its division, without interrupting ongoing service',
           'Export leads routed to the export CRM, with no duplicate opportunity',
           'Opportunity updated in the ERP after every contact',
-          'List campaigns on WhatsApp and email, with a background queue',
+          'List campaigns by chat message and email, with a background queue',
           'Dashboard and send history, with spreadsheet export',
         ],
-        tecnologias: ['Next.js / React', 'TypeScript', 'C# / .NET', 'SQL Server', 'REST API', 'WhatsApp platform', 'Email'],
+        tecnologias: ['Next.js / React', 'TypeScript', 'C# / .NET', 'SQL Server', 'REST API', 'Messaging platform', 'Email'],
       },
     },
     /* mini tour: só ganchos do módulo (data-f, .lds-*), nada que dependa do idioma */
     tour: [
       { alvo: '.lds-real [data-f="aba-dashboard"]', acao: 'clicar', titulo: P('O painel dos leads', 'The leads dashboard'),
-        texto: P('Quem baixa um catálogo no site recebe a mensagem certa pelo WhatsApp em minutos. Este painel mostra como isso anda.',
-          'Whoever downloads a catalogue on the website gets the right message on WhatsApp within minutes. This dashboard shows how it is going.') },
+        texto: P('Quem baixa um catálogo no site recebe a mensagem certa no celular em minutos. Este painel mostra como isso anda.',
+          'Whoever downloads a catalogue on the website gets the right message by chat message within minutes. This dashboard shows how it is going.') },
       { alvo: '.lds-real .lds-kpis', titulo: P('Os números do dia', 'The numbers of the day'),
         texto: P('Disparados no período, leads de hoje, os que aguardam o próximo ciclo e os erros, cada um no seu destaque.',
           'Sent in the period, today\'s leads, the ones waiting for the next cycle and the errors, each one easy to spot.') },

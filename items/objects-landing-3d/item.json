@@ -4,7 +4,7 @@
   "kind": "3d-element",
   "category": "3D scenes / scroll storytelling",
   "description": "Five 3D objects float on screen, step forward one at a time as the visitor scrolls, then land together on a platform with an extruded word. Every object is modeled in code, so there are no model files to host and every color and position is editable.",
-  "tags": ["three.js", "gsap", "scrolltrigger", "3d", "scroll", "pinned-section", "hero", "storytelling", "procedural-geometry", "no-build"],
+  "tags": ["three.js", "3d", "scroll", "pinned-section", "hero", "storytelling", "procedural-geometry", "no-build", "position-sticky", "no-animation-library"],
   "tier": {
     "value": "L",
     "reason": "A full code-modeled 3D scene (five objects, platform, extruded lettering, real shadows) in one pinned section; larger than an animation, smaller than a full page."
@@ -16,13 +16,12 @@
   },
   "files": [
     { "path": "src/{{brand}}/objects-landing-3d/objects-landing.js", "from": "objetos.js", "role": "scene, poses, scroll driver, fallbacks" },
-    { "path": "src/{{brand}}/objects-landing-3d/objects-landing.css", "from": "objetos.css", "role": "layout for the three modes (plain, pinned 3D, still frames)" },
+    { "path": "src/{{brand}}/objects-landing-3d/objects-landing.css", "from": "objetos.css", "role": "layout for the three modes (plain, sticky 3D stage, still frames)" },
     { "path": "src/{{brand}}/objects-landing-3d/anton-glyphs.js", "from": "nome_fonte.js", "role": "glyph outlines for the extruded word (three.js FontLoader format)" },
-    { "path": "src/{{brand}}/objects-landing-3d/ObjectsLanding3D.<ext>", "from": "index.html", "role": "markup: canvas, seven text blocks, progress bar; extension follows the detected stack (html, jsx, tsx, vue, svelte)" }
+    { "path": "src/{{brand}}/objects-landing-3d/ObjectsLanding3D.<ext>", "from": "index.html", "role": "markup: tall wrapper (div.trilho), stage (main.palco), canvas, seven text blocks, progress bar; extension follows the detected stack (html, jsx, tsx, vue, svelte)" }
   ],
   "dependencies": [
     { "package": "three", "version": "0.185.0", "license": "MIT", "note": "Uses core plus three/addons/loaders/FontLoader.js and three/addons/geometries/TextGeometry.js." },
-    { "package": "gsap", "version": "3.15.1", "license": "GSAP Standard License (no charge, not MIT)", "note": "Core plus the ScrollTrigger plugin shipped in the same package. Confirm the license terms at gsap.com before publishing." },
     { "package": "@types/three", "version": "match three 0.185.x", "license": "MIT", "note": "Only for TypeScript projects. Not referenced by the source; version not pinned there." }
   ],
   "media": [
@@ -38,26 +37,28 @@
     { "name": "Fog", "where": "objetos.js, cena.fog", "type": "hex color, near, far", "default": "0xc4c6a4, 11.5, 23", "note": "Should match the middle of the CSS gradient; it is what fades the objects in the background." },
     { "name": "LAYOUT.desk / LAYOUT.cel", "where": "objetos.js", "type": "object", "default": "per layout: solto[5] = [x, y, z, s, ry, rz]; heroi {x, y, z, s}; fundo[4] = [x, y, z]; sFundo; hub {x, y, s, tomba}", "note": "x is a fraction of the visible half width; y and z are scene units (visible height is 5.36). 'cel' is used when the canvas aspect ratio is below 0.8." },
     { "name": "PARADAS", "where": "objetos.js", "type": "number", "default": "7", "note": "Stops = 1 scattered + one per object + 1 on the platform. Tied to the object count; not a free value." },
-    { "name": "ALTURAS_DE_ROLAGEM", "where": "objetos.js", "type": "number", "default": "6", "note": "Pinned scroll length in viewport heights." },
-    { "name": "objetos (object list)", "where": "objetos.js, const objetos = [nota(), livro(), cracha(), grafico(), funil()]", "type": "array of builder functions", "default": "5: invoice sheet, ledger book, ID badge, bar chart, funnel", "note": "Each builder returns { grupo, base, heroi: [rx, ry], anima? }. Changing the count also requires editing LAYOUT.solto, LAYOUT.fundo, ENCAIXE, PARADAS, the slot loop in plataforma() (hard-coded 5) and the text blocks." },
+    { "name": "ALTURAS_DE_ROLAGEM", "where": "objetos.js", "type": "number", "default": "6", "note": "Pinned scroll length in viewport heights. The script writes it to the CSS variable --alturas on div.trilho, whose height is (1 + --alturas) viewport heights." },
+    { "name": "objetos (object list)", "where": "objetos.js, const objetos = [nota(), livro(), cracha(), grafico(), funil()]", "type": "array of builder functions", "default": "5: invoice sheet, ledger book, ID badge, bar chart, funnel", "note": "Each builder returns { grupo, base, heroi: [rx, ry], anima? }. Changing the count also requires editing LAYOUT.solto, LAYOUT.fundo, ENCAIXE, PARADAS, the ENCAIXES slot table (hard-coded 5) and the text blocks." },
     { "name": "ENCAIXE", "where": "objetos.js", "type": "number[5]", "default": "[0, 1, 3, 2, 4]", "note": "Which platform slot each object lands on (0 left to 4 right)." },
     { "name": "RAIO_ENCAIXE / ESCALA_NO_HUB / ALTURA_ENCAIXE / ABERTURA_ENCAIXE", "where": "objetos.js", "type": "number", "default": "1.42 / 0.62 / 0.04 / 40 (degrees)", "note": "Slot arc radius, object scale on the platform, slot height, angle between slots." },
-    { "name": "Platform word", "where": "objetos.js, plataforma(): the string 'HUB' appears twice", "type": "string", "default": "HUB", "note": "Limited to the glyphs in nome_fonte.js. Letter height .8, depth .16." },
+    { "name": "Platform word", "where": "objetos.js, const PALAVRA", "type": "string", "default": "HUB", "note": "Limited to the glyphs in nome_fonte.js. Letter height .8, depth .16." },
     { "name": "DIST / CAMPO", "where": "objetos.js", "type": "number", "default": "10 / 30", "note": "Camera distance and field of view. LAYOUT numbers assume these." },
-    { "name": "Scroll feel", "where": "objetos.js, rolagemGuiada", "type": "ScrollTrigger options", "default": "scrub 1; snap to 1/6, duration .35 to .9 s, delay .15 s, power2.inOut" },
+    { "name": "PESO", "where": "objetos.js", "type": "number (per second)", "default": "7", "note": "Scroll smoothing: each frame the drawn progress moves toward the scroll position by 1 - exp(-dt * PESO). Higher follows the scroll more closely. There is no snap to the stops." },
+    { "name": "ENTRADA", "where": "objetos.js", "type": "number (seconds)", "default": "1.2", "note": "Opening fade of the text and of the idle motion, quadratic ease-out." },
     { "name": "Pointer reaction", "where": "objetos.js, desenhar()", "type": "number factors", "default": "platform turn mx * .16, platform tilt my * .05, object yaw mx * .22", "note": "Mouse only; touch and pen are ignored." }
   ],
   "a11y": {
-    "reducedMotion": "With prefers-reduced-motion: reduce and WebGL2 available, there is no animation loop and no scroll scrub. Each of the seven blocks becomes a full-height static screen with a PNG snapshot of the scene in that stop's pose (rendered once, re-rendered 200 ms after a resize). Snapshot images have empty alt text.",
+    "reducedMotion": "With prefers-reduced-motion: reduce and WebGL2 available, there is no animation loop and no scroll-driven motion. Each of the seven blocks becomes a full-height static screen with a PNG snapshot of the scene in that stop's pose (rendered once, re-rendered 200 ms after a resize). Snapshot images have empty alt text.",
     "noWebGL": "The script tests for a WebGL2 context. Without it, or if building the scene throws, the canvas stays hidden and the page is seven stacked text blocks on the gradient. The same is true with JavaScript off.",
     "other": [
       "The canvas and the progress bar are aria-hidden; all content is real HTML text (one h1, six h2).",
       "Test switches in the URL: ?sem3d forces the no-WebGL path, ?reduzido forces the reduced-motion path."
     ],
     "gaps": [
-      "No fallback if GSAP fails to load from the CDN: the pinned mode hides the text blocks and then throws. Not an issue when GSAP is bundled from npm.",
-      "The render loop never pauses while the page is open (the browser only pauses it in a hidden tab). The source marks this as a known ceiling; pause it with IntersectionObserver when the section is part of a longer page.",
-      "The source has no teardown (listeners, ScrollTrigger, renderer). A single-page-app install must add one."
+      "The stage is held by position: sticky. It does not stick if an ancestor of div.trilho has overflow hidden, auto or scroll; the host page must not set one.",
+      "The scroll does not snap to the stops. A visitor can stop between two stops, where both text blocks are faded out and the objects are in transit.",
+      "The render loop runs on every frame while the section is on screen (the idle float never stops). It ends when the section leaves the viewport and restarts on scroll or resize.",
+      "The source has no teardown (scroll, resize and pointermove listeners, animation frame, renderer). A single-page-app install must add one."
     ]
   }
 }

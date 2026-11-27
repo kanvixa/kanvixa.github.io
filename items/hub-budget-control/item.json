@@ -29,7 +29,7 @@
     ],
     "demo": "demos/hub-budget-control/index.html",
     "route": "#/controle_verba",
-    "note": "One self-registering module of the Relay Hub shell. Sample data only, no network requests, no third-party library. Screen texts ship in English and Portuguese."
+    "note": "One self-registering module of the Nortiq Hub shell. Sample data only, no network requests, no third-party library. Screen texts ship in English and Portuguese."
   },
   "files": [
     {

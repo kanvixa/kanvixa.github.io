@@ -180,13 +180,13 @@
     grupo: P('Operação', 'Operations'),
     icone: 'tv',
     nome: P('Carrossel TV', 'TV Carousel'),
-    resumo: P('Comunicação interna nas TVs da empresa: biblioteca de mídias, uma grade por setor, a TV que se atualiza e se defende sozinha, player para PC e aplicativo Android, e aviso quando uma tela fica sem sinal.',
-      'Internal communication on the company TVs: a media library, one grid per department, a TV that updates and defends itself, a PC player and an Android app, and a notice when a screen loses signal.'),
+    resumo: P('Comunicação interna nas TVs da empresa: biblioteca de mídias, uma grade por setor, a TV que se atualiza e se defende sozinha, player para PC e aplicativo para TV Box, e aviso quando uma tela fica sem sinal.',
+      'Internal communication on the company TVs: a media library, one grid per department, a TV that updates and defends itself, a PC player and a TV box app, and a notice when a screen loses signal.'),
     manual: {
       pt: {
         destaque: 'A comunicação interna das TVs da empresa administrada de dentro do portal: cada TV toca sozinha a grade do seu setor, aplica as mudanças sem ninguém ir até ela e avisa quando sai do ar.',
-        oque: 'O que é. O Carrossel TV alimenta as televisões espalhadas pela empresa (recepção, fábrica, refeitório, áreas administrativas) com imagens e vídeos de comunicação interna. É um módulo do Relay Hub, a camada inteligente sobre o ERP, e usa o login e as permissões do portal.\n\n'
-          + 'Quem cuida do conteúdo monta no portal a grade de cada TV com imagens e vídeos, períodos, mídias temporárias, rádio online e horário de desligamento. A TV abre um endereço, se atualiza sozinha sem cortar o que está na tela e o responsável é avisado quando uma tela fica sem sinal e quando volta. Funciona em PC, TV Box Android ou smart TV; um aplicativo próprio mantém a TV Box no ar sem intervenção.\n\n'
+        oque: 'O que é. O Carrossel TV alimenta as televisões espalhadas pela empresa (recepção, fábrica, refeitório, áreas administrativas) com imagens e vídeos de comunicação interna. É um módulo do Nortiq Hub, a camada inteligente sobre o ERP, e usa o login e as permissões do portal.\n\n'
+          + 'Quem cuida do conteúdo monta no portal a grade de cada TV com imagens e vídeos, períodos, mídias temporárias, rádio online e horário de desligamento. A TV abre um endereço, se atualiza sozinha sem cortar o que está na tela e o responsável é avisado quando uma tela fica sem sinal e quando volta. Funciona em PC, TV Box ou smart TV; um aplicativo próprio mantém a TV Box no ar sem intervenção.\n\n'
           + 'Nesta demonstração, a tela Carrosséis está aberta com dados fictícios e uma TV simulada; as outras telas ficam fora da demonstração.',
         finalidade: 'O que resolve. Cada setor cuida do próprio conteúdo no portal, a TV se atualiza e se recupera sozinha, e o responsável é avisado quando uma tela fica sem sinal e quando volta.',
         alcance: [
@@ -199,8 +199,8 @@
       },
       en: {
         destaque: 'Internal communication on the company TVs, run from inside the portal: each TV plays its department grid by itself, applies changes with nobody walking up to it, and reports when it goes off the air.',
-        oque: 'What it is. TV Carousel feeds the televisions spread across the company (front desk, shop floor, cafeteria, offices) with internal communication images and videos. It is a module of the Relay Hub, the intelligent layer on top of the ERP, and it uses the portal login and permissions.\n\n'
-          + 'Whoever looks after the content builds each TV grid in the portal with images and videos, periods, temporary media, online radio and switch-off hours. The TV opens an address, updates itself without cutting what is on screen, and the person in charge is notified when a screen loses signal and when it is back. It runs on a PC, an Android TV box or a smart TV; an app of its own keeps the TV box on air with no intervention.\n\n'
+        oque: 'What it is. TV Carousel feeds the televisions spread across the company (front desk, shop floor, cafeteria, offices) with internal communication images and videos. It is a module of the Nortiq Hub, the intelligent layer on top of the ERP, and it uses the portal login and permissions.\n\n'
+          + 'Whoever looks after the content builds each TV grid in the portal with images and videos, periods, temporary media, online radio and switch-off hours. The TV opens an address, updates itself without cutting what is on screen, and the person in charge is notified when a screen loses signal and when it is back. It runs on a PC, a TV box or a smart TV; an app of its own keeps the TV box on air with no intervention.\n\n'
           + 'In this demo, the Carousels screen is open with fictitious data and a simulated TV; the other screens are not part of the demo.',
         finalidade: 'What it solves. Each department runs its own content in the portal, the TV updates and recovers on its own, and the owner is notified when a screen loses signal and when it returns.',
         alcance: [
@@ -366,7 +366,7 @@
         const rotNoite = () => t(tv.noite ? P('Encerrar o desligamento agendado', 'End the scheduled switch-off') : P('Simular o desligamento agendado', 'Simulate the scheduled switch-off'));
         ui.modal({ titulo: PP(l => (l === 'pt' ? 'Página da TV: ' : 'TV page: ') + L(c.nome, l)), largura: 'g', classe: 'ctv-root', aoFechar: () => clearInterval(relogio),
           corpo: [h('div', { class: 'ctv-bezel' }, tela, h('i')), h('div', { class: 'ctv-pe' }), linha,
-            h('p', { class: 'ctv-help' }, P('Em produção esta página abre sozinha, em tela cheia, em cada aparelho: PC, TV Box Android ou smart TV. A TV busca a grade nova sozinha e troca sem cortar o slide em exibição.', 'In production this page opens by itself, full screen, on each device: PC, Android TV box or smart TV. The TV fetches the new grid by itself and switches without cutting the slide on screen.'))],
+            h('p', { class: 'ctv-help' }, P('Em produção esta página abre sozinha, em tela cheia, em cada aparelho: PC, TV Box ou smart TV. A TV busca a grade nova sozinha e troca sem cortar o slide em exibição.', 'In production this page opens by itself, full screen, on each device: PC, TV box or smart TV. The TV fetches the new grid by itself and switches without cutting the slide on screen.'))],
           acoes: () => [bNoite = btn('secundario', 'moon', rotNoite(), () => { tv.noite = !tv.noite; trocarTexto(bNoite, rotNoite()); desenhar(); }, { f: 'noite' })] });
       }
 

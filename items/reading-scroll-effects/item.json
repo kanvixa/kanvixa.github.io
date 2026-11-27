@@ -3,10 +3,11 @@
   "title": "Reading Scroll Effects",
   "kind": "animation",
   "category": "Scroll animations / long-form page",
-  "description": "A long reading page with a set of scroll effects: masked headline reveals, feature bands where a mini screen assembles in 3D layers behind a giant number, a pinned horizontal strip, a timeline that draws itself, a progress bar with a section counter and a footer name that reacts to the pointer. The page is complete and readable without the script; GSAP only adds the motion.",
+  "description": "A long reading page with a set of scroll effects: masked headline reveals, feature bands where a mini screen assembles in 3D layers behind a giant number, a pinned horizontal strip, a timeline that draws itself, a progress bar with a section counter and a footer name that reacts to the pointer. The page is complete and readable without the script; the script only adds the motion, with browser APIs and no animation library.",
   "tags": [
-    "gsap",
-    "scrolltrigger",
+    "no-dependencies",
+    "intersection-observer",
+    "position-sticky",
     "scroll",
     "reveal",
     "parallax",
@@ -18,7 +19,7 @@
   ],
   "tier": {
     "value": "M",
-    "reason": "Several coordinated scroll effects with three layout modes and a static fallback, but no WebGL and no assets: everything is HTML, CSS and GSAP."
+    "reason": "Several coordinated scroll effects with three layout modes and a static fallback, but no WebGL and no assets: everything is HTML, CSS and one dependency-free script."
   },
   "free": false,
   "source": {
@@ -28,7 +29,7 @@
       "leitura.js",
       "leitura.css"
     ],
-    "note": "No images: the mini screens are HTML. The page content is placeholder portfolio copy written in the first person, with placeholder contact links. The script exits at once when GSAP or ScrollTrigger is missing."
+    "note": "No images: the mini screens are HTML. The page content is placeholder portfolio copy written in the first person, with placeholder contact links. The script exits at once when IntersectionObserver or Element.animate is missing."
   },
   "files": [
     {
@@ -47,14 +48,7 @@
       "role": "page markup from the progress bar to the footer; extension follows the detected stack"
     }
   ],
-  "dependencies": [
-    {
-      "package": "gsap",
-      "version": "3.15.1",
-      "license": "GSAP Standard License, no charge, not MIT",
-      "note": "core plus the ScrollTrigger plugin shipped in the same package; confirm the license terms at gsap.com before publishing"
-    }
-  ],
+  "dependencies": [],
   "media": [
     {
       "file": "Mona Sans (variable, wdth 75..125, wght 200..900)",
@@ -86,7 +80,7 @@
     },
     {
       "name": "Breakpoints",
-      "where": "leitura.js gsap.matchMedia() and leitura.css @media",
+      "where": "leitura.js `consultas` (native matchMedia) and leitura.css @media",
       "type": "media queries",
       "default": "min-width: 1180px, min-height: 620px, prefers-reduced-motion: no-preference, (hover: hover) and (pointer: fine)",
       "note": "Coupled: script and stylesheet use the same 1180 px."
@@ -98,8 +92,8 @@
       "default": "1 at 1180 px and wider, 0.45 below"
     },
     {
-      "name": "Scrub values",
-      "where": "leitura.js, scrollTrigger options",
+      "name": "Catch-up times",
+      "where": "leitura.js, second argument of segue()",
       "type": "seconds",
       "default": "bands 0.5 (0.4 narrow), giant letters 0.6 (0.5 narrow), pinned strip 0.4, timeline 0.4"
     },
@@ -141,18 +135,19 @@
   "a11y": {
     "reducedMotion": "With prefers-reduced-motion: reduce the script removes the anima and trilho-preso classes and creates no animation: nothing is hidden and nothing follows the scroll. The progress bar and the section counter still update, without transition, and smooth scrolling is off.",
     "other": [
-      "The HTML is visible by default and the script hides only what it is about to animate, so the page is complete without JavaScript or when GSAP fails to load.",
+      "The HTML is visible by default and the script hides only what it is about to animate, so the page is complete without JavaScript or when the script fails to load.",
       "Scrolling is native; no scroll-smoothing library is used.",
+      "Mechanism: scroll-linked parts read getBoundingClientRect() after a passive scroll listener, inside requestAnimationFrame, and ease toward the scroll position each frame; pinning is position: sticky; one-shot entrances are Web Animations started by IntersectionObserver.",
       "The progress bar and the counter are aria-hidden and appear only when the script runs.",
       "The footer name keeps its full text as aria-label when it is split into letters, and the letters are aria-hidden.",
       "Mini screens are exposed as images with a text description; decorative numbers and discs are aria-hidden.",
-      "Animations are rebuilt by gsap.matchMedia() when the window size or the motion preference changes."
+      "Animations are torn down and rebuilt (desfaz() and monta(), on native matchMedia change events) when the window size or the motion preference changes."
     ],
     "gaps": [
-      "The source has no full teardown: the ticker callback, the load and toggle listeners and the classes on html remain.",
+      "The source has no full teardown: the scroll, resize, load, toggle and media-query listeners and the classes on html remain.",
       "The pinned horizontal strip changes the meaning of vertical scrolling for one section; it is used only at 1180 px wide and 620 px tall or more.",
       "The page copy is placeholder portfolio text in the first person and must be replaced.",
-      "Not run in a browser by the author of this package: everything here was read from the source code and from demos/README.md."
+      "Not run in a browser by the author of this package, and the dependency-free rewrite of the script was checked only with node --check and a Node test of its pure functions: confirm the effects in a browser before publishing."
     ]
   }
 }

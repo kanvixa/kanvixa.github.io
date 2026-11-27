@@ -249,7 +249,7 @@
       ],
       exportacoes: [
         { dt: agora - 2 * DIA, quem: 'Eduarda Lins', dash: dash[0].nome, visual: dash[0].visuais[4].titulo, formato: 'CSV', filtros: [{ campo: 'uf', valores: ['SP'], modo: 'incluir' }] },
-        { dt: agora - 5 * DIA, quem: 'Carla Menezes', dash: dash[2].nome, visual: dash[2].visuais[0].titulo, formato: 'Excel', filtros: [] },
+        { dt: agora - 5 * DIA, quem: 'Carla Menezes', dash: dash[2].nome, visual: dash[2].visuais[0].titulo, formato: 'XML', filtros: [] },
       ],
     };
   }
@@ -311,7 +311,7 @@
   const MANUAL = {
     pt: {
       destaque: 'O BI de Vendas é o motor de análise de vendas do hub, construído sobre os dados do ERP. Cada departamento monta os próprios dashboards arrastando campos para linhas, colunas, valores e filtros, ou escreve o pedido e a IA monta um rascunho, que só é gravado depois da conferência. Quem lê explora sem alterar o original, as metas são ajustadas dentro do próprio dashboard e cada número traz a explicação de como é calculado.',
-      oque: 'O desafio. Responder perguntas simples de vendas sem baixar planilha: quem são os maiores clientes, como está a margem por linha, quanto falta para a meta do mês.\n\nO que o sistema faz. Vendas, pedidos e cadastros são copiados do ERP para o hub por uma agenda automática, sem botão de atualizar, e a tela mostra quando cada dado foi atualizado e quando será a próxima atualização. Quem monta dashboards escolhe os visuais (tabela dinâmica, colunas, barras, linha, colunas e linha com segundo eixo, cartão de indicador e cartão de meta, entre outros), arrasta os campos para Linhas, Colunas, Valores e Filtros e define o período e os filtros da página que o leitor pode trocar. A montagem pela IA recebe o pedido escrito e o catálogo de campos, nunca os dados de venda, e devolve um rascunho; quando o pedido é ambíguo, faz uma pergunta curta com opções e guarda a escolha como definição do departamento. O leitor troca o período e os filtros liberados, explora os campos de uma tabela, ordena pelo título da coluna e volta ao padrão, sem alterar o dashboard. As metas ficam no hub e são ajustadas no próprio dashboard, com histórico de quem mudou, quando e por quê. Cada visual explica como é calculado (soma, razão entre totais, média ponderada ou contagem distinta), com o período, os filtros e a origem dos dados. O acesso é liberado por dashboard e por pessoa, e toda exportação em CSV ou Excel fica registrada na auditoria.\n\n' + 'Nesta demonstração, a aba Dashboards funciona com dados fictícios: a lista, o dashboard aberto, a exploração, as metas, o acesso, a exportação e a montagem, inclusive pela IA simulada. Configuração e Ajuda ficam fora da demonstração.',
+      oque: 'O desafio. Responder perguntas simples de vendas sem baixar planilha: quem são os maiores clientes, como está a margem por linha, quanto falta para a meta do mês.\n\nO que o sistema faz. Vendas, pedidos e cadastros são copiados do ERP para o hub por uma agenda automática, sem botão de atualizar, e a tela mostra quando cada dado foi atualizado e quando será a próxima atualização. Quem monta dashboards escolhe os visuais (tabela dinâmica, colunas, barras, linha, colunas e linha com segundo eixo, cartão de indicador e cartão de meta, entre outros), arrasta os campos para Linhas, Colunas, Valores e Filtros e define o período e os filtros da página que o leitor pode trocar. A montagem pela IA recebe o pedido escrito e o catálogo de campos, nunca os dados de venda, e devolve um rascunho; quando o pedido é ambíguo, faz uma pergunta curta com opções e guarda a escolha como definição do departamento. O leitor troca o período e os filtros liberados, explora os campos de uma tabela, ordena pelo título da coluna e volta ao padrão, sem alterar o dashboard. As metas ficam no hub e são ajustadas no próprio dashboard, com histórico de quem mudou, quando e por quê. Cada visual explica como é calculado (soma, razão entre totais, média ponderada ou contagem distinta), com o período, os filtros e a origem dos dados. O acesso é liberado por dashboard e por pessoa, e toda exportação em CSV ou planilha fica registrada na auditoria.\n\n' + 'Nesta demonstração, a aba Dashboards funciona com dados fictícios: a lista, o dashboard aberto, a exploração, as metas, o acesso, a exportação e a montagem, inclusive pela IA simulada. Configuração e Ajuda ficam fora da demonstração.',
       finalidade: 'Dar a cada departamento os números de vendas no próprio hub, explicados e conferíveis, sem depender de quem domina a ferramenta de BI e sem planilha paralela.',
       alcance: [
         'Dashboards montados pelo próprio departamento, arrastando campos para linhas, colunas, valores e filtros',
@@ -320,14 +320,14 @@
         'Leitor que troca período e filtros liberados, explora campos e ordena sem alterar o original, com volta ao padrão',
         'Metas ajustadas dentro do dashboard, por vendedor e mês, com histórico e motivo',
         'Explicação de cada visual: o que mostra, como cada medida é calculada, período, filtros e origem dos dados',
-        'Acesso por dashboard e por pessoa e exportação em CSV ou Excel registrada na auditoria',
+        'Acesso por dashboard e por pessoa e exportação em CSV ou planilha registrada na auditoria',
         'Atualização automática por agenda, sem botão, com a data de cada dado na tela',
       ],
       tecnologias: ['JavaScript', 'HTML', 'CSS', 'SVG'],
     },
     en: {
       destaque: 'Sales BI is the hub\'s sales analytics engine, built on top of the ERP data. Each department builds its own dashboards by dragging fields to rows, columns, values and filters, or writes the request and the AI builds a draft, which is saved only after it is checked. Readers explore without changing the original, targets are adjusted inside the dashboard itself and every number comes with an explanation of how it is calculated.',
-      oque: 'The challenge. Answering simple sales questions without downloading spreadsheets: who the largest customers are, how the margin looks by line, how far the month is from the target.\n\nWhat the system does. Sales, orders and master data are copied from the ERP into the hub by an automatic schedule, with no refresh button, and the screen shows when each data set was refreshed and when the next refresh will run. Dashboard builders choose the visuals (pivot table, columns, bars, line, columns and line with a second axis, KPI card and target card, among others), drag the fields to Rows, Columns, Values and Filters and set the period and the page filters the reader can change. AI-assisted building receives the written request and the field catalog, never the sales data, and returns a draft; when the request is ambiguous, it asks a short question with options and keeps the choice as a department definition. Readers change the open period and filters, explore the fields of a table, sort by the column header and go back to default, without changing the dashboard. Targets live in the hub and are adjusted inside the dashboard, with a history of who changed what, when and why. Every visual explains how it is calculated (sum, ratio of totals, weighted average or distinct count), with the period, the filters and the data source. Access is granted per dashboard and per person, and every CSV or Excel export is logged in the audit trail.\n\n' + 'In this demo, the Dashboards tab works on fictitious data: the list, the open dashboard, exploring, targets, access, export and building, including with the simulated AI. Settings and Help are outside the demo.',
+      oque: 'The challenge. Answering simple sales questions without downloading spreadsheets: who the largest customers are, how the margin looks by line, how far the month is from the target.\n\nWhat the system does. Sales, orders and master data are copied from the ERP into the hub by an automatic schedule, with no refresh button, and the screen shows when each data set was refreshed and when the next refresh will run. Dashboard builders choose the visuals (pivot table, columns, bars, line, columns and line with a second axis, KPI card and target card, among others), drag the fields to Rows, Columns, Values and Filters and set the period and the page filters the reader can change. AI-assisted building receives the written request and the field catalog, never the sales data, and returns a draft; when the request is ambiguous, it asks a short question with options and keeps the choice as a department definition. Readers change the open period and filters, explore the fields of a table, sort by the column header and go back to default, without changing the dashboard. Targets live in the hub and are adjusted inside the dashboard, with a history of who changed what, when and why. Every visual explains how it is calculated (sum, ratio of totals, weighted average or distinct count), with the period, the filters and the data source. Access is granted per dashboard and per person, and every CSV or spreadsheet export is logged in the audit trail.\n\n' + 'In this demo, the Dashboards tab works on fictitious data: the list, the open dashboard, exploring, targets, access, export and building, including with the simulated AI. Settings and Help are outside the demo.',
       finalidade: 'Give every department its sales numbers inside the hub, explained and verifiable, without depending on whoever masters the BI tool and without side spreadsheets.',
       alcance: [
         'Dashboards built by the department itself, dragging fields to rows, columns, values and filters',
@@ -336,7 +336,7 @@
         'A reader that changes the open period and filters, explores fields and sorts without changing the original, with a way back to default',
         'Targets adjusted inside the dashboard, by sales rep and month, with history and reason',
         'An explanation for every visual: what it shows, how each measure is calculated, period, filters and data source',
-        'Access per dashboard and per person and CSV or Excel export logged in the audit trail',
+        'Access per dashboard and per person and CSV or spreadsheet export logged in the audit trail',
         'Automatic refresh by schedule, with no button, and the date of each data set on screen',
       ],
       tecnologias: ['JavaScript', 'HTML', 'CSS', 'SVG'],
@@ -843,7 +843,7 @@
             { f: 'explorar-' + v.id, ic: 'columns', titulo: P('Escolher linhas, colunas, valores e filtros desta tabela, sem gravar no dashboard', 'Choose rows, columns, values and filters for this table, without saving to the dashboard') }),
           mexido && btn(P('Voltar ao padrão', 'Back to default'), () => { delete lv.explor[v.id]; delete lv.ordem[v.id]; repintar(explorando ? 'fechar-explorar' : 'calc-' + v.id); }, { f: 'padrao-' + v.id, ic: 'rotate-ccw', tom: 'fantasma' }),
           monta() && lv.explor[v.id] && btn(P('Gravar no dashboard', 'Save to dashboard'), () => gravarExploracao(d, v, lv), { f: 'gravar-' + v.id, ic: 'check', titulo: P('Grava esta visão no visual do dashboard, para todos os leitores', 'Saves this view to the dashboard visual, for every reader') }),
-          monta() && btnIc('download', P('Exportar CSV ou Excel', 'Export CSV or Excel'), () => exportar(d, v, cfg, ctx, lv), 'exportar-' + v.id),
+          monta() && btnIc('download', P('Exportar CSV ou planilha', 'Export CSV or spreadsheet'), () => exportar(d, v, cfg, ctx, lv), 'exportar-' + v.id),
         ];
         const aoOrdenar = m => { const o0 = lv.ordem[v.id]; lv.ordem[v.id] = { m, dir: o0 && o0.m === m && o0.dir === 'desc' ? 'asc' : 'desc' }; repintar('ord-' + v.id + '-' + m); };
         const c = ui.cartao({ titulo: v.titulo, icone: IC[TIPOS[v.tipo].ic] || TIPOS[v.tipo].ic, acoes, conteudo: desenhar(cfg, ctx, { ordem, aoOrdenar, tabela: verTab }), classe: 'bv-vis' });
@@ -928,7 +928,7 @@
           }, { tom: 'primario', ic: 'check', f: 'confirmar-gravar' })] });
       }
 
-      /* ---------- exportação registrada (CSV com ; e BOM, Excel em planilha XML) ---------- */
+      /* ---------- exportação registrada (CSV com ; e BOM, planilha em XML) ---------- */
       function matriz(cfg, ctx, ordem) {
         const meds = cfg.tipo === 'meta' ? ['fat', 'meta', 'ating'] : cfg.valores;
         const res = consultar({ ...cfg, valores: meds }, ctx), { ls } = ordenar(cfg, res, ordem);
@@ -957,7 +957,7 @@
       }
       function exportar(d, v, cfg, ctx, lv) {
         let formato = 'csv';
-        const chips = ui.chips({ rotulo: P('Formato', 'Format'), valor: formato, opcoes: [{ valor: 'csv', texto: 'CSV' }, { valor: 'xls', texto: P('Excel (planilha XML)', 'Excel (XML spreadsheet)') }], aoMudar: x => { formato = x; } });
+        const chips = ui.chips({ rotulo: P('Formato', 'Format'), valor: formato, opcoes: [{ valor: 'csv', texto: 'CSV' }, { valor: 'xls', texto: P('Planilha (XML)', 'Spreadsheet (XML)') }], aoMudar: x => { formato = x; } });
         [...chips.children].forEach((b, i) => b.setAttribute('data-f', 'fmt-' + ['csv', 'xls'][i]));
         const slug = s => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
         ui.modal({ titulo: P('Exportar o visual', 'Export the visual'), icone: 'download', largura: 'p', classe: 'biv',
@@ -966,15 +966,15 @@
           acoes: ctl => [btn(P('Cancelar', 'Cancel'), () => ctl.fechar(), { tom: 'fantasma' }), btn(P('Exportar', 'Export'), () => {
             ctl.fechar();
             const csv = formato === 'csv', nome = slug(t(d.nome)) + '-' + slug(t(v.titulo)) + (csv ? '.csv' : '.xml');
-            ui.backend({ titulo: csv ? P('Exportar visual em CSV', 'Export visual as CSV') : P('Exportar visual em Excel', 'Export visual as Excel'), subtitulo: t(d.nome) + ' · ' + t(v.titulo), escrita: 'create',
+            ui.backend({ titulo: csv ? P('Exportar visual em CSV', 'Export visual as CSV') : P('Exportar visual em planilha', 'Export visual as a spreadsheet'), subtitulo: t(d.nome) + ' · ' + t(v.titulo), escrita: 'create',
               passos: [S('api', P('Recebe o pedido com o período, os filtros, a exploração e a ordenação da tela', 'Receives the request with the period, filters, exploration and sorting on screen'), 30),
                 S('regra', P('Confere quem pode exportar: quem monta dashboards', 'Checks who can export: dashboard builders'), 15),
                 S('sql', P('Registra a exportação na auditoria antes de gerar o arquivo', 'Logs the export in the audit trail before generating the file'), 25),
-                S('arquivo', csv ? P('Gera o arquivo CSV', 'Generates the CSV file') : P('Gera a planilha do Excel', 'Generates the Excel spreadsheet'), 60)],
+                S('arquivo', csv ? P('Gera o arquivo CSV', 'Generates the CSV file') : P('Gera a planilha', 'Generates the spreadsheet'), 60)],
               resumo: P('Exportação registrada na auditoria. Arquivo gerado: ' + nome, 'Export logged in the audit trail. File generated: ' + nome),
               aoConcluir: r => {
                 if (!r.ok) return;
-                db.exportacoes.unshift({ dt: Date.now(), quem: quem(), dash: d.nome, visual: v.titulo, formato: csv ? 'CSV' : 'Excel', filtros: copia(ctx.filtros.filter(f => f.valores.length)) });
+                db.exportacoes.unshift({ dt: Date.now(), quem: quem(), dash: d.nome, visual: v.titulo, formato: csv ? 'CSV' : 'XML', filtros: copia(ctx.filtros.filter(f => f.valores.length)) });
                 baixar(nome, arquivoDe(cfg, ctx, lv.ordem[v.id], formato), csv ? 'text/csv;charset=utf-8' : 'application/vnd.ms-excel');
                 ui.toast(P('Arquivo gerado: ' + nome, 'File generated: ' + nome));
               } });

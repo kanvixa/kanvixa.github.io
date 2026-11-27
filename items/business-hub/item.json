@@ -1,6 +1,6 @@
 {
   "slug": "business-hub",
-  "title": "Relay Hub: Twenty Business Systems in One Shell",
+  "title": "Nortiq Hub: Twenty Business Systems in One Shell",
   "kind": "system-screen",
   "category": "System screens / internal portal",
   "description": "A complete internal business portal in plain JavaScript: sign-in with four demo profiles, a dashboard, administration screens, a guided tour, search, three themes plus high contrast, and Portuguese/English switching. Twenty business systems (finance, sales, people, operations) plug into the shell as lazy-loaded modules through one small registration contract.",
@@ -39,7 +39,7 @@
     { "name": "Language", "where": "core.js, lang; inline script of demo/index.html", "type": "'en' | 'pt'", "default": "'en'", "note": "Stored in localStorage 'plaqueta-lang'. Every text is a P(pt, en) pair; shell texts live in TX." },
     { "name": "PERFIS", "where": "core.js", "type": "{ rotulo, descricao, nome, email, admin, super, deptos, meus }", "default": "visitante, membro, gestor, super", "note": "The sign-in has no password: choosing a profile stores it in localStorage 'ph-demo-perfil'." },
     { "name": "data-publico", "where": "demo/index.html, on <html>", "type": "attribute", "default": "present", "note": "Sets api.publico = true: backend traces show only title, type, state and time of each step, and manuals omit the section for other companies." },
-    { "name": "Brand", "where": "demo/index.html (.ph-marca-nome, twice) and core.js (login, texts in TX)", "type": "string", "default": "'Relay Hub', company 'EMPRESA DEMO' (TX.empresa and .ph-empresa)" },
+    { "name": "Brand", "where": "demo/index.html (.ph-marca-nome, twice) and core.js (login, texts in TX)", "type": "string", "default": "'Nortiq Hub', company 'EMPRESA DEMO' (TX.empresa and .ph-empresa)" },
     { "name": "Design tokens", "where": "core.css, :root and :root[data-visual=...]", "type": "CSS custom properties prefixed --ph-", "default": "one token contract redefined per theme" }
   ],
   "a11y": {

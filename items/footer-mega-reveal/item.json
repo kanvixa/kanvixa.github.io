@@ -47,7 +47,7 @@
       "name": "Brand letters",
       "where": "index.html, .fmr-mark",
       "type": "HTML",
-      "default": "'NIMBRA', 6 spans",
+      "default": "'NUVREK', 6 spans",
       "note": "Each span needs --i (0, 1, 2 ...) and may set --c. The aria-label on .fmr-mark holds the whole name."
     },
     {

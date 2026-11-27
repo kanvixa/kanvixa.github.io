@@ -20,8 +20,10 @@ body{margin:0;color:var(--tinta);font:500 12px/1.2 "Mona Sans",ui-sans-serif,sys
 .tem-3d .cap,.foto-3d .cap{padding:0;height:100vh;height:100svh}
 .tem-3d .bloco,.foto-3d .bloco{position:absolute;left:var(--margem);bottom:112px}
 
-/* Rolagem guiada: palco preso, canvas atrás, os sete blocos sobrepostos (o JS acende um por vez) */
-.tem-3d .palco{height:100vh;height:100svh;overflow:hidden}
+/* Rolagem guiada: trilho alto, palco preso nele por sticky, canvas atrás, os sete blocos sobrepostos (o JS acende um por vez).
+   O sticky só funciona se nenhum ancestral do trilho tiver overflow hidden, auto ou scroll. */
+.tem-3d .trilho{height:calc(100vh*(1 + var(--alturas,6)));height:calc(100svh*(1 + var(--alturas,6)))}
+.tem-3d .palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .tem-3d #cena{display:block;position:absolute;inset:0;width:100%;height:100%}
 .tem-3d .topo{position:absolute;top:0;left:0;z-index:2}
 .tem-3d .cap{position:absolute;inset:0;pointer-events:none}

@@ -34,7 +34,7 @@
     refresh: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
     banco: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/>',
   };
-  /* as cinco abas do Dash IA (legado) e a troca de tela da faixa da demonstração */
+  /* as cinco abas do Dashvane (legado) e a troca de tela da faixa da demonstração */
   const ABAS = [
     { id: 'dashboard', rot: P('Dashboard', 'Dashboard'), ic: 'barras2' },
     { id: 'rastreamento', rot: P('Rastreamento', 'Tracking'), ic: 'users' },
@@ -45,7 +45,7 @@
   const LEGADO = ABAS.map(a => a.id);
   const TELAS_DEMO = [
     { id: 'resultados', rot: P('Resultados', 'Results'), ic: 'barras3' },
-    { id: 'dashboard', rot: P('Dash IA (legado)', 'Dash IA (legacy)'), ic: 'barras2', leg: true },
+    { id: 'dashboard', rot: P('Dashvane (legado)', 'Dashvane (legacy)'), ic: 'barras2', leg: true },
     { id: 'carteiras', rot: P('Carteiras', 'Portfolios'), ic: 'usercog' },
     { id: 'simulador', rot: P('Simulador (demonstração)', 'Simulator (demo)'), ic: 'bot' },
   ];
@@ -92,30 +92,30 @@
     icone: '<path d="M4 5h16v11H9l-5 4z"/><path d="M12 7.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/>',
     nome: P('Atendimento com IA', 'AI customer service'),
     resumo: P(
-      'A camada inteligente sobre o ERP que mede o que cada disparo de WhatsApp devolve, leva o cliente ao vendedor da carteira e protege a IA de atendimento contra robô conversando com robô.',
-      'The intelligent layer on top of the ERP that measures what every WhatsApp campaign message returns, routes the customer to the rep who owns the portfolio and protects the AI assistant from bots talking to bots.'
+      'A camada inteligente sobre o ERP que mede o que cada disparo de mensagem devolve, leva o cliente ao vendedor da carteira e protege a IA de atendimento contra robô conversando com robô.',
+      'The intelligent layer on top of the ERP that measures what every campaign message returns, routes the customer to the rep who owns the portfolio and protects the AI assistant from bots talking to bots.'
     ),
     manual: {
       pt: {
-        destaque: 'O Dash IA é a camada inteligente sobre o ERP que mede o que cada disparo de WhatsApp devolve, da mensagem enviada ao pedido, e garante que o cliente que responde chegue ao vendedor da carteira dele, com uma trava que impede a IA de atendimento de ficar conversando com outro robô.',
-        oque: 'O que é. Um módulo do hub com três frentes ligadas pelo mesmo dado: o painel de resultados dos disparos (o Dash IA), a tela Carteiras, que define qual vendedor recebe cada cliente no WhatsApp, e a integração com o atendimento por IA. O hub não é um ERP: é a camada sobre o ERP que lê cadastro, carteira, orçamentos e pedidos e devolve à gestão um número confiável.\n\nO desafio. Saber o que cada disparo devolve (quem respondeu, orçou e comprou) e levar o cliente que responde ao vendedor da carteira, com a ligação entre vendedor e atendente mantida numa tela.\n\nNesta demonstração. A tela Resultados funciona com números fictícios; as outras telas ficam fora da demonstração.',
+        destaque: 'O Dashvane é a camada inteligente sobre o ERP que mede o que cada disparo de mensagem devolve, da mensagem enviada ao pedido, e garante que o cliente que responde chegue ao vendedor da carteira dele, com uma trava que impede a IA de atendimento de ficar conversando com outro robô.',
+        oque: 'O que é. Um módulo do hub com três frentes ligadas pelo mesmo dado: o painel de resultados dos disparos (o Dashvane), a tela Carteiras, que define qual vendedor recebe cada cliente no aplicativo de mensagens, e a integração com o atendimento por IA. O hub não é um ERP: é a camada sobre o ERP que lê cadastro, carteira, orçamentos e pedidos e devolve à gestão um número confiável.\n\nO desafio. Saber o que cada disparo devolve (quem respondeu, orçou e comprou) e levar o cliente que responde ao vendedor da carteira, com a ligação entre vendedor e atendente mantida numa tela.\n\nNesta demonstração. A tela Resultados funciona com números fictícios; as outras telas ficam fora da demonstração.',
         finalidade: 'Para que serve. Dar ao comercial um número único e confiável do retorno de cada disparo, mês a mês: enviados, quem respondeu, orçou e comprou, receita atribuída, custo, ROI e CAC. Cada disparo é acompanhado até o pedido, dentro de uma janela configurável. Quando o cliente responde, a conversa vai para o vendedor da carteira; sem ninguém disponível, para a fila geral. E, quando do outro lado está um robô, a IA para de gastar e a conversa passa para uma pessoa.',
         alcance: [
           'Trava contra loop: quando do outro lado está um robô, a IA para de responder e a conversa passa para uma pessoa.',
           'Painel mensal com funil, visão por prioridade, histórico e financeiro, aberto na hora.',
-          'Cliente que já tem vendedor chega ao vendedor dele no WhatsApp.',
+          'Cliente que já tem vendedor chega ao vendedor dele no aplicativo de mensagens.',
           'Carteiras mantidas pelo próprio comercial numa tela, sem mexer em código.',
         ],
         tecnologias: ['JavaScript', 'HTML', 'CSS', 'SVG'],
       },
       en: {
-        destaque: 'Dash IA is the intelligent layer on top of the ERP that measures what every WhatsApp campaign message returns, from the message sent to the order, and makes sure a customer who replies reaches the rep who owns their portfolio, with a guard that keeps the AI assistant from talking to another bot.',
-        oque: 'What it is. A hub module with three fronts tied to the same data: the campaign results dashboard (Dash IA), the Portfolios screen, which defines which sales rep receives each customer on WhatsApp, and the integration with the AI customer service. The hub is not an ERP: it is the layer on top of the ERP that reads customer records, portfolios, quotes and orders and gives management a number it can trust.\n\nThe challenge. Knowing what each send returns (who replied, quoted and bought) and routing the replying customer to the rep who owns the portfolio, with the rep and agent link kept on a screen.\n\nIn this demo. The Results screen runs on fictitious figures; the other screens are not part of the demo.',
+        destaque: 'Dashvane is the intelligent layer on top of the ERP that measures what every campaign message returns, from the message sent to the order, and makes sure a customer who replies reaches the rep who owns their portfolio, with a guard that keeps the AI assistant from talking to another bot.',
+        oque: 'What it is. A hub module with three fronts tied to the same data: the campaign results dashboard (Dashvane), the Portfolios screen, which defines which sales rep receives each customer in the messaging app, and the integration with the AI customer service. The hub is not an ERP: it is the layer on top of the ERP that reads customer records, portfolios, quotes and orders and gives management a number it can trust.\n\nThe challenge. Knowing what each send returns (who replied, quoted and bought) and routing the replying customer to the rep who owns the portfolio, with the rep and agent link kept on a screen.\n\nIn this demo. The Results screen runs on fictitious figures; the other screens are not part of the demo.',
         finalidade: 'What it is for. Giving the sales team one reliable number for the return of each campaign message, month by month: sent, who replied, quoted and bought, attributed revenue, cost, ROI and CAC. Each message is followed up to the order, within a configurable window. When the customer replies, the conversation goes to the rep who owns the portfolio; when nobody is available, to the general queue. And when a bot is on the other end, the AI stops spending and the conversation goes to a person.',
         alcance: [
           'Loop guard: when a bot is on the other end, the AI stops replying and the conversation goes to a person.',
           'Monthly dashboard with funnel, priority view, history and finance, open instantly.',
-          'A customer who already has a rep reaches that rep on WhatsApp.',
+          'A customer who already has a rep reaches that rep in the messaging app.',
           'Portfolios kept by the sales team on a screen, with no code changes.',
         ],
         tecnologias: ['JavaScript', 'HTML', 'CSS', 'SVG'],
@@ -124,8 +124,8 @@
     /* mini tour: só ganchos do módulo (data-f, .dsp .kpis/.g2), nada que dependa do idioma */
     tour: [
       { alvo: '.dia-real [data-f="tela-resultados"]', acao: 'clicar', titulo: P('Quanto cada disparo devolve', 'What every send brings back'),
-        texto: P('Cada mensagem de WhatsApp é acompanhada até o pedido. Esta tela mostra, mês a mês, o que os disparos trouxeram de volta.',
-          'Every WhatsApp message is followed all the way to the order. This screen shows, month by month, what the campaigns brought back.') },
+        texto: P('Cada mensagem enviada é acompanhada até o pedido. Esta tela mostra, mês a mês, o que os disparos trouxeram de volta.',
+          'Every message sent is followed all the way to the order. This screen shows, month by month, what the campaigns brought back.') },
       { alvo: '.dia-real .dsp .kpis', titulo: P('Do envio ao pedido', 'From send to order'),
         texto: P('Quem recebeu, respondeu, orçou e comprou, com a receita que veio e o que ficou pelo caminho. Um número só, em que a gestão confia.',
           'Who received, replied, asked for a quote and bought, with the revenue it brought and what was lost on the way. One number management can trust.') },
@@ -207,9 +207,9 @@
             dbtn(P('Pedido de venda', 'Sales order'), erpPedido, { ic: 'banco', tam: 'p', f: 'demo-ped' })));
       }
 
-      /* as cinco abas do Dash IA (legado) continuam na navegação; cada uma abre o cartão "fora da demonstração" */
+      /* as cinco abas do Dashvane (legado) continuam na navegação; cada uma abre o cartão "fora da demonstração" */
       function abasLegado() {
-        const abas = ui.abas({ chave: 'aba', rotulo: P('Telas do Dash IA', 'Dash IA screens'),
+        const abas = ui.abas({ chave: 'aba', rotulo: P('Telas do Dashvane', 'Dashvane screens'),
           abas: ABAS.map(a => ({ id: a.id, icone: IC[a.ic], rotulo: a.rot, montar: painel => painel.append(foraDaDemo(a.rot)) })) });
         const lista = abas.querySelector('[role="tablist"]');
         lista.classList.add('dia-abas');
@@ -222,7 +222,7 @@
         const tela = h('section');
         p.append(h('div', { class: 'dsp' },
           h('div', { class: 'dia-cab' }, h('div', null,
-            h('h2', { class: 'ph-h1' }, P('Dash IA · Resultados dos disparos', 'Dash IA · Campaign results')),
+            h('h2', { class: 'ph-h1' }, P('Dashvane · Resultados dos disparos', 'Dashvane · Campaign results')),
             h('p', { class: 'ph-texto-mudo' }, P('Mesma medição do módulo de disparos. O detalhe por cliente fica nas outras abas.', 'Same measurement as the campaign module. The per-customer detail is in the other tabs.')))),
           tela));
         if (E.resCarregou) return conteudoResultados(tela);

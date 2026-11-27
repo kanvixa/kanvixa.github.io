@@ -88,34 +88,34 @@
 
   const MANUAL = {
     pt: {
-      destaque: 'Pesquisas internas do começo ao fim no mesmo lugar: o setor monta o questionário, distribui pela plataforma de WhatsApp ou por um link público, lê o relatório pronto e apresenta à diretoria sem sair do portal. Para clientes, a pesquisa identificada dá a cada contato um link próprio.',
+      destaque: 'Pesquisas internas do começo ao fim no mesmo lugar: o setor monta o questionário, distribui pela plataforma de mensagens ou por um link público, lê o relatório pronto e apresenta à diretoria sem sair do portal. Para clientes, a pesquisa identificada dá a cada contato um link próprio.',
       oque: 'É um módulo do hub para pesquisas por setor. A pesquisa de clima é anônima: respondida por um link, vira relatório e apresentação. A pesquisa identificada, para clientes, liga cada resposta ao contato que a recebeu, com CNPJ na lista e NPS de 0 a 10; quem respondeu o quê nunca vai para o link público nem para a IA, e no setor RH tudo segue anônimo.'
         + '\n\nSão cinco áreas: Pesquisas, Resultados, Apresentação, Destinatários e Configurações. As entrevistas de desligamento e o acompanhamento de 30 e 90 dias moram no sistema Gestão de Pessoas. Nesta demonstração pública a lista de Pesquisas é a tela navegável: indicadores do setor, filtro, link de convite e as ações de ativar, encerrar, duplicar e excluir, sobre dados fictícios.',
       finalidade: 'Permite medir com a mesma régua a cada edição, comparar a evolução e levar o resultado pronto para a reunião; com clientes, liga cada resposta ao contato sem expor isso fora do setor.'
         + '\n\nO conteúdo das perguntas veio das áreas que usam o módulo.',
       alcance: [
         'Pesquisas por setor, com questionário em sessões: escala (1 a 5, 1 a 10 ou 0 a 10), matriz, múltipla escolha e texto livre.',
-        'Convite pela plataforma de WhatsApp ou por link público, com respostas anônimas.',
+        'Convite pela plataforma de mensagens ou por link público, com respostas anônimas.',
         'Pesquisa identificada para clientes: link próprio por contato, CNPJ na lista e NPS de 0 a 10, sem nada disso no link público nem na IA.',
         'Relatório com favorabilidade, eNPS ou NPS, comparação entre edições e análise com IA.',
         'Apresentação em slides a partir do resultado, com link público somente de leitura.',
       ],
-      tecnologias: ['Next.js', 'React', 'TypeScript', 'ASP.NET Core', 'SQL Server', 'ECharts', 'IA generativa', 'API de WhatsApp'],
+      tecnologias: ['Next.js', 'React', 'TypeScript', 'ASP.NET Core', 'SQL Server', 'ECharts', 'IA generativa', 'API de mensagens'],
     },
     en: {
-      destaque: 'Internal surveys from start to finish in one place: the sector builds the questionnaire, distributes it through the WhatsApp platform or a public link, reads the finished report and presents it to the board without leaving the portal. For customers, the identified survey gives each contact their own link.',
+      destaque: 'Internal surveys from start to finish in one place: the sector builds the questionnaire, distributes it through the messaging platform or a public link, reads the finished report and presents it to the board without leaving the portal. For customers, the identified survey gives each contact their own link.',
       oque: 'It is a hub module for surveys per sector. The climate survey is anonymous: answered through a link, it becomes a report and a presentation. The identified survey, for customers, links each answer to the contact who received it, with the tax ID on the list and a 0 to 10 NPS; who answered what never goes to the public link or the AI, and in the HR sector everything stays anonymous.'
         + '\n\nThere are five areas: Surveys, Results, Presentation, Recipients and Settings. Exit interviews and the 30 and 90-day follow-up live in the People management system. In this public demo the Surveys list is the screen you can use: sector indicators, filter, invitation link and the activate, close, duplicate and delete actions, on fictitious data.',
       finalidade: 'It lets you measure with the same yardstick every edition, compare the evolution and take the result ready to the meeting; with customers, it ties each answer to the contact without exposing it outside the sector.'
         + '\n\nThe question content came from the teams that use the module.',
       alcance: [
         'Surveys per sector, with a questionnaire in sections: scale (1 to 5, 1 to 10 or 0 to 10), matrix, multiple choice and open text.',
-        'Invitation through the WhatsApp platform or a public link, with anonymous answers.',
+        'Invitation through the messaging platform or a public link, with anonymous answers.',
         'Identified survey for customers: own link per contact, tax ID on the list and a 0 to 10 NPS, none of it on the public link or in the AI.',
         'Report with favorability, eNPS or NPS, comparison between editions and AI analysis.',
         'Slide presentation built from the result, with a read-only public link.',
       ],
-      tecnologias: ['Next.js', 'React', 'TypeScript', 'ASP.NET Core', 'SQL Server', 'ECharts', 'Generative AI', 'WhatsApp API'],
+      tecnologias: ['Next.js', 'React', 'TypeScript', 'ASP.NET Core', 'SQL Server', 'ECharts', 'Generative AI', 'Messaging API'],
     },
   };
 
@@ -123,8 +123,8 @@
     id: 'pesquisa_clima',
     icone: 'pessoas',
     nome: P('Pesquisa de clima', 'Climate survey'),
-    resumo: P('Pesquisas por setor do começo ao fim: questionário em sessões, convite por WhatsApp ou link, relatório com favorabilidade e eNPS, comparativo, análise por IA e apresentação em slides. Para clientes, a pesquisa identificada com link próprio por contato e NPS de 0 a 10.',
-      'Surveys per sector from start to finish: questionnaire in sections, invitation through WhatsApp or a link, report with favorability and eNPS, comparison, AI analysis and slide presentation. For customers, the identified survey with an own link per contact and a 0 to 10 NPS.'),
+    resumo: P('Pesquisas por setor do começo ao fim: questionário em sessões, convite por mensagem ou link, relatório com favorabilidade e eNPS, comparativo, análise por IA e apresentação em slides. Para clientes, a pesquisa identificada com link próprio por contato e NPS de 0 a 10.',
+      'Surveys per sector from start to finish: questionnaire in sections, invitation by chat message or a link, report with favorability and eNPS, comparison, AI analysis and slide presentation. For customers, the identified survey with an own link per contact and a 0 to 10 NPS.'),
     manual: MANUAL,
     /* mini tour: só ganchos do módulo (data-f, .kpis3, .p-setor), nada que dependa do idioma */
     tour: [
@@ -136,8 +136,8 @@
           'How many surveys there are, how many are live right now and how many answers have come in.') },
       /* fechar-dialogos: uma janela aberta por um clique no cartão (Editar, Duplicar, Excluir) não fica por cima do holofote */
       { alvo: '.pcl-real [data-f="links"]', antes: 'fechar-dialogos', acao: 'clicar', titulo: P('Um link para todos', 'One link for everyone'),
-        texto: P('Com a pesquisa no ar, o mesmo link vai pelo WhatsApp, por e-mail ou num QR. As respostas são anônimas.',
-          'Once the survey is live, the same link goes out on WhatsApp, by email or as a QR code. Answers are anonymous.') },
+        texto: P('Com a pesquisa no ar, o mesmo link vai por mensagem, por e-mail ou num QR. As respostas são anônimas.',
+          'Once the survey is live, the same link goes out by chat message, by email or as a QR code. Answers are anonymous.') },
       { alvo: '.pcl-real .p-setor', titulo: P('E a pesquisa identificada, fora do RH', 'And the identified survey, outside HR'),
         texto: P('No Marketing, a pesquisa com clientes dá a cada contato um link próprio, com CNPJ e NPS de 0 a 10. Quem respondeu o quê nunca vai para o link público nem para a IA.',
           'In Marketing, the customer survey gives each contact their own link, with tax ID and a 0 to 10 NPS. Who answered what never goes to the public link or the AI.') },
@@ -207,7 +207,7 @@
           h('p', { class: 'lk-t' }, P('Link de convite', 'Invitation link')),
           h('p', { class: 'lk-u' }, LINK + p.link),
           h('p', { class: 'lk-d' }, p.identificada ? P('Pesquisa identificada: cada contato recebe o próprio link. O link geral fica desativado e não aceita respostas.', 'Identified survey: each contact gets their own link. The general link is switched off and does not take answers.')
-            : P('O mesmo link para todos: WhatsApp, e-mail ou QR. Respostas anônimas.', 'The same link for everyone: WhatsApp, email or QR. Anonymous answers.')),
+            : P('O mesmo link para todos: mensagem, e-mail ou QR. Respostas anônimas.', 'The same link for everyone: chat message, email or QR. Anonymous answers.')),
           h('div', { class: 'row' }, btn(P('Copiar link', 'Copy link'), () => copiar(LINK + p.link), { ic: 'copy' }))));
       }
       function cartao(p) {

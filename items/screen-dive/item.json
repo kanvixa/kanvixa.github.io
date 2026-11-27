@@ -6,8 +6,6 @@
   "description": "A 3D laptop sits beside the headline; on a button press, or as the visitor scrolls, the camera flies into its screen and the picture on the screen becomes a live HTML demo app. Inside, the demo app has its own transitions: a card that grows into a full view, staggered entrances, counting numbers and a step-by-step flow with pause and replay.",
   "tags": [
     "three.js",
-    "gsap",
-    "scrolltrigger",
     "webgl",
     "camera",
     "laptop",
@@ -74,12 +72,6 @@
       "version": "0.185.0",
       "license": "MIT",
       "note": "core plus three/addons/environments/RoomEnvironment.js; both loaded with a dynamic import(), only after the WebGL2 test passes"
-    },
-    {
-      "package": "gsap",
-      "version": "3.15.1",
-      "license": "GSAP Standard License, no charge, not MIT",
-      "note": "core plus the ScrollTrigger plugin shipped in the same package; confirm the license terms at gsap.com before publishing"
     },
     {
       "package": "@types/three",
@@ -174,13 +166,14 @@
       "name": "Click dive",
       "where": "mergulho.js, animarClique()",
       "type": "seconds",
-      "default": "duration: 1.7, ease none (the easing is the cubic in mergulho())"
+      "default": "DURA_CLIQUE 1.7, linear, on requestAnimationFrame (the easing is the cubic in mergulho()); a new click cancels the running dive and starts from the current point"
     },
     {
       "name": "Scroll dive",
       "where": "mergulho.css .demo.rolagem and mergulho.js daRolagem(), ligarRolagem()",
       "type": "CSS length / numbers",
-      "default": "height: 420vh; camera between 5% and 75% of the section; scrub .4 (true with reduced motion)"
+      "default": "height: 420vh; camera between 5% and 75% of the section; TAU_ROLAGEM .08 s of exponential smoothing per frame (0 with reduced motion)",
+      "note": "Progress is read with getBoundingClientRect() in a passive scroll listener; .preso holds the viewport with position: sticky, so no ancestor may have overflow hidden or auto."
     },
     {
       "name": "Effects mode",
@@ -216,11 +209,10 @@
       "The scroll version is a pure function of the scroll position, so scrolling back reverses it."
     ],
     "gaps": [
-      "If GSAP or ScrollTrigger fails to load, mergulho.js throws: there is no fallback for that case.",
       "With JavaScript off only the landing text is shown; the laptop, the fallback picture and the demo app never appear.",
-      "The source has no teardown (listeners, tween, ScrollTrigger, renderer).",
+      "The source has no teardown (scroll, resize and click listeners, the two requestAnimationFrame loops, renderer).",
       "The shipped screen textures show the Portuguese version of the demo app, so the hand-over to the English HTML is visible until they are re-shot.",
-      "Not run in a browser by the author of this package: everything here was read from the source code and from demos/README.md."
+      "Not run in a browser by the author of this package: everything here was read from the source code and from demos/README.md. That includes the hand-written click and scroll drivers that replaced the animation library."
     ]
   }
 }

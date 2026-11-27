@@ -1,4 +1,4 @@
-/* Relay Hub de demonstração · núcleo 3.1.0: três temas com conceito sobre um único contrato de tokens e o kit com o daisyUI 5 (prefixo d-).
+/* Nortiq Hub de demonstração · núcleo 3.1.0: três temas com conceito sobre um único contrato de tokens e o kit com o daisyUI 5 (prefixo d-).
    Temas (html[data-visual]): escuro = Rack de servidores (padrão), claro = Crachá de acesso, portfolio = Plaqueta. O alto contraste
    (data-visual="contraste") é uma opção de acessibilidade em Configurações > Aparência que vale sobre qualquer tema.
    Todos expõem as mesmas variáveis --ph-* e as variáveis de cor do daisyUI (--color-*): os módulos usam tokens, nunca cor fixa fora do próprio bloco de réplica.
@@ -256,7 +256,7 @@ body {
 .ph-ico svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .ph-ico svg, .ph-ico svg * { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 
-/* marca do Relay Hub */
+/* marca do Nortiq Hub */
 .ph-marca-svg { display: inline-flex; flex: none; }
 .ph-marca-svg svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .ph-marca-svg.is-mini { width: 24px; height: 24px; }

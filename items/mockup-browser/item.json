@@ -53,14 +53,14 @@
       "name": "Tab titles and address",
       "where": "index.html, .mbr__tab and .mbr__url",
       "type": "text",
-      "default": "'Lumora · Launch faster', 'Pricing', 'lumora.example/launch'",
+      "default": "'Lumavesk · Launch faster', 'Pricing', 'lumavesk.example/launch'",
       "note": "Decorative: both bars are aria-hidden."
     },
     {
       "name": "Viewport label",
       "where": "index.html, .mbr__viewport aria-label",
       "type": "string",
-      "default": "'Preview of the Lumora launch page'"
+      "default": "'Preview of the Lumavesk launch page'"
     },
     {
       "name": "--mbr-ratio",

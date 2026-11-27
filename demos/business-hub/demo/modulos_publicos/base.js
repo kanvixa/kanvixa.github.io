@@ -79,15 +79,15 @@
     grupo: P('Comercial', 'Sales'),
     icone: '<path d="M3.5 4.5h17l-6.5 7.5v6l-4 2v-8z"/>',
     nome: P('Funis do CRM', 'CRM funnels'),
-    resumo: P('Leva ao funil de vendas do CRM cada cliente contatado pelas campanhas de WhatsApp: um card por cliente, para o vendedor certo, sem duplicar.',
-      'Takes every customer contacted by the WhatsApp campaigns to the CRM sales funnel: one card per customer, for the right sales rep, with no duplicates.'),
+    resumo: P('Leva ao funil de vendas do CRM cada cliente contatado pelas campanhas de mensagens: um card por cliente, para o vendedor certo, sem duplicar.',
+      'Takes every customer contacted by the messaging campaigns to the CRM sales funnel: one card per customer, for the right sales rep, with no duplicates.'),
     manual: {
       pt: {
-        destaque: 'Funis do CRM leva ao funil de vendas do ERP cada cliente contatado pelas campanhas de WhatsApp, para o vendedor certo, sem duplicar cards e sem mexer no que já virou negócio.',
-        oque: 'O que é. Uma tela do hub que reúne quem foi contatado pela automação de WhatsApp e transforma cada contato em uma oportunidade no funil do vendedor responsável, dentro do CRM do ERP. Um segundo canal cuida dos clientes sem WhatsApp válido, que vão para o vendedor fazer o contato por telefone.\n\nO desafio. A campanha conversa com o cliente, mas a venda acontece no funil do vendedor. Listar quem foi chamado, descobrir o vendedor de cada um e abrir a oportunidade no CRM, uma a uma, é trabalho repetitivo, e é ele que o sistema assume.\n\nNesta demonstração. A fila de contatados funciona com dados fictícios; as demais seções ficam fora da demonstração.',
+        destaque: 'Funis do CRM leva ao funil de vendas do ERP cada cliente contatado pelas campanhas de mensagens, para o vendedor certo, sem duplicar cards e sem mexer no que já virou negócio.',
+        oque: 'O que é. Uma tela do hub que reúne quem foi contatado pela automação de mensagens e transforma cada contato em uma oportunidade no funil do vendedor responsável, dentro do CRM do ERP. Um segundo canal cuida dos clientes sem celular válido, que vão para o vendedor fazer o contato por telefone.\n\nO desafio. A campanha conversa com o cliente, mas a venda acontece no funil do vendedor. Listar quem foi chamado, descobrir o vendedor de cada um e abrir a oportunidade no CRM, uma a uma, é trabalho repetitivo, e é ele que o sistema assume.\n\nNesta demonstração. A fila de contatados funciona com dados fictícios; as demais seções ficam fora da demonstração.',
         finalidade: 'Nenhum cliente contatado se perde entre a conversa e o funil. O CRM não se enche de cards repetidos, a negociação em andamento não é atropelada e o vendedor encontra o cliente certo, com o histórico do contato. A equipe comercial deixa de digitar oportunidades e passa a atender.',
         alcance: [
-          'Dois canais na mesma tela: clientes contatados pelo WhatsApp e clientes sem WhatsApp válido',
+          'Dois canais na mesma tela: clientes contatados por mensagem e clientes sem celular válido',
           'Fila com busca, filtros, seleção em lote, envio para o funil e exportação em CSV',
           'Uma oportunidade por cliente, para o vendedor da carteira, sem duplicar e sem mexer em negociação em andamento',
           'Rotina automática por canal, com status ao vivo e histórico do que saiu da fila',
@@ -95,11 +95,11 @@
         tecnologias: ['JavaScript', 'HTML', 'CSS', 'SVG'],
       },
       en: {
-        destaque: 'CRM funnels takes every customer contacted by the WhatsApp campaigns to the ERP sales funnel, for the right sales rep, with no duplicate cards and without touching what has already become business.',
-        oque: 'What it is. A hub screen that gathers everyone contacted by the WhatsApp automation and turns each contact into an opportunity in the funnel of the responsible sales rep, inside the ERP CRM. A second channel handles customers with no valid WhatsApp, who go to the rep for a phone call.\n\nThe challenge. The campaign talks to the customer, but the sale happens in the rep\'s funnel. Listing who was contacted, finding the rep for each one and opening the opportunity in the CRM, one by one, is repetitive work, and that is what the system takes over.\n\nIn this demo. The contacted queue works with fictitious data; the other sections are not part of the demo.',
+        destaque: 'CRM funnels takes every customer contacted by the messaging campaigns to the ERP sales funnel, for the right sales rep, with no duplicate cards and without touching what has already become business.',
+        oque: 'What it is. A hub screen that gathers everyone contacted by the messaging automation and turns each contact into an opportunity in the funnel of the responsible sales rep, inside the ERP CRM. A second channel handles customers with no valid mobile number, who go to the rep for a phone call.\n\nThe challenge. The campaign talks to the customer, but the sale happens in the rep\'s funnel. Listing who was contacted, finding the rep for each one and opening the opportunity in the CRM, one by one, is repetitive work, and that is what the system takes over.\n\nIn this demo. The contacted queue works with fictitious data; the other sections are not part of the demo.',
         finalidade: 'No contacted customer gets lost between the conversation and the funnel. The CRM does not fill up with duplicate cards, the ongoing negotiation is not overridden and the rep finds the right customer, with the contact history. The sales team stops typing opportunities and serves customers instead.',
         alcance: [
-          'Two channels on one screen: customers contacted on WhatsApp and customers with no valid WhatsApp',
+          'Two channels on one screen: customers contacted by chat message and customers with no valid mobile number',
           'Queue with search, filters, batch selection, send to the funnel and CSV export',
           'One opportunity per customer, for the portfolio sales rep, with no duplicates and no meddling with ongoing negotiations',
           'Scheduled routine per channel, with live status and a history of what left the queue',
@@ -110,8 +110,8 @@
     /* mini tour: só ganchos do módulo (data-f, .s-tw), nada que dependa do idioma */
     tour: [
       { alvo: '.sint [data-f="canal-con"]', acao: 'clicar', titulo: P('Dois canais, uma tela', 'Two channels, one screen'),
-        texto: P('Quem a campanha de WhatsApp chamou fica em Contatados. Quem não tem WhatsApp válido vai para o vendedor ligar. Ao lado, o status ao vivo da rotina.',
-          'Everyone the WhatsApp campaign reached sits in Contacted. Customers with no valid WhatsApp go to the sales rep for a call. Next to them, the live status of the routine.') },
+        texto: P('Quem a campanha de mensagens chamou fica em Contatados. Quem não tem celular válido vai para o vendedor ligar. Ao lado, o status ao vivo da rotina.',
+          'Everyone the messaging campaign reached sits in Contacted. Customers with no valid mobile number go to the sales rep for a call. Next to them, the live status of the routine.') },
       { alvo: '.sint [data-f="con-fila"]', acao: 'clicar', espera: 700, titulo: P('A fila de contatados', 'The contacted queue'),
         texto: P('Cada cliente chamado pela campanha chega aqui sozinho, pronto para virar oportunidade no funil de vendas.',
           'Every customer the campaign reached lands here on its own, ready to become an opportunity in the sales funnel.') },
@@ -312,7 +312,7 @@
       const CANAIS = [
         ['con', P('Contatados', 'Contacted'), 'fone', c => { abasCon = secoes('abaCon', P('Seções do canal Contatados', 'Contacted channel sections'), [
           ['fila', P('Fila', 'Queue'), null, conFila], ['ajustar', P('Ajustar por vendedor', 'Adjust by sales rep')], ['historico', P('Histórico', 'History')], ['automacao', P('Automação', 'Automation'), 'settings']]); c.append(abasCon); }],
-        ['sem', P('Sem WhatsApp', 'No WhatsApp'), 'antena', c => c.append(secoes('abaSem', P('Seções do canal Sem WhatsApp', 'No WhatsApp channel sections'), [
+        ['sem', P('Sem celular', 'No mobile'), 'antena', c => c.append(secoes('abaSem', P('Seções do canal Sem celular', 'No mobile channel sections'), [
           ['lista', P('Lista', 'List')], ['ajustar', P('Ajustar funil', 'Adjust funnel')], ['ciclos', P('Ciclos', 'Cycles')], ['comofunciona', P('Como funciona', 'How it works'), 'lampada'], ['automacao', P('Automação', 'Automation'), 'settings']]))],
       ];
       const canais = ui.abas({ chave: 'canal', rotulo: P('Canal', 'Channel'), acoes: statusEl, aoTrocar: pintarStatus,

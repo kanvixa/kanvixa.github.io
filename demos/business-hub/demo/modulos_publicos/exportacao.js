@@ -58,7 +58,7 @@
       prio: [['Planalto Trading Co. Ltd', 'VN', nunca], ['Ferretería Lambda S.R.L.', 'EC', atraso(6)], ['Ômega Machinery Co.', 'CA', orc], ['Importadora Beta Lda.', 'AO', semContato(31)]],
       rec: [['Comercial Horizonte SAS', 'whatsapp', P('Confirmar a data da próxima compra', 'Confirm the date of the next purchase'), 0]] },
   };
-  const CANAL = { ligacao: [P('Ligação', 'Call'), 'info'], whatsapp: ['WhatsApp', 'ok'], email: [P('E-mail', 'Email'), 'alerta'] };
+  const CANAL = { ligacao: [P('Ligação', 'Call'), 'info'], whatsapp: [P('Mensagem', 'Chat message'), 'ok'], email: [P('E-mail', 'Email'), 'alerta'] };
   let db = null;
   const semear = () => {
     const d = { briefing: {} };
@@ -68,26 +68,26 @@
 
   const MANUAL = {
     pt: {
-      destaque: 'AUTO CRM é o CRM comercial do hub: reúne a carteira, a prospecção e as metas de cada setor de vendas num só lugar, ligado ao ERP, ao e-mail e ao WhatsApp. Cada vendedor tem o seu quadro, o sistema mostra quem contatar hoje e por quê, e a gestão acompanha o trabalho da equipe ao lado dos números oficiais do ERP.',
+      destaque: 'Velto CRM é o CRM comercial do hub: reúne a carteira, a prospecção e as metas de cada setor de vendas num só lugar, ligado ao ERP, ao e-mail e ao aplicativo de mensagens. Cada vendedor tem o seu quadro, o sistema mostra quem contatar hoje e por quê, e a gestão acompanha o trabalho da equipe ao lado dos números oficiais do ERP.',
       oque: 'São dez áreas: Painel, Kanban, Carteira, Mapa de mercados, Ponto de Atenção, Leads, Relatórios, Gerencial, Config e Setores. Nesta demonstração o Painel é a tela navegável: a priorização do dia com resumo escrito por IA, as tarefas de recompra e os indicadores da carteira, por vendedor ou do setor inteiro.',
       finalidade: 'Cada contato fica registrado, quem precisa de atenção aparece na lista do dia e a gestão lê, lado a lado, o trabalho da equipe e os números do ERP (somente leitura).',
       alcance: [
         'Quadro kanban pessoal de cada vendedor e a carteira em tabela, com etiquetas',
         'Priorização do dia com resumo escrito por IA, em português, espanhol e inglês',
-        'Prospecção de leads e disparo de e-mail e WhatsApp para vários clientes de uma vez',
+        'Prospecção de leads e disparo de e-mail e mensagem para vários clientes de uma vez',
         'Mapa de mercados em 3D e relatório gerencial com os números oficiais do ERP',
         'Setores com gestor e vendedores',
       ],
       tecnologias: ['JavaScript', 'HTML', 'CSS', 'SVG'],
     },
     en: {
-      destaque: 'AUTO CRM is the hub\'s sales CRM: it brings the portfolio, the prospecting and the goals of each sales sector into one place, connected to the ERP, to email and to WhatsApp. Each seller has their own board, the system shows who to contact today and why, and management follows the team\'s work next to the official ERP numbers.',
+      destaque: 'Velto CRM is the hub\'s sales CRM: it brings the portfolio, the prospecting and the goals of each sales sector into one place, connected to the ERP, to email and to the messaging app. Each seller has their own board, the system shows who to contact today and why, and management follows the team\'s work next to the official ERP numbers.',
       oque: 'There are ten areas: Dashboard, Kanban, Portfolio, Market map, Attention Point, Leads, Reports, Management, Config and Sectors. In this demo the Dashboard is the screen you can use: today\'s priorities with an AI-written briefing, the repeat-order tasks and the portfolio indicators, per seller or for the whole sector.',
       finalidade: 'Every contact is logged, whoever needs attention shows up on the list of the day and management reads, side by side, the work of the team and the ERP figures (read-only).',
       alcance: [
         'Personal kanban board for each seller and the portfolio as a table, with tags',
         'Today\'s priorities with an AI-written briefing, in Portuguese, Spanish and English',
-        'Lead prospecting and email and WhatsApp sending to many customers at once',
+        'Lead prospecting and email and chat message sending to many customers at once',
         '3D market map and a management report with the official ERP numbers',
         'Sectors with a manager and sellers',
       ],
@@ -130,7 +130,7 @@
   Hub.registrar({
     id: 'exportacao',
     icone: 'globo',
-    nome: P('AUTO CRM', 'AUTO CRM'),
+    nome: P('Velto CRM', 'Velto CRM'),
     resumo: P('CRM comercial por setor: funil de cada vendedor, leads com cadência, mapa de mercados e gerencial que une ERP e hub.', 'Sales CRM by sector: each seller\'s funnel, leads with a cadence, market map and a management report joining ERP and hub.'),
     manual: MANUAL,
     /* mini tour: só ganchos do módulo (data-f, .ac-*), nada que dependa do idioma */
@@ -256,19 +256,19 @@
           ['ia', P('Gera o texto com IA (se falhar, a tela segue sem o resumo)', 'Writes the text with AI (if it fails, the screen goes on without the briefing)'), 2300]],
         () => { db.briefing[dono] = true; recarregar(); });
         const enviarTodos = () => kit.modal({ titulo: P('Enviar todos', 'Send to all'), largura: 'p',
-          corpo: h('p', null, P('Enviar e-mail e WhatsApp para os ' + lista.length + ' clientes da priorização de hoje?', 'Send email and WhatsApp to the ' + lista.length + ' customers on today\'s priorities?')),
+          corpo: h('p', null, P('Enviar e-mail e mensagem para os ' + lista.length + ' clientes da priorização de hoje?', 'Send email and chat messages to the ' + lista.length + ' customers on today\'s priorities?')),
           acoes: ctl => [kit.botao({ texto: P('Cancelar', 'Cancel'), aoClicar: () => ctl.fechar() }), kit.botao({ texto: P('Enviar', 'Send'), tom: 'primario', aoClicar: () => {
             ctl.fechar();
             const n = lista.length;
             rastro(P('Enviar todos', 'Send to all'), nomeU(dono), [['api', P('Recebe o disparo', 'Receives the sending'), 40], PERMISSAO,
-              ['email', P('Envia os e-mails', 'Sends the emails'), 900], ['whatsapp', P('Envia as mensagens de WhatsApp', 'Sends the WhatsApp messages'), 700], ['sql', P('Registra os contatos', 'Records the contacts'), 60]],
+              ['email', P('Envia os e-mails', 'Sends the emails'), 900], ['whatsapp', P('Envia as mensagens de chat', 'Sends the chat messages'), 700], ['sql', P('Registra os contatos', 'Records the contacts'), 60]],
             () => { db[dono].prio = []; recarregar(); kit.toast(P(n + ' clientes contatados.', n + ' customers contacted.'), 'ok'); }, 'create');
           } })] });
         return kit.cartao({ classe: 'ac-card ac-ia', conteudo: h('div', { class: 'ph-pilha' },
           h('div', { class: 'ph-linha ph-entre' },
             h('div', { class: 'ac-ia-tt' }, icone('ia'), h('span', null, P('Priorização do dia', 'Today\'s priorities'), ' ', h('small', null, P('IA', 'AI')), lista.length > 0 && h('em', null, ' · ' + lista.length))),
             h('div', { class: 'ph-linha' },
-              lista.length > 0 && botao({ texto: P('Enviar todos', 'Send to all'), icone: 'enviar', tom: 'ok', titulo: P('Disparar e-mail/WhatsApp para todos da lista', 'Send email/WhatsApp to everyone on the list'), aoClicar: enviarTodos }),
+              lista.length > 0 && botao({ texto: P('Enviar todos', 'Send to all'), icone: 'enviar', tom: 'ok', titulo: P('Disparar e-mail/mensagem para todos da lista', 'Send email/chat messages to everyone on the list'), aoClicar: enviarTodos }),
               botao({ texto: P('Atualizar', 'Refresh'), icone: 'retorno', aoClicar: atualizar }))),
           db.briefing[dono] && briefing ? h('p', { class: 'ac-brief' }, briefing) : lista.length > 0 && h('p', { class: 'ac-brief dica' }, P('Use Atualizar para a IA redigir o resumo do dia.', 'Use Refresh for the AI to write today\'s briefing.')),
           lista.length ? h('div', { class: 'ac-prio' }, lista.map((x, i) => h('div', { class: 'it' }, h('span', { class: 'n' }, String(i + 1)),
@@ -314,7 +314,7 @@
       function pintar(foco) {
         subEl = h('p', { class: 'ac-sub' });
         acoesEl = h('div', { class: 'ac-hacoes' });
-        const areas = kit.abas({ chave: 'aba', rotulo: P('Áreas do AUTO CRM', 'AUTO CRM areas'),
+        const areas = kit.abas({ chave: 'aba', rotulo: P('Áreas do Velto CRM', 'Velto CRM areas'),
           abas: ABAS.map(([id, rot, ico]) => ({ id, rotulo: rot, icone: ic(ico), contador: id === 'leads' ? 3 : undefined,
             montar: pn => { pn.setAttribute('data-aba', id); if (id === 'painel') abaPainel(pn); else pn.append(fora(rot)); } })),
           aoTrocar: () => { pintarSub(); pintarAcoes(); } });

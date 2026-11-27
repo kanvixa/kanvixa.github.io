@@ -188,6 +188,8 @@ footer h2{font-size:24.5vw;line-height:.86;margin-top:24px}
 .anima .passos li::before{transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
 .anima .passos li.aceso{opacity:1;transform:none}
 .anima .passos li.aceso::before{transform:scale(1)}
+/* Letras do rodapé: a reação ao ponteiro é uma transição simples */
+.anima .l{transition:transform .5s cubic-bezier(.22,.61,.36,1)}
 /* Letras gigantes atrás de "Todos os sistemas" */
 .anima .gigante{display:block;position:absolute;z-index:0;left:0;top:18px;font-size:46vw;line-height:.8;white-space:nowrap;color:#EAE4D2;pointer-events:none;user-select:none}
 
@@ -199,7 +201,12 @@ footer h2{font-size:24.5vw;line-height:.86;margin-top:24px}
 }
 
 /* "Todos os sistemas" como faixa horizontal presa */
-.trilho-preso .todos{height:100vh;padding:0;-webkit-mask-image:linear-gradient(90deg,transparent 46px,#000 72px);mask-image:linear-gradient(90deg,transparent 46px,#000 72px)} /* a margem esquerda fica livre para o contador */
+/* A seção fica com a altura da tela mais o que o trilho passa dela (--sobra, medido pelo script) e o palco .fixo gruda no topo.
+   Para o sticky valer, nenhum ancestral pode ter overflow que role ou esconda: por isso a seção troca hidden por visible
+   (o main usa overflow-x:clip, que não atrapalha) e quem corta o que sobra é o próprio .fixo. */
+.trilho-preso .todos{height:calc(100vh + var(--sobra,0px));padding:0;overflow:visible}
+.trilho-preso .fixo{position:sticky;top:0;height:100vh;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 46px,#000 72px);mask-image:linear-gradient(90deg,transparent 46px,#000 72px)} /* a margem esquerda fica livre para o contador */
+.trilho-preso .trilho,.anima .gigante{will-change:transform}
 .trilho-preso .gigante{top:15vh;font-size:66vh}
 .trilho-preso .trilho{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:88px;width:max-content;height:100%;padding:clamp(84px,17vh,160px) var(--m) 0}
 .trilho-preso .abre{flex:none;width:420px}

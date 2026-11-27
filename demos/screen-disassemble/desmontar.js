@@ -4,7 +4,7 @@
 //   B) blocos: a tela é cortada nas peças da própria interface (barra, cartões, linhas); as peças saem voando
 //      e as peças da tela seguinte chegam de costas, viram e se encaixam.
 // Tudo é função pura da rolagem (nada de estado acumulado), então rolar para trás desfaz o efeito igualzinho.
-// Sem build. three.js 0.185.0 e GSAP 3.15.1 pela CDN, como no protótipo.
+// Sem build. A única biblioteca é three.js 0.185.0 pela CDN; rolagem, amortecimento e curvas são código deste arquivo.
 // Ordem do arquivo: 1) ajustes  2) texto e rolagem  3) cena 3D  4) variante A  5) variante B  6) partida.
 
 // ───────────────────────── 1. AJUSTES ─────────────────────────
@@ -12,7 +12,8 @@ const TELAS = [1, 2, 3, 4].map(n => `tex/tela_${n}_en.png`);
 const LARG = 1280, ALT = 800;   // tamanho das texturas, em pixels
 const U = 100;                  // 100 px da textura = 1 unidade de cena (a tela mede 12,8 x 8)
 const PAUSA = .18;              // fração de cada trecho em que a tela fica parada, montada, antes e depois da troca
-const SANGRIA = .3;             // cada peça avança 0,3 px sobre a vizinha, para não aparecer fresta entre elas
+const SANLedgra = .3;             // cada peça avança 0,3 px sobre a vizinha, para não aparecer fresta entre elas
+const AMORTECE = .16;           // inércia da rolagem: segundos para vencer 63% do que falta até a posição rolada
 
 // Variante B: os cortes de cada tela, em pixels da textura [x, y, largura, altura].
 // Os cortes passam pelos vãos entre os cartões e cobrem a tela inteira, sem sobra nem buraco.
@@ -43,9 +44,21 @@ BLOCOS.forEach((b, i) => console.assert(b.reduce((s, [, , w, h]) => s + w * h, 0
 const $ = s => document.querySelector(s);
 const limita = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const suave = (a, b, v) => { v = limita((v - a) / (b - a)); return v * v * (3 - 2 * v); };
+// Curvas de movimento, de 0 a 1: "vai" acelera e freia (cúbica), "sai" só acelera, "pousa" passa um pouco do ponto e volta.
+const curva = {
+  vai: a => (a < .5 ? 4 * a * a * a : 1 - (2 - 2 * a) ** 3 / 2),
+  sai: a => a * a * a,
+  pousa: a => 1 + (a - 1) ** 2 * (2.5 * (a - 1) + 1.5),
+};
+// Amortecimento: anda de "atual" para "alvo" a fração que cabe em dt segundos (exponencial, igual em qualquer taxa de quadros).
+// tau 0 = sem amortecimento. Bem perto do alvo, crava nele (é o que deixa os quadros pararem).
+const aproxima = (atual, alvo, dt, tau) => {
+  const v = tau > 0 ? atual + (alvo - atual) * (1 - Math.exp(-dt / tau)) : alvo;
+  return Math.abs(alvo - v) < .0004 ? alvo : v;
+};
 const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const parametros = new URLSearchParams(location.search);
-const modoFoto = parametros.has('foto'); // usado só pelo roteiro de fotos: sem encaixe e sem amortecimento
+const modoFoto = parametros.has('foto'); // usado só pelo roteiro de fotos: sem amortecimento
 
 // ───────────────────────── 2. TEXTO E ROLAGEM ─────────────────────────
 const pista = $('.pista'), palco = $('.palco');
@@ -87,7 +100,6 @@ async function cena3d() {
   let semente = 20261126;
   const sorte = () => { semente = semente + 0x6D2B79F5 | 0; let x = Math.imul(semente ^ semente >>> 15, 1 | semente); x ^= x + Math.imul(x ^ x >>> 7, 61 | x); return ((x ^ x >>> 14) >>> 0) / 4294967296; };
   const entre = (a, b) => a + (b - a) * sorte();
-  const curva = { vai: gsap.parseEase('power2.inOut'), sai: gsap.parseEase('power2.in'), pousa: gsap.parseEase('back.out(1.5)') };
 
   // O conjunto inteiro (moldura + peças) fica num grupo, posicionado em cima da caixa .palco.
   const grupo = new T.Group(); cena.add(grupo);
@@ -110,7 +122,7 @@ async function cena3d() {
   // Uma peça = um recorte retangular da textura. A geometria já nasce com o UV do recorte.
   // Frente e verso são dois planos colados; o verso fica virado 180 graus e só aparece quando a peça gira.
   function peca([x, y, w, h], matFrente, matVerso) {
-    const s = SANGRIA, geo = new T.PlaneGeometry((w + 2 * s) / U, (h + 2 * s) / U);
+    const s = SANLedgra, geo = new T.PlaneGeometry((w + 2 * s) / U, (h + 2 * s) / U);
     const u0 = (x - s) / LARG, u1 = (x + w + s) / LARG, v1 = 1 - (y - s) / ALT, v0 = 1 - (y + h + s) / ALT;
     geo.setAttribute('uv', new T.Float32BufferAttribute([u0, v1, u1, v1, u0, v0, u1, v0], 2));
     const g = new T.Group(), frente = new T.Mesh(geo, matFrente), verso = new T.Mesh(geo, matVerso);
@@ -212,21 +224,25 @@ async function cena3d() {
   botoes.forEach(b => b.addEventListener('click', () => { variante = b.dataset.v; history.replaceState(null, '', '#' + variante); marca(); desenha(); }));
   marca();
 
-  // A rolagem move um número de 0 a 1 com amortecimento (inércia) e encaixa nas quatro paradas.
-  gsap.registerPlugin(ScrollTrigger);
-  const estado = { f: 0 };
-  gsap.to(estado, {
-    f: 1, ease: 'none', onUpdate: () => desenha(estado.f),
-    scrollTrigger: {
-      trigger: pista, start: 'top top', end: 'bottom bottom', scrub: modoFoto ? true : .8,
-      snap: modoFoto ? null : { snapTo: 1 / (TELAS.length - 1), inertia: false, duration: { min: .3, max: .9 }, delay: .12, ease: 'power2.inOut' },
-    },
-  });
+  // A rolagem dá o alvo (0 a 1); a cada quadro o número desenhado anda um pouco até ele (inércia) e, ao chegar, os quadros param.
+  // Pista fora da tela = alvo parado em 0 ou 1 = nenhum quadro. Não há encaixe nas paradas: quem segura a tela inteira é a PAUSA.
+  let alvo = fracao, quadro = 0, antes = 0;
+  const passo = agora => {
+    const dt = limita((agora - antes) / 1000, 0, .1); antes = agora;
+    desenha(aproxima(fracao, alvo, dt, modoFoto ? 0 : AMORTECE));
+    quadro = fracao === alvo ? 0 : requestAnimationFrame(passo);
+  };
+  const aoRolar = () => {
+    alvo = rolado();
+    if (!quadro && alvo !== fracao) { antes = performance.now() - 16; quadro = requestAnimationFrame(passo); }
+  };
+  addEventListener('scroll', aoRolar, { passive: true });
+  addEventListener('resize', aoRolar);
 }
 
 // ───────────────────────── 6. PARTIDA ─────────────────────────
-// Modo simples (movimento reduzido, sem GSAP ou sem WebGL): só troca a imagem e o título com fade conforme a rolagem.
+// Modo simples (movimento reduzido ou sem WebGL): só troca a imagem e o título com fade conforme a rolagem.
 function modoSimples() { addEventListener('scroll', () => texto(rolado()), { passive: true }); }
 texto(rolado());
-if (reduz || parametros.has('simples') || !window.gsap || !window.ScrollTrigger) modoSimples();
+if (reduz || parametros.has('simples')) modoSimples();
 else cena3d().catch(erro => { console.warn('3D indisponível, fica a troca simples:', erro); document.documentElement.classList.remove('com3d'); modoSimples(); });
