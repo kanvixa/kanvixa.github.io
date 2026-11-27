@@ -58,6 +58,10 @@
   var TEXT_MIN = 4.5, TEXT_MIN_HIGH = 7, GRAPHIC_MIN = 3;
   var HIGH_CONTRAST_THEME = 'contrast';
 
+  // Storefront translation hook (see ../i18n.js). Without it the demo stays in English.
+  var pt = window.KX_LANG === 'pt';
+  var T = window.kxT || function (s) { return s; };
+
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, attrs, kids) {
     var node = document.createElement(tag);
@@ -111,14 +115,16 @@
 
   /* Tokens panel */
   function ratioText(ratio) {
-    return isNaN(ratio) ? 'n/a' : (Math.floor(ratio * 100) / 100).toFixed(2) + ':1';   // never rounded up
+    if (isNaN(ratio)) return 'n/a';
+    var text = (Math.floor(ratio * 100) / 100).toFixed(2) + ':1';   // never rounded up
+    return pt ? text.replace('.', ',') : text;
   }
   function renderPanel(themeId) {
     var theme = ThemeEngine.themes.filter(function (t) { return t.id === themeId; })[0];
     var values = ThemeEngine.readTokens(TOKENS.map(function (t) { return t.name; }));
     var textMin = themeId === HIGH_CONTRAST_THEME ? TEXT_MIN_HIGH : TEXT_MIN;
 
-    $('td-active').textContent = theme.label + ' · ' + theme.scheme;
+    $('td-active').textContent = T(theme.label) + ' · ' + T(theme.scheme);
 
     $('td-pairs').replaceChildren.apply($('td-pairs'), PAIRS.map(function (pair) {
       var ratio = ThemeEngine.contrast(values[pair.fg], values[pair.bg]);
@@ -131,9 +137,9 @@
       if (!pair.text) sample.style.border = '3px solid ' + values[pair.fg];
       return el('li', { class: 'td-pair' }, [
         sample,
-        el('span', { class: 'td-pair__name', text: pair.label, title: pair.fg + ' on ' + pair.bg }),
+        el('span', { class: 'td-pair__name', text: pair.label, title: pair.fg + (pt ? ' sobre ' : ' on ') + pair.bg }),
         el('span', { class: 'td-pair__ratio', text: ratioText(ratio) }),
-        el('span', { class: 'td-pair__level ' + (pass ? 'is-pass' : 'is-fail'), text: level, title: 'Minimum for this pair: ' + min + ':1' })
+        el('span', { class: 'td-pair__level ' + (pass ? 'is-pass' : 'is-fail'), text: level, title: (pt ? 'Mínimo para este par: ' + String(min).replace('.', ',') : 'Minimum for this pair: ' + min) + ':1' })
       ]);
     }));
 

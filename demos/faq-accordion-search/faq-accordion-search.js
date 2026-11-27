@@ -4,17 +4,24 @@
 const ROOT_SELECTOR = '.faq';
 const SINGLE_OPEN = true;        // true: opening one answer closes the others (not applied while a search is active)
 const MIN_CHARS = 2;             // the search starts at this many characters
-const INITIAL_QUERY = 'invoice'; // demo only: pre-filled search so the highlight is visible at once; use '' in a product
+/* The storefront can show this demo in Portuguese (window.KX_LANG and window.kxT, set by ../i18n.js).
+   On its own the demo stays in English and none of the PT branches below run. */
+const PT = window.KX_LANG === 'pt';
+const INITIAL_QUERY = PT ? 'fatura' : 'invoice'; // demo only: pre-filled search so the highlight is visible at once; use '' in a product
 
 (() => {
   const root = document.querySelector(ROOT_SELECTOR);
   if (!root) return;
   const input = root.querySelector('.faq-search__input'), clear = root.querySelector('.faq-search__clear');
   const status = root.querySelector('.faq-status'), empty = root.querySelector('.faq-empty');
+  /* How text is compared. In Portuguese the accents are dropped as well, so "historico" finds "histórico";
+     an accented letter becomes one plain letter, which keeps the text length the highlight relies on. */
+  const fold = PT ? (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase() : (s) => s.toLowerCase();
   /* For each item: the elements whose text is searched, and their original HTML to restore before each new highlight. */
   const items = [...root.querySelectorAll('.faq-item')].map((el) => {
     const parts = [...el.querySelectorAll('.faq-q, .faq-a p')];
-    return { el, parts, html: parts.map((p) => p.innerHTML), text: parts.map((p) => p.textContent).join(' ').toLowerCase() };
+    if (PT) parts.forEach((p) => { p.textContent = window.kxT(p.textContent); });   // index the text the visitor reads
+    return { el, parts, html: parts.map((p) => p.innerHTML), text: fold(parts.map((p) => p.textContent).join(' ')) };
   });
   let query = '';
 
@@ -25,20 +32,20 @@ const INITIAL_QUERY = 'invoice'; // demo only: pre-filled search so the highligh
     const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT), texts = [];
     while (walker.nextNode()) texts.push(walker.currentNode);
     texts.forEach((t) => {
-      let i = t.data.toLowerCase().lastIndexOf(q);
+      let i = fold(t.data).lastIndexOf(q);
       while (i !== -1) {
         const hit = t.splitText(i);
         hit.splitText(q.length);
         const mark = document.createElement('mark');
         hit.replaceWith(mark);
         mark.appendChild(hit);
-        i = i > 0 ? t.data.toLowerCase().lastIndexOf(q, i - 1) : -1;
+        i = i > 0 ? fold(t.data).lastIndexOf(q, i - 1) : -1;
       }
     });
   }
 
   function filter() {
-    const typed = input.value.trim().toLowerCase();
+    const typed = fold(input.value.trim());
     const q = typed.length >= MIN_CHARS ? typed : '';
     let shown = 0;
     items.forEach((it) => {
@@ -57,7 +64,9 @@ const INITIAL_QUERY = 'invoice'; // demo only: pre-filled search so the highligh
     query = q;
     clear.hidden = !input.value;
     empty.hidden = shown > 0;
-    status.textContent = q ? `${shown} of ${items.length} questions match “${typed}”.` : '';
+    status.textContent = !q ? '' : PT
+      ? `${shown} de ${items.length} perguntas com “${input.value.trim()}”.`
+      : `${shown} of ${items.length} questions match “${typed}”.`;
   }
 
   function openFromHash() {

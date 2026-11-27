@@ -31,9 +31,11 @@ a { color: inherit; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 750; font-size: 20px; font-stretch: 110%; letter-spacing: -0.02em; }
 .mark { width: 22px; height: 22px; border-radius: 6px 6px 6px 0; background: var(--accent); box-shadow: inset -6px -6px 0 color-mix(in srgb, var(--on-accent) 35%, transparent); }
 .brand-col { display: grid; gap: 3px; }
-.lang { display: flex; gap: 6px; align-items: center; font: 11px var(--mono); color: var(--dim); }
-.lang button { font: inherit; color: var(--dim); background: none; border: 0; padding: 2px 0; cursor: pointer; }
-.lang button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.lang { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 99px; width: max-content; }
+.lang button { display: inline-flex; align-items: center; gap: 5px; font: 600 10.5px/1 var(--mono); letter-spacing: .06em; color: var(--dim); background: none; border: 0; padding: 3px 8px 3px 3px; border-radius: 99px; cursor: pointer; }
+.lang svg { width: 14px; height: 14px; border-radius: 50%; opacity: .55; }
+.lang button[aria-pressed="true"] { background: var(--bg2); color: var(--ink); }
+.lang button[aria-pressed="true"] svg, .lang button:hover svg { opacity: 1; }
 .lang button:hover { color: var(--ink); }
 .nav { display: flex; gap: 4px; margin-right: auto; }
 .nav a { text-decoration: none; padding: 8px 12px; border-radius: 99px; color: var(--dim); font-size: 14px; }

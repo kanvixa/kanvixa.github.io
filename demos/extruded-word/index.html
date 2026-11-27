@@ -6,6 +6,8 @@
 <title>Extruded word · 3D type behind a headline</title>
 <link rel="stylesheet" href="extruded-word.css">
 <!-- Only external dependency: three.js 0.185.0 (MIT), fixed version, no build step -->
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.min.js",
@@ -29,7 +31,8 @@
   import { mount } from './extruded-word.js';
   // Test switches: ?nowebgl forces the fallback, ?reduced forces the still frame.
   const q = new URLSearchParams(location.search);
-  mount(document.getElementById('stage'), { forceFallback: q.has('nowebgl'), reducedMotion: q.has('reduced') ? true : null });
+  // The bundled font only has R U A N S I Q E H B, so the Portuguese word is picked from the same letters.
+  mount(document.getElementById('stage'), { word: window.KX_LANG === 'pt' ? 'SUBA' : 'RISE', forceFallback: q.has('nowebgl'), reducedMotion: q.has('reduced') ? true : null });
 </script>
 </body>
 </html>

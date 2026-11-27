@@ -43,6 +43,14 @@
     roles: [{ value: 'member', label: 'Member' }, { value: 'manager', label: 'Manager' }, { value: 'admin', label: 'Administrator' }]
   };
   var STATUS_TONE = { Active: 'success', Paused: 'warning', Done: 'neutral' };
+
+  // Storefront translation hook (see ../i18n.js). Without it the showcase stays in English.
+  var pt = window.KX_LANG === 'pt';
+  var T = window.kxT || function (s) { return s; };
+  if (pt) {   // translated at the source, so search and sorting work on the text the visitor sees
+    DATA.projects.forEach(function (p) { p.name = T(p.name); });
+    DATA.weekly.forEach(function (d) { d.label = d.label.replace('W', 'S'); });
+  }
   var LOADING_MS = 1800;   // how long the "Run export" button stays in its loading state
 
   var h = ui.h;
@@ -51,7 +59,7 @@
   var nav = document.getElementById('vk-nav-list');
   var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-  function money(n) { return '$' + n.toLocaleString('en-US'); }
+  function money(n) { return pt ? 'US$ ' + n.toLocaleString('pt-BR') : '$' + n.toLocaleString('en-US'); }
   function row() { return h('div', { class: 'vk-row' }, Array.prototype.slice.call(arguments)); }
   function stack() { return h('div', { class: 'vk-stack' }, Array.prototype.slice.call(arguments)); }
   function note(text) { return h('p', { class: 'vk-note', role: 'status' }, text); }
@@ -83,7 +91,7 @@
     } },
 
     { id: 'bar-chart', title: 'Bar chart', call: 'ui.barChart()', span: 3, build: function () {
-      return [ui.barChart({ label: 'Tasks completed per week', data: DATA.weekly }), h('p', { class: 'vk-note' }, 'Tasks completed per week. The highest week is highlighted.')];
+      return [ui.barChart({ label: T('Tasks completed per week'), data: DATA.weekly }), h('p', { class: 'vk-note' }, 'Tasks completed per week. The highest week is highlighted.')];
     } },
 
     { id: 'alert', title: 'Alert', call: 'ui.alert()', span: 3, build: function () {
@@ -102,7 +110,7 @@
 
     { id: 'sparkline', title: 'Sparkline', call: 'ui.sparkline()', span: 2, build: function () {
       return [h('ul', { class: 'vk-list' }, DATA.trends.map(function (t) {
-        return h('li', { class: 'vk-trend' }, h('span', null, t.label), ui.sparkline({ values: t.values, label: t.label + ' trend' }), h('strong', null, t.value));
+        return h('li', { class: 'vk-trend' }, h('span', null, t.label), ui.sparkline({ values: t.values, label: pt ? 'Tendência: ' + T(t.label) : t.label + ' trend' }), h('strong', null, t.value));
       }))];
     } },
 
@@ -138,7 +146,8 @@
         var q = query.trim().toLowerCase();
         var found = DATA.people.filter(function (name) { return name.toLowerCase().indexOf(q) >= 0; });
         list.replaceChildren.apply(list, found.map(function (name) { return h('li', { class: 'vk-person' }, name); }));
-        status.textContent = found.length ? 'Showing ' + found.length + ' of ' + DATA.people.length + ' people.' : 'No person matches this search.';
+        status.textContent = !found.length ? 'No person matches this search.' :
+          pt ? 'Exibindo ' + found.length + ' de ' + DATA.people.length + ' pessoas.' : 'Showing ' + found.length + ' of ' + DATA.people.length + ' people.';
       }
       paint('');
       return [stack(ui.search({ label: 'Search people', placeholder: 'Search people', onInput: paint }), status, list)];
@@ -148,8 +157,8 @@
       var status = note('Status: All. No tags are selected.');
       var state = { status: 'all', tags: [] };
       function paint() {
-        status.textContent = 'Status: ' + (state.status === 'all' ? 'All' : state.status) + '. ' +
-          (state.tags.length ? 'Tags: ' + state.tags.join(', ') + '.' : 'No tags are selected.');
+        status.textContent = 'Status: ' + T(state.status === 'all' ? 'All' : state.status) + '. ' +
+          (state.tags.length ? 'Tags: ' + state.tags.map(T).join(', ') + '.' : pt ? 'Nenhuma tag selecionada.' : 'No tags are selected.');
       }
       return [stack(
         h('div', { class: 'vk-label' }, 'One choice'),
@@ -163,7 +172,7 @@
       return [ui.tabs({ label: 'Project sections', tabs: [
         { id: 'summary', label: 'Summary', content: h('p', { class: 'vk-text' }, 'The project is on schedule. Three milestones were delivered and two remain.') },
         { id: 'activity', label: 'Activity', content: ui.timeline({ items: DATA.timeline.slice(0, 2) }) },
-        { id: 'members', label: 'Members', content: h('p', { class: 'vk-text' }, DATA.people.slice(0, 4).join(', ') + ' work on this project.') }
+        { id: 'members', label: 'Members', content: h('p', { class: 'vk-text' }, DATA.people.slice(0, 4).join(', ') + (pt ? ' trabalham neste projeto.' : ' work on this project.')) }
       ] })];
     } },
 
@@ -174,7 +183,7 @@
         { name: 'seats', label: 'Seats', type: 'number', value: '1', validate: function (v) { return v && (v < 1 || v > 50) ? 'Enter a number between 1 and 50.' : ''; } },
         { name: 'role', label: 'Role', type: 'select', options: DATA.roles }
       ], onSubmit: function (values) {
-        ui.toast({ message: 'An invitation for ' + values.name + ' was prepared. This demo sends nothing.', tone: 'success' });
+        ui.toast({ message: pt ? 'Convite para ' + values.name + ' preparado. Esta demonstração não envia nada.' : 'An invitation for ' + values.name + ' was prepared. This demo sends nothing.', tone: 'success' });
         form.clear();
       } });
       return [form];
@@ -196,7 +205,8 @@
           return (state.status === 'all' || p.status === state.status) && (p.name + ' ' + p.owner).toLowerCase().indexOf(q) >= 0;
         });
         table.setRows(rows);
-        status.textContent = 'Showing ' + rows.length + ' of ' + DATA.projects.length + ' projects. Select a column heading to sort.';
+        status.textContent = pt ? 'Exibindo ' + rows.length + ' de ' + DATA.projects.length + ' projetos. Selecione o título de uma coluna para ordenar.' :
+          'Showing ' + rows.length + ' of ' + DATA.projects.length + ' projects. Select a column heading to sort.';
       }
       paint();
       return [h('div', { class: 'vk-toolbar' },
@@ -234,8 +244,8 @@
       function open() {
         var project = DATA.projects[0];
         var drawer = ui.drawer({ title: project.name, content: stack(
-          row(ui.badge({ label: project.status, tone: STATUS_TONE[project.status] }), ui.badge({ label: project.tasks + ' open tasks', dot: false })),
-          h('p', { class: 'vk-text' }, 'Owner: ' + project.owner + '. Budget: ' + money(project.budget) + '.'),
+          row(ui.badge({ label: project.status, tone: STATUS_TONE[project.status] }), ui.badge({ label: project.tasks + (pt ? ' tarefas abertas' : ' open tasks'), dot: false })),
+          h('p', { class: 'vk-text' }, (pt ? 'Responsável: ' : 'Owner: ') + project.owner + (pt ? '. Orçamento: ' : '. Budget: ') + money(project.budget) + '.'),
           ui.progress({ label: 'Milestones delivered', value: 60 }),
           ui.timeline({ items: DATA.timeline })),
           actions: [ui.button({ label: 'Close', onClick: function () { drawer.dismiss(); } })] });
@@ -269,5 +279,5 @@
     nav.appendChild(h('li', null, h('a', { class: 'vk-nav__link', href: '#sec-' + s.id, onclick: function (e) { e.preventDefault(); goTo(section, heading); } }, s.title)));
   });
 
-  document.getElementById('vk-count').textContent = SECTIONS.length + ' components';
+  document.getElementById('vk-count').textContent = SECTIONS.length + (pt ? ' componentes' : ' components');
 })();

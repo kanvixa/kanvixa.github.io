@@ -82,11 +82,12 @@
   raiz.classList.add('js');
 
   /* Rodapé: separa o nome em letras uma vez só (o leitor de tela continua lendo o nome inteiro) */
+  const diz = t => (window.kxT ? window.kxT(t) : t);   // texto no idioma da loja (i18n.js); sem ela, fica como está
   const nome = um('#t-fim');
-  nome.setAttribute('aria-label', nome.textContent.trim());
   todosDe('.pal', nome).forEach(p => {
-    p.innerHTML = Array.from(p.textContent).map(c => '<span class="l" aria-hidden="true">' + c + '</span>').join('');
+    p.innerHTML = Array.from(diz(p.textContent)).map(c => '<span class="l" aria-hidden="true">' + c + '</span>').join('');
   });
+  nome.setAttribute('aria-label', nome.textContent.trim());
   const letras = todosDe('.l', nome);
 
   let animando = false;   // movimento permitido
@@ -107,7 +108,7 @@
     if (i !== ativa) {
       ativa = i;
       contNum.textContent = dois(i) + ' / ' + dois(secoes.length - 1);
-      contNome.textContent = secoes[i].dataset.secao;
+      contNome.textContent = diz(secoes[i].dataset.secao);
       if (animando) [contNum, contNome].forEach((el, k) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: k * 80, fill: 'backwards' }));
     }
 

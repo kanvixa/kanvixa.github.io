@@ -119,7 +119,8 @@
   "prompts": true,
   "sources": [
    "demos/barcode-128/barcode-128.js",
-   "demos/barcode-128/index.html"
+   "demos/barcode-128/index.html",
+   "demos/barcode-128/pt.js"
   ]
  },
  {
@@ -191,7 +192,8 @@
   "prompts": true,
   "sources": [
    "demos/button-loading-morph/button-loading-morph.js",
-   "demos/button-loading-morph/index.html"
+   "demos/button-loading-morph/index.html",
+   "demos/button-loading-morph/pt.js"
   ]
  },
  {
@@ -212,7 +214,8 @@
   "prompts": true,
   "sources": [
    "demos/button-magnetic/button-magnetic.js",
-   "demos/button-magnetic/index.html"
+   "demos/button-magnetic/index.html",
+   "demos/button-magnetic/pt.js"
   ]
  },
  {
@@ -284,7 +287,8 @@
   "prompts": true,
   "sources": [
    "demos/card-glass-profile/card-glass-profile.js",
-   "demos/card-glass-profile/index.html"
+   "demos/card-glass-profile/index.html",
+   "demos/card-glass-profile/pt.js"
   ]
  },
  {
@@ -425,7 +429,8 @@
   "sources": [
    "demos/cursor-blend-ring/cursor-blend-ring.css",
    "demos/cursor-blend-ring/cursor-blend-ring.js",
-   "demos/cursor-blend-ring/index.html"
+   "demos/cursor-blend-ring/index.html",
+   "demos/cursor-blend-ring/pt.js"
   ]
  },
  {
@@ -1058,7 +1063,8 @@
   "prompts": true,
   "sources": [
    "demos/mini-kpi-card/index.html",
-   "demos/mini-kpi-card/mini-kpi-card.js"
+   "demos/mini-kpi-card/mini-kpi-card.js",
+   "demos/mini-kpi-card/pt.js"
   ]
  },
  {
@@ -1113,7 +1119,8 @@
   "prompts": true,
   "sources": [
    "demos/mockup-phone/index.html",
-   "demos/mockup-phone/mockup-phone.css"
+   "demos/mockup-phone/mockup-phone.css",
+   "demos/mockup-phone/pt.js"
   ]
  },
  {
@@ -1170,6 +1177,7 @@
    "demos/open-confetti-celebrate/celebrate.css",
    "demos/open-confetti-celebrate/celebrate.js",
    "demos/open-confetti-celebrate/index.html",
+   "demos/open-confetti-celebrate/pt.js",
    "demos/open-confetti-celebrate/THIRD_PARTY.md",
    "demos/open-confetti-celebrate/vendor/confetti.module.mjs",
    "demos/open-confetti-celebrate/vendor/LICENSE",
@@ -1196,6 +1204,7 @@
    "demos/open-globe-arcs/globe.css",
    "demos/open-globe-arcs/globe.js",
    "demos/open-globe-arcs/index.html",
+   "demos/open-globe-arcs/pt.js",
    "demos/open-globe-arcs/THIRD_PARTY.md",
    "demos/open-globe-arcs/vendor/index.d.ts",
    "demos/open-globe-arcs/vendor/index.esm.js",
@@ -1223,6 +1232,7 @@
    "demos/open-icon-explorer/explorer.css",
    "demos/open-icon-explorer/explorer.js",
    "demos/open-icon-explorer/index.html",
+   "demos/open-icon-explorer/pt.js",
    "demos/open-icon-explorer/THIRD_PARTY.md",
    "demos/open-icon-explorer/vendor/icon-nodes.json",
    "demos/open-icon-explorer/vendor/LICENSE",
@@ -1248,6 +1258,7 @@
   "prompts": true,
   "sources": [
    "demos/open-smooth-scroll-story/index.html",
+   "demos/open-smooth-scroll-story/pt.js",
    "demos/open-smooth-scroll-story/story.css",
    "demos/open-smooth-scroll-story/story.js",
    "demos/open-smooth-scroll-story/THIRD_PARTY.md",
@@ -1462,6 +1473,7 @@
   "prompts": true,
   "sources": [
    "demos/text-gradient-shine/index.html",
+   "demos/text-gradient-shine/pt.js",
    "demos/text-gradient-shine/text-gradient-shine.css",
    "demos/text-gradient-shine/text-gradient-shine.js"
   ]
@@ -1484,6 +1496,7 @@
   "prompts": true,
   "sources": [
    "demos/text-scramble/index.html",
+   "demos/text-scramble/pt.js",
    "demos/text-scramble/text-scramble.css",
    "demos/text-scramble/text-scramble.js"
   ]
@@ -1574,6 +1587,7 @@
   "prompts": true,
   "sources": [
    "demos/topo-lines/index.html",
+   "demos/topo-lines/pt.js",
    "demos/topo-lines/topo-lines.css",
    "demos/topo-lines/topo-lines.js"
   ]

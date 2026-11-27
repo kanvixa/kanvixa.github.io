@@ -77,7 +77,13 @@ function init() {
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const fmt = (n) => n.toLocaleString('en-US');
+  /* Storefront translation: kxT and KX_LANG come from ../i18n.js. Without them everything stays in English. */
+  const T = window.kxT || ((s) => s);
+  const PT = window.KX_LANG === 'pt';
+  DATA.unit = T(DATA.unit);
+  Object.values(DATA.cities).forEach((c) => { c.name = T(c.name); });
+  Object.keys(STATUS).forEach((k) => { STATUS[k] = T(STATUS[k]); });
+  const fmt = (n) => n.toLocaleString(PT ? 'pt-BR' : 'en-US');
   const svgEl = (name, attrs, parent) => {
     const node = document.createElementNS(SVG_NS, name);
     Object.keys(attrs).forEach((k) => node.setAttribute(k, attrs[k]));
@@ -178,9 +184,9 @@ function init() {
     row.className = 'rm-row' + (late ? ' is-delayed' : '');
     row.setAttribute('aria-pressed', 'false');
     row.innerHTML =
-      '<span class="rm-row-path">' + esc(city(route.from).name) + ' <span aria-hidden="true">→</span><span class="rm-sr">to</span> ' + esc(city(route.to).name) + '</span>' +
+      '<span class="rm-row-path">' + esc(city(route.from).name) + ' <span aria-hidden="true">→</span><span class="rm-sr">' + (PT ? 'para' : 'to') + '</span> ' + esc(city(route.to).name) + '</span>' +
       '<span class="rm-row-vol">' + fmt(route.volume) + '<span class="rm-sr"> ' + esc(DATA.unit) + '</span></span>' +
-      '<span class="rm-row-id">' + esc(route.id) + '</span>' +
+      '<span class="rm-row-id" data-label="pinned">' + esc(route.id) + '</span>' +   // data-label feeds the "· pinned" mark in the CSS
       '<span class="rm-pill' + (late ? ' is-delayed' : '') + '">' + esc(STATUS[route.status] || route.status) + '</span>';
     row.addEventListener('mouseenter', () => setHover(route.id));
     row.addEventListener('mouseleave', () => setHover(null));
@@ -224,7 +230,7 @@ function init() {
     });
 
     document.querySelectorAll('#filter button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
-    $('count').textContent = 'Showing ' + visible.length + ' of ' + DATA.routes.length;
+    $('count').textContent = (PT ? 'Exibindo ' : 'Showing ') + visible.length + (PT ? ' de ' : ' of ') + DATA.routes.length;
     $('empty').hidden = visible.length > 0;
     list.scrollTop = 0;
     paint();
@@ -248,7 +254,7 @@ function init() {
       pinNodes[code].pin.classList.toggle('is-active', !!active && (active.from === code || active.to === code));
     });
     detail.innerHTML = active
-      ? '<b>' + esc(active.id) + '</b> · ' + esc(city(active.from).name) + ' to ' + esc(city(active.to).name) + ' · <b>' +
+      ? '<b>' + esc(active.id) + '</b> · ' + esc(city(active.from).name) + (PT ? ' para ' : ' to ') + esc(city(active.to).name) + ' · <b>' +
         fmt(active.volume) + '</b> ' + esc(DATA.unit) + ' · ' + esc(STATUS[active.status] || active.status)
       : 'Point at a route, or focus it in the list, to highlight it. Select a route to keep it highlighted.';
   }

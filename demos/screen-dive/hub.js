@@ -17,7 +17,8 @@ const SEM_VT = new URLSearchParams(location.search).has('semvt') || !document.st
 
 // Com efeitos: modo demonstração e a pessoa não pediu movimento reduzido.
 const comEfeitos = () => hub.dataset.efeitos === 'demo' && !reduz.matches;
-const numero = n => Math.round(n).toLocaleString('en-US');
+const pt = window.KX_LANG === 'pt'; // português só quando a loja pediu (i18n.js); os demais textos vêm do pt.js
+const numero = n => Math.round(n).toLocaleString(pt ? 'pt-BR' : 'en-US');
 
 // ───────────── dados fictícios dos sistemas ─────────────
 const SISTEMAS = {
@@ -261,7 +262,7 @@ function pintarFluxo() {
     li.querySelector('.num').textContent = estado === 'feito' ? '✓' : i + 1;
     li.toggleAttribute('aria-current', estado === 'ativo');
   });
-  pecas.contagem.textContent = fim ? 'Done: 6 of 6' : ativo < 0 ? 'Ready to start' : `Step ${ativo + 1} of 6`;
+  pecas.contagem.textContent = fim ? 'Done: 6 of 6' : ativo < 0 ? 'Ready to start' : pt ? `Passo ${ativo + 1} de 6` : `Step ${ativo + 1} of 6`;
   // No último passo o número do painel muda de verdade: 128 vira 129 (e volta a 128 ao repetir).
   const n = pecas.notas.querySelector('[data-conta]');
   const total = ativo >= PASSOS.length - 1 ? 129 : 128;

@@ -45,6 +45,11 @@ const TEXT = {
   failureOff: 'The connection failure test is off.'
 };
 
+/* Language: inside the storefront, ../i18n.js sets window.KX_LANG and window.kxT. Without them everything stays in English. */
+const pt = window.KX_LANG === 'pt';
+const T = (s) => (pt && window.kxT ? window.kxT(s) : s);
+if (pt) (function translate(o) { for (const k in o) { if (typeof o[k] === 'string') o[k] = T(o[k]); else if (o[k] && typeof o[k] === 'object') translate(o[k]); } })([DATA, TEXT]);
+
 let current = DATA;             // last data that loaded
 let simulateFailure = false;    // test switch: button in the controls, or the T key
 
@@ -80,9 +85,12 @@ function sampleUpdate(previous) {
 /* ---------- rendering ---------- */
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const fmt = (n) => Number(n).toLocaleString('en-US');
+const fmt = (n) => Number(n).toLocaleString(pt ? 'pt-BR' : 'en-US');
 const hhmm = (d) => d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-const longDate = (d) => d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+const longDate = (d) => {
+  const s = d.toLocaleDateString(pt ? 'pt-BR' : 'en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+  return pt ? s[0].toUpperCase() + s.slice(1) : s;   // pt-BR starts the weekday in lower case
+};
 
 const RENDER = {
   kpi(s) {
@@ -91,9 +99,9 @@ const RENDER = {
     return '<div class="tw-kpi">' +
       '<p class="tw-kpi-value">' + fmt(s.value) + ' <span class="tw-kpi-unit">' + esc(s.unit) + '</span></p>' +
       '<div class="tw-meter" aria-hidden="true"><div class="tw-meter-fill" style="width:' + Math.min(100, pct) + '%"></div></div>' +
-      '<div class="tw-kpi-row"><p>' + pct + '% of the target of ' + fmt(s.target) + ' ' + esc(s.unit) + '</p>' +
+      '<div class="tw-kpi-row"><p>' + pct + (pt ? '% da meta de ' : '% of the target of ') + fmt(s.target) + ' ' + esc(s.unit) + '</p>' +
       '<p class="tw-delta' + (up ? '' : ' is-down') + '"><span aria-hidden="true">' + (up ? '▲' : '▼') + '</span> ' +
-      (up ? 'Up ' : 'Down ') + Math.abs(s.deltaPct).toFixed(1) + '% ' + esc(s.deltaLabel) + '</p></div></div>';
+      (pt ? (up ? 'Alta de ' : 'Queda de ') + Math.abs(s.deltaPct).toFixed(1).replace('.', ',') : (up ? 'Up ' : 'Down ') + Math.abs(s.deltaPct).toFixed(1)) + '% ' + esc(s.deltaLabel) + '</p></div></div>';
   },
   ranking(s) {
     const rows = s.rows.slice().sort((a, b) => b.value - a.value).slice(0, 5);
@@ -118,8 +126,8 @@ const RENDER = {
     const last = pts[pts.length - 1];
     const peak = pts.reduce((a, b) => (b.y > a.y ? b : a));
     return '<div class="tw-line">' +
-      '<p class="tw-line-now"><b>' + fmt(last.y) + '</b> ' + esc(s.unit) + ' in the hour to ' + esc(last.x) +
-      '. The peak today was ' + fmt(peak.y) + ' at ' + esc(peak.x) + '.</p>' +
+      '<p class="tw-line-now"><b>' + fmt(last.y) + '</b> ' + esc(s.unit) + (pt ? ' na hora encerrada às ' : ' in the hour to ') + esc(last.x) +
+      (pt ? '. O pico de hoje foi de ' : '. The peak today was ') + fmt(peak.y) + (pt ? ', às ' : ' at ') + esc(peak.x) + '.</p>' +
       '<div class="tw-chart" aria-hidden="true">' +
       '<div class="tw-chart-y">' + [3, 2, 1, 0].map((g) => '<span>' + fmt(Math.round(top * g / 3)) + '</span>').join('') + '</div>' +
       '<div class="tw-chart-plot"><svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">' +
@@ -162,7 +170,7 @@ const sections = DATA.slides.map((s, i) => {
 
 function renderSlides() {
   current.slides.slice(0, count).forEach((s, i) => {
-    sections[i].setAttribute('aria-label', (i + 1) + ' of ' + count + ': ' + s.label);
+    sections[i].setAttribute('aria-label', (i + 1) + (pt ? ' de ' : ' of ') + count + ': ' + s.label);
     sections[i].firstChild.textContent = s.label;
     sections[i].lastChild.innerHTML = RENDER[s.type] ? RENDER[s.type](s) : '';
   });
@@ -191,7 +199,7 @@ function show() {
     section.inert = !active;
   });
   $('indicator').textContent = (index + 1) + ' / ' + count;
-  $('indicatorText').textContent = 'Slide ' + (index + 1) + ' of ' + count;
+  $('indicatorText').textContent = 'Slide ' + (index + 1) + (pt ? ' de ' : ' of ') + count;
   progress.style.transform = 'scaleX(0)';
 }
 
@@ -222,7 +230,7 @@ function refresh() {
 function setPaused(value) {
   paused = value;
   $('paused').hidden = !paused;
-  $('pauseBtn').setAttribute('aria-label', paused ? 'Resume rotation' : 'Pause rotation');
+  $('pauseBtn').setAttribute('aria-label', T(paused ? 'Resume rotation' : 'Pause rotation'));
   $('pauseIcon').setAttribute('d', paused ? 'M8 5l11 7-11 7z' : 'M9 5v14M15 5v14');
   stage.setAttribute('aria-live', paused ? 'polite' : 'off');
 }
@@ -303,7 +311,7 @@ function toggleFullscreen() {
   }
 }
 document.addEventListener('fullscreenchange', () => {
-  $('fsBtn').setAttribute('aria-label', document.fullscreenElement ? 'Exit full screen' : 'Enter full screen');
+  $('fsBtn').setAttribute('aria-label', T(document.fullscreenElement ? 'Exit full screen' : 'Enter full screen'));
 });
 
 function toggleFailure() {

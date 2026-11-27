@@ -1,7 +1,7 @@
 'use strict';
 
 /* ---------- Options ---------- */
-const DEFAULT_TEXT = 'HANDLE WITH CARE';
+const DEFAULT_TEXT = (window.kxT || ((s) => s))('HANDLE WITH CARE');   // kxT: storefront translation, absent elsewhere
 const MAX_CHARS = 18;     // also sets the input maxlength and the width of the tape window
 const STEP_MS = 90;       // time per character cell
 const UPPERCASE = true;
@@ -28,7 +28,7 @@ function shelve(text) {
 }
 
 function announceDone() {
-  statusEl.textContent = 'Label printed: ' + current;
+  statusEl.textContent = (window.KX_LANG === 'pt' ? 'Etiqueta impressa: ' : 'Label printed: ') + current;
 }
 
 // The whole cycle (feed, cut, settle) is CSS on `.rig.is-printing`.

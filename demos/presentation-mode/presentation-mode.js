@@ -48,10 +48,16 @@ const REPORT = {
   ]
 };
 
+/* Language: inside the storefront, ../i18n.js sets window.KX_LANG and window.kxT. Without them everything stays in English. */
+const pt = typeof window !== 'undefined' && window.KX_LANG === 'pt';
+const T = (s) => (pt && window.kxT ? window.kxT(s) : s);
+const num = (v) => (pt ? String(v).replace('.', ',') : v);   // decimal comma in Portuguese
+if (pt) (function translate(o) { for (const k in o) { if (typeof o[k] === 'string') o[k] = T(o[k]); else if (o[k] && typeof o[k] === 'object') translate(o[k]); } })(REPORT);
+
 const OPTIONS = {
   swipePx: 48,          // horizontal distance that counts as a swipe
   noteMs: 6000,         // how long a status message stays on screen
-  outlineFile: 'presentation-outline.md'
+  outlineFile: pt ? 'roteiro-da-apresentacao.md' : 'presentation-outline.md'
 };
 const FIG_COLORS = ['var(--accent)', 'var(--fig-2)', 'var(--fig-3)', 'var(--fig-4)'];
 
@@ -71,19 +77,19 @@ function buildOutline(report) {
   buildSlides(report).forEach((s, i) => {
     lines.push(`## ${i + 1}. ${s.title}`, '');
     if (s.caption) lines.push(s.caption, '');
-    lines.push(`Notes: ${s.notes || 'There are no notes for this slide.'}`, '');
+    lines.push(`${pt ? 'Notas' : 'Notes'}: ${s.notes || T('There are no notes for this slide.')}`, '');
   });
   return lines.join('\n');
 }
 
 /* ---------- figures: one small SVG per section, used in the report and in the slide ---------- */
-const figureAlt = (s, name) => `${name}. ${s.data.map((d) => `${d.label}: ${d.value}${s.unit || ''}`).join(', ')}.${s.target ? ` Target: ${s.target}${s.unit || ''}.` : ''}`;
+const figureAlt = (s, name) => `${T(name)}. ${s.data.map((d) => `${d.label}: ${num(d.value)}${s.unit || ''}`).join(', ')}.${s.target ? ` ${pt ? 'Meta' : 'Target'}: ${num(s.target)}${s.unit || ''}.` : ''}`;
 
 function figBars(s) {
   const W = 400, H = 200, max = Math.max(...s.data.map((d) => d.value)) || 1, band = W / s.data.length, bw = band * 0.56;
   return `<svg class="pm-fig" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(figureAlt(s, 'Bar chart'))}">${s.data.map((d, i) => {
     const h = d.value / max * (H - 60), x = band * i + (band - bw) / 2, y = H - 30 - h, mid = r(x + bw / 2);
-    return `<rect class="pm-fig-bar${i === s.data.length - 1 ? ' is-accent' : ''}" x="${r(x)}" y="${r(y)}" width="${r(bw)}" height="${r(h)}" rx="4"/><text class="pm-fig-val" x="${mid}" y="${r(y - 8)}" text-anchor="middle">${esc(d.value + (s.unit || ''))}</text><text class="pm-fig-lbl" x="${mid}" y="${H - 8}" text-anchor="middle">${esc(d.label)}</text>`;
+    return `<rect class="pm-fig-bar${i === s.data.length - 1 ? ' is-accent' : ''}" x="${r(x)}" y="${r(y)}" width="${r(bw)}" height="${r(h)}" rx="4"/><text class="pm-fig-val" x="${mid}" y="${r(y - 8)}" text-anchor="middle">${esc(num(d.value) + (s.unit || ''))}</text><text class="pm-fig-lbl" x="${mid}" y="${H - 8}" text-anchor="middle">${esc(d.label)}</text>`;
   }).join('')}</svg>`;
 }
 
@@ -95,7 +101,7 @@ function figLine(s) {
   return `<svg class="pm-fig" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(figureAlt(s, 'Line chart'))}">${target}
     <path class="pm-fig-line" d="${v.map((val, i) => (i ? 'L' : 'M') + x(i) + ',' + y(val)).join('')}"/>
     <circle class="pm-fig-dot" cx="${x(n - 1)}" cy="${y(v[n - 1])}" r="5"/>
-    <text class="pm-fig-val" x="${x(n - 1)}" y="${y(v[n - 1]) - 12}" text-anchor="middle">${esc(v[n - 1] + unit)}</text>
+    <text class="pm-fig-val" x="${x(n - 1)}" y="${y(v[n - 1]) - 12}" text-anchor="middle">${esc(num(v[n - 1]) + unit)}</text>
     <text class="pm-fig-lbl" x="16" y="${H - 8}">${esc(s.data[0].label)}</text>
     <text class="pm-fig-lbl" x="${x(n - 1)}" y="${H - 8}" text-anchor="middle">${esc(s.data[n - 1].label)}</text></svg>`;
 }
@@ -109,8 +115,8 @@ function figDonut(s) {
     return ring;
   }).join('');
   const top = s.data.reduce((a, d) => (d.value > a.value ? d : a), s.data[0]);
-  return `<div class="pm-fig-donut"><svg class="pm-fig" viewBox="0 0 200 200" aria-hidden="true" focusable="false">${rings}<text class="pm-fig-center" x="100" y="104" text-anchor="middle">${esc(top.value + unit)}</text><text class="pm-fig-lbl" x="100" y="124" text-anchor="middle">${esc(top.label)}</text></svg>
-    <ul class="pm-fig-legend">${s.data.map((d, i) => `<li><i style="background:${FIG_COLORS[i % FIG_COLORS.length]}" aria-hidden="true"></i><span>${esc(d.label)}</span><b>${esc(d.value + unit)}</b></li>`).join('')}</ul></div>`;
+  return `<div class="pm-fig-donut"><svg class="pm-fig" viewBox="0 0 200 200" aria-hidden="true" focusable="false">${rings}<text class="pm-fig-center" x="100" y="104" text-anchor="middle">${esc(num(top.value) + unit)}</text><text class="pm-fig-lbl" x="100" y="124" text-anchor="middle">${esc(top.label)}</text></svg>
+    <ul class="pm-fig-legend">${s.data.map((d, i) => `<li><i style="background:${FIG_COLORS[i % FIG_COLORS.length]}" aria-hidden="true"></i><span>${esc(d.label)}</span><b>${esc(num(d.value) + unit)}</b></li>`).join('')}</ul></div>`;
 }
 
 function figure(s) {
@@ -126,7 +132,7 @@ function slideHTML(report, s, i, n, enter) {
   if (s.kind === 'title') {
     return `<div class="${cls} is-title"><p class="pm-kicker">${esc(report.eyebrow)}</p><span class="pm-rule" aria-hidden="true"></span><h2 class="pm-slide-title">${esc(s.title)}</h2><p class="pm-slide-sub">${esc(report.subtitle)}</p><p class="pm-slide-meta">${esc(report.author)} · ${esc(report.date)}</p></div>`;
   }
-  return `<div class="${cls}"><p class="pm-kicker">Section ${i} of ${n - 1}</p><h2 class="pm-slide-title">${esc(s.title)}</h2><div class="pm-slide-body">${figure(s)}</div><p class="pm-slide-cap">${esc(s.caption || '')}</p></div>`;
+  return `<div class="${cls}"><p class="pm-kicker">${pt ? `Seção ${i} de ${n - 1}` : `Section ${i} of ${n - 1}`}</p><h2 class="pm-slide-title">${esc(s.title)}</h2><div class="pm-slide-body">${figure(s)}</div><p class="pm-slide-cap">${esc(s.caption || '')}</p></div>`;
 }
 
 /* ---------- the screen (DOM) ---------- */
@@ -144,15 +150,17 @@ function startPresentationMode() {
   let index = 0, presenting = false, gridOpen = false, opener = null, startedAt = 0, timerId = 0, noteId = 0;
 
   /* A thumbnail: the slide as a picture, with a button laid over it. */
-  const thumb = (s, i, label, caption) => `<li class="pm-thumb"><div class="pm-slide" aria-hidden="true">${slideHTML(REPORT, s, i, N, '')}</div>${caption ? `<p class="pm-thumb-label" aria-hidden="true">${i + 1} · ${esc(s.title)}</p>` : ''}<button type="button" class="pm-thumb-btn" data-go="${i}" aria-label="${esc(label + ' ' + (i + 1) + ': ' + s.title)}">${caption ? '' : `<span class="pm-thumb-num" aria-hidden="true">${i + 1}</span>`}</button></li>`;
+  const thumb = (s, i, label, caption) => `<li class="pm-thumb"><div class="pm-slide" aria-hidden="true">${slideHTML(REPORT, s, i, N, '')}</div>${caption ? `<p class="pm-thumb-label" aria-hidden="true">${i + 1} · ${esc(s.title)}</p>` : ''}<button type="button" class="pm-thumb-btn" data-go="${i}" aria-label="${esc(T(label) + ' ' + (i + 1) + ': ' + s.title)}">${caption ? '' : `<span class="pm-thumb-num" aria-hidden="true">${i + 1}</span>`}</button></li>`;
 
   /* ----- report view ----- */
   $('pmEyebrow').textContent = REPORT.eyebrow;
   $('pmTitle').textContent = REPORT.title;
   $('pmMeta').textContent = `${REPORT.subtitle} ${REPORT.author} · ${REPORT.date}`;
-  $('pmReport').innerHTML = REPORT.sections.map((s, i) => `<article class="pm-sec"><div class="pm-sec-text"><p class="pm-kicker">Section ${i + 1}</p><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p></div><div class="pm-sec-fig">${figure(s)}<p class="pm-cap">${esc(s.caption || '')}</p></div></article>`).join('');
+  $('pmReport').innerHTML = REPORT.sections.map((s, i) => `<article class="pm-sec"><div class="pm-sec-text"><p class="pm-kicker">${pt ? 'Seção' : 'Section'} ${i + 1}</p><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p></div><div class="pm-sec-fig">${figure(s)}<p class="pm-cap">${esc(s.caption || '')}</p></div></article>`).join('');
   $('pmPreview').innerHTML = slideHTML(REPORT, SLIDES[0], 0, N, '');
-  $('pmPreviewText').textContent = `Slide 1 of ${N}. The title and each section of the report become one slide. Select a slide below to start from it.`;
+  $('pmPreviewText').textContent = pt
+    ? `Slide 1 de ${N}. O título e cada seção do relatório viram um slide. Selecione um slide abaixo para começar por ele.`
+    : `Slide 1 of ${N}. The title and each section of the report become one slide. Select a slide below to start from it.`;
   $('pmStrip').innerHTML = SLIDES.map((s, i) => thumb(s, i, 'Present from slide', false)).join('');
   el.gridList.innerHTML = SLIDES.map((s, i) => thumb(s, i, 'Go to slide', true)).join('');
   el.progress.setAttribute('aria-valuemax', N);
@@ -167,16 +175,16 @@ function startPresentationMode() {
   function show(dir) {
     const s = SLIDES[index];
     el.slide.innerHTML = slideHTML(REPORT, s, index, N, dir > 0 ? 'is-next' : dir < 0 ? 'is-prev' : '');
-    el.slide.setAttribute('aria-label', `${index + 1} of ${N}`);
+    el.slide.setAttribute('aria-label', `${index + 1} ${pt ? 'de' : 'of'} ${N}`);
     el.count.textContent = `${index + 1} / ${N}`;
     el.progress.setAttribute('aria-valuenow', index + 1);
     el.fill.style.width = ((index + 1) / N * 100) + '%';
-    el.notesText.textContent = s.notes || 'There are no notes for this slide.';
+    el.notesText.textContent = s.notes || T('There are no notes for this slide.');
     el.notes.scrollTop = 0;
     el.prev.setAttribute('aria-disabled', String(index === 0));
     el.next.setAttribute('aria-disabled', String(index === N - 1));
     el.gridList.querySelectorAll('[data-go]').forEach((b) => { if (+b.dataset.go === index) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
-    el.live.textContent = `Slide ${index + 1} of ${N}: ${s.title}`;
+    el.live.textContent = `Slide ${index + 1} ${pt ? 'de' : 'of'} ${N}: ${s.title}`;
   }
   function go(i) {
     const to = clampIndex(i, N);
@@ -238,7 +246,7 @@ function startPresentationMode() {
   }
   function toggleFullscreen() {
     if (document.fullscreenElement) { if (document.exitFullscreen) document.exitFullscreen().catch(() => {}); return; }
-    const fail = () => note(el.stageNote, 'Full screen is not available in this embedded view. The presentation continues inside the frame.');
+    const fail = () => note(el.stageNote, T('Full screen is not available in this embedded view. The presentation continues inside the frame.'));
     if (!el.stage.requestFullscreen || document.fullscreenEnabled === false) { fail(); return; }
     try {
       const p = el.stage.requestFullscreen();
@@ -248,7 +256,7 @@ function startPresentationMode() {
   document.addEventListener('fullscreenchange', () => {
     const on = document.fullscreenElement === el.stage;
     el.fsBtn.setAttribute('aria-pressed', String(on));
-    el.fsBtn.textContent = on ? 'Exit full screen' : 'Full screen';
+    el.fsBtn.textContent = T(on ? 'Exit full screen' : 'Full screen');
   });
 
   /* ----- keyboard: focus stays inside the presentation while it is open ----- */
@@ -323,9 +331,9 @@ function startPresentationMode() {
       a.href = url; a.download = OPTIONS.outlineFile;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      note(el.homeNote, `The outline was downloaded as ${OPTIONS.outlineFile}.`);
+      note(el.homeNote, pt ? `O roteiro foi baixado como ${OPTIONS.outlineFile}.` : `The outline was downloaded as ${OPTIONS.outlineFile}.`);
     } catch (err) {
-      note(el.homeNote, 'The outline file could not be created in this browser.');
+      note(el.homeNote, T('The outline file could not be created in this browser.'));
     }
   });
 }

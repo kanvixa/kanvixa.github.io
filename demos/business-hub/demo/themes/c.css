@@ -1,0 +1,234 @@
+/* Direção C · "Vivo"
+   Claro e quente, com o gradiente de marca (magenta #ff2d87 com laranja #ff7a1a) usado em três lugares: cabeçalho do sistema,
+   botão primário e indicador em destaque. Cantos bem arredondados, botões e abas em pastilha. Tabelas continuam em branco e tinta escura.
+   Fonte: Space Grotesk nos títulos e números de destaque, Inter no texto; IBM Plex Mono só em código.
+   Liga com ?tema=c (ou localStorage kx-theme=c). Tudo fica sob html[data-kx-theme="c"][data-visual="kx"]: o script do index.html
+   põe data-visual="kx", então nenhuma regra dos temas antigos (Plaqueta, Rack, Crachá) se aplica e este arquivo só precisa vestir
+   o kit pelos tokens --ph-* / --color-* e ajustar as peças. O alto contraste (data-visual="contraste") continua valendo sozinho.
+   Usa CSS aninhado (Chrome 120+, Safari 17.2+, Firefox 117+). Nenhum !important. */
+html[data-kx-theme="c"][data-visual="kx"] {
+  /* ================= tokens ================= */
+  color-scheme: light;
+  --color-base-100: #ffffff; --color-base-200: #f8f0ed; --color-base-300: #f0e2dd; --color-base-content: #20101a;
+  --color-primary: #e60f78; --color-primary-content: #ffffff;
+  --color-secondary: #c2410c; --color-secondary-content: #ffffff;
+  --color-accent: #7c3aed; --color-accent-content: #ffffff;
+  --color-neutral: #20101a; --color-neutral-content: #fff7f3;
+  --color-info: #1668c7; --color-info-content: #ffffff;
+  --color-success: #0b7350; --color-success-content: #ffffff;
+  --color-warning: #9a4a00; --color-warning-content: #ffffff;
+  --color-error: #c2183a; --color-error-content: #ffffff;
+  --radius-selector: .75rem; --radius-field: .75rem; --radius-box: 1.125rem;
+  --size-selector: .25rem; --size-field: .25rem; --border: 1px; --depth: 0; --noise: 0;
+
+  /* a marca: magenta com laranja. Só em três lugares: cabeçalho do sistema, botão primário e indicador em destaque.
+     Sobre o gradiente o texto é sempre a tinta escura (5,3:1 no magenta, 7,2:1 no laranja); branco não passaria no laranja. */
+  --kx-grad: linear-gradient(100deg, #ff2d87 0%, #ff5a4d 55%, #ff7a1a 100%);
+  --kx-tinta: #20101a;
+
+  /* fundo, três níveis de superfície, linhas */
+  --ph-bg: #fdf6f3; --ph-surface: #fffaf8; --ph-card: #ffffff; --ph-card-2: #faf0ec; --ph-campo-bg: #ffffff;
+  --ph-border: #f1e3dd; --ph-border-soft: #e6d3cc; --ph-borda-campo: #9a8580;
+  /* texto: principal 17:1, secundário 8:1, apagado 5,3:1 sobre o branco */
+  --ph-text: #20101a; --ph-text-2: #3a2530; --ph-text-muted: #5f4a55; --ph-text-dim: #7a6570; --ph-text-faint: #b5a3ab;
+  /* em texto, linha e foco o destaque é o magenta fundo (6:1 sobre o branco) */
+  --ph-accent: #e60f78; --ph-accent-hover: #c20a5f; --ph-accent-light: #c20a5f; --ph-accent-deep: #ffe0ee; --ph-accent-soft: rgba(230, 15, 120, .13); --ph-on-accent: #ffffff;
+  --ph-primario-bg: #ff2d87; --ph-primario-bg-hover: #ff4a96; --ph-primario-fg: #20101a;
+  --ph-active-bg: #ffe9f2; --ph-active-fg: #a8084f; --ph-focus: #c20a5f; --ph-foco-largura: 2px;
+  --ph-acento-2: #c2410c; --ph-acento-3: #7c3aed;
+  --ph-ok: #0b7350; --ph-alerta: #9a4a00; --ph-erro: #c2183a; --ph-info: #1668c7; --ph-neutro: #5f4a55;
+  --ph-cor-azul: #1668c7; --ph-cor-verde: #0b7350; --ph-cor-ambar: #9a4a00; --ph-cor-vermelho: #c2183a; --ph-cor-violeta: #6d28d9; --ph-cor-teal: #0f766e; --ph-cor-rosa: #c20a5f;
+  --ph-vivo-azul: #3b82f6; --ph-vivo-verde: #10b981; --ph-vivo-ambar: #ff7a1a; --ph-vivo-vermelho: #ef4444;
+  --ph-grupo-1: #c20a5f; --ph-grupo-2: #c2410c; --ph-grupo-3: #6d28d9; --ph-grupo-4: #0b7350; --ph-grupo-5: #1668c7;
+  --ph-grad-titulo: linear-gradient(#20101a, #20101a);
+  --ph-faixa: var(--kx-grad);
+  --ph-neon: #e6d3cc; --ph-neon-forte: #cfb6ae;
+  --ph-brilho: 0 1px 2px rgba(80, 20, 50, .06), 0 18px 36px -18px rgba(230, 15, 120, .28);
+  --ph-brilho-suave: 0 1px 2px rgba(80, 20, 50, .1), 0 10px 22px -10px rgba(255, 45, 135, .6);
+  --ph-desfoque: blur(10px);
+  --ph-font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ph-font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --ph-font-mono: var(--ph-font); /* rótulos e números deixam a fonte de máquina; código continua nela (--kx-mono) */
+  --kx-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --ph-display-case: none; --ph-display-weight: 700; --ph-display-tracking: -.02em; --ph-display-scale: 1.12;
+  --ph-rotulo-case: none; --ph-rotulo-tracking: 0em; --ph-rotulo-stretch: 100%;
+  --ph-raio: 12px; --ph-raio-lg: 18px;
+  --ph-sombra: 0 1px 2px rgba(80, 20, 50, .05), 0 10px 24px -16px rgba(80, 20, 50, .18);
+  --ph-sombra-alta: 0 0 0 1px rgba(80, 20, 50, .05), 0 30px 64px -20px rgba(80, 20, 50, .34), 0 8px 18px -8px rgba(230, 15, 120, .16);
+  --ph-veu: rgba(32, 16, 26, .42);
+  --ph-bg-textura: none; --ph-aluminio: none; --ph-metal: none; --ph-orelha: none; --ph-etiqueta: none;
+  --ph-marca-1: #ff2d87; --ph-marca-2: #ff7a1a; --ph-marca-3: #7c3aed;
+  --ph-erp-titulo-bg: var(--ph-surface); --ph-erp-titulo-fg: var(--ph-text);
+  --ph-erp-zebra: #fdf7f4;
+  --kx-hover: #fff5f0;
+  --kx-th-fundo: #fffaf8;
+  --kx-kpi-tam: 30px; --kx-kpi-peso: 700;
+  --kx-sombra-cartao: 0 1px 2px rgba(80, 20, 50, .04), 0 10px 24px -18px rgba(80, 20, 50, .2);
+  --kx-lateral: #ffffff; --kx-topo: rgba(255, 250, 248, .88);
+  --kx-codigo: #fdf6f3;
+  --kx-barra: #ff2d87;
+
+  /* ================= base comum às direções: sem textura, sem caixa alta condensada, sem réguas de cor ================= */
+  body { background: var(--kx-fundo, var(--ph-bg)); }
+  code, pre, kbd, samp, .ph-codigo, .ph-terminal, .ph-be-ms, .ph-be-prog-ms { font-family: var(--kx-mono); }
+
+  /* rótulos que o núcleo escreve em caixa alta com fonte de máquina: voltam ao texto normal */
+  .ph-kicker, .ph-empresa, .ph-menu .ph-nav-titulo, .ph-chip-vivo, .ph-codigo-rotulo, .ph-erp-rotulo, .ph-erp-kicker,
+  .ph-erp-grupo > legend, .ph-status, .ph-erp-modo, .ph-erp-titulo-texto, .ph-erp-status, .ph-nav-estado:first-child,
+  .dy-divider.ph-ou, .ph-tour-kicker, .ph-tour-caps li, .ph-tour-passo {
+    font-family: var(--ph-font); text-transform: none; letter-spacing: 0; font-stretch: 100%;
+  }
+  .ph-kicker { font-size: 12.5px; font-weight: 600; color: var(--ph-text-dim); }
+  .ph-menu .ph-nav-titulo { font-size: 12px; font-weight: 600; color: var(--ph-text-dim); }
+  .ph-empresa { font-size: 12px; }
+  .ph-h1, .ph-h2, .ph-titulo-grad, .ph-secao-titulo, .ph-sysbar-titulo, .ph-marca-nome { text-transform: none; }
+  .ph-h3 { font-weight: 600; }
+
+  /* casca do hub */
+  .ph-lateral { background: var(--kx-lateral, var(--ph-surface)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .ph-topo.dy-navbar { background: var(--kx-topo, color-mix(in srgb, var(--ph-bg) 84%, transparent)); -webkit-backdrop-filter: saturate(140%) blur(10px); backdrop-filter: saturate(140%) blur(10px); }
+  .ph-menu .dy-menu-active, .ph-menu a[aria-current="page"] { background: var(--ph-active-bg); color: var(--ph-active-fg); box-shadow: none; }
+  .ph-menu summary .ph-ico { color: var(--ph-text-dim); }
+  .ph-trilho-grupo::before { background: var(--ph-border-soft); opacity: 1; height: 1px; }
+  .ph-chip-vivo { border-radius: 999px; border-color: var(--ph-border); background: var(--ph-card); color: var(--ph-text-muted); font-size: 12.5px; }
+  .ph-relogio { color: var(--ph-text); }
+  .ph-pulso { box-shadow: none; }
+  .ph-dica { border-radius: 6px; }
+  .ph-painel { border-color: var(--ph-border-soft); }
+  /* os três temas antigos saem do seletor: com uma direção nova ligada eles não vestem mais a tela */
+  #ph-tema-t, #ph-tema-opcoes, .ph-temas-grade { display: none; }
+
+  /* cabeçalho de página e moldura do sistema */
+  .ph-cabecalho { border-color: var(--ph-border); }
+  .ph-cabecalho::before { display: none; }
+  .ph-moldura { border-color: var(--ph-border); }
+  .ph-sysbar-dep.ph-kicker { font-size: 12.5px; font-weight: 500; color: var(--ph-text-dim); margin-bottom: 2px; }
+  .ph-sysbar-dep i { width: 6px; height: 6px; border-radius: 50%; }
+  .ph-sysbar-titulo { letter-spacing: var(--ph-display-tracking); line-height: 1.2; }
+  .ph-status { gap: 7px; padding: 4px 11px; font-size: 12px; font-weight: 600; border-radius: 999px; }
+  .ph-status-led { width: 7px; height: 7px; }
+
+  /* botões, selos e etiquetas */
+  .ph-btn.dy-btn, .ph-chip.dy-btn, .ph-erp-btn.dy-btn { letter-spacing: 0; text-transform: none; font-stretch: 100%; text-shadow: none; }
+  .ph-btn.dy-btn { transition: background-color .15s, border-color .15s, color .15s, box-shadow .15s; }
+  .ph-chip.dy-btn[aria-pressed="true"] { box-shadow: none; }
+  .ph-badge.dy-badge, .ph-be-tipo.dy-badge { border-radius: 999px; border-color: transparent; font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; font-stretch: 100%; padding: 2px 10px; }
+  .ph-tag { border-radius: 999px; }
+
+  /* abas */
+  .ph-abas { background: transparent; border-bottom-color: var(--ph-border); }
+  .ph-aba.dy-tab { font-size: 13.5px; }
+
+  /* indicadores */
+  .ph-kpi.dy-card { gap: 8px; padding: 16px 18px; background: var(--ph-card); border: 1px solid var(--ph-border); box-shadow: var(--kx-sombra-cartao, none); }
+  .ph-kpi.dy-card::before { display: none; }
+  .ph-kpi-rotulo { font-size: 12.5px; font-weight: 500; }
+  .ph-kpi-valor { font-size: var(--kx-kpi-tam, 28px); font-weight: var(--kx-kpi-peso, 650); letter-spacing: -.02em; line-height: 1.1; color: var(--ph-text); }
+  .ph-kpi-detalhe { font-size: 12.5px; }
+
+  /* tabelas */
+  .ph-tabela-wrap { border-color: var(--ph-border); box-shadow: var(--kx-sombra-cartao, none); }
+  .ph-tabela th { background: var(--kx-th-fundo, var(--ph-surface)); font-family: var(--ph-font); font-size: var(--kx-th-tam, 12.5px); font-weight: 600; font-stretch: 100%; color: var(--ph-text-dim); text-transform: var(--kx-th-caixa, none); letter-spacing: var(--kx-th-espaco, 0); }
+  .ph-tabela th > span, .ph-tabela th > button { padding: 11px 16px; }
+  .ph-tabela td { padding: 12px 16px; }
+  .ph-tabela tbody tr:hover td { background: var(--kx-hover); }
+  .ph-tabela tbody tr:hover td:first-child { box-shadow: none; }
+  .ph-erp-grade th { font-family: var(--ph-font); font-size: 12px; font-weight: 600; text-transform: var(--kx-th-caixa, none); letter-spacing: var(--kx-th-espaco, 0); }
+
+  /* campos */
+  .ph-input:focus, .ph-input:focus-visible, .ph-busca.dy-input:focus-within { box-shadow: 0 0 0 4px var(--ph-accent-soft); }
+  .ph-campo-rotulo { font-size: 13px; }
+
+  /* janelas, gaveta, avisos */
+  .ph-modal, .ph-drawer { border-color: var(--ph-border-soft); }
+  .ph-modal::before, .ph-drawer::before { display: none; }
+  .ph-modal-rodape, .ph-drawer-rodape { background: var(--ph-surface); }
+  .ph-toast, .ph-toast.dy-alert { background: var(--ph-card); border-color: var(--ph-border-soft); }
+  .ph-aviso.dy-alert { border-color: color-mix(in srgb, var(--tom, var(--ph-info)) 28%, transparent); }
+  .ph-codigo { border-left: 1px solid var(--ph-border); background: var(--kx-codigo, var(--ph-surface)); }
+
+  /* janela do ERP simulado e rastro do servidor */
+  .ph-erp-luzes i, .ph-erp-luzes i:nth-child(2), .ph-erp-luzes i:nth-child(3) { background: var(--ph-border-soft); }
+  .ph-erp-kicker { font-size: 12px; font-weight: 600; color: var(--ph-text-dim); }
+  .ph-erp-titulo-texto { font-size: 14.5px; font-weight: 650; }
+  .ph-erp-rotulo { font-size: 11.5px; }
+  .ph-erp-grupo > legend { font-size: 12px; font-weight: 600; color: var(--ph-text-muted); }
+  .ph-erp-selo { letter-spacing: 0; font-weight: 600; }
+  .ph-erp-aba.dy-tab[aria-selected="true"] { box-shadow: inset 0 2px 0 var(--ph-accent); }
+  .ph-be-passo.is-rodando .ph-be-caixa { box-shadow: 0 0 0 3px var(--ph-accent-soft); }
+  .ph-be-caixa { background: var(--ph-surface); }
+
+  /* peças próprias de módulo que ainda escreviam em caixa alta */
+  .nfa-real .n-gh span { text-transform: var(--kx-th-caixa, none); letter-spacing: var(--kx-th-espaco, 0); font-size: var(--kx-th-tam, 12.5px); font-weight: 600; color: var(--ph-text-dim); }
+  .dspr .sep, .dspr .opt { text-transform: none; letter-spacing: 0; }
+
+  /* cartões do hub e do kit: linha fina, sem a régua luminosa no topo */
+  .ph-tile.dy-card, .ph-graf.dy-card, .ph-feed.dy-card, .ph-depto.dy-card, .ph-proj.dy-card, .ph-cfg-cartao.dy-card, .ph-painel-tabela.dy-card,
+  .ph-dep-lista.dy-card, .ph-dep-detalhe.dy-card, .ph-marcador.dy-card, .ph-card.dy-card { background: var(--ph-card); border-color: var(--ph-border); box-shadow: var(--kx-sombra-cartao, none); }
+  .ph-tile.dy-card::before, .ph-graf.dy-card::before, .ph-feed.dy-card::before, .ph-depto.dy-card::before, .ph-proj.dy-card::before, .ph-marcador.dy-card::before { display: none; }
+  /* faixa grossa de cor na lateral de cartões de módulo: o estado já está no selo */
+  .cv-rc.ph-card, .biv .bv-ia, .raiox-real .ly-fala { border-left: 1px solid var(--ph-border); }
+  .vno .vno-dv { border-left: 1px solid color-mix(in srgb, var(--tom) 40%, var(--ph-border)); }
+
+  /* gráfico do painel do hub: barras na cor de destaque da direção */
+  .ph-graf-barra { background: var(--kx-barra, var(--ph-accent)); }
+
+  /* ================= Direção C · vivo ================= */
+  .ph-lateral { border-inline-end-color: var(--ph-border); }
+  .ph-menu a[aria-current="page"] .ph-ico { color: var(--ph-accent); }
+  .ph-av { background: #ffe9f2; color: #a8084f; border-color: transparent; }
+
+  /* cabeçalho do sistema: a faixa de marca. Texto em tinta escura, peças em pastilha branca */
+  .ph-moldura { background: var(--ph-card); border: 0; border-radius: 22px; box-shadow: 0 0 0 1px var(--ph-border), 0 24px 48px -28px rgba(230, 15, 120, .35); }
+  .ph-sysbar { padding: 24px 28px; gap: 12px 20px; background: var(--kx-grad); color: var(--kx-tinta); border-bottom: 0; border-radius: 22px 22px 0 0; }
+  .ph-sysbar-icone { width: 46px; height: 46px; border: 0; border-radius: 14px; color: #c20a5f; background: #ffffff; box-shadow: 0 6px 16px -8px rgba(32, 16, 26, .45); }
+  .ph-sysbar-dep.ph-kicker { color: var(--kx-tinta); font-weight: 600; }
+  .ph-sysbar-dep i { display: none; }
+  .ph-sysbar-titulo { font-size: 27px; font-weight: 700; color: var(--kx-tinta); background: none; -webkit-background-clip: border-box; background-clip: border-box; }
+  .ph-sysbar .ph-status { color: var(--kx-tinta); background: rgba(255, 255, 255, .92); border-color: transparent; }
+  .ph-sysbar .ph-status-led { background: #0b7350; }
+  .ph-sysbar .ph-badge.dy-badge { color: var(--kx-tinta); background: rgba(255, 255, 255, .92); }
+  .ph-sysbar .ph-btn.dy-btn { --btn-bg: rgba(32, 16, 26, .9); --btn-border: transparent; --btn-fg: #ffffff; box-shadow: none; }
+  .ph-sysbar .ph-btn.dy-btn:hover { --btn-bg: #20101a; --btn-fg: #ffffff; }
+  .ph-sysbar :focus-visible { outline-color: var(--kx-tinta); }
+  .ph-moldura-corpo { background: var(--ph-card); border-radius: 0 0 22px 22px; }
+
+  /* abas em pastilha */
+  .ph-abas { padding: 10px 20px; }
+  .ph-aba.dy-tab { padding: 8px 14px; border-bottom: 0; border-radius: 999px; }
+  .ph-aba.dy-tab::before { display: none; } /* a régua do daisyUI sob a aba escolhida */
+  .ph-aba.dy-tab:hover { background: var(--ph-card-2); }
+  .ph-aba.dy-tab[aria-selected="true"] { color: var(--ph-active-fg); background: var(--ph-active-bg); border-bottom-color: transparent; font-weight: 650; }
+
+  /* botões em pastilha: primário no gradiente, secundário branco com linha, fantasma só no texto */
+  .ph-btn.dy-btn, .ph-chip.dy-btn, .ph-erp-btn.dy-btn { border-radius: 999px; }
+  .ph-seg.dy-join .dy-btn { border-radius: 0; background: #ffffff; border-color: var(--ph-border-soft); }
+  .ph-seg.dy-join .dy-btn:first-child { border-radius: 999px 0 0 999px; }
+  .ph-seg.dy-join .dy-btn:last-child { border-radius: 0 999px 999px 0; }
+  .ph-seg.dy-join .dy-btn[aria-pressed="true"] { background: var(--ph-active-bg); color: var(--ph-active-fg); border-color: #ffc2dc; }
+  .ph-btn--primario.dy-btn, .dy-btn-primary { --btn-border: transparent; background-image: var(--kx-grad); background-origin: border-box; box-shadow: 0 8px 18px -10px rgba(255, 45, 135, .8); }
+  .ph-btn--primario.dy-btn:hover, .dy-btn-primary:hover { --btn-fg: var(--kx-tinta); filter: saturate(1.1) brightness(1.04); box-shadow: 0 12px 24px -10px rgba(255, 45, 135, .9); }
+  .ph-btn-neutro.dy-btn { --btn-bg: #ffffff; --btn-border: var(--ph-border-soft); --btn-fg: var(--ph-text-2); }
+  .ph-btn-neutro.dy-btn:hover { --btn-bg: var(--ph-card-2); --btn-border: var(--ph-neon-forte); }
+  .ph-chip.dy-btn { --btn-bg: #ffffff; --btn-border: var(--ph-border-soft); }
+  .ph-chip.dy-btn[aria-pressed="true"] { --btn-bg: var(--ph-active-bg); --btn-border: #ffc2dc; --btn-fg: var(--ph-active-fg); }
+  .ph-badge.dy-badge { background: color-mix(in srgb, var(--tom) 12%, #fff); }
+  .ph-be-tipo.dy-badge { background: color-mix(in srgb, var(--cor) 12%, #fff); }
+
+  /* indicadores: o primeiro da fileira é o destaque, no gradiente */
+  .ph-kpi.dy-card { padding: 18px 20px; border-radius: 18px; }
+  .ph-kpi-valor { color: var(--tom); }
+  .ph-kpis > .ph-kpi.dy-card:first-child { background: var(--kx-grad); border-color: transparent; box-shadow: 0 16px 30px -18px rgba(255, 45, 135, .7); }
+  .ph-kpis > .ph-kpi:first-child :is(.ph-kpi-rotulo, .ph-kpi-valor, .ph-kpi-detalhe, .ph-ico) { color: var(--kx-tinta); }
+
+  .ph-tabela-wrap { border-radius: 16px; }
+  .ph-tabela th { border-bottom-color: var(--ph-border); }
+  .ph-modal { border-radius: 22px; }
+  .ph-modal::before { display: block; height: 4px; }
+  .ph-toast, .ph-toast.dy-alert { border-radius: 16px; box-shadow: var(--ph-sombra-alta); }
+  .ph-progresso-barra, .ph-be-barra { background: var(--kx-grad); }
+  .ph-terminal { border-color: transparent; }
+  .ph-kpi-valor { font-variant-numeric: lining-nums; } /* algarismo proporcional: o 1 tabular da Space Grotesk tem base e pesa no número grande */
+  /* no login, a palavra de marca leva o gradiente em versão mais funda (4,3:1 ou mais sobre o fundo claro, em corpo grande) */
+  .ph-heroi-titulo b { background: linear-gradient(100deg, #e60f78, #d9480f); -webkit-background-clip: text; background-clip: text; color: transparent; }
+}

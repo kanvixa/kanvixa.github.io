@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="mergulho.css">
 
 <!-- Sem build. A única biblioteca é o three.js: só é baixado pelo mergulho.js quando há WebGL -->
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.min.js",
@@ -26,7 +28,7 @@
 <div class="ceu" aria-hidden="true"></div>
 <canvas id="cena" aria-hidden="true"></canvas>
 <!-- Sem WebGL: a mesma tela do hub, parada, numa moldura simples -->
-<img class="sem3d" src="tex_hub.png" alt="Laptop showing the hub home dashboard, with sample data" hidden>
+<img class="sem3d" src="tex_hub.png" data-src-pt="tex_hub_pt.png" alt="Laptop showing the hub home dashboard, with sample data" hidden>
 
 <main id="portfolio">
   <section class="demo clique" aria-labelledby="t1">

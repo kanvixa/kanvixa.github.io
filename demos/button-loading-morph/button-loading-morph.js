@@ -4,7 +4,13 @@
 const SELECTOR = '[data-morph]';
 const STATIC_SELECTOR = '[data-morph-static]';   // frozen copies used to illustrate each state
 const RESET_MS = 1800;                            // time on success or error before returning to idle; 0 keeps the result
-const STATUS_TEXT = {
+// The storefront can show this demo in Portuguese (window.KX_LANG, set by ../i18n.js). On its own the demo stays in English.
+const PT = typeof window !== 'undefined' && window.KX_LANG === 'pt';
+const STATUS_TEXT = PT ? {
+  loading: 'em andamento',
+  success: 'concluído',
+  error: 'falhou. Tente de novo.',
+} : {
   loading: 'in progress',
   success: 'done',
   error: 'failed. Try again.',
@@ -37,6 +43,8 @@ function build(button) {
   const label = document.createElement('span');
   label.className = 'morph__label';
   label.append(...button.childNodes);
+  // Translate the label now, so the idle width is measured on the text the visitor reads.
+  if (PT) for (const node of label.childNodes) if (node.nodeType === 3) node.nodeValue = window.kxT(node.nodeValue);
   const circle = { cx: 24, cy: 24, r: 19 };
   button.append(
     label,

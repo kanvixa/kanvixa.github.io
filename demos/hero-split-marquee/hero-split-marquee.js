@@ -12,6 +12,8 @@ const MIN_COPIES = 2;     // word groups per half of a track, at least
   const root = document.querySelector('[data-split-marquee]');
   if (!root) return;
   const bands = Array.from(root.querySelectorAll('.split__band'));
+  // Kanvixa storefront in Portuguese: the words must be in place before the bands are measured.
+  if (window.KX_LANG === 'pt') root.querySelectorAll('.split__group > span').forEach((word) => { word.textContent = window.kxT(word.textContent); });
   // Keep the authored words of each band so it can be rebuilt after a resize.
   const seeds = bands.map((band) => band.querySelector('.split__group').cloneNode(true));
 

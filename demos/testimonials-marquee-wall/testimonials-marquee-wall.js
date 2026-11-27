@@ -11,6 +11,12 @@ const START_PAUSED = false;      // true: the wall waits for the visitor to pres
   if (!root) return;
   const wall = root.querySelector('.tmw-wall'), button = root.querySelector('.tmw-pause');
 
+  /* Kanvixa storefront in Portuguese: the brand opens the sentence ("Com a Yondrel, o time entrega mais rápido."). */
+  if (window.KX_LANG === 'pt') {
+    const title = root.querySelector('h1'), brand = title && title.querySelector('span');
+    if (brand) title.prepend(brand, ' ');
+  }
+
   /* The copies are for the eye only: hidden from assistive technology and removed from layout with reduced motion (CSS). */
   root.querySelectorAll(COLUMN_SELECTOR).forEach((col) => {
     [...col.children].forEach((card) => {
@@ -25,7 +31,8 @@ const START_PAUSED = false;      // true: the wall waits for the visitor to pres
     root.classList.toggle('is-paused', paused);
     if (!button) return;
     button.setAttribute('aria-pressed', String(paused));
-    button.textContent = paused ? PAUSE_LABELS.paused : PAUSE_LABELS.running;
+    const label = paused ? PAUSE_LABELS.paused : PAUSE_LABELS.running;
+    button.textContent = window.kxT ? window.kxT(label) : label;   // kxT: Kanvixa storefront language, absent elsewhere
   }
   if (button) {
     button.hidden = false;

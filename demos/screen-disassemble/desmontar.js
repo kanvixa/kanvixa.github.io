@@ -8,7 +8,7 @@
 // Ordem do arquivo: 1) ajustes  2) texto e rolagem  3) cena 3D  4) variante A  5) variante B  6) partida.
 
 // ───────────────────────── 1. AJUSTES ─────────────────────────
-const TELAS = [1, 2, 3, 4].map(n => `tex/tela_${n}_en.png`);
+const TELAS = [1, 2, 3, 4].map(n => `tex/tela_${n}_${window.KX_LANG === 'pt' ? 'pt' : 'en'}.png`);
 const LARG = 1280, ALT = 800;   // tamanho das texturas, em pixels
 const U = 100;                  // 100 px da textura = 1 unidade de cena (a tela mede 12,8 x 8)
 const PAUSA = .18;              // fração de cada trecho em que a tela fica parada, montada, antes e depois da troca

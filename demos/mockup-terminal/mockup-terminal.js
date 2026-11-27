@@ -34,6 +34,11 @@ const SCRIPT = [
   ] },
 ];
 
+/* Kanvixa storefront in Portuguese: the output lines are translated; the commands stay as typed. */
+if (window.KX_LANG === 'pt') SCRIPT.forEach((s) => {
+  s.out = (s.out || []).map((o) => (typeof o === 'string' ? window.kxT(o) : { ...o, text: window.kxT(o.text) }));
+});
+
 (() => {
   const root = document.querySelector(TERMINAL_SELECTOR);
   if (!root) return;
@@ -82,7 +87,11 @@ const SCRIPT = [
     body.scrollTop = body.scrollHeight;      // keep the last line in view, inside the terminal only
   }
   const done = () => at >= steps.length;
-  function label() { if (ctl) ctl.textContent = done() && !LOOP ? 'Replay' : paused ? 'Play' : 'Pause'; }
+  function label() {
+    if (!ctl) return;
+    const name = done() && !LOOP ? 'Replay' : paused ? 'Play' : 'Pause';
+    ctl.textContent = window.kxT ? window.kxT(name) : name;   // kxT: Kanvixa storefront language, absent elsewhere
+  }
   function schedule(ms) {
     clearTimeout(timer);
     if (reduced.matches || (done() && !LOOP)) return;   // nothing left to type

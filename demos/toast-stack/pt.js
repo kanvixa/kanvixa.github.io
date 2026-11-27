@@ -1,0 +1,22 @@
+// Brazilian Portuguese for this demo. Keys are the exact English texts; see ../i18n.js.
+window.KX_PT = {
+  'Fire a notification. Hover the stack, or tab into it, to pause the timers.': 'Dispare uma notificação. Para pausar a contagem, passe o mouse sobre a pilha ou entre nela com a tecla Tab.',
+  'Success': 'Sucesso',
+  'Warning': 'Aviso',
+  'Error': 'Erro',
+  'Success:': 'Sucesso:',
+  'Warning:': 'Aviso:',
+  'Error:': 'Erro:',
+  'Notifications': 'Notificações',
+  'Dismiss notification:': 'Fechar notificação:',
+  'Invoice sent': 'Fatura enviada',
+  'Receipt #1042 is on its way to the client.': 'O recibo nº 1042 está a caminho do cliente.',
+  'Storage almost full': 'Armazenamento quase cheio',
+  'You have used 92% of your plan.': '92% do espaço do plano já está em uso.',
+  'Changes saved': 'Alterações salvas',
+  'Your workspace settings are up to date.': 'As configurações do espaço de trabalho estão atualizadas.',
+  'Trial ends in 3 days': 'O teste gratuito termina em 3 dias',
+  'Add a payment method to keep your projects.': 'Cadastre uma forma de pagamento para manter os projetos.',
+  'Upload failed': 'Falha no envio',
+  'The file is larger than 25 MB. Try a smaller one.': 'O arquivo passa de 25 MB. Envie um arquivo menor.',
+};

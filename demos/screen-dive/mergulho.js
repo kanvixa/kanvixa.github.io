@@ -121,8 +121,8 @@ async function montarCena() {
   const afinar = t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = render.capabilities.getMaxAnisotropy(); return t; };
   let texLarga = null, fotoCel = null, texCel = null;
   const pronta = Promise.all([
-    carregador.loadAsync('tex_hub.png').catch(() => carregador.loadAsync('tex/tela_1_en.png')).then(t => { texLarga = afinar(t); }).catch(() => {}),
-    new THREE.ImageLoader().loadAsync('tex_hub_cel.png').then(i => { fotoCel = i; }).catch(() => {}),
+    carregador.loadAsync(window.KX_LANG === 'pt' ? 'tex_hub_pt.png' : 'tex_hub.png').catch(() => carregador.loadAsync('tex/tela_1_en.png')).then(t => { texLarga = afinar(t); }).catch(() => {}),
+    new THREE.ImageLoader().loadAsync(window.KX_LANG === 'pt' ? 'tex_hub_cel_pt.png' : 'tex_hub_cel.png').then(i => { fotoCel = i; }).catch(() => {}),
   ]);
 
   // Câmera: do ponto de vista do portfólio até ficar de frente para a tela, com ela cobrindo a janela.

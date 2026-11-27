@@ -29,7 +29,7 @@
       "core.js",
       "core.css"
     ],
-    "note": "The screen is one module of the business hub shell and does not run on its own. Sample data only; the module makes no network request. demos/hub-import-planning/index.html only redirects to the hub route #/planejamento_importados."
+    "note": "The screen is one module of the business hub shell and does not run on its own. Sample data only; the module makes no network request. demos/hub-import-planning/index.html opens it alone through the shell's solo mode (demos/business-hub/demo/index.html?solo=planejamento_importados#/planejamento_importados): no hub menu, dashboard, search, profile switch or manual, and the route is locked to this system. The live demo covers the main screen; the other areas show a placeholder card."
   },
   "files": [
     {

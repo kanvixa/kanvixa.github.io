@@ -1,0 +1,66 @@
+// Brazilian Portuguese for this demo. Each key is the exact English text of a text node or attribute; see ../i18n.js.
+// The billing notes (data-monthly / data-annual) and the screen reader status are whole sentences written by
+// pricing-toggle-cards.js, so they are translated here like any other text node. Plan names and dollar prices stay.
+window.KX_PT = {
+  'Pricing Toggle Cards': 'Cards de preço com cobrança mensal ou anual',
+  'Pricing': 'Preços',
+  // The heading is two text nodes: "Pick a plan." / "Change it any time."
+  'Pick a plan.': 'Escolha um plano.',
+  'Change it any time.': 'Troque quando quiser.',
+  'Monthly': 'Mensal',
+  'Annual': 'Anual',
+  'Save 20%': 'Economize 20%',
+  'Annual billing': 'Cobrança anual',
+  'Showing monthly prices.': 'Mostrando preços mensais.',
+  'Showing annual prices, per seat each month.': 'Mostrando preços anuais, por usuário ao mês.',
+  // "per seat" / "each month" are two lines of the same label.
+  'per seat': 'por usuário',
+  'each month': 'ao mês',
+  'Billed every month. Cancel any time.': 'Cobrança mensal. Cancele quando quiser.',
+
+  'For a first project and a small team.': 'Para o primeiro projeto e um time pequeno.',
+  'Free for up to 3 seats.': 'Grátis para até 3 usuários.',
+  'Start for free': 'Começar grátis',
+  '3 seats and 2 projects': '3 usuários e 2 projetos',
+  'Community support': 'Suporte da comunidade',
+  '7 days of version history': '7 dias de histórico de versões',
+
+  'Most popular': 'Mais popular',
+  'For teams that ship every week.': 'Para times que lançam toda semana.',
+  'Billed as $180 per seat each year.': 'Cobrança anual de $180 por usuário.',
+  'Start a 14-day trial': 'Testar por 14 dias',
+  'Unlimited seats and projects': 'Usuários e projetos ilimitados',
+  'Shared libraries and review links': 'Bibliotecas compartilhadas e links de revisão',
+  '90 days of version history': '90 dias de histórico de versões',
+  'Email support within one business day': 'Suporte por e-mail em até um dia útil',
+
+  'For companies with security reviews.': 'Para empresas com exigências de segurança.',
+  'Billed as $468 per seat each year.': 'Cobrança anual de $468 por usuário.',
+  'Talk to sales': 'Falar com vendas',
+  'Everything in Team': 'Tudo do Team',
+  'Single sign-on and audit log': 'Login único (SSO) e log de auditoria',
+  'Unlimited version history': 'Histórico de versões ilimitado',
+  'A named support contact': 'Contato de suporte dedicado',
+
+  'Compare every feature': 'Comparar todos os recursos',
+  'Feature comparison table': 'Tabela comparativa de recursos',
+  'Feature': 'Recurso',
+  'Seats': 'Usuários',
+  'Projects': 'Projetos',
+  'Version history': 'Histórico de versões',
+  'Shared libraries': 'Bibliotecas compartilhadas',
+  'Review links': 'Links de revisão',
+  'Single sign-on': 'Login único (SSO)',
+  'Audit log': 'Log de auditoria',
+  'Support': 'Suporte',
+  'Up to 3': 'Até 3',
+  // One wording for every row, whatever the gender of the feature: usuários, projetos, histórico.
+  'Unlimited': 'Sem limite',
+  '7 days': '7 dias',
+  '90 days': '90 dias',
+  'Included': 'Sim',
+  'Not included': 'Não',
+  'Community': 'Comunidade',
+  'Email, one business day': 'E-mail, em até um dia útil',
+  'Named contact': 'Contato dedicado',
+};

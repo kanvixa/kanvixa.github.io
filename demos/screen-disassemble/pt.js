@@ -1,0 +1,22 @@
+// Versão em português do Brasil dos textos deste demo. Chave = texto em inglês exato de um nó de texto ou atributo.
+window.KX_PT = {
+  'Effect study: screens that break apart and reassemble': 'Estudo de efeito: telas que se desmontam e se remontam',
+  'Four screens of the systems hub': 'Quatro telas do hub de sistemas',
+  'Screens that break apart and reassemble': 'Telas que se desmontam e se remontam',
+  'It all runs in one hub.': 'Tudo roda em um só hub.',
+  'One dashboard opens every system.': 'Um painel abre todos os sistemas.',
+  'The invoice posts itself.': 'A nota se lança sozinha.',
+  'The bot reads, decides and posts. A person confirms only the exception.': 'O robô lê, decide e lança. Uma pessoa confirma só a exceção.',
+  'Finance and accounting.': 'Financeiro e contábil.',
+  'A full accounting office inside the hub.': 'Um escritório contábil inteiro dentro do hub.',
+  'People, on time.': 'Pessoas, no prazo.',
+  'HR records the conversation and the AI sums it up.': 'O RH registra a conversa e a IA resume.',
+  'Hub home dashboard, with the systems shown as cards. Sample data.': 'Painel inicial do hub, com os sistemas em cartões. Dados de exemplo.',
+  'An incoming invoice moving through the steps of the flow. Sample data.': 'Uma nota de entrada passando pelas etapas do fluxo. Dados de exemplo.',
+  'Finance and accounting office dashboard. Sample data.': 'Painel do escritório financeiro e contábil. Dados de exemplo.',
+  '30 and 90-day conversations in people management. Sample data.': 'Conversas de 30 e 90 dias na gestão de pessoas. Dados de exemplo.',
+  'Effect variant': 'Variante do efeito',
+  'tiles': 'ladrilhos',
+  'blocks': 'blocos',
+  'scroll the page': 'role a página',
+};

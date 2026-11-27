@@ -8,6 +8,7 @@ const QUIET_ZONE = 10;         // modules of blank margin on each side (10 is th
 const SHOW_TEXT = true;        // human-readable line under the bars
 const BAR_COLOR = '#1d231c';
 const BACKGROUND = '#fbf8ee';
+const PT = typeof window !== 'undefined' && window.KX_LANG === 'pt';   // set by the storefront (../i18n.js); English everywhere else
 
 /* ---------- Code 128 symbol table ----------
    Index = symbol value. Each digit is a run width in modules, alternating bar, space, bar...
@@ -31,12 +32,12 @@ const STOP = 106;
 /* ---------- Encoder (pure) ---------- */
 // Set B covers printable ASCII: space (32) to tilde (126). Symbol value = char code - 32.
 function encodeCode128B(text) {
-  if (!text) throw new RangeError('Type a value to encode.');
+  if (!text) throw new RangeError(PT ? 'Digite um valor para codificar.' : 'Type a value to encode.');
   const values = [];
   for (const ch of text) {
     const code = ch.charCodeAt(0);
     if (ch.length > 1 || code < 32 || code > 126) {
-      throw new RangeError('"' + ch + '" is outside Code 128 set B. Use printable ASCII only.');
+      throw new RangeError('"' + ch + (PT ? '" está fora do conjunto B do Code 128. Use apenas ASCII imprimível.' : '" is outside Code 128 set B. Use printable ASCII only.'));
     }
     values.push(code - 32);
   }
@@ -72,7 +73,7 @@ function barcodeSvg(text, options = {}) {
   const safe = escapeXml(text);
   return (
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + width + ' ' + height + '" width="' + width + '" height="' + height +
-    '" role="img" aria-label="Code 128 barcode: ' + safe + '">' +
+    '" role="img" aria-label="' + (PT ? 'Código de barras Code 128: ' : 'Code 128 barcode: ') + safe + '">' +
     '<rect width="' + width + '" height="' + height + '" fill="' + background + '"/>' +
     '<g fill="' + barColor + '" shape-rendering="crispEdges">' + bars + '</g>' +
     (showText
@@ -109,7 +110,7 @@ if (typeof document !== 'undefined') {
     try {
       const { values, checksum } = encodeCode128B(input.value);
       output.innerHTML = barcodeSvg(input.value); // text is escaped by escapeXml()
-      msg.textContent = 'Check symbol ' + checksum + ' · ' + values.length + ' characters · ' + (11 * values.length + 35) + ' modules';
+      msg.textContent = (PT ? 'Dígito verificador ' : 'Check symbol ') + checksum + ' · ' + values.length + (PT ? ' caracteres · ' : ' characters · ') + (11 * values.length + 35) + (PT ? ' módulos' : ' modules');
       msg.dataset.state = 'ok';
       input.removeAttribute('aria-invalid');
     } catch (err) {

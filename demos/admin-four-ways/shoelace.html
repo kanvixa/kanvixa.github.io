@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Orders · Shoelace variant</title>
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
 <script src="data.js"></script>
 <script>
   // Color mode before first paint. Shoelace's dark theme is scoped to .sl-theme-dark.
@@ -139,6 +141,9 @@
   var D = ADMIN.data, el = ADMIN.el;
   var VARIANT = { Paid: 'success', Pending: 'warning', Shipped: 'primary', Cancelled: 'danger' };
   var $ = function (id) { return document.getElementById(id); };
+  var T = window.kxT || function (s) { return s; };   // Portuguese storefront view; identity otherwise
+  // Shoelace takes its visible labels from the label attribute, which ../i18n.js does not read.
+  Array.prototype.forEach.call(document.querySelectorAll('[label]'), function (node) { node.setAttribute('label', T(node.getAttribute('label'))); });
 
   ADMIN.inertLinks();
   $('brand').textContent = D.brand;
@@ -150,7 +155,7 @@
       el('a', { class: 'afw-link', href: '#', 'aria-current': item.current ? 'page' : null, text: item.label })
     ]));
   });
-  D.statuses.forEach(function (s) { $('order-status').appendChild(el('sl-option', { value: s, text: s })); });
+  D.statuses.forEach(function (s) { $('order-status').appendChild(el('sl-option', { value: s, text: T(s) })); });
 
   function render() {
     $('kpis').replaceChildren.apply($('kpis'), ADMIN.kpis().map(function (k) {
@@ -205,7 +210,9 @@
     }
     render();
     modal.removeAttribute('open');
-    $('status').textContent = 'Order ' + result.order.id + ' for ' + result.order.customer + ' was created.';
+    $('status').textContent = window.KX_LANG === 'pt'
+      ? 'Pedido ' + result.order.id + ' criado para ' + result.order.customer + '.'
+      : 'Order ' + result.order.id + ' for ' + result.order.customer + ' was created.';
   }
   $('order-submit').addEventListener('click', submit);
   form.addEventListener('submit', function (e) { e.preventDefault(); submit(); });   // Enter inside a field

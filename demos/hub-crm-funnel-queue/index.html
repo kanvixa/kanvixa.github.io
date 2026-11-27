@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CRM Funnel Queue · Nortiq Hub demo</title>
-<script>location.replace('../business-hub/demo/index.html#/base');</script>
+<script>(function () { var m = /[?&]lang=(pt|en)/.exec(location.search); location.replace('../business-hub/demo/index.html?solo=base' + (m ? '&lang=' + m[1] : '') + '#/base'); })();</script>
 </head>
 <body>
-<p>CRM Funnel Queue runs inside the Nortiq Hub demo. <a href="../business-hub/demo/index.html#/base">Open CRM Funnel Queue</a>.</p>
+<p>CRM Funnel Queue opens on its own, as a single system of the business hub demo. <a href="../business-hub/demo/index.html?solo=base#/base">Open CRM Funnel Queue</a>.</p>
 </body>
 </html>

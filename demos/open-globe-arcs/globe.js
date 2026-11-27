@@ -14,6 +14,9 @@ const CITIES = {
   tyo: { name: 'Tokyo', location: [35.68, 139.65] },
   syd: { name: 'Sydney', location: [-33.87, 151.21] },
 };
+// Brazilian Portuguese city names when the storefront asks for it (window.KX_LANG is set by ../i18n.js; undefined anywhere else).
+const PT = window.KX_LANG === 'pt';
+if (PT) for (const [id, name] of Object.entries({ sfo: 'São Francisco', nyc: 'Nova York', lis: 'Lisboa', lon: 'Londres', sin: 'Singapura', tyo: 'Tóquio' })) CITIES[id].name = name;
 const ROUTES = [
   ['sao', 'lis'], ['nyc', 'lon'], ['sao', 'nyc'], ['sfo', 'nyc'], ['lis', 'lag'], ['lon', 'dxb'],
   ['lag', 'dxb'], ['dxb', 'sin'], ['sin', 'tyo'], ['sin', 'syd'], ['tyo', 'sfo'],
@@ -129,7 +132,7 @@ ROUTES.forEach(([a, b], i) => {
   btn.setAttribute('aria-pressed', 'false');
   btn.append(`${CITIES[a].name} → ${CITIES[b].name}`);
   const km = document.createElement('span');
-  km.textContent = `${distanceKm(CITIES[a].location, CITIES[b].location).toLocaleString('en-US')} km`;
+  km.textContent = `${distanceKm(CITIES[a].location, CITIES[b].location).toLocaleString(PT ? 'pt-BR' : 'en-US')} km`;
   btn.append(km);
   btn.addEventListener('click', () => select(i === active ? -1 : i));
   li.append(btn);
@@ -150,7 +153,7 @@ function select(i) {
   target = [phi + delta, Math.max(-MAX_TILT, Math.min(MAX_TILT, tTheta))];
   if (reduced.matches) { [phi, theta] = target; target = null; }
   setAuto(false);
-  status.textContent = `Showing ${CITIES[a].name} to ${CITIES[b].name}.`;
+  status.textContent = PT ? `Mostrando de ${CITIES[a].name} a ${CITIES[b].name}.` : `Showing ${CITIES[a].name} to ${CITIES[b].name}.`;
 }
 
 function setAuto(on) {

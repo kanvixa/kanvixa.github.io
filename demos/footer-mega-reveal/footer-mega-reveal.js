@@ -35,7 +35,7 @@ function onSubscribe(email) { /* demo: nothing is sent */ }
   if (!form) return;
   const input = form.querySelector('input[type="email"]'), msg = form.querySelector('.fmr-msg');
   const say = (text, error) => {
-    msg.textContent = text;
+    msg.textContent = window.kxT ? window.kxT(text) : text;   // kxT: Kanvixa storefront language, absent elsewhere
     msg.classList.toggle('is-error', error);
     if (error) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
   };

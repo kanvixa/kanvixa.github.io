@@ -32,17 +32,21 @@ var ADMIN = (function () {
     ]
   };
 
+  // Portuguese storefront view (window.KX_LANG is set by ../i18n.js); English everywhere else.
+  var PT = typeof window !== 'undefined' && window.KX_LANG === 'pt';
+
   var MAX_NAME = 60;
   var MAX_AMOUNT = 1000000;
 
   function money(n) {
-    return n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+    return n.toLocaleString(PT ? 'pt-BR' : 'en-US', { style: 'currency', currency: 'USD' });
   }
 
-  // '2026-11-25' -> 'Nov 25, 2026'. Built from parts so the time zone cannot shift the day.
+  // '2026-11-25' -> 'Nov 25, 2026' (or '25/11/2026' in Portuguese). Built from parts so the time zone cannot shift the day.
   function date(iso) {
     var p = iso.split('-');
-    return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return PT ? d.toLocaleDateString('pt-BR') : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   }
 
   // The four KPIs are always computed from DATA.orders, so a new order updates them.
@@ -52,6 +56,12 @@ var ADMIN = (function () {
     var sum = function (list) { return list.reduce(function (t, o) { return t + o.amount; }, 0); };
     var revenue = sum(active);
     var cancelled = DATA.orders.length - active.length;
+    if (PT) return [
+      { label: 'Revenue', value: money(revenue), note: 'Cancelled orders are excluded.' },
+      { label: 'Orders', value: String(DATA.orders.length), note: cancelled + (cancelled === 1 ? ' pedido cancelado.' : ' pedidos cancelados.') },
+      { label: 'Average order value', value: money(active.length ? revenue / active.length : 0), note: 'Com base em ' + active.length + (active.length === 1 ? ' pedido ativo.' : ' pedidos ativos.') },
+      { label: 'Awaiting payment', value: money(sum(pending)), note: pending.length + (pending.length === 1 ? ' pedido pendente.' : ' pedidos pendentes.') }
+    ];
     return [
       { label: 'Revenue', value: money(revenue), note: 'Cancelled orders are excluded.' },
       { label: 'Orders', value: String(DATA.orders.length), note: cancelled + (cancelled === 1 ? ' order was cancelled.' : ' orders were cancelled.') },
@@ -65,10 +75,10 @@ var ADMIN = (function () {
     var customer = String(input.customer == null ? '' : input.customer).trim();
     var amount = parseFloat(input.amount);
     var errors = {};
-    if (!customer) errors.customer = 'Enter the customer name.';
-    else if (customer.length > MAX_NAME) errors.customer = 'Use ' + MAX_NAME + ' characters or fewer.';
-    if (!(amount > 0)) errors.amount = 'Enter an amount greater than zero.';
-    else if (amount >= MAX_AMOUNT) errors.amount = 'Enter an amount below 1,000,000.';
+    if (!customer) errors.customer = PT ? 'Informe o nome do cliente.' : 'Enter the customer name.';
+    else if (customer.length > MAX_NAME) errors.customer = PT ? 'Use no máximo ' + MAX_NAME + ' caracteres.' : 'Use ' + MAX_NAME + ' characters or fewer.';
+    if (!(amount > 0)) errors.amount = PT ? 'Informe um valor maior que zero.' : 'Enter an amount greater than zero.';
+    else if (amount >= MAX_AMOUNT) errors.amount = PT ? 'Informe um valor abaixo de 1.000.000.' : 'Enter an amount below 1,000,000.';
     if (errors.customer || errors.amount) return { errors: errors };
 
     var last = DATA.orders.reduce(function (m, o) { return Math.max(m, +o.id.replace(/\D/g, '')); }, 0);

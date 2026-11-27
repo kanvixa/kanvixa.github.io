@@ -9,7 +9,9 @@ const THRESHOLD_PX = 110;        // drag distance that dismisses the card
 const FLICK_VELOCITY = 0.55;     // px per ms; a fast flick dismisses below the threshold
 const DRAG_LIFT = 0.35;          // share of the vertical drag the card follows
 const EXIT_MS = 320;             // keep equal to --exit-ms in the stylesheet
-const LABELS = { keep: 'Kept', skip: 'Skipped' };
+// The storefront can show this demo in Portuguese (window.KX_LANG and window.kxT, set by ../i18n.js). On its own the demo stays in English.
+const PT = typeof window !== 'undefined' && window.KX_LANG === 'pt';
+const LABELS = PT ? { keep: 'Guardado', skip: 'Pulado' } : { keep: 'Kept', skip: 'Skipped' };
 
 // Demo only: the top card leans to the side on load to show that it can be dragged.
 const INTRO_PEEK = { dx: 86, dy: -10, delayMs: 500, holdMs: 5000 };
@@ -28,7 +30,8 @@ function setup(deck) {
   let busy = false;
   let introTimer = 0;
 
-  const titleOf = (card) => card.dataset.title || '';
+  const titleOf = (card) => (PT ? window.kxT(card.dataset.title || '') : card.dataset.title || '');
+  if (PT && stack.hasAttribute('aria-roledescription')) stack.setAttribute('aria-roledescription', 'pilha de cards');
 
   function place(card, dx, dy) {
     card.style.setProperty('--dx', String(Math.round(dx)));
@@ -46,7 +49,11 @@ function setup(deck) {
       else card.setAttribute('aria-hidden', 'true');
     });
     if (empty) empty.hidden = order.length > 0;
-    if (countNode) countNode.textContent = LABELS.keep + ' ' + counts.keep + ' · ' + LABELS.skip + ' ' + counts.skip;
+    if (countNode) {
+      countNode.textContent = PT
+        ? 'Guardei ' + counts.keep + ' · Pulei ' + counts.skip
+        : LABELS.keep + ' ' + counts.keep + ' · ' + LABELS.skip + ' ' + counts.skip;
+    }
   }
 
   function endIntro() {
@@ -84,7 +91,7 @@ function setup(deck) {
       const next = order[0];
       if (status) {
         status.textContent = LABELS[action] + ': ' + titleOf(card) + '. ' +
-          (next ? 'Now showing: ' + titleOf(next) + '.' : 'No cards left.');
+          (next ? (PT ? 'Agora: ' : 'Now showing: ') + titleOf(next) + '.' : PT ? 'Não há mais cards.' : 'No cards left.');
       }
     }, reduceMotion.matches ? 0 : EXIT_MS);
   }
@@ -97,7 +104,7 @@ function setup(deck) {
       place(card, 0, 0);
     }
     layout();
-    if (status) status.textContent = 'Stack restored. Now showing: ' + titleOf(order[0]) + '.';
+    if (status) status.textContent = (PT ? 'Pilha restaurada. Agora: ' : 'Stack restored. Now showing: ') + titleOf(order[0]) + '.';
     stack.focus({ preventScroll: true });
   }
 

@@ -1,0 +1,28 @@
+// Brazilian Portuguese for this demo (read by ../i18n.js). Icon names and tags are identifiers and stay in English;
+// counters, the "show more" button and the copy messages are written in explorer.js.
+window.KX_PT = {
+  'Open Icon Explorer': 'Open Icon Explorer',
+  'Component · icon picker': 'Componente · seletor de ícones',
+  '2,000+': '2.000+',
+  'open icons.': 'ícones open source.',
+  'Search, tune, copy.': 'Busque, ajuste, copie.',
+  'Built on Lucide (ISC)': 'Feito com Lucide (ISC)',
+  'Search icons by name or tag': 'Buscar ícones por nome ou tag',
+  'Search by name or tag, e.g. arrow, money, chart': 'Busque por nome ou tag em inglês: arrow, money, chart',
+  'Size': 'Tamanho',
+  'Stroke': 'Traço',
+  'Icon color': 'Cor do ícone',
+  'Ink (currentColor)': 'Cor do texto (currentColor)',
+  'Violet': 'Violeta',
+  'Magenta': 'Magenta',
+  'Orange': 'Laranja',
+  'Cyan': 'Ciano',
+  'Icons': 'Ícones',
+  'Loading icons…': 'Carregando ícones…',
+  'Show more': 'Mostrar mais',
+  'Selected icon': 'Ícone selecionado',
+  'SVG markup': 'Código SVG',
+  'Copy SVG': 'Copiar SVG',
+  'Copy name': 'Copiar nome',
+  'Click any icon to copy its SVG.': 'Clique em um ícone para copiar o SVG.',
+};

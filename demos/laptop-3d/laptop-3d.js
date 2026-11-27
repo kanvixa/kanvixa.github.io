@@ -246,7 +246,14 @@ const TEXT_FONT = '"Mona Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif
 /** Default screen content: a small fictional dashboard. Replace it through CONFIG.drawScreen. */
 export function drawDashboard(g, w, h, c) {
   const box = (x, y, bw, bh, r, fill) => { g.fillStyle = fill; g.beginPath(); g.roundRect(x, y, bw, bh, r); g.fill(); };
-  const text = (s, x, y, px, fill, weight = 500) => { g.font = `${weight} ${px}px ${TEXT_FONT}`; g.fillStyle = fill; g.fillText(s, x, y); };
+  // Portuguese screen when the storefront asks for it (window.KX_LANG === 'pt'); anywhere else the English below is drawn as is.
+  const PT = window.KX_LANG === 'pt' && {
+    Overview: 'Visão geral', Orders: 'Pedidos', Customers: 'Clientes', Reports: 'Relatórios', Settings: 'Ajustes',
+    'Sample data · last 30 days': 'Dados de exemplo · últimos 30 dias',
+    Revenue: 'Receita', Conversion: 'Conversão', 'Weekly revenue': 'Receita semanal',
+    '$48.2k': 'R$ 48,2k', '1,284': '1.284', '3.6%': '3,6%', '+0.4 pt': '+0,4 p.p.',
+  };
+  const text = (s, x, y, px, fill, weight = 500) => { g.font = `${weight} ${px}px ${TEXT_FONT}`; g.fillStyle = fill; g.fillText((PT && PT[s]) || s, x, y); };
   g.fillStyle = c.screenBg;
   g.fillRect(0, 0, w, h);
 

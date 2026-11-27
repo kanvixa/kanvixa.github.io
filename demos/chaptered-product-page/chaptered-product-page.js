@@ -9,6 +9,8 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { createProduct } from './product.js';
 
 const TURN = Math.PI * 2;
+// Storefront language, set by ../i18n.js when it is on the page. Without it every text stays in English.
+const pt = window.KX_LANG === 'pt', T = s => window.kxT ? window.kxT(s) : s;
 
 export const CONFIG = {
   // One entry per [data-chapter] element, in the same order. Texts live in the HTML.
@@ -80,7 +82,7 @@ export function mount(root, options = {}) {
   const textOn = color => luminance(color) < 0.2 ? cfg.text.light : cfg.text.dark; // 0.2: where both texts contrast equally
 
   // Giant words: tinted per chapter and sized so each one spans the page, whatever font the system picks.
-  words.forEach((w, i) => { if (w) w.style.color = chapters[i].word; });
+  words.forEach((w, i) => { if (w) { w.textContent = T(w.textContent); w.style.color = chapters[i].word; } }); // translated here, before the words are measured
   const fitWords = () => {
     const target = root.clientWidth * cfg.wordWidth, list = words.filter(Boolean);
     for (const w of list) w.style.fontSize = '100px';
@@ -98,14 +100,14 @@ export function mount(root, options = {}) {
 
   // Static layout (the CSS default): every chapter is a block with its own colors, optionally with a still image.
   const makeStatic = shots => {
-    const label = canvas.getAttribute('aria-label') ?? '';
+    const label = T(canvas.getAttribute('aria-label') ?? '');
     articles.forEach((a, i) => {
       a.style.backgroundColor = chapters[i].bg;
       a.style.color = textOn(bgs[i]);
       if (!shots) return;
       const img = new Image();
       img.className = 'cpp__shot';
-      img.alt = `${label}, view ${i + 1} of ${N}`;
+      img.alt = pt ? `${label}, vista ${i + 1} de ${N}` : `${label}, view ${i + 1} of ${N}`;
       img.src = shots[i];
       a.prepend(img);
     });
@@ -234,7 +236,7 @@ export function mount(root, options = {}) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'cpp__dot';
-    b.setAttribute('aria-label', `Chapter ${i + 1}: ${a.querySelector('h1, h2, h3')?.textContent.trim() ?? ''}`);
+    b.setAttribute('aria-label', `${pt ? 'Capítulo' : 'Chapter'} ${i + 1}: ${T(a.querySelector('h1, h2, h3')?.textContent.trim() ?? '')}`);
     b.addEventListener('click', () => goTo(i), on);
     dotsBox?.append(b);
     return b;

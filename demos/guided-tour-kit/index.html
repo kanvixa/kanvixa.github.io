@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Guided Tour Kit</title>
+  <script src="pt.js"></script>
+  <script src="../i18n.js"></script>
   <link rel="stylesheet" href="guided-tour-kit.css">
 </head>
 <body>
@@ -31,9 +33,9 @@
             <label class="gt-sr" for="filter">Filter by status</label>
             <select id="filter" data-tour="filter">
               <option value="">All statuses</option>
-              <option>On track</option>
-              <option>At risk</option>
-              <option>Paused</option>
+              <option value="On track">On track</option>
+              <option value="At risk">At risk</option>
+              <option value="Paused">Paused</option>
             </select>
           </div>
         </div>

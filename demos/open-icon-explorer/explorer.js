@@ -11,6 +11,11 @@ const BASE_ATTRS = { width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', 
   'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
 // --------------------------------------------------------------------------
 
+// Interface language: Portuguese when the storefront asks for it (window.KX_LANG is set by ../i18n.js; undefined anywhere else).
+// Icon names and tags are identifiers and stay in English.
+const PT = window.KX_LANG === 'pt';
+const LOCALE = PT ? 'pt-BR' : 'en-US';
+
 const root = document.getElementById('icon-explorer');
 const $ = (sel) => root.querySelector(sel);
 const grid = $('#grid'), more = $('#more'), count = $('#count'), toast = $('#toast');
@@ -24,6 +29,8 @@ let shown = 0;
 let selected = INITIAL_ICON;
 
 const color = () => root.querySelector('input[name="color"]:checked').value;
+// What the toast says after a copy (in Portuguese the label is the whole sentence).
+const svgLabel = (name) => (PT ? `SVG de ${name} copiado` : `${name} as SVG`);
 
 // Builds the icon with DOM calls only: attribute values from the data file never pass through innerHTML.
 function buildSvg(name, attrs = {}) {
@@ -50,7 +57,7 @@ function tile(name) {
   btn.className = 'tile';
   btn.dataset.name = name;
   btn.title = name;
-  btn.setAttribute('aria-label', `${name}, copy SVG`);
+  btn.setAttribute('aria-label', PT ? `${name}, copiar SVG` : `${name}, copy SVG`);
   btn.setAttribute('aria-pressed', String(name === selected));
   const svg = buildSvg(name);
   svg.removeAttribute('stroke-width');   // the tile takes stroke width and size from CSS variables
@@ -65,7 +72,8 @@ function showMore() {
   grid.append(...next.map((m) => tile(m.name)));
   shown += next.length;
   more.hidden = shown >= matches.length;
-  if (!more.hidden) more.textContent = `Show ${Math.min(PAGE_SIZE, matches.length - shown)} more`;
+  const left = Math.min(PAGE_SIZE, matches.length - shown);
+  if (!more.hidden) more.textContent = PT ? `Mostrar mais ${left}` : `Show ${left} more`;
 }
 
 function search() {
@@ -76,13 +84,15 @@ function search() {
   if (!matches.length) {
     const li = document.createElement('li');
     li.className = 'empty';
-    li.textContent = `No icon matches “${q.value.trim()}”. Try a shorter word.`;
+    li.textContent = PT
+      ? `Nenhum ícone para “${q.value.trim()}”. Tente uma palavra mais curta, em inglês.`
+      : `No icon matches “${q.value.trim()}”. Try a shorter word.`;
     grid.append(li);
     more.hidden = true;
   } else {
     showMore();
   }
-  count.textContent = `${matches.length.toLocaleString('en-US')} of ${index.length.toLocaleString('en-US')} icons`;
+  count.textContent = `${matches.length.toLocaleString(LOCALE)} ${PT ? 'de' : 'of'} ${index.length.toLocaleString(LOCALE)} ${PT ? 'ícones' : 'icons'}`;
 }
 
 function select(name) {
@@ -110,7 +120,9 @@ async function copy(text, label) {
     code.value = prev;
   }
   toast.classList.toggle('is-ok', ok);
-  toast.textContent = ok ? `Copied ${label}.` : 'Copy is blocked here. Select the markup in the box and copy it by hand.';
+  toast.textContent = ok ? (PT ? `${label}.` : `Copied ${label}.`)
+    : PT ? 'A cópia está bloqueada aqui. Selecione o código na caixa e copie manualmente.'
+    : 'Copy is blocked here. Select the markup in the box and copy it by hand.';
 }
 
 function applyLook() {
@@ -131,10 +143,10 @@ grid.addEventListener('click', (e) => {
   const btn = e.target.closest('.tile');
   if (!btn) return;
   select(btn.dataset.name);
-  copy(svgMarkup(btn.dataset.name), `${btn.dataset.name} as SVG`);
+  copy(svgMarkup(btn.dataset.name), svgLabel(btn.dataset.name));
 });
-$('#copy-svg').addEventListener('click', () => copy(svgMarkup(selected), `${selected} as SVG`));
-$('#copy-name').addEventListener('click', () => copy(selected, `the name “${selected}”`));
+$('#copy-svg').addEventListener('click', () => copy(svgMarkup(selected), svgLabel(selected)));
+$('#copy-name').addEventListener('click', () => copy(selected, PT ? `Nome “${selected}” copiado` : `the name “${selected}”`));
 
 applyLook();
 try {
@@ -146,10 +158,11 @@ try {
   nodes = n;
   tags = t;
   index = Object.keys(nodes).map((name) => ({ name, hay: `${name} ${(tags[name] || []).join(' ')}`.toLowerCase() }));
-  $('#total').textContent = index.length.toLocaleString('en-US');
+  $('#total').textContent = index.length.toLocaleString(LOCALE);
   if (!nodes[selected]) selected = index[0].name;
   search();
   select(selected);
 } catch {
-  count.textContent = 'The icon data could not be loaded. Serve this folder over HTTP and reload.';
+  count.textContent = PT ? 'Não foi possível carregar os ícones. Sirva esta pasta por HTTP e recarregue a página.'
+    : 'The icon data could not be loaded. Serve this folder over HTTP and reload.';
 }

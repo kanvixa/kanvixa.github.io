@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Orders · Carbon variant</title>
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
 <script src="data.js"></script>
 <script>
   // Color mode before first paint. Carbon themes are zone classes: White (light) and Gray 100 (dark).
@@ -150,6 +152,7 @@
   var TAG = { Paid: 'cds--tag--green', Pending: 'cds--tag--purple', Shipped: 'cds--tag--blue', Cancelled: 'cds--tag--red' };
   var NARROW = '(max-width: 1055px)';   // coupled with the @media (max-width: 1055px) block above
   var $ = function (id) { return document.getElementById(id); };
+  var T = window.kxT || function (s) { return s; };   // Portuguese storefront view; identity otherwise
 
   ADMIN.inertLinks();
   var words = D.brand.split(' ');
@@ -198,7 +201,7 @@
   function setNav(open) {
     nav.classList.toggle('is-open', open);
     menu.setAttribute('aria-expanded', open ? 'true' : 'false');
-    menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    menu.setAttribute('aria-label', T(open ? 'Close navigation' : 'Open navigation'));
   }
   menu.addEventListener('click', function () { setNav(!nav.classList.contains('is-open')); });
   matchMedia(NARROW).addEventListener('change', function () { setNav(false); });
@@ -257,7 +260,9 @@
     }
     render();
     closeModal();
-    $('status').textContent = 'Order ' + result.order.id + ' for ' + result.order.customer + ' was created.';
+    $('status').textContent = window.KX_LANG === 'pt'
+      ? 'Pedido ' + result.order.id + ' criado para ' + result.order.customer + '.'
+      : 'Order ' + result.order.id + ' for ' + result.order.customer + ' was created.';
   });
 
   render();

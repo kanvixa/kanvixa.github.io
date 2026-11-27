@@ -62,7 +62,7 @@ const BACK_OPACITY = 0.34;    // opacity of the panel farthest from the viewer
     // Frame number, like a contact sheet.
     c.fillStyle = motif === 1 || motif === 2 ? '#ffffff' : INK;
     c.font = '700 ' + Math.round(w * 0.075) + 'px ui-sans-serif, system-ui, sans-serif';
-    c.fillText('No. ' + String(i + 1).padStart(2, '0'), w * 0.07, h * 0.12);
+    c.fillText((window.KX_LANG === 'pt' ? 'Nº ' : 'No. ') + String(i + 1).padStart(2, '0'), w * 0.07, h * 0.12);
   }
 
   const panels = [];

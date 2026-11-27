@@ -14,6 +14,12 @@ const DATA = {
   ]
 };
 
+/* Storefront translation: kxT and KX_LANG come from ../i18n.js. Without them everything stays in English. */
+const T = window.kxT || ((s) => s);
+const PT = window.KX_LANG === 'pt';
+['eyebrow', 'title', 'unit'].forEach((k) => { DATA[k] = T(DATA[k]); });
+DATA.stages.forEach((s) => { s.label = T(s.label); s.short = T(s.short); });
+
 /* Geometry of the flow chart, in SVG user units. */
 const FLOW = { width: 720, height: 320, top: 52, maxBar: 180, node: 14, left: 24, right: 80, lossRun: 100, lossDrop: 36 };
 
@@ -21,7 +27,7 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const S = DATA.stages, first = S[0].value;
-const num = (v, d = 0) => Number(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const num = (v, d = 0) => Number(v).toLocaleString(PT ? 'pt-BR' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const pct = (a, b) => (b ? a / b * 100 : 0);
 const color = (i) => `var(--s${(i % 5) + 1})`;
 /* A number that counts up: the final value is in data-count, the text is written by countUp(). */
@@ -37,7 +43,7 @@ function renderClassic() {
     return `<div class="cf-row" style="--i:${i};--c:${color(i)}">
       <span class="cf-row-label">${esc(s.label)}</span>
       <span class="cf-shape"><svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><polygon points="${pts}"/></svg></span>
-      <span><span class="cf-value">${count(s.value)}</span><br><span class="cf-sub">${i ? num(pct(s.value, S[i - 1].value), 1) + '% of previous' : 'Entry stage'}</span></span>
+      <span><span class="cf-value">${count(s.value)}</span><br><span class="cf-sub">${i ? num(pct(s.value, S[i - 1].value), 1) + (PT ? '% da anterior' : '% of previous') : 'Entry stage'}</span></span>
     </div>`;
   }).join('')}</div>`;
 }
@@ -71,7 +77,7 @@ function renderFlow() {
     out += `<rect class="cf-keep" style="--i:${i}" x="${xs}" y="${F.top}" width="${step - F.node}" height="${hn}"/>
       <path class="cf-loss" style="--i:${i}" fill="url(#cf-loss-fade)" d="M${xs},${yA} C${mid},${yA} ${mid},${yA + d} ${xe},${yA + d} L${xe},${yB + d} C${mid},${yB + d} ${mid},${yB} ${xs},${yB} Z"/>
       <text class="cf-t-loss" x="${xs + 6}" y="${yB + d + 18}" data-count="${lost}" data-d="0" data-pre="−" data-suf=""></text>
-      <text class="cf-t-sub" x="${xs + 6}" y="${yB + d + 34}">${num(pct(lost, s.value), 1)}% left here</text>`;
+      <text class="cf-t-sub" x="${xs + 6}" y="${yB + d + 34}">${num(pct(lost, s.value), 1)}${PT ? '% saíram aqui' : '% left here'}</text>`;
   });
   $('panel-flow').innerHTML = `<div class="cf-flow-scroll" tabindex="0" role="group" aria-label="Flow chart. On narrow screens it scrolls sideways.">
       <svg viewBox="0 0 ${F.width} ${F.height}" role="img" aria-label="Flow band chart. The same figures are in the Funnel data table.">${out}</svg>
@@ -95,7 +101,7 @@ function renderSummary() {
   $('unitHead').textContent = DATA.unit;
   $('total').innerHTML = count(total, { d: 1, suf: '%' });
   $('totalSr').textContent = num(total, 1) + '%';
-  $('totalNote').textContent = `${num(last.value)} of ${num(first)} ${DATA.unit.toLowerCase()} reached "${last.label}".`;
+  $('totalNote').textContent = PT ? `${num(last.value)} de ${num(first)} ${DATA.unit.toLowerCase()} chegaram a "${last.label}".` : `${num(last.value)} of ${num(first)} ${DATA.unit.toLowerCase()} reached "${last.label}".`;
   $('rows').innerHTML = S.map((s, i) => `<tr>
       <th scope="row">${esc(s.label)}</th>
       <td class="cf-num">${num(s.value)}</td>

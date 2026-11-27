@@ -78,9 +78,15 @@ const STATUS = {
   fail: { label: 'Failed', icon: '×' }
 };
 
+/* Storefront translation: kxT and KX_LANG come from ../i18n.js. Without them everything stays in English. */
+const T = (typeof window !== 'undefined' && window.kxT) || ((s) => s);
+const PT = typeof window !== 'undefined' && window.KX_LANG === 'pt';
+STEPS.concat(STEPS_WITH_RETRY).forEach((s) => { s.name = T(s.name); if (s.note) s.note = T(s.note); });
+Object.values(STATUS).forEach((st) => { st.label = T(st.label); });
+
 /* ---------- pure helpers (no DOM) ---------- */
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const ms = (v) => Math.round(v).toLocaleString('en-US') + ' ms';
+const ms = (v) => Math.round(v).toLocaleString(PT ? 'pt-BR' : 'en-US') + ' ms';
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 /* When each step starts and ends on screen. Screen time follows the server time, within minStepMs and maxStepMs. */
@@ -108,9 +114,10 @@ function summarize(steps) {
   const totalMs = steps.reduce((a, s) => a + s.durationMs, 0);
   const warnings = steps.filter((s) => s.status === 'warn').length, failures = steps.filter((s) => s.status === 'fail').length;
   const retries = steps.filter((s) => s.attempt > 1).length, last = steps[steps.length - 1], failed = !!last && last.status === 'fail';
-  const parts = [`${failed ? 'Failed' : 'Completed'} in ${ms(totalMs)}`, plural(steps.length, 'step', 'steps')];
-  if (retries) parts.push(plural(retries, 'retry', 'retries'));
-  if (warnings) parts.push(plural(warnings, 'warning', 'warnings'));
+  const parts = PT ? [`${failed ? 'Falhou' : 'Concluído'} em ${ms(totalMs)}`, plural(steps.length, 'etapa', 'etapas')]
+    : [`${failed ? 'Failed' : 'Completed'} in ${ms(totalMs)}`, plural(steps.length, 'step', 'steps')];
+  if (retries) parts.push(PT ? plural(retries, 'nova tentativa', 'novas tentativas') : plural(retries, 'retry', 'retries'));
+  if (warnings) parts.push(PT ? plural(warnings, 'alerta', 'alertas') : plural(warnings, 'warning', 'warnings'));
   return { totalMs, warnings, failures, retries, failed, text: parts.join(' · ') };
 }
 
@@ -128,13 +135,13 @@ function playTimeline(container, steps, options) {
       <span class="bt-dot" aria-hidden="true"></span>
       <div class="bt-main">
         <div class="bt-row">
-          <span class="bt-name">${esc(s.name)}${s.attempt > 1 ? ` <span class="bt-attempt">Attempt ${esc(s.attempt)}</span>` : ''}</span>
+          <span class="bt-name">${esc(s.name)}${s.attempt > 1 ? ` <span class="bt-attempt">${PT ? 'Tentativa' : 'Attempt'} ${esc(s.attempt)}</span>` : ''}</span>
           <span class="bt-status" data-bt="status">Running</span>
           <span class="bt-dur" data-bt="dur"></span>
         </div>
         <div class="bt-line">
           <p class="bt-req"><span class="bt-method">${esc(s.method)}</span><code class="bt-path">${esc(s.path)}</code></p>
-          <button type="button" class="bt-toggle" aria-expanded="false" aria-controls="${id}-d${i}">Details<span class="bt-sr"> of ${esc(s.name)}${s.attempt > 1 ? `, attempt ${esc(s.attempt)}` : ''}</span></button>
+          <button type="button" class="bt-toggle" aria-expanded="false" aria-controls="${id}-d${i}">Details<span class="bt-sr"> ${PT ? 'de' : 'of'} ${esc(s.name)}${s.attempt > 1 ? `, ${PT ? 'tentativa' : 'attempt'} ${esc(s.attempt)}` : ''}</span></button>
         </div>
         <div class="bt-track" aria-hidden="true"><span data-bt="track" style="left:${share(plan.items[i].offsetMs).toFixed(2)}%;width:0"></span></div>
         ${s.note ? `<p class="bt-step-note" data-bt="note" hidden>${esc(s.note)}</p>` : ''}
@@ -183,7 +190,7 @@ function playTimeline(container, steps, options) {
     q('track', li).style.width = Math.max(1.5, share(s.durationMs)).toFixed(2) + '%';
     if (note) note.hidden = false;
     bar.setAttribute('aria-valuenow', plan.items[i].offsetMs + s.durationMs);
-    if (!quiet) live.textContent = `Step ${i + 1} of ${n}, ${s.name}${s.attempt > 1 ? `, attempt ${s.attempt}` : ''}: ${st.label}, ${ms(s.durationMs)}.${s.note ? ' ' + s.note : ''}`;
+    if (!quiet) live.textContent = `${PT ? 'Etapa' : 'Step'} ${i + 1} ${PT ? 'de' : 'of'} ${n}, ${s.name}${s.attempt > 1 ? `, ${PT ? 'tentativa' : 'attempt'} ${s.attempt}` : ''}: ${st.label}, ${ms(s.durationMs)}.${s.note ? ' ' + s.note : ''}`;
   }
   function paint(quiet) {
     const s = stateAt(plan, t);
@@ -191,8 +198,8 @@ function playTimeline(container, steps, options) {
     while (done < s.done) endStep(done++, quiet);
     if (started > done) q('track', lis[done]).style.width = (Math.max(1.5, share(steps[done].durationMs)) * s.frac).toFixed(2) + '%';
     fill.style.width = (plan.totalMs ? share(s.serverMs) : 100).toFixed(2) + '%';
-    elapsed.textContent = `${ms(s.serverMs)} of ${ms(plan.totalMs)}`;
-    summary.textContent = finished ? sum.text : `Step ${Math.min(Math.max(1, started), n)} of ${n}`;
+    elapsed.textContent = `${ms(s.serverMs)} ${PT ? 'de' : 'of'} ${ms(plan.totalMs)}`;
+    summary.textContent = finished ? sum.text : `${PT ? 'Etapa' : 'Step'} ${Math.min(Math.max(1, started), n)} ${PT ? 'de' : 'of'} ${n}`;
   }
   function setControls() {
     const lost = finished && (document.activeElement === bPause || document.activeElement === bSkip);

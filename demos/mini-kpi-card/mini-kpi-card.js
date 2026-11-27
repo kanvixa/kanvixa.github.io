@@ -7,7 +7,8 @@ const SPARK_PADDING = 4;     // room for the stroke and the last-point dot
 const STROKE_WIDTH = 2;
 const SHOW_AREA = true;      // soft fill under the line
 const SHOW_LAST_DOT = true;  // dot on the latest point
-const LOCALE = 'en-US';
+const pt = typeof window !== 'undefined' && window.KX_LANG === 'pt';   // set by the storefront (../i18n.js); English everywhere else
+const LOCALE = pt ? 'pt-BR' : 'en-US';
 
 // The big number is the last point of `series`; the change compares last vs. first.
 // `format` takes Intl.NumberFormat options. `lowerIsBetter` flips which direction is good.
@@ -74,7 +75,7 @@ function renderKpiCard(card, index) {
   const pct = series.length > 1 && first !== 0 ? ((last - first) / Math.abs(first)) * 100 : 0;
   const direction = pct > 0 ? 'up' : pct < 0 ? 'down' : 'flat';
   const trend = direction === 'flat' ? 'flat' : (direction === 'up') !== Boolean(card.lowerIsBetter) ? 'good' : 'bad';
-  const pctText = Math.abs(pct).toFixed(1) + '%';
+  const pctText = Math.abs(pct).toFixed(1).replace('.', pt ? ',' : '.') + '%';
 
   const article = htmlEl('article', 'kpi');
   article.dataset.trend = trend;
@@ -89,7 +90,7 @@ function renderKpiCard(card, index) {
   const arrow = direction === 'up' ? '▲ ' : direction === 'down' ? '▼ ' : '';
   const pill = htmlEl('span', 'kpi__pill', arrow + pctText);
   pill.setAttribute('aria-hidden', 'true');
-  const spoken = direction === 'flat' ? 'No change' : (direction === 'up' ? 'Up ' : 'Down ') + pctText;
+  const spoken = direction === 'flat' ? 'No change' : (pt ? (direction === 'up' ? 'Alta de ' : 'Queda de ') : direction === 'up' ? 'Up ' : 'Down ') + pctText;
   delta.append(pill, htmlEl('span', 'sr-only', spoken), htmlEl('span', 'kpi__caption', card.caption || ''));
 
   article.append(label, value, delta);
@@ -100,9 +101,11 @@ function renderKpiCard(card, index) {
       class: 'kpi__spark',
       viewBox: '0 0 ' + SPARK_WIDTH + ' ' + SPARK_HEIGHT,
       role: 'img',
-      'aria-label':
-        'Trend over ' + series.length + ' points, from ' + fmt.format(first) + ' to ' + fmt.format(last) +
-        '. Low ' + fmt.format(geo.min) + ', high ' + fmt.format(geo.max) + '.',
+      'aria-label': pt
+        ? 'Tendência em ' + series.length + ' pontos, de ' + fmt.format(first) + ' a ' + fmt.format(last) +
+          '. Mínimo de ' + fmt.format(geo.min) + ', máximo de ' + fmt.format(geo.max) + '.'
+        : 'Trend over ' + series.length + ' points, from ' + fmt.format(first) + ' to ' + fmt.format(last) +
+          '. Low ' + fmt.format(geo.min) + ', high ' + fmt.format(geo.max) + '.',
     });
     if (SHOW_AREA) svg.append(svgEl('path', { class: 'kpi__area', d: geo.area }));
     svg.append(svgEl('path', { class: 'kpi__line', d: geo.line, pathLength: 1, 'stroke-width': STROKE_WIDTH }));

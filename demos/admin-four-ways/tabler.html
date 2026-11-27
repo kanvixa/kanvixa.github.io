@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Orders · Tabler variant</title>
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
 <script src="data.js"></script>
 <script>
   // Color mode before first paint. Tabler 1.0.0-beta20 reads data-bs-theme.
@@ -201,7 +203,9 @@
     }
     render();
     closeModal();
-    $('status').textContent = 'Order ' + result.order.id + ' for ' + result.order.customer + ' was created.';
+    $('status').textContent = window.KX_LANG === 'pt'
+      ? 'Pedido ' + result.order.id + ' criado para ' + result.order.customer + '.'
+      : 'Order ' + result.order.id + ' for ' + result.order.customer + ' was created.';
   });
 
   render();

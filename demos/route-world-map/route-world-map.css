@@ -159,7 +159,7 @@ h2 { font-size: 15px; font-weight: 600; }
 .rm-row:focus-visible { outline-offset: -2px; }
 .rm-row.is-active { background: var(--card-hi); box-shadow: inset 3px 0 0 var(--accent); }
 .rm-row.is-delayed.is-active { box-shadow: inset 3px 0 0 var(--alert); }
-.rm-row[aria-pressed="true"] .rm-row-id::after { content: " · pinned"; }
+.rm-row[aria-pressed="true"] .rm-row-id::after { content: " · " attr(data-label); }
 .rm-row-path { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rm-row-path span { color: var(--muted); font-weight: 400; }
 .rm-row-vol { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }

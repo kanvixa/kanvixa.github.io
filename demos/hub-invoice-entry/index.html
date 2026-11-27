@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Incoming Invoice Entry Board</title>
-  <script>location.replace('../business-hub/demo/index.html#/nf_autonoma');</script>
+  <script>(function () { var m = /[?&]lang=(pt|en)/.exec(location.search); location.replace('../business-hub/demo/index.html?solo=nf_autonoma' + (m ? '&lang=' + m[1] : '') + '#/nf_autonoma'); })();</script>
 </head>
 <body>
-  <p>Incoming Invoice Entry Board opens inside the business hub demo. <a href="../business-hub/demo/index.html#/nf_autonoma">Open the screen</a></p>
+  <p>Incoming Invoice Entry Board opens on its own, as a single system of the business hub demo. <a href="../business-hub/demo/index.html?solo=nf_autonoma#/nf_autonoma">Open the screen</a></p>
 </body>
 </html>

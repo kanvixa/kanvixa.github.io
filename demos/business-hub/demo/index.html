@@ -29,6 +29,69 @@
 <link rel="stylesheet" href="../assets/fonts/fonts.css?v=2026112601">
 <link rel="stylesheet" href="../assets/vendor/daisyui/daisyui.css?v=2026112601">
 <link rel="stylesheet" href="core.css?v=2026112601">
+<link rel="stylesheet" href="themes/a.css?v=2026112701">
+<link rel="stylesheet" href="themes/b.css?v=2026112701">
+<link rel="stylesheet" href="themes/c.css?v=2026112701">
+<script>
+  /* Layouts: Vivid (c), Midnight (a), Clean (b) and Classic (the original look). Each theme file only applies under
+     <html data-kx-theme="a|b|c">; Classic is no attribute at all. The demo rotates through the four until the visitor
+     picks one in the switcher; the pick is kept in localStorage (kx-theme). ?tema=a|b|c|classic pins one and hides the rotation. */
+  (function () {
+    var r = document.documentElement, ORDER = ['c', 'a', 'b', 'classic'], EVERY = 6000, IDLE = 15000;
+    var q = /[?&]tema=([^&#]*)/.exec(location.search), pinned = q ? q[1] : null, saved = null;
+    try { saved = localStorage.getItem('kx-theme'); } catch (e) {}
+    var ok = function (t) { return ORDER.indexOf(t) >= 0; };
+    if (pinned === 'atual') pinned = 'classic';
+    var now = ok(pinned) ? pinned : ok(saved) ? saved : ORDER[0];
+    var classicVisual = r.getAttribute('data-visual');
+    var apply = function (t) {
+      now = t;
+      if (t === 'classic') { r.removeAttribute('data-kx-theme'); if (r.getAttribute('data-visual') === 'kx') r.setAttribute('data-visual', classicVisual); }
+      else { r.setAttribute('data-kx-theme', t); if (r.getAttribute('data-visual') !== 'contraste') r.setAttribute('data-visual', 'kx'); }
+    };
+    apply(now);
+    /* The core sets data-visual again when it boots and when the old theme menu is used: keep the layout in charge. */
+    new MutationObserver(function () {
+      var v = r.getAttribute('data-visual');
+      if (v !== 'kx' && v !== 'contraste') { classicVisual = v; if (now !== 'classic') r.setAttribute('data-visual', 'kx'); }
+    }).observe(r, { attributes: true, attributeFilter: ['data-visual'] });
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var pt = /[?&]lang=pt/.test(location.search) || (!/[?&]lang=en/.test(location.search) && r.lang === 'pt-BR');
+      var NAMES = pt ? { c: 'Vivo', a: 'Noturno', b: 'Claro', classic: 'Clássico' } : { c: 'Vivid', a: 'Midnight', b: 'Clean', classic: 'Classic' };
+      var DOT = { c: 'linear-gradient(135deg,#ff2d87,#ff7a1a)', a: '#7857fc', b: '#4f46e5', classic: '#f2c500' };
+      var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var rotating = !ok(pinned) && !ok(saved) && !calm, timer = null, idle = null;
+      var css = document.createElement('style');
+      css.textContent = '.kx-lay{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:2147483000;display:flex;align-items:center;gap:4px;padding:5px 6px 5px 12px;border-radius:999px;background:rgba(16,17,22,.92);color:#fff;font:600 12px/1 ui-sans-serif,system-ui,"Segoe UI",sans-serif;border:1px solid rgba(255,255,255,.22);box-shadow:0 8px 28px rgba(0,0,0,.35);backdrop-filter:blur(8px);max-width:calc(100vw - 16px)}' +
+        '.kx-lay>span{opacity:.6;margin-right:4px;white-space:nowrap}.kx-lay button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:999px;cursor:pointer;color:#fff;opacity:.72;white-space:nowrap;position:relative;overflow:hidden}' +
+        '.kx-lay button i{width:10px;height:10px;border-radius:50%;flex:none}.kx-lay button:hover{opacity:1}.kx-lay button[aria-pressed="true"]{opacity:1;background:rgba(255,255,255,.14)}' +
+        '.kx-lay button:focus-visible{outline:2px solid #fff;outline-offset:1px}.kx-lay button[aria-pressed="true"].kx-run::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:#fff;transform-origin:left;animation:kx-lay ' + EVERY + 'ms linear}' +
+        '@keyframes kx-lay{from{transform:scaleX(0)}to{transform:scaleX(1)}}@media (max-width:560px){.kx-lay>span{display:none}.kx-lay button{padding:0 8px}}@media print{.kx-lay{display:none}}';
+      document.head.appendChild(css);
+      var bar = document.createElement('div');
+      bar.className = 'kx-lay'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', pt ? 'Layout da demonstração' : 'Demo layout');
+      bar.innerHTML = '<span>' + (pt ? 'Layout' : 'Layout') + '</span>' + ORDER.map(function (t) {
+        return '<button type="button" data-kx-lay="' + t + '"><i style="background:' + DOT[t] + '"></i>' + NAMES[t] + '</button>'; }).join('');
+      document.body.appendChild(bar);
+      var paint = function () { [].forEach.call(bar.querySelectorAll('button'), function (b) {
+        var on = b.getAttribute('data-kx-lay') === now; b.setAttribute('aria-pressed', on); b.classList.remove('kx-run'); if (on && rotating && timer) { void b.offsetWidth; b.classList.add('kx-run'); } }); };
+      var show = function (t) { if (document.startViewTransition && !calm) document.startViewTransition(function () { apply(t); paint(); }); else { apply(t); paint(); } };
+      var step = function () { timer = setTimeout(function () { show(ORDER[(ORDER.indexOf(now) + 1) % ORDER.length]); step(); }, EVERY); paint(); };
+      var hold = function () { if (!rotating) return; clearTimeout(timer); timer = null; paint(); clearTimeout(idle); idle = setTimeout(step, IDLE); };
+      bar.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        rotating = false; clearTimeout(timer); clearTimeout(idle); timer = null;
+        try { localStorage.setItem('kx-theme', b.getAttribute('data-kx-lay')); } catch (x) {}
+        show(b.getAttribute('data-kx-lay'));
+      });
+      /* While the visitor is using the screen, the layout stays put; it resumes after a pause. */
+      ['pointerdown', 'keydown', 'wheel'].forEach(function (ev) { document.addEventListener(ev, function (e) { if (!bar.contains(e.target)) hold(); }, { passive: true, capture: true }); });
+      document.addEventListener('visibilitychange', function () { if (document.hidden) { clearTimeout(timer); timer = null; } else if (rotating && !timer) step(); });
+      if (rotating) step(); else paint();
+    });
+  })();
+</script>
 </head>
 <body>
 <button class="ph-pular dy-btn dy-btn-primary dy-btn-sm" type="button" data-i18n="pular">Skip to content</button>

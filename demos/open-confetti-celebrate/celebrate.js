@@ -7,7 +7,10 @@ const AUTO_FIRE_ON_LOAD = true;    // one burst shortly after load (skipped with
 const AUTO_FIRE_DELAY_MS = 600;
 const STILL_PIECES = 90;           // pieces of the still scatter behind the card
 const STILL_SEED = 7;              // change for another fixed layout
-const LABELS = { burst: 'Burst', cannons: 'Side cannons', stars: 'Stars', fireworks: 'Fireworks' };
+const PT = window.KX_LANG === 'pt';   // set by the storefront (../i18n.js); undefined anywhere else, so English stays
+const LABELS = PT
+  ? { burst: 'Explosão', cannons: 'Canhões laterais', stars: 'Estrelas', fireworks: 'Fogos de artifício' }
+  : { burst: 'Burst', cannons: 'Side cannons', stars: 'Stars', fireworks: 'Fireworks' };
 // --------------------------------------------------------------------------
 
 const root = document.getElementById('celebrate');
@@ -57,12 +60,15 @@ const STYLES = {
 function celebrate() {
   const style = root.querySelector('input[name="style"]:checked').value;
   count += 1;
+  const times = `${count} ${count === 1 ? 'vez' : 'vezes'}`;   // Portuguese only
   if (reduced.matches) {
-    status.textContent = `Celebrated ${count}×. Motion is reduced on this device, so the confetti stays still.`;
+    status.textContent = PT
+      ? `Você já comemorou ${times}. Este aparelho está com movimento reduzido, então o confete fica parado.`
+      : `Celebrated ${count}×. Motion is reduced on this device, so the confetti stays still.`;
     return;
   }
   STYLES[style]();
-  status.textContent = `${LABELS[style]} launched. Celebrated ${count}×.`;
+  status.textContent = PT ? `${LABELS[style]} no ar. Você já comemorou ${times}.` : `${LABELS[style]} launched. Celebrated ${count}×.`;
 }
 button.addEventListener('click', celebrate);
 

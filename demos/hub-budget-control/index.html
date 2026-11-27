@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Budget Control · Nortiq Hub demo</title>
-<script>location.replace('../business-hub/demo/index.html#/controle_verba');</script>
+<script>(function () { var m = /[?&]lang=(pt|en)/.exec(location.search); location.replace('../business-hub/demo/index.html?solo=controle_verba' + (m ? '&lang=' + m[1] : '') + '#/controle_verba'); })();</script>
 </head>
 <body>
-<p>Budget Control runs inside the Nortiq Hub demo. <a href="../business-hub/demo/index.html#/controle_verba">Open Budget Control</a>.</p>
+<p>Budget Control opens on its own, as a single system of the business hub demo. <a href="../business-hub/demo/index.html?solo=controle_verba#/controle_verba">Open Budget Control</a>.</p>
 </body>
 </html>

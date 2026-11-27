@@ -126,4 +126,6 @@ for (const item of items) {
   });
 }
 
-startIntro();
+// In Portuguese the labels are translated at DOMContentLoaded, so the intro waits for the final size of the button.
+if (window.KX_LANG === 'pt' && document.readyState === 'loading') window.addEventListener('DOMContentLoaded', startIntro);
+else startIntro();

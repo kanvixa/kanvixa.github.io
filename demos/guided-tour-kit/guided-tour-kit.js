@@ -48,6 +48,13 @@ const SCREEN = {
   ]
 };
 
+/* Storefront translation: kxT and KX_LANG come from ../i18n.js. Without them everything stays in English.
+   Tour steps and project names are translated here, at the source, so both search boxes filter on the text on screen. */
+const T = window.kxT || ((s) => s);
+const PT = window.KX_LANG === 'pt';
+TOUR.steps.forEach((s) => { s.title = T(s.title); s.body = T(s.body); });
+SCREEN.projects.forEach((p) => { p.name = T(p.name); });
+
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -71,12 +78,12 @@ function renderProjects() {
     <li>
       <div class="gt-proj-main">
         <p class="gt-proj-name">${esc(p.name)}</p>
-        <p class="gt-proj-meta">${esc(p.owner)} · ${p.progress}% complete</p>
+        <p class="gt-proj-meta">${esc(p.owner)} · ${p.progress}${PT ? '% concluído' : '% complete'}</p>
         <div class="gt-bar" aria-hidden="true"><i style="width:${p.progress}%"></i></div>
       </div>
       <span class="gt-status" data-s="${esc(p.status)}">${esc(p.status)}</span>
     </li>`).join('') : '<li class="gt-empty">No projects match your search.</li>';
-  $('projCount').textContent = `${list.length} of ${SCREEN.projects.length} projects shown`;
+  $('projCount').textContent = PT ? `${list.length} de ${SCREEN.projects.length} projetos exibidos` : `${list.length} of ${SCREEN.projects.length} projects shown`;
 }
 $('search').addEventListener('input', renderProjects);
 $('filter').addEventListener('change', renderProjects);
@@ -137,12 +144,12 @@ function schedulePlace() {
 function go(i, moveFocus) {
   index = i;
   const step = steps[i], last = i === steps.length - 1;
-  $('popCount').textContent = `${i + 1} of ${steps.length}`;
+  $('popCount').textContent = `${i + 1} ${PT ? 'de' : 'of'} ${steps.length}`;
   $('popTitle').textContent = step.title;
   $('popBody').textContent = step.body;
   backBtn.disabled = i === 0;
   nextBtn.textContent = last ? 'Finish' : 'Next';
-  $('live').textContent = `Step ${i + 1} of ${steps.length}. ${step.title}. ${step.body}`;
+  $('live').textContent = `${PT ? 'Etapa' : 'Step'} ${i + 1} ${PT ? 'de' : 'of'} ${steps.length}. ${step.title}. ${step.body}`;
   reveal(targetOf(step));
   place();
   if (moveFocus) nextBtn.focus({ preventScroll: true });

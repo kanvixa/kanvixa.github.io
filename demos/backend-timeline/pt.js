@@ -1,0 +1,57 @@
+// Brazilian Portuguese for this demo. Read by ../i18n.js: the key is the English text exactly as it is in the page.
+// Sentences with numbers in them (step counter, summary, elapsed time) are chosen inside backend-timeline.js.
+window.KX_PT = {
+  'Backend Timeline': 'Backend Timeline',
+
+  // Example screen
+  'Product demonstration · Accounts payable': 'Demonstração de produto · Contas a pagar',
+  'What the server does when an invoice is approved': 'O que o servidor faz quando uma fatura é aprovada',
+  'Invoices': 'Faturas',
+  'Invoice INV-1042': 'Fatura INV-1042',
+  'Pending approval': 'Aguardando aprovação',
+  'Approving': 'Aprovando',
+  'Approved': 'Aprovada',
+  'Approval failed': 'Falha na aprovação',
+  'Vendor': 'Fornecedor',
+  'Amount': 'Valor',
+  '$12,480.00': 'US$ 12.480,00',
+  'Cost center': 'Centro de custo',
+  'Operations': 'Operações',
+  'Due date': 'Vencimento',
+  'July 15, 2026': '15/07/2026',
+  'Requested by': 'Solicitante',
+  'Approve invoice': 'Aprovar fatura',
+  'Scenario': 'Cenário',
+  'Successful approval': 'Aprovação sem falhas',
+  'Failure and retry': 'Falha e nova tentativa',
+  'Select a scenario, then approve the invoice to play the server timeline again.': 'Selecione um cenário e aprove a fatura para reproduzir a linha do tempo do servidor outra vez.',
+
+  // Timeline
+  'Server timeline': 'Linha do tempo do servidor',
+  'Approve invoice · server timeline': 'Aprovar fatura · linha do tempo do servidor',
+  'Server time': 'Tempo do servidor',
+  'Playback': 'Reprodução',
+  'Replay': 'Repetir',
+  'Pause': 'Pausar',
+  'Resume': 'Retomar',
+  'Skip to end': 'Ir para o fim',
+  'Server steps, in order': 'Etapas do servidor, em ordem',
+  'Running': 'Em execução',
+  'Warning': 'Alerta',
+  'Failed': 'Falhou',
+  'Details': 'Detalhes',
+  'Request': 'Requisição',
+  'Response': 'Resposta',
+  'No request body.': 'Requisição sem corpo.',
+  'No response body.': 'Resposta sem corpo.',
+
+  // Steps
+  'Validate input': 'Validar entrada',
+  'Check budget': 'Verificar orçamento',
+  'Write record': 'Gravar registro',
+  'Post ledger entry': 'Lançar na contabilidade',
+  'Notify requester': 'Avisar solicitante',
+  'The Operations budget is 92% committed after this invoice.': 'Com esta fatura, o orçamento de Operações fica 92% comprometido.',
+  'The database did not answer within 1,500 ms. The step is tried again.': 'O banco de dados não respondeu em 1.500 ms. A etapa é executada de novo.',
+  'The second attempt started after a 200 ms wait.': 'A segunda tentativa começou após 200 ms de espera.',
+};

@@ -5,7 +5,7 @@ const SELECTOR = '[data-glass]';
 const FOLLOW_SELECTOR = '[data-glass-follow]';        // toggle button with aria-pressed
 const FOLLOWERS_SELECTOR = '[data-glass-followers]';  // element with data-count="<number>"
 const FOLLOW_LABELS = { off: 'Follow', on: 'Following' };
-const LOCALE = 'en-US';
+const LOCALE = window.KX_LANG === 'pt' ? 'pt-BR' : 'en-US';   // KX_LANG is set by the storefront (../i18n.js)
 
 const numberFormat = new Intl.NumberFormat(LOCALE);
 

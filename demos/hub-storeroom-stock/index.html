@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Storeroom and PPE Stock · Nortiq Hub demo</title>
-<script>location.replace('../business-hub/demo/index.html#/estoque_epi');</script>
+<script>(function () { var m = /[?&]lang=(pt|en)/.exec(location.search); location.replace('../business-hub/demo/index.html?solo=estoque_epi' + (m ? '&lang=' + m[1] : '') + '#/estoque_epi'); })();</script>
 </head>
 <body>
-<p>Storeroom and PPE Stock runs inside the Nortiq Hub demo. <a href="../business-hub/demo/index.html#/estoque_epi">Open Storeroom and PPE Stock</a>.</p>
+<p>Storeroom and PPE Stock opens on its own, as a single system of the business hub demo. <a href="../business-hub/demo/index.html?solo=estoque_epi#/estoque_epi">Open Storeroom and PPE Stock</a>.</p>
 </body>
 </html>

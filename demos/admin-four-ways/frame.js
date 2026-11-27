@@ -11,6 +11,8 @@
   ];
   var DEFAULT_VARIANT = 'tabler';   // the variant shown first, and in the thumbnail
   var DEFAULT_THEME = 'light';
+  var PT = window.KX_LANG === 'pt';                    // set by ../i18n.js in the storefront; undefined elsewhere
+  var T = window.kxT || function (s) { return s; };
 
   var params = new URLSearchParams(location.search);
   var state = {
@@ -49,9 +51,10 @@
       tab.tabIndex = on ? 0 : -1;
     });
     panel.setAttribute('aria-labelledby', 'fw-tab-' + v.id);
-    frame.title = 'Admin panel built with ' + v.label + ', ' + state.theme + ' mode';
-    meta.textContent = v.lib + ' · ' + v.license + ' · ' + v.note;
-    frame.src = v.file + '?theme=' + state.theme;
+    frame.title = PT ? 'Painel administrativo feito com ' + v.label + ', modo ' + (state.theme === 'dark' ? 'escuro' : 'claro')
+      : 'Admin panel built with ' + v.label + ', ' + state.theme + ' mode';
+    meta.textContent = v.lib + ' · ' + v.license + ' · ' + T(v.note);
+    frame.src = v.file + '?theme=' + state.theme + (window.KX_LANG ? '&lang=' + window.KX_LANG : '');   // the variant follows the frame's language
   }
 
   tablist.addEventListener('click', function (e) {

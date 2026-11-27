@@ -421,7 +421,7 @@
       error);
     function message() {
       var value = input.value.trim();
-      if (o.required && !value) return (o.label || 'This field') + ' is required.';
+      if (o.required && !value) return root.KX_LANG === 'pt' ? 'Campo obrigatório.' : (o.label || 'This field') + ' is required.';   // KX_LANG: storefront demo only
       if (value && type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return 'Enter an email address such as name@example.com.';
       if (value && type === 'number' && isNaN(Number(value))) return 'Enter a number.';
       return o.validate ? (o.validate(value) || '') : '';

@@ -15,7 +15,7 @@ const blurbOf = it => PT?.items[it.slug] || it.blurb;
 const titleOf = it => PT?.titles[it.slug] || it.title;
 const tagOf = t => PT?.tags[t] || t;
 
-const KINDS = { page: 'Pages', section: 'Sections', component: 'Components', animation: 'Animations', background: 'Backgrounds', '3d': '3D elements', system: 'System screens' };
+const KINDS = { page: 'Pages', section: 'Sections', component: 'Components', animation: 'Animations', background: 'Backgrounds', '3d': '3D elements', system: 'Systems' };
 const CREDITS = { S: 10, M: 20, L: 40, XL: 75 };
 const TOOLS = [
   ['code', 'Code', 'Every file, with its path'],
@@ -82,7 +82,7 @@ let filter = { kind: 'all', q: '' };
 function explore() {
   main.innerHTML = `
   <section class="hero">
-    <span class="eyebrow">Pages · sections · components · 3D · system screens</span>
+    <span class="eyebrow">Pages · sections · components · 3D · systems</span>
     <h1>Interfaces you can <em>ship</em> or <em>prompt</em>.</h1>
     <p class="lede">Every item comes with a live demo, the full source, and ready prompts for your AI agent. Read the code, or paste the prompt. Same library, both ways.</p>
     <div class="two-ways">
@@ -258,7 +258,7 @@ if (PT) {
   };
   walk(document.body);
   new MutationObserver(list => list.forEach(m => m.addedNodes.forEach(walk))).observe(document.body, { childList: true, subtree: true });
-  document.title = `${BRAND} · Interfaces para desenvolvedores e para quem constrói com IA`;
+  document.title = `${BRAND} · Interfaces prontas para publicar ou pedir à IA`;
 }
 // catalog.json (node tools/build-catalog.mjs) lists the items that really exist; it overrides and extends the planned list above.
 fetch('catalog.json').then(r => r.ok ? r.json() : []).catch(() => []).then(real => {

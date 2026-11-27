@@ -54,7 +54,8 @@ function toast({ type = 'success', title = '', message = '', duration = DURATION
 
   const close = el('button', 'toast__close', '×');
   close.type = 'button';
-  close.setAttribute('aria-label', 'Dismiss notification: ' + title);
+  const kxT = window.kxT || ((s) => s); // storefront translation hook; plain English without it
+  close.setAttribute('aria-label', kxT('Dismiss notification: ') + kxT(title));
 
   node.append(icon, body, close);
   if (duration > 0) {

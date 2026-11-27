@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="desmontar.css">
 
 <!-- Sem build. A única biblioteca é o three.js: só é baixado pelo desmontar.js quando há movimento permitido e WebGL -->
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.min.js" } }
 </script>
@@ -35,10 +37,10 @@
 
       <!-- A caixa .palco define ONDE a tela fica. O 3D lê esta caixa e monta a tela exatamente em cima dela. -->
       <div class="palco">
-        <img class="ativo" src="tex/tela_1_en.png" width="1280" height="800" alt="Hub home dashboard, with the systems shown as cards. Sample data.">
-        <img src="tex/tela_2_en.png" width="1280" height="800" alt="An incoming invoice moving through the steps of the flow. Sample data." loading="lazy">
-        <img src="tex/tela_3_en.png" width="1280" height="800" alt="Finance and accounting office dashboard. Sample data." loading="lazy">
-        <img src="tex/tela_4_en.png" width="1280" height="800" alt="30 and 90-day conversations in people management. Sample data." loading="lazy">
+        <img class="ativo" src="tex/tela_1_en.png" data-src-pt="tex/tela_1_pt.png" width="1280" height="800" alt="Hub home dashboard, with the systems shown as cards. Sample data.">
+        <img src="tex/tela_2_en.png" data-src-pt="tex/tela_2_pt.png" width="1280" height="800" alt="An incoming invoice moving through the steps of the flow. Sample data." loading="lazy">
+        <img src="tex/tela_3_en.png" data-src-pt="tex/tela_3_pt.png" width="1280" height="800" alt="Finance and accounting office dashboard. Sample data." loading="lazy">
+        <img src="tex/tela_4_en.png" data-src-pt="tex/tela_4_pt.png" width="1280" height="800" alt="30 and 90-day conversations in people management. Sample data." loading="lazy">
       </div>
 
       <canvas aria-hidden="true"></canvas>

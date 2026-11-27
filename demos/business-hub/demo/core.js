@@ -78,6 +78,26 @@
     ['carrossel_tv', 'operacao', 'tv', P('Carrossel TV', 'TV Carousel'), P('Comunicação interna nas TVs da empresa: biblioteca de mídias, uma grade por setor, a TV que se atualiza e se defende sozinha, player para PC e aplicativo para TV Box.', 'Internal communication on the company TVs: a media library, one grid per department, a TV that updates and defends itself, a PC player and a TV box app.'), T3(['React / Next.js', 'ASP.NET Core (.NET)', 'SQL Server'])],
   ].map(([id, grupo, icone, nome, resumo, tecs, situacao], i) => ({ id, grupo, icone, nome, resumo, tecs, situacao: situacao || 'producao', ordem: i + 1 }));
 
+  /* ---------- modo solo: ?solo=<id> abre um único sistema, sem a casca do hub (item avulso da loja) ----------
+     Só vale com um id do catálogo. Liga <html data-solo>, carrega solo.css (que esconde menu, busca, tour do hub, tema, idioma e perfil),
+     trava o roteador em #/<id>, entra como Visitante sem aviso e tira o manual. ?lang=pt|en vale sobre o idioma salvo. Sem o parâmetro, nada muda. */
+  const SOLO = (() => {
+    try {
+      const q = new URLSearchParams(location.search), id = q.get('solo'), l = q.get('lang');
+      if (!id || !CATALOGO.some(c => c.id === id)) return '';
+      if (l === 'pt' || l === 'en') lang = l;
+      const raiz = document.documentElement, link = document.createElement('link'), mostrar = () => { raiz.style.opacity = ''; };
+      raiz.setAttribute('data-solo', id);
+      raiz.style.opacity = '0'; // a casca só aparece com o solo.css aplicado (ou depois de 1,5 s, se ele não chegar)
+      link.rel = 'stylesheet';
+      link.href = ((SCRIPT && SCRIPT.getAttribute('src')) || 'core.js').replace(/core\.js.*$/, '') + 'solo.css' + (VER ? '?v=' + VER : '');
+      link.onload = link.onerror = mostrar;
+      setTimeout(mostrar, 1500);
+      document.head.appendChild(link);
+      return id;
+    } catch (e) { return ''; }
+  })();
+
   /* ---------- textos da casca ---------- */
   const TX = {
     pular: P('Pular para o conteúdo', 'Skip to content'),
@@ -180,6 +200,7 @@
     beIntroPublico: P('Visão resumida do que o sistema faz quando você clica. Reprodução ilustrativa, com dados fictícios; etapas e tempos simplificados.', 'A summary of what the system does when you click. Illustrative replay with fictitious data; steps and timings simplified.'),
     foraTitulo: P(a => (a ? a + ': fora da demonstração' : 'Fora da demonstração'), a => (a ? a + ': not in the demo' : 'Not in the demo')),
     foraTexto: P('Esta área não faz parte da demonstração.', 'This area is not part of the demo.'),
+    foraTextoSolo: P('Esta área faz parte do sistema completo. A demonstração cobre a tela principal.', 'This area is part of the full system. The live demo covers the main screen.'),
     beTipos: P('Tipos:', 'Types:'),
     bePreparando: P('Preparando', 'Preparing'),
     bePular: P('Pular animação', 'Skip animation'),
@@ -1589,7 +1610,7 @@
 
   /* Aba fora da demonstração: só um aviso neutro (sem vídeo e sem chamada de contato). */
   function foraDaDemo(o) {
-    return cartao({ classe: 'ph-fora', icone: 'lock', titulo: tx('foraTitulo', o.titulo ? t(o.titulo) : ''), conteudo: h('p', { class: 'ph-texto-mudo' }, TX.foraTexto) });
+    return cartao({ classe: 'ph-fora', icone: 'lock', titulo: tx('foraTitulo', o.titulo ? t(o.titulo) : ''), conteudo: h('p', { class: 'ph-texto-mudo' }, SOLO ? TX.foraTextoSolo : TX.foraTexto) });
   }
 
   function criarApi(id) {
@@ -1601,7 +1622,7 @@
       data: dataRel,
       depois,
       /* ir('controle_veiculos') abre o sistema; ir('controle_veiculos/manual') abre o manual; ir('') volta ao painel. */
-      ir: rota => { location.hash = '#/' + String(rota == null ? '' : rota).replace(/^#?\/?/, ''); },
+      ir: rota => { if (!SOLO) location.hash = '#/' + String(rota == null ? '' : rota).replace(/^#?\/?/, ''); },
       ui: Object.freeze({ ...KIT, abas: o => abas(o || {}, estado), foraDaDemo: o => foraDaDemo(o || {}) }),
     });
   }
@@ -1712,8 +1733,8 @@
   function pintarMigalhas(partes) {
     if (!migalhas) return;
     migalhas.setAttribute('aria-label', t(TX.vocEsta));
-    const lista = [{ texto: TX.painelInicial, href: '#/' }, ...(partes || [])];
-    if (lista.length === 1) lista[0] = { texto: TX.painelInicial };
+    const lista = SOLO ? (partes || []).slice(-1) : [{ texto: TX.painelInicial, href: '#/' }, ...(partes || [])];
+    if (!SOLO && lista.length === 1) lista[0] = { texto: TX.painelInicial };
     migalhas.replaceChildren(h('ul', null, lista.map((p, i) => h('li', null,
       i === lista.length - 1 ? h('span', { 'aria-current': 'page' }, p.texto) : p.href ? h('a', { href: p.href }, p.texto) : h('span', null, p.texto)))));
     migalhas.scrollLeft = migalhas.scrollWidth || 0; // sem espaço, a página atual (a última) é a que fica à vista
@@ -1800,7 +1821,7 @@
   function pintarAvisoPerfil() {
     const caixa = $('#ph-aviso-perfil');
     if (!caixa) return;
-    const mostrar = perfilAuto && !avisoPerfilFechado && rotaAtual().id !== 'entrar';
+    const mostrar = !SOLO && perfilAuto && !avisoPerfilFechado && rotaAtual().id !== 'entrar';
     caixa.hidden = !mostrar;
     if (!mostrar) { caixa.replaceChildren(); return; }
     caixa.replaceChildren(h('div', { class: 'ph-aviso-perfil-caixa dy-alert dy-alert-info dy-alert-soft', role: 'status' },
@@ -1934,7 +1955,7 @@
       icone: 'relogio', tag: foco ? 'h1' : null, foco,
       titulo: TX.preparacaoTitulo,
       texto: item ? [t(item.nome), '. ', t(TX.preparacaoTexto)].join('') : TX.preparacaoTexto,
-      acao: h('div', { class: 'ph-linha' }, deNovo, h('a', { class: 'ph-btn ph-btn--secundario dy-btn ph-btn-neutro', href: '#/' }, icone('layout-dashboard'), h('span', null, TX.irInicio))),
+      acao: h('div', { class: 'ph-linha' }, deNovo, !SOLO && h('a', { class: 'ph-btn ph-btn--secundario dy-btn ph-btn-neutro', href: '#/' }, icone('layout-dashboard'), h('span', null, TX.irInicio))),
     });
   }
 
@@ -2270,7 +2291,7 @@
             badge(TX.dadosCurto, 'info')),
           h('span', { class: 'ph-chip-ouro', 'aria-hidden': 'true' }),
           h('div', { class: 'ph-sysbar-acoes' },
-            sub === 'manual'
+            SOLO ? null : sub === 'manual'
               ? h('a', { class: 'ph-btn ph-btn--primario dy-btn dy-btn-primary dy-btn-sm', href: '#/' + item.id }, h('span', null, TX.entrar), icone('arrow-right'))
               : h('a', { class: 'ph-btn ph-btn--secundario dy-btn dy-btn-sm ph-btn-neutro', href: '#/' + item.id + '/manual' }, icone('livro'), h('span', null, TX.manual)))),
         corpo));
@@ -2786,7 +2807,7 @@
 
   /* ---- convite (primeira visita ou botão Tour do cabeçalho) ---- */
   function tourConvidar(doBotao) {
-    if (tour) return;
+    if (tour || SOLO) return;
     tour = novoTour({ convite: true, doBotao: !!doBotao });
     montarTour();
     tourPintar();
@@ -3285,10 +3306,11 @@
     if (!main) return;
     fecharPop();
     const r = rotaAtual();
+    if (SOLO && r.bruto !== SOLO) { substituirRota(SOLO); return; } // modo solo: qualquer outra rota volta ao sistema
     if (r.id === 'tour') { tourDaRota(r.sub); return; } // #/tour (links do portfólio) começa o tour principal; #/tour/passo, no passo a passo
     if (navegou && cargas.get(r.id) === 'falhou') cargas.delete(r.id); // voltar à rota tenta baixar o arquivo de novo
     if (r.id !== 'entrar' && !perfilId) {
-      if (!r.id) { substituirRota('entrar'); return; } // sem perfil, o hub abre no login
+      if (!r.id) { substituirRota('entrar'); return; } // sem perfil, o hub abre no login (no solo a rota já é a do sistema)
       entrarComo('visitante', true);                 // link direto: entra como Visitante, com aviso
     }
     const focoAntes = manterFoco && document.activeElement && main.contains(document.activeElement) && document.activeElement.hasAttribute('data-foco');
@@ -3321,7 +3343,7 @@
     pintarAvisoPerfil();
     pintarTourSistema();
     rotaPintada = normRota(r.bruto);
-    document.title = (tela.titulo ? t(tela.titulo) + ' · ' : '') + t(TX.tituloSufixo);
+    document.title = SOLO && tela.titulo ? t(tela.titulo) : (tela.titulo ? t(tela.titulo) + ' · ' : '') + t(TX.tituloSufixo);
     if (navegou || focoAntes) {
       if (navegou) window.scrollTo(0, 0);
       if (tour && tour.balao && !tour.convite) { focarBalao(); return; } // no tour o foco fica no balão (as teclas do tour seguem valendo)

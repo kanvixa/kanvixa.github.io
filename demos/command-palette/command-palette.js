@@ -17,6 +17,11 @@ const COMMANDS = [
   { id: 'sign-out', group: 'Account', label: 'Sign out', keywords: 'log out exit' },
 ];
 
+// Portuguese storefront view (../i18n.js sets KX_LANG and kxT): the commands are translated here, at the source,
+// so the search matches what is on screen. Outside the storefront nothing changes.
+const PT = window.KX_LANG === 'pt';
+if (PT) COMMANDS.forEach((c) => { c.label = window.kxT(c.label); c.group = window.kxT(c.group); c.keywords = window.kxT(c.keywords); });
+
 const palette = document.getElementById('cp');
 const input = document.getElementById('cp-input');
 const list = document.getElementById('cp-list');
@@ -28,7 +33,7 @@ const runStatus = document.getElementById('cp-status');
 
 // Replace with real actions.
 function onRun(command) {
-  runStatus.textContent = 'Ran: ' + command.label;
+  runStatus.textContent = (PT ? 'Executado: ' : 'Ran: ') + command.label;
 }
 
 // ponytail: plain substring match on every typed word; swap in a fuzzy scorer if the list grows past a few hundred.
@@ -78,6 +83,7 @@ function render() {
   list.hidden = results.length === 0;
   emptyMsg.hidden = results.length > 0;
   countMsg.textContent = results.length === 0 ? 'No commands match your search.'
+    : PT ? results.length + (results.length === 1 ? ' comando disponível.' : ' comandos disponíveis.')
     : results.length + (results.length === 1 ? ' command' : ' commands') + ' available.';
   setActive(0);
 }

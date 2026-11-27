@@ -40,6 +40,18 @@ const DATA = {
   ]
 };
 
+/* Storefront translation: kxT and KX_LANG come from ../i18n.js. Without them everything stays in English.
+   The sample texts are translated here, at the source, because replies are typed out a few characters at a time. */
+const T = window.kxT || ((s) => s);
+const PT = window.KX_LANG === 'pt';
+const PT_MATCH = [['resum', 'semana', 'atividade'], ['convid', 'colega', 'membro', 'equipe'], ['fatura', 'vencid', 'atras', 'cobran', 'pagamento'], ['export', 'csv', 'relat', 'baixar']];
+DATA.newTitle = T(DATA.newTitle);
+DATA.thinkingLabel = T(DATA.thinkingLabel);
+DATA.fallback = T(DATA.fallback);
+DATA.suggestions = DATA.suggestions.map((s) => T(s));
+DATA.replies.forEach((r, i) => { r.text = T(r.text); if (PT) r.match = PT_MATCH[i]; });
+DATA.conversations.forEach((c) => { c.title = T(c.title); c.messages.forEach((m) => { m.text = T(m.text); }); });
+
 /* Must match the drawer breakpoint in ai-assistant-chat.css. */
 const MOBILE_QUERY = '(max-width: 860px)';
 
@@ -89,7 +101,7 @@ function renderList() {
     b.dataset.id = c.id;
     if (c.id === activeId) b.setAttribute('aria-current', 'true');
     const n = c.messages.length;
-    b.append(el('span', 'ac-conv-title', c.title), el('span', 'ac-conv-meta', n === 1 ? '1 message' : n + ' messages'));
+    b.append(el('span', 'ac-conv-title', c.title), el('span', 'ac-conv-meta', PT ? (n === 1 ? '1 mensagem' : n + ' mensagens') : (n === 1 ? '1 message' : n + ' messages')));
     const li = el('li');
     li.append(b);
     list.append(li);
@@ -120,7 +132,7 @@ function select(id) {
 
 /* ---------- sending ---------- */
 function typeOut(bubble, text) {
-  const done = () => { setBusy(false); live.textContent = 'Assistant replied: ' + text; };
+  const done = () => { setBusy(false); live.textContent = (PT ? 'O assistente respondeu: ' : 'Assistant replied: ') + text; };
   if (reduced.matches) { bubble.textContent = text; log.scrollTop = log.scrollHeight; done(); return; }
   let i = 0;
   typeTimer = setInterval(() => {
@@ -210,7 +222,7 @@ renameDlg.addEventListener('close', () => {
   renderList();
 });
 $('deleteBtn').addEventListener('click', () => {
-  $('deleteText').textContent = `"${current().title}" and its messages will be removed. This action cannot be undone.`;
+  $('deleteText').textContent = PT ? `A conversa "${current().title}" e suas mensagens serão removidas. Esta ação não pode ser desfeita.` : `"${current().title}" and its messages will be removed. This action cannot be undone.`;
   deleteDlg.returnValue = '';
   deleteDlg.showModal();
 });

@@ -12,7 +12,7 @@
   "free": false,
   "source": {
     "folder": "demos/business-hub/",
-    "files": ["index.html", "demo/index.html", "demo/core.js", "demo/core.css", "demo/modulos_publicos/", "assets/fonts/", "assets/vendor/daisyui/"],
+    "files": ["index.html", "demo/index.html", "demo/core.js", "demo/core.css", "demo/solo.css", "demo/modulos_publicos/", "assets/fonts/", "assets/vendor/daisyui/"],
     "note": "Self-contained and offline: fonts and the daisyUI subset are vendored under assets/, and the shell makes no request to another domain. All data is fictional and nothing is sent anywhere. Identifiers, comments and class names in the source are in Portuguese; every visible text has a Portuguese and an English version."
   },
   "files": [
@@ -20,6 +20,7 @@
     { "path": "public/{{brand}}/business-hub/demo/index.html", "from": "demo/index.html", "role": "static frame: drawer, top bar, side menu container, toast region, and the inline script that sets theme, contrast and language before first paint" },
     { "path": "public/{{brand}}/business-hub/demo/core.js", "from": "demo/core.js", "role": "the shell: catalog, texts, hash router, sign-in, dashboard, administration, UI kit for modules, lazy module loader, guided tour; exposes window.Hub" },
     { "path": "public/{{brand}}/business-hub/demo/core.css", "from": "demo/core.css", "role": "design tokens, the three themes and high contrast, layout, UI kit and tour styles" },
+    { "path": "public/{{brand}}/business-hub/demo/solo.css", "from": "demo/solo.css", "role": "hide rules of the solo mode (?solo=<id>); core.js loads it only in that mode" },
     { "path": "public/{{brand}}/business-hub/demo/modulos_publicos/<id>.js", "from": "demo/modulos_publicos/", "role": "one file per system id; each calls Hub.registrar({ id, ..., montar(el, api) })" },
     { "path": "public/{{brand}}/business-hub/assets/fonts/", "from": "assets/fonts/", "role": "fonts.css and 14 woff2 files, referenced as ../assets/fonts/ from the demo folder" },
     { "path": "public/{{brand}}/business-hub/assets/vendor/daisyui/", "from": "assets/vendor/daisyui/", "role": "daisyui.css (subset, classes prefixed dy-) and the two license files" }
@@ -37,6 +38,7 @@
     { "name": "VISUAIS / data-visual", "where": "core.js and core.css", "type": "'portfolio' | 'escuro' | 'claro' (plus 'contraste')", "default": "'portfolio' (shown as Asset tag); 'escuro' is Rack, 'claro' is Badge", "note": "Stored in localStorage 'ph-demo-visual'. The same ids are hard-coded in the inline script of demo/index.html and in core.css selectors; change all three together." },
     { "name": "High contrast", "where": "core.js, altoContraste", "type": "boolean", "default": "follows prefers-contrast: more until the user chooses", "note": "Stored in localStorage 'ph-demo-contraste' ('1' or '0'); applied as data-visual=\"contraste\" over any theme." },
     { "name": "Language", "where": "core.js, lang; inline script of demo/index.html", "type": "'en' | 'pt'", "default": "'en'", "note": "Stored in localStorage 'plaqueta-lang'. Every text is a P(pt, en) pair; shell texts live in TX." },
+    { "name": "Solo mode (?solo=<id>)", "where": "core.js, SOLO; demo/solo.css", "type": "URL parameter: a system id from CATALOGO", "default": "off (the full hub)", "note": "demo/index.html?solo=<id>#/<id> opens one system on its own, for embedding or selling a single system: no sign-in screen, no hub tour invitation and no visitor notice; side menu, dashboard link, search, theme and language controls, profile menu, administration and the system manual are removed; any other route returns to #/<id>; the placeholder card of the other areas says the area belongs to the full system. core.js sets <html data-solo=\"<id>\"> and loads solo.css only in this mode. ?lang=pt|en overrides the stored language. An unknown id is ignored and the full hub opens. The 20 hub-* demo pages use it." },
     { "name": "PERFIS", "where": "core.js", "type": "{ rotulo, descricao, nome, email, admin, super, deptos, meus }", "default": "visitante, membro, gestor, super", "note": "The sign-in has no password: choosing a profile stores it in localStorage 'ph-demo-perfil'." },
     { "name": "data-publico", "where": "demo/index.html, on <html>", "type": "attribute", "default": "present", "note": "Sets api.publico = true: backend traces show only title, type, state and time of each step, and manuals omit the section for other companies." },
     { "name": "Brand", "where": "demo/index.html (.ph-marca-nome, twice) and core.js (login, texts in TX)", "type": "string", "default": "'Nortiq Hub', company 'EMPRESA DEMO' (TX.empresa and .ph-empresa)" },

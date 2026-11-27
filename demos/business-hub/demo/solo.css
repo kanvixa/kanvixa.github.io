@@ -1,0 +1,16 @@
+/* Modo solo (index.html?solo=<id>#/<id>): um sistema sozinho, sem a casca do hub.
+   O core.js liga <html data-solo="<id>"> e carrega este arquivo só nesse modo; sem o parâmetro, nada daqui vale.
+   Aqui só se esconde. As travas (rota, login, aviso de perfil, manual, tour do hub) ficam no core.js. */
+
+/* menu lateral com os outros sistemas, botão de menu, marca do hub como link e aviso de perfil */
+[data-solo] .ph-lado,
+[data-solo] .ph-topo [data-acao="abrir-menu"],
+[data-solo] .ph-topo .ph-marca-link,
+[data-solo] .ph-aviso-perfil,
+/* lado direito do cabeçalho: tour do hub, motor central, busca global, tema e idioma, PT/EN e usuário (perfil, administração, sair).
+   Para devolver o seletor de tema ao modo solo, troque ".ph-topo-dir" por ".ph-topo-dir > :not(:has(#ph-tema-btn))" e esconda [data-lang] e #ph-idioma-t. */
+[data-solo] .ph-topo-dir { display: none !important; }
+
+/* o cabeçalho fica só com o nome do sistema (as migalhas viram um item sem link; no celular o core.css as esconderia) */
+[data-solo] .ph-migalhas { display: block !important; }
+[data-solo] .ph-migalhas.dy-breadcrumbs { font-size: 14px; padding-inline: 6px; }

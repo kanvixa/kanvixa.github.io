@@ -58,7 +58,9 @@ const MOBILE_QUERY = '(max-width: 860px)';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const money = (n) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+/* Portuguese storefront view: ../i18n.js sets KX_LANG and swaps the fixed texts; the ones built here are chosen with `pt`. */
+const pt = window.KX_LANG === 'pt';
+const money = (n) => n.toLocaleString(pt ? 'pt-BR' : 'en-US', { style: 'currency', currency: 'USD' });
 
 const app = $('app'), side = $('side'), scrim = $('scrim'), menuBtn = $('menuBtn');
 const signin = $('signin'), statusEl = $('signinStatus');
@@ -66,7 +68,7 @@ const signin = $('signin'), statusEl = $('signinStatus');
 /* ---------- render ---------- */
 document.querySelectorAll('[data-brand]').forEach((el) => { el.textContent = DATA.brand; });
 $('avatar').textContent = DATA.user.initials;
-$('avatar').setAttribute('aria-label', 'Signed in as ' + DATA.user.name);
+$('avatar').setAttribute('aria-label', (pt ? 'Usuário conectado: ' : 'Signed in as ') + DATA.user.name);
 $('updated').textContent = DATA.updated;
 
 $('nav').innerHTML = DATA.nav.map((g, gi) => `
@@ -80,8 +82,8 @@ $('nav').innerHTML = DATA.nav.map((g, gi) => `
 
 const pct = Math.min(100, Math.round(DATA.usage.used / DATA.usage.limit * 100));
 $('usage').innerHTML = `<strong>${esc(DATA.usage.label)}</strong>
-  <span>${DATA.usage.used} of ${DATA.usage.limit} used</span>
-  <div class="as-meter" role="img" aria-label="${pct} percent of the monthly allowance used"><i style="width:${pct}%"></i></div>`;
+  <span>${pt ? `${DATA.usage.used} de ${DATA.usage.limit} utilizadas` : `${DATA.usage.used} of ${DATA.usage.limit} used`}</span>
+  <div class="as-meter" role="img" aria-label="${pt ? `${pct}% da franquia mensal utilizada` : `${pct} percent of the monthly allowance used`}"><i style="width:${pct}%"></i></div>`;
 
 /* Card notes are trusted markup from DATA (they carry <b>); escape them if they come from users. */
 $('cards').innerHTML = DATA.cards.map((c) => `
@@ -98,11 +100,11 @@ function renderRows(query) {
     <tr>
       <th scope="row">${esc(r.id)}</th>
       <td>${esc(r.customer)}</td>
-      <td class="as-col-date">${esc(r.issued)}</td>
+      <td class="as-col-date">${esc(pt ? new Date(r.issued).toLocaleDateString('pt-BR') : r.issued)}</td>
       <td class="as-num">${money(r.amount)}</td>
       <td><span class="as-pill as-pill-${esc(r.status.toLowerCase())}">${esc(r.status)}</span></td>
     </tr>`).join('') : '<tr><td colspan="5" class="as-empty">No invoices match your search.</td></tr>';
-  $('count').textContent = `${list.length} of ${DATA.invoices.length} invoices shown`;
+  $('count').textContent = pt ? `${list.length} de ${DATA.invoices.length} faturas` : `${list.length} of ${DATA.invoices.length} invoices shown`;
 }
 
 function setActive(id) {

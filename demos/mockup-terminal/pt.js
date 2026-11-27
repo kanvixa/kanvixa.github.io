@@ -1,0 +1,23 @@
+// Versão em português do Brasil dos textos deste demo. Chave = texto em inglês exato de um nó de texto ou atributo.
+window.KX_PT = {
+  'Terminal Mockup': 'Mockup de terminal',
+  'A terminal that types your story.': 'Um terminal que digita a sua história.',
+  'Give it a list of commands and outputs. It types each command, prints the result in color and starts again, with a blinking cursor and a pause button.': 'Passe uma lista de comandos e saídas. Ele digita cada comando, imprime o resultado em cores e recomeça, com cursor piscando e botão de pausa.',
+  'Pause': 'Pausar',
+  'Play': 'Continuar',
+  'Replay': 'Repetir',
+  'Terminal session': 'Sessão do terminal',
+  'Run the script to see the terminal session.': 'Execute o script para ver a sessão do terminal.',
+  'Creating project in ./launch-site': 'Criando o projeto em ./launch-site',
+  '✔ Installed 42 packages in 3.1 s': '✔ 42 pacotes instalados em 3,1 s',
+  'Checking 18 pages and 64 components': 'Verificando 18 páginas e 64 componentes',
+  '✔ Types: no errors': '✔ Tipos: nenhum erro',
+  '✔ Accessibility: 0 violations': '✔ Acessibilidade: 0 violações',
+  '! 2 images are larger than 300 kB': '! 2 imagens têm mais de 300 kB',
+  'Building for production': 'Gerando o build de produção',
+  'pages      18    1.2 s': 'páginas    18    1,2 s',
+  'assets    212    2.8 s': 'assets    212    2,8 s',
+  'functions   6    0.9 s': 'funções     6    0,9 s',
+  '✔ Deployed to https://launch-site.example': '✔ Publicado em https://launch-site.example',
+  'Done in 6.4 s. Share the link with your team.': 'Pronto em 6,4 s. Compartilhe o link com o time.',
+};

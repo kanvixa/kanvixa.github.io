@@ -33,6 +33,8 @@ const MODE = new URLSearchParams(window.location.search).get('mode') || 'auto';
     return Math.abs(widths[1] - widths[0]) > 0.2 && Math.abs(widths[2] - widths[1]) > 0.2;
   }
 
+  // Kanvixa storefront in Portuguese: the text must be in place before it is split into letters.
+  if (window.KX_LANG === 'pt') roots.forEach((root) => { root.textContent = window.kxT(root.textContent); });
   const groups = roots.map((root) => {
     const text = root.textContent.replace(/\s+/g, ' ').trim();
     const mode = MODE === 'auto' ? (hasWeightAxis(root) ? 'variable' : 'transform') : MODE;
