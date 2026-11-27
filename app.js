@@ -7,9 +7,13 @@ document.querySelector('.brand').setAttribute('aria-label', `${BRAND}, home`);
 // Language: saved choice, else the browser language. English is in the markup; pt.js carries Portuguese.
 let LANG = null; try { LANG = localStorage.getItem('lang'); } catch {}
 if (LANG !== 'pt' && LANG !== 'en') LANG = /^pt/i.test(navigator.language || '') ? 'pt' : 'en';
+// The bilingual demos (hub and its 20 systems, the portfolio) read their own key on this origin: keep them in step.
+try { localStorage.setItem('plaqueta-lang', LANG); localStorage.setItem('asset-tag-lang', LANG); } catch {}
 const PT = LANG === 'pt' && window.PT ? window.PT : null;
 document.documentElement.lang = PT ? 'pt-BR' : 'en';
 const blurbOf = it => PT?.items[it.slug] || it.blurb;
+const titleOf = it => PT?.titles[it.slug] || it.title;
+const tagOf = t => PT?.tags[t] || t;
 
 const KINDS = { page: 'Pages', section: 'Sections', component: 'Components', animation: 'Animations', background: 'Backgrounds', '3d': '3D elements', system: 'System screens' };
 const CREDITS = { S: 10, M: 20, L: 40, XL: 75 };
@@ -25,8 +29,8 @@ const TOOLS = [
 const ITEMS = [
   { slug: 'objects-landing-3d', kind: 'section', tier: 'L', demo: true, title: 'Objects Landing 3D', blurb: 'Five modeled objects land on a platform as the page scrolls.', tags: ['three.js', 'scroll', 'chapters'] },
   { slug: 'screen-dive', kind: 'section', tier: 'L', demo: true, title: 'Screen Dive', blurb: 'The camera dives into a laptop screen and the screen becomes the app.', tags: ['three.js', 'view transitions', 'hero'] },
-  { slug: 'screen-disassemble', kind: 'animation', tier: 'M', demo: true, title: 'Screen Disassemble', blurb: 'Interface screens break into pieces and reassemble into the next one.', tags: ['three.js', 'gsap', 'transition'] },
-  { slug: 'reading-scroll-effects', kind: 'animation', tier: 'M', demo: true, title: 'Reading Scroll Effects', blurb: 'Five scroll effects for long reads: giant numeral, layered mini screen, pinned strip.', tags: ['gsap', 'scroll', 'editorial'] },
+  { slug: 'screen-disassemble', kind: 'animation', tier: 'M', demo: true, title: 'Screen Disassemble', blurb: 'Interface screens break into pieces and reassemble into the next one.', tags: ['three.js', 'transition'] },
+  { slug: 'reading-scroll-effects', kind: 'animation', tier: 'M', demo: true, title: 'Reading Scroll Effects', blurb: 'Five scroll effects for long reads: giant numeral, layered mini screen, pinned strip.', tags: ['scroll', 'editorial'] },
   { slug: 'chaptered-product-page', kind: 'page', tier: 'XL', title: 'Chaptered Product Page', word: 'Five', blurb: 'One hero object, five numbered chapters, background that shifts per chapter.', tags: ['three.js', 'product', 'scroll'] },
   { slug: 'guided-tour-kit', kind: 'system', tier: 'L', title: 'Guided Tour Kit', blurb: 'Overlay tour with spotlight and searchable help center. No backend needed.', tags: ['onboarding', 'react', 'a11y'] },
   { slug: 'route-world-map', kind: 'system', tier: 'L', title: 'Route World Map', blurb: 'Animated world map with arcs, extruded columns and auto-rotation.', tags: ['maplibre', 'dataviz'] },
@@ -70,7 +74,7 @@ const thumb = it => it.thumb ? `<img src="demos/${it.slug}/${it.thumb}" alt="" l
 function card(it) {
   return `<a class="card" href="#/item/${it.slug}">
     <div class="thumb">${it.thumb ? thumb(it) : preview(it)}<span class="badge ${it.demo ? 'live' : ''}">${it.free ? 'Free · live demo' : it.demo ? 'Live demo' : KINDS[it.kind].replace(/s$/, '')}</span></div>
-    <div class="meta"><div><b>${esc(it.title)}</b><br><small>${esc(blurbOf(it))}</small></div><span class="price">${priceLabel(it)}</span></div>
+    <div class="meta"><div><b>${esc(titleOf(it))}</b><br><small>${esc(blurbOf(it))}</small></div><span class="price">${priceLabel(it)}</span></div>
   </a>`;
 }
 
@@ -96,7 +100,7 @@ function explore() {
   <div class="grid"></div>`;
   const draw = () => {
     const q = filter.q.toLowerCase();
-    const list = ITEMS.filter(it => (filter.kind === 'all' || it.kind === filter.kind) && (!q || (it.title + it.blurb + blurbOf(it) + it.tags.join(' ')).toLowerCase().includes(q)));
+    const list = ITEMS.filter(it => (filter.kind === 'all' || it.kind === filter.kind) && (!q || (it.title + titleOf(it) + it.blurb + blurbOf(it) + it.tags.join(' ') + it.tags.map(tagOf).join(' ')).toLowerCase().includes(q)));
     $('.grid').innerHTML = list.map(card).join('') || '<p class="lede">No items match this filter.</p>';
     $('.count').textContent = `${list.length} of ${ITEMS.length} items`;
   };
@@ -117,7 +121,7 @@ async function item(slug) {
   const files = info?.files?.length ? info.files.map(f => String(f.path || f).replaceAll('{{brand}}', BRAND.toLowerCase())) : null;
   const deps = info?.dependencies?.map(d => typeof d === 'string' ? d : [d.name || d.package, d.version].filter(Boolean).join(' ')).join(', ');
   main.innerHTML = `
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Library</a> / ${KINDS[it.kind]} / ${esc(it.title)}</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Library</a> / ${KINDS[it.kind]} / ${esc(titleOf(it))}</nav>
   <div class="item">
     <section class="stage" aria-label="Live demo">
       <div class="stage-bar"><span>${it.demo ? 'Live demo · scroll inside' : 'Preview · demo not built yet'}</span>
@@ -126,14 +130,14 @@ async function item(slug) {
         </div>
       </div>
       <div class="frame-wrap" data-size="desktop">
-        ${it.demo ? `<iframe src="demos/${slug}/index.html" title="${esc(it.title)} live demo" ></iframe>` : `<div class="thumb">${preview(it)}</div>`}
+        ${it.demo ? `<iframe src="demos/${slug}/index.html" title="${esc(titleOf(it))} live demo" ></iframe>` : `<div class="thumb">${preview(it)}</div>`}
       </div>
     </section>
     <aside class="side">
       <span class="eyebrow">${KINDS[it.kind]}</span>
-      <h1 class="h1">${esc(it.title)}</h1>
+      <h1 class="h1">${esc(titleOf(it))}</h1>
       <p>${esc(PT ? blurbOf(it) : info?.description || it.blurb)}</p>
-      <div class="tags">${(info?.tags || it.tags).map(t => `<span>${esc(t)}</span>`).join('')}</div>
+      <div class="tags">${(info?.tags || it.tags).map(t => `<span>${esc(tagOf(t))}</span>`).join('')}</div>
       <div class="box">
         <header><span>Copy and integrate</span><span class="price">${priceLabel(it)}</span></header>
         <ul class="rows">
@@ -168,7 +172,7 @@ async function openSheet(it, tool, files) {
   else if (tool === 'code') text = (it.sources || files || []).join('\n') || null;
   else text = await fetch(`items/${it.slug}/prompts/${tool}.md`).then(r => r.ok ? r.text() : null).catch(() => null);
   if (!text && !it.locked) { text = 'The package for this item has not been written yet. Items marked Live demo carry the full prompt pack.'; note = 'Prototype placeholder.'; }
-  $('#sheet-title').textContent = `${it.title} · ${name}`;
+  $('#sheet-title').textContent = `${titleOf(it)} · ${name}`;
   $('#sheet-body').textContent = text;
   $('#sheet-note').textContent = note;
   sheet.showModal();
