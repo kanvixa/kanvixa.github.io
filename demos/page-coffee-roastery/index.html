@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kestrova Roasters · Specialty Coffee</title>
+<meta name="description" content="Direct-trade specialty coffee from Kestrova Roasters, an invented roastery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Non-blocking font load: the page renders at once with the Georgia fallback if the font host is slow or unreachable. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&amp;display=swap"></noscript>
+<link rel="stylesheet" href="page-coffee-roastery.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Zm4 0V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 20 20"><path d="m10 1.8 2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8L10 1.8Z" fill="currentColor"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.6 5 10a5 5 0 0 1-10 0c0-2.2 1-3.6 2.3-4.8.2 1.6.9 2.6 2 3.1C11 8.6 11.3 5.6 12 3Z" fill="currentColor"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15m0-1 7-7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3.5V16h-7M7 19a1.8 1.8 0 1 0 0-.1m10 .1a1.8 1.8 0 1 0 0-.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M6 20h12M5 8h14M5 8l-2.5 6a2.5 2.5 0 0 0 5 0L5 8Zm14 0-2.5 6a2.5 2.5 0 0 0 5 0L19 8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bean" viewBox="0 0 40 56"><ellipse cx="20" cy="28" rx="17" ry="25" style="fill:var(--bean,#7A3E1D)"/><ellipse cx="13" cy="18" rx="5" ry="9" fill="#fff" opacity=".14"/><path d="M20 5c-8 13 8 31 0 46" fill="none" stroke="#000" stroke-opacity=".38" stroke-width="3.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-sizebag" viewBox="0 0 24 32"><path d="M4 8h16l1.3 21a1.6 1.6 0 0 1-1.6 1.7H4.3A1.6 1.6 0 0 1 2.7 29Z" fill="currentColor"/><path d="M4 7.5V4l2 2 2-2 2 2 2-2 2 2 2-2 2 2 2-2v3.5Z" fill="currentColor" opacity=".7"/><rect x="7" y="14" width="10" height="9" rx="1.6" fill="#1E130D" opacity=".55"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav on-dark" data-nav>
+  <div class="container nav__inner">
+    <a class="brand" href="#top" aria-label="Kestrova Roasters, back to top">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#E8A25B"/><ellipse cx="20" cy="20" rx="9" ry="13" transform="rotate(28 20 20)" fill="#1C120D"/><path d="M16.5 9.5c5.5 4.5-1.8 12.6 6.4 21" stroke="#E8A25B" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+      <span class="brand__name">Kestrova<span>Roasters</span></span>
+    </a>
+    <nav class="nav__menu" aria-label="Main">
+      <ul class="nav__links" id="nav-links">
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#subscribe">Subscribe</a></li>
+        <li><a href="#origins">Origins</a></li>
+        <li><a href="#brew">Brew guide</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+      </ul>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__cta" href="#subscribe">Start a plan</a>
+      <button class="cart-btn" type="button" data-cart-open aria-haspopup="dialog">
+        <svg aria-hidden="true"><use href="#i-bag"/></svg>
+        <span class="sr-only">Cart,</span>
+        <span class="cart-btn__count" data-cart-count>0</span>
+        <span class="sr-only">items</span>
+      </button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" data-menu-btn>
+        <svg aria-hidden="true"><use href="#i-menu"/></svg><span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero on-dark" id="top" aria-labelledby="hero-title" data-hero>
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="ticker-pill">
+          <span class="ticker-pill__dot" aria-hidden="true"></span>
+          <span>Now roasting</span>
+          <span class="ticker" aria-hidden="true"><span class="ticker__track" data-ticker><span>Huila, Colombia</span></span></span>
+          <span class="sr-only">Origins in this month's roast: Colombia, Ethiopia, Kenya, Guatemala, Brazil and Sumatra.</span>
+        </p>
+        <h1 id="hero-title">Coffee roasted to the <em>exact shade</em> you like.</h1>
+        <p class="hero__lede">Single origins bought straight from six partner farms, roasted in small batches every Tuesday and at your door within 48 hours. Slide to find your shade.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--primary" href="#shop">Shop coffees <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost" href="#subscribe">Build a subscription</a>
+        </div>
+        <dl class="hero__stats">
+          <div><dt>partner farms</dt><dd>6</dd></div>
+          <div><dt>paid over commodity</dt><dd>2.2×</dd></div>
+          <div><dt>roaster to door</dt><dd>48 h</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero__art" data-hero-art>
+        <svg class="hero__beans" viewBox="0 0 600 640" aria-hidden="true" focusable="false">
+          <g class="hb"><use href="#i-bean" x="70" y="96" width="34" height="48" transform="rotate(-25 87 120)"/></g>
+          <g class="hb"><use href="#i-bean" x="478" y="60" width="40" height="56" transform="rotate(32 498 88)"/></g>
+          <g class="hb"><use href="#i-bean" x="540" y="300" width="30" height="42" transform="rotate(-14 555 321)"/></g>
+          <g class="hb"><use href="#i-bean" x="30" y="300" width="28" height="40" transform="rotate(48 44 320)"/></g>
+          <g class="hb"><use href="#i-bean" x="470" y="520" width="44" height="62" transform="rotate(12 492 551)"/></g>
+          <g class="hb"><use href="#i-bean" x="300" y="18" width="24" height="34" transform="rotate(-50 312 35)"/></g>
+          <g class="hb"><use href="#i-bean" x="560" y="440" width="26" height="36" transform="rotate(66 573 458)"/></g>
+        </svg>
+        <div class="hero__bag">
+          <div class="hero__tilt" data-hero-tilt>
+            <div class="hero__float" data-hero-bag></div>
+          </div>
+        </div>
+        <p class="fresh-tag"><span aria-hidden="true"></span>Roasted Tuesday · ships today</p>
+
+        <div class="roast-card">
+          <div class="roast-card__head">
+            <label for="roast-range">Roast level</label>
+            <output id="roast-out" for="roast-range" data-roast-out>Medium</output>
+          </div>
+          <input class="range" type="range" id="roast-range" min="0" max="100" step="1" value="48" aria-valuetext="Medium, 48 of 100" data-roast-range>
+          <div class="roast-card__scale" aria-hidden="true"><span>Light</span><span>Medium</span><span>Dark</span></div>
+          <p class="roast-card__notes" data-roast-notes>Caramel, milk chocolate and a rounded body.</p>
+          <div class="roast-card__meta">
+            <span>Drop temp <b data-roast-temp>210 °C</b></span>
+            <button class="roast-card__match" type="button" data-roast-match>Closest bag: <b data-roast-match-name>Mirador</b><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust strip -->
+  <section class="trust" aria-label="Why Kestrova">
+    <ul class="container trust__list">
+      <li><svg aria-hidden="true"><use href="#i-flame"/></svg>Roasted to order every Tuesday</li>
+      <li><svg aria-hidden="true"><use href="#i-leaf"/></svg>Compostable bags with one-way valves</li>
+      <li><svg aria-hidden="true"><use href="#i-truck"/></svg>Free shipping over $40</li>
+      <li><svg aria-hidden="true"><use href="#i-scale"/></svg>Farm prices published every season</li>
+    </ul>
+  </section>
+
+  <!-- Shop: flavor wheel + product grid -->
+  <section class="shop" id="shop" aria-labelledby="shop-title">
+    <div class="container">
+      <div class="section-head section-head--split" data-reveal>
+        <div>
+          <p class="eyebrow">The shop</p>
+          <h2 id="shop-title">Start from the taste, not the label.</h2>
+        </div>
+        <p class="section-head__lede">Pick the notes you love on the wheel and the bags rearrange themselves. Every coffee lists its farm, process and roast level, so there is no guesswork.</p>
+      </div>
+
+      <div class="shop__layout">
+        <aside class="taste" aria-labelledby="taste-title">
+          <div class="taste__panel">
+            <h3 id="taste-title" class="taste__title">Flavor wheel</h3>
+            <p class="taste__hint">Tap the notes you want in your cup.</p>
+            <div class="wheel">
+              <svg class="wheel__svg" viewBox="-200 -200 400 400" role="group" aria-label="Flavor notes" data-wheel></svg>
+            </div>
+            <div class="chips" role="group" aria-label="Flavor notes" data-chips></div>
+            <div class="taste__foot">
+              <fieldset class="seg">
+                <legend class="sr-only">Match</legend>
+                <label><input type="radio" name="match-mode" value="any" checked data-match-mode><span>Any note</span></label>
+                <label><input type="radio" name="match-mode" value="all" data-match-mode><span>All notes</span></label>
+              </fieldset>
+              <button class="link-btn" type="button" data-clear-notes>Clear notes</button>
+            </div>
+          </div>
+        </aside>
+
+        <div class="catalog">
+          <div class="catalog__bar">
+            <p class="catalog__count" role="status" data-result-count>All 6 coffees</p>
+            <div class="catalog__active" data-active-notes></div>
+          </div>
+          <ul class="grid" data-grid></ul>
+          <div class="empty" data-empty hidden>
+            <svg class="empty__art" viewBox="0 0 120 96" aria-hidden="true"><path d="M22 34h62v22a31 31 0 0 1-62 0Z" fill="#EDE0D0"/><path d="M84 40h8a12 12 0 0 1 0 24h-9" fill="none" stroke="#EDE0D0" stroke-width="7"/><path d="M40 8c-5 6 5 10 0 18M56 8c-5 6 5 10 0 18" fill="none" stroke="#C98236" stroke-width="4" stroke-linecap="round"/><ellipse cx="53" cy="90" rx="40" ry="5" fill="#EDE0D0"/></svg>
+            <h3>Nothing roasted for that mix yet.</h3>
+            <p>No single bag carries all of those notes. Match any note instead, or clear the wheel and start again.</p>
+            <div class="empty__actions">
+              <button class="btn btn--dark" type="button" data-mode-any>Match any note</button>
+              <button class="btn btn--soft" type="button" data-clear-notes>Clear notes</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subscription builder -->
+  <section class="subscribe on-dark" id="subscribe" aria-labelledby="sub-title">
+    <div class="container">
+      <div class="section-head section-head--split" data-reveal>
+        <div>
+          <p class="eyebrow">Subscriptions</p>
+          <h2 id="sub-title">Fresh bags on your schedule, priced by the cup.</h2>
+        </div>
+        <p class="section-head__lede">Pick a plan, a bag size and a rhythm. The more often we roast for you, the less each cup costs. Skip, pause or cancel in two taps.</p>
+      </div>
+
+      <div class="builder" data-reveal>
+        <form class="builder__form" data-sub-form novalidate>
+          <fieldset class="field">
+            <legend><span class="field__num">01</span>Choose a plan</legend>
+            <div class="opts opts--3">
+              <label class="opt"><input type="radio" name="plan" value="house"><span class="opt__card"><span class="opt__title">House blend</span><span class="opt__desc">Our chocolate-forward blend for espresso and filter.</span><span class="opt__price">from $16 / 250 g</span></span></label>
+              <label class="opt"><input type="radio" name="plan" value="rotation" checked><span class="opt__card"><span class="opt__badge">Most popular</span><span class="opt__title">Origin rotation</span><span class="opt__desc">A different single origin with every delivery.</span><span class="opt__price">from $19 / 250 g</span></span></label>
+              <label class="opt"><input type="radio" name="plan" value="rare"><span class="opt__card"><span class="opt__title">Rare lots</span><span class="opt__desc">Micro-lots under 300 kg and experimental processes.</span><span class="opt__price">from $26 / 250 g</span></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend><span class="field__num">02</span>Bag size</legend>
+            <div class="opts opts--3">
+              <label class="opt"><input type="radio" name="size" value="250"><span class="opt__card opt__card--size"><svg class="opt__bag" style="height:28px" aria-hidden="true"><use href="#i-sizebag"/></svg><span class="opt__title">250 g</span><span class="opt__desc">About 16 cups</span></span></label>
+              <label class="opt"><input type="radio" name="size" value="500" checked><span class="opt__card opt__card--size"><svg class="opt__bag" style="height:36px" aria-hidden="true"><use href="#i-sizebag"/></svg><span class="opt__title">500 g</span><span class="opt__desc">About 33 cups</span></span></label>
+              <label class="opt"><input type="radio" name="size" value="1000"><span class="opt__card opt__card--size"><svg class="opt__bag" style="height:44px" aria-hidden="true"><use href="#i-sizebag"/></svg><span class="opt__title">1 kg</span><span class="opt__desc">About 66 cups</span></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend><span class="field__num">03</span>Deliver every</legend>
+            <div class="opts opts--4">
+              <label class="opt"><input type="radio" name="freq" value="1"><span class="opt__card opt__card--freq"><span class="opt__title">1 week</span><span class="opt__save">Save 15%</span></span></label>
+              <label class="opt"><input type="radio" name="freq" value="2" checked><span class="opt__card opt__card--freq"><span class="opt__title">2 weeks</span><span class="opt__save">Save 12%</span></span></label>
+              <label class="opt"><input type="radio" name="freq" value="3"><span class="opt__card opt__card--freq"><span class="opt__title">3 weeks</span><span class="opt__save">Save 10%</span></span></label>
+              <label class="opt"><input type="radio" name="freq" value="4"><span class="opt__card opt__card--freq"><span class="opt__title">4 weeks</span><span class="opt__save">Save 8%</span></span></label>
+            </div>
+          </fieldset>
+        </form>
+
+        <aside class="receipt" aria-labelledby="receipt-title">
+          <h3 id="receipt-title" class="receipt__title">Your plan</h3>
+          <p class="receipt__plan" data-sub-summary>Origin rotation · 500 g · every 2 weeks</p>
+          <div class="receipt__big">
+            <span class="receipt__price" data-sub-percup>$0.94</span>
+            <span class="receipt__unit">per cup</span>
+          </div>
+          <div class="compare">
+            <div class="compare__row"><span>Kestrova at home</span><span class="compare__bar" aria-hidden="true"><i data-sub-bar style="width:20%"></i></span><b data-sub-percup-small>$0.94</b></div>
+            <div class="compare__row"><span>Café pour-over</span><span class="compare__bar compare__bar--cafe" aria-hidden="true"><i style="width:100%"></i></span><b>$4.75</b></div>
+          </div>
+          <dl class="receipt__rows">
+            <div><dt>Per delivery</dt><dd><s data-sub-was>$35.15</s> <b data-sub-delivery>$30.93</b></dd></div>
+            <div><dt>You save</dt><dd data-sub-save>$4.22 · 12%</dd></div>
+            <div><dt>Covers</dt><dd data-sub-covers>About 2.4 cups a day</dd></div>
+            <div><dt>Monthly estimate</dt><dd data-sub-monthly>$67.02</dd></div>
+          </dl>
+          <button class="btn btn--primary btn--block" type="button" data-sub-cta><span data-sub-cta-label>Start my subscription</span></button>
+          <p class="receipt__status" role="status" data-sub-status>Free shipping on every delivery. Cancel anytime.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Origins map -->
+  <section class="origins on-dark" id="origins" aria-labelledby="origins-title">
+    <div class="container">
+      <div class="section-head section-head--split" data-reveal>
+        <div>
+          <p class="eyebrow">Origins</p>
+          <h2 id="origins-title">Six farms. Six handshakes. No brokers.</h2>
+        </div>
+        <p class="section-head__lede">We buy straight from the people who grow it, visit every harvest and publish what we pay. Pick a farm to see this season's numbers.</p>
+      </div>
+      <div class="origins__layout" data-reveal>
+        <div class="map-card" data-map-card>
+          <svg class="map" viewBox="65 24 270 106" role="img" aria-label="Map of the six partner farms in the coffee belt, with routes to the roastery" data-map></svg>
+          <div class="map-card__legend" aria-hidden="true">
+            <span><i class="lg lg--pin"></i>Partner farm</span>
+            <span><i class="lg lg--roastery"></i>Roastery</span>
+            <span><i class="lg lg--belt"></i>Coffee belt</span>
+          </div>
+          <div class="origin-tabs" role="tablist" aria-label="Partner farms" data-origin-tabs></div>
+          <!-- Season totals. The average is the mean of the six farm.paid values in the script (7.78) and matches the hero's 2.2× over COMMODITY_PER_KG. -->
+          <dl class="map-card__stats">
+            <div><dt>Average paid per kg</dt><dd>$7.78</dd></div>
+            <div class="map-card__stat--hi"><dt>Over the commodity price</dt><dd>2.2×</dd></div>
+            <div><dt>Green coffee bought this season</dt><dd>21.4 t</dd></div>
+          </dl>
+        </div>
+        <article class="origin-panel" id="origin-panel" role="tabpanel" data-origin-panel></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brewing guide -->
+  <section class="brew" id="brew" aria-labelledby="brew-title">
+    <div class="container">
+      <div class="section-head section-head--split" data-reveal>
+        <div>
+          <p class="eyebrow">Brew guide</p>
+          <h2 id="brew-title">Four ways to a better cup, scaled to your morning.</h2>
+        </div>
+        <p class="section-head__lede">Set how many cups you are making and every recipe recalculates. Grams and milliliters, no scoops.</p>
+      </div>
+
+      <div class="brew__top" data-reveal>
+        <div class="stepper" role="group" aria-labelledby="brew-cups-label">
+          <span class="stepper__label" id="brew-cups-label">Brewing for</span>
+          <button class="stepper__btn" type="button" data-brew-dec aria-label="Fewer cups"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
+          <output class="stepper__out" aria-live="polite" data-brew-cups>2 cups</output>
+          <button class="stepper__btn" type="button" data-brew-inc aria-label="More cups"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+        </div>
+      </div>
+
+      <div class="acc" data-reveal>
+        <div class="acc__item" data-method data-g="15" data-ratio="16" data-unit="ml">
+          <h3 class="acc__heading">
+            <button class="acc__btn" type="button" id="brew-b1" aria-expanded="true" aria-controls="brew-p1">
+              <span class="acc__icon" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M5 6h18l-6 9h-6Z M9 19h10v3a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2Z M14 15v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+              <span class="acc__text"><span class="acc__title">Pour-over</span><span class="acc__meta">1:16 · 94 °C · 3:30</span></span>
+              <span class="acc__chev" aria-hidden="true"><svg><use href="#i-chev"/></svg></span>
+            </button>
+          </h3>
+          <div class="acc__panel" id="brew-p1" role="region" aria-labelledby="brew-b1" data-open="true"><div class="acc__inner"><div class="recipe">
+            <dl class="recipe__stats">
+              <div><dt>Coffee</dt><dd data-coffee>30 g</dd></div>
+              <div><dt>Water</dt><dd data-water>480 ml</dd></div>
+              <div><dt>Grind</dt><dd>Medium-fine</dd></div>
+              <div><dt>Time</dt><dd>3:30</dd></div>
+            </dl>
+            <ol class="recipe__steps">
+              <li>Rinse the paper filter with hot water and discard the rinse.</li>
+              <li>Add the coffee, then bloom with twice its weight in water for 45 seconds.</li>
+              <li>Pour in slow spirals until you reach 60% of the water at 1:30.</li>
+              <li>Finish pouring by 2:15 and let it drain by 3:30.</li>
+            </ol>
+          </div></div></div>
+        </div>
+
+        <div class="acc__item" data-method data-g="17" data-ratio="15" data-unit="ml">
+          <h3 class="acc__heading">
+            <button class="acc__btn" type="button" id="brew-b2" aria-expanded="false" aria-controls="brew-p2">
+              <span class="acc__icon" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M7 8h13v15a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1Z M20 11h2a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2 M13.5 3v12 M10 15h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+              <span class="acc__text"><span class="acc__title">French press</span><span class="acc__meta">1:15 · 96 °C · 4:00</span></span>
+              <span class="acc__chev" aria-hidden="true"><svg><use href="#i-chev"/></svg></span>
+            </button>
+          </h3>
+          <div class="acc__panel" id="brew-p2" role="region" aria-labelledby="brew-b2" data-open="false"><div class="acc__inner"><div class="recipe">
+            <dl class="recipe__stats">
+              <div><dt>Coffee</dt><dd data-coffee>34 g</dd></div>
+              <div><dt>Water</dt><dd data-water>510 ml</dd></div>
+              <div><dt>Grind</dt><dd>Coarse</dd></div>
+              <div><dt>Time</dt><dd>4:00</dd></div>
+            </dl>
+            <ol class="recipe__steps">
+              <li>Add the coarse grounds and pour all the water in at once.</li>
+              <li>Stir gently three times and set a timer for four minutes.</li>
+              <li>Break the crust and skim the foam off the top.</li>
+              <li>Press slowly and pour everything out right away.</li>
+            </ol>
+          </div></div></div>
+        </div>
+
+        <div class="acc__item" data-method data-g="18" data-ratio="2" data-unit="g">
+          <h3 class="acc__heading">
+            <button class="acc__btn" type="button" id="brew-b3" aria-expanded="false" aria-controls="brew-p3">
+              <span class="acc__icon" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M6 13h14v4a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6Z M20 14h2a2.5 2.5 0 0 1 0 5h-2.5 M10 4c-1.5 2 1.5 3.5 0 6M15 4c-1.5 2 1.5 3.5 0 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+              <span class="acc__text"><span class="acc__title">Espresso</span><span class="acc__meta">1:2 · 93 °C · 0:28</span></span>
+              <span class="acc__chev" aria-hidden="true"><svg><use href="#i-chev"/></svg></span>
+            </button>
+          </h3>
+          <div class="acc__panel" id="brew-p3" role="region" aria-labelledby="brew-b3" data-open="false"><div class="acc__inner"><div class="recipe">
+            <dl class="recipe__stats">
+              <div><dt>Coffee</dt><dd data-coffee>36 g</dd></div>
+              <div><dt>Yield</dt><dd data-water>72 g</dd></div>
+              <div><dt>Grind</dt><dd>Fine</dd></div>
+              <div><dt>Time</dt><dd>0:28</dd></div>
+            </dl>
+            <ol class="recipe__steps">
+              <li>Dose the basket, level it and tamp firmly once.</li>
+              <li>Lock in and start the shot within five seconds.</li>
+              <li>Aim for the target yield in 26 to 30 seconds.</li>
+              <li>Too sour? Grind finer. Too bitter? Go coarser.</li>
+            </ol>
+          </div></div></div>
+        </div>
+
+        <div class="acc__item" data-method data-g="30" data-ratio="8" data-unit="ml">
+          <h3 class="acc__heading">
+            <button class="acc__btn" type="button" id="brew-b4" aria-expanded="false" aria-controls="brew-p4">
+              <span class="acc__icon" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M8 6h12v2l1 3v11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V11l1-3Z M7 12h14 M11 16h3v3h-3Z M15.5 18h2.5v2.5h-2.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+              <span class="acc__text"><span class="acc__title">Cold brew</span><span class="acc__meta">1:8 · Cold · 14 h</span></span>
+              <span class="acc__chev" aria-hidden="true"><svg><use href="#i-chev"/></svg></span>
+            </button>
+          </h3>
+          <div class="acc__panel" id="brew-p4" role="region" aria-labelledby="brew-b4" data-open="false"><div class="acc__inner"><div class="recipe">
+            <dl class="recipe__stats">
+              <div><dt>Coffee</dt><dd data-coffee>60 g</dd></div>
+              <div><dt>Water</dt><dd data-water>480 ml</dd></div>
+              <div><dt>Grind</dt><dd>Extra coarse</dd></div>
+              <div><dt>Steep</dt><dd>14 h</dd></div>
+            </dl>
+            <ol class="recipe__steps">
+              <li>Combine the grounds and cold filtered water in a jar.</li>
+              <li>Stir until every ground is wet, then cover.</li>
+              <li>Steep in the fridge for 12 to 16 hours.</li>
+              <li>Filter twice and dilute 1:1 with water or milk.</li>
+            </ol>
+          </div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Reviews</p>
+        <h2 id="reviews-title">Loved by 2,418 home baristas.</h2>
+      </div>
+      <div class="reviews__layout" data-reveal>
+        <div class="score on-dark">
+          <p class="score__num">4.9</p>
+          <p class="score__of">out of 5</p>
+          <span class="stars stars--lg" role="img" aria-label="4.9 out of 5 stars"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span>
+          <p class="score__base">Based on 2,418 verified reviews</p>
+          <p class="sr-only">88% of reviews give five stars.</p>
+          <ul class="score__bars" aria-hidden="true">
+            <li><span>5</span><span class="score__bar"><i style="width:88%"></i></span><span>88%</span></li>
+            <li><span>4</span><span class="score__bar"><i style="width:9%"></i></span><span>9%</span></li>
+            <li><span>3</span><span class="score__bar"><i style="width:2%"></i></span><span>2%</span></li>
+            <li><span>2</span><span class="score__bar"><i style="width:1%"></i></span><span>1%</span></li>
+            <li><span>1</span><span class="score__bar"><i style="width:0%"></i></span><span>0%</span></li>
+          </ul>
+        </div>
+
+        <div class="carousel">
+          <div class="rev-track" tabindex="0" role="region" aria-label="Customer reviews" data-rev-track>
+            <article class="rev">
+              <span class="stars" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span>
+              <h3 class="rev__title">Finally a light roast that isn't sour</h3>
+              <p class="rev__text">Gedeo Bloom tastes like bergamot tea with blueberries on the finish. I've reordered it four times now.</p>
+              <div class="rev__by"><span class="avatar" style="--a1:#C2456B;--a2:#E8A25B" aria-hidden="true">PN</span><span><b>Priya N.</b><span class="rev__meta">Gedeo Bloom · Filter</span><span class="rev__meta">Verified subscriber</span></span></div>
+            </article>
+            <article class="rev">
+              <span class="stars" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span>
+              <h3 class="rev__title">The roast slider actually helped</h3>
+              <p class="rev__text">I wanted something between Mirador and Três Pedras, slid to medium-dark and landed on exactly the right bag. My espresso has never been this sweet.</p>
+              <div class="rev__by"><span class="avatar" style="--a1:#2F6F5E;--a2:#9BC2A0" aria-hidden="true">TR</span><span><b>Tomás R.</b><span class="rev__meta">Mirador · Espresso</span><span class="rev__meta">Verified buyer</span></span></div>
+            </article>
+            <article class="rev">
+              <span class="stars" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span>
+              <h3 class="rev__title">A subscription that respects my time</h3>
+              <p class="rev__text">Skipped two deliveries during a trip in one tap. Seeing the price per cup is what finally broke my café habit.</p>
+              <div class="rev__by"><span class="avatar" style="--a1:#7A3E1D;--a2:#E8A25B" aria-hidden="true">HK</span><span><b>Hannah K.</b><span class="rev__meta">Origin rotation · 500 g</span><span class="rev__meta">Verified subscriber</span></span></div>
+            </article>
+            <article class="rev">
+              <span class="stars" role="img" aria-label="4 out of 5 stars"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg class="is-off" aria-hidden="true"><use href="#i-star"/></svg></span>
+              <h3 class="rev__title">Gayo Ember is a hug in a mug</h3>
+              <p class="rev__text">Heavy, spicy and chocolatey. A touch too dark for my pour-over, perfect in the moka pot.</p>
+              <div class="rev__by"><span class="avatar" style="--a1:#3D5A80;--a2:#9C83C9" aria-hidden="true">DO</span><span><b>Daniel O.</b><span class="rev__meta">Gayo Ember · Espresso</span><span class="rev__meta">Verified buyer</span></span></div>
+            </article>
+            <article class="rev">
+              <span class="stars" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span>
+              <h3 class="rev__title">Three days from roaster to my counter</h3>
+              <p class="rev__text">The roast date is printed on the bag and the valve was still puffing when it arrived. Freshest coffee I have ever bought online.</p>
+              <div class="rev__by"><span class="avatar" style="--a1:#C98236;--a2:#F2C14E" aria-hidden="true">ML</span><span><b>Mei L.</b><span class="rev__meta">Ceiba Sunrise · Whole bean</span><span class="rev__meta">Verified buyer</span></span></div>
+            </article>
+            <article class="rev">
+              <span class="stars" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span>
+              <h3 class="rev__title">Knowing the farm changes the cup</h3>
+              <p class="rev__text">Reading about Wanjiru's double fermentation and then tasting the blackcurrant in Gatanga Red was a little bit magical.</p>
+              <div class="rev__by"><span class="avatar" style="--a1:#B4452B;--a2:#C2456B" aria-hidden="true">JB</span><span><b>Jonas B.</b><span class="rev__meta">Gatanga Red · Filter</span><span class="rev__meta">Verified subscriber</span></span></div>
+            </article>
+          </div>
+          <div class="carousel__nav">
+            <button class="round-btn" type="button" data-rev-prev aria-label="Previous reviews"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+            <button class="round-btn" type="button" data-rev-next aria-label="Next reviews"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer on-dark">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand" href="#top" aria-label="Kestrova Roasters, back to top">
+          <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#E8A25B"/><ellipse cx="20" cy="20" rx="9" ry="13" transform="rotate(28 20 20)" fill="#1C120D"/><path d="M16.5 9.5c5.5 4.5-1.8 12.6 6.4 21" stroke="#E8A25B" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+          <span class="brand__name">Kestrova<span>Roasters</span></span>
+        </a>
+        <p class="footer__blurb">Direct-trade coffee from six farms, roasted every Tuesday and shipped within 24 hours.</p>
+        <form class="news" data-news novalidate>
+          <h2 class="news__title">The Roast Letter</h2>
+          <p class="news__desc">One email a month: new lots, brew tips and nothing else.</p>
+          <div class="news__row">
+            <label class="sr-only" for="news-email">Email address</label>
+            <input class="news__input" id="news-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="news-msg">
+            <button class="btn btn--primary" type="submit">Sign me up</button>
+          </div>
+          <p class="news__msg" id="news-msg" role="status" data-news-msg></p>
+        </form>
+      </div>
+      <nav class="footer__cols" aria-label="Footer">
+        <div><h3>Shop</h3><ul><li><a href="#shop">Single origins</a></li><li><a href="#subscribe">Subscriptions</a></li><li><a href="#">Gift cards</a></li><li><a href="#">Brewing gear</a></li></ul></div>
+        <div><h3>Learn</h3><ul><li><a href="#brew">Brew guide</a></li><li><a href="#origins">Origins</a></li><li><a href="#top">Roast levels</a></li><li><a href="#">Journal</a></li></ul></div>
+        <div><h3>Help</h3><ul><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">Contact</a></li><li><a href="#">Wholesale</a></li></ul></div>
+      </nav>
+    </div>
+    <p class="footer__word" aria-hidden="true">Kestrova</p>
+    <div class="footer__bottom">
+      <p>© 2026 Kestrova Roasters. A fictional brand made for this demo.</p>
+      <ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#top">Back to top</a></li></ul>
+    </div>
+  </div>
+</footer>
+
+<!-- Cart drawer -->
+<dialog class="drawer" aria-labelledby="cart-title" data-cart>
+  <div class="drawer__inner">
+    <div class="drawer__head">
+      <h2 id="cart-title">Your cart</h2>
+      <button class="round-btn round-btn--light" type="button" data-cart-close aria-label="Close cart"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="ship">
+      <p class="ship__msg" data-ship-msg>Add $40.00 more for free shipping</p>
+      <span class="ship__bar" aria-hidden="true"><i data-ship-bar></i></span>
+    </div>
+    <ul class="drawer__list" data-cart-list></ul>
+    <div class="drawer__empty" data-cart-empty>
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#EDE0D0"/><path d="M34 46h52l-4 44a6 6 0 0 1-6 5H44a6 6 0 0 1-6-5Z" fill="#FCF8F3"/><path d="M48 46v-6a12 12 0 0 1 24 0v6" fill="none" stroke="#C98236" stroke-width="4" stroke-linecap="round"/></svg>
+      <p class="drawer__empty-title">Your cart is empty.</p>
+      <p>Start with the flavor wheel, or let the roast slider pick a bag for you.</p>
+      <button class="btn btn--dark" type="button" data-cart-browse>Browse coffees</button>
+    </div>
+    <div class="drawer__foot">
+      <div class="drawer__total"><span>Subtotal</span><b data-cart-subtotal>$0.00</b></div>
+      <button class="btn btn--primary btn--block" type="button" data-checkout>Checkout</button>
+      <p class="drawer__note" role="status" data-checkout-note></p>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+
+<script src="page-coffee-roastery.js"></script>
+</body>
+</html>

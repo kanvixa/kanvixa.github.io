@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One-Time Code Input</title>
+<link rel="stylesheet" href="otp-input.css">
+<style>
+/* ---------- Demo page only (not part of the component) ---------- */
+:root{--bg:#0C0A1D;--text:#F5F3FF;--muted:#B9B3D9;--accent:#A855F7;--deep:#2E1065;--mint:#34D399}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  background:
+    radial-gradient(60% 45% at 12% 0%,rgba(168,85,247,.24),transparent 70%),
+    radial-gradient(45% 40% at 100% 100%,rgba(52,211,153,.10),transparent 70%),
+    var(--bg);
+  color:var(--text);
+  font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  overflow-x:clip;
+}
+.stage{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(24px,4vw,40px);padding:clamp(24px,4.5vw,48px) 12px}
+.intro{text-align:center;max-width:min(100%,760px)}
+.intro h1{margin:0 0 8px;font-size:clamp(26px,4.4vw,40px);line-height:1.15;letter-spacing:-.025em;text-wrap:balance}
+.intro p{max-width:58ch;margin:0 auto;color:var(--muted);overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(16px,3vw,28px);width:min(100%,1000px)}
+.card{
+  position:relative;min-width:0;display:flex;flex-direction:column;
+  padding:clamp(18px,4.5vw,32px);border-radius:24px;
+  background:linear-gradient(180deg,rgba(32,24,70,.88),rgba(18,15,39,.94));
+  border:1px solid rgba(168,85,247,.24);
+  box-shadow:0 30px 80px -40px rgba(168,85,247,.55),inset 0 1px 0 rgba(245,243,255,.06);
+}
+.brand{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:20px}
+.brand__mark{width:30px;height:30px;flex:none}
+.brand__name{font-weight:700;letter-spacing:-.01em}
+.badge{margin-left:auto;padding:4px 10px;border-radius:999px;background:rgba(168,85,247,.14);border:1px solid rgba(168,85,247,.35);color:#E9D5FF;font-size:12px;font-weight:600}
+.eyebrow{margin:0 0 14px;color:#D8B4FE;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.card h2{margin:0 0 6px;font-size:clamp(22px,3.6vw,28px);line-height:1.2;letter-spacing:-.02em}
+.lead{margin:0 0 24px;color:var(--muted);overflow-wrap:anywhere}
+.hint{
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 8px;
+  margin:16px 0 20px;color:var(--muted);font-size:13px;text-align:center;overflow-wrap:anywhere;
+}
+.code{
+  padding:2px 8px;border-radius:7px;
+  background:rgba(168,85,247,.16);border:1px solid rgba(168,85,247,.34);
+  color:var(--text);font:600 12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;
+}
+.card__foot{margin-top:auto;padding-top:16px;border-top:1px solid rgba(168,85,247,.16);display:flex;justify-content:center}
+.otp{margin-bottom:16px}
+.replay__label{margin:0 0 10px;text-align:center;color:#E9D5FF;font-size:13px;font-weight:600}
+.replay__row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.replay .hint{margin:14px 0 0}
+.chip{
+  min-height:40px;padding:8px 14px;border-radius:999px;
+  border:1px solid rgba(168,85,247,.42);background:rgba(168,85,247,.12);
+  color:var(--text);font:inherit;font-size:14px;font-weight:600;cursor:pointer;
+  transition:background-color .2s,border-color .2s,transform .15s;
+}
+.chip:hover{background:rgba(168,85,247,.24);border-color:rgba(192,132,252,.7)}
+.chip:active{transform:scale(.97)}
+.chip--ghost{background:transparent;border-color:rgba(245,243,255,.2)}
+.chip:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.fineprint{margin:0;color:var(--muted);font-size:12.5px;text-align:center;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){.chip{transition:none}.chip:active{transform:none}}
+</style>
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<main class="stage">
+  <header class="intro">
+    <h1>One-time code input</h1>
+    <p>Six digit boxes with auto-advance, backspace navigation and paste support. A correct code merges the boxes into one verified pill; a wrong one shakes.</p>
+  </header>
+
+  <div class="grid">
+    <!-- Variant 1: live sign-in, starts empty -->
+    <section class="card" aria-labelledby="t-signin">
+      <div class="brand">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <defs><linearGradient id="lw-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C084FC"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs>
+          <rect width="32" height="32" rx="9" fill="#2E1065"/>
+          <circle cx="15" cy="17" r="7.5" fill="none" stroke="url(#lw-grad)" stroke-width="3.4"/>
+          <circle cx="22.5" cy="9.5" r="3.2" fill="#34D399"/>
+        </svg>
+        <span class="brand__name">Lockweft</span>
+        <span class="badge">Two-step sign-in</span>
+      </div>
+      <h2 id="t-signin">Check your phone</h2>
+      <p class="lead">We texted a 6-digit code to the number ending in 4417. It expires in 10 minutes.</p>
+
+      <form class="otp" id="otp-main" data-otp data-otp-code="482913" data-otp-resend="30" data-otp-success="Code verified. You're signed in." novalidate>
+        <fieldset class="otp__fieldset">
+          <legend class="otp__legend">Enter the 6-digit verification code</legend>
+          <div class="otp__boxes">
+            <input class="otp__cell" style="--i:0" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" aria-label="Digit 1 of 6">
+            <input class="otp__cell" style="--i:1" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Digit 2 of 6">
+            <input class="otp__cell" style="--i:2" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Digit 3 of 6">
+            <input class="otp__cell" style="--i:3" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Digit 4 of 6">
+            <input class="otp__cell" style="--i:4" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Digit 5 of 6">
+            <input class="otp__cell" style="--i:5" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Digit 6 of 6">
+            <span class="otp__pill" aria-hidden="true">
+              <svg class="otp__check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>
+              <span>Verified</span>
+            </span>
+          </div>
+        </fieldset>
+        <input class="otp__value" type="hidden" name="code" value="">
+        <div class="otp__status">
+          <p class="otp__msg" role="status"><span class="otp__spinner" aria-hidden="true"></span><span class="otp__msg-text"></span></p>
+          <p class="otp__tip">Paste the whole code into any box.</p>
+        </div>
+        <div class="otp__foot">
+          <button class="otp__resend" type="button" aria-disabled="true">
+            <svg class="otp__ring" viewBox="0 0 20 20" aria-hidden="true"><circle class="otp__ring-track" cx="10" cy="10" r="8"/><circle class="otp__ring-fill" cx="10" cy="10" r="8"/></svg>
+            <span>Resend code</span>
+            <span class="otp__resend-wait">in <span class="otp__time">0:30</span></span>
+          </button>
+        </div>
+      </form>
+
+      <p class="hint"><span>Demo code</span><code class="code">482913</code><span>Any other code shows the error state.</span></p>
+      <div class="card__foot">
+        <button class="chip chip--ghost" type="button" data-otp-reset="otp-main" data-otp-focus>Reset demo</button>
+      </div>
+    </section>
+
+    <!-- Variant 2: grouped 3 + 3, opens already verified (data-otp-initial), driven by replay buttons -->
+    <section class="card" aria-labelledby="t-device">
+      <p class="eyebrow">Variant: grouped 3 + 3</p>
+      <h2 id="t-device">Approve a new device</h2>
+      <p class="lead">Enter the code shown on your other device to trust Studio Laptop.</p>
+
+      <form class="otp otp--split" id="otp-device" data-otp data-otp-code="730514" data-otp-resend="15" data-otp-success="Device approved. Studio Laptop is now trusted." data-otp-initial="success" novalidate>
+        <fieldset class="otp__fieldset">
+          <legend class="otp__legend">Enter the 6-digit verification code</legend>
+          <div class="otp__boxes">
+            <input class="otp__cell" style="--i:0" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" aria-label="Digit 1 of 6" value="7">
+            <input class="otp__cell" style="--i:1" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Digit 2 of 6" value="3">
+            <input class="otp__cell" style="--i:2" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Digit 3 of 6" value="0">
+            <span class="otp__sep" aria-hidden="true"></span>
+            <input class="otp__cell" style="--i:3" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Digit 4 of 6" value="5">
+            <input class="otp__cell" style="--i:4" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Digit 5 of 6" value="1">
+            <input class="otp__cell" style="--i:5" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Digit 6 of 6" value="4">
+            <span class="otp__pill" aria-hidden="true">
+              <svg class="otp__check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>
+              <span>Verified</span>
+            </span>
+          </div>
+        </fieldset>
+        <input class="otp__value" type="hidden" name="code" value="">
+        <div class="otp__status">
+          <p class="otp__msg" role="status"><span class="otp__spinner" aria-hidden="true"></span><span class="otp__msg-text"></span></p>
+          <p class="otp__tip">Paste the whole code into any box.</p>
+        </div>
+        <div class="otp__foot">
+          <button class="otp__resend" type="button" aria-disabled="true">
+            <svg class="otp__ring" viewBox="0 0 20 20" aria-hidden="true"><circle class="otp__ring-track" cx="10" cy="10" r="8"/><circle class="otp__ring-fill" cx="10" cy="10" r="8"/></svg>
+            <span>Resend code</span>
+            <span class="otp__resend-wait">in <span class="otp__time">0:15</span></span>
+          </button>
+        </div>
+      </form>
+
+      <div class="card__foot">
+        <div class="replay" role="group" aria-labelledby="replay-label">
+          <p class="replay__label" id="replay-label">Replay a state</p>
+          <div class="replay__row">
+            <button class="chip" type="button" data-otp-target="otp-device" data-otp-play="730514">Type the right code</button>
+            <button class="chip" type="button" data-otp-target="otp-device" data-otp-play="730541">Type a wrong code</button>
+            <button class="chip" type="button" data-otp-target="otp-device" data-otp-play="730514" data-otp-mode="paste">Paste the code</button>
+            <button class="chip chip--ghost" type="button" data-otp-reset="otp-device">Reset</button>
+          </div>
+          <p class="hint"><span>Demo code</span><code class="code">730514</code></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <p class="fineprint">© 2026 Lockweft · Fictional brand created for this demo.</p>
+</main>
+<script src="otp-input.js"></script>
+</body>
+</html>

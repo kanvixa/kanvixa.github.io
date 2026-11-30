@@ -1,0 +1,281 @@
+{
+  "slug": "hero-ai-prompt",
+  "title": "AI Prompt Hero",
+  "kind": "section",
+  "category": "Hero Sections",
+  "description": "A dark AI app-builder hero in which a prompt box with a breathing gradient ring streams a build log while a mini app assembles block by block in a live preview. It ships with five starter blueprints, a free-prompt fallback that names and builds a generic app, a keyboard-operable model listbox, a file attachment chip, Stop and Reset, and a web or phone preview toggle. The section opens on a finished example build, so the first screen is never empty.",
+  "tags": [
+    "hero",
+    "ai",
+    "prompt-box",
+    "glow-ring",
+    "build-log",
+    "live-preview",
+    "streaming",
+    "@property",
+    "container-queries",
+    "dark"
+  ],
+  "tier": {
+    "value": "L",
+    "reason": "Rich section with real logic: a cancellable step runner that streams log lines and fills skeleton slots, keyword matching over five blueprints plus a generated fallback, eight SVG and DOM block renderers, an ARIA listbox and visibility-aware pausing."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/hero-ai-prompt/",
+    "files": [
+      "index.html",
+      "hero-ai-prompt.css",
+      "hero-ai-prompt.js",
+      "pt.js"
+    ],
+    "note": "Markup in index.html, all styles in hero-ai-prompt.css, behavior and app data in hero-ai-prompt.js. pt.js holds the Brazilian Portuguese strings used by the storefront's shared ../i18n.js. The only external request is the Geist font from Google Fonts."
+  },
+  "files": [
+    {
+      "path": "sections/{{brand}}/hero-ai-prompt.tsx",
+      "from": "index.html",
+      "role": "the section markup with every data-* hook, a root ref and an effect that calls initPromptline on mount and its returned destroy on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "sections/{{brand}}/hero-ai-prompt.engine.ts",
+      "from": "hero-ai-prompt.js",
+      "role": "the PL_* constants, PL_BLUEPRINTS, the RENDER block renderers and an exported initPromptline(root) that returns destroy, without the auto-init line (extension follows the detected stack)"
+    },
+    {
+      "path": "sections/{{brand}}/hero-ai-prompt.css",
+      "from": "hero-ai-prompt.css",
+      "role": "the three @property registrations, all .pl-* rules, the pl-* keyframes and the media and container queries, loaded as global CSS"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Geist (font)",
+      "version": "Google Fonts css2, weights 400, 500, 600, 700, display=swap",
+      "license": "SIL Open Font License 1.1",
+      "url": "https://fonts.google.com/specimen/Geist"
+    }
+  ],
+  "props": [
+    {
+      "name": "PL_SELECTOR",
+      "where": "hero-ai-prompt.js",
+      "type": "string",
+      "default": "'[data-promptline]'",
+      "note": "The demo initializes every match on load; a port replaces this with a ref."
+    },
+    {
+      "name": "PL_MAX_CHARS",
+      "where": "hero-ai-prompt.js",
+      "type": "number",
+      "default": "500",
+      "note": "Written to the textarea's maxLength and to the counter. Keep maxlength=\"500\" and the \"0 / 500\" counter text in index.html equal to it."
+    },
+    {
+      "name": "PL_STREAM_CPS",
+      "where": "hero-ai-prompt.js",
+      "type": "number (characters per second)",
+      "default": "120",
+      "note": "Speed at which each log label streams in."
+    },
+    {
+      "name": "PL_STEP_MS / PL_BLOCK_MS",
+      "where": "hero-ai-prompt.js",
+      "type": "number (ms)",
+      "default": "360 / 440",
+      "note": "Pause after a label has streamed, for plain steps and for steps that place a block. Multiplied by the chosen model's data-pace and by the jitter; the attachment step uses 1.4 times and the checks step 1.2 times PL_STEP_MS."
+    },
+    {
+      "name": "PL_JITTER",
+      "where": "hero-ai-prompt.js",
+      "type": "number",
+      "default": "0.4",
+      "note": "Random spread on step times; 0 makes every build identical."
+    },
+    {
+      "name": "PL_TYPE_TICK_MS",
+      "where": "hero-ai-prompt.js",
+      "type": "number (ms)",
+      "default": "22",
+      "note": "A picked starter types two characters per tick."
+    },
+    {
+      "name": "PL_TEXTAREA_MAX_PX",
+      "where": "hero-ai-prompt.js",
+      "type": "number (px)",
+      "default": "176",
+      "note": "The textarea grows with its text up to this height, then scrolls."
+    },
+    {
+      "name": "PL_COMPLETE_MS",
+      "where": "hero-ai-prompt.js",
+      "type": "number (ms)",
+      "default": "1100",
+      "note": "Coupled with the 1.1s pl-done animation on .pl-composer.is-complete .pl-box in the CSS."
+    },
+    {
+      "name": "PL_ERROR_MS",
+      "where": "hero-ai-prompt.js",
+      "type": "number (ms)",
+      "default": "3600",
+      "note": "How long the empty-prompt message stays."
+    },
+    {
+      "name": "PL_DOMAIN",
+      "where": "hero-ai-prompt.js",
+      "type": "string",
+      "default": "'velquin.app'",
+      "note": "Shown in the preview address bar as <slug>.<domain>. The initial \"habiloom.velquin.app\" text in index.html is replaced at load."
+    },
+    {
+      "name": "PL_EXAMPLE",
+      "where": "hero-ai-prompt.js",
+      "type": "PL_BLUEPRINTS key",
+      "default": "'habit'",
+      "note": "Blueprint shown as the finished example on load; the chip with the same data-chip fills the prompt box."
+    },
+    {
+      "name": "PL_BLUEPRINTS",
+      "where": "hero-ai-prompt.js",
+      "type": "object of blueprints",
+      "default": "habit (Habiloom), cafe (Copperwhisk), standup (Huddlewick), travel (Roamquill), finance (Tallowmint)",
+      "note": "Each has name, slug, intent, accent ('violet' | 'sky' | 'rose'), records, keywords and blocks. Block types: appbar, stat, ring, bars, line, list, route, cta; spans: full, wide, half, third. Every key must have a chip with the same data-chip, because Surprise me picks a random key and looks up its chip."
+    },
+    {
+      "name": "PL_FILLER / PL_STOP",
+      "where": "hero-ai-prompt.js",
+      "type": "Set of words",
+      "default": "English and Portuguese filler and stop words",
+      "note": "Leading filler words are dropped and a stop word ends the derived name of a free-prompt app (at most three words, 28 characters)."
+    },
+    {
+      "name": "data-pace / data-credits",
+      "where": "index.html, model options",
+      "type": "number",
+      "default": "Velq-3 Pro 1 / 3, Velq-3 Swift 0.6 / 1, Velq-2 Mini 1.3 / 0.5",
+      "note": "data-pace multiplies step times; data-credits is printed on the final log line. The option with aria-selected=\"true\" is the default and its name must match the text of data-model-name."
+    },
+    {
+      "name": "data-chip / data-prompt / data-accent",
+      "where": "index.html, .pl-chip",
+      "type": "string",
+      "default": "habit, cafe, standup, travel, finance, surprise",
+      "note": "data-chip matches a PL_BLUEPRINTS key, data-prompt is the text typed into the box, data-accent colors the dot (violet, sky or rose)."
+    },
+    {
+      "name": "--pl-violet / --pl-sky / --pl-rose",
+      "where": "hero-ai-prompt.css, .pl-hero",
+      "type": "CSS color",
+      "default": "#A78BFA / #38BDF8 / #F43F5E",
+      "note": "The conic gradients of .pl-ring--idle and .pl-ring--race and the SVG gradients pl-mark-g and pl-empty-g in index.html repeat these hex values; change them together."
+    },
+    {
+      "name": "--pl-bg / --pl-text / --pl-muted / --pl-faint",
+      "where": "hero-ai-prompt.css, .pl-hero",
+      "type": "CSS color",
+      "default": "#09090F / #F4F4F5 / #A1A1AA / #8B8B95"
+    },
+    {
+      "name": "--pl-idle-turn / --pl-breath-dur / --pl-race-turn",
+      "where": "hero-ai-prompt.css, .pl-hero",
+      "type": "CSS time",
+      "default": "16s / 4.4s / 1.25s",
+      "note": "One idle ring turn, one breath cycle, one turn of the racing ring during a build."
+    },
+    {
+      "name": "--pl-ring-width / --pl-radius-box",
+      "where": "hero-ai-prompt.css, .pl-hero",
+      "type": "CSS length",
+      "default": "1.5px / 24px",
+      "note": "The ring radius is derived from both."
+    },
+    {
+      "name": "--pl-halo-max",
+      "where": "hero-ai-prompt.css, .pl-composer",
+      "type": "number 0 to 1",
+      "default": ".5 (textarea focused: .72, generating: .9)"
+    },
+    {
+      "name": "--pl-phone-width",
+      "where": "hero-ai-prompt.css, .pl-hero",
+      "type": "CSS length",
+      "default": "340px",
+      "note": "Width of the preview frame in Phone mode; under 520px of frame width a container query switches the app grid to two columns."
+    },
+    {
+      "name": "--pl-log-fade / --pl-log-fade-end",
+      "where": "hero-ai-prompt.css, .pl-hero",
+      "type": "CSS length",
+      "default": "40px / 32px"
+    },
+    {
+      "name": "--pl-max / --pl-gutter",
+      "where": "hero-ai-prompt.css, .pl-hero",
+      "type": "CSS length",
+      "default": "1200px / clamp(16px, 4vw, 40px)",
+      "note": "--pl-gutter also sizes the model menu width and the chip strip bleed under 640px."
+    },
+    {
+      "name": "--app-a / --app-d / --app-soft",
+      "where": "hero-ai-prompt.css, .pl-app",
+      "type": "CSS color",
+      "default": "#A78BFA / #6D28D9 / #EDE9FE (sky: #38BDF8 / #0369A1 / #E0F2FE, rose: #F43F5E / #BE123C / #FFE4E6)",
+      "note": "Selected by the blueprint's accent through data-accent on [data-app]."
+    },
+    {
+      "name": "--pl-font / --pl-mono",
+      "where": "hero-ai-prompt.css, .pl-hero",
+      "type": "font stack",
+      "default": "\"Geist\", ui-sans-serif, system-ui, ... / ui-monospace, \"SF Mono\", ..."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce every CSS animation and transition inside .pl-hero is removed. The glow ring holds still at a 210deg angle with a steady halo and stays on that still ring during a build instead of switching to the racing ring; the blinking status dot, log spinner, cursor and skeleton shimmer are static. The script inserts a picked starter at once instead of typing it, writes each log label whole instead of streaming it, and skips the shake on an empty prompt, the completion flash and the block entrance animation. A build still runs on its step timers, so log lines and blocks appear one after another without motion.",
+    "other": [
+      "The hero is a <section> labelled by its h1, with a nav landmark, a labelled preview section and a labelled aside for the build log.",
+      "The textarea has a visually hidden label and is described by the keyboard hint; Enter generates, Shift+Enter adds a line, and IME composition is respected.",
+      "Generate uses aria-disabled instead of disabled so it stays focusable; submitting an empty prompt shows an error message, announces it and focuses the textarea. During a build the same button becomes Stop.",
+      "The model picker is a button with aria-haspopup=\"listbox\" and aria-expanded; the listbox uses aria-activedescendant and supports ArrowUp, ArrowDown, Home, End, Enter, Space, Escape (returns focus) and Tab (closes).",
+      "Build start, completion, stop, reset, attachment and errors are announced through a visually hidden role=\"status\" element; the preview sets aria-busy while building.",
+      "The build log is an ordered list with role=\"log\", aria-live=\"off\" and tabindex=\"0\", so it scrolls by keyboard without flooding a screen reader.",
+      "Charts and the route map are role=\"img\" with aria-labels that list their values; skeleton slots are aria-hidden; list status icons carry hidden text (Done, In progress, Needs attention).",
+      "The Web and Phone toggle uses aria-pressed; Reset uses aria-disabled when the preview is already empty.",
+      "Every control shows a 2px violet :focus-visible outline; the textarea shows an inset violet line on the prompt box instead.",
+      "Muted text #A1A1AA and faint text #8B8B95 on #09090F have a calculated contrast of about 7.7:1 and 5.9:1.",
+      "CSS animations pause through the is-paused class when the hero is off screen (IntersectionObserver) or the tab is hidden."
+    ],
+    "gaps": [
+      "The textarea's focus indicator relies on :has(); browsers without :has() show no visible focus on the textarea.",
+      "Browsers without @property (Firefox before 128) show a still gradient ring that does not breathe or crossfade.",
+      "Only CSS animations pause off screen; a build already running keeps advancing on its timers.",
+      "The generated app is a visual mock: its rows and call-to-action are not interactive.",
+      "An attached file is never read or uploaded; only its name and size are shown.",
+      "Without JavaScript the preview and the log are empty and Generate submits the form to the current URL.",
+      "The keyboard hint is hidden under 480px and on devices without hover.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Velquin",
+    "Velq-3",
+    "Velq-3 Pro",
+    "Velq-3 Swift",
+    "Velq-2 Mini",
+    "Habiloom",
+    "Copperwhisk",
+    "Huddlewick",
+    "Roamquill",
+    "Tallowmint",
+    "Selvane Coast",
+    "Marrow Bay",
+    "Cliff Town",
+    "Vale Rosa",
+    "Casa Ondina",
+    "Harbor Street",
+    "Lina",
+    "Tomás",
+    "Priya",
+    "Noor"
+  ]
+}

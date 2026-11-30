@@ -1,0 +1,235 @@
+{
+  "slug": "ai-model-compare",
+  "title": "AI Model Comparison Section",
+  "kind": "section",
+  "category": "Developer Sections",
+  "description": "A dark evaluation console where one prompt streams three simulated model answers side by side, each with its own pace, a live caret and live TTFT, total time, token count and cost counters. When the last answer lands, a blind judge ranks the models on four weighted criteria with animated bars, the winning card gets a judge-pick badge, and the diff highlight marks every claim the answers disagree on, with the odd one out in rose. Three prompt presets, a skip-to-end control, a diff switch, clickable split cards that trace one disagreement across all answers, and a tabbed layout below 860 px.",
+  "tags": [
+    "ai",
+    "llm",
+    "model-comparison",
+    "evaluation",
+    "streaming-text",
+    "diff-highlight",
+    "scoring",
+    "tabs",
+    "dark",
+    "developer-tools"
+  ],
+  "tier": {
+    "value": "L",
+    "reason": "Rich section with real logic: per-model token timelines on one requestAnimationFrame clock, markup parsing and tokenizing, outlier detection across answers, weighted scoring with staggered bars, a responsive tab pattern and pause on hidden or off-screen."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/ai-model-compare/",
+    "files": [
+      "index.html",
+      "ai-model-compare.css",
+      "ai-model-compare.js",
+      "pt.js"
+    ],
+    "note": "The section markup is in index.html; its <style> block only sets the demo page background. All section styles are in ai-model-compare.css. ai-model-compare.js holds the data (MODELS, PRESETS, CRITERIA) and builds the chips, cards, tabs, ranks and criteria at start. pt.js is the Brazilian Portuguese dictionary for the shared demo i18n script. The only external request is the Google Fonts stylesheet for Bricolage Grotesque."
+  },
+  "files": [
+    {
+      "path": "sections/{{brand}}/ai-model-compare.tsx",
+      "from": "index.html, ai-model-compare.js",
+      "role": "the section markup with its data-* hooks plus an effect that calls initCompare(root) on mount and its destroy function on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "sections/{{brand}}/ai-model-compare-data.ts",
+      "from": "ai-model-compare.js",
+      "role": "CRITERIA, MODELS, PRESETS, STATUS_TEXT, WAITING_VERDICT and LOGOS as exported constants (extension follows the detected stack)"
+    },
+    {
+      "path": "sections/{{brand}}/ai-model-compare.css",
+      "from": "ai-model-compare.css",
+      "role": "all .bx and .bx-* rules, the container query, the five bx-* keyframes and the reduced-motion block, as global CSS"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Bricolage Grotesque",
+      "version": "Google Fonts CSS2 API, axes opsz 12..96 and wght 600..800",
+      "license": "SIL Open Font License 1.1",
+      "url": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+    }
+  ],
+  "props": [
+    {
+      "name": "SELECTOR",
+      "where": "ai-model-compare.js",
+      "type": "CSS selector",
+      "default": "'[data-evalseam]'",
+      "note": "Every match is initialized on load."
+    },
+    {
+      "name": "TAB_QUERY",
+      "where": "ai-model-compare.js",
+      "type": "media query string",
+      "default": "'(max-width: 860px)'",
+      "note": "Must match the @media (max-width:860px) tab layout block in ai-model-compare.css."
+    },
+    {
+      "name": "DIFF_ON_AT_START",
+      "where": "ai-model-compare.js",
+      "type": "boolean",
+      "default": "true",
+      "note": "Applied at init; keep data-diff-mode=\"on\" on the section and aria-checked=\"true\" on the switch in the markup consistent with it."
+    },
+    {
+      "name": "FIRST_RUN_NUMBER",
+      "where": "ai-model-compare.js",
+      "type": "number",
+      "default": "214",
+      "note": "Shown as \"Run #214\" in the prompt settings on load; each later run adds 1."
+    },
+    {
+      "name": "TTFT_JITTER / TOKEN_JITTER",
+      "where": "ai-model-compare.js",
+      "type": "number (share)",
+      "default": "0.15 / 0.5",
+      "note": "Random ± variation of the time to first token and of each gap between tokens."
+    },
+    {
+      "name": "FRAME_CAP_MS",
+      "where": "ai-model-compare.js",
+      "type": "number (ms)",
+      "default": "64",
+      "note": "Longest clock step per frame, so a stall never skips ahead."
+    },
+    {
+      "name": "SCORING_DELAY_MS",
+      "where": "ai-model-compare.js",
+      "type": "number (ms)",
+      "default": "700",
+      "note": "Pause between the last token and the judge scores in animated runs."
+    },
+    {
+      "name": "BAR_STAGGER_MS",
+      "where": "ai-model-compare.js",
+      "type": "number (ms)",
+      "default": "60",
+      "note": "Delay step between score bars; works with --bx-bar-duration."
+    },
+    {
+      "name": "COST_PER_RUNS",
+      "where": "ai-model-compare.js",
+      "type": "number",
+      "default": "1000",
+      "note": "The Cost / 1k stat is tokens shown × pricePerM / 1e6 × COST_PER_RUNS. The stat label 'Cost / 1k' is hard-coded and must change with it."
+    },
+    {
+      "name": "CRITERIA",
+      "where": "ai-model-compare.js",
+      "type": "array of { label, weight }",
+      "default": "Correctness 0.4, Reasoning 0.25, Concision 0.15, Instruction following 0.2",
+      "note": "Weights sum to 1 and give the overall score out of 10. Each preset's scores arrays follow this order."
+    },
+    {
+      "name": "MODELS",
+      "where": "ai-model-compare.js",
+      "type": "array of { id, name, vendor, logo, ttft, tps, pricePerM }",
+      "default": "corvane: Corvane 3 Max, Northfold, arcs, 780 ms, 54 tok/s, $15/M; ilvane: Ilvane 2 Lite, Tessaric, chevrons, 190 ms, 150 tok/s, $0.6/M; dravik: Dravik 70B, Plenwick, layers, 430 ms, 86 tok/s, $2.4/M",
+      "note": "Each id needs a --bx-m-<id> custom property and a key in every preset's answers, splits values and scores. logo is a key of LOGOS. The CSS grids use repeat(3, …) and the copy says 'three'."
+    },
+    {
+      "name": "PRESETS",
+      "where": "ai-model-compare.js",
+      "type": "array of { label, prompt, meta, answers, splits, scores, verdict }",
+      "default": "Big-O check, Incident triage, Schema advice",
+      "note": "Answer markup: \\n separates paragraphs, `code` is inline code, {N|text} marks the answer's claim on split N; splits[N - 1] holds the label and each model's normalized value, and equal values count as agreement."
+    },
+    {
+      "name": "STATUS_TEXT / WAITING_VERDICT",
+      "where": "ai-model-compare.js",
+      "type": "object / string",
+      "default": "{ thinking: 'Thinking', streaming: 'Streaming', done: 'Done' } / 'The judge reads all three answers blind and in shuffled order as soon as the last one lands.'"
+    },
+    {
+      "name": "LOGOS",
+      "where": "ai-model-compare.js",
+      "type": "object of inline SVG strings",
+      "default": "arcs, chevrons, layers"
+    },
+    {
+      "name": "--bx-accent / --bx-accent-rgb",
+      "where": "ai-model-compare.css, .bx",
+      "type": "CSS color / \"r g b\" triple",
+      "default": "#C4B5FD / 196 181 253",
+      "note": "Change together. The run button gradient #d6cbfe to #b3a1fb is written separately in .bx-run."
+    },
+    {
+      "name": "--bx-rose / --bx-rose-rgb",
+      "where": "ai-model-compare.css, .bx",
+      "type": "CSS color / \"r g b\" triple",
+      "default": "#FB7185 / 251 113 133",
+      "note": "Odd-one-out color, split numbers and the diff switch; change together."
+    },
+    {
+      "name": "--bx-m-corvane / --bx-m-ilvane / --bx-m-dravik",
+      "where": "ai-model-compare.css, .bx",
+      "type": "\"r g b\" triple",
+      "default": "196 181 253 / 94 234 212 / 253 186 116",
+      "note": "One per MODELS id; the script sets --m-rgb to var(--bx-m-<id>)."
+    },
+    {
+      "name": "--bx-bg / --bx-surface / --bx-surface-2 / --bx-text / --bx-text-2 / --bx-muted / --bx-teal",
+      "where": "ai-model-compare.css, .bx",
+      "type": "CSS color",
+      "default": "#0B0B10 / #121219 / #191922 / #F4F4F5 / #D4D4DA / #A1A1AD / #5EEAD4"
+    },
+    {
+      "name": "--bx-font-display / --bx-font-body / --bx-font-mono",
+      "where": "ai-model-compare.css, .bx",
+      "type": "font stack",
+      "default": "\"Bricolage Grotesque\",ui-sans-serif,system-ui,sans-serif / ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",sans-serif / ui-monospace,\"SF Mono\",\"Cascadia Code\",Menlo,Consolas,monospace"
+    },
+    {
+      "name": "--bx-radius / --bx-gap / --bx-body-min",
+      "where": "ai-model-compare.css, .bx",
+      "type": "CSS length",
+      "default": "20px / 16px / 264px",
+      "note": "--bx-body-min keeps the three answer bodies level in the column layout; it is reset to 0 in the tab layout."
+    },
+    {
+      "name": "--bx-ease / --bx-bar-duration",
+      "where": "ai-model-compare.css, .bx",
+      "type": "easing / CSS time",
+      "default": "cubic-bezier(.22,1,.36,1) / .9s"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce, a rule scoped to .bx removes every animation and transition inside the section (caret blink, status and judge-state pulses, skeleton breathe, bar shimmer and bar growth, prompt swap, split entry, verdict rise, switch thumb slide). The script treats every run as instant: choosing a preset or pressing Run again renders all three answers complete, with final stats, judge scores, judge pick, verdict and split cards at once and no token streaming. If the setting turns on during a run, the run finishes immediately. The first preset is shown complete on load in every mode, and nothing streams until the visitor starts a run.",
+    "other": [
+      "Presets are native radio inputs in a fieldset with a visually hidden legend 'Prompt preset'.",
+      "The diff control is a button with role=switch and aria-checked.",
+      "At 860 px and below the cards become a tab pattern: role=tablist, role=tab with aria-selected, aria-controls and a roving tabindex, role=tabpanel cards with tabindex=0; Arrow Left/Right, Home and End move between tabs.",
+      "Answer bodies carry aria-busy while streaming; a visually hidden role=status region announces 'Streaming three answers.' and the scores with the judge pick (not on the initial load).",
+      "Split cards are buttons with aria-pressed; focusing or hovering one highlights the matching claims in every answer, and each value carries hidden text with the model name and '(Odd one out)' where it applies.",
+      "Buttons, chips, tabs, split cards and tab panels show a 2px accent outline with a 3px offset on :focus-visible.",
+      "Logos, decorative icons, progress lines and bars are aria-hidden.",
+      "Muted text #A1A1AD on #0B0B10 calculates to about 7.7:1; body text #D4D4DA and #F4F4F5 are higher.",
+      "Streaming pauses when the tab is hidden or the section leaves the viewport (IntersectionObserver), and running CSS animations pause with it."
+    ],
+    "gaps": [
+      "Hovering a highlighted claim inside an answer is pointer-only; keyboard users trace disagreements through the split card buttons.",
+      "There is no fallback without JavaScript: the presets, cards, ranks and criteria are built by the script, so only the header, the empty console and the footer remain.",
+      "In browsers that only support MediaQueryList.addListener, the two media listeners are not removed by destroy().",
+      "Browsers without container queries keep the card status badge on the same row as the model name.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Evalseam",
+    "Evalseam Grader 2",
+    "Corvane 3 Max",
+    "Ilvane 2 Lite",
+    "Dravik 70B",
+    "Northfold",
+    "Tessaric",
+    "Plenwick"
+  ]
+}

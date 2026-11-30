@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Smartwatch Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="smartwatch-3d.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.0/examples/jsm/"
+  }
+}
+</script>
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<main class="stage" data-smartwatch>
+
+  <header class="intro">
+    <p class="eyebrow">
+      <svg class="eyebrow__logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <span>3D smartwatch showcase</span>
+    </p>
+    <h1>Horvane One keeps <span class="h1-accent">your time.</span></h1>
+    <p class="lede">A three.js watch with a live face on your local time. Drag to turn it, then swap the band or the face.</p>
+  </header>
+
+  <section class="viewer" data-viewer tabindex="0" aria-label="Horvane One 3D view. Drag or use the arrow keys to rotate, and press Home to reset." aria-describedby="watch-status">
+    <div class="viewer__glow" aria-hidden="true"></div>
+    <svg class="viewer__dial" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+      <g fill="none" transform="rotate(-90 300 300)">
+        <circle class="dial-hair" cx="300" cy="300" r="294" stroke-width="1"/>
+        <circle class="dial-minor" cx="300" cy="300" r="276" stroke-width="12" pathLength="60" stroke-dasharray=".05 .95"/>
+        <circle class="dial-major" cx="300" cy="300" r="272" stroke-width="20" pathLength="12" stroke-dasharray=".026 .974"/>
+        <circle class="dial-hair" cx="300" cy="300" r="246" stroke-width="1"/>
+        <circle class="dial-hair" cx="300" cy="300" r="168" stroke-width="1" stroke-dasharray="2 8"/>
+      </g>
+    </svg>
+    <canvas class="viewer__canvas" data-canvas aria-hidden="true"></canvas>
+
+    <!-- Poster while the 3D view loads; stays as the flat preview when WebGL or the three.js CDN is unavailable, and without JavaScript. -->
+    <div class="fallback" aria-hidden="true">
+      <div class="fb-watch">
+        <div class="fb-band fb-band--top"></div>
+        <div class="fb-case">
+          <span class="fb-crown"></span>
+          <span class="fb-button"></span>
+          <div class="fb-screen" data-fallback-screen>
+            <svg class="fb-static" viewBox="0 0 512 640">
+              <rect width="512" height="640" fill="#000"/>
+              <rect x="48" y="62" width="76" height="24" rx="12" fill="#FF5E3A"/>
+              <rect x="400" y="65" width="40" height="18" rx="5" fill="none" stroke="#8C8C93" stroke-width="2.5"/>
+              <rect x="404" y="69" width="27" height="10" rx="2.5" fill="#00C2A8"/>
+              <text x="256" y="214" text-anchor="middle" fill="#F2F2F2" font-family="Sora, ui-sans-serif, system-ui, sans-serif" font-weight="600" font-size="120">10:09</text>
+              <g fill="none" stroke-width="28" stroke-linecap="round" transform="rotate(135 256 440)">
+                <circle cx="256" cy="440" r="146" stroke="#FF5E3A" stroke-opacity=".22" pathLength="100" stroke-dasharray="75 100"/>
+                <circle cx="256" cy="440" r="146" stroke="#FF5E3A" pathLength="100" stroke-dasharray="55.2 100"/>
+                <circle cx="256" cy="440" r="108" stroke="#00C2A8" stroke-opacity=".22" pathLength="100" stroke-dasharray="75 100"/>
+                <circle cx="256" cy="440" r="108" stroke="#00C2A8" pathLength="100" stroke-dasharray="60 100"/>
+                <circle cx="256" cy="440" r="70" stroke="#F2F2F2" stroke-opacity=".22" pathLength="100" stroke-dasharray="75 100"/>
+                <circle cx="256" cy="440" r="70" stroke="#F2F2F2" pathLength="100" stroke-dasharray="56.25 100"/>
+              </g>
+              <text x="256" y="448" text-anchor="middle" fill="#F2F2F2" font-family="Sora, ui-sans-serif, system-ui, sans-serif" font-weight="600" font-size="40">412</text>
+              <text x="256" y="478" text-anchor="middle" fill="#8C8C93" font-family="Sora, ui-sans-serif, system-ui, sans-serif" font-weight="600" font-size="15" letter-spacing="3">KCAL</text>
+            </svg>
+          </div>
+        </div>
+        <div class="fb-band fb-band--bottom"></div>
+      </div>
+    </div>
+
+    <div class="live-chip">
+      <span class="live-chip__dot" aria-hidden="true"></span>
+      <span>Synced to your clock</span>
+      <strong data-clock>--:--</strong>
+      <span class="live-chip__zone" data-zone></span>
+    </div>
+
+    <div class="viewer__bar">
+      <p class="viewer__hint">
+        <span class="spinner" aria-hidden="true"></span>
+        <svg class="viewer__hint-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7 3 12l5 5M16 7l5 5-5 5M3 12h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-hint-text>Drag or use the arrow keys to rotate</span>
+        <span class="viewer__hint-loading">Loading 3D view</span>
+      </p>
+      <button class="btn-ghost" type="button" data-reset>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="btn-ghost__label">Reset view</span>
+      </button>
+    </div>
+
+    <p id="watch-status" class="sr-only" data-status>Horvane One with the Ember band and the Arcs face.</p>
+  </section>
+
+  <div class="controls">
+    <fieldset class="field">
+      <legend class="field__legend">Band</legend>
+      <div class="swatches">
+        <label class="swatch" style="--chip:#FF5E3A">
+          <input type="radio" name="band" value="ember" checked>
+          <span class="swatch__chip" aria-hidden="true"></span>
+          <span class="swatch__name">Ember</span>
+        </label>
+        <label class="swatch" style="--chip:#00C2A8">
+          <input type="radio" name="band" value="lagoon">
+          <span class="swatch__chip" aria-hidden="true"></span>
+          <span class="swatch__name">Lagoon</span>
+        </label>
+        <label class="swatch" style="--chip:#4A4A50">
+          <input type="radio" name="band" value="graphite">
+          <span class="swatch__chip" aria-hidden="true"></span>
+          <span class="swatch__name">Graphite</span>
+        </label>
+        <label class="swatch" style="--chip:#E8E5DF">
+          <input type="radio" name="band" value="chalk">
+          <span class="swatch__chip" aria-hidden="true"></span>
+          <span class="swatch__name">Chalk</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset class="field">
+      <legend class="field__legend">Face</legend>
+      <div class="segmented">
+        <label><input type="radio" name="face" value="arcs" checked><span>Arcs</span></label>
+        <label><input type="radio" name="face" value="analog"><span>Analog</span></label>
+        <label><input type="radio" name="face" value="bold"><span>Bold</span></label>
+      </div>
+    </fieldset>
+
+    <section class="activity" aria-labelledby="activity-title">
+      <div class="activity__head">
+        <h2 id="activity-title">Today's activity</h2>
+        <span class="activity__note">On the Arcs face</span>
+      </div>
+      <ul class="activity__list">
+        <li class="activity__row" data-ring data-value="412" data-goal="560" data-color="#FF5E3A">
+          <span class="activity__label">Energy</span>
+          <span class="activity__num"><b>412</b> / 560 kcal</span>
+          <span class="activity__bar" aria-hidden="true"><i></i></span>
+        </li>
+        <li class="activity__row" data-ring data-value="24" data-goal="30" data-color="#00C2A8">
+          <span class="activity__label">Active time</span>
+          <span class="activity__num"><b>24</b> / 30 min</span>
+          <span class="activity__bar" aria-hidden="true"><i></i></span>
+        </li>
+        <li class="activity__row" data-ring data-value="6" data-goal="8" data-color="#F2F2F2">
+          <span class="activity__label">Sleep</span>
+          <span class="activity__num"><b>6</b> / 8 h</span>
+          <span class="activity__bar" aria-hidden="true"><i></i></span>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <p class="fineprint">© 2026 Horvane · Fictional brand created for this demo.</p>
+
+</main>
+<script type="module" src="smartwatch-3d.js"></script>
+</body>
+</html>

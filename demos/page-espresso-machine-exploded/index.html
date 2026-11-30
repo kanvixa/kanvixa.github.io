@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en" data-finish="graphite">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caldrin Duo · Dual-boiler home espresso machine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;display=swap">
+<link rel="stylesheet" href="page-espresso-machine-exploded.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Drawing library: every machine part is drawn once here and reused with <use>. -->
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <linearGradient id="g-sheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".18"/>
+      <stop offset=".35" stop-color="#fff" stop-opacity=".03"/>
+      <stop offset=".7" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".24"/>
+    </linearGradient>
+    <linearGradient id="g-chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F4F5F7"/><stop offset=".45" stop-color="#A3ABB8"/>
+      <stop offset=".6" stop-color="#E3E6EA"/><stop offset="1" stop-color="#6A7280"/>
+    </linearGradient>
+    <linearGradient id="g-steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D4D8DE"/><stop offset=".5" stop-color="#8B93A0"/><stop offset="1" stop-color="#4E5562"/>
+    </linearGradient>
+    <linearGradient id="g-brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F0D9BC"/><stop offset=".45" stop-color="#C8A27A"/><stop offset="1" stop-color="#7E5C3D"/>
+    </linearGradient>
+    <linearGradient id="g-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9FD0F0" stop-opacity=".5"/><stop offset="1" stop-color="#4F86B8" stop-opacity=".35"/>
+    </linearGradient>
+    <radialGradient id="g-floor">
+      <stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g-final-halo">
+      <stop offset="0" stop-color="#FFF4EC" stop-opacity=".55"/><stop offset=".7" stop-color="#FFF4EC" stop-opacity=".14"/><stop offset="1" stop-color="#FFF4EC" stop-opacity="0"/>
+    </radialGradient>
+    <path id="star" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/>
+
+    <g id="p-base">
+      <rect x="262" y="188" width="294" height="410" rx="16" fill="none" stroke="#5B6472" stroke-opacity=".6" stroke-dasharray="6 8"/>
+      <rect x="378" y="528" width="96" height="56" rx="12" fill="#1F232B" stroke="#5B6472"/>
+      <circle cx="426" cy="556" r="15" fill="none" stroke="#C8A27A" stroke-width="3"/>
+      <circle cx="426" cy="556" r="4" fill="#C8A27A"/>
+      <rect x="236" y="598" width="440" height="38" rx="12" fill="#1A1D24" stroke="#EDEEF0" stroke-opacity=".14"/>
+      <rect x="566" y="590" width="100" height="10" rx="3" fill="url(#g-chrome)"/>
+      <rect x="258" y="636" width="34" height="8" rx="3" fill="#0B0C0F"/>
+      <rect x="620" y="636" width="34" height="8" rx="3" fill="#0B0C0F"/>
+      <path d="M590 546h46v20a23 23 0 0 1-46 0z" fill="#EDEEF0"/>
+      <path d="M636 552a9 9 0 0 1 0 18" fill="none" stroke="#EDEEF0" stroke-width="5"/>
+      <ellipse cx="613" cy="547" rx="22" ry="4" fill="#C8A27A"/>
+    </g>
+
+    <g id="p-boilers">
+      <path d="M548 446H560V354" fill="none" stroke="#C8A27A" stroke-width="5"/>
+      <rect x="362" y="400" width="186" height="90" rx="45" fill="url(#g-steel)"/>
+      <rect x="362" y="400" width="22" height="90" rx="11" fill="url(#g-brass)"/>
+      <rect x="526" y="400" width="22" height="90" rx="11" fill="url(#g-brass)"/>
+      <path d="M396 466q12-16 24 0t24 0t24 0t24 0t24 0" fill="none" stroke="#FF5A36" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+      <path d="M392 412h126" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+      <rect x="410" y="300" width="150" height="54" rx="27" fill="url(#g-brass)"/>
+      <path d="M436 312h96" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+      <rect x="556" y="318" width="10" height="18" rx="2" fill="#8B93A0"/>
+    </g>
+
+    <g id="p-pid">
+      <rect x="498" y="196" width="52" height="108" rx="6" fill="#20343A" stroke="#3E6470"/>
+      <path d="M506 212h18v14h16M506 262h12v18h22M506 290h30" fill="none" stroke="#C8A27A" stroke-width="2" stroke-opacity=".85"/>
+      <rect x="512" y="230" width="24" height="24" rx="3" fill="#0F1115"/>
+      <path d="M510 236h-4M510 242h-4M510 248h-4M538 236h4M538 242h4M538 248h4" stroke="#A3ABB8" stroke-width="2"/>
+      <circle cx="540" cy="292" r="4" fill="#FF5A36"/>
+      <rect x="542" y="202" width="8" height="18" rx="2" fill="#C8A27A"/>
+    </g>
+
+    <g id="p-tank">
+      <rect x="270" y="158" width="68" height="280" rx="10" fill="#EDEEF0" fill-opacity=".06" stroke="#EDEEF0" stroke-opacity=".5" stroke-width="1.5"/>
+      <path d="M274 232q15-7 30 0t30 0V428a6 6 0 0 1-6 6h-48a6 6 0 0 1-6-6z" fill="url(#g-water)"/>
+      <path d="M284 250V410" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/>
+      <path d="M326 280h8M326 320h8M326 360h8M326 400h8" stroke="#EDEEF0" stroke-opacity=".5" stroke-width="1.5"/>
+      <rect x="266" y="140" width="76" height="22" rx="7" fill="#2A2F38" stroke="#EDEEF0" stroke-opacity=".25"/>
+      <rect x="290" y="132" width="28" height="10" rx="4" fill="url(#g-brass)"/>
+    </g>
+
+    <g id="p-casing">
+      <rect x="258" y="156" width="304" height="8" rx="4" fill="url(#g-chrome)"/>
+      <rect x="268" y="162" width="6" height="12" fill="#8B93A0"/>
+      <rect x="546" y="162" width="6" height="12" fill="#8B93A0"/>
+      <rect x="250" y="170" width="320" height="430" rx="22" stroke-width="1.5" style="fill:var(--casing);fill-opacity:var(--casing-op);stroke:var(--casing-edge)"/>
+      <rect x="250" y="170" width="320" height="430" rx="22" fill="url(#g-sheen)" style="opacity:var(--casing-op)"/>
+      <rect x="274" y="196" width="272" height="378" rx="12" fill="none" style="stroke:var(--casing-edge);opacity:var(--casing-op)"/>
+      <path d="M300 492h96M300 508h96M300 524h96" stroke="#000" stroke-opacity=".22" stroke-width="5" stroke-linecap="round" style="opacity:var(--casing-op)"/>
+      <text x="300" y="566" font-family="Bricolage Grotesque, system-ui, sans-serif" font-weight="700" font-size="22" letter-spacing="7" style="fill:var(--casing-ink);opacity:var(--casing-op)">CALDRIN</text>
+      <rect x="562" y="188" width="12" height="394" rx="6" fill="url(#g-chrome)"/>
+      <path d="M574 196a18 18 0 0 1 0 36z" fill="url(#g-chrome)"/>
+    </g>
+
+    <g id="p-group">
+      <rect x="598" y="298" width="30" height="24" rx="5" fill="url(#g-chrome)"/>
+      <path d="M562 318h74a14 14 0 0 1 14 14v28a14 14 0 0 1-14 14h-74z" fill="url(#g-chrome)"/>
+      <rect x="578" y="374" width="66" height="6" rx="2" fill="#3A404B"/>
+      <path d="M580 380h62v10a20 20 0 0 1-20 20h-22a20 20 0 0 1-20-20z" fill="url(#g-steel)"/>
+      <rect x="604" y="410" width="14" height="10" rx="2" fill="#8B93A0"/>
+      <path d="M650 391L792 405" stroke="#2A2F38" stroke-width="18" stroke-linecap="round"/>
+      <path d="M662 386L788 398" stroke="#fff" stroke-opacity=".16" stroke-width="3" stroke-linecap="round"/>
+      <rect x="642" y="383" width="14" height="18" rx="3" fill="url(#g-brass)"/>
+      <circle cx="800" cy="406" r="10" fill="url(#g-brass)"/>
+    </g>
+
+    <g id="p-wand">
+      <rect x="575" y="212" width="6" height="16" fill="#8B93A0"/>
+      <circle cx="578" cy="210" r="10" fill="url(#g-brass)"/>
+      <rect x="566" y="226" width="22" height="28" rx="6" fill="url(#g-chrome)"/>
+      <path d="M588 240H640Q684 240 692 284L716 500" fill="none" stroke="#C9CED6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M590 237H640Q680 237 689 280" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+      <path d="M694 300L702 372" stroke="#2A2F38" stroke-width="14" stroke-linecap="round"/>
+      <path d="M711 498l9 2-3 14-9-2z" fill="#8B93A0"/>
+    </g>
+
+    <g id="machine">
+      <use href="#p-base"/><use href="#p-boilers"/><use href="#p-pid"/><use href="#p-tank"/>
+      <use href="#p-casing"/><use href="#p-group"/><use href="#p-wand"/>
+    </g>
+  </defs>
+</svg>
+
+<header class="nav" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="#top" aria-label="Caldrin Home Coffee, back to top">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#FF5A36"/><path d="M21.2 11.2a7 7 0 1 0 0 9.6" fill="none" stroke="#0F1115" stroke-width="3.2" stroke-linecap="round"/></svg>
+      <span class="brand__word">Caldrin</span>
+    </a>
+    <nav class="nav__links" id="nav-links" aria-label="Primary">
+      <a href="#exploded">Inside</a>
+      <a href="#specs">Specs</a>
+      <a href="#shot">Shot timer</a>
+      <a href="#compare">Compare</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="cart" type="button" data-cart aria-label="Cart, 0 items">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="cart__count" data-cart-count hidden>0</span>
+      </button>
+      <a class="btn btn--accent btn--sm nav__buy" href="#buy">Buy now</a>
+      <button class="nav__toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top" data-hero aria-labelledby="hero-title">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="tag">New</span>Dual boiler · PID · 58 mm</p>
+        <h1 id="hero-title">Café-grade espresso. <span class="grad">Kitchen-sized.</span></h1>
+        <p class="hero__lead">Caldrin Duo pulls a shot and steams milk at the same time, holds brew water within half a degree and is ready four minutes after you switch it on.</p>
+        <div class="offer">
+          <div class="offer__price">
+            <span class="offer__now">$888</span>
+            <span class="offer__was"><span class="sr-only">Regular price</span><s>$1,049</s></span>
+            <span class="offer__save">Launch price · save $161</span>
+          </div>
+          <p class="offer__fin">or 12 × $74 a month at 0% APR</p>
+        </div>
+        <div class="bonus">
+          <span class="bonus__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3h8l-2 6h-4z"/><rect x="7" y="9" width="10" height="10" rx="2"/><path d="M9 21h6M12 12v3"/></svg></span>
+          <p class="bonus__txt"><strong>Free Caldrin Mill Mini grinder</strong><span>A $179 value, in the box with every launch order.</span></p>
+        </div>
+        <div class="hero__buy">
+          <fieldset class="swatches">
+            <legend>Finish: <span data-finish-name>Graphite</span></legend>
+            <div class="swatches__row">
+              <label class="swatch"><input type="radio" name="finish-hero" value="graphite" data-finish-input checked><span class="swatch__dot" style="--sw:#2B3039" aria-hidden="true"></span><span class="sr-only">Graphite</span></label>
+              <label class="swatch"><input type="radio" name="finish-hero" value="chalk" data-finish-input><span class="swatch__dot" style="--sw:#DCD9D2" aria-hidden="true"></span><span class="sr-only">Chalk</span></label>
+              <label class="swatch"><input type="radio" name="finish-hero" value="ember" data-finish-input><span class="swatch__dot" style="--sw:#E8542F" aria-hidden="true"></span><span class="sr-only">Ember</span></label>
+            </div>
+          </fieldset>
+          <div class="hero__ctas">
+            <button class="btn btn--accent btn--lg" type="button" data-add>Add to cart · $888</button>
+            <a class="btn btn--ghost btn--lg" href="#exploded">See inside</a>
+          </div>
+        </div>
+        <ul class="trust-line">
+          <li>Ships in 2 days</li>
+          <li>60-day home trial</li>
+          <li>2-year warranty</li>
+        </ul>
+      </div>
+      <div class="hero__visual">
+        <svg class="hero__svg" viewBox="200 100 640 580" role="img" aria-label="Caldrin Duo espresso machine, side view">
+          <ellipse cx="456" cy="648" rx="300" ry="24" fill="url(#g-floor)"/>
+          <use href="#machine"/>
+          <path class="hero__stream" d="M611 422V544"/>
+        </svg>
+        <p class="chip chip--a"><strong>93.5 °C</strong><span>Brew temp, held to ±0.5°</span></p>
+        <p class="chip chip--b"><strong>9 bar</strong><span>Graphed live on the display</span></p>
+        <p class="chip chip--c"><strong>4 min</strong><span>Cold to first shot</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="benefits" id="benefits" aria-labelledby="benefits-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">Why Duo</p>
+        <h2 id="benefits-title">Everything a café bar does, minus the café.</h2>
+        <p class="sec-lead">Six things you notice in the first week, and keep noticing.</p>
+      </header>
+      <ul class="bgrid">
+        <li class="bcard bcard--lead">
+          <span class="bcard__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="8" height="11" rx="3"/><rect x="13" y="4" width="8" height="16" rx="3"/></svg></span>
+          <h3>Brew and steam at once</h3>
+          <p>Two boilers, two jobs. A flat white takes under a minute because the milk never waits for the steam to recover.</p>
+          <p class="bcard__stat">55 s <small>per flat white</small></p>
+        </li>
+        <li class="bcard">
+          <span class="bcard__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a2 2 0 0 0-2 2v9.5a4 4 0 1 0 4 0V5a2 2 0 0 0-2-2z"/><path d="M12 9v7"/></svg></span>
+          <h3>Half-degree precision</h3>
+          <p>The PID holds brew water within ±0.5 °C, so the tenth light-roast shot of the morning tastes like the first.</p>
+          <p class="bcard__stat">±0.5 °C <small>brew stability</small></p>
+        </li>
+        <li class="bcard">
+          <span class="bcard__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span>
+          <h3>Ready in four minutes</h3>
+          <p>A 1,600 W element and an insulated brew boiler go from cold to first shot before the toast pops.</p>
+          <p class="bcard__stat">4 min <small>cold to first shot</small></p>
+        </li>
+        <li class="bcard">
+          <span class="bcard__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="12" r="7"/><circle cx="10" cy="12" r="3"/><path d="M17 12h5"/></svg></span>
+          <h3>The café-standard 58 mm</h3>
+          <p>Every tamper, basket and puck screen you already own fits. No proprietary pods or accessories, ever.</p>
+          <p class="bcard__stat">58 mm <small>commercial portafilter</small></p>
+        </li>
+        <li class="bcard">
+          <span class="bcard__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M17 9.5a4 4 0 0 1 0 5"/></svg></span>
+          <h3>Quieter than your kettle</h3>
+          <p>A damped pump on rubber mounts keeps a full extraction under 52 dB, so early shots stay between you and the beans.</p>
+          <p class="bcard__stat">52 dB <small>during extraction</small></p>
+        </li>
+        <li class="bcard">
+          <span class="bcard__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span>
+          <h3>Built to be opened</h3>
+          <p>Two bolts lift the casing. Every gasket and valve is a standard part we promise to stock for ten years.</p>
+          <p class="bcard__stat">10 yrs <small>of spare parts</small></p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Exploded view -->
+  <section class="xp xp--scroll" id="exploded" data-xp aria-labelledby="xp-title">
+    <div class="xp__sticky">
+      <div class="wrap xp__grid">
+        <div class="xp__copy">
+          <p class="eyebrow xp__eyebrow">Exploded view</p>
+          <h2 id="xp-title" class="xp__title">Six parts. No mystery.</h2>
+          <p class="xp__lead" data-xp-lead>Scroll to take Caldrin Duo apart. Select a numbered hotspot or a part in the list to read what it does.</p>
+          <div class="xp__progress" aria-hidden="true"><span data-xp-bar></span></div>
+          <div class="xp__slider">
+            <label for="xp-step">Take it apart</label>
+            <input id="xp-step" type="range" min="0" max="6" step="1" value="0" data-xp-step aria-valuetext="Fully assembled">
+            <output for="xp-step" data-xp-out>Fully assembled</output>
+          </div>
+          <ol class="xp__list">
+            <li><button class="xp__item" type="button" data-part-btn="0" aria-expanded="false" aria-controls="xp-detail"><span class="xp__num">1</span><svg class="xp__mini" viewBox="240 146 340 460" aria-hidden="true"><use href="#p-casing"/></svg><span class="xp__txt"><strong>Brushed steel casing</strong><small>1.2 mm 304 stainless · 3 finishes</small></span></button></li>
+            <li><button class="xp__item" type="button" data-part-btn="1" aria-expanded="false" aria-controls="xp-detail"><span class="xp__num">2</span><svg class="xp__mini" viewBox="180 128 230 316" aria-hidden="true"><use href="#p-tank"/></svg><span class="xp__txt"><strong>2.5 L water tank</strong><small>BPA-free copolyester · top fill</small></span></button></li>
+            <li><button class="xp__item" type="button" data-part-btn="2" aria-expanded="false" aria-controls="xp-detail"><span class="xp__num">3</span><svg class="xp__mini" viewBox="470 190 110 120" aria-hidden="true"><use href="#p-pid"/></svg><span class="xp__txt"><strong>PID controller</strong><small>±0.5 °C · 88–96 °C range</small></span></button></li>
+            <li><button class="xp__item" type="button" data-part-btn="3" aria-expanded="false" aria-controls="xp-detail"><span class="xp__num">4</span><svg class="xp__mini" viewBox="500 196 310 320" aria-hidden="true"><use href="#p-wand"/></svg><span class="xp__txt"><strong>Cool-touch steam wand</strong><small>2-hole tip · 360° swivel</small></span></button></li>
+            <li><button class="xp__item" type="button" data-part-btn="4" aria-expanded="false" aria-controls="xp-detail"><span class="xp__num">5</span><svg class="xp__mini" viewBox="556 240 260 240" aria-hidden="true"><use href="#p-group"/></svg><span class="xp__txt"><strong>58 mm group head</strong><small>Commercial standard · thermosiphon</small></span></button></li>
+            <li><button class="xp__item" type="button" data-part-btn="5" aria-expanded="false" aria-controls="xp-detail"><span class="xp__num">6</span><svg class="xp__mini" viewBox="356 294 214 202" aria-hidden="true"><use href="#p-boilers"/></svg><span class="xp__txt"><strong>Twin boilers</strong><small>0.45 L brew · 1.2 L steam</small></span></button></li>
+          </ol>
+        </div>
+        <div class="xp__stage">
+          <div class="xp__canvas">
+            <svg class="xp__svg" viewBox="60 -40 900 700" role="img" aria-labelledby="xp-svg-title">
+              <title id="xp-svg-title">Caldrin Duo exploded side view: casing, water tank, PID board, steam wand, group head and boilers</title>
+              <ellipse cx="456" cy="648" rx="320" ry="22" fill="url(#g-floor)"/>
+              <g class="xp__guides" data-guides></g>
+              <use href="#p-base"/>
+              <g class="xp__part" data-part="boilers"><use href="#p-boilers"/></g>
+              <g class="xp__part" data-part="pid"><use href="#p-pid"/></g>
+              <g class="xp__part" data-part="tank"><use href="#p-tank"/></g>
+              <g class="xp__part" data-part="casing"><use href="#p-casing"/></g>
+              <g class="xp__part" data-part="group"><use href="#p-group"/></g>
+              <g class="xp__part" data-part="wand"><use href="#p-wand"/></g>
+            </svg>
+            <div class="xp__hotspots">
+              <button class="hs" type="button" data-hs="0" aria-expanded="false" aria-controls="xp-detail" hidden><span class="hs__dot">1</span><span class="hs__chip">Brushed steel casing</span></button>
+              <button class="hs" type="button" data-hs="1" aria-expanded="false" aria-controls="xp-detail" hidden><span class="hs__dot">2</span><span class="hs__chip">2.5 L water tank</span></button>
+              <button class="hs" type="button" data-hs="2" aria-expanded="false" aria-controls="xp-detail" hidden><span class="hs__dot">3</span><span class="hs__chip">PID controller</span></button>
+              <button class="hs" type="button" data-hs="3" aria-expanded="false" aria-controls="xp-detail" hidden><span class="hs__dot">4</span><span class="hs__chip">Cool-touch steam wand</span></button>
+              <button class="hs" type="button" data-hs="4" aria-expanded="false" aria-controls="xp-detail" hidden><span class="hs__dot">5</span><span class="hs__chip">58 mm group head</span></button>
+              <button class="hs" type="button" data-hs="5" aria-expanded="false" aria-controls="xp-detail" hidden><span class="hs__dot">6</span><span class="hs__chip">Twin boilers</span></button>
+            </div>
+          </div>
+          <div class="xp__detail" id="xp-detail" data-xp-detail role="region" aria-label="Part details" hidden>
+            <button class="xp__close" type="button" data-xp-close aria-label="Close details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            <p class="xp__dnum" data-xp-dnum></p>
+            <h3 class="xp__dname" data-xp-dname></h3>
+            <p class="xp__dspec" data-xp-dspec></p>
+            <p class="xp__dtext" data-xp-dtext></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Spec sheet -->
+  <section class="specs paper" id="specs" aria-labelledby="specs-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">Spec sheet</p>
+        <h2 id="specs-title">Every number, nothing rounded up.</h2>
+      </header>
+      <div class="specs__grid">
+        <figure class="specs__fig">
+          <svg viewBox="150 90 720 640" role="img" aria-label="Side elevation with overall dimensions">
+            <use href="#machine"/>
+            <g class="dim">
+              <path d="M236 690H676M236 680v20M676 680v20M196 132V644M186 132h20M186 644h20"/>
+              <text x="456" y="718" text-anchor="middle">40 cm deep</text>
+              <text x="174" y="388" text-anchor="middle" transform="rotate(-90 174 388)">38 cm tall</text>
+            </g>
+          </svg>
+          <figcaption>Side elevation. Depth is measured without the portafilter.</figcaption>
+        </figure>
+        <div class="specs__cards">
+          <section class="scard" aria-labelledby="sp-brew">
+            <h3 id="sp-brew">Brewing</h3>
+            <dl>
+              <div><dt>Brew boiler</dt><dd>0.45 L stainless steel</dd></div>
+              <div><dt>Group head</dt><dd>58 mm, thermosiphon</dd></div>
+              <div><dt>Pump pressure</dt><dd>9 bar, adjustable 6–12 bar</dd></div>
+              <div><dt>Brew temperature</dt><dd>88–96 °C in 0.5 °C steps</dd></div>
+              <div><dt>Pre-infusion</dt><dd>0–15 s, adjustable</dd></div>
+            </dl>
+          </section>
+          <section class="scard" aria-labelledby="sp-steam">
+            <h3 id="sp-steam">Steam</h3>
+            <dl>
+              <div><dt>Steam boiler</dt><dd>1.2 L stainless steel</dd></div>
+              <div><dt>Steam pressure</dt><dd>1.5 bar</dd></div>
+              <div><dt>Steam wand</dt><dd>Cool-touch, 2-hole tip, 360°</dd></div>
+              <div><dt>Ready to steam</dt><dd>5 min from cold</dd></div>
+            </dl>
+          </section>
+          <section class="scard" aria-labelledby="sp-machine">
+            <h3 id="sp-machine">Machine</h3>
+            <dl>
+              <div><dt>Power</dt><dd>1,600 W · 120 V / 60 Hz</dd></div>
+              <div><dt>Water tank</dt><dd>2.5 L, top fill</dd></div>
+              <div><dt>Size (W × D × H)</dt><dd>28 × 40 × 38 cm</dd></div>
+              <div><dt>Weight</dt><dd>21 kg</dd></div>
+              <div><dt>Finishes</dt><dd>Graphite, Chalk, Ember</dd></div>
+            </dl>
+          </section>
+          <section class="scard scard--box" aria-labelledby="sp-box">
+            <h3 id="sp-box">In the box</h3>
+            <ul>
+              <li>Portafilter with single and double baskets</li>
+              <li>58 mm stainless tamper</li>
+              <li>350 ml milk jug</li>
+              <li>Descaling kit for the first two cycles</li>
+              <li class="is-bonus">Caldrin Mill Mini grinder, launch bonus</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shot timer -->
+  <section class="shot" id="shot" data-shot aria-labelledby="shot-title">
+    <div class="wrap shot__grid">
+      <div class="shot__copy">
+        <p class="eyebrow">Shot timer</p>
+        <h2 id="shot-title">Watch nine bars happen.</h2>
+        <p class="sec-lead">The front display graphs pressure live while you pull. Pick a profile and try it here, played at 4× speed.</p>
+        <fieldset class="seg">
+          <legend class="sr-only">Pressure profile</legend>
+          <label><input type="radio" name="profile" value="classic" checked><span>Classic 9 bar</span></label>
+          <label><input type="radio" name="profile" value="bloom"><span>Long pre-infusion</span></label>
+          <label><input type="radio" name="profile" value="turbo"><span>Turbo shot</span></label>
+        </fieldset>
+        <p class="shot__note" data-shot-note>7 s of pre-infusion at 3 bar, then a steady 9 bar extraction. The everyday espresso: 18 g in, 36 g out.</p>
+        <button class="btn btn--accent btn--lg" type="button" data-shot-pull>Pull a shot</button>
+      </div>
+      <div class="shot__panel">
+        <div class="shot__bar">
+          <span class="shot__label">Caldrin Duo · shot graph</span>
+          <span class="shot__status" role="status" data-shot-status>Ready. Lock in the portafilter and pull.</span>
+        </div>
+        <svg class="shot__chart" viewBox="0 0 640 330" role="img" aria-labelledby="shot-chart-title">
+          <title id="shot-chart-title">Brew pressure over time for the selected profile</title>
+          <rect class="shot__pre" data-shot-pre x="48" y="20" width="0" height="276"/>
+          <text class="shot__pre-label" x="56" y="40">Pre-infusion</text>
+          <g data-shot-grid></g>
+          <rect class="shot__band" data-shot-band/>
+          <path class="shot__preview" data-shot-preview/>
+          <path class="shot__line" data-shot-line/>
+          <circle class="shot__dot" data-shot-dot r="6" cx="48" cy="296"/>
+        </svg>
+        <dl class="shot__read">
+          <div><dt>Time</dt><dd data-read="time">0.0 s</dd></div>
+          <div><dt>Pressure</dt><dd data-read="pressure">0.0 bar</dd></div>
+          <div><dt>Yield</dt><dd data-read="yield">0.0 g</dd></div>
+          <div><dt>Brew temp</dt><dd data-read="temp">93.5 °C</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison -->
+  <section class="compare paper" id="compare" aria-labelledby="compare-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">Compare models</p>
+        <h2 id="compare-title">Three machines. One of them is yours.</h2>
+        <p class="sec-lead">Solo for straight espresso, Duo for milk drinks without the wait, Duo Pro for people who want to steer every shot.</p>
+      </header>
+      <div class="compare__tools">
+        <button class="switch" type="button" role="switch" aria-checked="true" data-switch="is-hl" aria-controls="ctable"><span class="switch__track" aria-hidden="true"></span>Highlight differences</button>
+        <button class="switch" type="button" role="switch" aria-checked="false" data-switch="hide-same" aria-controls="ctable"><span class="switch__track" aria-hidden="true"></span>Hide identical rows</button>
+      </div>
+      <table class="ctable is-hl" id="ctable">
+        <caption class="sr-only">Caldrin Solo, Caldrin Duo and Caldrin Duo Pro compared</caption>
+        <colgroup><col class="ct__feat"><col><col><col></colgroup>
+        <thead>
+          <tr>
+            <th scope="col"><span class="sr-only">Feature</span></th>
+            <!-- Model names are trademarks and never translated: they render from data-model through CSS. -->
+            <th scope="col"><span class="ct__name" data-model="Caldrin Solo"></span><span class="ct__price">$649</span></th>
+            <th scope="col"><span class="ct__badge">Best value</span><span class="ct__name" data-model="Caldrin Duo"></span><span class="ct__price">$888</span></th>
+            <th scope="col"><span class="ct__name" data-model="Caldrin Duo Pro"></span><span class="ct__price">$1,290</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Boilers</th><td>Single, 0.6 L</td><td>Dual, 0.45 L + 1.2 L</td><td>Dual, 0.6 L + 1.5 L</td></tr>
+          <tr><th scope="row">Brew and steam at once</th><td><span class="yn yn--no">No</span></td><td><span class="yn">Yes</span></td><td><span class="yn">Yes</span></td></tr>
+          <tr><th scope="row">Temperature control</th><td>PID, ±1 °C</td><td>PID, ±0.5 °C</td><td>PID, ±0.3 °C</td></tr>
+          <tr data-same><th scope="row">Group head</th><td>58 mm</td><td>58 mm</td><td>58 mm</td></tr>
+          <tr><th scope="row">Pre-infusion</th><td>Fixed, 4 s</td><td>Adjustable, 0–15 s</td><td>Manual flow paddle</td></tr>
+          <tr><th scope="row">Pump</th><td>Vibration</td><td>Damped vibration</td><td>Rotary</td></tr>
+          <tr><th scope="row">Warm-up</th><td>9 min</td><td>4 min</td><td>6 min</td></tr>
+          <tr><th scope="row">Water</th><td>2 L tank</td><td>2.5 L tank</td><td>2.5 L tank or plumbed in</td></tr>
+          <tr data-same><th scope="row">Shot timer with graph</th><td><span class="yn">Yes</span></td><td><span class="yn">Yes</span></td><td><span class="yn">Yes</span></td></tr>
+          <tr><th scope="row">Warranty</th><td>2 years</td><td>2 years</td><td>3 years</td></tr>
+          <tr data-same><th scope="row">Home trial</th><td>60 days</td><td>60 days</td><td>60 days</td></tr>
+        </tbody>
+      </table>
+      <p class="compare__note">Rows marked with a dot differ between models.</p>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">Reviews</p>
+        <h2 id="reviews-title">1,284 kitchens, one verdict.</h2>
+      </header>
+      <div class="reviews__grid">
+        <aside class="rsum" aria-label="Rating summary">
+          <p class="rsum__score">4.9<span>/5</span></p>
+          <svg class="rsum__stars" viewBox="0 0 136 24" role="img" aria-label="Average rating 4.9 out of 5">
+            <defs><linearGradient id="g-star-part"><stop offset=".9" stop-color="#FF5A36"/><stop offset=".9" stop-color="#3A404B"/></linearGradient></defs>
+            <use href="#star" x="0" fill="#FF5A36"/><use href="#star" x="28" fill="#FF5A36"/><use href="#star" x="56" fill="#FF5A36"/><use href="#star" x="84" fill="#FF5A36"/><use href="#star" x="112" fill="url(#g-star-part)"/>
+          </svg>
+          <p class="rsum__count">From 1,284 verified buyers</p>
+          <p class="rsum__label" id="hist-label">Filter by rating</p>
+          <ul class="hist" data-hist aria-labelledby="hist-label">
+            <li><button class="hist__row" type="button" data-rating="5" aria-pressed="false"><span class="hist__k">5 stars</span><span class="hist__bar"><i style="--w:91%"></i></span><span class="hist__v">91%</span></button></li>
+            <li><button class="hist__row" type="button" data-rating="4" aria-pressed="false"><span class="hist__k">4 stars</span><span class="hist__bar"><i style="--w:7%"></i></span><span class="hist__v">7%</span></button></li>
+            <li><button class="hist__row" type="button" data-rating="3" aria-pressed="false"><span class="hist__k">3 stars</span><span class="hist__bar"><i style="--w:1%"></i></span><span class="hist__v">1%</span></button></li>
+            <li><button class="hist__row" type="button" data-rating="2" aria-pressed="false"><span class="hist__k">2 stars</span><span class="hist__bar"><i style="--w:0.7%"></i></span><span class="hist__v">1%</span></button></li>
+            <li><button class="hist__row" type="button" data-rating="1" aria-pressed="false"><span class="hist__k">1 star</span><span class="hist__bar"><i style="--w:0.3%"></i></span><span class="hist__v">&lt;1%</span></button></li>
+          </ul>
+          <button class="linkbtn" type="button" data-reviews-reset hidden>Show all reviews</button>
+          <p class="sr-only" role="status" data-reviews-status></p>
+        </aside>
+        <div class="reviews__list">
+          <ul class="rcards" data-rcards>
+            <li class="rcard" data-rating="5">
+              <p class="rcard__stars" role="img" aria-label="Rated 5 out of 5"><span aria-hidden="true">★★★★★</span></p>
+              <h3>Finally stopped buying lattes</h3>
+              <p>I timed it: 52 seconds from grinding to a finished flat white. The wand had enough power for real microfoam on my first try.</p>
+              <div class="rcard__by"><span class="avatar" style="--h:14" aria-hidden="true">MK</span><span><strong>Marisol K.</strong><small>Verified buyer · Graphite · 4 months in</small></span></div>
+            </li>
+            <li class="rcard" data-rating="5">
+              <p class="rcard__stars" role="img" aria-label="Rated 5 out of 5"><span aria-hidden="true">★★★★★</span></p>
+              <h3>The PID actually matters</h3>
+              <p>Light roasts used to be a lottery on my old single boiler. Now the third shot of the morning tastes exactly like the first one.</p>
+              <div class="rcard__by"><span class="avatar" style="--h:200" aria-hidden="true">TA</span><span><strong>Theo A.</strong><small>Verified buyer · Chalk · 7 months in</small></span></div>
+            </li>
+            <li class="rcard" data-rating="4">
+              <p class="rcard__stars" role="img" aria-label="Rated 4 out of 5"><span aria-hidden="true">★★★★<i>★</i></span></p>
+              <h3>Great machine, measure your counter</h3>
+              <p>The tank lifts out of the top, so I needed 10 cm of clearance under my cabinets. Shots are superb once it is in place.</p>
+              <div class="rcard__by"><span class="avatar" style="--h:280" aria-hidden="true">PN</span><span><strong>Priya N.</strong><small>Verified buyer · Graphite · 2 months in</small></span></div>
+            </li>
+            <li class="rcard" data-rating="5">
+              <p class="rcard__stars" role="img" aria-label="Rated 5 out of 5"><span aria-hidden="true">★★★★★</span></p>
+              <h3>Quiet enough for 6 a.m.</h3>
+              <p>My partner sleeps ten meters away and has not noticed it once. The pressure graph on the display is properly addictive.</p>
+              <div class="rcard__by"><span class="avatar" style="--h:32" aria-hidden="true">JW</span><span><strong>Jonas W.</strong><small>Verified buyer · Ember · 5 months in</small></span></div>
+            </li>
+            <li class="rcard" data-rating="3">
+              <p class="rcard__stars" role="img" aria-label="Rated 3 out of 5"><span aria-hidden="true">★★★<i>★★</i></span></p>
+              <h3>A real learning curve</h3>
+              <p>It took me two weeks and a lot of beans to dial in. Support set up a video call the same day, which is why it stays.</p>
+              <div class="rcard__by"><span class="avatar" style="--h:160" aria-hidden="true">AO</span><span><strong>Adaeze O.</strong><small>Verified buyer · Chalk · 1 month in</small></span></div>
+            </li>
+            <li class="rcard" data-rating="5">
+              <p class="rcard__stars" role="img" aria-label="Rated 5 out of 5"><span aria-hidden="true">★★★★★</span></p>
+              <h3>Standard parts, no lock-in</h3>
+              <p>My existing 58 mm tamper and puck screen fit perfectly. That alone made me choose it over the closed systems.</p>
+              <div class="rcard__by"><span class="avatar" style="--h:230" aria-hidden="true">LR</span><span><strong>Lukas R.</strong><small>Verified buyer · Graphite · 1 year in</small></span></div>
+            </li>
+          </ul>
+          <p class="rempty" data-reviews-empty hidden>No reviews with this rating on this page yet. Fewer than 1% of buyers chose it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guarantee -->
+  <section class="trust paper" id="trust" aria-labelledby="trust-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">Guarantee</p>
+        <h2 id="trust-title">Try it for 60 days. Keep it for years.</h2>
+      </header>
+      <div class="tgrid">
+        <article class="tcard">
+          <p class="tcard__big">60<span>days</span></p>
+          <h3>Home trial, no fine print</h3>
+          <p>Pull shots for two months. If it is not your machine, we send a prepaid label and refund every cent, shipping both ways included.</p>
+        </article>
+        <article class="tcard tcard--dark">
+          <p class="tcard__big">2<span>years</span></p>
+          <h3>Full warranty, boilers included</h3>
+          <p>Parts and labor on everything inside the casing. Register within 30 days to extend it to five years for $59.</p>
+        </article>
+      </div>
+      <ul class="assure">
+        <li>Free insured shipping</li>
+        <li>Prepaid return label</li>
+        <li>Human support, 7 days a week</li>
+        <li>Spare parts stocked for 10 years</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Financing -->
+  <section class="finance" id="financing" data-finance aria-labelledby="fin-title">
+    <div class="wrap fin__grid">
+      <div class="fin__copy">
+        <p class="eyebrow">Financing</p>
+        <h2 id="fin-title">12 × $74. Zero interest.</h2>
+        <p class="sec-lead">Split the launch price into equal monthly payments. No fees when you pay on time, and checking your rate does not affect your credit score.</p>
+        <p class="fin__small">Financing by Tranchio Pay, a fictional lender in this demo. Subject to credit approval.</p>
+      </div>
+      <div class="fin__card">
+        <fieldset class="seg">
+          <legend class="sr-only">Choose how to pay</legend>
+          <label><input type="radio" name="plan" value="0"><span>Pay in full</span></label>
+          <label><input type="radio" name="plan" value="6"><span>6 months</span></label>
+          <label><input type="radio" name="plan" value="12" checked><span>12 months</span></label>
+        </fieldset>
+        <dl class="fin__dl">
+          <div><dt>Due today</dt><dd data-fin="today">$0</dd></div>
+          <div><dt>Monthly</dt><dd data-fin="monthly">$74</dd></div>
+          <div><dt>APR</dt><dd>0%</dd></div>
+          <div><dt>Total</dt><dd data-fin="total">$888</dd></div>
+        </dl>
+        <div class="fin__sched" data-fin-sched aria-hidden="true"></div>
+        <p class="fin__note" data-fin-note>12 payments of $74, the first one 30 days after delivery.</p>
+        <button class="btn btn--accent btn--lg fin__cta" type="button" data-rate>Check my rate</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq__wrap">
+      <header class="sec-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">Questions we hear before the first shot.</h2>
+      </header>
+      <div class="faq__list">
+        <details><summary>How fast does it ship?</summary><div class="faq__a"><p>Orders placed before 2 p.m. Eastern ship the next business day and usually arrive in 2 to 4 days. Shipping and insurance are free.</p></div></details>
+        <details><summary>Do I need a separate grinder?</summary><div class="faq__a"><p>For great espresso, yes. Launch orders include the Caldrin Mill Mini, a stepless burr grinder tuned for espresso, at no extra cost.</p></div></details>
+        <details><summary>Will my 58 mm accessories fit?</summary><div class="faq__a"><p>They will. The group head, baskets and portafilter follow the commercial 58 mm standard, so tampers, puck screens and bottomless portafilters all work.</p></div></details>
+        <details><summary>How does the 60-day home trial work?</summary><div class="faq__a"><p>Use the machine for up to 60 days. If you decide it is not for you, request a prepaid label from your account and we refund the full price, shipping included.</p></div></details>
+        <details><summary>How often does it need descaling?</summary><div class="faq__a"><p>Every three months with hard water, every six with filtered water. The display reminds you, and the kit for the first two cycles is in the box.</p></div></details>
+        <details><summary>Can I use it outside North America?</summary><div class="faq__a"><p>This model runs on 120 V / 60 Hz. A 230 V version for Europe, Brazil and Australia is planned for later this year.</p></div></details>
+        <details><summary>What does financing cost?</summary><div class="faq__a"><p>Nothing extra at 0% APR over 6 or 12 months for approved buyers. There are no fees when you pay on time.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final call to action -->
+  <section class="final" id="buy" data-final aria-labelledby="final-title">
+    <div class="wrap final__grid">
+      <div class="final__copy">
+        <p class="eyebrow">Launch offer</p>
+        <h2 id="final-title">Your best shot is four minutes away.</h2>
+        <p class="final__lead">Caldrin Duo for $888 with a free Caldrin Mill Mini grinder. Ships in 2 days, with 60 days to change your mind.</p>
+        <p class="final__price"><strong>$888</strong><span>or 12 × $74 at 0% APR</span></p>
+        <div class="final__ctas">
+          <button class="btn btn--dark btn--lg" type="button" data-add>Add to cart · $888</button>
+          <a class="btn btn--line btn--lg" href="#compare">Compare models</a>
+        </div>
+      </div>
+      <svg class="final__svg" viewBox="200 100 640 580" role="img" aria-label="Caldrin Duo in the selected finish">
+        <circle cx="470" cy="388" r="262" fill="url(#g-final-halo)"/>
+        <ellipse cx="456" cy="648" rx="300" ry="24" fill="url(#g-floor)"/>
+        <use href="#machine"/>
+      </svg>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <a class="brand" href="#top" aria-label="Caldrin Home Coffee, back to top">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#FF5A36"/><path d="M21.2 11.2a7 7 0 1 0 0 9.6" fill="none" stroke="#0F1115" stroke-width="3.2" stroke-linecap="round"/></svg>
+        <span class="brand__word">Caldrin</span>
+      </a>
+      <p>Espresso equipment designed and serviced by a small team that drinks too much coffee.</p>
+    </div>
+    <nav class="footer__col" aria-labelledby="ft-shop">
+      <h2 id="ft-shop">Shop</h2>
+      <a href="#top">Caldrin Duo overview</a>
+      <a href="#compare">Compare models</a>
+      <a href="#financing">Financing</a>
+      <a href="#buy">Launch offer</a>
+    </nav>
+    <nav class="footer__col" aria-labelledby="ft-help">
+      <h2 id="ft-help">Support</h2>
+      <a href="#exploded">Exploded view</a>
+      <a href="#specs">Specifications</a>
+      <a href="#trust">Warranty and trial</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+  <div class="wrap footer__base">
+    <p>© 2026 Caldrin Home Coffee Co. A fictional brand created for this demo.</p>
+    <p>Prices in US dollars. Financing subject to approval.</p>
+  </div>
+</footer>
+
+<div class="buybar" data-buybar role="region" aria-label="Quick buy" inert>
+  <p class="buybar__price"><strong>$888</strong><span>or 12 × $74</span></p>
+  <fieldset class="swatches swatches--mini">
+    <legend class="sr-only">Finish</legend>
+    <div class="swatches__row">
+      <label class="swatch"><input type="radio" name="finish-bar" value="graphite" data-finish-input checked><span class="swatch__dot" style="--sw:#2B3039" aria-hidden="true"></span><span class="sr-only">Graphite</span></label>
+      <label class="swatch"><input type="radio" name="finish-bar" value="chalk" data-finish-input><span class="swatch__dot" style="--sw:#DCD9D2" aria-hidden="true"></span><span class="sr-only">Chalk</span></label>
+      <label class="swatch"><input type="radio" name="finish-bar" value="ember" data-finish-input><span class="swatch__dot" style="--sw:#E8542F" aria-hidden="true"></span><span class="sr-only">Ember</span></label>
+    </div>
+  </fieldset>
+  <button class="btn btn--accent" type="button" data-add>Add to cart</button>
+</div>
+
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+
+<script src="page-espresso-machine-exploded.js"></script>
+</body>
+</html>

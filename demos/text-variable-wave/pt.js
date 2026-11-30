@@ -6,6 +6,6 @@ window.KX_PT = {
   'Letters': 'Letras',
   'that': 'que',
   'breathe.': 'respiram.',
-  'One font file, every weight in between. Tempo sends a slow wave through your headline, so the page feels alive before anyone scrolls.': 'Um único arquivo de fonte e todos os pesos, do mais leve ao mais pesado. A fonte Tempo faz uma onda lenta atravessar o seu título, e a página ganha vida antes de qualquer rolagem.',
+  'One font file, every weight in between. Ritvane sends a slow wave through your headline, so the page feels alive before anyone scrolls.': 'Um único arquivo de fonte e todos os pesos, do mais leve ao mais pesado. A fonte Ritvane faz uma onda lenta atravessar o seu título, e a página ganha vida antes de qualquer rolagem.',
   'Get the starter kit': 'Baixe o kit inicial',
 };

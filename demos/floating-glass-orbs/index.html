@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Floating Glass Orbs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap">
+<link rel="stylesheet" href="floating-glass-orbs.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<main class="stage">
+  <header class="intro">
+    <div class="intro__text">
+      <h1>Floating glass orbs</h1>
+      <p>Translucent orbs drift behind frosted cards that catch their color through the blur, and slide away from your pointer.</p>
+    </div>
+    <div class="intro__controls">
+      <button class="motion-toggle" type="button" data-paused="false" data-motion-toggle>
+        <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3" width="3" height="10" rx="1" fill="currentColor"/><rect x="9.5" y="3" width="3" height="10" rx="1" fill="currentColor"/></svg>
+        <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6l7.6-4.8z" fill="currentColor"/></svg>
+        <span data-motion-label>Pause motion</span>
+      </button>
+      <p class="motion-note">Reduced motion is on, so the orbs stay still.</p>
+    </div>
+  </header>
+
+  <div class="fields">
+    <!-- Warm set -->
+    <section class="field field--warm" data-orb-field="warm" aria-labelledby="warm-tag">
+      <div class="orbs" data-orb-layer aria-hidden="true"></div>
+      <p class="field__tag" id="warm-tag"><span class="field__dots" aria-hidden="true"></span>Warm set</p>
+      <article class="glass glass--warm">
+        <div class="glass__rim" aria-hidden="true"></div>
+        <div class="glass__frost" aria-hidden="true"></div>
+        <div class="glass__content">
+          <div class="brand-row">
+            <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+              <defs><linearGradient id="halden-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE3CF"/><stop offset="1" stop-color="#FF7E9C"/></linearGradient></defs>
+              <rect width="32" height="32" rx="9" fill="url(#halden-grad)"/>
+              <path d="M8.5 20a7.5 7.5 0 0 1 15 0" fill="none" stroke="#0F0C29" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M6.5 24h19" stroke="#0F0C29" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-name">Halden</span>
+            <span class="chip chip--warm">New in 3.2</span>
+          </div>
+          <h2 class="warm-title">Focus rooms that glow like golden hour</h2>
+          <p class="lede">Halden dims the noise, batches your pings and keeps one task in view until it is done.</p>
+          <dl class="stats">
+            <div><dt>Avg. deep-work block</dt><dd>42 min</dd></div>
+            <div><dt>Fewer context switches</dt><dd>63%</dd></div>
+            <div><dt>Teams onboard</dt><dd>2,400</dd></div>
+          </dl>
+          <div class="actions">
+            <button class="btn btn--primary" type="button">Start free trial</button>
+            <button class="btn btn--ghost" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6l7.6-4.8z" fill="currentColor"/></svg>Watch the 2-min tour</button>
+          </div>
+          <p class="fine">No card required · Cancel anytime</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Cool set -->
+    <section class="field field--cool" data-orb-field="cool" aria-labelledby="cool-tag">
+      <div class="orbs" data-orb-layer aria-hidden="true"></div>
+      <p class="field__tag" id="cool-tag"><span class="field__dots" aria-hidden="true"></span>Cool set</p>
+      <article class="glass glass--cool">
+        <div class="glass__rim" aria-hidden="true"></div>
+        <div class="glass__frost" aria-hidden="true"></div>
+        <div class="glass__content">
+          <div class="brand-row">
+            <svg class="logo logo--lg" viewBox="0 0 32 32" aria-hidden="true">
+              <defs><linearGradient id="fjord-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6F4FF"/><stop offset="1" stop-color="#7F9CFF"/></linearGradient></defs>
+              <rect width="32" height="32" rx="9" fill="url(#fjord-grad)"/>
+              <path d="M7 13.5c3-3 6 3 9 0s6 3 9 0M7 20.5c3-3 6 3 9 0s6 3 9 0" fill="none" stroke="#0F0C29" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+            <div class="brand-titles">
+              <h2 class="brand-name">Fjordline</h2>
+              <span class="status"><span class="status__dot" aria-hidden="true"></span>All systems normal</span>
+            </div>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Sync metrics" data-tabs>
+            <button class="tab" type="button" role="tab" id="tab-uptime" aria-selected="true" aria-controls="panel-uptime">Uptime</button>
+            <button class="tab" type="button" role="tab" id="tab-latency" aria-selected="false" aria-controls="panel-latency" tabindex="-1">Latency</button>
+          </div>
+          <div class="metric" role="tabpanel" id="panel-uptime" aria-labelledby="tab-uptime" tabindex="0">
+            <div>
+              <p class="metric__value">99.98%</p>
+              <p class="metric__label">uptime over the last 90 days</p>
+            </div>
+            <svg class="spark" viewBox="0 0 120 40" preserveAspectRatio="none" role="img" aria-label="Uptime trend for the last 90 days, with one short dip">
+              <defs>
+                <linearGradient id="spark-up-line" x1="0" x2="1"><stop offset="0" stop-color="#C2E9FB"/><stop offset="1" stop-color="#8E9BFF"/></linearGradient>
+                <linearGradient id="spark-up-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A1C4FD" stop-opacity=".45"/><stop offset="1" stop-color="#A1C4FD" stop-opacity="0"/></linearGradient>
+              </defs>
+              <path d="M0 12L10 10L20 11L30 9L40 10L50 8L60 9L70 23L80 10L90 8L100 9L110 7L120 8L120 40L0 40Z" fill="url(#spark-up-fill)"/>
+              <path d="M0 12L10 10L20 11L30 9L40 10L50 8L60 9L70 23L80 10L90 8L100 9L110 7L120 8" fill="none" stroke="url(#spark-up-line)" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+            </svg>
+          </div>
+          <div class="metric" role="tabpanel" id="panel-latency" aria-labelledby="tab-latency" tabindex="0" hidden>
+            <div>
+              <p class="metric__value">18 ms</p>
+              <p class="metric__label">median sync time across all regions</p>
+            </div>
+            <svg class="spark" viewBox="0 0 120 40" preserveAspectRatio="none" role="img" aria-label="Latency trend for the last 90 days, steadily falling">
+              <defs>
+                <linearGradient id="spark-lat-line" x1="0" x2="1"><stop offset="0" stop-color="#E0C3FC"/><stop offset="1" stop-color="#A1C4FD"/></linearGradient>
+                <linearGradient id="spark-lat-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C3B5FF" stop-opacity=".4"/><stop offset="1" stop-color="#C3B5FF" stop-opacity="0"/></linearGradient>
+              </defs>
+              <path d="M0 27L10 23L20 25L30 19L40 21L50 16L60 18L70 14L80 16L90 12L100 14L110 11L120 12L120 40L0 40Z" fill="url(#spark-lat-fill)"/>
+              <path d="M0 27L10 23L20 25L30 19L40 21L50 16L60 18L70 14L80 16L90 12L100 14L110 11L120 12" fill="none" stroke="url(#spark-lat-line)" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+            </svg>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Monochrome set -->
+    <section class="field field--mono" data-orb-field="mono" aria-labelledby="mono-tag">
+      <div class="orbs" data-orb-layer aria-hidden="true"></div>
+      <p class="field__tag" id="mono-tag"><span class="field__dots" aria-hidden="true"></span>Monochrome set</p>
+      <article class="glass glass--mono">
+        <div class="glass__rim" aria-hidden="true"></div>
+        <div class="glass__frost" aria-hidden="true"></div>
+        <div class="glass__content">
+          <div class="qh-head">
+            <span class="qh-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z" fill="#F1EFFA"/></svg>
+            </span>
+            <div class="qh-titles">
+              <h2 id="mono-title">Quiet hours</h2>
+              <p class="qh-sub">Weeknights, 10 PM to 8 AM</p>
+            </div>
+            <button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="mono-title" data-quiet-switch><span class="switch__thumb" aria-hidden="true"></span></button>
+          </div>
+          <p class="qh-body" data-quiet-text aria-live="polite">3 alerts are waiting until 8 AM. Favorites can still ring through.</p>
+          <div class="qh-foot">
+            <span class="qh-chip" data-quiet-chip data-state="on"><span class="qh-chip__dot" aria-hidden="true"></span><span data-quiet-chip-label>Held until 8 AM</span></span>
+            <button class="text-btn" type="button">Edit schedule</button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </div>
+</main>
+<script src="floating-glass-orbs.js"></script>
+</body>
+</html>

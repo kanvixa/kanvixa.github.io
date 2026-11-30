@@ -1,0 +1,217 @@
+{
+  "slug": "light-caustics-shader",
+  "title": "Light Caustics Shader",
+  "kind": "background",
+  "category": "Shader Backgrounds",
+  "description": "A full-bleed WebGL background of sunlight rippling across a pool floor, with a chromatic split that fringes the brightest lines and a soft glint that follows the pointer. Three looks (pool blue, golden, dark overlay) are set through CSS custom properties and crossfade in 700 ms. The render loop runs only while something moves, pauses off screen and in hidden tabs, and lowers its own resolution on slow GPUs. Without WebGL, JavaScript or a live context, a static SVG-filter version in the same colors stays visible.",
+  "tags": [
+    "shader",
+    "webgl",
+    "glsl",
+    "caustics",
+    "water",
+    "chromatic-aberration",
+    "interactive",
+    "fallback",
+    "background"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "One fragment shader on a single full-screen triangle, plus real logic around it: variant crossfade, pointer-eased glint, adaptive render scale, context-loss handling, a static fallback and a public API with teardown."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/light-caustics-shader/",
+    "files": [
+      "index.html",
+      "light-caustics-shader.css",
+      "light-caustics-shader.js",
+      "pt.js"
+    ],
+    "note": "Section 1 of light-caustics-shader.css is the component (.lc, its variants and the fallback); section 2 styles the demo page. createCaustics() in light-caustics-shader.js is the engine; the 'Demo wiring' block at the end drives the demo's control dock. pt.js holds the demo's Brazilian Portuguese strings. The only external request is the Instrument Serif stylesheet from Google Fonts, used by the demo page only."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/create-caustics.ts",
+      "from": "light-caustics-shader.js",
+      "role": "createCaustics(root, options) extracted from the IIFE and exported: constants, shaders, render loop, observers, context-loss handling and the returned API (setVariant, setSpeed, play, pause, toggle, setFallback, getState, destroy). The demo wiring block is not copied (extension follows the detected stack)."
+    },
+    {
+      "path": "components/{{brand}}/light-caustics-shader.tsx",
+      "from": "index.html",
+      "role": "the .lc markup (root with data-caustics and data-variant, the .lc__fallback div with its inline SVG filter, the canvas) and an effect that calls createCaustics with a pointerTarget and calls destroy() on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/light-caustics-shader.css",
+      "from": "light-caustics-shader.css",
+      "role": "section 1 only: .lc with the --lc-* custom properties, the golden and overlay variants, .lc__canvas, the .is-live rules and the fallback styles (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Instrument Serif (Google Fonts)",
+      "version": "Google Fonts css2, ital@0;1 (no version number published)",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Instrument+Serif",
+      "note": "Demo page only (--font-display for the heading, sample copy and fact values). The background itself uses no font."
+    }
+  ],
+  "props": [
+    {
+      "name": "data-variant",
+      "where": "index.html, .lc[data-caustics]; light-caustics-shader.css",
+      "type": "'pool' | 'golden' | 'overlay'",
+      "default": "'pool' (the base .lc rule; golden and overlay override it)",
+      "note": "Change it at runtime with setVariant(name), which re-reads the custom properties and crossfades."
+    },
+    {
+      "name": "--lc-deep / --lc-shallow",
+      "where": "light-caustics-shader.css, .lc",
+      "type": "hex color",
+      "default": "#012A36 / #0A4F5C (golden #1E1104 / #5A3A0C, overlay #01090D / #04202A)",
+      "note": "Floor color at the bottom / at the top and around the glint. Must be 3- or 6-digit hex: the script parses it for the shader."
+    },
+    {
+      "name": "--lc-light / --lc-hot",
+      "where": "light-caustics-shader.css, .lc",
+      "type": "hex color",
+      "default": "#14B8C4 / #BFF7FF (golden #E39A2D / #FFE6B3, overlay #0E6A75 / #7FD8E3)",
+      "note": "Body and cores of the caustic lines. Also used by the static fallback through flood-color."
+    },
+    {
+      "name": "--lc-intensity",
+      "where": "light-caustics-shader.css, .lc",
+      "type": "number",
+      "default": "1 (golden 1.05, overlay .45)",
+      "note": "Also sets the fallback web opacity (intensity × .8)."
+    },
+    {
+      "name": "--lc-chroma",
+      "where": "light-caustics-shader.css, .lc",
+      "type": "number",
+      "default": "1 (golden 1.1, overlay .6)",
+      "note": "Multiplied by CHROMA_OFFSET; 0 turns the chromatic split off."
+    },
+    {
+      "name": "--lc-scale",
+      "where": "light-caustics-shader.css, .lc",
+      "type": "number",
+      "default": "4 (golden 3.2, overlay 4.6)",
+      "note": "Pattern density; higher means smaller cells."
+    },
+    {
+      "name": "--lc-glint",
+      "where": "light-caustics-shader.css, .lc",
+      "type": "number",
+      "default": "1 (golden 1.2, overlay .5)"
+    },
+    {
+      "name": "--lc-focus-x / --lc-focus-y",
+      "where": "light-caustics-shader.css, .lc",
+      "type": "number 0 to 1",
+      "default": ".72 / .3 (golden .68 / .22, overlay .8 / .4)",
+      "note": "Resting glint position from the left / from the top. Also centers the fallback radial gradient."
+    },
+    {
+      "name": "DEFAULTS",
+      "where": "light-caustics-shader.js",
+      "type": "object",
+      "default": "{ deep: '#012A36', shallow: '#0A4F5C', light: '#14B8C4', hot: '#BFF7FF', intensity: 1, chroma: 1, scale: 4, glint: 1, focusX: 0.72, focusY: 0.3 }",
+      "note": "Used per value when a --lc-* property is missing or does not parse. Mirrors the pool values in the CSS; keep both in sync."
+    },
+    {
+      "name": "options.pointerTarget",
+      "where": "light-caustics-shader.js, createCaustics(root, options)",
+      "type": "Element",
+      "default": "root",
+      "note": "The demo passes the .stage section, because content layered over .lc would otherwise block pointer events from reaching it."
+    },
+    {
+      "name": "options.speed / DEFAULT_SPEED / SPEED_MAX",
+      "where": "light-caustics-shader.js",
+      "type": "number",
+      "default": "options.speed ?? 1, clamped to 0..2",
+      "note": "The demo slider uses min=\"0\" max=\"2\" step=\"0.05\"; its max must match SPEED_MAX. Speed 0 stops the loop."
+    },
+    {
+      "name": "options.onState",
+      "where": "light-caustics-shader.js, createCaustics(root, options)",
+      "type": "function(state)",
+      "default": "no-op",
+      "note": "Receives { mode, playing, speed, reduced, variant }; mode is 'live', 'fallback-unavailable', 'fallback-lost' or 'fallback-preview'. Called once during createCaustics and after every change."
+    },
+    {
+      "name": "VARIANT_FADE_MS",
+      "where": "light-caustics-shader.js",
+      "type": "number (ms)",
+      "default": "700",
+      "note": "Crossfade between variants with an ease-in-out cubic."
+    },
+    {
+      "name": "FOCUS_EASE",
+      "where": "light-caustics-shader.js",
+      "type": "number (per second)",
+      "default": "4",
+      "note": "How fast the glint follows the pointer."
+    },
+    {
+      "name": "STILL_TIME",
+      "where": "light-caustics-shader.js",
+      "type": "number",
+      "default": "7.3",
+      "note": "Shader time of the first frame and of the reduced-motion still."
+    },
+    {
+      "name": "CHROMA_OFFSET",
+      "where": "light-caustics-shader.js",
+      "type": "number",
+      "default": "0.028",
+      "note": "RGB sample offset in pattern units at --lc-chroma: 1."
+    },
+    {
+      "name": "MAX_DPR / MAX_PIXELS",
+      "where": "light-caustics-shader.js",
+      "type": "number",
+      "default": "2 / 1.6e6",
+      "note": "devicePixelRatio cap and the render budget in pixels; larger canvases are scaled down."
+    },
+    {
+      "name": "QUALITY_MIN / QUALITY_STEP / SLOW_FRAME_MS / SLOW_FRAME_WINDOW",
+      "where": "light-caustics-shader.js",
+      "type": "number",
+      "default": "0.6 / 0.8 / 28 / 45",
+      "note": "When the average of 45 moving frames exceeds 28 ms the render scale is multiplied by 0.8, never below 0.6, and never raised again."
+    },
+    {
+      "name": "ROOT_SELECTOR",
+      "where": "light-caustics-shader.js",
+      "type": "string",
+      "default": "'[data-caustics]'",
+      "note": "Used only by the demo wiring to find the root."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the shader starts paused and draws one still frame at shader time 7.3 (STILL_TIME); no animation frame loop keeps running. The glint ignores the pointer and stays at the variant's --lc-focus-x / --lc-focus-y, variant changes swap the colors at once without the 700 ms crossfade, the sample copy switches without its entrance animation, the status dot does not pulse and the page background changes without a transition. The status reads 'Still frame · reduced motion'. The Play button stays enabled, so a visitor can start the animation on purpose. If the setting changes while the page is open, playback follows it (reduce pauses, no preference resumes).",
+    "other": [
+      "The canvas and the static fallback are aria-hidden; the stage is a section labelled 'Caustics preview'.",
+      "The status line is a role=status live region and announces live, paused, still-frame and fallback states.",
+      "Demo controls are native inputs: a radiogroup labelled 'Look', a labelled range with aria-valuetext and an output showing the speed, a button whose text switches between Pause and Play, and a checkbox with role=switch for the fallback preview.",
+      "Every control shows a :focus-visible outline: the look options, the range, the play button and the switch track.",
+      "Play, speed and the fallback switch are disabled while the fallback is shown; the switch is also disabled when WebGL is unavailable or the context was lost.",
+      "Copy sits on a scrim of the variant's dark --scrim color at .66 to .88 opacity across the text column, and at up to .9 on narrow screens.",
+      "The loop stops when the stage leaves the viewport (IntersectionObserver), when the tab is hidden, when playback is paused or speed is 0, and when no tween or glint movement is pending."
+    ],
+    "gaps": [
+      "Text contrast over the moving light was not measured frame by frame.",
+      "The pointer-steered glint has no keyboard equivalent; it is decorative.",
+      "A port without the control dock has no pause control outside reduced motion.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Saltwell Aquatic Club",
+    "Amberly Thermal Baths",
+    "Nautilo Docs"
+  ]
+}

@@ -118,5 +118,9 @@
       "A gradient at an angle other than 90deg can show a faint seam where the pattern repeats.",
       "Syntax-checked with node --check and read through; not run in a browser by the author, so every mode above still needs to be seen once."
     ]
-  }
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Prismeld"
+  ]
 }

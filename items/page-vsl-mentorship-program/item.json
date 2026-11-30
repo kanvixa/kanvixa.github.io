@@ -1,0 +1,231 @@
+{
+  "slug": "page-vsl-mentorship-program",
+  "title": "Mentorship Program Sales Page with VSL",
+  "kind": "page",
+  "category": "Digital Product",
+  "description": "A complete sales page for an application-only, 90-day group mentorship, opening on a video sales letter player with chapters, captions and speed control beside a 30-dot seat ring that fills as the visitor scrolls. Below it come a stats band, a three-phase roadmap, a fit check, case-study tabs with SVG revenue charts drawn in code, mentor cards, a priced bonus stack, a pay-in-full or installments toggle with a guarantee seal, ratings, a live enrollment countdown, a validated application form with two outcomes, an FAQ, a final call to action, a footer and a floating seat dock. Everything is plain HTML, CSS and JavaScript. The only external request is the Fraunces display font.",
+  "tags": [
+    "page",
+    "sales-page",
+    "vsl",
+    "mentorship",
+    "countdown",
+    "pricing-toggle",
+    "application-form",
+    "svg-chart",
+    "tabs"
+  ],
+  "tier": {
+    "value": "XL",
+    "reason": "Full landing page with thirteen sections, a simulated video player with chapters and keyboard support, scroll-driven seat rings, accessible tabs with generated SVG charts, a countdown, a validated form with branching results and a visibility-aware dock."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/page-vsl-mentorship-program/",
+    "files": [
+      "index.html",
+      "page-vsl-mentorship-program.css",
+      "page-vsl-mentorship-program.js",
+      "pt.js"
+    ],
+    "note": "index.html also loads the shared ../i18n.js (the storefront language switcher, outside the item folder) and the Fraunces font from fonts.googleapis.com. The script calls window.kxT when it exists and falls back to English, so the page runs without i18n.js. There is no media file: the video sales letter is a timeline simulated in JavaScript over four CSS scenes."
+  },
+  "files": [
+    {
+      "path": "pages/{{brand}}/page-vsl-mentorship-program.tsx",
+      "from": "index.html",
+      "role": "the page markup: SVG icon sprite, skip link, sticky nav, the thirteen sections inside <main>, footer and seat dock (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-vsl-mentorship-program.behavior.ts",
+      "from": "page-vsl-mentorship-program.js",
+      "role": "the init functions (nav, seats, VSL, cases, pricing, countdown, form, reveal, loops, dock) scoped to the page root, returning one cleanup function (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-vsl-mentorship-program.css",
+      "from": "page-vsl-mentorship-program.css",
+      "role": "design tokens, every section style, keyframes and the reduced-motion block, with the document-wide rules scoped to the page root"
+    },
+    {
+      "path": "pages/{{brand}}/page-vsl-mentorship-program.pt.ts",
+      "from": "pt.js",
+      "role": "optional: Brazilian Portuguese strings keyed by the English text, only when the project is localized"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Fraunces",
+      "version": "Google Fonts CSS2 API, variable axes ital, opsz 9..144, wght 400..700 (italic 400..600), no version pin",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Fraunces"
+    }
+  ],
+  "props": [
+    {
+      "name": "SEATS_TOTAL",
+      "where": "page-vsl-mentorship-program.js",
+      "type": "number",
+      "default": "30",
+      "note": "Dots drawn in every [data-ring]. Coupled with the copy \"of 30 seats taken\", \"Cohort 07 · 30 seats\", \"30 seats · 90 days\" and \"The ring closes at 30.\" in index.html."
+    },
+    {
+      "name": "SEATS_TAKEN_START / SEATS_TAKEN_FINAL",
+      "where": "page-vsl-mentorship-program.js",
+      "type": "number",
+      "default": "19 / 26",
+      "note": "Taken seats at the top and at the bottom of the page, interpolated by scroll progress. The markup's initial [data-seats-left] value 11 and [data-seats-taken] value 19 must equal SEATS_TOTAL - SEATS_TAKEN_START and SEATS_TAKEN_START. At SEATS_TAKEN_FINAL rings get is-final and the open dots pulse."
+    },
+    {
+      "name": "VSL_DURATION",
+      "where": "page-vsl-mentorship-program.js",
+      "type": "number (seconds)",
+      "default": "1100",
+      "note": "18:20. Must match the range max=\"1100\", the \"/ 18:20\" label, the chapter data-start values (0, 220, 555, 870) and their visible times, and the first number of each VSL_CAPTIONS entry."
+    },
+    {
+      "name": "VSL_PREVIEW_SPEED",
+      "where": "page-vsl-mentorship-program.js",
+      "type": "number",
+      "default": "12",
+      "note": "Simulated video seconds per real second; drop it when a real <video> drives the time."
+    },
+    {
+      "name": "VSL_SPEEDS",
+      "where": "page-vsl-mentorship-program.js",
+      "type": "number[]",
+      "default": "[1, 1.5, 2]",
+      "note": "Cycled by the speed button; its initial text \"1×\" must match the first entry."
+    },
+    {
+      "name": "VSL_CAPTIONS",
+      "where": "page-vsl-mentorship-program.js",
+      "type": "[seconds, text][]",
+      "default": "12 entries from [0, 'Most stores stall between $20k and $80k a month.'] to [1040, 'Apply below. We reply within 48 hours.']",
+      "note": "Every text needs a pt.js entry when localized."
+    },
+    {
+      "name": "data-start on [data-chapter]",
+      "where": "index.html, .chapters",
+      "type": "number (seconds)",
+      "default": "0, 220, 555, 870",
+      "note": "Each chapter maps by index to a [data-scene] block; the chapter name also feeds the scene tag."
+    },
+    {
+      "name": "CLOSE_IN_MS",
+      "where": "page-vsl-mentorship-program.js",
+      "type": "number (ms)",
+      "default": "(((3 * 24 + 14) * 60 + 22) * 60 + 10) * 1000",
+      "note": "3 days 14 h 22 min 10 s measured from page load. The static digits 03 / 14 / 22 / 10 in the markup match it."
+    },
+    {
+      "name": "SUBMIT_DELAY_MS",
+      "where": "page-vsl-mentorship-program.js",
+      "type": "number (ms)",
+      "default": "900",
+      "note": "Simulated review; no request is sent."
+    },
+    {
+      "name": "EARLY_TRACK",
+      "where": "page-vsl-mentorship-program.js",
+      "type": "{ revenue: string[], hours: string[] }",
+      "default": "{ revenue: ['under-5k'], hours: ['under-3'] }",
+      "note": "Option values that route to the \"early track\" result instead of \"Application received\"; must match the <option> and radio values in the form."
+    },
+    {
+      "name": "FORM_MESSAGES",
+      "where": "page-vsl-mentorship-program.js",
+      "type": "object keyed by field name",
+      "default": "name, email, store, revenue, bottleneck, hours, commit",
+      "note": "Keys must match the rules object and the data-field attributes."
+    },
+    {
+      "name": "CHART / CHART_DRAW_MS / CHART_MONTHS",
+      "where": "page-vsl-mentorship-program.js",
+      "type": "object / number / string[]",
+      "default": "{ W: 640, H: 320, ROWS: 4, PAD: { l: 56, r: 24, t: 30, b: 40 }, PAD_L_PT: 72 } / 1400 / ['Jan' … 'Dec']",
+      "note": "Month labels start at Jan for index 0."
+    },
+    {
+      "name": "data-series / data-join on svg.chart",
+      "where": "index.html, case panels",
+      "type": "comma-separated numbers (thousands of dollars) / index",
+      "default": "Morrowfen 34,37,36,38,51,66,83,97,112; Pawtrello 20,22,21,23,27,34,41,49,57; Quillary 10,11,11,12,15,18,22,27,31; join 3",
+      "note": "Coupled with each chart's aria-label and the Monthly revenue figure in the side panel."
+    },
+    {
+      "name": "--lilac / --orange / --green / --ink / --cream",
+      "where": "page-vsl-mentorship-program.css, :root",
+      "type": "CSS color",
+      "default": "#C084FC / #F97316 / #22C55E / #0F172A / #F8F5EF",
+      "note": "Several inline SVG fills in index.html and the chart gradient '#22C55E' in the script repeat these hex values and must change with them."
+    },
+    {
+      "name": "--nav-h",
+      "where": "page-vsl-mentorship-program.css, :root",
+      "type": "CSS length",
+      "default": "72px",
+      "note": "Also drives scroll-margin-top, the mobile menu offset and the sticky offsets of .bonus__head and .faq__head."
+    },
+    {
+      "name": "--reveal-shift / --reveal-stagger",
+      "where": "page-vsl-mentorship-program.css, :root",
+      "type": "CSS length / CSS time",
+      "default": "24px / 90ms",
+      "note": "Multiplied by the inline --i index on each .reveal."
+    },
+    {
+      "name": "--poster-art-opacity",
+      "where": "page-vsl-mentorship-program.css, :root",
+      "type": "number",
+      "default": ".3"
+    },
+    {
+      "name": "--font-display",
+      "where": "page-vsl-mentorship-program.css, :root",
+      "type": "font stack",
+      "default": "\"Fraunces\", ui-serif, Georgia, \"Times New Roman\", serif"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the seat rings render the final state (26 taken, 4 open) at once and do not follow scroll; the data-loop elements never get is-playing, so the hero glow drift, the badge ping, the seat pulse and the seal rotation do not run; every .reveal element is shown immediately; the case chart line is not drawn in; the countdown hides the seconds unit and updates once a minute with no tick animation; smooth scrolling is off and the Watch button jumps instead of scrolling smoothly; all remaining CSS animations and transitions are cut to .01ms and the submit spinner animation is removed. The video preview advances only after the visitor presses play.",
+    "other": [
+      "Skip link to #main, landmarks (header, nav with labels Primary and Footer, main, footer, aside labelled Enrollment status) and one labelled heading per section.",
+      "Mobile menu button exposes aria-expanded and aria-controls, switches its label between Open menu and Close menu, and closes on Escape with focus returned to it.",
+      "Video chapters are a toolbar with roving tabindex (arrow keys, Home, End) and aria-current on the active chapter; the position slider is a native range with aria-valuetext giving time and chapter; the play button label switches between Play and Pause.",
+      "Case studies follow the tabs pattern: role tablist, tab and tabpanel, aria-selected, arrow keys, Home and End; each chart is role img with a text summary in aria-label.",
+      "The payment toggle is a fieldset of native radios with a visually hidden legend; the price area is aria-live polite.",
+      "The form labels every control, links errors with aria-describedby, sets aria-invalid, announces a summary in a role=status line, focuses the first invalid control, and moves focus to the result heading after submit.",
+      "Star ratings are role img with an aria-label; the countdown is role timer with an aria-label; the FAQ uses native details and summary.",
+      ":focus-visible draws a 3px outline in lilac on dark surfaces and #7C3AED on light ones; muted text is #A9B2C7 on #0F172A and #4B5567 on #F8F5EF, both above 4.5:1.",
+      "The simulated video pauses when the tab is hidden or the player leaves the viewport; the countdown interval stops while the tab is hidden."
+    ],
+    "gaps": [
+      "There is no real video or transcript; the scenes are aria-hidden and the changing caption is not a live region.",
+      "The speed button's accessible name is Playback speed and does not include the current value.",
+      "The mobile menu does not trap focus.",
+      "The sliding indicator of the payment toggle needs CSS :has(); without it the dark pill stays under Pay in full while the other option shows light text.",
+      "The seat count is driven by scroll position and the countdown restarts from page load on every visit; both are demo data.",
+      "The form sends nothing; it shows a result after a 900 ms timeout.",
+      "The script adds no teardown: scroll, resize, keydown and visibilitychange listeners, the countdown interval and the IntersectionObservers stay for the life of the page.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Anelvo",
+    "Foundations track",
+    "Helena Vasko",
+    "Rafael Moura",
+    "Inês Okafor",
+    "Morrowfen Ceramics",
+    "Pawtrello Pet Co.",
+    "Quillary Stationery",
+    "Ana Lindqvist",
+    "Davi Rocha",
+    "Joana Mendes",
+    "Marta S.",
+    "Bruno T.",
+    "Lucía P.",
+    "Kenji A."
+  ]
+}

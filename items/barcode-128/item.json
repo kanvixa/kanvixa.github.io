@@ -110,5 +110,7 @@
       "Not tested with a hardware scanner. The encoder is covered by the built-in self-test only: two hand-calculated check symbols and structural checks of the table.",
       "Only set B is implemented: printable ASCII 32 to 126, no control characters and no set C compaction of digit runs."
     ]
-  }
+  },
+  "fictionalContent": false,
+  "inventedNames": []
 }

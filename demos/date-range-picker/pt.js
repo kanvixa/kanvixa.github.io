@@ -1,0 +1,117 @@
+// Brazilian Portuguese for this demo. Each key is the exact English text of a text node or attribute; see ../i18n.js.
+// Keys with {placeholders} are templates the script fills after translating.
+window.KX_PT = {
+  'Date Range Picker': 'Seletor de período',
+  'Date range picker': 'Seletor de período',
+  'Hover previews the band, two clicks commit it and a counter badge rides along with the end date, with presets and a full keyboard grid built in.':
+    'Passe o mouse para ver a faixa, confirme com dois cliques e acompanhe o contador que segue a data final, com atalhos prontos e navegação completa pelo teclado.',
+
+  // Report card
+  'Corvalyn · Revenue report': 'Corvalyn · Relatório de receita',
+  'Report range': 'Período do relatório',
+  'From': 'De',
+  'To': 'Até',
+  'Quick ranges': 'Atalhos de período',
+  'Today': 'Hoje',
+  'Yesterday': 'Ontem',
+  'Last 7 days': 'Últimos 7 dias',
+  'Last 30 days': 'Últimos 30 dias',
+  'Last 90 days': 'Últimos 90 dias',
+  'This month': 'Este mês',
+  'Last month': 'Mês passado',
+  'Last quarter': 'Trimestre passado',
+  'Year to date': 'Acumulado do ano',
+  'Reset': 'Desfazer',
+  'Apply range': 'Aplicar período',
+  'Applied': 'Aplicado',
+
+  // Revenue card
+  'Revenue in range': 'Receita no período',
+  'Apply a range to see revenue': 'Aplique um período para ver a receita',
+  'vs previous period': 'vs. período anterior',
+  'Daily revenue chart': 'Gráfico de receita diária',
+  '{total} in revenue, {range}': '{total} de receita, {range}',
+  'Daily': 'Por dia',
+  '{n}-day average': 'Média a cada {n} dias',
+
+  // Stay card
+  'Stay dates': 'Datas da estadia',
+  'Nights': 'Noites',
+  'Quillmere Loft, 2 guests. Minimum 2 nights, up to 14.': 'Quillmere Loft, 2 hóspedes. Mínimo de 2 noites e máximo de 14.',
+  'Check-in': 'Entrada',
+  'Check-out': 'Saída',
+  'Add date': 'Adicionar data',
+  'Choose your stay': 'Escolha sua estadia',
+  'Close': 'Fechar',
+  'Booked': 'Reservado',
+  'Clear': 'Limpar',
+  'Save dates': 'Salvar datas',
+  '{amount} total': '{amount} no total',
+
+  // Export card
+  'Export window': 'Período de exportação',
+  'Max 92 days': 'Até 92 dias',
+  'Ledger lines as CSV, one file per range.': 'Lançamentos contábeis em CSV, um arquivo por período.',
+  'Period': 'Período',
+  'Pick a range': 'Escolha um período',
+  'Choose an export window': 'Escolha o período da exportação',
+  'Cancel': 'Cancelar',
+  'Apply': 'Aplicar',
+
+  // Event card
+  'Event payload': 'Payload do evento',
+  'Live output of the report range picker.': 'Saída ao vivo do seletor do relatório.',
+
+  // Fine print
+  '© 2026 Corvalyn · Quillmere Loft. Fictional brands created for this demo; every figure is invented.':
+    '© 2026 Corvalyn · Quillmere Loft. Marcas fictícias criadas para esta demonstração; todos os números são inventados.',
+
+  // Calendar built by the script
+  'Previous month': 'Mês anterior',
+  'Next month': 'Próximo mês',
+  'January': 'janeiro',
+  'February': 'fevereiro',
+  'March': 'março',
+  'April': 'abril',
+  'May': 'maio',
+  'June': 'junho',
+  'July': 'julho',
+  'August': 'agosto',
+  'September': 'setembro',
+  'October': 'outubro',
+  'November': 'novembro',
+  'December': 'dezembro',
+  'Sunday': 'domingo',
+  'Monday': 'segunda-feira',
+  'Tuesday': 'terça-feira',
+  'Wednesday': 'quarta-feira',
+  'Thursday': 'quinta-feira',
+  'Friday': 'sexta-feira',
+  'Saturday': 'sábado',
+  '{month} {year}': '{month} de {year}',
+  '{mon} {day}, {year}': '{day} de {mon}. de {year}',
+  '{mon} {day}': '{day} de {mon}.',
+  '{wd}, {mon} {day}': '{wd}, {day} de {mon}.',
+  '{weekday}, {month} {day}, {year}': '{weekday}, {day} de {month} de {year}',
+  '{date}, unavailable': '{date}, indisponível',
+
+  // Counter badge and messages
+  '1 day': '1 dia',
+  '{n} days': '{n} dias',
+  '1 night': '1 noite',
+  '{n} nights': '{n} noites',
+  'Min {count}': 'Mín. {count}',
+  'Max {count}': 'Máx. {count}',
+  'Includes booked dates': 'Inclui datas reservadas',
+  'That date is unavailable': 'Essa data não está disponível',
+  'Start date {date}. Choose an end date.': 'Início em {date}. Agora escolha a data final.',
+  'Selected {range}, {count}.': 'Selecionado: {range}, {count}.',
+  'Selection cancelled': 'Seleção cancelada',
+  'Selection cleared': 'Seleção limpa',
+  'Range applied.': 'Período aplicado.',
+  'Range reset.': 'Período restaurado.',
+  'Pick a check-in date': 'Escolha a data de entrada',
+  'Now pick a check-out date': 'Agora escolha a data de saída',
+  'Pick a start date': 'Escolha a data inicial',
+  'Now pick an end date': 'Agora escolha a data final',
+};

@@ -111,5 +111,7 @@
       "Prices are whole numbers in plain text: no decimals and no locale formatting.",
       "Not run in a browser by the author: the code was checked for syntax and its selectors were read against the markup, nothing more."
     ]
-  }
+  },
+  "fictionalContent": false,
+  "inventedNames": []
 }

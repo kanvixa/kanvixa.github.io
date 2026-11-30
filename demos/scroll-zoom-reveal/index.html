@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Scroll Zoom Reveal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="scroll-zoom-reveal.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<main class="stage" id="top">
+  <header class="intro">
+    <div class="intro__text">
+      <p class="intro__eyebrow">Animation · Scroll effects</p>
+      <h1>Scroll zoom reveal</h1>
+      <p class="intro__lede">A small window inside the headline grows with your scroll until its generative scene fills the screen, in circle, rounded-rectangle and letter-O masks.</p>
+    </div>
+    <nav class="variants" aria-label="Variants">
+      <a class="chip" href="#v-circle"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor"/></svg>Circle</a>
+      <a class="chip" href="#v-rect"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="4" width="14" height="8" rx="3" fill="currentColor"/></svg>Rounded rectangle</a>
+      <a class="chip" href="#v-letter"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.4" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>Letter O</a>
+    </nav>
+  </header>
+
+  <!-- Variant 01: circle mask -->
+  <section class="szr szr--circle" id="v-circle" data-szr="circle" data-scene="dunes" aria-labelledby="v-circle-title">
+    <div class="szr__pin">
+      <div class="szr__copy">
+        <p class="szr__eyebrow"><span>01</span> Circle mask</p>
+        <h2 class="szr__title" id="v-circle-title">Zoom into <span class="szr__slot szr__slot--circle" data-szr-slot aria-hidden="true"></span> the details</h2>
+        <p class="szr__hint"><span class="szr__hint-line" aria-hidden="true"></span>Scroll to zoom</p>
+      </div>
+      <div class="szr__scene scene--dunes" aria-hidden="true"><canvas></canvas></div>
+      <div class="szr__caption">
+        <p class="szr__kicker"><span>01</span> Circle mask</p>
+        <h3>Solar Dunes</h3>
+        <p>The circle opens from the gap between two words and drifts to the center until its radius clears the farthest corner.</p>
+        <ul class="szr__tags">
+          <li>clip-path: circle()</li>
+          <li>Generative canvas</li>
+        </ul>
+      </div>
+      <div class="szr__hud" aria-hidden="true">
+        <span class="szr__hud-index">01</span>
+        <span class="szr__hud-state" data-szr-state>Scroll to open</span>
+        <span class="szr__hud-track"><span class="szr__hud-bar" data-szr-bar></span></span>
+        <span class="szr__hud-pct" data-szr-pct>0%</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Variant 02: rounded rectangle mask -->
+  <section class="szr szr--rect" id="v-rect" data-szr="rect" data-scene="ribbons" aria-labelledby="v-rect-title">
+    <div class="szr__pin">
+      <div class="szr__copy">
+        <p class="szr__eyebrow"><span>02</span> Rounded rectangle</p>
+        <h2 class="szr__title" id="v-rect-title">Open a <span class="szr__slot szr__slot--rect" data-szr-slot aria-hidden="true"></span> new window</h2>
+      </div>
+      <div class="szr__scene scene--ribbons" aria-hidden="true"><canvas></canvas></div>
+      <div class="szr__caption">
+        <p class="szr__kicker"><span>02</span> Rounded rectangle</p>
+        <h3>Tidal Ribbons</h3>
+        <p>Each edge of the window travels out to the viewport while the corner radius relaxes to zero.</p>
+        <ul class="szr__tags">
+          <li>clip-path: inset() round</li>
+          <li>Generative canvas</li>
+        </ul>
+      </div>
+      <div class="szr__hud" aria-hidden="true">
+        <span class="szr__hud-index">02</span>
+        <span class="szr__hud-state" data-szr-state>Scroll to open</span>
+        <span class="szr__hud-track"><span class="szr__hud-bar" data-szr-bar></span></span>
+        <span class="szr__hud-pct" data-szr-pct>0%</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Variant 03: letter mask, the scene grows out of the O -->
+  <section class="szr szr--letter" id="v-letter" data-szr="letter" data-scene="bloom" aria-labelledby="v-letter-title">
+    <div class="szr__pin">
+      <div class="szr__copy">
+        <p class="szr__eyebrow"><span>03</span> Letter mask</p>
+        <h2 class="szr__title" id="v-letter-title" aria-label="Let it grow">Let it <span class="szr__word">gr<span class="szr__slot szr__slot--letter" data-szr-slot aria-hidden="true"></span>w</span></h2>
+      </div>
+      <div class="szr__scene scene--bloom" aria-hidden="true"><canvas></canvas></div>
+      <div class="szr__caption">
+        <p class="szr__kicker"><span>03</span> Letter mask</p>
+        <h3>Bloom Field</h3>
+        <p>The O is the window: the whole headline zooms through its stroke until the scene fills the screen.</p>
+        <ul class="szr__tags">
+          <li>clip-path: path(evenodd)</li>
+          <li>Generative canvas</li>
+        </ul>
+      </div>
+      <div class="szr__hud" aria-hidden="true">
+        <span class="szr__hud-index">03</span>
+        <span class="szr__hud-state" data-szr-state>Scroll to open</span>
+        <span class="szr__hud-track"><span class="szr__hud-bar" data-szr-bar></span></span>
+        <span class="szr__hud-pct" data-szr-pct>0%</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="outro">
+  <h2>Three masks, one scroll timeline</h2>
+  <p>Each pin turns its own scroll distance into a 0–100% progress value, and that single number drives the mask, the type and the caption.</p>
+  <a class="chip chip--solid" href="#top">Back to the top</a>
+  <p class="outro__note">Scenes are generated live on canvas; no images are loaded.</p>
+</footer>
+
+<script src="scroll-zoom-reveal.js"></script>
+</body>
+</html>

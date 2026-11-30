@@ -1,0 +1,295 @@
+{
+  "slug": "hero-dashboard-tilt",
+  "title": "Dashboard Tilt Reveal Hero",
+  "kind": "section",
+  "category": "Hero Sections",
+  "description": "A SaaS hero whose product dashboard starts tilted back in perspective and straightens to face the viewer as you scroll, while a reflected glow on the floor grows brighter and wider. Once the panel is flat, a sweep of light crosses it and its simulated data comes alive: a p95 latency chart scrolls and turns orange above the SLO, alerts slide into a list, packets travel a service map and regional error bars rise and fall. The section includes a responsive navigation with a small-screen menu, the headline and calls to action, a pause control for the live data, a stats strip and a row of customer marks.",
+  "tags": [
+    "hero",
+    "dashboard",
+    "scroll-animation",
+    "perspective",
+    "3d-tilt",
+    "live-data",
+    "svg-chart",
+    "saas",
+    "container-queries"
+  ],
+  "tier": {
+    "value": "L",
+    "reason": "Rich section: a scroll-linked perspective tilt driven by one custom property, plus a full dashboard mock drawn in HTML and SVG with five live data simulations, a FLIP-animated alert list, a responsive menu and complete teardown."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/hero-dashboard-tilt/",
+    "files": [
+      "index.html",
+      "hero-dashboard-tilt.css",
+      "hero-dashboard-tilt.js",
+      "pt.js"
+    ],
+    "note": "Section styles live in hero-dashboard-tilt.css; the only rule in the <style> block of index.html (html, body background) belongs to the demo page. pt.js is the Brazilian Portuguese dictionary used by the shared ../i18n.js and is not needed in a port. The only external request is the Bricolage Grotesque stylesheet from fonts.googleapis.com."
+  },
+  "files": [
+    {
+      "path": "sections/{{brand}}/hero-dashboard-tilt.tsx",
+      "from": "index.html",
+      "role": "the section markup: SVG sprite, navigation, copy, the figure with the dashboard mock, the live control and the proof strip; mounts the controller from hero-dashboard-tilt.js in an effect and calls its destroy function on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "sections/{{brand}}/hero-dashboard-tilt.controller.ts",
+      "from": "hero-dashboard-tilt.js",
+      "role": "init(section) returning destroy(): scroll progress written to --p, the live data loop (chart, requests per minute, alerts, error bars, service map packets), the menu and the pause toggle (extension follows the detected stack)"
+    },
+    {
+      "path": "sections/{{brand}}/hero-dashboard-tilt.css",
+      "from": "hero-dashboard-tilt.css",
+      "role": "all .hdt and .db rules, the keyframes, the @container hdt-stage phone layout and the reduced-motion block, as global CSS (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Bricolage Grotesque",
+      "version": "Google Fonts css2 API, axes opsz 12..96 and wght 500..800, display=swap (Google Fonts serves no version number)",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+    }
+  ],
+  "props": [
+    {
+      "name": "--hdt-bg / --hdt-ink / --hdt-muted",
+      "where": "hero-dashboard-tilt.css, .hdt",
+      "type": "CSS color",
+      "default": "#0A0E1A / #E2E8F0 / #94A3B8"
+    },
+    {
+      "name": "--hdt-accent / --hdt-accent-deep / --hdt-accent-ink",
+      "where": "hero-dashboard-tilt.css, .hdt",
+      "type": "CSS color",
+      "default": "#6366F1 / #4F46E5 / #A5B4FC",
+      "note": "Used by the primary button, the eyebrow tag and the focus ring. Most dashboard colors (#818CF8, #67E8F9, #FDBA74 and others), the section background glows and the SVG gradient stops in index.html are hard-coded and must be changed with them."
+    },
+    {
+      "name": "--hdt-cyan / --hdt-hot",
+      "where": "hero-dashboard-tilt.css, .hdt",
+      "type": "CSS color",
+      "default": "#22D3EE / #F97316"
+    },
+    {
+      "name": "--hdt-max / --hdt-gutter / --hdt-radius",
+      "where": "hero-dashboard-tilt.css, .hdt",
+      "type": "CSS length",
+      "default": "1160px / clamp(16px, 4vw, 48px) / clamp(10px, 1.2vw, 16px)",
+      "note": "--hdt-max is coupled with the 89 in the .db font-size clamp(8.5px, 100cqi / 89, 13px): 89em at 13px fills the 1160px stage."
+    },
+    {
+      "name": "--hdt-tilt",
+      "where": "hero-dashboard-tilt.css, .hdt (overridden on .hdt-frame inside @container hdt-stage (max-width: 620px))",
+      "type": "CSS angle",
+      "default": "24deg (stage 620px or narrower: 9deg)",
+      "note": "rotateX at progress 0."
+    },
+    {
+      "name": "--hdt-scale-from",
+      "where": "hero-dashboard-tilt.css, .hdt (phone override on .hdt-frame)",
+      "type": "number",
+      "default": ".92 (stage 620px or narrower: .97)"
+    },
+    {
+      "name": "--hdt-lift",
+      "where": "hero-dashboard-tilt.css, .hdt (phone override on .hdt-frame)",
+      "type": "CSS length",
+      "default": "calc(-1 * clamp(24px, 7.5vw, 96px)) (stage 620px or narrower: -12px)",
+      "note": "translateY at progress 0; raises the tilted panel into the first viewport."
+    },
+    {
+      "name": "--hdt-perspective",
+      "where": "hero-dashboard-tilt.css, .hdt",
+      "type": "CSS length",
+      "default": "1300px"
+    },
+    {
+      "name": "--hdt-ease",
+      "where": "hero-dashboard-tilt.css, .hdt",
+      "type": "CSS easing",
+      "default": "cubic-bezier(.2, .8, .2, 1)",
+      "note": "Same curve as MOVE_EASE in the script."
+    },
+    {
+      "name": "--hdt-font-display / --hdt-font",
+      "where": "hero-dashboard-tilt.css, .hdt",
+      "type": "font-family list",
+      "default": "\"Bricolage Grotesque\", ui-sans-serif, system-ui, sans-serif / ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+    },
+    {
+      "name": "--p",
+      "where": "hero-dashboard-tilt.css, .hdt-stage; written inline by hero-dashboard-tilt.js",
+      "type": "number 0 to 1",
+      "default": "0 (reduced motion: 1)",
+      "note": "0 = tilted back, 1 = facing the viewer. Drives the frame transform, .hdt-dim, .hdt-edge, .hdt-aura, .hdt-floor and .hdt-mirror."
+    },
+    {
+      "name": "--db-min",
+      "where": "hero-dashboard-tilt.css, .db",
+      "type": "CSS length",
+      "default": "70em (stage 620px or narrower: 0px)",
+      "note": "Minimum dashboard width; wider than the frame it is clipped by the frame."
+    },
+    {
+      "name": "SELECTOR",
+      "where": "hero-dashboard-tilt.js",
+      "type": "string",
+      "default": "'[data-hdt]'"
+    },
+    {
+      "name": "FLAT_LINE",
+      "where": "hero-dashboard-tilt.js",
+      "type": "number 0 to 1",
+      "default": "0.12",
+      "note": "The dashboard is flat when the top edge of the stage reaches this fraction of the viewport height."
+    },
+    {
+      "name": "MIN_SCROLL_RANGE",
+      "where": "hero-dashboard-tilt.js",
+      "type": "number (px)",
+      "default": "120",
+      "note": "With less scroll room than this the dashboard is shown flat."
+    },
+    {
+      "name": "SMOOTHING",
+      "where": "hero-dashboard-tilt.js",
+      "type": "number 0 to 1",
+      "default": "0.16",
+      "note": "Share of the remaining distance to the scroll target covered per frame."
+    },
+    {
+      "name": "LIVE_ON / LIVE_OFF",
+      "where": "hero-dashboard-tilt.js",
+      "type": "number 0 to 1",
+      "default": "0.97 / 0.9",
+      "note": "Progress at which the live data starts and below which it stops; keep LIVE_OFF below LIVE_ON."
+    },
+    {
+      "name": "MAX_FRAME_MS",
+      "where": "hero-dashboard-tilt.js",
+      "type": "number (ms)",
+      "default": "64"
+    },
+    {
+      "name": "SEED",
+      "where": "hero-dashboard-tilt.js",
+      "type": "integer",
+      "default": "4821",
+      "note": "Seeds the first hour of chart data (and SEED + 1 the sparkline) so the first frame is always the same."
+    },
+    {
+      "name": "CHART_POINTS / CHART_TICK_MS",
+      "where": "hero-dashboard-tilt.js",
+      "type": "integer / number (ms)",
+      "default": "60 / 1100",
+      "note": "CHART_TICK_MS also paces the requests-per-minute sparkline."
+    },
+    {
+      "name": "CHART_W / CHART_H",
+      "where": "hero-dashboard-tilt.js",
+      "type": "number",
+      "default": "600 / 180",
+      "note": "Must match viewBox=\"0 0 600 180\" of .db-plot-svg in index.html."
+    },
+    {
+      "name": "CHART_MIN / CHART_MAX",
+      "where": "hero-dashboard-tilt.js",
+      "type": "number (ms)",
+      "default": "100 / 900",
+      "note": "The y-axis labels 800, 600, 400, 200 at 12.5%, 37.5%, 62.5%, 87.5% in index.html assume this range."
+    },
+    {
+      "name": "SLO_MS",
+      "where": "hero-dashboard-tilt.js",
+      "type": "number (ms)",
+      "default": "400",
+      "note": "Also written in the \"SLO 400 ms\" tag in index.html; the script positions the SLO line, its tag and the orange clip from it."
+    },
+    {
+      "name": "INCIDENT_CHANCE",
+      "where": "hero-dashboard-tilt.js",
+      "type": "number 0 to 1",
+      "default": "0.035",
+      "note": "Chance per tick that a new latency incident starts."
+    },
+    {
+      "name": "RPM_POINTS / RPM_START",
+      "where": "hero-dashboard-tilt.js",
+      "type": "integer / number",
+      "default": "24 / 48200",
+      "note": "RPM_START matches the 48.2K in index.html."
+    },
+    {
+      "name": "ALERT_EVERY_MS / MAX_ALERTS",
+      "where": "hero-dashboard-tilt.js",
+      "type": "number (ms) / integer",
+      "default": "4600 / 6"
+    },
+    {
+      "name": "ALERT_POOL",
+      "where": "hero-dashboard-tilt.js",
+      "type": "array of { sev, title, service, state }",
+      "default": "7 alerts, from 'auth-svc 5xx rate above 2%' to 'Slow queries on pg-replica-2'",
+      "note": "sev is 'sev1', 'sev2' or 'sev3' (SEV_LABEL); state is 'Triggered', 'Acked' or 'Resolved' (STATE_CLASS). Titles and states go through kxT for translation."
+    },
+    {
+      "name": "BARS_EVERY_MS / BAR_SCALE_MAX / BAR_HOT",
+      "where": "hero-dashboard-tilt.js",
+      "type": "number (ms) / number (%) / number (%)",
+      "default": "2600 / 3.5 / 2",
+      "note": "The inline --v values on .db-bar in index.html are data-value / 3.5; the script sets the dashed limit line to BAR_HOT / BAR_SCALE_MAX of the height."
+    },
+    {
+      "name": "PACKET_MS / HOT_PACKET_SLOWDOWN",
+      "where": "hero-dashboard-tilt.js",
+      "type": "number (ms) / number",
+      "default": "2400 / 1.8",
+      "note": "Edges with class is-hot get two packets instead of one."
+    },
+    {
+      "name": "MOVE_MS / MOVE_EASE",
+      "where": "hero-dashboard-tilt.js",
+      "type": "number (ms) / CSS easing string",
+      "default": "520 / 'cubic-bezier(.2,.8,.2,1)'",
+      "note": "Duration and easing of the alert slide-in and the FLIP move of older rows."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the stylesheet sets --p: 1 on the stage, so the dashboard is flat with the full glow from the start, removes every CSS animation inside .hdt (live dots, blinking pills, node halo pulse, light sweep), removes the transitions on the error bars, buttons, eyebrow arrow and live button, and removes the hover lift of the buttons. The script ignores scroll, never plays the light sweep and keeps the live data paused: the button reads \"Play live data\" and the data only moves after the visitor presses it; even then new alerts appear without the slide and FLIP animations. Changing the setting while the page is open is applied immediately.",
+    "other": [
+      "The section is labelled by its h1 through aria-labelledby; the navigation is a nav landmark labelled \"Main\".",
+      "The dashboard mock is aria-hidden; the figure has a visually hidden figcaption that describes it and says the data is simulated.",
+      "The small-screen menu button has a visually hidden \"Menu\" label, aria-expanded and aria-controls; the menu closes on a link click, on a click outside and on Escape, which also returns focus to the button.",
+      "The live data control is a native button whose text switches between \"Pause live data\" and \"Play live data\".",
+      "The live loop runs only while the dashboard is flat, the stage is in view (IntersectionObserver), the tab is visible and the visitor has not paused it.",
+      "Every link and button inside .hdt shows a 2px outline in the ink color with a 3px offset on :focus-visible.",
+      "Muted text #94A3B8 on the #0A0E1A background has a calculated contrast of about 7.5:1; body text #E2E8F0 is higher."
+    ],
+    "gaps": [
+      "Without JavaScript the dashboard stays tilted and dimmed (--p is 0 in the stylesheet), the data does not move, the pause button does nothing and below 860px the navigation links cannot be opened.",
+      "The pause button changes its label but does not expose aria-pressed.",
+      "Outside reduced motion the live data starts on its own when the panel becomes flat; the button is the only way to stop it.",
+      "The menu does not trap focus and does not move focus into the list when opened.",
+      "Text inside the dashboard mock goes down to 8.5px and some dashboard colors are low contrast; it is decorative and hidden from assistive technology.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Pagewren",
+    "Kelpra",
+    "Brisvane",
+    "Tolvenn",
+    "Quillbay",
+    "Fernwyck",
+    "Mara Ruiz",
+    "Jun Tanaka",
+    "Marina Rocha",
+    "Júlio Tavares"
+  ]
+}

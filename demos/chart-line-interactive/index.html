@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interactive Line Chart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="chart-line-interactive.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<main class="stage">
+  <header class="intro">
+    <h1>Interactive line chart</h1>
+    <p>Two revenue series with soft area gradients, a crosshair whose glowing dot rides the curve, and ranges that morph between 7 days, 30 days and 12 months.</p>
+  </header>
+
+  <section class="board" aria-label="Chart examples">
+    <!-- Variant 1: two series, range switcher, legend toggles and an empty state -->
+    <article class="lc-card lc-card--main" data-line-chart="revenue" aria-labelledby="revenue-title">
+      <header class="lc-head">
+        <div class="lc-summary">
+          <p class="lc-eyebrow"><span class="lc-pulse" aria-hidden="true"></span>Solvane · live billing</p>
+          <h2 class="lc-title" id="revenue-title">Revenue</h2>
+          <p class="lc-kpi"><span class="lc-kpi__value" data-kpi>—</span><span class="lc-delta" data-delta hidden></span></p>
+          <p class="lc-caption" data-caption>vs previous 30 days</p>
+        </div>
+        <div class="lc-range" role="group" aria-label="Time range">
+          <span class="lc-range__thumb" aria-hidden="true"></span>
+          <button type="button" data-range="7d" aria-pressed="false" aria-label="7D, last 7 days">7D</button>
+          <button type="button" data-range="30d" aria-pressed="true" aria-label="30D, last 30 days">30D</button>
+          <button type="button" data-range="12m" aria-pressed="false" aria-label="12M, last 12 months">12M</button>
+        </div>
+      </header>
+
+      <div class="lc-bar">
+        <ul class="lc-legend" aria-label="Series">
+          <li><button type="button" class="lc-legend__item" data-series="subscriptions" aria-pressed="true"><span class="lc-swatch" aria-hidden="true"></span><span class="lc-legend__name">Subscriptions</span><span class="lc-legend__value" data-series-total></span></button></li>
+          <li><button type="button" class="lc-legend__item" data-series="services" aria-pressed="true"><span class="lc-swatch" aria-hidden="true"></span><span class="lc-legend__name">Services</span><span class="lc-legend__value" data-series-total></span></button></li>
+        </ul>
+        <p class="lc-hint"><span><kbd>←</kbd><kbd>→</kbd> Inspect</span><span><kbd>Home</kbd><kbd>End</kbd> First / last</span></p>
+      </div>
+
+      <div class="lc-plot" data-plot tabindex="0" role="group" aria-label="Revenue chart. Use the arrow keys to move between points.">
+        <div class="lc-empty" data-empty hidden>
+          <svg class="lc-empty__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <path d="M6 34h36" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 5"/>
+            <path d="M6 30c6-8 10-12 15-9s8 4 12-4 7-6 9-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".35"/>
+          </svg>
+          <p><strong>Nothing to plot</strong>Both series are hidden. Turn one back on in the legend.</p>
+          <button type="button" class="lc-btn" data-show-all>Show all series</button>
+        </div>
+      </div>
+    </article>
+
+    <div class="side">
+      <!-- Variant 2: compact, single series, axis that starts near the data; tooltip only while inspecting -->
+      <article class="lc-card lc-card--compact" data-line-chart="subscribers" aria-labelledby="subscribers-title">
+        <header class="lc-head">
+          <div class="lc-summary">
+            <h2 class="lc-title" id="subscribers-title">Active subscribers</h2>
+            <p class="lc-kpi"><span class="lc-kpi__value" data-kpi>—</span><span class="lc-delta" data-delta hidden></span></p>
+            <p class="lc-caption" data-caption>vs 30 days ago</p>
+          </div>
+          <span class="lc-badge">Last 30 days</span>
+        </header>
+        <div class="lc-plot" data-plot tabindex="0" role="group" aria-label="Active subscribers chart. Use the arrow keys to move between points."></div>
+      </article>
+
+      <!-- Variant 3: compact, percentage values and a dashed target line -->
+      <article class="lc-card lc-card--compact lc-card--violet" data-line-chart="refunds" aria-labelledby="refunds-title">
+        <header class="lc-head">
+          <div class="lc-summary">
+            <h2 class="lc-title" id="refunds-title">Refund rate</h2>
+            <p class="lc-kpi"><span class="lc-kpi__value" data-kpi>—</span><span class="lc-delta" data-delta hidden></span></p>
+            <p class="lc-caption" data-caption>vs 30 days ago</p>
+          </div>
+          <span class="lc-badge">Last 30 days</span>
+        </header>
+        <div class="lc-plot" data-plot tabindex="0" role="group" aria-label="Refund rate chart. Use the arrow keys to move between points."></div>
+      </article>
+    </div>
+  </section>
+</main>
+<script src="chart-line-interactive.js"></script>
+</body>
+</html>

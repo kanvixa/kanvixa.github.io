@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Waveform Audio Player</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="audio-player-waveform.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<main class="stage">
+  <header class="intro">
+    <h1>Waveform audio player</h1>
+    <p>A music player that simulates playback over a generated waveform: scrub it with the pointer or the arrow keys, change speed and volume, and pick tracks from the queue.</p>
+  </header>
+
+  <!-- ===== Variant 1: full player with queue ===== -->
+  <section class="variant" aria-labelledby="variant-full">
+    <div class="variant__head">
+      <h2 id="variant-full">Full player</h2>
+      <p>Queue, speed and volume</p>
+    </div>
+    <div class="wp-host">
+      <article class="wp wp--full" data-wave-player data-variant="full" data-track="0" data-position="84" aria-label="Full player">
+        <div class="wp__glow" aria-hidden="true"></div>
+        <div class="wp__main">
+          <div class="wp__cover" data-role="cover" aria-hidden="true"></div>
+          <div class="wp__body">
+            <div class="wp__meta">
+              <div class="wp__heading">
+                <p class="wp__eyebrow"><span class="wp__live" aria-hidden="true"></span><span data-role="status">Paused</span><span class="wp__sep" aria-hidden="true">·</span><span class="wp__source">Saltwerry Radio</span></p>
+                <h3 class="wp__title" data-role="title">Glasshouse Signal</h3>
+                <p class="wp__artist" data-role="artist">Olvenne</p>
+              </div>
+              <button class="wp-btn wp-btn--like" type="button" data-role="like" aria-pressed="false" aria-label="Like">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.35-9-9.06C1.73 7.9 3.7 5 6.75 5c2 0 3.37 1.1 4.25 2.5.88-1.4 2.25-2.5 4.25-2.5 3.05 0 5.02 2.9 3.750 5.94C19 15.650 12 20 12 20z"/></svg>
+              </button>
+            </div>
+            <div class="wp__wave" data-role="wave" role="slider" tabindex="0" aria-label="Track position" aria-valuemin="0" aria-valuemax="222" aria-valuenow="84">
+              <canvas></canvas>
+              <span class="wp__tip" data-role="tip" aria-hidden="true">0:00</span>
+            </div>
+            <div class="wp__times" aria-hidden="true"><span data-role="current">1:24</span><span data-role="total">3:42</span></div>
+            <div class="wp__controls">
+              <div class="wp__transport">
+                <button class="wp-btn" type="button" data-role="prev" aria-label="Previous track">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="5" width="2.4" height="14" rx="1.2"/><path d="M19 6.3v11.4a1 1 0 0 1-1.53.85L9.2 13.7a2 2 0 0 1 0-3.4l8.27-4.85A1 1 0 0 1 19 6.3z"/></svg>
+                </button>
+                <button class="wp-play" type="button" data-role="play" aria-label="Play">
+                  <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.6v12.8a1.1 1.1 0 0 0 1.68.94l10.2-6.4a1.1 1.1 0 0 0 0-1.880L9.68 4.66A1.1 1.1 0 0 0 8 5.6z"/></svg>
+                  <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4.4" height="14" rx="1.4"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.4"/></svg>
+                </button>
+                <button class="wp-btn" type="button" data-role="next" aria-label="Next track">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="16.6" y="5" width="2.4" height="14" rx="1.2"/><path d="M5 6.3v11.4a1 1 0 0 0 1.53.85l8.27-4.85a2 2 0 0 0 0-3.4L6.53 5.45A1 1 0 0 0 5 6.3z"/></svg>
+                </button>
+              </div>
+              <div class="wp__extras">
+                <button class="wp-speed" type="button" data-role="speed"><span class="sr-only">Playback speed</span><span data-role="speed-label">1×</span></button>
+                <div class="wp-vol">
+                  <button class="wp-btn" type="button" data-role="mute" aria-label="Mute">
+                    <svg class="i-vol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="v-body" d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="v-w1" d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path class="v-w2" d="M18.3 6.5a7.8 7.8 0 0 1 0 11"/><path class="v-x" d="M16 9.5l5 5m0-5-5 5"/></svg>
+                  </button>
+                  <input class="wp-vol__range" type="range" min="0" max="100" step="1" value="72" data-role="volume" aria-label="Volume">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <section class="wp__queue" aria-labelledby="wp-full-queue-title">
+          <div class="wp__queue-head">
+            <div>
+              <h4 class="wp__queue-title" id="wp-full-queue-title">Up next</h4>
+              <p class="wp__queue-meta" data-role="queue-meta"></p>
+            </div>
+            <button class="wp__queue-toggle" type="button" data-role="queue-toggle" aria-expanded="false" aria-controls="wp-full-queue">
+              <span data-role="queue-toggle-label">Show queue</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
+          <ol class="wp__queue-list" id="wp-full-queue" data-role="queue"></ol>
+        </section>
+      </article>
+    </div>
+  </section>
+
+  <div class="row">
+    <!-- ===== Variant 2: compact bar ===== -->
+    <section class="variant col" aria-labelledby="variant-compact">
+      <div class="variant__head">
+        <h2 id="variant-compact">Compact bar</h2>
+        <p>Fits a dock or a list row</p>
+      </div>
+      <div class="wp-host">
+        <article class="wp wp--compact" data-wave-player data-variant="compact" data-track="1" data-position="38" aria-label="Compact player">
+          <div class="wp__glow" aria-hidden="true"></div>
+          <div class="wp__cover" data-role="cover" aria-hidden="true"></div>
+          <div class="wp__heading">
+            <p class="wp__title" data-role="title">Night Ferry</p>
+            <p class="wp__artist" data-role="artist">Kestrome</p>
+          </div>
+          <div class="wp__transport">
+            <button class="wp-btn" type="button" data-role="prev" aria-label="Previous track">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="5" width="2.4" height="14" rx="1.2"/><path d="M19 6.3v11.4a1 1 0 0 1-1.53.85L9.2 13.7a2 2 0 0 1 0-3.4l8.27-4.85A1 1 0 0 1 19 6.3z"/></svg>
+            </button>
+            <button class="wp-play" type="button" data-role="play" aria-label="Play">
+              <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.6v12.8a1.1 1.1 0 0 0 1.68.94l10.2-6.4a1.1 1.1 0 0 0 0-1.880L9.68 4.66A1.1 1.1 0 0 0 8 5.6z"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4.4" height="14" rx="1.4"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.4"/></svg>
+            </button>
+            <button class="wp-btn" type="button" data-role="next" aria-label="Next track">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="16.6" y="5" width="2.4" height="14" rx="1.2"/><path d="M5 6.3v11.4a1 1 0 0 0 1.53.85l8.27-4.85a2 2 0 0 0 0-3.4L6.53 5.45A1 1 0 0 0 5 6.3z"/></svg>
+            </button>
+          </div>
+          <div class="wp__scrub">
+            <span class="wp__time" data-role="current" aria-hidden="true">0:38</span>
+            <div class="wp__wave" data-role="wave" role="slider" tabindex="0" aria-label="Track position" aria-valuemin="0" aria-valuemax="245" aria-valuenow="38">
+              <canvas></canvas>
+              <span class="wp__tip" data-role="tip" aria-hidden="true">0:00</span>
+            </div>
+            <span class="wp__time" data-role="total" aria-hidden="true">4:05</span>
+          </div>
+          <div class="wp__extras">
+            <button class="wp-speed" type="button" data-role="speed"><span class="sr-only">Playback speed</span><span data-role="speed-label">1×</span></button>
+            <div class="wp-vol">
+              <button class="wp-btn" type="button" data-role="mute" aria-label="Mute">
+                <svg class="i-vol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="v-body" d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="v-w1" d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path class="v-w2" d="M18.3 6.5a7.8 7.8 0 0 1 0 11"/><path class="v-x" d="M16 9.5l5 5m0-5-5 5"/></svg>
+              </button>
+              <input class="wp-vol__range" type="range" min="0" max="100" step="1" value="72" data-role="volume" aria-label="Volume">
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <aside class="keys" aria-labelledby="keys-title">
+        <h3 id="keys-title">Keyboard on the waveform</h3>
+        <dl class="keys__list">
+          <div><dt><kbd>←</kbd><kbd>→</kbd></dt><dd>Back or forward 5 seconds</dd></div>
+          <div><dt><kbd>PgUp</kbd><kbd>PgDn</kbd></dt><dd>Jump 30 seconds</dd></div>
+          <div><dt><kbd>Home</kbd><kbd>End</kbd></dt><dd>Start or end of the track</dd></div>
+          <div><dt><kbd>Space</kbd></dt><dd>Play or pause</dd></div>
+        </dl>
+        <p class="keys__hint">
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="2" y="7" width="2.4" height="6" rx="1.2"/><rect x="6.4" y="3" width="2.4" height="14" rx="1.2"/><rect x="10.8" y="5.5" width="2.4" height="9" rx="1.2"/><rect x="15.2" y="8" width="2.4" height="4" rx="1.2"/></svg>
+          <span>Hover the waveform to preview a timestamp, then click or drag to jump there.</span>
+        </p>
+      </aside>
+    </section>
+
+    <!-- ===== Variant 3: mini floating player ===== -->
+    <section class="variant variant--mini" aria-labelledby="variant-mini">
+      <div class="variant__head">
+        <h2 id="variant-mini">Mini floating</h2>
+        <p>Stays on top while people read</p>
+      </div>
+      <div class="mini-stage">
+        <div class="mini-stage__page">
+          <p class="mini-stage__kicker">Journal · 6 min read</p>
+          <h3>Recording the tide at 4 a.m.</h3>
+          <p>We left two microphones on the old ferry pier for six nights. What came back was not silence: rope creak, gull chatter and the low hum of harbor cranes that never quite stops.</p>
+          <p>Every track on Saltwerry Radio starts from those tapes. Press play below and keep reading; the player stays docked in the corner.</p>
+        </div>
+        <article class="wp wp--mini" data-wave-player data-variant="mini" data-track="2" data-position="112" aria-label="Mini player">
+          <div class="wp__cover" data-role="cover" aria-hidden="true"></div>
+          <div class="wp__heading">
+            <p class="wp__title" data-role="title">Copper Lungs</p>
+            <p class="wp__artist" data-role="artist">Marrowtide</p>
+          </div>
+          <div class="wp__transport">
+            <button class="wp-play" type="button" data-role="play" aria-label="Play">
+              <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.6v12.8a1.1 1.1 0 0 0 1.68.94l10.2-6.4a1.1 1.1 0 0 0 0-1.880L9.68 4.66A1.1 1.1 0 0 0 8 5.6z"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4.4" height="14" rx="1.4"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.4"/></svg>
+            </button>
+            <button class="wp-btn" type="button" data-role="next" aria-label="Next track">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="16.6" y="5" width="2.4" height="14" rx="1.2"/><path d="M5 6.3v11.4a1 1 0 0 0 1.53.85l8.27-4.85a2 2 0 0 0 0-3.4L6.53 5.45A1 1 0 0 0 5 6.3z"/></svg>
+            </button>
+          </div>
+          <div class="wp__wave" data-role="wave" role="slider" tabindex="0" aria-label="Track position" aria-valuemin="0" aria-valuemax="178" aria-valuenow="112">
+            <canvas></canvas>
+            <span class="wp__tip" data-role="tip" aria-hidden="true">0:00</span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <footer class="stage__note">
+    <p>Saltwerry Radio, its artists and its tracks are fictional, created for this demo. Playback is simulated; no audio is loaded.</p>
+  </footer>
+</main>
+<script src="audio-player-waveform.js"></script>
+</body>
+</html>

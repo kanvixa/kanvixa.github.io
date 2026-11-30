@@ -17,7 +17,7 @@ window.KX_PT = {
   'Scroll position is camera position. Scroll back up to fly back out.': 'A rolagem comanda a câmera. Role para cima e ela sai de volta.',
 
   // hub: barra e menu
-  'Nortiq Hub, demo with sample data': 'Nortiq Hub, demonstração com dados de exemplo',
+  'Quorvik Hub, demo with sample data': 'Quorvik Hub, demonstração com dados de exemplo',
   'Home': 'Início',
   'Effects': 'Efeitos',
   'work': 'trabalho',
@@ -93,7 +93,7 @@ window.KX_PT = {
   'The dashboard shows it': 'O painel mostra',
   'Invoices posted today: from 128 to 129.': 'Notas lançadas hoje: de 128 para 129.',
 
-  // Ledgra
+  // Balvio
   'Finance and accounting in one place, with month-end close in sight.': 'Financeiro e contábil em um só lugar, com o fechamento do mês à vista.',
   'accounts reconciled': 'contas conciliadas',
   'open issues': 'pendências abertas',

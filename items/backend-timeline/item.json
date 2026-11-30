@@ -4,7 +4,21 @@
   "kind": "component",
   "category": "Components / product demos and documentation",
   "description": "An animated timeline that shows what the server did for one action, request by request: each step enters in order with its method, route, duration and status, and opens to show a short request and response. A total time bar, Replay, Pause and Skip to end controls and a second scenario with a failure and a retry are included, all driven by one array of steps.",
-  "tags": ["timeline", "api", "requests", "waterfall", "product-demo", "documentation", "animation", "retry", "playback", "aria-live", "vanilla-js", "no-build", "no-dependencies"],
+  "tags": [
+    "timeline",
+    "api",
+    "requests",
+    "waterfall",
+    "product-demo",
+    "documentation",
+    "animation",
+    "retry",
+    "playback",
+    "aria-live",
+    "vanilla-js",
+    "no-build",
+    "no-dependencies"
+  ],
   "tier": {
     "value": "M",
     "reason": "One component with a small playback engine (plan, pause, skip, replay), expandable details and two scenarios, on static example data."
@@ -12,25 +26,89 @@
   "free": false,
   "source": {
     "folder": "demos/backend-timeline/",
-    "files": ["index.html", "backend-timeline.css", "backend-timeline.js"],
+    "files": [
+      "index.html",
+      "backend-timeline.css",
+      "backend-timeline.js"
+    ],
     "note": "Self-contained: no images and no network requests. The timeline replays the STEPS array; nothing is sent to a server."
   },
   "files": [
-    { "path": "src/{{brand}}/backend-timeline/BackendTimeline.<ext>", "from": "backend-timeline.js", "role": "the component: playTimeline(container, steps, options), planTimeline, stateAt, summarize, DEFAULTS and STATUS; extension follows the detected stack" },
-    { "path": "src/{{brand}}/backend-timeline/backend-timeline.css", "from": "backend-timeline.css", "role": "variables, the component styles (.bt and below) and the styles of the demo page" },
-    { "path": "src/{{brand}}/backend-timeline/steps.<ext>", "from": "backend-timeline.js", "role": "the example data: STEPS, STEPS_WITH_RETRY and SCENARIOS" },
-    { "path": "src/{{brand}}/backend-timeline/BackendTimelineDemo.<ext>", "from": "index.html", "role": "optional demo page: the small invoice screen with the action button, the scenario selector and the container of the timeline (startDemo in the script)" }
+    {
+      "path": "src/{{brand}}/backend-timeline/BackendTimeline.<ext>",
+      "from": "backend-timeline.js",
+      "role": "the component: playTimeline(container, steps, options), planTimeline, stateAt, summarize, DEFAULTS and STATUS; extension follows the detected stack"
+    },
+    {
+      "path": "src/{{brand}}/backend-timeline/backend-timeline.css",
+      "from": "backend-timeline.css",
+      "role": "variables, the component styles (.bt and below) and the styles of the demo page"
+    },
+    {
+      "path": "src/{{brand}}/backend-timeline/steps.<ext>",
+      "from": "backend-timeline.js",
+      "role": "the example data: STEPS, STEPS_WITH_RETRY and SCENARIOS"
+    },
+    {
+      "path": "src/{{brand}}/backend-timeline/BackendTimelineDemo.<ext>",
+      "from": "index.html",
+      "role": "optional demo page: the small invoice screen with the action button, the scenario selector and the container of the timeline (startDemo in the script)"
+    }
   ],
   "dependencies": [],
   "props": [
-    { "name": "playTimeline(container, steps, options)", "where": "backend-timeline.js", "type": "function returning { replay, pause, resume, skip, destroy }", "default": "plays at once (autoplay true)", "note": "Writes the whole timeline into container. Call destroy() before removing the container; it cancels the animation frame and empties the container." },
-    { "name": "STEPS / STEPS_WITH_RETRY", "where": "backend-timeline.js", "type": "{ name, method, path, durationMs, status, note, attempt, request, response }[]", "default": "5 steps, 530 ms in total, one warning / 6 steps, 2,022 ms, one failure and one retry", "note": "status is 'ok', 'warn' or 'fail'. attempt 2 or more marks a retry. request and response are plain strings shown in code blocks. The run counts as failed only when the last step has status 'fail'." },
-    { "name": "SCENARIOS", "where": "backend-timeline.js", "type": "{ [key]: { label, steps } }", "default": "success ('Successful approval') and retry ('Failure and retry')", "note": "Used only by the demo page; each key becomes a scenario button." },
-    { "name": "DEFAULTS (options)", "where": "backend-timeline.js", "type": "{ title, timeScale, minStepMs, maxStepMs, gapMs, autoplay, reducedMotion, onPlay, onDone }", "default": "{ 'Server timeline', 4, 450, 1600, 160, true, null, null, null }", "note": "Screen time of a step is durationMs x timeScale, kept between minStepMs and maxStepMs. reducedMotion null follows the system setting; true shows the final state at once. onDone receives { totalMs, warnings, failures, retries, failed, text }." },
-    { "name": "STATUS", "where": "backend-timeline.js", "type": "{ ok, warn, fail: { label, icon } }", "default": "OK ✓, Warning !, Failed ×" },
-    { "name": "Colors", "where": "backend-timeline.css, :root", "type": "CSS color", "default": "--bg #0b0c0a, --card #151713, --line #262a22, --text #f1f3ec, --muted #9aa191, --accent #c8f060, --on-accent #0b0c0a, --warn #e8b84a, --fail #ff7a66, --code-bg #0f110d" },
-    { "name": "Measures and timing", "where": "backend-timeline.css, :root", "type": "CSS length / time", "default": "--screen-w 400px, --panel-h 560px, --detail-max-h 180px, --step-in 280ms, --gap 16px, --radius 12px, --touch 44px" },
-    { "name": "Texts", "where": "backend-timeline.js and index.html", "type": "string", "default": "'Replay', 'Pause', 'Resume', 'Skip to end', 'Running', 'Details', 'Request', 'Response', 'Step N of M', the summary sentence built in summarize(), the invoice texts of the demo page" }
+    {
+      "name": "playTimeline(container, steps, options)",
+      "where": "backend-timeline.js",
+      "type": "function returning { replay, pause, resume, skip, destroy }",
+      "default": "plays at once (autoplay true)",
+      "note": "Writes the whole timeline into container. Call destroy() before removing the container; it cancels the animation frame and empties the container."
+    },
+    {
+      "name": "STEPS / STEPS_WITH_RETRY",
+      "where": "backend-timeline.js",
+      "type": "{ name, method, path, durationMs, status, note, attempt, request, response }[]",
+      "default": "5 steps, 530 ms in total, one warning / 6 steps, 2,022 ms, one failure and one retry",
+      "note": "status is 'ok', 'warn' or 'fail'. attempt 2 or more marks a retry. request and response are plain strings shown in code blocks. The run counts as failed only when the last step has status 'fail'."
+    },
+    {
+      "name": "SCENARIOS",
+      "where": "backend-timeline.js",
+      "type": "{ [key]: { label, steps } }",
+      "default": "success ('Successful approval') and retry ('Failure and retry')",
+      "note": "Used only by the demo page; each key becomes a scenario button."
+    },
+    {
+      "name": "DEFAULTS (options)",
+      "where": "backend-timeline.js",
+      "type": "{ title, timeScale, minStepMs, maxStepMs, gapMs, autoplay, reducedMotion, onPlay, onDone }",
+      "default": "{ 'Server timeline', 4, 450, 1600, 160, true, null, null, null }",
+      "note": "Screen time of a step is durationMs x timeScale, kept between minStepMs and maxStepMs. reducedMotion null follows the system setting; true shows the final state at once. onDone receives { totalMs, warnings, failures, retries, failed, text }."
+    },
+    {
+      "name": "STATUS",
+      "where": "backend-timeline.js",
+      "type": "{ ok, warn, fail: { label, icon } }",
+      "default": "OK ✓, Warning !, Failed ×"
+    },
+    {
+      "name": "Colors",
+      "where": "backend-timeline.css, :root",
+      "type": "CSS color",
+      "default": "--bg #0b0c0a, --card #151713, --line #262a22, --text #f1f3ec, --muted #9aa191, --accent #c8f060, --on-accent #0b0c0a, --warn #e8b84a, --fail #ff7a66, --code-bg #0f110d"
+    },
+    {
+      "name": "Measures and timing",
+      "where": "backend-timeline.css, :root",
+      "type": "CSS length / time",
+      "default": "--screen-w 400px, --panel-h 560px, --detail-max-h 180px, --step-in 280ms, --gap 16px, --radius 12px, --touch 44px"
+    },
+    {
+      "name": "Texts",
+      "where": "backend-timeline.js and index.html",
+      "type": "string",
+      "default": "'Replay', 'Pause', 'Resume', 'Skip to end', 'Running', 'Details', 'Request', 'Response', 'Step N of M', the summary sentence built in summarize(), the invoice texts of the demo page"
+    }
   ],
   "a11y": {
     "reducedMotion": "With prefers-reduced-motion: reduce (or options.reducedMotion true) playTimeline shows every step in its final state at once, with the total bar full and the summary written, and the CSS disables the entry animation and the spinner. Replay shows the same final state again.",
@@ -53,5 +131,7 @@
       "The warning and failure colors were chosen by eye against the dark card; their contrast was not measured.",
       "The author syntax-checked the script and ran Node assertions on the pure functions (plan, state at a time, summary), but the demo was not run in a browser by the author; layout, animation and screen reader behavior described here are read from the code."
     ]
-  }
+  },
+  "fictionalContent": false,
+  "inventedNames": []
 }

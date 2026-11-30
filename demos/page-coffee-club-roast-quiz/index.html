@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tostavi Coffee Club · Find your roast</title>
+<meta name="description" content="Tostavi Coffee Club: two rotating roasts a month, matched to your taste by a five-question roast quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;display=swap">
+<link rel="stylesheet" href="page-coffee-club-roast-quiz.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+
+<!-- Shared icons, referenced with <use> -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 32 32"><path d="M16 3c1.5 5 7.5 7.6 7.5 15A7.5 7.5 0 0 1 8.5 18c0-3.4 1.6-5.8 3.6-7.6.2 2.6 1.4 4.2 3 4.9C14 11 14.8 6.6 16 3z" fill="currentColor"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 32"><path d="M4 8h16l2 22H2z" fill="currentColor"/><path d="M4 9V4l2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2v5z" fill="currentColor" opacity=".7"/><rect x="7" y="14" width="10" height="9" rx="2" fill="#FFF6EC"/></symbol>
+  <symbol id="i-avatar" viewBox="0 0 48 48"><circle cx="24" cy="19" r="8" fill="#FFF6EC"/><path d="M9 42c2-8 8-12 15-12s13 4 15 12" fill="#FFF6EC"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="spark" viewBox="-10 -10 20 20"><path d="M0-10 2.2-2.2 10 0 2.2 2.2 0 10-2.2 2.2-10 0-2.2-2.2z" fill="currentColor"/></symbol>
+  <symbol id="bag-shape" viewBox="0 0 104 210">
+    <path d="M6 26V10l6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 4-4 4 4v16z" style="fill:var(--bag-crimp)"/>
+    <path d="M8 24h88l6 182a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" style="fill:var(--bag-fill)"/>
+    <path d="M16 30h8l-3 170h-8z" fill="#fff" opacity=".16"/>
+  </symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="#top" aria-label="Tostavi Coffee Club, back to top">
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#i-flame"/></svg></span>
+      <span class="brand__name">Tostavi</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu" data-nav-toggle>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+      <ul id="nav-menu" class="nav__menu">
+        <li><a href="#quiz">Roast quiz</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#calendar">Calendar</a></li>
+        <li><a href="#plans">Plans</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--primary btn--sm nav__cta" href="#plans">Start my club</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top" data-hero aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Now roasting: the Harvest Arrivals box</p>
+        <h1 class="hero__title" id="hero-title">Coffee that gets a little <em>braver</em> every month.</h1>
+        <p class="hero__lead">Two freshly roasted coffees in one box, matched to how you actually drink them. Take the 60-second quiz and we'll pick your roast.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary btn--lg" href="#quiz">Find your roast <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost btn--lg" href="#plans">See plans from $12.80</a>
+        </div>
+        <ul class="trust">
+          <li>
+            <span class="avatars" aria-hidden="true">
+              <span class="avatar avatar--xs" style="--av:#9B7BFF"><svg viewBox="0 0 48 48"><use href="#i-avatar"/></svg></span>
+              <span class="avatar avatar--xs" style="--av:#3DD6B5"><svg viewBox="0 0 48 48"><use href="#i-avatar"/></svg></span>
+              <span class="avatar avatar--xs" style="--av:#FF7A59"><svg viewBox="0 0 48 48"><use href="#i-avatar"/></svg></span>
+            </span>
+            <span><strong class="trust__score">4.9</strong> <span>from 12,480 member reviews</span></span>
+          </li>
+          <li><span class="trust__tick" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span>Roasted Monday, shipped Tuesday</li>
+          <li><span class="trust__tick" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span>Skip or cancel anytime</li>
+        </ul>
+      </div>
+
+      <div class="hero__art">
+        <div class="art-card" data-loop>
+          <svg class="box-svg" viewBox="0 0 480 440" role="img" aria-labelledby="hero-art-title">
+            <title id="hero-art-title">An open Tostavi box with two coffee bags and a tasting postcard</title>
+            <defs>
+              <linearGradient id="g-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A6B"/><stop offset="1" stop-color="#E85F3E"/></linearGradient>
+              <linearGradient id="g-inner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8F3320"/><stop offset="1" stop-color="#C64B2F"/></linearGradient>
+              <linearGradient id="g-flap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB49C"/><stop offset="1" stop-color="#FF8F70"/></linearGradient>
+              <clipPath id="clip-mouth"><rect x="0" y="0" width="480" height="300"/></clipPath>
+            </defs>
+
+            <ellipse cx="240" cy="398" rx="200" ry="16" fill="#000" opacity=".3"/>
+
+            <polygon class="b-flap-back" points="130,200 350,200 364,144 116,144" fill="url(#g-flap)"/>
+            <polygon class="b-flap-l" points="100,236 130,200 70,170 36,212" fill="#FF9475"/>
+            <polygon class="b-flap-r" points="380,236 350,200 410,170 444,212" fill="#FF9475"/>
+            <polygon points="100,236 130,200 350,200 380,236" fill="url(#g-inner)"/>
+
+            <g clip-path="url(#clip-mouth)">
+              <g class="b-rise b-rise--a">
+                <g class="b-bob b-bob--a">
+                  <g transform="translate(138 84) rotate(-7 52 105)">
+                    <use href="#bag-shape" width="104" height="210" style="--bag-fill:#9B7BFF;--bag-crimp:#7E5CF0"/>
+                    <rect x="14" y="62" width="76" height="94" rx="9" fill="#FFF6EC"/>
+                    <path d="M14 71a9 9 0 0 1 9-9h58a9 9 0 0 1 9 9v13H14z" fill="#2B1B3D"/>
+                    <text class="svg-brand" x="52" y="77" text-anchor="middle">TOSTAVI</text>
+                    <text class="svg-roast" x="52" y="108" text-anchor="middle">Light</text>
+                    <text class="svg-small" x="52" y="122" text-anchor="middle">Huila, Colombia</text>
+                    <ellipse cx="43" cy="140" rx="6" ry="8" fill="#D99A5B" transform="rotate(-20 43 140)"/>
+                    <ellipse cx="61" cy="140" rx="6" ry="8" fill="#D99A5B" transform="rotate(25 61 140)"/>
+                  </g>
+                </g>
+              </g>
+              <g class="b-rise b-rise--b">
+                <g class="b-bob b-bob--b">
+                  <g transform="translate(236 70) rotate(6 52 105)">
+                    <use href="#bag-shape" width="104" height="210" style="--bag-fill:#3DD6B5;--bag-crimp:#25B897"/>
+                    <rect x="14" y="62" width="76" height="94" rx="9" fill="#FFF6EC"/>
+                    <path d="M14 71a9 9 0 0 1 9-9h58a9 9 0 0 1 9 9v13H14z" fill="#2B1B3D"/>
+                    <text class="svg-brand" x="52" y="77" text-anchor="middle">TOSTAVI</text>
+                    <text class="svg-roast" x="52" y="108" text-anchor="middle">Dark</text>
+                    <text class="svg-small" x="52" y="122" text-anchor="middle">Minas, Brazil</text>
+                    <ellipse cx="43" cy="140" rx="6" ry="8" fill="#5A2E1C" transform="rotate(-20 43 140)"/>
+                    <ellipse cx="61" cy="140" rx="6" ry="8" fill="#5A2E1C" transform="rotate(25 61 140)"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            <rect x="100" y="236" width="280" height="156" rx="8" fill="url(#g-front)"/>
+            <rect x="100" y="236" width="280" height="8" fill="#FFB39E" opacity=".75"/>
+            <circle cx="300" cy="284" r="20" fill="#2B1B3D"/>
+            <use href="#i-flame" x="287" y="270" width="26" height="26" style="color:#FF7A59"/>
+            <text class="svg-box-brand" x="300" y="338" text-anchor="middle">TOSTAVI</text>
+            <text class="svg-box-sub" x="300" y="358" text-anchor="middle">COFFEE CLUB</text>
+
+            <g class="b-card">
+              <g transform="translate(36 272) rotate(-9)">
+                <rect width="176" height="112" rx="10" fill="#FFF6EC"/>
+                <rect x="136" y="12" width="28" height="34" rx="3" fill="#3DD6B5"/>
+                <path d="M140 40l7-10 5 6 4-4 6 8z" fill="#2B1B3D"/>
+                <circle cx="124" cy="30" r="14" fill="none" stroke="#9B7BFF" stroke-width="2" stroke-dasharray="3 3"/>
+                <text class="svg-card-title" x="14" y="38">Hello from Huila!</text>
+                <rect x="14" y="54" width="96" height="4" rx="2" fill="#2B1B3D" opacity=".18"/>
+                <rect x="14" y="64" width="80" height="4" rx="2" fill="#2B1B3D" opacity=".18"/>
+                <rect x="14" y="74" width="88" height="4" rx="2" fill="#2B1B3D" opacity=".18"/>
+                <text class="svg-card-small" x="14" y="98">Brew at 93 °C · 1:16</text>
+              </g>
+            </g>
+
+            <g>
+              <ellipse cx="420" cy="392" rx="9" ry="12" fill="#5A2E1C" transform="rotate(30 420 392)"/>
+              <path d="M416 384c4 4 4 12 8 16" stroke="#2B1B3D" stroke-width="1.6" fill="none" opacity=".6"/>
+              <ellipse cx="448" cy="404" rx="7" ry="10" fill="#C8773F" transform="rotate(-25 448 404)"/>
+            </g>
+
+            <use class="b-spark" href="#spark" x="50" y="96" width="22" height="22" style="color:#3DD6B5"/>
+            <use class="b-spark b-spark--2" href="#spark" x="416" y="92" width="28" height="28" style="color:#FF7A59"/>
+            <use class="b-spark b-spark--3" href="#spark" x="440" y="134" width="14" height="14" style="color:#FFF6EC"/>
+            <use class="b-spark b-spark--4" href="#spark" x="204" y="34" width="16" height="16" style="color:#9B7BFF"/>
+          </svg>
+
+          <p class="float-chip float-chip--a"><span class="dot" style="--dot:var(--roast-light)" aria-hidden="true"></span><span>Light Bright <small>peach · jasmine</small></span></p>
+          <p class="float-chip float-chip--b"><span class="dot" style="--dot:var(--roast-dark)" aria-hidden="true"></span><span>Dark Velvet <small>cocoa · molasses</small></span></p>
+          <p class="float-badge"><span>Free shipping</span><strong>on 2+ bags</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="section quiz-section" id="quiz" aria-labelledby="quiz-title">
+    <div class="wrap">
+      <header class="section-head section-head--center">
+        <p class="kicker">60-second roast quiz</p>
+        <h2 id="quiz-title">Five questions. One roast that tastes like you.</h2>
+        <p>No coffee jargon. Pick what feels right and we'll do the matching.</p>
+      </header>
+
+      <div class="quiz" data-quiz>
+        <div class="quiz__top">
+          <ol class="quiz__steps" data-quiz-steps aria-hidden="true"></ol>
+          <p class="quiz__count" data-quiz-count>Question 1 of 5</p>
+          <div class="quiz__progress" data-quiz-progress role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span class="quiz__bar" data-quiz-bar></span></div>
+        </div>
+
+        <div class="quiz__body" data-quiz-body>
+          <noscript><p class="quiz__noscript">Turn on JavaScript to take the quiz, or jump straight to the plans.</p></noscript>
+        </div>
+
+        <div class="result" data-quiz-result hidden tabindex="-1" role="region" aria-labelledby="result-name">
+          <div class="result__visual">
+            <svg class="meter" viewBox="0 0 260 172" role="img" aria-labelledby="meter-title">
+              <title id="meter-title">Roast level meter</title>
+              <defs>
+                <linearGradient id="roast-grad" x1="30" y1="0" x2="230" y2="0" gradientUnits="userSpaceOnUse" data-roast-grad>
+                  <stop offset="0" stop-color="#F6D9A9"/><stop offset=".35" stop-color="#E3A15C"/><stop offset=".65" stop-color="#A9552A"/><stop offset="1" stop-color="#3B1E15"/>
+                </linearGradient>
+              </defs>
+              <path d="M30 140A100 100 0 0 1 230 140" fill="none" stroke="#FFF6EC" stroke-opacity=".08" stroke-width="36" stroke-linecap="round"/>
+              <path d="M30 140A100 100 0 0 1 230 140" fill="none" stroke="url(#roast-grad)" stroke-width="22" stroke-linecap="round"/>
+              <g stroke="#2B1B3D" stroke-width="3" stroke-linecap="round">
+                <line x1="130" y1="29" x2="130" y2="51" transform="rotate(-18 130 140)"/>
+                <line x1="130" y1="29" x2="130" y2="51" transform="rotate(27 130 140)"/>
+              </g>
+              <text class="meter__zone" data-zone="light" x="34" y="168" text-anchor="middle">Light</text>
+              <text class="meter__zone" data-zone="balanced" x="130" y="14" text-anchor="middle">Balanced</text>
+              <text class="meter__zone" data-zone="dark" x="226" y="168" text-anchor="middle">Dark</text>
+              <g data-needle transform="rotate(-90 130 140)">
+                <path d="M125 140L130 56l5 84z" fill="#FFF6EC"/>
+                <circle cx="130" cy="140" r="11" fill="#FF7A59"/>
+                <circle cx="130" cy="140" r="4" fill="#2B1B3D"/>
+              </g>
+            </svg>
+            <p class="meter__read"><span data-meter-value>0</span><small>/100 roast level</small></p>
+            <svg class="result-bag" viewBox="0 0 160 210" role="img" aria-labelledby="bag-title" data-result-bag>
+              <title id="bag-title">Coffee bag tinted to your roast level</title>
+              <path class="bag-crimp" d="M20 42V22l6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6V42z"/>
+              <path class="bag-body" d="M22 40h116l8 156a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8z"/>
+              <path d="M30 48h9l-4 148h-9z" fill="#fff" opacity=".14"/>
+              <rect x="36" y="78" width="88" height="98" rx="10" fill="#FFF6EC"/>
+              <path class="bag-accent" d="M36 88a10 10 0 0 1 10-10h68a10 10 0 0 1 10 10v16H36z"/>
+              <text class="svg-brand svg-brand--dark" x="80" y="96" text-anchor="middle">TOSTAVI</text>
+              <text class="svg-roast" x="80" y="132" text-anchor="middle" data-bag-name>Roast</text>
+              <g class="bag-beans">
+                <ellipse cx="66" cy="154" rx="6" ry="8" transform="rotate(-24 66 154)"/>
+                <ellipse cx="80" cy="157" rx="6" ry="8" transform="rotate(8 80 157)"/>
+                <ellipse cx="94" cy="153" rx="6" ry="8" transform="rotate(30 94 153)"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="result__copy">
+            <p class="kicker">Your roast match</p>
+            <h3 class="result__name" id="result-name" data-result-name>Reading your answers…</h3>
+            <p class="result__notes" data-result-notes>Tasting notes</p>
+            <p class="result__blurb" data-result-blurb>Your cup profile is on its way.</p>
+            <ul class="result__answers" data-result-answers aria-label="Your answers"></ul>
+            <div class="result__plan">
+              <p class="result__plan-label">Recommended plan</p>
+              <p class="result__plan-name" data-result-plan>Duo · 2 bags a month</p>
+              <p class="result__plan-price" data-result-price></p>
+            </div>
+            <div class="result__actions">
+              <button class="btn btn--primary" type="button" data-result-choose>Choose this plan</button>
+              <button class="btn btn--ghost" type="button" data-quiz-restart>Retake quiz</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz__foot">
+          <button class="btn btn--ghost btn--sm" type="button" data-quiz-back disabled><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back"/></svg>Back</button>
+          <a class="quiz__skip" href="#plans">Skip to plans</a>
+        </div>
+        <p class="sr-only" aria-live="polite" data-quiz-live></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="section how" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <p class="kicker kicker--coral">How it works</p>
+        <h2 id="how-title">From quiz to cup in four easy beats.</h2>
+        <p>We roast to order every week, so nothing sits on a shelf.</p>
+      </header>
+      <ol class="steps">
+        <li class="step" data-reveal style="--i:0;--tone:#FF7A59">
+          <span class="step__icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h14v20H9z"/><path d="M13 12h6M13 17h6M13 22h3"/></svg></span>
+          <span class="step__num">01</span>
+          <h3>Take the roast quiz</h3>
+          <p>Five playful questions, about a minute. Your answers become a roast profile.</p>
+        </li>
+        <li class="step" data-reveal style="--i:1;--tone:#9B7BFF">
+          <span class="step__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#i-flame"/></svg></span>
+          <span class="step__num">02</span>
+          <h3>We roast on Monday</h3>
+          <p>Small 12 kg batches, rested for 48 hours so the flavor settles before it ships.</p>
+        </li>
+        <li class="step" data-reveal style="--i:2;--tone:#3DD6B5">
+          <span class="step__icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l11-5 11 5v12l-11 5-11-5z"/><path d="M5 11l11 5 11-5M16 16v12"/></svg></span>
+          <span class="step__num">03</span>
+          <h3>Your box lands midweek</h3>
+          <p>Two 250 g bags, a tasting postcard and brew notes, in a fully compostable box.</p>
+        </li>
+        <li class="step" data-reveal style="--i:3;--tone:#FFC94D">
+          <span class="step__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span>
+          <span class="step__num">04</span>
+          <h3>Rate, tweak, repeat</h3>
+          <p>Thumbs up or down on each bag and next month's pair adapts to you.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ CALENDAR ============ -->
+  <section class="section calendar on-dark" id="calendar" aria-labelledby="cal-title">
+    <div class="wrap cal__head">
+      <header class="section-head" data-reveal>
+        <p class="kicker kicker--mint">12-month roast calendar</p>
+        <h2 id="cal-title">A new pair every month, all year long.</h2>
+        <p>Here is what is roasting next. Members can swap either bag until the Thursday before it ships.</p>
+      </header>
+      <div class="cal__nav">
+        <button class="icon-btn" type="button" aria-label="Previous months" data-cal-prev><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+        <button class="icon-btn" type="button" aria-label="Next months" data-cal-next><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+      </div>
+    </div>
+    <div class="cal__scroller" data-cal-scroller tabindex="0" role="region" aria-label="Roast calendar">
+      <ol class="cal__track" data-cal-track></ol>
+    </div>
+    <ul class="cal__legend wrap">
+      <li><span class="lvl lvl--light" aria-hidden="true"></span>Light</li>
+      <li><span class="lvl lvl--balanced" aria-hidden="true"></span>Balanced</li>
+      <li><span class="lvl lvl--dark" aria-hidden="true"></span>Dark</li>
+    </ul>
+  </section>
+
+  <!-- ============ PLANS ============ -->
+  <section class="section plans" id="plans" aria-labelledby="plans-title">
+    <div class="wrap">
+      <header class="section-head section-head--center" data-reveal>
+        <p class="kicker">Plans</p>
+        <h2 id="plans-title">Pick a box size. Commit longer, pay less.</h2>
+        <p>Every plan ships two rotating roasts per box, freshly roasted on Monday. Prices per month.</p>
+      </header>
+
+      <fieldset class="seg" data-reveal>
+        <legend class="sr-only">Billing period</legend>
+        <label><input class="sr-only" type="radio" name="billing" value="monthly"><span>Monthly</span></label>
+        <label><input class="sr-only" type="radio" name="billing" value="quarterly" checked><span>Quarterly <em>−10%</em></span></label>
+        <label><input class="sr-only" type="radio" name="billing" value="annual"><span>Annual <em>−20%</em></span></label>
+      </fieldset>
+
+      <div class="plans__grid">
+        <article class="plan" data-plan="solo" data-reveal style="--i:0">
+          <div class="plan__head">
+            <h3 class="plan__name">Solo</h3>
+            <span class="plan__bags" aria-hidden="true" style="color:#3DD6B5"><svg viewBox="0 0 24 32"><use href="#i-bag"/></svg></span>
+          </div>
+          <p class="plan__desc">One bag a month for the solo sipper.</p>
+          <p class="plan__price"><s class="plan__was" data-was-wrap><span class="sr-only">Regular price</span> <span data-was>$16.00</span></s> <strong data-price>$14.40</strong><span class="plan__per">/mo</span></p>
+          <p class="plan__meta"><span data-per-bag>$14.40 per bag</span> · <span data-billed>$43.20 every 3 months</span></p>
+          <p class="plan__save" data-save>You save $19.20 a year</p>
+          <ul class="plan__list">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>250 g per bag, whole bean or ground</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Tasting postcard and brew guide</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Shipping $4.90</li>
+          </ul>
+          <button class="btn btn--dark plan__btn" type="button" data-plan-select="solo" data-label="Choose Solo" aria-pressed="false">Choose Solo</button>
+        </article>
+
+        <article class="plan plan--popular" data-plan="duo" data-reveal style="--i:1">
+          <p class="plan__ribbon">Most popular</p>
+          <div class="plan__head">
+            <h3 class="plan__name">Duo</h3>
+            <span class="plan__bags" aria-hidden="true"><svg viewBox="0 0 24 32" style="color:#9B7BFF"><use href="#i-bag"/></svg><svg viewBox="0 0 24 32" style="color:#FF7A59"><use href="#i-bag"/></svg></span>
+          </div>
+          <p class="plan__desc">Two roasts side by side. Our signature box.</p>
+          <p class="plan__price"><s class="plan__was" data-was-wrap><span class="sr-only">Regular price</span> <span data-was>$29.00</span></s> <strong data-price>$26.10</strong><span class="plan__per">/mo</span></p>
+          <p class="plan__meta"><span data-per-bag>$13.05 per bag</span> · <span data-billed>$78.30 every 3 months</span></p>
+          <p class="plan__save" data-save>You save $34.80 a year</p>
+          <ul class="plan__list">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>250 g per bag, whole bean or ground</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Tasting postcard and brew guide</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Free shipping</li>
+          </ul>
+          <button class="btn btn--dark plan__btn" type="button" data-plan-select="duo" data-label="Choose Duo" aria-pressed="true">Selected</button>
+        </article>
+
+        <article class="plan" data-plan="crew" data-reveal style="--i:2">
+          <div class="plan__head">
+            <h3 class="plan__name">Crew</h3>
+            <span class="plan__bags" aria-hidden="true"><svg viewBox="0 0 24 32" style="color:#9B7BFF"><use href="#i-bag"/></svg><svg viewBox="0 0 24 32" style="color:#FF7A59"><use href="#i-bag"/></svg><svg viewBox="0 0 24 32" style="color:#3DD6B5"><use href="#i-bag"/></svg><svg viewBox="0 0 24 32" style="color:#2B1B3D"><use href="#i-bag"/></svg></span>
+          </div>
+          <p class="plan__desc">Four bags for households and tiny offices.</p>
+          <p class="plan__price"><s class="plan__was" data-was-wrap><span class="sr-only">Regular price</span> <span data-was>$52.00</span></s> <strong data-price>$46.80</strong><span class="plan__per">/mo</span></p>
+          <p class="plan__meta"><span data-per-bag>$11.70 per bag</span> · <span data-billed>$140.40 every 3 months</span></p>
+          <p class="plan__save" data-save>You save $62.40 a year</p>
+          <ul class="plan__list">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>250 g per bag, whole bean or ground</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Free shipping</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Bonus sampler every quarter</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Priority access to rare lots</li>
+          </ul>
+          <button class="btn btn--dark plan__btn" type="button" data-plan-select="crew" data-label="Choose Crew" aria-pressed="false">Choose Crew</button>
+        </article>
+      </div>
+
+      <div class="plan-summary on-dark" data-reveal>
+        <div class="plan-summary__info">
+          <p class="plan-summary__label">Your box</p>
+          <p class="plan-summary__plan" data-summary-plan>Duo · 2 bags a month</p>
+          <p class="plan-summary__meta"><span data-summary-price>$26.10/mo · billed every 3 months</span> <span class="plan-summary__roast" data-summary-roast>Roast: a curated pair until you take the quiz</span></p>
+        </div>
+        <button class="btn btn--primary btn--lg" type="button" data-start>Start my club</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REVIEWS ============ -->
+  <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+    <div class="wrap">
+      <div class="reviews__head">
+        <header class="section-head" data-reveal>
+          <p class="kicker kicker--coral">Member reviews</p>
+          <h2 id="reviews-title">Members who found their roast.</h2>
+        </header>
+        <div class="score" data-reveal>
+          <p class="score__num">4.9</p>
+          <div>
+            <span class="stars" role="img" aria-label="Rated 4.9 out of 5"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span>
+            <p class="score__sub">from 12,480 member reviews</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reviews__grid">
+        <figure class="review" data-reveal style="--i:0">
+          <span class="stars" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span>
+          <blockquote><p>The quiz put me on Light Bright and I was skeptical. Three boxes in, my pour-over finally tastes like the café down the street.</p></blockquote>
+          <figcaption><span class="avatar" style="--av:#9B7BFF" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-avatar"/></svg></span><span><strong>Lia Fontes, Lisbon</strong><span>Duo · member since 2023</span></span></figcaption>
+        </figure>
+        <figure class="review" data-reveal style="--i:1">
+          <span class="stars" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span>
+          <blockquote><p>Four bags keep our tiny studio running. Skipping August while we were all on holiday took about ten seconds.</p></blockquote>
+          <figcaption><span class="avatar" style="--av:#3DD6B5" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-avatar"/></svg></span><span><strong>Dev Ramanathan, London</strong><span>Crew · studio of six</span></span></figcaption>
+        </figure>
+        <figure class="review" data-reveal style="--i:2">
+          <span class="stars" role="img" aria-label="Rated 4 out of 5"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg class="is-off" viewBox="0 0 24 24"><use href="#i-star"/></svg></span>
+          <blockquote><p>I'm a milk-in-everything person and Dark Velvet is perfect in a flat white. Wish shipping were free on a single bag, though.</p></blockquote>
+          <figcaption><span class="avatar" style="--av:#FF7A59" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-avatar"/></svg></span><span><strong>Ana Beatriz Rocha, New York</strong><span>Solo · member since 2024</span></span></figcaption>
+        </figure>
+        <figure class="review" data-reveal style="--i:0">
+          <span class="stars" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span>
+          <blockquote><p>The postcards are the best part. Each one tells you who grew the coffee and how to brew it. Mine live on the fridge.</p></blockquote>
+          <figcaption><span class="avatar" style="--av:#2B1B3D" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-avatar"/></svg></span><span><strong>Teo Barros, Seville</strong><span>Duo · a gift from my sister</span></span></figcaption>
+        </figure>
+        <figure class="review" data-reveal style="--i:1">
+          <span class="stars" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span>
+          <blockquote><p>I swapped a dark roast for a wild natural on a whim. Now I do it every month. Tostavi made me braver, as promised.</p></blockquote>
+          <figcaption><span class="avatar" style="--av:#9B7BFF" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-avatar"/></svg></span><span><strong>Ines Calloway, Edinburgh</strong><span>Duo · member since 2022</span></span></figcaption>
+        </figure>
+        <figure class="review" data-reveal style="--i:2">
+          <span class="stars" role="img" aria-label="Rated 5 out of 5"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span>
+          <blockquote><p>Cancelled when I moved and restarted at the new place with one tap. No guilt-trip emails, no phone call. Rare.</p></blockquote>
+          <figcaption><span class="avatar" style="--av:#3DD6B5" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-avatar"/></svg></span><span><strong>Ruth Adeyemi, Cape Town</strong><span>Crew · member since 2023</span></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GUARANTEE ============ -->
+  <section class="section guarantee" aria-labelledby="promise-title">
+    <div class="wrap">
+      <div class="promise" data-reveal>
+        <svg class="seal" viewBox="0 0 200 200" aria-hidden="true" data-loop>
+          <defs><path id="seal-path" d="M100 100m-72 0a72 72 0 1 1 144 0a72 72 0 1 1-144 0"/></defs>
+          <circle cx="100" cy="100" r="96" fill="#2B1B3D"/>
+          <g class="seal__ring"><text class="seal__text"><textPath href="#seal-path" textLength="444" lengthAdjust="spacing">Skip · Swap · Cancel · Anytime ·</textPath></text></g>
+          <circle cx="100" cy="100" r="46" fill="#FF7A59"/>
+          <use href="#i-flame" x="76" y="74" width="48" height="48" style="color:#2B1B3D"/>
+        </svg>
+        <div class="promise__copy">
+          <p class="kicker kicker--dark">The Tostavi promise</p>
+          <h2 id="promise-title">Skip, swap or cancel. Anytime, in two taps.</h2>
+          <p class="promise__lead">No contracts, no phone calls, no guilt-trip emails. You're in charge of every box.</p>
+          <ul class="promise__list">
+            <li><strong>Skip a month</strong><span>Pause before Thursday noon and nothing ships.</span></li>
+            <li><strong>Swap a roast</strong><span>Trade either bag for anything on the calendar.</span></li>
+            <li><strong>Cancel online</strong><span>One button, no call. Prepaid boxes are refunded pro rata.</span></li>
+          </ul>
+          <p class="promise__note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Love your first box or we refund it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq__grid">
+      <header class="section-head" data-reveal>
+        <p class="kicker">FAQ</p>
+        <h2 id="faq-title">Questions, answered.</h2>
+        <p>Still curious? Write to us at <a href="mailto:hello@tostaviclub.example">hello@tostaviclub.example</a>. We reply within a day.</p>
+      </header>
+      <div class="faq__list" data-reveal>
+        <details class="faq__item" name="faq" open>
+          <summary>Can I skip a month or pause?<span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></span></summary>
+          <p>Yes. Skip any box until Thursday at noon before it roasts, or pause for up to three months. Both take two taps in your account.</p>
+        </details>
+        <details class="faq__item" name="faq">
+          <summary>What if I don't like my roast?<span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></span></summary>
+          <p>Rate the bag and we'll steer next month's pair. If your first box misses, tell us within 14 days and we refund it in full.</p>
+        </details>
+        <details class="faq__item" name="faq">
+          <summary>Whole bean or ground?<span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></span></summary>
+          <p>Your call, per bag. We grind fresh for espresso, moka pot, pour-over or French press, and you can change it before each box roasts.</p>
+        </details>
+        <details class="faq__item" name="faq">
+          <summary>When does my box ship?<span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></span></summary>
+          <p>We roast on Mondays and ship on Tuesdays. Most members get their box by Thursday; remote areas can take up to five business days.</p>
+        </details>
+        <details class="faq__item" name="faq">
+          <summary>How do quarterly and annual billing work?<span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></span></summary>
+          <p>You pay up front at a lower price per bag. You can still skip months, and if you cancel, any unshipped boxes are refunded pro rata.</p>
+        </details>
+        <details class="faq__item" name="faq">
+          <summary>Can I send it as a gift?<span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></span></summary>
+          <p>Yes. Choose a 3, 6 or 12 month gift at checkout, add a note and we'll print it on the first postcard.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="section final" aria-labelledby="final-title">
+    <div class="wrap">
+      <div class="final__panel" data-reveal>
+        <div class="final__copy">
+          <h2 id="final-title">Your first box roasts on Monday.</h2>
+          <p>Take the quiz or pick a plan now. Skip or cancel anytime, no strings.</p>
+          <div class="final__actions">
+            <button class="btn btn--dark btn--lg" type="button" data-start>Start my club</button>
+            <a class="btn btn--ghost-dark btn--lg" href="#quiz">Find your roast</a>
+          </div>
+        </div>
+        <svg class="final__bags" viewBox="0 0 320 260" aria-hidden="true">
+          <ellipse cx="160" cy="246" rx="140" ry="10" fill="#2B1B3D" opacity=".18"/>
+          <g transform="translate(30 50) rotate(-10 52 105)"><use href="#bag-shape" width="104" height="210" style="--bag-fill:#9B7BFF;--bag-crimp:#7E5CF0"/></g>
+          <g transform="translate(186 50) rotate(10 52 105)"><use href="#bag-shape" width="104" height="210" style="--bag-fill:#3DD6B5;--bag-crimp:#25B897"/></g>
+          <g transform="translate(108 30)"><use href="#bag-shape" width="104" height="210" style="--bag-fill:#2B1B3D;--bag-crimp:#46305F"/></g>
+          <circle cx="160" cy="130" r="22" fill="#FF7A59"/>
+          <use href="#i-flame" x="146" y="116" width="28" height="28" style="color:#2B1B3D"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer on-dark">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <a class="brand brand--light" href="#top" aria-label="Tostavi Coffee Club, back to top">
+        <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#i-flame"/></svg></span>
+        <span class="brand__name">Tostavi</span>
+      </a>
+      <p>Small-batch coffee, matched to you and roasted every Monday.</p>
+    </div>
+    <nav class="footer__nav" aria-label="Footer">
+      <div>
+        <p class="footer__title">Club</p>
+        <ul>
+          <li><a href="#quiz">Roast quiz</a></li>
+          <li><a href="#plans">Plans</a></li>
+          <li><a href="#calendar">Calendar</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__title">Help</p>
+        <ul>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#faq">Shipping and delivery</a></li>
+          <li><a href="#faq">Gift a subscription</a></li>
+        </ul>
+      </div>
+    </nav>
+    <form class="news" data-newsletter novalidate>
+      <p class="footer__title">Brew notes, every Friday</p>
+      <p class="news__sub">Recipes, new lots and member-only drops. No spam.</p>
+      <div class="news__row">
+        <label class="sr-only" for="news-email">Email address</label>
+        <input id="news-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="news-msg">
+        <button class="btn btn--primary" type="submit">Subscribe</button>
+      </div>
+      <p class="news__msg" id="news-msg" data-newsletter-msg aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="wrap footer__base">
+    <p>© 2026 Tostavi Coffee Club. A fictional brand made for this demo.</p>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<aside class="sticky-bar on-dark" data-sticky aria-label="Selected plan">
+  <div class="sticky-bar__info">
+    <p class="sticky-bar__plan" data-sticky-plan>Duo · 2 bags</p>
+    <p class="sticky-bar__price" data-sticky-price>$26.10/mo · quarterly</p>
+  </div>
+  <button class="btn btn--primary" type="button" data-start>Start my club</button>
+</aside>
+
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+
+<script src="page-coffee-club-roast-quiz.js"></script>
+</body>
+</html>

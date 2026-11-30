@@ -85,7 +85,7 @@
       "name": "Time and screen label",
       "where": "index.html, .mph__status and .mph__screen aria-label",
       "type": "text",
-      "default": "'9:41', 'Preview of the Pulse habits app'"
+      "default": "'9:41', 'Preview of the Habenza habits app'"
     }
   ],
   "a11y": {
@@ -101,5 +101,10 @@
       "The home indicator is drawn over the bottom of the slot; leave space at the end of the content.",
       "Not run in a browser by the author: the code was checked for syntax and its selectors were read against the markup, nothing more."
     ]
-  }
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Habenza",
+    "Maya"
+  ]
 }

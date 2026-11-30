@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loftline LFT-1 · Basketball Shoe Launch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
+<link rel="stylesheet" href="page-basketball-shoe-launch.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<div class="lv" data-colorway="home">
+
+<!-- Shared paint servers and filters for every shoe drawing on the page -->
+<svg class="lv-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="lvShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".24"/>
+      <stop offset=".42" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".34"/>
+    </linearGradient>
+    <linearGradient id="lvSideLight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000000" stop-opacity=".16"/>
+      <stop offset=".5" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".14"/>
+    </linearGradient>
+    <pattern id="lvHerring" width="10" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(84)">
+      <path class="hb-line" d="M0 1 L5 7 L10 1"/>
+    </pattern>
+    <pattern id="lvSideTread" width="9" height="16" patternUnits="userSpaceOnUse">
+      <path class="hb-line" d="M2 0 L7 16"/>
+    </pattern>
+    <filter id="lvGlow" x="-40%" y="-60%" width="180%" height="220%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="lvSoft" x="-20%" y="-300%" width="140%" height="700%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" data-nav>
+  <div class="nav__in wrap">
+    <a class="brand" href="#top" aria-label="Loftline, back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 28 L13 4 H21 L14 21 H28 L25 28 Z"/></svg>
+      <span>Loftline</span>
+    </a>
+    <nav class="nav__menu" aria-label="Primary">
+      <ul class="nav__links" id="nav-links">
+        <li><a href="#performance">Performance</a></li>
+        <li><a href="#colorways">Colorways</a></li>
+        <li><a href="#athlete">Athlete</a></li>
+        <li><a href="#ratings">Ratings</a></li>
+        <li><a href="#bundle">Bundle</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--sm nav__cta" href="#bundle">Pre-order</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu" data-nav-toggle>
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top" aria-labelledby="hero-title" data-loop data-sticky-hide>
+    <svg class="hero__court" viewBox="0 0 800 800" aria-hidden="true" focusable="false">
+      <circle cx="400" cy="400" r="380"/><circle cx="400" cy="400" r="140"/><path d="M400 0 V800"/>
+    </svg>
+    <div class="hero__in wrap">
+      <div class="hero__copy">
+        <p class="badge"><span class="badge__dot" aria-hidden="true"></span><span>Drops March 14 · 10:00 ET</span></p>
+        <h1 class="hero__title" id="hero-title"><span>Own the</span> <span class="hl">first step.</span></h1>
+        <p class="hero__lede">The Loftline LFT-1 is a high-top built around one job: grip that holds when you change direction at full speed. Variable-pitch herringbone, a strap that locks your midfoot and a forefoot low enough to feel the floor.</p>
+        <div class="hero__buy">
+          <p class="price"><span class="price__num">$160</span><span class="price__cur">USD</span></p>
+          <div class="hero__ctas">
+            <a class="btn" href="#bundle"><span>Pre-order LFT-1</span><span class="btn__arrow" aria-hidden="true">&#8594;</span></a>
+            <a class="btn btn--ghost" href="#performance">See the tech</a>
+          </div>
+        </div>
+        <p class="hero__note">Pre-order now, pay when it ships</p>
+        <dl class="hero__stats">
+          <div><dt>Weight</dt><dd>14.2 oz</dd></div>
+          <div><dt>Heel-to-toe drop</dt><dd>8 mm</dd></div>
+          <div><dt>Traction score</dt><dd>96/100</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero__visual">
+        <div class="hero__type type-giant" aria-hidden="true" data-text="LFT-1">LFT-1</div>
+        <p class="sticker" aria-hidden="true"><span>First drop</span><b>03.14</b></p>
+        <div class="hero__shoe">
+          <div class="hero__float">
+            <button class="flip" type="button" aria-pressed="false" aria-label="Flip the LFT-1 to see the herringbone outsole" data-flip>
+              <span class="flip__inner">
+                <span class="flip__face flip__front">
+                  <svg class="shoe-svg" viewBox="0 0 600 340" aria-hidden="true" focusable="false">
+                    <g class="shoe" data-shoe-src>
+                      <ellipse class="s-ground" cx="318" cy="310" rx="252" ry="13" filter="url(#lvSoft)"/>
+                      <path class="s-tongue" d="M198 46 C202 24 222 14 242 20 C256 26 258 46 246 64 C240 74 232 80 226 74 Z"/>
+                      <path class="s-pull" d="M84 56 C76 38 80 20 94 16 L108 20 C100 30 100 44 106 52 Z"/>
+                      <path class="s-upper" d="M78 258 C64 214 58 160 66 112 C70 84 80 60 98 46 C128 36 172 36 204 44 C216 48 222 58 226 72 C238 108 262 142 302 162 C350 184 414 194 470 202 C518 209 552 222 562 240 C566 248 562 256 552 258 Z"/>
+                      <path class="s-collar" d="M98 46 C128 36 172 36 204 44 C198 60 168 68 136 66 C116 64 104 58 98 46 Z"/>
+                      <path class="s-panel" d="M78 258 C66 216 62 172 68 132 C96 136 122 170 132 210 C138 236 136 252 134 258 Z"/>
+                      <path class="s-panel" d="M430 258 C432 232 452 212 490 206 C524 210 552 222 562 240 C566 248 562 256 552 258 Z"/>
+                      <path class="s-panel" d="M292 160 C340 184 398 196 446 202 L442 216 C394 210 334 196 286 172 Z"/>
+                      <path class="s-shade" d="M78 258 C64 214 58 160 66 112 C70 84 80 60 98 46 C128 36 172 36 204 44 C216 48 222 58 226 72 C238 108 262 142 302 162 C350 184 414 194 470 202 C518 209 552 222 562 240 C566 248 562 256 552 258 Z"/>
+                      <path class="s-stitch" d="M74 140 C98 146 118 174 126 210 C130 230 130 246 128 256"/>
+                      <path class="s-stitch" d="M438 256 C440 234 458 218 490 213 C520 216 544 226 554 240"/>
+                      <circle class="s-eyelet" cx="300" cy="172" r="4.5"/>
+                      <circle class="s-eyelet" cx="328" cy="184" r="4.5"/>
+                      <circle class="s-eyelet" cx="356" cy="192" r="4.5"/>
+                      <circle class="s-eyelet" cx="386" cy="198" r="4.5"/>
+                      <circle class="s-eyelet" cx="416" cy="203" r="4.5"/>
+                      <path class="s-lace" d="M300 172 L314 160 M328 184 L342 174 M356 192 L370 184 M386 198 L400 191 M416 203 L430 197"/>
+                      <path class="s-strap" d="M224 78 C240 94 256 112 272 130 L346 256 L282 256 Z"/>
+                      <path class="s-stitch" d="M234 94 L292 250"/>
+                      <path class="s-mark" d="M352 236 L404 206 L398 222 L446 208 L384 248 L392 232 Z"/>
+                      <path class="s-mid" d="M70 248 L556 248 C566 250 570 258 566 268 C560 280 542 286 516 287 L96 290 C76 290 66 280 66 264 C66 256 67 251 70 248 Z"/>
+                      <path class="s-mid-light" d="M70 248 L556 248 C566 250 570 258 566 268 C560 280 542 286 516 287 L96 290 C76 290 66 280 66 264 C66 256 67 251 70 248 Z"/>
+                      <rect class="s-window" x="94" y="257" width="112" height="21" rx="10.5"/>
+                      <path class="s-rib" d="M116 260 V275 M138 260 V275 M160 260 V275 M182 260 V275"/>
+                      <path class="s-line" d="M212 262 C300 266 440 266 560 258"/>
+                      <path class="s-out" d="M64 276 C64 294 76 304 98 304 L512 302 C544 301 566 290 572 270 L566 268 C560 282 542 288 516 289 L96 292 C80 292 68 287 64 276 Z"/>
+                      <path class="s-tread" d="M64 276 C64 294 76 304 98 304 L512 302 C544 301 566 290 572 270 L566 268 C560 282 542 288 516 289 L96 292 C80 292 68 287 64 276 Z"/>
+                    </g>
+                  </svg>
+                </span>
+                <span class="flip__face flip__back">
+                  <svg class="sole-svg" viewBox="0 0 600 340" aria-hidden="true" focusable="false">
+                    <path class="o-rim" d="M64 172 C64 124 92 104 140 106 C196 108 236 124 286 122 C356 118 420 92 486 96 C548 100 578 136 576 176 C574 218 540 246 484 246 C420 246 356 222 286 220 C236 218 196 238 140 240 C92 242 64 220 64 172 Z"/>
+                    <path class="o-base" d="M64 172 C64 124 92 104 140 106 C196 108 236 124 286 122 C356 118 420 92 486 96 C548 100 578 136 576 176 C574 218 540 246 484 246 C420 246 356 222 286 220 C236 218 196 238 140 240 C92 242 64 220 64 172 Z"/>
+                    <path class="o-hb" d="M64 172 C64 124 92 104 140 106 C196 108 236 124 286 122 C356 118 420 92 486 96 C548 100 578 136 576 176 C574 218 540 246 484 246 C420 246 356 222 286 220 C236 218 196 238 140 240 C92 242 64 220 64 172 Z"/>
+                    <path class="o-flex" d="M300 124 C307 150 307 192 300 218 M326 120 C333 150 333 194 326 222"/>
+                    <ellipse class="o-heel" cx="134" cy="172" rx="46" ry="42"/>
+                    <ellipse class="o-heel-ring" cx="134" cy="172" rx="30" ry="27"/>
+                    <circle class="o-pivot" cx="470" cy="170" r="42"/>
+                    <circle class="o-pivot-ring" cx="470" cy="170" r="30"/>
+                    <circle class="o-pivot-ring" cx="470" cy="170" r="18"/>
+                    <circle class="o-pivot-dot" cx="470" cy="170" r="6"/>
+                  </svg>
+                  <span class="score">
+                    <span class="score__label">Traction score</span>
+                    <span class="score__row"><span class="score__num" data-score>0</span><span class="score__max">/100</span></span>
+                  </span>
+                </span>
+              </span>
+            </button>
+          </div>
+        </div>
+        <p class="flip__hint"><span class="flip__icon" aria-hidden="true">&#8635;</span><span>Hover, focus or tap the shoe to flip it</span></p>
+        <p class="sr-only" aria-live="polite" data-score-live></p>
+      </div>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <div class="ticker__group"><span>Grip that holds</span><i></i><span>Drops 03.14</span><i></i><span>Pre-order open</span><i></i><span>Built for the first step</span><i></i></div>
+        <div class="ticker__group"><span>Grip that holds</span><i></i><span>Drops 03.14</span><i></i><span>Pre-order open</span><i></i><span>Built for the first step</span><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PERFORMANCE ============ -->
+  <section class="sec perf" id="performance" aria-labelledby="perf-title">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="eyebrow">Performance lab</p>
+        <h2 class="h2" id="perf-title">Four zones. Zero wasted motion.</h2>
+        <p>We put the LFT-1 through the same lab protocol as twelve current high-tops, on maple, sport court and a deliberately dusty gym floor. Pick a zone to see what it does and how it measured.</p>
+      </header>
+
+      <div class="perf__grid" data-perf>
+        <div class="fx" data-loop data-reveal>
+          <p class="fx__label" aria-hidden="true"><span>Lab view</span><span data-cw-sku>LFT-1-001</span></p>
+          <div class="fx__track" data-fx-track aria-hidden="true">
+            <figure class="fx__slide is-active">
+              <svg viewBox="0 0 600 340" focusable="false"><g data-shoe-slot></g>
+                <path class="zone" filter="url(#lvGlow)" d="M60 274 C60 296 76 308 98 308 L512 306 C548 305 572 292 578 268 L560 266 C556 280 540 285 516 286 L96 289 C80 289 68 284 60 274 Z"/>
+                <circle class="pin__ring" cx="330" cy="298" r="10"/><circle class="pin__dot" cx="330" cy="298" r="7"/>
+              </svg>
+              <figcaption class="fx__chip"><span>01</span><span>Traction zone</span></figcaption>
+            </figure>
+            <figure class="fx__slide">
+              <svg viewBox="0 0 600 340" focusable="false"><g data-shoe-slot></g>
+                <path class="zone" filter="url(#lvGlow)" d="M218 70 C238 92 258 114 278 134 C320 168 380 188 446 198 L442 218 C392 212 340 200 306 186 L354 260 L276 260 Z"/>
+                <circle class="pin__ring" cx="292" cy="196" r="10"/><circle class="pin__dot" cx="292" cy="196" r="7"/>
+              </svg>
+              <figcaption class="fx__chip"><span>02</span><span>Lockdown zone</span></figcaption>
+            </figure>
+            <figure class="fx__slide">
+              <svg viewBox="0 0 600 340" focusable="false"><g data-shoe-slot></g>
+                <path class="zone" filter="url(#lvGlow)" d="M392 246 L556 246 C568 248 574 258 570 270 C562 290 540 302 512 304 L392 306 Z"/>
+                <circle class="pin__ring" cx="480" cy="276" r="10"/><circle class="pin__dot" cx="480" cy="276" r="7"/>
+              </svg>
+              <figcaption class="fx__chip"><span>03</span><span>Court feel zone</span></figcaption>
+            </figure>
+            <figure class="fx__slide">
+              <svg viewBox="0 0 600 340" focusable="false"><g data-shoe-slot></g>
+                <path class="zone" filter="url(#lvGlow)" d="M70 246 L214 246 L214 306 L98 306 C76 306 62 292 62 272 C62 258 64 250 70 246 Z"/>
+                <circle class="pin__ring" cx="150" cy="268" r="10"/><circle class="pin__dot" cx="150" cy="268" r="7"/>
+              </svg>
+              <figcaption class="fx__chip"><span>04</span><span>Impact zone</span></figcaption>
+            </figure>
+          </div>
+          <div class="fx__dots" aria-hidden="true"><span class="fx__dot is-active"></span><span class="fx__dot"></span><span class="fx__dot"></span><span class="fx__dot"></span></div>
+          <p class="fx__swipe" aria-hidden="true">Swipe to change zone</p>
+        </div>
+
+        <div class="perf__tabs" data-reveal style="--d:1">
+          <div class="tabs" role="tablist" aria-label="Performance zones">
+            <button class="tab" type="button" role="tab" id="tab-traction" aria-controls="panel-traction" aria-selected="true"><span class="tab__num">01</span><span>Traction</span></button>
+            <button class="tab" type="button" role="tab" id="tab-lockdown" aria-controls="panel-lockdown" aria-selected="false" tabindex="-1"><span class="tab__num">02</span><span>Lockdown</span></button>
+            <button class="tab" type="button" role="tab" id="tab-feel" aria-controls="panel-feel" aria-selected="false" tabindex="-1"><span class="tab__num">03</span><span>Court Feel</span></button>
+            <button class="tab" type="button" role="tab" id="tab-impact" aria-controls="panel-impact" aria-selected="false" tabindex="-1"><span class="tab__num">04</span><span>Impact</span></button>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-traction" aria-labelledby="tab-traction" tabindex="0">
+            <h3>Variable-pitch herringbone</h3>
+            <p>The pattern tightens under the ball of the foot and opens up at the heel, so dust has somewhere to go. A pivot circle under the big toe lets you spin without the shoe fighting you.</p>
+            <div class="meter">
+              <div class="meter__top"><span class="meter__name">Coefficient of friction, dusty maple</span><span class="meter__val">1.18 μ</span></div>
+              <div class="meter__bar" style="--v:.92;--avg:.66"><span class="meter__fill"></span><span class="meter__avg"><span>Class avg 0.86</span></span></div>
+              <p class="meter__foot">Loftline Lab test 04 · 12 shoes · 3 surfaces</p>
+            </div>
+            <ul class="ticks">
+              <li>2.1 mm groove depth, 0.4 mm deeper than our last model</li>
+              <li>Grip loss on dust: 9%, class average 27%</li>
+              <li>Translucent GRP-7 gum rubber, 62A</li>
+            </ul>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-lockdown" aria-labelledby="tab-lockdown" tabindex="0" hidden>
+            <h3>Midfoot strap with heel lock</h3>
+            <p>A single strap anchors across the instep and wraps into the midsole, while a molded counter cups the heel. Cut hard and your foot stays on the footbed instead of sliding over it.</p>
+            <div class="meter">
+              <div class="meter__top"><span class="meter__name">Lateral containment index</span><span class="meter__val">94</span></div>
+              <div class="meter__bar" style="--v:.94;--avg:.71"><span class="meter__fill"></span><span class="meter__avg"><span>Class avg 71</span></span></div>
+              <p class="meter__foot">Loftline Lab test 11 · 45° cut · 18 players</p>
+            </div>
+            <ul class="ticks">
+              <li>Heel slip at a 45° cut: 1.4 mm, class average 4.8 mm</li>
+              <li>Strap holds 220 N before it stretches</li>
+              <li>Top eyelet sits 4 mm lower for ankle flex</li>
+            </ul>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-feel" aria-labelledby="tab-feel" tabindex="0" hidden>
+            <h3>Low forefoot, firm edges</h3>
+            <p>The forefoot sits 22 mm off the floor with a firmer foam rim around the edge. You feel the court under the ball of your foot, and the edges don't roll when you plant.</p>
+            <div class="meter">
+              <div class="meter__top"><span class="meter__name">Ground-feel rating, blind panel of 24 players</span><span class="meter__val">9.2/10</span></div>
+              <div class="meter__bar" style="--v:.92;--avg:.71"><span class="meter__fill"></span><span class="meter__avg"><span>Class avg 7.1</span></span></div>
+              <p class="meter__foot">Loftline Lab test 07 · blind wear · 3 sessions</p>
+            </div>
+            <ul class="ticks">
+              <li>Forefoot stack 22 mm, heel stack 30 mm</li>
+              <li>Full-length glass-fiber shank for a clean toe-off</li>
+              <li>Forefoot flex: 18 N at 30°</li>
+            </ul>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-impact" aria-labelledby="tab-impact" tabindex="0" hidden>
+            <h3>Visible heel pod</h3>
+            <p>A supercritical foam pod in the heel takes the hit when you come down from a rebound and hands most of it back. The window shows the pod, so you can see what is doing the work.</p>
+            <div class="meter">
+              <div class="meter__top"><span class="meter__name">Energy return, heel drop test</span><span class="meter__val">78%</span></div>
+              <div class="meter__bar" style="--v:.78;--avg:.62"><span class="meter__fill"></span><span class="meter__avg"><span>Class avg 62%</span></span></div>
+              <p class="meter__foot">Loftline Lab test 02 · 8.5 kg striker · 1,000 drops</p>
+            </div>
+            <ul class="ticks">
+              <li>Peak impact force 31% lower than our last model</li>
+              <li>Pod keeps 94% of its return after 300 hours</li>
+              <li>Heel-to-toe drop: 8 mm</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COLORWAYS ============ -->
+  <section class="sec sec--light cw" id="colorways" aria-labelledby="cw-title">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="eyebrow">Colorways</p>
+        <h2 class="h2" id="cw-title">Four ways to show up.</h2>
+        <p>Every colorway shares the same last, rubber and pod. Pick one and the whole page recolors, so you can see it from every angle before you commit.</p>
+      </header>
+      <div class="cw__grid">
+        <div class="cw__stage" data-reveal>
+          <p class="cw__big" aria-hidden="true" data-cw-name>Home Court</p>
+          <p class="cw__sku" aria-hidden="true" data-cw-sku>LFT-1-001</p>
+          <svg class="cw__shoe" viewBox="0 0 600 340" role="img" aria-label="Loftline LFT-1 in the selected colorway"><g data-shoe-slot></g></svg>
+          <p class="cw__meta" aria-hidden="true"><span data-cw-name>Home Court</span><span>$160 · Ships March 14</span></p>
+        </div>
+        <div class="cw__side" data-reveal style="--d:1">
+          <fieldset class="cw__picker">
+            <legend>Choose a colorway</legend>
+            <label class="swatch"><input type="radio" name="colorway" value="home" checked><span class="swatch__chip" style="--a:#FF5B14;--b:#111014"></span><span class="swatch__txt"><span class="swatch__name">Home Court</span><span class="swatch__sku">LFT-1-001 · Blaze and black</span></span><span class="swatch__tick" aria-hidden="true">&#10003;</span></label>
+            <label class="swatch"><input type="radio" name="colorway" value="volt"><span class="swatch__chip" style="--a:#1c1b21;--b:#D4FF3A"></span><span class="swatch__txt"><span class="swatch__name">Ion Night</span><span class="swatch__sku">LFT-1-002 · Black and volt</span></span><span class="swatch__tick" aria-hidden="true">&#10003;</span></label>
+            <label class="swatch"><input type="radio" name="colorway" value="uv"><span class="swatch__chip" style="--a:#6C5CE7;--b:#22D3A6"></span><span class="swatch__txt"><span class="swatch__name">Ultraviolet</span><span class="swatch__sku">LFT-1-003 · Violet and mint</span></span><span class="swatch__tick" aria-hidden="true">&#10003;</span></label>
+            <label class="swatch"><input type="radio" name="colorway" value="chalk"><span class="swatch__chip" style="--a:#F3F0EA;--b:#FF5B14"></span><span class="swatch__txt"><span class="swatch__name">Chalk</span><span class="swatch__sku">LFT-1-004 · Bone and blaze</span></span><span class="swatch__tick" aria-hidden="true">&#10003;</span></label>
+          </fieldset>
+          <p class="cw__desc" aria-live="polite" data-cw-desc>Our home colorway. Blaze upper, black heel and toe, a mint pod in the heel. Loud on purpose.</p>
+          <p class="cw__stock">All four ship March 14 · US sizes 7 to 15, half sizes included</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DURABILITY ============ -->
+  <section class="sec dura" id="durability" aria-labelledby="dura-title" data-dura data-surface="indoor">
+    <div class="wrap dura__grid">
+      <div class="dura__copy" data-reveal>
+        <p class="eyebrow">Durability</p>
+        <h2 class="h2" id="dura-title">Made for wood. Honest about asphalt.</h2>
+        <p class="dura__lede">The LFT-1 runs a soft gum compound because soft rubber grips. That trade-off is real, so here is what to expect on each surface.</p>
+        <fieldset class="seg">
+          <legend class="sr-only">Court surface</legend>
+          <label><input type="radio" name="surface" value="indoor" checked><span>Indoor court</span></label>
+          <label><input type="radio" name="surface" value="outdoor"><span>Outdoor court</span></label>
+        </fieldset>
+        <div class="dura__panel" data-surface-panel="indoor">
+          <dl class="facts">
+            <div><dt>Rubber</dt><dd>GRP-7 gum, 62A</dd></div>
+            <div><dt>Tread left after 100 h</dt><dd class="facts__big">86%</dd></div>
+            <div><dt>Best for</dt><dd>Maple, sport court, rubber floors</dd></div>
+          </dl>
+          <p class="dura__note">Wipe the sole at every timeout and it grips like day one. Most testers were still above 70% tread after a full season.</p>
+        </div>
+        <div class="dura__panel" data-surface-panel="outdoor" hidden>
+          <dl class="facts">
+            <div><dt>Rubber</dt><dd>GRP-7 gum, 62A</dd></div>
+            <div><dt>Tread left after 100 h</dt><dd class="facts__big facts__big--warn">41%</dd></div>
+            <div><dt>Best for</dt><dd>Occasional park runs</dd></div>
+          </dl>
+          <p class="dura__note">It will survive the park, but it is not built for it. For daily outdoor runs, the LFT-1 Outdoor swaps in a harder 72A rubber and ships in April.</p>
+        </div>
+      </div>
+      <figure class="tread" data-reveal style="--d:1">
+        <div class="tread__head">
+          <span>Tread cross-section</span>
+          <span class="tread__val" data-for="indoor">0.3 mm worn</span>
+          <span class="tread__val" data-for="outdoor">1.2 mm worn</span>
+        </div>
+        <svg class="tread__svg" viewBox="0 28 420 156" role="img" aria-label="Tread cross-section, new compared with after 100 hours">
+          <defs>
+            <!-- the rect slides down by the worn share of a tooth; everything above it is rubber that wore away -->
+            <clipPath id="lvTreadClip"><rect class="tr-clip" x="0" y="40" width="420" height="160"/></clipPath>
+            <pattern id="lvWearHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <path class="tr-hatch" d="M0 0 V6"/>
+            </pattern>
+          </defs>
+          <rect class="tr-base" x="20" y="118" width="380" height="58" rx="10"/>
+          <path class="tr-lost" d="M20 124 V70 L40 40 L60 70 L80 40 L100 70 L120 40 L140 70 L160 40 L180 70 L200 40 L220 70 L240 40 L260 70 L280 40 L300 70 L320 40 L340 70 L360 40 L380 70 L400 40 V124 Z"/>
+          <path class="tr-teeth" clip-path="url(#lvTreadClip)" d="M20 124 V70 L40 40 L60 70 L80 40 L100 70 L120 40 L140 70 L160 40 L180 70 L200 40 L220 70 L240 40 L260 70 L280 40 L300 70 L320 40 L340 70 L360 40 L380 70 L400 40 V124 Z"/>
+          <line class="tr-cut" x1="12" y1="40" x2="408" y2="40"/>
+          <path class="tr-depth" d="M412 40 H418 M415 40 V70 M412 70 H418"/>
+        </svg>
+        <figcaption class="tread__legend">
+          <span class="tread__key tread__key--new">New tread, 2.1 mm</span>
+          <span class="tread__key tread__key--worn">After 100 hours</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ ATHLETE ============ -->
+  <section class="sec ath" id="athlete" aria-labelledby="ath-title">
+    <div class="wrap ath__grid">
+      <figure class="mono" data-reveal>
+        <svg viewBox="0 0 400 500" aria-hidden="true" focusable="false">
+          <g class="mono__court">
+            <rect x="20" y="20" width="360" height="460" rx="24"/>
+            <path d="M120 480 V330 H280 V480 M120 330 A80 80 0 0 1 280 330 M40 480 V410 A170 170 0 0 1 360 410 V480"/>
+          </g>
+          <!-- jersey number: a violet echo offset behind the flame stroke, both drawn on reveal -->
+          <g class="mono__fig">
+            <path class="mono__echo" pathLength="1" d="M112 108 H304 L184 340"/>
+            <path class="mono__seven" pathLength="1" d="M94 90 H286 L166 322"/>
+          </g>
+        </svg>
+        <figcaption class="mono__cap"><span class="mono__num">#7 · Point guard</span><span>Vessmoor Tides</span></figcaption>
+      </figure>
+      <div class="ath__copy">
+        <header data-reveal>
+          <p class="eyebrow">Signature athlete</p>
+          <h2 class="h2" id="ath-title">Built with Teo Marchetti-Kane.</h2>
+        </header>
+        <blockquote class="quote" data-reveal style="--d:1">
+          <p>“I don't need a shoe that's fast. I need one that stops, then goes. Everything else is noise.”</p>
+          <footer>Teo Marchetti-Kane, point guard</footer>
+        </blockquote>
+        <p class="ath__story" data-reveal style="--d:2">Teo spent two seasons rolling his ankles in shoes built for someone else's game. He joined our lab in February 2024 with one note: stop faster. Fourteen prototypes later, the LFT-1 is the shoe he plays in every night.</p>
+        <dl class="ath__stats" data-reveal style="--d:2">
+          <div><dt>prototypes</dt><dd>14</dd></div>
+          <div><dt>court hours of testing</dt><dd>212</dd></div>
+          <div><dt>ankle rolls in his last 60 games</dt><dd>0</dd></div>
+        </dl>
+        <ol class="tl" data-reveal style="--d:3">
+          <li><span class="tl__date">Feb 2024</span><span>First sketch on a locker-room whiteboard</span></li>
+          <li><span class="tl__date">Oct 2024</span><span>Prototype 09 fixes heel slip with the midfoot strap</span></li>
+          <li><span class="tl__date">Jun 2025</span><span>Outsole pitch locked after 40 dust tests</span></li>
+          <li><span class="tl__date">Mar 2026</span><span>LFT-1 drops in four colorways</span></li>
+        </ol>
+        <p class="ath__fine">Teo Marchetti-Kane and the Vessmoor Tides are fictional.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RATINGS ============ -->
+  <section class="sec sec--light rate" id="ratings" aria-labelledby="rate-title">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="eyebrow">Player-tested</p>
+        <h2 class="h2" id="rate-title">Rated by every position.</h2>
+        <p>118 players, from rec leagues to semi-pro, wore the LFT-1 for six weeks. Scores are out of 10 and averaged by position.</p>
+      </header>
+      <div class="rate__grid">
+        <article class="rcard" style="--c:#FF5B14" data-reveal>
+          <div class="rcard__top">
+            <svg class="rcard__icon" viewBox="0 0 64 48" aria-hidden="true" focusable="false"><path d="M4 44 H60 M22 44 V26 H42 V44 M8 44 A24 24 0 0 1 56 44"/><circle cx="32" cy="12" r="5"/></svg>
+            <div><h3>Guard</h3><p class="rcard__n">41 testers</p></div>
+            <p class="rcard__score"><span>9.3</span><small>Overall</small></p>
+          </div>
+          <ul class="rbars">
+            <li style="--v:.97;--i:0"><span>Traction</span><span class="rbar"><i></i></span><b>9.7</b></li>
+            <li style="--v:.93;--i:1"><span>Lockdown</span><span class="rbar"><i></i></span><b>9.3</b></li>
+            <li style="--v:.86;--i:2"><span>Cushion</span><span class="rbar"><i></i></span><b>8.6</b></li>
+            <li style="--v:.96;--i:3"><span>Court feel</span><span class="rbar"><i></i></span><b>9.6</b></li>
+            <li style="--v:.91;--i:4"><span>Support</span><span class="rbar"><i></i></span><b>9.1</b></li>
+          </ul>
+          <p class="rcard__verdict">Best for shifty handlers who live on change of direction.</p>
+        </article>
+        <article class="rcard" style="--c:#6C5CE7;--d:1" data-reveal>
+          <div class="rcard__top">
+            <svg class="rcard__icon" viewBox="0 0 64 48" aria-hidden="true" focusable="false"><path d="M4 44 H60 M22 44 V26 H42 V44 M8 44 A24 24 0 0 1 56 44"/><circle cx="10" cy="22" r="5"/></svg>
+            <div><h3>Wing</h3><p class="rcard__n">37 testers</p></div>
+            <p class="rcard__score"><span>9.1</span><small>Overall</small></p>
+          </div>
+          <ul class="rbars">
+            <li style="--v:.94;--i:0"><span>Traction</span><span class="rbar"><i></i></span><b>9.4</b></li>
+            <li style="--v:.92;--i:1"><span>Lockdown</span><span class="rbar"><i></i></span><b>9.2</b></li>
+            <li style="--v:.90;--i:2"><span>Cushion</span><span class="rbar"><i></i></span><b>9.0</b></li>
+            <li style="--v:.90;--i:3"><span>Court feel</span><span class="rbar"><i></i></span><b>9.0</b></li>
+            <li style="--v:.89;--i:4"><span>Support</span><span class="rbar"><i></i></span><b>8.9</b></li>
+          </ul>
+          <p class="rcard__verdict">Balanced enough for closeouts, transition and the odd post-up.</p>
+        </article>
+        <article class="rcard" style="--c:#14a885;--d:2" data-reveal>
+          <div class="rcard__top">
+            <svg class="rcard__icon" viewBox="0 0 64 48" aria-hidden="true" focusable="false"><path d="M4 44 H60 M22 44 V26 H42 V44 M8 44 A24 24 0 0 1 56 44"/><circle cx="44" cy="36" r="5"/></svg>
+            <div><h3>Big</h3><p class="rcard__n">40 testers</p></div>
+            <p class="rcard__score"><span>8.9</span><small>Overall</small></p>
+          </div>
+          <ul class="rbars">
+            <li style="--v:.91;--i:0"><span>Traction</span><span class="rbar"><i></i></span><b>9.1</b></li>
+            <li style="--v:.90;--i:1"><span>Lockdown</span><span class="rbar"><i></i></span><b>9.0</b></li>
+            <li style="--v:.93;--i:2"><span>Cushion</span><span class="rbar"><i></i></span><b>9.3</b></li>
+            <li style="--v:.82;--i:3"><span>Court feel</span><span class="rbar"><i></i></span><b>8.2</b></li>
+            <li style="--v:.89;--i:4"><span>Support</span><span class="rbar"><i></i></span><b>8.9</b></li>
+          </ul>
+          <p class="rcard__verdict">The heel pod earned its keep. Bigger players wanted a touch more forefoot foam.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GUARANTEE ============ -->
+  <section class="sec guar" id="guarantee" aria-labelledby="guar-title">
+    <div class="wrap guar__grid">
+      <svg class="stamp" viewBox="0 0 200 200" aria-hidden="true" focusable="false" data-loop>
+        <defs><path id="lvStampPath" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"/></defs>
+        <circle class="stamp__ring" cx="100" cy="100" r="96"/>
+        <circle class="stamp__inner" cx="100" cy="100" r="58"/>
+        <g class="stamp__spin"><text class="stamp__txt"><textPath href="#lvStampPath" textLength="486" lengthAdjust="spacingAndGlyphs">30 days · court tested · full refund ·</textPath></text></g>
+        <text class="stamp__num" x="100" y="124" text-anchor="middle">30</text>
+      </svg>
+      <div class="guar__copy" data-reveal>
+        <p class="eyebrow">No-risk pre-order</p>
+        <h2 class="h2" id="guar-title">30-day court-tested guarantee</h2>
+        <p class="guar__lede">Play real games in them. If the LFT-1 doesn't beat what you're wearing now within 30 days, send it back, scuffed soles and all, for a full refund.</p>
+      </div>
+      <ol class="steps" data-reveal style="--d:1">
+        <li><b>Play</b><span>Wear them for real: runs, practice, league night.</span></li>
+        <li><b>Decide</b><span>Thirty days from delivery to make up your mind.</span></li>
+        <li><b>Return free</b><span>Print the label, drop the box. Refund in 5 business days.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ BUNDLE ============ -->
+  <section class="sec bundle" id="bundle" aria-labelledby="bundle-title" data-sticky-hide>
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="eyebrow">Pre-order</p>
+        <h2 class="h2" id="bundle-title">Lock in the full kit.</h2>
+        <p>Add the socks and the bag to save $20. You pay nothing today; your card is charged when your pair ships.</p>
+      </header>
+      <form class="bundle__grid" data-bundle novalidate aria-label="Pre-order bundle">
+        <div class="items" data-reveal>
+          <div class="item item--fixed">
+            <span class="item__art"><svg viewBox="50 10 540 310" aria-hidden="true" focusable="false"><g data-shoe-slot></g></svg></span>
+            <span class="item__body"><span class="item__name"><span>LFT-1</span> <span data-cw-name>Home Court</span></span><span class="item__sub">The shoe, always included</span></span>
+            <span class="item__end"><span class="item__price">$160</span><span class="item__tag">Included</span></span>
+          </div>
+          <div class="field">
+            <label for="lv-size">Size (US men's)</label>
+            <div class="select">
+              <select id="lv-size" name="size" aria-describedby="lv-size-help lv-size-error">
+                <option value="">Select size</option>
+                <option>7</option><option>7.5</option><option>8</option><option>8.5</option><option>9</option><option>9.5</option><option>10</option><option>10.5</option><option>11</option><option>11.5</option><option>12</option><option>12.5</option><option>13</option><option>14</option><option>15</option>
+              </select>
+            </div>
+            <p class="field__help" id="lv-size-help">True to size. Wide feet: go half a size up.</p>
+            <p class="field__error" id="lv-size-error" aria-live="polite" data-size-error></p>
+          </div>
+          <label class="item item--toggle">
+            <input type="checkbox" name="addon" value="socks" id="addon-socks" checked>
+            <span class="item__art">
+              <svg viewBox="0 0 120 90" aria-hidden="true" focusable="false">
+                <path class="sock" d="M28 8 H56 V54 C56 70 48 80 32 80 H14 C6 80 3 72 8 66 C12 60 22 58 28 56 Z"/>
+                <path class="sock-band" d="M28 14 H56 M28 22 H56"/>
+                <path class="sock sock--b" d="M66 8 H94 V54 C94 70 86 80 70 80 H52 C44 80 41 72 46 66 C50 60 60 58 66 56 Z"/>
+                <path class="sock-band sock-band--b" d="M66 14 H94 M66 22 H94"/>
+              </svg>
+            </span>
+            <span class="item__body"><span class="item__name">Grip Crew Socks, 3-pack</span><span class="item__sub">Silicone grip footbed, cushioned heel</span></span>
+            <span class="item__end"><span class="item__price">$24</span><span class="item__check" aria-hidden="true"></span></span>
+          </label>
+          <label class="item item--toggle">
+            <input type="checkbox" name="addon" value="bag" id="addon-bag" checked>
+            <span class="item__art">
+              <svg viewBox="0 0 120 90" aria-hidden="true" focusable="false">
+                <path class="bag-handle" d="M40 32 C40 12 80 12 80 32"/>
+                <rect class="bag" x="10" y="30" width="100" height="52" rx="18"/>
+                <path class="bag-zip" d="M24 42 H96"/>
+                <rect class="bag-pocket" x="74" y="50" width="26" height="22" rx="6"/>
+                <path class="bag-mark" d="M24 74 L30 58 H35 L31 69 H41 L39 74 Z"/>
+              </svg>
+            </span>
+            <span class="item__body"><span class="item__name">Court Kit Bag, 24 L</span><span class="item__sub">Vented shoe tunnel, water-resistant base</span></span>
+            <span class="item__end"><span class="item__price">$68</span><span class="item__check" aria-hidden="true"></span></span>
+          </label>
+        </div>
+
+        <aside class="summary" aria-labelledby="sum-title" data-reveal style="--d:1">
+          <h3 id="sum-title">Your kit</h3>
+          <dl class="sum">
+            <div class="sum__row"><dt>Subtotal</dt><dd data-sum="subtotal">$252</dd></div>
+            <div class="sum__row sum__row--save" data-saving-row><dt>Kit saving</dt><dd data-sum="saving">−$20</dd></div>
+            <div class="sum__row"><dt>Shipping</dt><dd>Free</dd></div>
+            <div class="sum__row"><dt>Due today</dt><dd>$0</dd></div>
+            <div class="sum__row sum__row--total"><dt>Total at shipping</dt><dd data-sum="total">$232</dd></div>
+          </dl>
+          <button class="btn btn--block" type="submit" data-submit><span class="btn__spin" aria-hidden="true"></span><span data-submit-label>Reserve my pair</span></button>
+          <p class="status" role="status" data-status></p>
+          <p class="summary__fine">Charged when it ships on March 14. Cancel any time before that.</p>
+        </aside>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="sec faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq__grid">
+      <header class="sec-head faq__head" data-reveal>
+        <p class="eyebrow">FAQ</p>
+        <h2 class="h2" id="faq-title">Before you lace up.</h2>
+        <p>Still stuck? Our support team answers in under two hours on game days.</p>
+      </header>
+      <div class="faq__list" data-reveal style="--d:1">
+        <details>
+          <summary><span>How does the LFT-1 fit?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <p>True to size for most players. If you have wide feet or wear thick socks, go half a size up. The strap adds lockdown, not pressure, so don't size down.</p>
+        </details>
+        <details>
+          <summary><span>When will my pair ship?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <p>Pre-orders ship on March 14, launch day, in the order they were placed. You'll get a tracking link by email the same day.</p>
+        </details>
+        <details>
+          <summary><span>When am I charged?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <p>Not today. We authorize your card when you reserve and charge it only when your pair leaves the warehouse.</p>
+        </details>
+        <details>
+          <summary><span>Can I play outside in them?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <p>You can, but the soft gum rubber wears faster on asphalt. For regular outdoor runs, wait for the LFT-1 Outdoor with its harder outsole in April.</p>
+        </details>
+        <details>
+          <summary><span>How does the 30-day guarantee work?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <p>Play in them for up to 30 days after delivery. If they aren't for you, start a return from your order page and we refund the full price, even if the soles show wear.</p>
+        </details>
+        <details>
+          <summary><span>Can I change my colorway or size after reserving?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <p>Yes. Until your pair ships you can switch colorway or size from your order page as often as you like.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="final" aria-labelledby="final-title" data-sticky-hide>
+    <div class="final__type type-giant" aria-hidden="true" data-text="LFT-1">LFT-1</div>
+    <div class="wrap final__in">
+      <svg class="final__shoe" viewBox="0 0 600 340" aria-hidden="true" focusable="false"><g data-shoe-slot></g></svg>
+      <div class="final__copy" data-reveal>
+        <p class="eyebrow">Launch day · March 14</p>
+        <h2 class="h2 final__title" id="final-title">First step's yours.</h2>
+        <p class="final__lede">Pre-orders are open in all four colorways. Reserve now, pay when it ships, play for 30 days risk-free.</p>
+        <div class="final__ctas">
+          <a class="btn" href="#bundle"><span>Reserve my pair</span><span class="btn__arrow" aria-hidden="true">&#8594;</span></a>
+          <a class="btn btn--ghost" href="#colorways">Compare colorways</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" data-sticky-hide>
+  <div class="wrap foot__grid">
+    <div class="foot__brand">
+      <a class="brand" href="#top" aria-label="Loftline, back to top">
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 28 L13 4 H21 L14 21 H28 L25 28 Z"/></svg>
+        <span>Loftline</span>
+      </a>
+      <p>Performance basketball gear, tested on real courts by real players.</p>
+    </div>
+    <nav class="foot__cols" aria-label="Footer">
+      <div><h3>Shop</h3><ul><li><a href="#top">LFT-1</a></li><li><a href="#durability">LFT-1 Outdoor</a></li><li><a href="#bundle">Socks and bags</a></li><li><a href="#bundle">Gift cards</a></li></ul></div>
+      <div><h3>Help</h3><ul><li><a href="#faq">Order status</a></li><li><a href="#guarantee">Returns</a></li><li><a href="#faq">Sizing guide</a></li><li><a href="#faq">Contact</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="#performance">Our lab</a></li><li><a href="#athlete">Athletes</a></li><li><a href="#top">Careers</a></li><li><a href="#top">Press</a></li></ul></div>
+    </nav>
+    <form class="news" data-news novalidate>
+      <h3>Get drop alerts</h3>
+      <label class="sr-only" for="news-email">Email address</label>
+      <div class="news__row">
+        <input id="news-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="news-msg">
+        <button class="btn btn--sm" type="submit">Notify me</button>
+      </div>
+      <p class="news__msg" id="news-msg" aria-live="polite" data-news-msg></p>
+    </form>
+  </div>
+  <div class="wrap foot__legal">
+    <p>© 2026 Loftline Athletic. Loftline and LFT-1 are fictional brands made for this demo.</p>
+    <p><a href="#top">Privacy</a> <a href="#top">Terms</a></p>
+  </div>
+</footer>
+
+<aside class="sbar" aria-label="Quick pre-order" data-sticky>
+  <span class="sbar__dot" aria-hidden="true"></span>
+  <span class="sbar__txt"><span class="sbar__name"><span>LFT-1</span> <span data-cw-name>Home Court</span></span><span class="sbar__price">$160</span></span>
+  <a class="btn btn--sm" href="#bundle">Pre-order</a>
+</aside>
+
+</div>
+<script src="page-basketball-shoe-launch.js"></script>
+</body>
+</html>

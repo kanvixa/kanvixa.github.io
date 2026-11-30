@@ -1,0 +1,128 @@
+{
+  "slug": "live-game-scoreboard",
+  "title": "Live Game Scoreboard with Play-by-Play",
+  "kind": "section",
+  "category": "Sports Data",
+  "description": "A broadcast-style basketball scorebug with rolling digits, a ticking shot clock, mirrored team stat bars, live top-performer cards and a filterable play-by-play feed, all driven by a seeded game simulation. It opens mid-game in the third quarter and plays on by itself, with pause, next-play stepping and 1x/4x speed. On phones the scorebug turns into a compact sticky bar and the stats and the feed become two tabs with an unread badge.",
+  "tags": [
+    "scoreboard",
+    "live-score",
+    "play-by-play",
+    "basketball",
+    "sports",
+    "rolling-digits",
+    "simulation",
+    "tabs",
+    "aria-live"
+  ],
+  "tier": {
+    "value": "L",
+    "reason": "Rich section with a seeded game generator, timeline playback with snapshots, rolling digit counters, a filterable live feed, leader tracking, responsive tabs, throttled screen-reader announcements and a reduced-motion step mode."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/live-game-scoreboard/",
+    "files": [
+      "index.html",
+      "live-game-scoreboard.css",
+      "live-game-scoreboard.js",
+      "pt.js"
+    ],
+    "note": "index.html holds the SVG crest sprite and the section markup; styles are in live-game-scoreboard.css; the simulation and rendering are in live-game-scoreboard.js. The only external request is the Barlow Condensed stylesheet from fonts.googleapis.com. pt.js and ../i18n.js provide the Brazilian Portuguese version of the demo."
+  },
+  "files": [
+    {
+      "path": "sections/{{brand}}/live-game-scoreboard.tsx",
+      "from": "index.html",
+      "role": "the section markup including the crest sprite, rendered once; mounts the engine on a ref after render and calls its teardown on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "sections/{{brand}}/live-game-scoreboard-engine.ts",
+      "from": "live-game-scoreboard.js",
+      "role": "options, roster, game generator, rolling-digit roller and the mount(root) function that returns a destroy function (extension follows the detected stack)"
+    },
+    {
+      "path": "sections/{{brand}}/live-game-scoreboard.css",
+      "from": "live-game-scoreboard.css",
+      "role": "all .lgs rules, keyframes and breakpoints as a global stylesheet, without the demo page rules for html and body"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Barlow Condensed",
+      "version": "Google Fonts css2 API, weights 500, 600, 700, 800",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Barlow+Condensed"
+    }
+  ],
+  "props": [
+    { "name": "ROOT_SELECTOR", "where": "live-game-scoreboard.js", "type": "string", "default": "'[data-live-scoreboard]'", "note": "Every match is mounted on load and gets root.lgsDestroy." },
+    { "name": "SEED", "where": "live-game-scoreboard.js", "type": "number", "default": "41", "note": "Same seed, same game. Changing it changes every play, the score at START_AT and whether overtime happens." },
+    { "name": "TICK_MS", "where": "live-game-scoreboard.js", "type": "number (ms)", "default": "250", "note": "Real time between ticks; each tick advances the game clock by the selected speed in game seconds." },
+    { "name": "START_AT", "where": "live-game-scoreboard.js", "type": "number (game seconds)", "default": "1848", "note": "Q3 with 5:12 left. Coupled with QUARTER_SECONDS." },
+    { "name": "QUARTERS / QUARTER_SECONDS / OT_SECONDS", "where": "live-game-scoreboard.js", "type": "number", "default": "4 / 720 / 300" },
+    { "name": "SHOT_CLOCK / SHOT_RESET_SHORT / SHOT_LOW", "where": "live-game-scoreboard.js", "type": "number (seconds)", "default": "24 / 14 / 5", "note": "The shot clock turns red at or below SHOT_LOW. The markup's initial shot value is 24." },
+    { "name": "TIMEOUTS_PER_TEAM", "where": "live-game-scoreboard.js", "type": "number", "default": "7", "note": "Also the number of timeout pips created per team." },
+    { "name": "BONUS_FOULS", "where": "live-game-scoreboard.js", "type": "number", "default": "5", "note": "Team fouls in a period that show the opponent's Bonus tag and award free throws." },
+    { "name": "TIP_WINNER", "where": "live-game-scoreboard.js", "type": "'home' | 'away'", "default": "'home'" },
+    { "name": "FEED_MAX / FEED_STAGGER_MS", "where": "live-game-scoreboard.js", "type": "number", "default": "60 / 70", "note": "Plays kept in the feed, and the delay between entries that arrive in the same tick." },
+    { "name": "HOLD_TICKS", "where": "live-game-scoreboard.js", "type": "object (ticks at 1x)", "default": "{ timeout: 10, quarter: 14, half: 22 }", "note": "Divided by the speed, minimum 2 ticks." },
+    { "name": "ANNOUNCE_GAP_MS", "where": "live-game-scoreboard.js", "type": "number (ms)", "default": "3500", "note": "Minimum gap between polite live-region updates." },
+    { "name": "MOBILE_QUERY", "where": "live-game-scoreboard.js", "type": "media query string", "default": "'(max-width:760px)'", "note": "Must match the @media (max-width:760px) block in the stylesheet." },
+    { "name": "REDUCED_QUERY", "where": "live-game-scoreboard.js", "type": "media query string", "default": "'(prefers-reduced-motion: reduce)'" },
+    { "name": "P_TURNOVER / P_STEAL / P_FOUL / P_SHOOT_FOUL / P_MAKE2 / P_MAKE3 / P_ASSIST / P_OREB / P_FT_OREB / P_TIMEOUT", "where": "live-game-scoreboard.js", "type": "number 0 to 1", "default": "0.12 / 0.45 / 0.08 / 0.09 / 0.53 / 0.37 / 0.6 / 0.25 / 0.15 / 0.03" },
+    { "name": "TIMEOUT_MIN_GAP", "where": "live-game-scoreboard.js", "type": "number (game seconds)", "default": "90" },
+    { "name": "TEAMS", "where": "live-game-scoreboard.js", "type": "object", "default": "home: Comets / Harbor Comets / #lgs-crest-home; away: Foxes / Ridgeline Foxes / #lgs-crest-away", "note": "Coupled with the team names, abbreviations, screen-reader labels and legend in index.html, the HC and RF crest monograms in the sprite, and the hard-coded names in the 'Score: Comets {h}, Foxes {a}' and 'Final score: Comets {h}, Foxes {a}' announcement templates." },
+    { "name": "ROSTER", "where": "live-game-scoreboard.js", "type": "object of 7 players per side", "default": "id, name, num, pos, use, reb, ast, three, ft per player" },
+    { "name": "data-speed-value", "where": "index.html, [data-speed]", "type": "number attribute", "default": "1 and 4" },
+    { "name": "--lgs-bg / --lgs-ink / --lgs-soft / --lgs-muted", "where": "live-game-scoreboard.css, .lgs", "type": "CSS color", "default": "#07090F / #F2F4F8 / #C9CFDB / #A3ACBE" },
+    { "name": "--lgs-home / --lgs-away / --lgs-accent", "where": "live-game-scoreboard.css, .lgs", "type": "CSS color", "default": "#FF3E55 / #2BD9FE / #FFC93C", "note": "The same colors are also written as rgba() in the .lgs and .lgs-bug backgrounds, the status pill, the flash gradients, the badge shadow and the lgs-ping keyframe, and as gradient stops in the SVG sprite; change them together." },
+    { "name": "--lgs-surface / --lgs-surface-2", "where": "live-game-scoreboard.css, .lgs", "type": "CSS color", "default": "#0D121D / #141B29" },
+    { "name": "--lgs-pad / --lgs-gap / --lgs-max", "where": "live-game-scoreboard.css, .lgs", "type": "CSS length", "default": "clamp(12px,2vw,28px) / 16px / 1600px" },
+    { "name": "--lgs-r-l / --lgs-r-m / --lgs-r-s", "where": "live-game-scoreboard.css, .lgs", "type": "CSS length", "default": "24px / 16px / 10px" },
+    { "name": "--lgs-roll-ms / --lgs-tick-ms / --lgs-bar-ms / --lgs-feed-ms / --lgs-flash-ms", "where": "live-game-scoreboard.css, .lgs", "type": "CSS time", "default": "460ms / 180ms / 700ms / 520ms / 900ms", "note": "--lgs-tick-ms is the roll duration of the shot clock." },
+    { "name": "--lgs-ease / --lgs-ease-roll", "where": "live-game-scoreboard.css, .lgs", "type": "CSS easing", "default": "cubic-bezier(.22,1,.36,1) / cubic-bezier(.34,1.36,.5,1)" }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the script boots in step mode: the board opens on the final score and full box score, the feed holds the last 60 plays, the status pill reads Step mode, nothing advances on its own, the 1x/4x buttons are disabled and a hint explains how to step. Next play resets to tip-off and then applies one play per press with no roll, flash, pop or feed entry animation; the main button reads Restart and returns to an empty board at tip-off. The stylesheet also removes every animation and transition inside .lgs. Changing the system setting while the page is open boots the board again in the matching mode.",
+    "other": [
+      "The section is labelled by its title; the scorebug is a section labelled Scoreboard and each panel is labelled by its heading.",
+      "Rolling digits are aria-hidden and a visually hidden copy of each value sits next to them; scores, period, game clock, shot clock, possession and timeouts left have visually hidden labels.",
+      "A polite live region announces scoring plays and the final score, throttled to one update every 3.5 s.",
+      "Pause/Resume/Restart is one button whose label changes; the speed buttons and the feed filter chips expose aria-pressed.",
+      "At 760 px and below the stats and the feed become a tablist with roving tabindex, Arrow Left/Right, Home and End; the panels get role tabpanel and aria-labelledby only in that layout. The unread badge carries a visually hidden 'new plays' label.",
+      "On phones the team city and name and the Next play label are hidden visually but kept for assistive technology.",
+      "The desktop feed is a scrollable list with tabindex 0 so it can be scrolled from the keyboard.",
+      "Every control shows a 2px accent :focus-visible outline with a 3px offset.",
+      "Muted text #A3ACBE on the #07090F to #141B29 surfaces calculates above 7:1."
+    ],
+    "gaps": [
+      "Only the latest pending announcement is kept during the 3.5 s throttle, so at 4x some scoring plays are not announced; fouls and timeouts are never announced.",
+      "Outside reduced motion the game plays on by itself until the final buzzer unless the viewer presses Pause; the live dot pulses while the status is Live.",
+      "Glows and tints that use color-mix() are dropped in browsers without color-mix() support.",
+      "Without JavaScript the board shows static placeholders (0 scores, an empty feed) and no controls work.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Courtwire",
+    "Harbor Comets",
+    "Ridgeline Foxes",
+    "Pier 9 Arena",
+    "Rafe Calloway",
+    "Dorian Achebe",
+    "Milo Strand",
+    "Ezra Okonjo",
+    "Bastian Rook",
+    "Quinn Harlowe",
+    "Tobias Venn",
+    "Cass Delmont",
+    "Jalen Voss",
+    "Nico Barretto",
+    "Idris Kalu",
+    "Hugo Marchetti",
+    "Sol Amari",
+    "Wes Tamsin"
+  ]
+}

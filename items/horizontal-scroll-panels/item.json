@@ -1,0 +1,225 @@
+{
+  "slug": "horizontal-scroll-panels",
+  "title": "Horizontal Scroll Panels",
+  "kind": "section",
+  "category": "Scroll Sections",
+  "description": "A pinned section that turns vertical scrolling into a horizontal run through five colored panels while an SVG modular sofa assembles itself piece by piece underneath. Each panel's number, copy and detail card drift at different speeds, a dark progress rail lets visitors jump between panels, and a fabric picker recolors the sofa live. On phones, short screens and with reduced motion, the panels stack vertically and each one shows a still sofa at its own stage of assembly.",
+  "tags": [
+    "horizontal-scroll",
+    "scroll-driven",
+    "sticky",
+    "storytelling",
+    "svg-animation",
+    "parallax",
+    "progress-rail",
+    "product-story"
+  ],
+  "tier": {
+    "value": "L",
+    "reason": "Rich section: a sticky pin with measured scroll distance, frame-rate independent smoothing, per-layer parallax and fades, a five-module SVG assembly choreography with lock rings and a dropping pillow, a keyboard-reachable progress rail, a CSS-only fabric picker and a separate stacked layout with per-panel still poses."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/horizontal-scroll-panels/",
+    "files": [
+      "index.html",
+      "horizontal-scroll-panels.css",
+      "horizontal-scroll-panels.js"
+    ],
+    "note": "All section styles live in horizontal-scroll-panels.css. The <style> block in index.html styles only the demo page (body, the visually hidden h1, the dark outro section and its back link). Bricolage Grotesque loads from fonts.googleapis.com. pt.js holds the Brazilian Portuguese strings used by the storefront and is not part of the port."
+  },
+  "files": [
+    {
+      "path": "sections/{{brand}}/horizontal-scroll-panels.tsx",
+      "from": "index.html",
+      "role": "the section.hsp markup (header, five panels, sofa SVG, progress rail) as a component that calls initHorizontalScrollPanels on its root element after mount and runs the returned teardown on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "sections/{{brand}}/horizontal-scroll-panels-engine.ts",
+      "from": "horizontal-scroll-panels.js",
+      "role": "the options, the sofa choreography (hspCollectSofa, hspPoseSofa) and an exported initHorizontalScrollPanels(root) that returns a cleanup function, without the auto-init line at the end of the source (extension follows the detected stack)"
+    },
+    {
+      "path": "sections/{{brand}}/horizontal-scroll-panels.css",
+      "from": "horizontal-scroll-panels.css",
+      "role": "all .hsp rules, the fabric :has() overrides, the hsp-nudge keyframes and the pinned @media blocks, loaded as global CSS (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Bricolage Grotesque",
+      "version": "Google Fonts css2, variable axes opsz 12..96 and wght 500..800",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+    }
+  ],
+  "props": [
+    {
+      "name": "HSP_PIN_QUERY",
+      "where": "horizontal-scroll-panels.js",
+      "type": "media query string",
+      "default": "'(min-width: 761px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)'",
+      "note": "Must stay identical to the pinned @media block in horizontal-scroll-panels.css; the short-screen block (max-height:759px) uses the same conditions plus a height cap."
+    },
+    {
+      "name": "HSP_SELECTOR",
+      "where": "horizontal-scroll-panels.js",
+      "type": "CSS selector",
+      "default": "'[data-hsp]'",
+      "note": "Used only by the auto-init line at the end of the source."
+    },
+    {
+      "name": "HSP_SMOOTHING / HSP_SETTLE",
+      "where": "horizontal-scroll-panels.js",
+      "type": "number",
+      "default": "0.14 / 0.0002",
+      "note": "Share of the remaining distance covered per 60 fps frame, and the progress gap treated as arrived."
+    },
+    {
+      "name": "HSP_TEXT_PARALLAX / HSP_NUM_SPREAD / HSP_DETAIL_SPREAD",
+      "where": "horizontal-scroll-panels.js",
+      "type": "number (px per panel of distance)",
+      "default": "48 / 68 / 36",
+      "note": "The number moves left and the detail card right of the copy by their spread, so the layers never overlap."
+    },
+    {
+      "name": "HSP_FADE_START / HSP_FADE_RANGE",
+      "where": "horizontal-scroll-panels.js",
+      "type": "number (panels)",
+      "default": "0.15 / 0.85",
+      "note": "Distance from the centre where the copy and detail card start to fade, and the distance over which they reach zero."
+    },
+    {
+      "name": "HSP_FLOAT_AMP / HSP_FLOAT_SPEED",
+      "where": "horizontal-scroll-panels.js",
+      "type": "number",
+      "default": "6 (SVG units) / 0.0018 (radians per ms)",
+      "note": "Idle bob of modules that are not docked yet."
+    },
+    {
+      "name": "HSP_CLICK_SPAN",
+      "where": "horizontal-scroll-panels.js",
+      "type": "number (panels)",
+      "default": "0.32",
+      "note": "Scroll distance over which an orange lock ring expands and fades after a module docks."
+    },
+    {
+      "name": "HSP_HINT_HIDE",
+      "where": "horizontal-scroll-panels.js",
+      "type": "number (progress 0 to 1)",
+      "default": "0.03",
+      "note": "Past this progress the root gets is-hint-off and the scroll hint fades."
+    },
+    {
+      "name": "HSP_MODULES",
+      "where": "horizontal-scroll-panels.js",
+      "type": "array of { dx, dy, tilt, from, to }",
+      "default": "left arm {-170,-26,-4, 2.1→2.95}; seat {-85,-36,3, 0.15→0.95}; centre seat {0,-14,0, 0.15→0.95}; chaise {85,-34,-3, 1.1→1.95}; right arm {170,-20,4, 3.0→3.85}",
+      "note": "Exploded pose in SVG units of the 1240 × 360 viewBox and the docking window in panel units 0 to 4. The array index matches data-mod on each module group and data-ring on each lock ring."
+    },
+    {
+      "name": "HSP_PILLOW",
+      "where": "horizontal-scroll-panels.js",
+      "type": "object",
+      "default": "{ from: 3.35, to: 3.95, drop: -170, tilt: -16 }",
+      "note": "The orange pillow drops in with an overshoot ease during the last panel."
+    },
+    {
+      "name": "--hsp-bone / --hsp-ink / --hsp-orange / --hsp-blue / --hsp-sand / --hsp-sky",
+      "where": "horizontal-scroll-panels.css, .hsp",
+      "type": "CSS color",
+      "default": "#F2EFE9 / #1B1B1B / #FF5E1A / #2E5AAC / #E3D5C1 / #DCE4F2"
+    },
+    {
+      "name": "--fab / --fab-hi / --fab-lo",
+      "where": "horizontal-scroll-panels.css, .hsp",
+      "type": "CSS color",
+      "default": "#2E5AAC / #4E79C8 / #21468C",
+      "note": "Sofa upholstery base, lit and shaded faces. The :has() rules override them for the moss (#3F6B4E / #5B8766 / #2D4F39) and plum (#6E3B6B / #8E5789 / #522A50) radio values; each swatch label sets the matching --sw color inline."
+    },
+    {
+      "name": "--hsp-display / --hsp-text",
+      "where": "horizontal-scroll-panels.css, .hsp",
+      "type": "font stack",
+      "default": "\"Bricolage Grotesque\",ui-sans-serif,system-ui,\"Segoe UI\",sans-serif / ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif"
+    },
+    {
+      "name": "--hsp-pad-x / --hsp-radius",
+      "where": "horizontal-scroll-panels.css, .hsp",
+      "type": "CSS length",
+      "default": "clamp(16px,5vw,64px) / 20px"
+    },
+    {
+      "name": "--hsp-panel-w",
+      "where": "horizontal-scroll-panels.css, .hsp",
+      "type": "CSS length",
+      "default": "82cqw",
+      "note": "Width of one pinned panel. The pre-measure fallback height calc(100vh + 4 * 82vw) on .hsp in the pinned block assumes this value and five panels."
+    },
+    {
+      "name": "--hsp-sofa-max",
+      "where": "horizontal-scroll-panels.css, .hsp",
+      "type": "CSS length",
+      "default": "1360px",
+      "note": "Caps --sofa-w, which is min(90vw, var(--hsp-sofa-max), 110svh) in the pinned layout."
+    },
+    {
+      "name": "--hsp-ease / --hsp-fabric-fade",
+      "where": "horizontal-scroll-panels.css, .hsp",
+      "type": "easing / CSS time",
+      "default": "cubic-bezier(.22,1,.36,1) / .6s"
+    },
+    {
+      "name": "--hsp-pill-bg / --hsp-pill-shadow",
+      "where": "horizontal-scroll-panels.css, .hsp",
+      "type": "CSS color / box-shadow",
+      "default": "rgba(255,255,255,.9) / 0 1px 2px rgba(27,27,27,.08),0 12px 28px -14px rgba(27,27,27,.45)"
+    },
+    {
+      "name": "--sofa-bottom / --hud-h",
+      "where": "horizontal-scroll-panels.css, .hsp__pin (pinned block)",
+      "type": "CSS length",
+      "default": "76px / 96px",
+      "note": "--sofa-bottom leaves room for the 48px rail placed 16px from the bottom; --hud-h is the top offset of the copy."
+    },
+    {
+      "name": "data-theme",
+      "where": "index.html, .hsp__panel",
+      "type": "bone | sand | sky | ink | orange",
+      "default": "bone, sand, sky, ink, orange in panel order",
+      "note": "Each theme sets --wall, --floor, --fg, --muted, --num, --unit-bg, --unit-fg, --chip, --line and the --card colors."
+    },
+    {
+      "name": "data-label",
+      "where": "index.html, .hsp__panel",
+      "type": "string",
+      "default": "Five pieces, The frame, The click, The fabric, One piece",
+      "note": "Written into the rail's [data-hsp-label] when the panel becomes current; matches the hidden label of the tick button with the same index."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the pinned media query never matches, so the section uses the stacked layout: the five panels sit one under the other in normal scroll, each with a still SVG sofa posed at its own stage of assembly (no idle bob, no lock rings), and the detail cards are shown. No scroll-linked transform is applied, no requestAnimationFrame loop runs, the scroll hint and its nudge animation are hidden, and the progress rail is hidden. Transitions on the sofa fills, spec glyphs, swatches, CTA and rail ticks are removed, so choosing a fabric recolors every sofa instantly. The same stacked layout is used below 761px width or 640px height.",
+    "other": [
+      "The section has aria-label \"The Hovanne Module sofa in five panels\"; each panel is an <article> labelled by its h2.",
+      "The progress rail is a <nav> labelled \"Story progress\" with five native buttons, each named by visually hidden text; the current one carries aria-current=\"step\", and the counter is an aria-live=\"polite\" region announcing \"Panel 03 of 05\".",
+      "Moving keyboard focus into a panel that is off to the side scrolls the page to that panel, and the viewport's scrollLeft is reset to 0 so the browser cannot shift the clipped track.",
+      "The fabric picker is a fieldset with a legend and native radio inputs; the label shows a 3px orange outline when its radio has :focus-visible.",
+      "Rail ticks and the CTA have :focus-visible outlines; swatch labels are at least 44px tall.",
+      "The scroll hint, the sofa scenes, the diagrams and the decorative glyphs are aria-hidden."
+    ],
+    "gaps": [
+      "Outside reduced motion, while the section is visible and the sofa is not fully assembled, the loose modules keep bobbing and the hint arrow keeps nudging until the visitor scrolls; there is no pause control.",
+      "The aria-live counter updates on every panel change while scrolling, which can be chatty.",
+      "Screen-reader virtual cursor navigation does not move focus, so it does not scroll an off-side panel into view in the pinned layout.",
+      "Without JavaScript in the pinned conditions the track never moves: only the first panel is visible while the section keeps its CSS fallback height. In the stacked layout the text is complete but the per-panel sofa figures stay empty.",
+      "Browsers without :has() keep the sofa in the default blue whichever fabric is chosen.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Hovanne",
+    "Hovanne Furniture",
+    "Hovanne Module"
+  ]
+}

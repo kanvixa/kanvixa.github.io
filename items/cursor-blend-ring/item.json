@@ -110,5 +110,9 @@
       "There is no on-page switch to turn the ring off; only the system reduced-motion setting does.",
       "Not run in a browser by the author: the code was checked for syntax and its selectors were read against the markup, nothing more."
     ]
-  }
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Lumavesk"
+  ]
 }

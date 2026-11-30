@@ -1,0 +1,120 @@
+{
+  "slug": "product-configurator-bottle",
+  "title": "3D Bottle Configurator",
+  "kind": "3d",
+  "category": "3D Product",
+  "description": "A three.js product configurator for an insulated steel bottle: pick a color, a finish and a cap, type an engraving and watch it wrap around the bottle in real time while the total updates. The bottle turns by drag with inertia, by arrow keys or by an auto-rotate that can be switched off, and it renders on demand, pausing when it is off screen or the tab is hidden. Without WebGL2, or if three.js fails to load, a flat SVG preview reflects every option.",
+  "tags": [
+    "3d",
+    "three.js",
+    "product-configurator",
+    "webgl",
+    "e-commerce",
+    "engraving",
+    "canvas-texture",
+    "svg-fallback",
+    "form"
+  ],
+  "tier": {
+    "value": "L",
+    "reason": "A three.js scene built in code (lathe body, three cap models, canvas-texture engraving bands, PMREM room environment) driven by a full form with pricing, presets, an accessible slider, a live region and an SVG fallback."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/product-configurator-bottle/",
+    "files": [
+      "index.html",
+      "product-configurator-bottle.css",
+      "product-configurator-bottle.js"
+    ],
+    "note": "three.js 0.185.0 and its RoomEnvironment addon load from jsDelivr through the import map in index.html, only after a WebGL2 check passes (dynamic import inside initScene). Bricolage Grotesque loads from Google Fonts. pt.js and ../i18n.js are the demo's Portuguese layer; the script wraps strings in t(), which calls window.kxT when it exists."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/product-configurator-bottle.tsx",
+      "from": "index.html + product-configurator-bottle.js",
+      "role": "the markup (intro, viewer with SVG fallback, form, summary, live region) and the UI logic: state, readForm, price total, presets, flat preview updates, add-to-bag states, announcements; lazy-loads the scene module (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/product-configurator-bottle-scene.ts",
+      "from": "product-configurator-bottle.js",
+      "role": "hasWebGL2 and initScene: renderer, bottle, caps, engraving bands, tweens, rotation input, render-on-demand loop, observers, and a destroy function returned alongside apply and redrawText"
+    },
+    {
+      "path": "components/{{brand}}/product-configurator-bottle-options.ts",
+      "from": "product-configurator-bottle.js",
+      "role": "BASE_PRICE, ENGRAVING_PRICE, DEFAULT_ENGRAVING, COLORS, FINISHES, CAPS, FONTS, PRESETS and the geometry, camera and motion constants"
+    },
+    {
+      "path": "components/{{brand}}/product-configurator-bottle.css",
+      "from": "product-configurator-bottle.css",
+      "role": "layout, viewer, fallback, form controls, sticky summary and the reduced-motion rule, scoped under the component root (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "three",
+      "version": "0.185.0",
+      "license": "MIT",
+      "url": "https://github.com/mrdoob/three.js"
+    },
+    {
+      "name": "Bricolage Grotesque (Google Fonts, opsz 12..96, wght 500..800)",
+      "version": "Google Fonts css2 API, current release",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+    }
+  ],
+  "props": [
+    { "name": "BASE_PRICE", "where": "product-configurator-bottle.js", "type": "number (dollars)", "default": "38", "note": "Total = BASE_PRICE + finish price + cap price + ENGRAVING_PRICE when the engraving is not empty. The initial '$46' in [data-out=\"price\"] is 38 + 8." },
+    { "name": "ENGRAVING_PRICE", "where": "product-configurator-bottle.js", "type": "number (dollars)", "default": "8", "note": "Coupled with the '· +$8' text next to the Engraving label." },
+    { "name": "DEFAULT_ENGRAVING", "where": "product-configurator-bottle.js", "type": "string", "default": "'Keep it cold'", "note": "Written into the input at start through t(), cut to MAX_CHARS. Coupled with the fallback SVG text and the '12' character count in the markup." },
+    { "name": "maxlength / MAX_CHARS", "where": "index.html #engrave, product-configurator-bottle.js", "type": "integer", "default": "20", "note": "MAX_CHARS reads the input's maxLength and falls back to 20; [data-out=\"max\"] shows it." },
+    { "name": "COLORS", "where": "product-configurator-bottle.js", "type": "object of { name, body, disc, word, print, etch }", "default": "ember #FF5F40, fern #2D6A4F, cobalt #4361EE, ink #1A1A1A, chalk #F2EFEA, dune #D9B98C (body colors)", "note": "Keys match the color radio values; each swatch's --sw and each preset dot's --sw repeat the body color. The inline style on [data-app] (--body #FF5F40, --disc #FFD9CE, --word #FFC4B3, --print rgb(255,213,203), --len 5) repeats the ember entry." },
+    { "name": "FINISHES", "where": "product-configurator-bottle.js", "type": "object of { label, price, roughness, metalness, clearcoat, clearcoatRoughness }", "default": "matte 0/.82/0/0/.6, gloss 0/.42/0/1/.06, metal 6/.3/.7/.5/.12", "note": "Metal's price is also printed as '+$6' in the Finish control." },
+    { "name": "CAPS", "where": "product-configurator-bottle.js", "type": "object of { label, price }", "default": "loop 'Loop cap' 0, sport 'Sport spout' 4, flat 'Steel lid' 5", "note": "Keys must match the cap radio values, the fallback groups [data-fb-cap] and the caps built in initScene; prices are also printed in the cap labels." },
+    { "name": "FONTS", "where": "product-configurator-bottle.js", "type": "object of { css(size), spacing }", "default": "grotesk 800 Bricolage Grotesque .06, serif italic 600 Georgia 0, mono 600 ui-monospace .02", "note": "Mirrored by .fb-engrave[data-face] in the CSS for the flat preview." },
+    { "name": "PRESETS", "where": "product-configurator-bottle.js", "type": "object of { color, finish, cap }", "default": "trail fern/matte/sport, studio ink/matte/flat, glacier cobalt/gloss/loop, coastal chalk/metal/flat", "note": "Keys match data-preset on the buttons; aria-pressed is true on any preset whose three values match the current form." },
+    { "name": "BODY_R / NECK_R / SHOULDER_Y / SHOULDER_TOP / CAP_Y / BOTTLE_H", "where": "product-configurator-bottle.js", "type": "number (scene units)", "default": ".5 / .36 / 1.72 / 2.0 / 2.08 / 2.55", "note": "The lathe profile, neck, cap height and camera fit all read these; change them together." },
+    { "name": "BAND", "where": "product-configurator-bottle.js", "type": "object of { theta, height, y }", "default": "wrap { 2.3, .5, .95 }, upright { .95, 1.36, .96 }", "note": "Engraving areas on the body; theta is the arc in radians." },
+    { "name": "MARK", "where": "product-configurator-bottle.js", "type": "{ theta, height, y }", "default": "{ .36, .18, .3 }", "note": "Printed logo near the base, drawn by drawMark on the same 24-unit grid as the header SVG mark." },
+    { "name": "TEX_LONG", "where": "product-configurator-bottle.js", "type": "integer (px)", "default": "1024" },
+    { "name": "CAMERA_FOV / FILL_H / FILL_W", "where": "product-configurator-bottle.js", "type": "number", "default": "28 / .72 / .55", "note": "fit() picks the camera distance from these and BOTTLE_H, BODY_R." },
+    { "name": "AUTO_SPEED", "where": "product-configurator-bottle.js", "type": "number (rad/s)", "default": ".32" },
+    { "name": "INTRO_HOLD / RESUME_DELAY", "where": "product-configurator-bottle.js", "type": "number (ms)", "default": "2600 / 2600", "note": "Hold before the first auto-rotate; pause after a drag, key or reset." },
+    { "name": "DRAG_SPEED / INERTIA_DAMPING", "where": "product-configurator-bottle.js", "type": "number", "default": ".0105 rad per px / 4.5" },
+    { "name": "KEY_STEP / PAGE_STEP", "where": "product-configurator-bottle.js", "type": "number (degrees)", "default": "15 / 45" },
+    { "name": "TINT_RATE", "where": "product-configurator-bottle.js", "type": "number", "default": "7", "note": "Exponential easing rate of body, etch and print colors and finish values." },
+    { "name": "CAP_DROP / CAP_DURATION", "where": "product-configurator-bottle.js", "type": "number (scene units) / number (s)", "default": ".35 / .6" },
+    { "name": "CTA_BUSY_MS / CTA_DONE_MS", "where": "product-configurator-bottle.js", "type": "number (ms)", "default": "700 / 1600", "note": "Simulated add-to-bag: 'Adding…' then 'Added'." },
+    { "name": "--accent / --accent-hover", "where": "product-configurator-bottle.css, :root", "type": "CSS color", "default": "#FF5F40 / #FF7458", "note": "#FF5F40 is also hard-coded in the header mark, the sport cap stripes (SVG and accentMat) and rgba(255, 95, 64, …) shadows." },
+    { "name": "--paper / --ink / --stage / --muted / --cobalt", "where": "product-configurator-bottle.css, :root", "type": "CSS color", "default": "#F2EFEA / #1A1A1A / #E8E3DB / #5B5650 / #4361EE", "note": "--paper-clear must be --paper at zero alpha; --cobalt is the focus ring color." },
+    { "name": "--tint-speed", "where": "product-configurator-bottle.css, :root", "type": "CSS time", "default": ".6s", "note": "Transition of the backdrop disc and the big color word." },
+    { "name": "--summary-fade / --summary-guard", "where": "product-configurator-bottle.css, :root", "type": "CSS length", "default": "24px / 12px" }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce, a CSS rule shortens every animation and transition to .01ms and one iteration, so swatch, segment, price-bump and hint motions become instant and the loading dot and the button spinner stop pulsing. In the 3D view auto-rotate starts off (the Auto-rotate button shows aria-pressed=\"false\"), keys, Home, End and Reset jump straight to the new angle, a released drag has no inertia, color and finish changes apply instantly and a cap swap appears in place without dropping. If the preference turns on while the page is open, these settings apply immediately. Dragging still rotates the bottle, and the visitor can still turn auto-rotate on with its button.",
+    "other": [
+      "The 3D area is a focusable role=\"slider\" named \"Rotate the bottle\" (0 to 359, aria-valuetext in degrees); Arrow keys turn 15°, Page Up and Page Down 45°, Home faces the front and End the back.",
+      "Every option is a native radio inside a fieldset with a legend; the inputs are visually hidden but focusable, and their labels show a cobalt :focus-visible outline.",
+      "A visually hidden role=\"status\" region announces the new summary and total after color, finish, cap or preset changes, plus 'Engraving cleared', 'Added to bag', the auto-rotate state, 'View reset' and that the 3D preview is ready.",
+      "Preset buttons and the Auto-rotate button expose aria-pressed; icon buttons have aria-label and title.",
+      "The engraving input has a visible label and aria-describedby pointing to the help text; Enter does not submit the form from it.",
+      "The WebGL canvas, the SVG preview and the large color word are aria-hidden; the logo is role=\"img\" with aria-label \"Kelvaro logo\".",
+      "The Add to bag button sets aria-disabled=\"true\" while busy.",
+      "The render loop stops when nothing moves, when the viewer leaves the screen (IntersectionObserver) and when the tab is hidden."
+    ],
+    "gaps": [
+      "aria-valuenow updates after keys, reset and drag release, not during auto-rotate.",
+      "When the reduced-motion preference is switched off at runtime, auto-rotate does not resume by itself.",
+      "The Auto-rotate button can start continuous rotation under reduced motion; it is user-initiated and can be switched off again.",
+      "Without JavaScript the form does nothing, the engraving input is empty and the 'Loading 3D preview' pill stays.",
+      "Add to bag is simulated with timers and a local counter; nothing is sent anywhere.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Kelvaro"
+  ]
+}

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Prompt Composer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="ai-chat-composer.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+
+<!-- Shared gradient for the assistant mark; referenced as url(#vx-gem). -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="vx-gem" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<main class="stage">
+  <header class="intro">
+    <div class="intro__copy">
+      <h1>AI prompt composer</h1>
+      <p>A chat input that grows with the message, takes files, switches models and opens commands on a slash; send something to watch the arrow fold into a pulsing stop square.</p>
+    </div>
+    <ul class="keys" aria-label="Keyboard shortcuts">
+      <li><kbd>/</kbd>Commands</li>
+      <li><kbd>Enter</kbd>Send</li>
+      <li><kbd>Shift</kbd><kbd>Enter</kbd>New line</li>
+      <li><kbd>Esc</kbd>Stop</li>
+    </ul>
+  </header>
+
+  <div class="layout">
+    <!-- Variant 1: full composer under a live thread -->
+    <section class="card card--main" aria-labelledby="main-title" data-anim-scope>
+      <header class="card__head">
+        <span class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.5c.9 5.6 4.9 9.6 10.5 10.5-5.6.9-9.6 4.9-10.5 10.5C11.1 16.9 7.1 12.9 1.5 12 7.1 11.1 11.1 7.1 12 1.5Z" fill="url(#vx-gem)"/></svg></span>
+        <div class="card__titles">
+          <h2 id="main-title">Plenvo 2.0 launch</h2>
+          <p>Started today, 09:40</p>
+        </div>
+        <span class="tag">Full composer</span>
+      </header>
+
+      <ol class="thread" id="thread-main" tabindex="0" aria-label="Conversation">
+        <li class="msg msg--user">
+          <div class="msg__bubble">
+            <p>Draft a launch checklist for Plenvo 2.0. Engineering freezes scope on September 12.</p>
+            <ul class="msg__files" aria-label="Attached files">
+              <li class="mini-chip" data-kind="doc"><span class="mini-chip__ext">PDF</span><span class="mini-chip__name">plenvo-roadmap.pdf</span></li>
+            </ul>
+          </div>
+        </li>
+        <li class="msg msg--ai">
+          <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.5c.9 5.6 4.9 9.6 10.5 10.5-5.6.9-9.6 4.9-10.5 10.5C11.1 16.9 7.1 12.9 1.5 12 7.1 11.1 11.1 7.1 12 1.5Z" fill="url(#vx-gem)"/></svg></span>
+          <div class="msg__body">
+            <div class="msg__text">
+              <p>Here's a checklist built backwards from the September 12 freeze:</p>
+              <ol class="checklist">
+                <li><span class="date">Sep 12</span><span>Scope freeze. Late requests go to the 2.1 backlog.</span></li>
+                <li><span class="date">Sep 19</span><span>Pricing page and in-app banner signed off by legal.</span></li>
+                <li><span class="date">Sep 26</span><span>Support briefed on the five most likely migration questions.</span></li>
+                <li><span class="date">Oct 3</span><span>Launch, with a named rollback owner on call.</span></li>
+              </ol>
+              <p>Want me to add an owner to each line?</p>
+            </div>
+            <p class="msg__meta">Ostrel 2 Pro · 4.1 s</p>
+          </div>
+        </li>
+      </ol>
+
+      <form class="cmp" data-composer data-thread="#thread-main" data-limit="4000" data-model="pro" data-command="summarize" data-files='[{"name":"launch-brief.pdf","size":1258291},{"name":"signups-q3.csv","size":88064}]' aria-label="Message composer" novalidate>
+        <div class="cmp__shell">
+          <ul class="cmp__chips" aria-label="Attachments"></ul>
+          <div class="cmp__field">
+            <span class="cmp__cmd cmd-token" hidden></span>
+            <textarea class="cmp__input" id="main-input" rows="1" aria-label="Message" placeholder="Ask Ostrel anything, or type / for commands" aria-autocomplete="list" aria-controls="main-slash">Turn this into a one-page brief for the sales team, under 150 words.</textarea>
+          </div>
+          <button type="button" class="icon-btn cmp__attach" data-attach aria-label="Attach files"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.6-8.6a3.4 3.4 0 0 1 4.8 4.8l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg></button>
+          <button type="button" class="cmp__model" aria-haspopup="listbox" aria-expanded="false" aria-controls="main-models" aria-label="Model: Ostrel 2 Pro"><span class="gem" data-model="pro" aria-hidden="true"></span><span class="cmp__model-name">Ostrel 2 Pro</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <button type="button" class="icon-btn cmp__slash-btn" data-slash aria-label="Insert a command"><span aria-hidden="true">/</span></button>
+          <div class="cmp__slot">
+            <span class="cmp__hint"><kbd>Shift</kbd> + <kbd>Enter</kbd> new line</span>
+            <span class="cmp__count" data-level="warm">
+              <svg class="ring" viewBox="0 0 20 20" aria-hidden="true"><circle class="ring__track" cx="10" cy="10" r="8"/><circle class="ring__bar" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27"/></svg>
+              <span class="cmp__count-text"><span class="cmp__chars"></span><span class="cmp__tokens"></span></span>
+            </span>
+          </div>
+          <button type="submit" class="send" data-state="idle" aria-disabled="true" aria-label="Send message">
+            <svg class="send__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>
+            <span class="send__stop" aria-hidden="true"></span>
+          </button>
+          <div class="cmp__drop" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Drop files to attach</div>
+        </div>
+        <div class="cmp__menu cmp__slash" hidden>
+          <p class="menu__title" aria-hidden="true">Commands</p>
+          <ul class="menu__list" role="listbox" id="main-slash" aria-label="Commands"></ul>
+          <p class="menu__empty" hidden></p>
+          <p class="menu__foot" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> pick <kbd>Esc</kbd> close</p>
+        </div>
+        <div class="cmp__menu cmp__models" hidden>
+          <ul class="menu__list" role="listbox" id="main-models" aria-label="Choose a model"></ul>
+        </div>
+        <input class="cmp__file" type="file" multiple hidden aria-label="Choose files">
+        <p class="cmp__note" role="status"></p>
+        <p class="cmp__sr sr-only" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <div class="side">
+      <!-- Variant 2: the signature morph, every state side by side -->
+      <section class="card card--states" aria-labelledby="states-title" data-anim-scope>
+        <header class="card__head card__head--stack">
+          <h2 id="states-title">Send button states</h2>
+          <p>The arrow folds into a pulsing stop square while a reply streams.</p>
+        </header>
+        <ul class="states">
+          <li>
+            <span class="send" data-state="idle" aria-hidden="true"><svg class="send__arrow" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg><span class="send__stop"></span></span>
+            <span>Empty</span>
+          </li>
+          <li>
+            <span class="send" data-state="ready" aria-hidden="true"><svg class="send__arrow" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg><span class="send__stop"></span></span>
+            <span>Ready</span>
+          </li>
+          <li>
+            <span class="send" data-state="stop" aria-hidden="true"><svg class="send__arrow" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg><span class="send__stop"></span></span>
+            <span>Generating</span>
+          </li>
+          <li>
+            <span class="send" data-state="blocked" aria-hidden="true"><svg class="send__arrow" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg><span class="send__stop"></span></span>
+            <span>Over limit</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Variant 3: short cap with the counter already showing -->
+      <section class="card card--side" aria-labelledby="near-title" data-anim-scope>
+        <header class="card__head card__head--stack">
+          <h2 id="near-title">Near the limit</h2>
+          <p>The counter fades in at 80% of the cap with a token estimate; past the cap, sending locks.</p>
+        </header>
+        <ol class="thread thread--mini" id="thread-near" data-keep="2" tabindex="0" aria-label="Replies to the release note"></ol>
+        <form class="cmp" data-composer data-thread="#thread-near" data-limit="280" data-model="swift" aria-label="Message composer" novalidate>
+          <div class="cmp__shell">
+            <ul class="cmp__chips" aria-label="Attachments"></ul>
+            <div class="cmp__field">
+              <span class="cmp__cmd cmd-token" hidden></span>
+              <textarea class="cmp__input" id="near-input" rows="1" aria-label="Message" placeholder="Write the release note" aria-autocomplete="list" aria-controls="near-slash">Plenvo 2.0 is live: offline sync, shared workspaces and an editor that opens 40% faster. Teams on the old plan keep their price until March. Update from Settings › Updates, and tell us what breaks: we read every reply. Thanks to the 312 beta teams who got us here.</textarea>
+            </div>
+            <button type="button" class="icon-btn cmp__attach" data-attach aria-label="Attach files"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.6-8.6a3.4 3.4 0 0 1 4.8 4.8l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg></button>
+            <button type="button" class="cmp__model" aria-haspopup="listbox" aria-expanded="false" aria-controls="near-models" aria-label="Model: Ostrel 2 Swift"><span class="gem" data-model="swift" aria-hidden="true"></span><span class="cmp__model-name">Ostrel 2 Swift</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <button type="button" class="icon-btn cmp__slash-btn" data-slash aria-label="Insert a command"><span aria-hidden="true">/</span></button>
+            <div class="cmp__slot">
+              <span class="cmp__hint"><kbd>Shift</kbd> + <kbd>Enter</kbd> new line</span>
+              <span class="cmp__count" data-level="warm">
+                <svg class="ring" viewBox="0 0 20 20" aria-hidden="true"><circle class="ring__track" cx="10" cy="10" r="8"/><circle class="ring__bar" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27"/></svg>
+                <span class="cmp__count-text"><span class="cmp__chars"></span><span class="cmp__tokens"></span></span>
+              </span>
+            </div>
+            <button type="submit" class="send" data-state="idle" aria-disabled="true" aria-label="Send message">
+              <svg class="send__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>
+              <span class="send__stop" aria-hidden="true"></span>
+            </button>
+            <div class="cmp__drop" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Drop files to attach</div>
+          </div>
+          <div class="cmp__menu cmp__slash" hidden>
+            <p class="menu__title" aria-hidden="true">Commands</p>
+            <ul class="menu__list" role="listbox" id="near-slash" aria-label="Commands"></ul>
+            <p class="menu__empty" hidden></p>
+            <p class="menu__foot" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> pick <kbd>Esc</kbd> close</p>
+          </div>
+          <div class="cmp__menu cmp__models" hidden>
+            <ul class="menu__list" role="listbox" id="near-models" aria-label="Choose a model"></ul>
+          </div>
+          <input class="cmp__file" type="file" multiple hidden aria-label="Choose files">
+          <p class="cmp__note" role="status"></p>
+          <p class="cmp__sr sr-only" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- Variant 4: the phone layout, forced at any width -->
+      <section class="card card--side" aria-labelledby="compact-title" data-anim-scope>
+        <header class="card__head card__head--stack">
+          <h2 id="compact-title">Compact row</h2>
+          <p>The phone layout: one row, an icon-only model picker and chips that scroll sideways.</p>
+        </header>
+        <ol class="thread thread--mini" id="thread-compact" data-keep="2" tabindex="0" aria-label="Replies"></ol>
+        <form class="cmp" data-composer data-compact="always" data-thread="#thread-compact" data-limit="1000" data-model="swift" data-files='[{"name":"churn-cohorts.png","size":412000}]' aria-label="Message composer" novalidate>
+          <div class="cmp__shell">
+            <ul class="cmp__chips" aria-label="Attachments"></ul>
+            <div class="cmp__field">
+              <span class="cmp__cmd cmd-token" hidden></span>
+              <textarea class="cmp__input" id="compact-input" rows="1" aria-label="Message" placeholder="Ask Ostrel" aria-autocomplete="list" aria-controls="compact-slash"></textarea>
+            </div>
+            <button type="button" class="icon-btn cmp__attach" data-attach aria-label="Attach files"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.6-8.6a3.4 3.4 0 0 1 4.8 4.8l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg></button>
+            <button type="button" class="cmp__model" aria-haspopup="listbox" aria-expanded="false" aria-controls="compact-models" aria-label="Model: Ostrel 2 Swift"><span class="gem" data-model="swift" aria-hidden="true"></span><span class="cmp__model-name">Ostrel 2 Swift</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <button type="button" class="icon-btn cmp__slash-btn" data-slash aria-label="Insert a command"><span aria-hidden="true">/</span></button>
+            <div class="cmp__slot">
+              <span class="cmp__hint"><kbd>Shift</kbd> + <kbd>Enter</kbd> new line</span>
+              <span class="cmp__count" data-level="warm">
+                <svg class="ring" viewBox="0 0 20 20" aria-hidden="true"><circle class="ring__track" cx="10" cy="10" r="8"/><circle class="ring__bar" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27"/></svg>
+                <span class="cmp__count-text"><span class="cmp__chars"></span><span class="cmp__tokens"></span></span>
+              </span>
+            </div>
+            <button type="submit" class="send" data-state="idle" aria-disabled="true" aria-label="Send message">
+              <svg class="send__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>
+              <span class="send__stop" aria-hidden="true"></span>
+            </button>
+            <div class="cmp__drop" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Drop files to attach</div>
+          </div>
+          <div class="cmp__menu cmp__slash" hidden>
+            <p class="menu__title" aria-hidden="true">Commands</p>
+            <ul class="menu__list" role="listbox" id="compact-slash" aria-label="Commands"></ul>
+            <p class="menu__empty" hidden></p>
+            <p class="menu__foot" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> pick <kbd>Esc</kbd> close</p>
+          </div>
+          <div class="cmp__menu cmp__models" hidden>
+            <ul class="menu__list" role="listbox" id="compact-models" aria-label="Choose a model"></ul>
+          </div>
+          <input class="cmp__file" type="file" multiple hidden aria-label="Choose files">
+          <p class="cmp__note" role="status"></p>
+          <p class="cmp__sr sr-only" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <p class="fineprint">Ostrel and Plenvo are fictional brands created for this demo.</p>
+</main>
+<script src="ai-chat-composer.js"></script>
+</body>
+</html>

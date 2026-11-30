@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Phone Scroll Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="phone-scroll-3d.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.0/examples/jsm/"
+  }
+}
+</script>
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+<script type="module" src="phone-scroll-3d.js"></script>
+</head>
+<body>
+<main id="top">
+  <section class="ps" data-phone-scroll aria-labelledby="ps-title">
+
+    <!-- Fixed chrome over the sticky stage: brand bar and step rail -->
+    <div class="ps-hud">
+      <header class="ps-bar">
+        <a class="ps-brand" href="#top">
+          <svg class="ps-brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="ps-mark" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#7B61FF"/>
+                <stop offset=".55" stop-color="#00D1FF"/>
+                <stop offset="1" stop-color="#FF4D8D"/>
+              </linearGradient>
+            </defs>
+            <circle cx="16" cy="16" r="11" fill="none" stroke="url(#ps-mark)" stroke-width="4"/>
+            <circle cx="16" cy="16" r="3.5" fill="#F5F5F7"/>
+          </svg>
+          <span>Kaevo</span>
+        </a>
+        <a class="ps-btn ps-btn--small ps-bar__cta" href="#buy">Pre-order</a>
+      </header>
+
+      <nav class="ps-rail" aria-label="Showcase steps">
+        <ol>
+          <li><button type="button" data-goto="0" data-tone="violet" aria-current="step"><span class="ps-rail__dot" aria-hidden="true"></span><span class="ps-rail__label">Intro</span></button></li>
+          <li><button type="button" data-goto="1" data-tone="violet"><span class="ps-rail__dot" aria-hidden="true"></span><span class="ps-rail__label">Focus</span></button></li>
+          <li><button type="button" data-goto="2" data-tone="cyan"><span class="ps-rail__dot" aria-hidden="true"></span><span class="ps-rail__label">Health</span></button></li>
+          <li><button type="button" data-goto="3" data-tone="pink"><span class="ps-rail__dot" aria-hidden="true"></span><span class="ps-rail__label">Camera</span></button></li>
+        </ol>
+      </nav>
+    </div>
+
+    <!-- Sticky stage: WebGL canvas, with the SVG product shot as placeholder and fallback -->
+    <div class="ps-stage" data-stage>
+      <div class="ps-stage__bg" aria-hidden="true"></div>
+      <div class="ps-visual" role="img" aria-label="Kaevo One phone in 3D. It turns as you scroll and flips to show the camera at the last step.">
+        <canvas class="ps-canvas" data-canvas></canvas>
+        <svg class="ps-fallback" viewBox="0 0 520 620" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="psfb-sheen" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity=".38"/>
+              <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+              <stop offset="1" stop-color="#000" stop-opacity=".38"/>
+            </linearGradient>
+            <radialGradient id="psfb-v"><stop offset="0" stop-color="#7B61FF" stop-opacity=".95"/><stop offset="1" stop-color="#7B61FF" stop-opacity="0"/></radialGradient>
+            <radialGradient id="psfb-c"><stop offset="0" stop-color="#00D1FF" stop-opacity=".75"/><stop offset="1" stop-color="#00D1FF" stop-opacity="0"/></radialGradient>
+            <radialGradient id="psfb-p"><stop offset="0" stop-color="#FF4D8D" stop-opacity=".85"/><stop offset="1" stop-color="#FF4D8D" stop-opacity="0"/></radialGradient>
+            <linearGradient id="psfb-app" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4D8D"/><stop offset="1" stop-color="#7B61FF"/></linearGradient>
+            <radialGradient id="psfb-lens" cx=".35" cy=".35" r=".8">
+              <stop offset="0" stop-color="#7B61FF"/>
+              <stop offset=".35" stop-color="#1a1830"/>
+              <stop offset=".72" stop-color="#05060c"/>
+              <stop offset="1" stop-color="#00D1FF"/>
+            </radialGradient>
+            <clipPath id="psfb-screen"><rect x="11" y="11" width="198" height="438" rx="34"/></clipPath>
+          </defs>
+
+          <!-- back view: vertical capsule camera module near the left edge -->
+          <g transform="translate(44 104) rotate(-9 110 230)">
+            <rect width="220" height="460" rx="46" style="fill:var(--finish-frame)"/>
+            <rect width="220" height="460" rx="46" fill="url(#psfb-sheen)"/>
+            <rect x="5" y="5" width="210" height="450" rx="42" style="fill:var(--finish-back)"/>
+            <rect x="5" y="5" width="210" height="450" rx="42" fill="url(#psfb-sheen)" opacity=".5"/>
+            <rect x="15" y="15" width="50" height="137" rx="24" style="fill:var(--finish-back)" stroke="#fff" stroke-opacity=".22" stroke-width="1.5"/>
+            <g stroke-width="4" style="stroke:var(--finish-frame)">
+              <circle cx="40" cy="43.5" r="16" fill="#0b0b12"/>
+              <circle cx="40" cy="83.5" r="16" fill="#0b0b12"/>
+              <circle cx="40" cy="123.5" r="16" fill="#0b0b12"/>
+            </g>
+            <circle cx="40" cy="43.5" r="10" fill="url(#psfb-lens)"/>
+            <circle cx="40" cy="83.5" r="10" fill="url(#psfb-lens)"/>
+            <circle cx="40" cy="123.5" r="10" fill="url(#psfb-lens)"/>
+            <circle cx="79" cy="33" r="5" fill="#ffe9c4"/>
+            <circle cx="110" cy="351" r="13" fill="none" stroke-width="3" style="stroke:var(--finish-frame)"/>
+            <circle cx="110" cy="351" r="3" style="fill:var(--finish-frame)"/>
+          </g>
+
+          <!-- front view -->
+          <g transform="translate(266 56) rotate(7 110 230)">
+            <rect width="220" height="460" rx="46" style="fill:var(--finish-frame)"/>
+            <rect width="220" height="460" rx="46" fill="url(#psfb-sheen)"/>
+            <rect x="4" y="4" width="212" height="452" rx="42" fill="#040406"/>
+            <g clip-path="url(#psfb-screen)">
+              <rect x="11" y="11" width="198" height="438" fill="#150f36"/>
+              <circle cx="40" cy="140" r="150" fill="url(#psfb-v)"/>
+              <circle cx="214" cy="270" r="150" fill="url(#psfb-c)"/>
+              <circle cx="80" cy="460" r="170" fill="url(#psfb-p)"/>
+            </g>
+            <circle cx="110" cy="28" r="6" fill="#000"/>
+            <text x="110" y="92" text-anchor="middle" class="psfb-date">Thursday, June 12</text>
+            <text x="110" y="148" text-anchor="middle" class="psfb-time">10:24</text>
+            <rect x="24" y="346" width="172" height="58" rx="18" fill="#0c0a1a" fill-opacity=".6"/>
+            <rect x="34" y="357" width="36" height="36" rx="10" fill="url(#psfb-app)"/>
+            <text x="80" y="372" class="psfb-title">Kaevo Health</text>
+            <text x="80" y="389" class="psfb-body">Daily goal reached</text>
+            <rect x="80" y="436" width="60" height="4" rx="2" fill="#fff" fill-opacity=".85"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Captions: each step drives one phone pose, screen and light -->
+    <div class="ps-steps">
+      <div class="ps-step ps-step--intro is-active" data-step data-tone="violet">
+        <div class="ps-card">
+          <p class="ps-eyebrow"><span class="ps-badge">New</span> Ships June 26</p>
+          <h1 id="ps-title" class="ps-title">Meet <span class="ps-grad">Kaevo One.</span></h1>
+          <p class="ps-lead">Scroll and the phone turns to each feature, then flips to show the triple camera on the back.</p>
+          <ul class="ps-chips">
+            <li>6.3″ 1–120 Hz display</li>
+            <li>48 MP triple camera</li>
+            <li>2-day battery</li>
+          </ul>
+          <p class="ps-hint"><span class="ps-hint__line" aria-hidden="true"></span>Scroll to explore</p>
+        </div>
+      </div>
+
+      <article class="ps-step" data-step data-tone="violet" aria-labelledby="ps-s1">
+        <div class="ps-card">
+          <p class="ps-kicker"><span class="ps-kicker__num">01</span>Focus</p>
+          <h2 id="ps-s1">Your day, held to one screen.</h2>
+          <p class="ps-copy">Focus mode silences everything that is not the task in front of you, then hands it all back in one tidy summary at your break.</p>
+          <dl class="ps-stats">
+            <div><dt>of deep work a day</dt><dd>2h 10m</dd></div>
+            <div><dt>alerts held per session</dt><dd>14</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="ps-step ps-step--end" data-step data-tone="cyan" aria-labelledby="ps-s2">
+        <div class="ps-card">
+          <p class="ps-kicker"><span class="ps-kicker__num">02</span>Health</p>
+          <h2 id="ps-s2">Sensors that notice before you do.</h2>
+          <p class="ps-copy">A new optical array samples your heart rate 30 times a second and folds sleep, steps and recovery into one morning score.</p>
+          <dl class="ps-stats">
+            <div><dt>heart rate sampling</dt><dd>30 Hz</dd></div>
+            <div><dt>of sleep, tracked by stage</dt><dd>7h 32m</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="ps-step" data-step data-tone="pink" aria-labelledby="ps-s3">
+        <div class="ps-card">
+          <p class="ps-kicker"><span class="ps-kicker__num">03</span>Camera</p>
+          <h2 id="ps-s3">Turn it over for the best part.</h2>
+          <p class="ps-copy">The 48 MP triple array shoots from 0.5× to 3× optical on a sensor 1.6 times larger than last year’s, so night shots stay clean.</p>
+          <dl class="ps-stats">
+            <div><dt>main sensor</dt><dd>48 MP</dd></div>
+            <div><dt>optical zoom</dt><dd>3×</dd></div>
+          </dl>
+          <fieldset class="ps-finish">
+            <legend>Finish</legend>
+            <div class="ps-finish__opts">
+              <label class="ps-swatch" style="--sw-frame:#8a83b8;--sw-back:#251c45">
+                <input type="radio" name="finish" value="violet" checked>
+                <span class="ps-swatch__chip" aria-hidden="true"></span>
+                <span class="ps-swatch__name">Midnight Violet</span>
+              </label>
+              <label class="ps-swatch" style="--sw-frame:#dfe6ee;--sw-back:#b9c7d8">
+                <input type="radio" name="finish" value="glacier">
+                <span class="ps-swatch__chip" aria-hidden="true"></span>
+                <span class="ps-swatch__name">Glacier</span>
+              </label>
+              <label class="ps-swatch" style="--sw-frame:#c07a93;--sw-back:#4a1430">
+                <input type="radio" name="finish" value="flare">
+                <span class="ps-swatch__chip" aria-hidden="true"></span>
+                <span class="ps-swatch__name">Flare</span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="ps-buy" id="buy" aria-labelledby="buy-title">
+    <div class="ps-buy__inner">
+      <p class="ps-eyebrow ps-eyebrow--center"><span class="ps-badge">Pre-orders open</span></p>
+      <h2 id="buy-title" class="ps-buy__title">Make it yours.</h2>
+      <p class="ps-buy__lead">Kaevo One starts at $799, or $33.29 a month for 24 months. Ships June 26.</p>
+      <div class="ps-actions">
+        <button class="ps-btn" type="button" data-preorder>Pre-order now</button>
+        <button class="ps-btn ps-btn--ghost" type="button" data-replay>Replay the tour</button>
+      </div>
+      <p class="ps-status" role="status" aria-live="polite" data-status></p>
+      <ul class="ps-specs">
+        <li><strong>6.3″</strong><span>1–120 Hz adaptive display</span></li>
+        <li><strong>48 MP</strong><span>triple camera, 3× optical</span></li>
+        <li><strong>2 days</strong><span>of mixed use per charge</span></li>
+        <li><strong>187 g</strong><span>titanium frame</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="ps-foot">
+  <p>© 2026 Kaevo Devices. Kaevo is a fictional brand made for this showcase.</p>
+</footer>
+</body>
+</html>

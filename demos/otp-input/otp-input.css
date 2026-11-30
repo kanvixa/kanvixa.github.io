@@ -1,0 +1,161 @@
+/* ---------- One-Time Code Input: component styles ---------- */
+/* Registering the gap lets the success merge interpolate it. Without @property the gap snaps closed. */
+@property --otp-gap{syntax:'<length>';inherits:true;initial-value:12px}
+
+.otp{
+  --otp-accent:#A855F7;
+  --otp-accent-soft:rgba(168,85,247,.28);
+  --otp-deep:#2E1065;
+  --otp-success:#34D399;
+  --otp-error:#FB7185;
+  --otp-text:#F5F3FF;
+  --otp-muted:#B9B3D9;
+  --otp-cell-bg:#15122C;
+  --otp-cell-line:#3B3466;
+  --otp-dot:rgba(185,179,217,.42);    /* placeholder dot in empty, unfocused boxes */
+  --otp-cell:56px;                     /* widest a box gets; boxes shrink below this on narrow screens */
+  --otp-cell-h:clamp(48px,13vw,64px);
+  --otp-gap:clamp(6px,2.2vw,12px);
+  --otp-radius:14px;
+  --otp-merge:.45s;                    /* duration of the success merge; the pill waits for it */
+  color:var(--otp-text);
+}
+.otp__fieldset{margin:0;padding:0;border:0;min-width:0}
+.otp__legend{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.otp__boxes{
+  position:relative;display:flex;align-items:center;gap:var(--otp-gap);
+  width:max-content;max-width:100%;margin-inline:auto;
+  transition:--otp-gap var(--otp-merge) cubic-bezier(.65,0,.25,1);
+}
+
+/* ---------- Boxes ---------- */
+.otp__cell{
+  flex:0 1 auto;width:var(--otp-cell);min-width:0;height:var(--otp-cell-h);
+  margin:0;padding:0;
+  border:1.5px solid var(--otp-cell-line);border-radius:var(--otp-radius);
+  background:radial-gradient(circle,var(--otp-dot) 0 2.5px,transparent 3px) center/12px 12px no-repeat,var(--otp-cell-bg);
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.28);
+  color:var(--otp-text);caret-color:var(--otp-accent);
+  font-family:inherit;font-size:clamp(20px,5.6vw,28px);font-weight:650;line-height:1;
+  font-variant-numeric:tabular-nums;text-align:center;
+  -webkit-appearance:none;appearance:none;outline:none;
+  transition:border-color .2s,background-color .2s,box-shadow .2s,transform .2s,color .25s,border-radius var(--otp-merge);
+}
+.otp__cell::selection{background:rgba(168,85,247,.45)}
+.otp__cell:hover:not([readonly]){border-color:#5B4F96}
+.otp__cell:focus:not(.is-filled){background:var(--otp-cell-bg)}
+.otp__cell.is-filled{
+  border-color:rgba(168,85,247,.7);
+  background:linear-gradient(180deg,rgba(168,85,247,.2),rgba(46,16,101,.45));
+  box-shadow:inset 0 1px 0 rgba(245,243,255,.08);
+  animation:otp-pop .26s cubic-bezier(.3,1.6,.5,1);
+}
+.otp__cell:focus-visible{
+  border-color:#C084FC;
+  box-shadow:0 0 0 4px var(--otp-accent-soft),0 10px 26px -12px var(--otp-accent);
+  transform:translateY(-2px);
+  outline:2px solid transparent;  /* visible in forced-colors mode */
+}
+
+.otp__sep{flex:0 0 auto;width:14px;height:2px;border-radius:2px;background:var(--otp-cell-line);transition:width var(--otp-merge) cubic-bezier(.65,0,.25,1),opacity .2s}
+
+/* ---------- Verifying ---------- */
+.otp[data-state="verifying"] .otp__cell{
+  border-color:var(--otp-accent);cursor:progress;
+  animation:otp-wave .9s ease-in-out infinite;animation-delay:calc(var(--i,0) * 80ms);
+}
+
+/* ---------- Error ---------- */
+.otp[data-state="error"] .otp__cell{border-color:var(--otp-error);background:rgba(251,113,133,.1);color:#FFE4E8}
+.otp.is-shaking .otp__boxes{animation:otp-shake .5s cubic-bezier(.36,.07,.19,.97)}
+
+/* ---------- Success: the boxes close their gaps and become one pill ---------- */
+.otp__pill{
+  position:absolute;inset:0;z-index:2;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  border-radius:999px;
+  background:linear-gradient(100deg,#34D399 0%,#6EE7B7 48%,#34D399 100%);
+  color:#04261A;font-size:clamp(15px,4vw,18px);font-weight:700;letter-spacing:.01em;
+  box-shadow:0 12px 40px -12px rgba(52,211,153,.75);
+  opacity:0;transform:scale(.94);pointer-events:none;
+  transition:opacity .3s ease,transform .5s cubic-bezier(.3,1.5,.5,1);
+}
+.otp__pill::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(52,211,153,.55)}
+.otp__check{width:1.45em;height:1.45em;flex:none}
+.otp__check circle{fill:#04261A}
+.otp__check path{fill:none;stroke:#34D399;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:16;stroke-dashoffset:16}
+
+.otp[data-state="success"] .otp__boxes{--otp-gap:0px}
+.otp[data-state="success"] .otp__sep{width:0;opacity:0}
+.otp[data-state="success"] .otp__cell{
+  border-color:rgba(52,211,153,.7);background:rgba(52,211,153,.14);color:var(--otp-success);
+  border-radius:0;transform:none;box-shadow:none;
+  animation:none;  /* no digit pop while the boxes merge */
+  transition-delay:calc(var(--i,0) * 30ms);
+}
+.otp[data-state="success"] .otp__cell:first-of-type{border-radius:999px 0 0 999px}
+.otp[data-state="success"] .otp__cell:last-of-type{border-radius:0 999px 999px 0}
+.otp[data-state="success"] .otp__pill{opacity:1;transform:none;transition-delay:var(--otp-merge)}
+.otp[data-state="success"] .otp__pill::after{animation:otp-burst .9s calc(var(--otp-merge) + .1s) ease-out both}
+.otp[data-state="success"] .otp__check path{animation:otp-draw .45s calc(var(--otp-merge) + .2s) ease-out forwards}
+.otp[data-state="success"] .otp__boxes:focus-within .otp__pill{outline:2px solid var(--otp-text);outline-offset:4px}
+
+/* ---------- Status line: live message and a static tip share one reserved slot ---------- */
+.otp__status{display:grid;align-items:center;min-height:2.9em;margin:14px 0 0;font-size:14px;line-height:1.4}
+.otp__status > *{grid-area:1/1}
+/* Inline layout keeps the tone dot and the spinner glued to the first word when the message wraps. */
+.otp__msg{
+  margin:0;color:var(--otp-muted);text-align:center;text-wrap:balance;overflow-wrap:anywhere;
+}
+.otp__msg::before{content:"";display:none;width:8px;height:8px;margin-right:8px;border-radius:50%;vertical-align:.08em}
+.otp__msg[data-tone="success"]{color:#6EE7B7}
+.otp__msg[data-tone="success"]::before{display:inline-block;background:var(--otp-success)}
+.otp__msg[data-tone="error"]{color:#FDA4AF}
+.otp__msg[data-tone="error"]::before{display:inline-block;background:var(--otp-error)}
+.otp__msg[data-tone="info"]{color:#DDD6FE}
+.otp__msg[data-tone="info"]::before{display:inline-block;background:var(--otp-accent)}
+.otp__spinner{
+  display:none;box-sizing:border-box;width:16px;height:16px;margin-right:8px;vertical-align:-3px;
+  border-radius:50%;border:2px solid var(--otp-accent-soft);border-top-color:var(--otp-accent);
+  animation:otp-spin .8s linear infinite;
+}
+.otp__msg[data-tone="busy"] .otp__spinner{display:inline-block}
+.otp__tip{margin:0;color:var(--otp-muted);font-size:13px;text-align:center;overflow-wrap:anywhere;transition:opacity .2s}
+/* The tip only shows while the live message is empty. */
+.otp__msg[data-tone]:not([data-tone=""]) + .otp__tip{opacity:0;visibility:hidden}
+
+/* ---------- Resend with countdown ring ---------- */
+.otp__foot{display:flex;justify-content:center}
+.otp[data-state="success"] .otp__foot{visibility:hidden}
+.otp__resend{
+  display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;
+  border:0;border-radius:999px;background:transparent;color:#D8B4FE;
+  font:inherit;font-size:14px;font-weight:600;cursor:pointer;
+  transition:background-color .2s,color .2s;
+}
+.otp__resend:hover{background:rgba(168,85,247,.14)}
+.otp__resend[aria-disabled="true"]{color:var(--otp-muted);background:transparent;cursor:default}
+.otp__resend:focus-visible{outline:2px solid var(--otp-text);outline-offset:2px}
+.otp__ring{display:none;width:18px;height:18px;flex:none;transform:rotate(-90deg)}
+.otp.is-counting .otp__ring{display:block}
+.otp__ring circle{fill:none;stroke-width:2.5}
+.otp__ring-track{stroke:rgba(168,85,247,.22)}
+.otp__ring-fill{stroke:var(--otp-accent);stroke-linecap:round;transition:stroke-dashoffset .3s linear}
+.otp__resend-wait{display:none;margin-left:-3px;font-variant-numeric:tabular-nums}
+.otp.is-counting .otp__resend-wait{display:inline}
+
+/* ---------- Keyframes ---------- */
+@keyframes otp-pop{from{transform:scale(.86)}}
+@keyframes otp-wave{0%,100%{transform:none;box-shadow:none}50%{transform:translateY(-4px);box-shadow:0 8px 22px -8px var(--otp-accent)}}
+@keyframes otp-shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-8px)}40%,60%{transform:translateX(8px)}}
+@keyframes otp-burst{from{box-shadow:0 0 0 0 rgba(52,211,153,.55)}to{box-shadow:0 0 0 18px rgba(52,211,153,0)}}
+@keyframes otp-draw{to{stroke-dashoffset:0}}
+@keyframes otp-spin{to{transform:rotate(360deg)}}
+
+/* ---------- Reduced motion: every state still shows, nothing moves ---------- */
+@media (prefers-reduced-motion:reduce){
+  .otp *,.otp *::before,.otp *::after{animation:none!important;transition:none!important}
+  .otp__cell:focus-visible{transform:none}
+  .otp[data-state="success"] .otp__check path{stroke-dashoffset:0}
+}

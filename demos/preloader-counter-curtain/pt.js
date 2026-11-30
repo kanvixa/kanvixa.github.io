@@ -2,7 +2,7 @@
 window.KX_PT = {
   'Preloader Counter Curtain · giant counter and a rising color curtain': 'Preloader Counter Curtain · contador gigante e uma cortina de cores que sobe',
   'Loading page': 'Carregando a página',
-  'Kiln & Co. · firing up the studio': 'Kiln & Co. · acendendo o forno',
+  'Terrowen & Co. · firing up the studio': 'Terrowen & Co. · acendendo o forno',
   'Visit the studio': 'Visite o ateliê',
   'Handmade ceramics, small batches': 'Cerâmica feita à mão, em pequenos lotes',
   'Worth the three-second wait.': 'Três segundos que valem a espera.',

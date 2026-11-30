@@ -1,0 +1,221 @@
+{
+  "slug": "keyboard-typing-3d",
+  "title": "3D Mechanical Keyboard",
+  "kind": "3d",
+  "category": "3D Product",
+  "description": "A three.js 60 % mechanical keyboard that sinks each keycap as you type on your own keyboard or tap it on screen, while a backlight wave ripples across the board from every press. Four keycap themes repaint the board in a sweep from Esc, a readout shows the typed line with live WPM and key counts, and an attract mode types on its own until the visitor takes over. Without WebGL 2 or the CDN, a CSS-drawn keyboard with the same layout, themes and ripples takes its place.",
+  "tags": [
+    "3d",
+    "three.js",
+    "webgl",
+    "keyboard",
+    "typing",
+    "interactive",
+    "backlight",
+    "product-render",
+    "css-fallback"
+  ],
+  "tier": {
+    "value": "L",
+    "reason": "A 61-key three.js scene with spring-driven keycaps, an instanced additive backlight with distance-based waves, aspect-aware camera framing, raycast pointer input and a full CSS fallback board, plus a typing controller with stats and an attract mode."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/keyboard-typing-3d/",
+    "files": [
+      "index.html",
+      "keyboard-typing-3d.css",
+      "keyboard-typing-3d.js",
+      "pt.js"
+    ],
+    "note": "three.js 0.185.0 comes from jsDelivr through the import map in index.html and is loaded with a dynamic import() inside createGLBoard, together with the RoundedBoxGeometry and RoomEnvironment addons. Bricolage Grotesque is loaded from Google Fonts. pt.js and the shared ../i18n.js only translate the demo; the script falls back to English when window.kxT is missing."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/keyboard-typing-3d.tsx",
+      "from": "index.html + keyboard-typing-3d.js (Controller and Start sections)",
+      "role": "the component markup (intro, theme chips, readout with stats, stage, status bar with Backlight switch and Clear text button) and the controller: typing, WPM and key counters, Shift and Caps latches, attract mode, theme application, board creation with fallback, and teardown (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/keyboard-typing-3d-board.ts",
+      "from": "keyboard-typing-3d.js (Options, Layout, WebGL board and CSS board sections)",
+      "role": "the tunable constants, THEMES, the ANSI 60 % ROWS layout with its lookup maps and DIST table, createGLBoard and createCSSBoard, both returning the same press/release/pulse/setTheme/setBacklight/setReduced/setIndicator/destroy interface (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/keyboard-typing-3d.css",
+      "from": "keyboard-typing-3d.css",
+      "role": "the @property registrations, custom properties, readout, chips, stage, status bar, the .kbcss fallback keyboard, keyframes and the reduced-motion block, scoped to the component root"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "three",
+      "version": "0.185.0",
+      "license": "MIT",
+      "url": "https://github.com/mrdoob/three.js"
+    },
+    {
+      "name": "Bricolage Grotesque (Google Fonts, opsz 12..96, wght 600..800)",
+      "version": "Google Fonts variable font",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+    }
+  ],
+  "props": [
+    {
+      "name": "DEFAULT_THEME",
+      "where": "keyboard-typing-3d.js",
+      "type": "string, a key of THEMES",
+      "default": "'coral'",
+      "note": "Coupled with the radio that carries the checked attribute in index.html and with the :root defaults in the CSS, which are the coral colors."
+    },
+    {
+      "name": "THEMES",
+      "where": "keyboard-typing-3d.js",
+      "type": "object of themes: swatch[3], alpha, mod, accent, legAlpha, legMod, legAccent, case, plate, badge, waveA, waveB, capGlow {alpha, mod, accent}",
+      "default": "coral, lagoon, sherbet, midnight (coral: caps #F2E9E4 / #383842 / #FF6B6B, case #26262D, waves #FF6B6B to #FFE66D)",
+      "note": "Keys must match the value of the radio inputs named kb-theme. capGlow sets how strongly the backlight tints each cap group."
+    },
+    {
+      "name": "THEME_VARS",
+      "where": "keyboard-typing-3d.js",
+      "type": "map from theme field to CSS custom property",
+      "default": "alpha to --kb-alpha … badge to --kb-badge, waveA to --accent, waveB to --accent-2",
+      "note": "applyTheme writes these on document.documentElement.style; the CSS reads them for the UI accent and the CSS keyboard."
+    },
+    {
+      "name": "FORCE_CSS_PARAM",
+      "where": "keyboard-typing-3d.js",
+      "type": "string (URL query parameter name)",
+      "default": "'renderer'",
+      "note": "?renderer=css shows the CSS keyboard even where WebGL 2 works."
+    },
+    {
+      "name": "MAX_CHARS",
+      "where": "keyboard-typing-3d.js",
+      "type": "number",
+      "default": "160",
+      "note": "The typed line keeps the last 160 characters."
+    },
+    {
+      "name": "WPM_WINDOW_MS / WPM_MIN_CHARS",
+      "where": "keyboard-typing-3d.js",
+      "type": "number",
+      "default": "12000 / 4",
+      "note": "WPM is characters / 5 per minute over the rolling window (at least 3 s); below 4 characters the meter shows a dash. Attract-mode typing is not counted."
+    },
+    {
+      "name": "KEY_STRENGTH",
+      "where": "keyboard-typing-3d.js",
+      "type": "object of numbers",
+      "default": "{ enter: 1.5, space: 1.35, back: 1.1, default: 1 }",
+      "note": "Wave strength per key action."
+    },
+    {
+      "name": "DEMO",
+      "where": "keyboard-typing-3d.js",
+      "type": "object",
+      "default": "{ startMs: 1100, charMs: [70, 150], keyHoldMs: 90, holdMs: 1700, eraseMs: 34, gapMs: 650, phrases: ['hello from the tactil t60', 'gasket mount, soft thock', 'every key sends a wave'] }",
+      "note": "Attract mode. Each phrase is passed through kxT, so pt.js holds a translation for each one."
+    },
+    {
+      "name": "WAVE",
+      "where": "keyboard-typing-3d.js",
+      "type": "object",
+      "default": "{ speed: 8.5, width: 0.9, life: 1.5, themeLife: 2.6, max: 24, lift: 0.035, colorSpan: 9 }",
+      "note": "speed (key units per second) also times the theme repaint sweep and the CSS keyboard ripple delays; colorSpan is the distance over which the wave color moves from waveA to waveB."
+    },
+    {
+      "name": "KEY",
+      "where": "keyboard-typing-3d.js",
+      "type": "object",
+      "default": "{ gap: 0.1, height: 0.42, radius: 0.1, stem: 0.12, travel: 0.16, stiffness: 520, damping: 24 }",
+      "note": "travel is how far a cap sinks; stiffness and damping drive the spring. gap also sizes the legend planes."
+    },
+    {
+      "name": "BACKLIGHT",
+      "where": "keyboard-typing-3d.js",
+      "type": "object",
+      "default": "{ base: 0.16, breathe: 0.05, breathePeriod: 4.2, flash: 1.1, flashFade: 0.45, hover: 0.22, max: 1.4, under: 0.35, underGain: 0.03, underMax: 0.6 }",
+      "note": "The CSS keyboard uses base * 1.6 as its resting glow opacity."
+    },
+    {
+      "name": "CASE",
+      "where": "keyboard-typing-3d.js",
+      "type": "object",
+      "default": "{ w: 15.6, h: 0.75, front: 0.3, back: 0.85, radius: 0.28, tilt: 0.05 }",
+      "note": "w 15.6 is coupled with calc(var(--u) * 15.6) on .kbcss__case and the 15.6 divisor of --u in .kbcss."
+    },
+    {
+      "name": "CAMERA",
+      "where": "keyboard-typing-3d.js",
+      "type": "object",
+      "default": "{ fov: 28, elevation: 47, elevationNarrow: 60, yaw: 0, yawNarrow: 14, narrowAspect: 1.2, wideAspect: 2.4, margin: 1.06, parallax: 0.08, float: 0.05 }",
+      "note": "Elevation and yaw ease from the narrow values (aspect at or below 1.2) to the wide ones (at or above 2.4); fit() projects the board's bounding box so it fills the viewport."
+    },
+    {
+      "name": "LIGHTS",
+      "where": "keyboard-typing-3d.js",
+      "type": "object",
+      "default": "{ environment: 0.5, hemi: 0.45, key: 1.25, rim: 0.6 }"
+    },
+    {
+      "name": "LEGEND",
+      "where": "keyboard-typing-3d.js",
+      "type": "object",
+      "default": "{ px: 128, atlasW: 2048, inset: 0.1, word: 0.25, family: system UI stack }",
+      "note": "Keycap legends are drawn once into a canvas atlas."
+    },
+    {
+      "name": "--accent / --accent-2",
+      "where": "keyboard-typing-3d.css, :root (registered with @property)",
+      "type": "CSS color",
+      "default": "#FF6B6B / #FFE66D",
+      "note": "Overwritten by applyTheme from waveA / waveB; they fade over --theme-fade."
+    },
+    {
+      "name": "--theme-fade",
+      "where": "keyboard-typing-3d.css, :root",
+      "type": "CSS time",
+      "default": ".7s"
+    },
+    {
+      "name": "--stage-h-narrow",
+      "where": "keyboard-typing-3d.css, :root",
+      "type": "CSS length",
+      "default": "clamp(150px, 42vw, 320px)",
+      "note": "Minimum keyboard viewport height at 720 px and below."
+    },
+    {
+      "name": "--bg / --ink / --muted / --teal",
+      "where": "keyboard-typing-3d.css, :root",
+      "type": "CSS color",
+      "default": "#1E1E24 / #F2E9E4 / #B3ACB6 / #4ECDC4"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce (also when it changes while the page is open) the attract mode never starts and stops if running, presses send no backlight wave and theme changes repaint instantly with no sweep, keycaps snap down while held and back up on release with no spring, the press flash clears on release, the board neither floats, breathes nor follows the pointer, and the render loop only draws when something changes. The caret blink, loading spinner, status-dot ping, sent-line slide-in, accent color fade and control transitions are switched off. The CSS keyboard skips its ripples and LED blink. Held keys still sink and light up, the steady base backlight and mouse hover highlight remain.",
+    "other": [
+      "The keyboard viewport is a focusable group (tabindex 0) with an aria-label and aria-describedby pointing at the status text, and shows a 2px inset ring on :focus-visible.",
+      "The status line is a role=status element that tells whether the board is idle, listening or demo typing.",
+      "Keycap themes are native radio inputs in a fieldset with a legend; the chip shows a 2px outline when its radio has :focus-visible.",
+      "Backlight is a button with role=switch and aria-checked; Clear text is a native button, disabled when there is nothing to clear, and it moves focus to the keyboard before disabling itself.",
+      "Typed text sits in a read-only role=textbox labelled Typed text; the WPM and Keys counters are a description list.",
+      "Physical keys that are focused on a button, radio or link keep Space, Enter, Tab, arrows, Home and End, so the controls stay operable.",
+      "Buttons and chips are at least 44px tall. Muted text #B3ACB6 on the #1E1E24 background has a calculated contrast of about 7.5:1.",
+      "The CSS fallback keyboard is aria-hidden; the canvas keyboard carries no text of its own."
+    ],
+    "gaps": [
+      "The on-screen keys cannot be pressed with the keyboard one by one; keyboard users type with their physical keys instead.",
+      "Key presses and the typed line are not announced; the readout is not a live region.",
+      "Outside reduced motion the attract mode types on its own until the visitor presses or taps a key, with no separate pause control, and the backlight breathing and caret blink never stop.",
+      "The keydown listener is on window, so in the demo printable keys, Backspace and Enter are captured page-wide (Space does not scroll the page unless a control has focus).",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Tactil",
+    "Tactil T60"
+  ]
+}

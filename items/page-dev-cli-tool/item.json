@@ -1,0 +1,122 @@
+{
+  "slug": "page-dev-cli-tool",
+  "title": "Developer CLI Tool Landing Page",
+  "kind": "page",
+  "category": "Landing Pages",
+  "description": "A dark, terminal-first landing page for a fictional deployment CLI, with a terminal that types out a full production deploy and an ASCII progress bar that fills as you scroll the page. It also includes an animated benchmark race with three scenario tabs, a filterable plugin grid with copy buttons, a YAML/TOML config viewer with syntax highlighting and line highlights, docs cards, an FAQ, a community section with a changelog, a call to action and a footer. The terminal pauses when it is off screen or the tab is hidden, and with reduced motion the page appears in its finished state.",
+  "tags": [
+    "landing-page",
+    "developer-tools",
+    "cli",
+    "terminal",
+    "dark",
+    "benchmark",
+    "code-viewer",
+    "copy-to-clipboard",
+    "scroll-progress",
+    "tabs"
+  ],
+  "tier": {
+    "value": "XL",
+    "reason": "Full landing page with nine content blocks plus nav and footer, a pausable scripted terminal session, a scroll-linked ASCII progress bar mirrored in the nav, an rAF benchmark race with tabs, a plugin filter, a hand-written YAML/TOML highlighter with line ranges, and clipboard handling with a fallback."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/page-dev-cli-tool/",
+    "files": [
+      "index.html",
+      "page-dev-cli-tool.css",
+      "page-dev-cli-tool.js",
+      "pt.js"
+    ],
+    "note": "Markup in index.html, all styles in page-dev-cli-tool.css, all behavior in page-dev-cli-tool.js (one IIFE, no modules). pt.js holds the Brazilian Portuguese strings and is read through the shared ../i18n.js, which lives outside the item folder. The only external request is the Google Fonts stylesheet for JetBrains Mono; body copy uses the system sans stack."
+  },
+  "files": [
+    {
+      "path": "pages/{{brand}}/page-dev-cli-tool.tsx",
+      "from": "index.html",
+      "role": "the page markup: hidden SVG gradient defs, sticky nav, hero with install box, ship bar and terminal, proof strip, benchmarks, plugins, config viewer, docs, FAQ, community, CTA, footer and the polite live region (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-dev-cli-tool.css",
+      "from": "page-dev-cli-tool.css",
+      "role": "design tokens, every section's styles, keyframes and the reduced-motion block, scoped to the page root where the stack allows"
+    },
+    {
+      "path": "pages/{{brand}}/page-dev-cli-tool-behavior.ts",
+      "from": "page-dev-cli-tool.js",
+      "role": "an init function that takes the page root element, runs nav, copy buttons, ship bar, terminal, benchmark, plugin filter, config viewer, avatars and reveal, and returns a cleanup function (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "JetBrains Mono (Google Fonts)",
+      "version": "Google Fonts css2 API, weights 400;500;600;700;800, display=swap",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/JetBrains+Mono"
+    }
+  ],
+  "props": [
+    { "name": "--bg / --bg-deep / --surface / --surface-2", "where": "page-dev-cli-tool.css, :root", "type": "CSS color", "default": "#0D1117 / #0A0E14 / #161D27 / #1C2531", "note": "Several gradients repeat #161D27, #11171F, #121821 and #0F141B as literals; change them together with the tokens." },
+    { "name": "--text / --muted / --dim", "where": "page-dev-cli-tool.css, :root", "type": "CSS color", "default": "#E6EDF3 / #9AA7B8 / #5B6B7F", "note": "--muted is body copy; --dim is decorative only." },
+    { "name": "--accent / --accent-soft / --accent-ink", "where": "page-dev-cli-tool.css, :root", "type": "CSS color", "default": "#FF7A1A / #FFB067 / #1A0E04", "note": "Glows use rgba(255, 122, 26, …) literals, and the #fl-grad SVG gradient in index.html uses #FFB067 to #FF7A1A; change those with the tokens." },
+    { "name": "--ok / --violet / --rose", "where": "page-dev-cli-tool.css, :root", "type": "CSS color", "default": "#3DDC97 / #B69CFF / #FF7A8A", "note": "Plugin category tints use the same colors as RGB triplets in --tint (255, 122, 26 / 61, 220, 151 / 182, 156, 255 / 255, 122, 138)." },
+    { "name": "--mono / --sans", "where": "page-dev-cli-tool.css, :root", "type": "font stack", "default": "\"JetBrains Mono\", ui-monospace, … / ui-sans-serif, system-ui, …" },
+    { "name": "--wrap / --gutter / --nav-h / --section-pad", "where": "page-dev-cli-tool.css, :root", "type": "CSS length", "default": "1200px / clamp(16px, 4vw, 40px) / 64px / clamp(64px, 8vw, 96px)", "note": "--nav-h also sets scroll-margin-top for anchored ids." },
+    { "name": "--ease-out", "where": "page-dev-cli-tool.css, :root", "type": "CSS easing", "default": "cubic-bezier(.16, 1, .3, 1)" },
+    { "name": "COPY_RESET_MS", "where": "page-dev-cli-tool.js", "type": "number (ms)", "default": "1800", "note": "How long a copy button shows Copied or Selected." },
+    { "name": "TYPE_MS / TYPE_JITTER_MS", "where": "page-dev-cli-tool.js", "type": "number (ms)", "default": "34 / 40", "note": "Per-character typing delay plus random extra." },
+    { "name": "SPINNER_MS / SPINNER", "where": "page-dev-cli-tool.js", "type": "number (ms) / string", "default": "80 / '⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏'" },
+    { "name": "TERMINAL_START_MS / TERMINAL_HOLD_MS", "where": "page-dev-cli-tool.js", "type": "number (ms)", "default": "500 / 7000", "note": "Pause before typing; pause on the finished session before it loops." },
+    { "name": "UPLOAD_CELLS", "where": "page-dev-cli-tool.js", "type": "number", "default": "18", "note": "Width of the upload bar inside the terminal." },
+    { "name": "SESSION", "where": "page-dev-cli-tool.js", "type": "array of steps {kind: cmd|info|task|upload|canary, text, done, ms, steps}", "default": "7 steps, from 'forgeline deploy --env production' to the canary shift [10, 50, 100]", "note": "Every task text and done text needs a pt.js entry." },
+    { "name": "PROJECT_PATH / DEPLOY_TIME / DEPLOY_URL", "where": "page-dev-cli-tool.js", "type": "string / number (s) / string", "default": "'~/corvane-web' / 11.4 / 'https://corvane-web.forgeline.example'", "note": "PROJECT_PATH matches the static prompt lines in index.html; DEPLOY_TIME matches the 11.4s proof stat and the cold benchmark." },
+    { "name": "SCENARIOS", "where": "page-dev-cli-tool.js", "type": "object {cold, incremental, rollback} of {times[4], caption}", "default": "cold [11.4, 38.2, 64.9, 92.7]; incremental [3.2, 21.5, 47.3, 58.0]; rollback [1.8, 14.6, 29.4, 41.1]", "note": "Row order is fixed by the markup. The static rows in index.html (--w .123/.412/.7/1, the times, #bench-x 8.1× and the caption) show the cold scenario and must be updated with it." },
+    { "name": "RACE_MS / RACE_THRESHOLD", "where": "page-dev-cli-tool.js", "type": "number (ms) / number 0 to 1", "default": "4200 / 0.4", "note": "Real duration of the slowest bar; visible share of the race list that triggers a replay." },
+    { "name": "SHIP_CELLS_MIN / SHIP_CELLS_MAX / SHIP_EXTRA_CHARS", "where": "page-dev-cli-tool.js", "type": "number", "default": "10 / 40 / 7", "note": "The cell count is fitted to the line width; it starts at 24, matching the 24 ░ in the markup." },
+    { "name": "SHIP_STAGES", "where": "page-dev-cli-tool.js", "type": "array of [threshold, label]", "default": "[0 queued], [0.02 resolving], [0.2 building], [0.45 uploading], [0.75 verifying], [0.985 live]", "note": "The label 'live' turns the bar and nav green (is-live)." },
+    { "name": "NAV_CELLS", "where": "page-dev-cli-tool.js", "type": "number", "default": "12", "note": "Segments of the compact meter shown in the nav at 720 px and wider." },
+    { "name": "FILL / EMPTY", "where": "page-dev-cli-tool.js", "type": "string (one glyph)", "default": "'█' / '░'" },
+    { "name": "TERM_STATES", "where": "page-dev-cli-tool.js", "type": "object", "default": "{ idle: 'Ready', running: 'Deploying', live: 'Live' }" },
+    { "name": "AVATAR_INITIALS / AVATAR_COLORS", "where": "page-dev-cli-tool.js", "type": "string[] / RGB triplet strings", "default": "18 initials / 6 colors", "note": "The '+1,266' chip in the markup equals 1,284 contributors minus the 18 avatars." },
+    { "name": "data-yaml / data-toml", "where": "index.html, .note buttons", "type": "line range 'from-to'", "default": "build 5-8 / 6-9; deploy 10-13 / 11-14; health 15-18 / 16-19; env 20-22 / 21-23", "note": "Coupled to the line numbers of the two config files in the markup." }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce, a global rule removes every CSS animation (blinking cursors, status ping, check-mark draw, entrance keyframes) and shortens transitions to 0.01 ms; smooth anchor scrolling and hover lifts are turned off. The terminal shows the finished deploy session at once with the state Live, no cursor and no loop; benchmark bars appear at their final lengths when scrolled into view and when a tab changes; scroll reveals are skipped so every section is visible; panel and card entrance animations are not replayed. The scroll-linked ASCII bar, the nav meter and the nav hairline still follow the scroll position, since they move only when the user scrolls. Replay in the terminal plays the session once without looping and Replay race animates the bars once, both only on request. Changing the setting while the page is open re-renders the terminal in the matching mode.",
+    "other": [
+      "Skip link to #main, a header with a Primary nav, main, and a footer with a Footer nav; each section is labelled by its heading.",
+      "Benchmark and config tabs use role tablist/tab/tabpanel with aria-selected, roving tabindex and Arrow Left/Right, Home and End keys.",
+      "Plugin filter chips and config note buttons are toggle buttons with aria-pressed; hidden plugin cards use the hidden attribute.",
+      "A polite live region announces 'Copied to clipboard', the select fallback ('Text selected. Use your copy shortcut.') and '{n} plugins shown' after filtering.",
+      "Copy buttons try navigator.clipboard, then execCommand('copy'), and if both fail they select the text and switch their label to Selected.",
+      "The mobile menu toggle updates aria-expanded and its aria-label, closes on Escape (returning focus to the toggle), on link click and when the viewport reaches 1120 px.",
+      "The terminal body and the config <pre> blocks are focusable (tabindex 0) so they can be scrolled with the keyboard; the terminal body is a region labelled 'Terminal session deploying corvane-web'.",
+      "The ship bar, nav meter, floating badges and avatar wall are aria-hidden decoration.",
+      ":focus-visible draws a 2px #FFB067 outline with a 3px offset; when the nav meter replaces the version badge, the badge comes back while it has keyboard focus.",
+      "Body copy is #9AA7B8 or #E6EDF3 on #0D1117 (the stylesheet notes about 7.5:1 for the muted color).",
+      "Commands, paths, file names and personal names carry translate=\"no\"."
+    ],
+    "gaps": [
+      "Without JavaScript the nav links below 1120 px stay hidden because the menu toggle needs the script; copy buttons, tabs, filters and config highlighting do nothing, and the terminal shows only its static history.",
+      "Outside reduced motion the blinking cursors and the footer status ping are infinite CSS animations with no pause control, and they are not paused off screen; the terminal loop pauses off screen but has no pause button.",
+      "The animated terminal output is not announced to assistive technology.",
+      "The highlighter uses a regular-expression lookbehind, which older browsers (Safari before 16.4) cannot parse; there the whole script fails to load.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Forgeline",
+    "Forgeline Labs",
+    "Forgeline Cloud",
+    "corvane-web",
+    "Corvane",
+    "Tovrik",
+    "Tovrik Pay",
+    "Quessel Freight",
+    "Ondrella Studio",
+    "Aiko Brandt",
+    "Tomás Reyna",
+    "Dele Okafor"
+  ]
+}

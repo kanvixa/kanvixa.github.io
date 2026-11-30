@@ -146,5 +146,7 @@
       "The source has no teardown; a single-page-app install must add one.",
       "Syntax-checked with node --check and read through; not yet run in a browser by the author, so every mode below still needs to be seen once."
     ]
-  }
+  },
+  "fictionalContent": false,
+  "inventedNames": []
 }

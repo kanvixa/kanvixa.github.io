@@ -1,0 +1,217 @@
+{
+  "slug": "pick-and-roll-play-diagram",
+  "title": "Animated Pick and Roll Play Diagram",
+  "kind": "animation",
+  "category": "Sports Animation",
+  "description": "A coach's half-court whiteboard in SVG that animates three pick-and-roll sets step by step: cuts, zigzag dribbles, dashed passes, screens and a shot arc draw themselves while numbered players, X defenders and the ball move along them. A play switcher, a Drop or Hedge coverage toggle that changes the defender paths and the read text, clickable step tiles and a segmented timeline scrubber with keyboard shortcuts let the viewer replay any moment. Autoplay loops while the court is on screen; with reduced motion the diagram becomes a static step-by-step viewer.",
+  "tags": [
+    "basketball",
+    "pick-and-roll",
+    "play-diagram",
+    "svg",
+    "timeline-scrubber",
+    "step-by-step",
+    "coaching",
+    "sports",
+    "vanilla-js"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "One SVG scene with real logic: plays compiled from data into Catmull-Rom paths, a scrubbable timeline with step navigation, two coverage variants and a static reduced-motion mode, no libraries."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/pick-and-roll-play-diagram/",
+    "files": [
+      "index.html",
+      "pick-and-roll-play-diagram.css",
+      "pick-and-roll-play-diagram.js",
+      "pt.js"
+    ],
+    "note": "index.html holds the court SVG (lines, empty layer groups, ripple and score), the variant buttons, the transport and the panel. The script fills the SVG layers, the timeline segments and the step tiles. pt.js plus the shared ../i18n.js provide the Brazilian Portuguese strings; the script reads them through window.kxT with an English fallback. Only external request: Barlow Condensed from Google Fonts."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/pick-and-roll-play-diagram.tsx",
+      "from": "index.html, pick-and-roll-play-diagram.js",
+      "role": "the component: markup of the header, court SVG, transport and panel, plus an effect that compiles the play, builds the SVG layers, runs the playback loop and cleans up on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/pick-and-roll-plays.ts",
+      "from": "pick-and-roll-play-diagram.js",
+      "role": "the PLAYS and COVERAGES data, including the shared USE_SCREEN, X1_OVER, KEEP_ALIVE and X1_CHASE actions (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/pick-and-roll-play-diagram.css",
+      "from": "pick-and-roll-play-diagram.css",
+      "role": "court, play line, token, transport and panel styles, the .is-static rules and the responsive breakpoints, with the :root tokens and element rules scoped to the component root"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Barlow Condensed (Google Fonts, weights 600 and 700)",
+      "version": "Google Fonts css2 API, no version pinned",
+      "license": "SIL Open Font License 1.1",
+      "url": "https://fonts.google.com/specimen/Barlow+Condensed"
+    }
+  ],
+  "props": [
+    {
+      "name": "PLAYS",
+      "where": "pick-and-roll-play-diagram.js",
+      "type": "object keyed by play id",
+      "default": "classic, pop, spain; each with name, summary, points ('+2', '+3', '+2'), ball 'o1', start positions for o1-o5 and d1-d5, and five steps",
+      "note": "Each step has title, dur (ms), text, off[], optional def[], drop[] and hedge[] actions and read {drop, hedge}. An action is [who, type, waypoints | receiver | null, start, end]; type is cut, dribble, screen, def, pass or shot; start and end are fractions of the step. Totals: classic 9500 ms, pop 9300 ms, spain 9400 ms."
+    },
+    {
+      "name": "COVERAGES",
+      "where": "pick-and-roll-play-diagram.js",
+      "type": "object keyed by coverage id",
+      "default": "drop and hedge, each with chip and hint text",
+      "note": "Coverage ids must match the drop/hedge keys of every step and the data-coverage buttons in index.html."
+    },
+    {
+      "name": "DEFAULT_PLAY / DEFAULT_COVERAGE",
+      "where": "pick-and-roll-play-diagram.js",
+      "type": "string",
+      "default": "'classic' / 'drop'",
+      "note": "Coupled with aria-pressed=\"true\" on the matching data-play and data-coverage buttons in index.html; the script does not set aria-pressed on load."
+    },
+    {
+      "name": "SPEED",
+      "where": "pick-and-roll-play-diagram.js",
+      "type": "number",
+      "default": "1",
+      "note": "Timeline playback rate. The scrubber and time readout stay in timeline milliseconds."
+    },
+    {
+      "name": "END_HOLD",
+      "where": "pick-and-roll-play-diagram.js",
+      "type": "ms",
+      "default": "1800",
+      "note": "Time the finished play stays on screen before the loop restarts at 0."
+    },
+    {
+      "name": "RIPPLE_MS / SCORE_MS / NET_DROP",
+      "where": "pick-and-roll-play-diagram.js",
+      "type": "ms / ms / court units",
+      "default": "750 / 420 / 12",
+      "note": "Rim ripple duration, fade-in of the points label, and how far the ball drops through the net after the shot."
+    },
+    {
+      "name": "RIM",
+      "where": "pick-and-roll-play-diagram.js",
+      "type": "[x, y] in viewBox units",
+      "default": "[250, 52.5]",
+      "note": "Coupled with circle.cl--rim and #prd-ripple (cx 250, cy 52.5) in index.html."
+    },
+    {
+      "name": "TOKEN_R / DEF_R / BALL_R / BALL_OFFSET",
+      "where": "pick-and-roll-play-diagram.js",
+      "type": "court units",
+      "default": "15 / 13 / 6.5 / [12, 11]"
+    },
+    {
+      "name": "SMALL_COURT / SMALL_SCALE",
+      "where": "pick-and-roll-play-diagram.js",
+      "type": "px / number",
+      "default": "440 / 1.25",
+      "note": "Below 440 px rendered court width, tokens and ball are drawn 1.25 times larger."
+    },
+    {
+      "name": "END_GAP / PASS_GAP / SHOT_GAP / MIN_LINE",
+      "where": "pick-and-roll-play-diagram.js",
+      "type": "court units",
+      "default": "21 / 19 / [16, 9] / 12",
+      "note": "Gaps between lines and tokens; moves shorter than MIN_LINE move the token without drawing a line."
+    },
+    {
+      "name": "TBAR_HALF / ZIG_STEP / ZIG_AMP / ZIG_TAIL / SMOOTH_STEPS / SHOT_ARC",
+      "where": "pick-and-roll-play-diagram.js",
+      "type": "number",
+      "default": "12 / 9 / 5 / 8 / 14 / .26",
+      "note": "Screen T-bar half width, dribble zigzag geometry, spline sampling and shot arc bulge."
+    },
+    {
+      "name": "LINE_LEAD / OVERSHOOT",
+      "where": "pick-and-roll-play-diagram.js",
+      "type": "number",
+      "default": ".14 / 1.15",
+      "note": "Share of a move in which the line is drawn ahead of the token, and the easeOutBack overshoot on arrival."
+    },
+    {
+      "name": "TRAIL_PX / TRAIL_OPACITY",
+      "where": "pick-and-roll-play-diagram.js",
+      "type": "court units / number",
+      "default": "56 / .22"
+    },
+    {
+      "name": "DRIBBLE_BOUNCES / DRIBBLE_SQUASH",
+      "where": "pick-and-roll-play-diagram.js",
+      "type": "number",
+      "default": "7 / .24"
+    },
+    {
+      "name": "STEP_EPS / SCRUB_KEY_MS",
+      "where": "pick-and-roll-play-diagram.js",
+      "type": "ms",
+      "default": "40 / 250",
+      "note": "Tolerance for 'at the end of a step', and the seek per arrow key on the focused timeline slider."
+    },
+    {
+      "name": "--paper / --ink / --accent / --blue",
+      "where": "pick-and-roll-play-diagram.css, :root",
+      "type": "CSS color",
+      "default": "#F4EFE6 / #1D2430 / #E4572E / #2E86AB",
+      "note": "--accent is coupled with --accent-text #F2896A, the play button hover #EE6A42 and the rgba(228,87,46,…) shadows and paint fill; --blue with --blue-text #86C3DE and the rgba(46,134,171,…) read box; --ink with the #1D2430 dot pattern in index.html."
+    },
+    {
+      "name": "--bg / --surface / --surface-2 / --surface-3",
+      "where": "pick-and-roll-play-diagram.css, :root",
+      "type": "CSS color",
+      "default": "#10151D / #1A212C / #242C39 / #2E3747"
+    },
+    {
+      "name": "--shell-max / --panel-min / --step-min",
+      "where": "pick-and-roll-play-diagram.css, :root",
+      "type": "CSS length",
+      "default": "1080px / 300px / 88px"
+    },
+    {
+      "name": "--court-max",
+      "where": "pick-and-roll-play-diagram.css, :root",
+      "type": "CSS length",
+      "default": "clamp(300px,(100vh - 330px) * 1.06,760px)",
+      "note": "Shrinks the court with the viewport height so the board fits the first screen."
+    },
+    {
+      "name": "--ghost-opacity / --past-opacity",
+      "where": "pick-and-roll-play-diagram.css, :root",
+      "type": "number",
+      "default": ".17 / .32",
+      "note": "Opacity of the full-play preview layer and of actions from finished steps."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the root gets the is-static class: nothing autoplays, the play button and the Space hint are hidden, movement trails and the rim ripple are hidden, and CSS transitions are removed. The diagram shows the finished state of the first step; Previous, Next, the step tiles, Home and End jump to the end of a step, the scrubber snaps to the end of the step under the thumb, and arrow keys on the focused scrubber move a whole step. Switching play or coverage keeps the current step. The setting is watched live, so turning it on mid-play stops playback and snaps to the end of the current step.",
+    "other": [
+      "Play, coverage, transport and step controls are native buttons; play and coverage buttons use aria-pressed in labelled groups, and the current step tile has aria-current=\"step\".",
+      "The court SVG has role=\"img\" with a title and a description that explains the symbols; the moving tokens are drawn inside it and are not exposed separately.",
+      "The timeline is a native range input labelled Timeline, with aria-valuetext set to the current step number and title.",
+      "The step caption is aria-live=\"off\" during autoplay and switches to polite when the viewer steps, scrubs or changes coverage.",
+      "The play button label and title switch between Play animation and Pause animation.",
+      "Keyboard: Space plays or pauses (except on a focused button), Left and Right arrows step, Home and End go to the start or the end; on the focused scrubber the arrows seek by 250 ms. The keyboard hint is hidden on touch-only screens.",
+      ":focus-visible shows a 2px #F4EFE6 outline on every control.",
+      "Muted text #A3A3A3 on the #10151D background and #1A212C surface stays above 4.5:1 (calculated)."
+    ],
+    "gaps": [
+      "The keydown listener is on document, so the arrow keys, Home, End and Space are taken for the diagram anywhere on the page.",
+      "Outside reduced motion the play autoplays and loops until paused; it only pauses on its own when the court leaves the viewport or the tab is hidden.",
+      "Player movement is conveyed by the step caption and read text only; the token positions are not described.",
+      "Without JavaScript the court shows lines and the first-step caption but no players, timeline or step tiles.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": false,
+  "inventedNames": []
+}

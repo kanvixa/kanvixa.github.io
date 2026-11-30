@@ -1,0 +1,246 @@
+{
+  "slug": "playoff-bracket-interactive",
+  "title": "Interactive Playoff Bracket",
+  "kind": "section",
+  "category": "Sports Data",
+  "description": "A sixteen-team, best-of-seven playoff bracket where West and East converge on a glowing cup, with connector lines that draw in round by round and a team-path trace on hover or focus. Each series opens a game-by-game popover with win probabilities from a rating model, and a picks mode lets visitors build their own bracket with cascading clears, a progress meter and a champion summary. Below 1180 px the board becomes round tabs, a mini map and a snap-scrolling carousel.",
+  "tags": [
+    "bracket",
+    "playoffs",
+    "tournament",
+    "sports",
+    "interactive",
+    "svg",
+    "predictions",
+    "data-visualization",
+    "popover",
+    "responsive"
+  ],
+  "tier": {
+    "value": "L",
+    "reason": "Rich section with a bracket model, two modes (results and picks with cascading invalidation), measured SVG connectors, a positioned popover, path tracing and a separate mobile layout with a carousel and mini map."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/playoff-bracket-interactive/",
+    "files": [
+      "index.html",
+      "playoff-bracket-interactive.css",
+      "playoff-bracket-interactive.js",
+      "pt.js"
+    ],
+    "note": "index.html holds the static shell (header, toolbar, empty series zones, cup SVG, mobile tabs, popover). The script renders every series card with innerHTML. pt.js and the shared ../i18n.js only provide the Brazilian Portuguese version of the demo. The only external request is Barlow Condensed from Google Fonts."
+  },
+  "files": [
+    {
+      "path": "sections/{{brand}}/playoff-bracket-interactive.tsx",
+      "from": "index.html",
+      "role": "the section markup (header, toolbar, desktop board zones, cup SVG with its gradient defs, mobile tabs and carousel, popover, live region) and an effect that starts the bracket on a ref and destroys it on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "sections/{{brand}}/playoff-bracket-interactive.ts",
+      "from": "playoff-bracket-interactive.js",
+      "role": "an init function that takes the root element, holds the data, model, rendering, picks, popover, layout and mobile-round logic, and returns a destroy function that removes every listener, observer, frame and timer (extension follows the detected stack)"
+    },
+    {
+      "path": "sections/{{brand}}/playoff-bracket-interactive.css",
+      "from": "playoff-bracket-interactive.css",
+      "role": "all .mb-* rules, keyframes and the custom properties moved from :root onto .mb (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Barlow Condensed (Google Fonts, weights 600 and 700)",
+      "version": "Google Fonts css2 API, no version pin",
+      "license": "SIL Open Font License 1.1",
+      "url": "https://fonts.google.com/specimen/Barlow+Condensed"
+    }
+  ],
+  "props": [
+    {
+      "name": "data-mode",
+      "where": "index.html, section[data-bracket]",
+      "type": "'results' | 'picks'",
+      "default": "'results'",
+      "note": "Start mode; any value other than 'picks' starts in results. The Results / Make your picks toggle changes it at runtime."
+    },
+    {
+      "name": "DESKTOP_QUERY",
+      "where": "playoff-bracket-interactive.js",
+      "type": "media query string",
+      "default": "'(min-width: 1180px)'",
+      "note": "Wide seven-column board when it matches, round tabs and carousel below. The script writes data-layout on [data-stage]; CSS hides the other layout from that attribute. Without matchMedia the board is used."
+    },
+    {
+      "name": "TOTAL_SERIES / ROUND_SIZES",
+      "where": "playoff-bracket-interactive.js",
+      "type": "number / object",
+      "default": "15 / { 1: 8, 2: 4, 3: 2, 4: 1 }",
+      "note": "Coupled with the literal 15 in the strings '{n} of 15 picked' and '{n} of 15 picks'. The bracket structure itself is built for sixteen teams."
+    },
+    {
+      "name": "TEAMS",
+      "where": "playoff-bracket-interactive.js",
+      "type": "object keyed by three-letter code: { city, nick, seed, conf, color, rating }",
+      "default": "16 teams, seeds 1 to 8 in conf 'W' and 'E' (for example HAL: Halvoren Comets, seed 1, W, #818CF8, rating 1690)",
+      "note": "The key is the code shown on cards. Each conference needs seeds 1 to 8 because the first round is found by seed. The crest monogram is the first letter of city plus nickname. rating feeds the win-probability model."
+    },
+    {
+      "name": "RESULTS",
+      "where": "playoff-bracket-interactive.js",
+      "type": "object of strings, one character per game, 'a' = top slot won, 'b' = bottom slot won",
+      "default": "Every series decided except F: 'abaab' (Finals 3–2)",
+      "note": "Coupled with the markup line 'Updated after Finals Game 5' and with NEXT_TIMES. A string must stop when one side reaches four wins."
+    },
+    {
+      "name": "FIRST_ROUND",
+      "where": "playoff-bracket-interactive.js",
+      "type": "array of seed pairs",
+      "default": "[[1, 8], [4, 5], [3, 6], [2, 7]]"
+    },
+    {
+      "name": "HOME_PATTERN",
+      "where": "playoff-bracket-interactive.js",
+      "type": "array of 0 | 1 per game",
+      "default": "[1, 1, 0, 0, 1, 0, 1]",
+      "note": "2-2-1-1-1; 1 means the higher-rated team hosts."
+    },
+    {
+      "name": "NEXT_TIMES",
+      "where": "playoff-bracket-interactive.js",
+      "type": "object: game number to time label",
+      "default": "{ 6: 'Thu, 8:30 PM', 7: 'Sun, 8:00 PM' }",
+      "note": "Each label is translated through pt.js."
+    },
+    {
+      "name": "ROUND_NAMES",
+      "where": "playoff-bracket-interactive.js",
+      "type": "object",
+      "default": "{ 1: 'First Round', 2: 'Conf. Semis', 3: 'Conf. Finals' }"
+    },
+    {
+      "name": "OT_CHANCE",
+      "where": "playoff-bracket-interactive.js",
+      "type": "number 0 to 1",
+      "default": "0.3",
+      "note": "Share of generated games decided by 4 points or fewer that are marked OT. Box scores are generated from a seeded random generator per series id, so they are stable between loads."
+    },
+    {
+      "name": "SCROLL_SETTLE_MS / REVEAL_GAP",
+      "where": "playoff-bracket-interactive.js",
+      "type": "number (ms) / number (px)",
+      "default": "140 / 12",
+      "note": "Tab-driven scrolling ignores scroll sync until it settles; REVEAL_GAP is the space kept under the sticky round nav."
+    },
+    {
+      "name": "POP_GAP / POP_MARGIN",
+      "where": "playoff-bracket-interactive.js",
+      "type": "number (px)",
+      "default": "8 / 12",
+      "note": "Distance of the popover from its button and from the viewport edges."
+    },
+    {
+      "name": "MINI_X / MINI_W / MINI_FW",
+      "where": "playoff-bracket-interactive.js",
+      "type": "object / number / number",
+      "default": "{ 'W-1': 2, 'W-2': 40, 'W-3': 78, F: 124, 'E-3': 178, 'E-2': 216, 'E-1': 254 } / 24 / 32",
+      "note": "Coupled with the mini map viewBox '0 0 280 64' set in buildMinimap()."
+    },
+    {
+      "name": "--mb-bg / --mb-ink / --mb-muted",
+      "where": "playoff-bracket-interactive.css, :root",
+      "type": "CSS color",
+      "default": "#0A0F1E / #EEF2FF / #A3ACD0"
+    },
+    {
+      "name": "--mb-accent / --mb-accent-ink",
+      "where": "playoff-bracket-interactive.css, :root",
+      "type": "CSS color",
+      "default": "#F97316 / #FDBA74",
+      "note": "The same orange is also written literally as rgba(249,115,22,…), #FB8A3C, the logo fill, the trophy gradient and the '#F97316' cup glow default in the script; change them together."
+    },
+    {
+      "name": "--mb-west / --mb-west-ink / --mb-east / --mb-east-ink",
+      "where": "playoff-bracket-interactive.css, :root",
+      "type": "CSS color",
+      "default": "#6366F1 / #A5B4FC / #10B981 / #6EE7B7",
+      "note": "The section background glows and the watermarks repeat these as rgba() literals."
+    },
+    {
+      "name": "--mb-card / --mb-card-hi / --mb-wire / --mb-radius",
+      "where": "playoff-bracket-interactive.css, :root",
+      "type": "CSS color / CSS color / CSS color / CSS length",
+      "default": "#111933 / #1A2450 / rgba(238,242,255,.16) / 14px"
+    },
+    {
+      "name": "--mb-row / --mb-vgap",
+      "where": "playoff-bracket-interactive.css, :root",
+      "type": "CSS length",
+      "default": "26px / 12px (30px / 18px at min-width 1100px and min-height 900px; Finals card --mb-row 34px)"
+    },
+    {
+      "name": "--mb-pad-x / --mb-colgap",
+      "where": "playoff-bracket-interactive.css, :root",
+      "type": "CSS length",
+      "default": "clamp(16px,3vw,40px) / clamp(14px,1.8vw,32px)",
+      "note": "--mb-pad-x is both the section side padding and the negative margin that lets the mobile carousel bleed to the screen edge."
+    },
+    {
+      "name": "--mb-wire-draw / --mb-wire-stagger / --mb-ease",
+      "where": "playoff-bracket-interactive.css, :root",
+      "type": "CSS time / CSS time / easing",
+      "default": ".7s / .45s / cubic-bezier(.22,1,.36,1)",
+      "note": "One connector drawing in, and the delay between rounds of connectors."
+    },
+    {
+      "name": "--mb-display / --mb-body",
+      "where": "playoff-bracket-interactive.css, :root",
+      "type": "font stack",
+      "default": "\"Barlow Condensed\",ui-sans-serif,system-ui,sans-serif / ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the connectors are shown fully drawn with no draw-in, and the live-dot pulse, the cup glint, the team arrival slide, the cleared-card flash and the popover entrance are removed. The progress bar width and the trophy glow change without transition, buttons do not shift when pressed, and round tabs jump the carousel and the page instead of smooth-scrolling. Short color and opacity transitions of 0.2s on hover and tracing remain. Everything else (modes, picks, popover, tracing) works the same.",
+    "other": [
+      "Every team row is a native button with an aria-label naming the team, seed and wins (results) or the pick (picks); aria-pressed reflects the pinned team or the chosen pick.",
+      "The mode switch is a labelled group of two buttons with aria-pressed; the reset button is disabled while there are no picks.",
+      "Picks, removals, cascading clears, bracket completion and mode changes are announced in a polite aria-live region.",
+      "The series details button has aria-haspopup=dialog, aria-expanded and aria-controls; the popover is role=dialog labelled by its title, receives focus on open, and Escape or the Close button return focus to the button. A click outside also closes it.",
+      "Keyboard focus on a team traces its path exactly like hover; Escape clears a pinned trace.",
+      "Focus is restored to the same row or details button after each re-render.",
+      "Mobile round tabs mark the current round with aria-current; each round column is a section labelled by its heading. The mini map is role=img with an aria-label.",
+      "Odds captions include visually hidden team codes so the percentages are not read without context.",
+      ":focus-visible shows a 2px outline (orange on team rows).",
+      "CSS loops (live dot, cup glint) pause when the section is off screen or the tab is hidden."
+    ],
+    "gaps": [
+      "The popover is not modal: there is no aria-modal and no focus trap, so Tab can leave it.",
+      "Round tabs are buttons with aria-current, not an ARIA tablist.",
+      "Cards and status lines use three-letter team codes (for example HAL) that a screen reader spells out.",
+      "Without JavaScript all series zones stay empty and both the board and the mobile layout show their empty shells.",
+      "Outside reduced motion the live dot and cup glint loop while visible, with no pause control.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Strovane Basketball League",
+    "Strovane Cup",
+    "Halvoren Comets",
+    "Ravik Foxes",
+    "Solvanta Tides",
+    "Brakewater Owls",
+    "Pindrell Peaks",
+    "Okavell Rams",
+    "Velmora Embers",
+    "Tarnwell Ghosts",
+    "Kestrel Bay Herons",
+    "Ironmere Anvils",
+    "Nettlegate Stags",
+    "Corvenna Anchors",
+    "Ashmarrow Wolves",
+    "Dovecliff Kites",
+    "Fennimar Gulls",
+    "Lumarra Moths"
+  ]
+}

@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tarmora Crown 3x3 · Streetball Tournament Tickets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;display=swap">
+<link rel="stylesheet" href="page-streetball-3x3-tournament.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="currentColor"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 32 32"><path d="M3 25h26l-2.2-15-6.3 5.8L16 6l-4.5 9.8L5.2 10z" fill="currentColor"/><rect x="3" y="26.5" width="26" height="2.5" rx="1" fill="currentColor"/></symbol>
+    <symbol id="i-court" viewBox="0 0 600 560">
+      <rect x="220" y="10" width="160" height="230" style="fill:var(--court-paint,transparent);stroke:none"/>
+      <rect x="10" y="10" width="580" height="540"/>
+      <rect x="220" y="10" width="160" height="230"/>
+      <circle cx="300" cy="240" r="72"/>
+      <path d="M40 10V120A260 260 0 0 0 560 120V10"/>
+      <path d="M260 44H340"/>
+      <circle cx="300" cy="62" r="13"/>
+      <path d="M256 62A44 44 0 0 0 344 62"/>
+      <path d="M228 550A72 72 0 0 1 372 550"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="#top">
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#i-crown"/></svg></span>
+      <span class="brand__name">Tarmora Crown <b>3x3</b></span>
+    </a>
+    <nav class="nav__nav" aria-label="Primary">
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu" data-nav-toggle><span></span><span></span><span></span></button>
+      <ul class="nav__menu" id="nav-menu">
+        <li><a href="#bracket">Bracket</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#register">Teams</a></li>
+        <li><a href="#tickets">Tickets</a></li>
+        <li><a href="#lineup">Lineup</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--volt btn--sm nav__cta" href="#tickets">Get tickets</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="top" aria-labelledby="hero-title" data-loop>
+    <svg class="hero__court" viewBox="0 0 600 560" aria-hidden="true" focusable="false"><use href="#i-court"/></svg>
+    <div class="hero__grain" aria-hidden="true"></div>
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="eyebrow__live" aria-hidden="true"></span><span data-date>Aug 22–23, 2026</span><span class="eyebrow__sep" aria-hidden="true">/</span><span>Dockside Courts, Pier 9</span></p>
+        <h1 class="hero__title" id="hero-title"><span class="hero__l1">Tarmora</span> <span class="hero__l2">Crown <span class="hero__tag">3x3</span></span></h1>
+        <p class="hero__lede">Sixteen crews, four courts, one crown. Two days of 3x3 on the waterfront with a dunk contest, DJs on the roof and a $20,000 purse.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--volt btn--lg" href="#tickets">Get tickets <span class="btn__sub">from $18</span></a>
+          <a class="btn btn--ghost btn--lg" href="#register">Register a team</a>
+        </div>
+        <div class="countdown">
+          <p class="countdown__label" id="cd-label">Gates open in</p>
+          <div class="countdown__tiles" role="timer" aria-labelledby="cd-label">
+            <div class="cd"><span class="cd__n" data-cd="d">00</span><span class="cd__l">Days</span></div>
+            <div class="cd"><span class="cd__n" data-cd="h">00</span><span class="cd__l">Hrs</span></div>
+            <div class="cd"><span class="cd__n" data-cd="m">00</span><span class="cd__l">Min</span></div>
+            <div class="cd"><span class="cd__n" data-cd="s">00</span><span class="cd__l">Sec</span></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="clock" data-clock aria-labelledby="clock-title">
+        <div class="clock__head">
+          <p class="clock__label" id="clock-title">Shot clock</p>
+          <button class="clock__toggle" type="button" data-clock-toggle>Pause</button>
+        </div>
+        <div class="clock__face">
+          <svg class="clock__ring" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <line class="tick" data-tick x1="100" y1="3" x2="100" y2="11" transform="rotate(0 100 100)"/>
+            <line class="tick" data-tick x1="100" y1="3" x2="100" y2="11" transform="rotate(30 100 100)"/>
+            <line class="tick" data-tick x1="100" y1="3" x2="100" y2="11" transform="rotate(60 100 100)"/>
+            <line class="tick" data-tick x1="100" y1="3" x2="100" y2="11" transform="rotate(90 100 100)"/>
+            <line class="tick" data-tick x1="100" y1="3" x2="100" y2="11" transform="rotate(120 100 100)"/>
+            <line class="tick" data-tick x1="100" y1="3" x2="100" y2="11" transform="rotate(150 100 100)"/>
+            <line class="tick" data-tick x1="100" y1="3" x2="100" y2="11" transform="rotate(180 100 100)"/>
+            <line class="tick" data-tick x1="100" y1="3" x2="100" y2="11" transform="rotate(210 100 100)"/>
+            <line class="tick" data-tick x1="100" y1="3" x2="100" y2="11" transform="rotate(240 100 100)"/>
+            <line class="tick" data-tick x1="100" y1="3" x2="100" y2="11" transform="rotate(270 100 100)"/>
+            <line class="tick" data-tick x1="100" y1="3" x2="100" y2="11" transform="rotate(300 100 100)"/>
+            <line class="tick" data-tick x1="100" y1="3" x2="100" y2="11" transform="rotate(330 100 100)"/>
+            <circle class="clock__track" cx="100" cy="100" r="80"/>
+            <circle class="clock__progress" cx="100" cy="100" r="80" transform="rotate(-90 100 100)" data-clock-ring/>
+          </svg>
+          <span class="clock__num" data-clock-num aria-hidden="true">12</span>
+          <span class="clock__unit" aria-hidden="true">sec</span>
+        </div>
+        <p class="clock__note">Twelve seconds a possession. Courtside seats move faster than that.</p>
+        <div class="clock__stock">
+          <span>Courtside</span>
+          <span class="clock__bar" aria-hidden="true"><span></span></span>
+          <span>68% sold</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="strip-wrap">
+    <div class="strip" data-loop>
+      <div class="strip__track">
+        <ul class="strip__list"><li>16 crews</li><li>2 days</li><li>4 courts</li><li>$20,000 purse</li><li>Dunk contest</li><li>Rooftop DJs</li><li>Rain or refund</li></ul>
+        <ul class="strip__list" aria-hidden="true"><li>16 crews</li><li>2 days</li><li>4 courts</li><li>$20,000 purse</li><li>Dunk contest</li><li>Rooftop DJs</li><li>Rain or refund</li></ul>
+        <ul class="strip__list" aria-hidden="true"><li>16 crews</li><li>2 days</li><li>4 courts</li><li>$20,000 purse</li><li>Dunk contest</li><li>Rooftop DJs</li><li>Rain or refund</li></ul>
+        <ul class="strip__list" aria-hidden="true"><li>16 crews</li><li>2 days</li><li>4 courts</li><li>$20,000 purse</li><li>Dunk contest</li><li>Rooftop DJs</li><li>Rain or refund</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Bracket ===== -->
+  <section class="section" id="bracket" aria-labelledby="bracket-title">
+    <div class="wrap">
+      <div class="sec-head sec-head--split">
+        <div data-reveal>
+          <p class="kicker">Last summer's bracket</p>
+          <h2 id="bracket-title">Sixteen crews. One crown.</h2>
+          <p class="sec-lede">Hover, focus or tap any team to trace its run. The 4-seed Harbor Hawks took the rings with a 21–19 final.</p>
+        </div>
+        <div class="champ" data-reveal>
+          <svg class="champ__icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-crown"/></svg>
+          <div>
+            <p class="champ__label">Defending champions</p>
+            <p class="champ__name">Harbor Hawks</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bracket-bar">
+        <div class="tabs tabs--rounds" role="tablist" aria-label="Bracket rounds" data-round-tabs>
+          <button class="tab" type="button" role="tab" id="tab-r0" aria-controls="round-0" aria-selected="true">Round of 16</button>
+          <button class="tab" type="button" role="tab" id="tab-r1" aria-controls="round-1" aria-selected="false" tabindex="-1">Quarterfinals</button>
+          <button class="tab" type="button" role="tab" id="tab-r2" aria-controls="round-2" aria-selected="false" tabindex="-1">Semifinals</button>
+          <button class="tab" type="button" role="tab" id="tab-r3" aria-controls="round-3" aria-selected="false" tabindex="-1">Final</button>
+        </div>
+        <p class="trace" data-trace aria-live="polite">Pick a team to trace its run.</p>
+      </div>
+
+      <div class="bracket" data-bracket>
+        <svg class="bracket__lines" data-lines aria-hidden="true" focusable="false" preserveAspectRatio="none"></svg>
+        <div class="round" role="tabpanel" id="round-0" aria-labelledby="tab-r0" data-round>
+          <div class="round__head"><h3 class="round__title">Round of 16</h3><p class="round__sub">8 games</p></div>
+          <ol class="round__games" data-games></ol>
+        </div>
+        <div class="round" role="tabpanel" id="round-1" aria-labelledby="tab-r1" data-round>
+          <div class="round__head"><h3 class="round__title">Quarterfinals</h3><p class="round__sub">4 games</p></div>
+          <ol class="round__games" data-games></ol>
+        </div>
+        <div class="round" role="tabpanel" id="round-2" aria-labelledby="tab-r2" data-round>
+          <div class="round__head"><h3 class="round__title">Semifinals</h3><p class="round__sub">2 games</p></div>
+          <ol class="round__games" data-games></ol>
+        </div>
+        <div class="round" role="tabpanel" id="round-3" aria-labelledby="tab-r3" data-round>
+          <div class="round__head"><h3 class="round__title">Final</h3><p class="round__sub">Title game</p></div>
+          <ol class="round__games" data-games></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Schedule ===== -->
+  <section class="section section--alt" id="schedule" aria-labelledby="schedule-title" data-schedule>
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="kicker">Schedule</p>
+        <h2 id="schedule-title">Two days, four courts.</h2>
+        <p class="sec-lede">Games run on a ten-minute clock or first to 21, so plan your moves. Filter by court to build your day.</p>
+      </div>
+
+      <div class="sched-bar">
+        <div class="tabs" role="tablist" aria-label="Tournament days" data-day-tabs>
+          <button class="tab tab--day" type="button" role="tab" id="tab-day-1" aria-controls="day-1" aria-selected="true">Day 1 <small>Aug 22</small></button>
+          <button class="tab tab--day" type="button" role="tab" id="tab-day-2" aria-controls="day-2" aria-selected="false" tabindex="-1">Day 2 <small>Aug 23</small></button>
+        </div>
+        <div class="chips" role="group" aria-label="Filter by court">
+          <button class="chip" type="button" aria-pressed="true" data-court-filter="all">All courts</button>
+          <button class="chip" type="button" aria-pressed="false" data-court-filter="center"><span class="dot dot--center" aria-hidden="true"></span>Center Court</button>
+          <button class="chip" type="button" aria-pressed="false" data-court-filter="c2"><span class="dot dot--c2" aria-hidden="true"></span>Court 2</button>
+          <button class="chip" type="button" aria-pressed="false" data-court-filter="c3"><span class="dot dot--c3" aria-hidden="true"></span>Court 3</button>
+          <button class="chip" type="button" aria-pressed="false" data-court-filter="roof"><span class="dot dot--roof" aria-hidden="true"></span>Rooftop Stage</button>
+        </div>
+      </div>
+
+      <p class="sched-count" data-sched-count aria-live="polite"></p>
+
+      <div class="sched-panel" role="tabpanel" id="day-1" aria-labelledby="tab-day-1" data-day>
+        <ol class="sched">
+          <li class="slot" data-court="center"><time class="slot__time" datetime="10:00">10:00</time><div class="slot__body"><p class="slot__title">Gates open, warm-up shootaround</p><p class="slot__kind">Doors</p></div><span class="badge badge--center">Center Court</span></li>
+          <li class="slot" data-court="center"><time class="slot__time" datetime="11:00">11:00</time><div class="slot__body"><p class="slot__title">Round of 16 · Games 1–4</p><p class="slot__kind">Game</p></div><span class="badge badge--center">Center Court</span></li>
+          <li class="slot" data-court="c2"><time class="slot__time" datetime="11:00">11:00</time><div class="slot__body"><p class="slot__title">Round of 16 · Games 5–8</p><p class="slot__kind">Game</p></div><span class="badge badge--c2">Court 2</span></li>
+          <li class="slot" data-court="c3"><time class="slot__time" datetime="13:00">13:00</time><div class="slot__body"><p class="slot__title">Youth clinic: first step and footwork</p><p class="slot__kind">Clinic</p></div><span class="badge badge--c3">Court 3</span></li>
+          <li class="slot" data-court="c2"><time class="slot__time" datetime="14:30">14:30</time><div class="slot__body"><p class="slot__title">Women's open showcase</p><p class="slot__kind">Game</p></div><span class="badge badge--c2">Court 2</span></li>
+          <li class="slot" data-court="center"><time class="slot__time" datetime="15:30">15:30</time><div class="slot__body"><p class="slot__title">Quarterfinals · all four games</p><p class="slot__kind">Game</p></div><span class="badge badge--center">Center Court</span></li>
+          <li class="slot" data-court="c3"><time class="slot__time" datetime="17:30">17:30</time><div class="slot__body"><p class="slot__title">Three-point shootout</p><p class="slot__kind">Contest</p></div><span class="badge badge--c3">Court 3</span></li>
+          <li class="slot" data-court="roof"><time class="slot__time" datetime="20:00">20:00</time><div class="slot__body"><p class="slot__title">Rooftop set: Lena Lowfreq</p><p class="slot__kind">Music</p></div><span class="badge badge--roof">Rooftop Stage</span></li>
+        </ol>
+        <p class="sched-empty" data-empty hidden>Nothing on this court today. Try another court or switch days.</p>
+      </div>
+
+      <div class="sched-panel" role="tabpanel" id="day-2" aria-labelledby="tab-day-2" data-day hidden>
+        <ol class="sched">
+          <li class="slot" data-court="c3"><time class="slot__time" datetime="11:00">11:00</time><div class="slot__body"><p class="slot__title">Over-35 exhibition</p><p class="slot__kind">Game</p></div><span class="badge badge--c3">Court 3</span></li>
+          <li class="slot" data-court="c3"><time class="slot__time" datetime="12:00">12:00</time><div class="slot__body"><p class="slot__title">Dunk contest qualifiers</p><p class="slot__kind">Contest</p></div><span class="badge badge--c3">Court 3</span></li>
+          <li class="slot" data-court="center"><time class="slot__time" datetime="13:00">13:00</time><div class="slot__body"><p class="slot__title">Semifinal 1</p><p class="slot__kind">Game</p></div><span class="badge badge--center">Center Court</span></li>
+          <li class="slot" data-court="center"><time class="slot__time" datetime="14:00">14:00</time><div class="slot__body"><p class="slot__title">Semifinal 2</p><p class="slot__kind">Game</p></div><span class="badge badge--center">Center Court</span></li>
+          <li class="slot" data-court="roof"><time class="slot__time" datetime="15:30">15:30</time><div class="slot__body"><p class="slot__title">Live: Tarmac Choir</p><p class="slot__kind">Music</p></div><span class="badge badge--roof">Rooftop Stage</span></li>
+          <li class="slot" data-court="c3"><time class="slot__time" datetime="16:30">16:30</time><div class="slot__body"><p class="slot__title">Dunk contest final</p><p class="slot__kind">Contest</p></div><span class="badge badge--c3">Court 3</span></li>
+          <li class="slot" data-court="center"><time class="slot__time" datetime="18:30">18:30</time><div class="slot__body"><p class="slot__title">Championship final</p><p class="slot__kind">Game</p></div><span class="badge badge--center">Center Court</span></li>
+          <li class="slot" data-court="roof"><time class="slot__time" datetime="21:00">21:00</time><div class="slot__body"><p class="slot__title">Closing set: DJ Saltwater</p><p class="slot__kind">Music</p></div><span class="badge badge--roof">Rooftop Stage</span></li>
+        </ol>
+        <p class="sched-empty" data-empty hidden>Nothing on this court today. Try another court or switch days.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Team registration ===== -->
+  <section class="section" id="register" aria-labelledby="register-title">
+    <div class="wrap reg-grid">
+      <div class="reg-copy" data-reveal>
+        <p class="kicker">Team registration</p>
+        <h2 id="register-title">Bring three. Bring a sub.</h2>
+        <p class="sec-lede">Registration closes when the bracket fills or two weeks before tip-off, whichever comes first. Seeds come from a summer of pickup runs at Dockside.</p>
+        <ul class="perks">
+          <li><svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Four reversible jerseys with your team name</li>
+          <li><svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Two guaranteed games, with a consolation bracket</li>
+          <li><svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Players' lounge with a physio and ice baths</li>
+          <li><svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Every game filmed, clips in your inbox by Monday</li>
+        </ul>
+      </div>
+
+      <div class="reg-card on-light" data-reveal>
+        <div class="reg-card__top">
+          <div>
+            <p class="reg-card__label">Entry fee</p>
+            <p class="reg-card__fee"><span class="reg-card__amt"><span class="cur">$</span>240</span> <span>per team</span></p>
+            <p class="reg-card__meta">Up to 4 players · 18+ · Open division</p>
+          </div>
+          <div class="spots">
+            <p class="spots__left"><span class="spots__n" data-spots-left>5</span> <span>of 16 spots left</span></p>
+            <span class="spots__bar" data-spots-meter aria-hidden="true"><span></span></span>
+            <p class="spots__taken"><span data-spots-taken>11</span> <span>teams registered</span></p>
+          </div>
+        </div>
+
+        <form class="reg-form" data-reg-form novalidate>
+          <div class="field">
+            <label for="reg-team">Team name</label>
+            <input id="reg-team" name="team" type="text" required minlength="2" maxlength="40" autocomplete="organization" placeholder="e.g. Low Post Society" aria-describedby="err-team">
+            <p class="field__error" id="err-team"></p>
+          </div>
+          <div class="field">
+            <label for="reg-email">Captain's email</label>
+            <input id="reg-email" name="email" type="email" required autocomplete="email" placeholder="captain@example.com" aria-describedby="err-email">
+            <p class="field__error" id="err-email"></p>
+          </div>
+          <div class="field">
+            <label for="reg-level">Level</label>
+            <select id="reg-level" name="level" required aria-describedby="err-level">
+              <option value="">Choose a level</option>
+              <option value="rec">Rec league</option>
+              <option value="club">Club or college</option>
+              <option value="semipro">Semi-pro</option>
+            </select>
+            <p class="field__error" id="err-level"></p>
+          </div>
+          <button class="btn btn--ink btn--block" type="submit">Reserve our spot · $240</button>
+          <p class="reg-form__note">No payment now. We confirm your roster first, then send the link. Full refund until 14 days before tip-off.</p>
+        </form>
+
+        <div class="reg-success" data-reg-success hidden>
+          <span class="reg-success__icon" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+          <h3 tabindex="-1">You're in the bracket.</h3>
+          <p class="reg-success__msg" data-reg-message></p>
+          <p class="reg-success__full" data-reg-full hidden>That was the last spot. The bracket is now full.</p>
+          <button class="btn btn--outline-ink" type="button" data-reg-again>Register another team</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Tickets ===== -->
+  <section class="section section--alt" id="tickets" aria-labelledby="tickets-title" data-tickets>
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="kicker">Tickets</p>
+        <h2 id="tickets-title">Pick your seat on the asphalt.</h2>
+        <p class="sec-lede">Every ticket covers all four courts. A weekend pass costs less than two single days, and kids under 10 get in free with an adult.</p>
+      </div>
+
+      <fieldset class="passmode">
+        <legend>Which days?</legend>
+        <div class="passmode__opts">
+          <label class="pass"><input type="radio" name="pass" value="day1"><span class="pass__name">Day 1</span><span class="pass__sub">Aug 22</span></label>
+          <label class="pass"><input type="radio" name="pass" value="day2"><span class="pass__name">Day 2</span><span class="pass__sub">Aug 23</span></label>
+          <label class="pass"><input type="radio" name="pass" value="weekend" checked><span class="pass__name">Weekend pass</span><span class="pass__sub pass__sub--hot">Best value</span></label>
+        </div>
+      </fieldset>
+
+      <div class="tix">
+        <div class="tiers">
+          <article class="tier" data-tier="general" aria-labelledby="tier-general" data-reveal>
+            <h3 class="tier__name" id="tier-general">General</h3>
+            <p class="tier__price"><span class="tier__amt"><span class="cur">$</span>18</span> <span class="tier__per">/ day</span></p>
+            <p class="tier__weekend"><span>Weekend pass</span> <strong>$29</strong></p>
+            <ul class="tier__perks">
+              <li><svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Standing room at all four courts</li>
+              <li><svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Dunk contest and shootout</li>
+              <li><svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Re-entry wristband</li>
+            </ul>
+            <div class="stepper" role="group" aria-label="General quantity">
+              <span class="stepper__label">Tickets</span>
+              <button class="stepper__btn" type="button" data-step="-1" aria-label="Remove a General ticket"><span aria-hidden="true">−</span></button>
+              <output class="stepper__val" data-qty>0</output>
+              <button class="stepper__btn" type="button" data-step="1" aria-label="Add a General ticket"><span aria-hidden="true">+</span></button>
+            </div>
+          </article>
+
+          <article class="tier tier--hot" data-tier="courtside" aria-labelledby="tier-courtside" data-reveal>
+            <p class="tier__badge">Most picked</p>
+            <h3 class="tier__name" id="tier-courtside">Courtside</h3>
+            <p class="tier__price"><span class="tier__amt"><span class="cur">$</span>45</span> <span class="tier__per">/ day</span></p>
+            <p class="tier__weekend"><span>Weekend pass</span> <strong>$72</strong></p>
+            <ul class="tier__perks">
+              <li><svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Reserved bench-level seat at Center Court</li>
+              <li><svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Fast-lane entry</li>
+              <li><svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg>$10 food truck credit</li>
+            </ul>
+            <div class="stepper" role="group" aria-label="Courtside quantity">
+              <span class="stepper__label">Tickets</span>
+              <button class="stepper__btn" type="button" data-step="-1" aria-label="Remove a Courtside ticket"><span aria-hidden="true">−</span></button>
+              <output class="stepper__val" data-qty>2</output>
+              <button class="stepper__btn" type="button" data-step="1" aria-label="Add a Courtside ticket"><span aria-hidden="true">+</span></button>
+            </div>
+          </article>
+
+          <article class="tier tier--vip" data-tier="vip" aria-labelledby="tier-vip" data-reveal>
+            <h3 class="tier__name" id="tier-vip">VIP Rooftop</h3>
+            <p class="tier__price"><span class="tier__amt"><span class="cur">$</span>95</span> <span class="tier__per">/ day</span></p>
+            <p class="tier__weekend"><span>Weekend pass</span> <strong>$152</strong></p>
+            <ul class="tier__perks">
+              <li><svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Shaded rooftop lounge with a stage view</li>
+              <li><svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Two drink tokens and private restrooms</li>
+              <li><svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Meet-the-players hour on Day 2</li>
+            </ul>
+            <div class="stepper" role="group" aria-label="VIP Rooftop quantity">
+              <span class="stepper__label">Tickets</span>
+              <button class="stepper__btn" type="button" data-step="-1" aria-label="Remove a VIP Rooftop ticket"><span aria-hidden="true">−</span></button>
+              <output class="stepper__val" data-qty>0</output>
+              <button class="stepper__btn" type="button" data-step="1" aria-label="Add a VIP Rooftop ticket"><span aria-hidden="true">+</span></button>
+            </div>
+          </article>
+        </div>
+
+        <aside class="summary on-light" id="summary" aria-labelledby="summary-title" data-summary>
+          <div class="summary__head">
+            <h3 id="summary-title">Your order</h3>
+            <p class="summary__pass" data-pass-label>Weekend pass · both days</p>
+          </div>
+          <ul class="summary__lines" data-order-lines></ul>
+          <p class="summary__empty" data-empty-order hidden>No tickets yet. Pick a tier to start your order.</p>
+          <div class="summary__anchor" data-anchor>
+            <p data-anchor-text></p>
+            <button class="linkbtn" type="button" data-upsell hidden>Switch to weekend pass</button>
+          </div>
+          <div class="summary__total" aria-live="polite" aria-atomic="true"><span>Total</span> <strong data-total>$144</strong></div>
+          <p class="summary__fine">Prices include taxes and fees. Kids under 10 get in free.</p>
+          <button class="btn btn--ink btn--block" type="button" data-checkout>Checkout</button>
+          <p class="summary__status" data-checkout-status role="status"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Lineup ===== -->
+  <section class="section" id="lineup" aria-labelledby="lineup-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="kicker">Lineup</p>
+        <h2 id="lineup-title">Between games, the show keeps going.</h2>
+        <p class="sec-lede">DJs on the roof, a brass band at sunset and a dunk contest that packed the bleachers last year.</p>
+      </div>
+      <div class="acts">
+        <article class="act" style="--a:#FFE14D;--b:#FF3B30" data-reveal>
+          <div class="act__art" aria-hidden="true"><span class="act__init">LL</span></div>
+          <div class="act__body"><p class="act__tag">DJ set</p><h3 class="act__name">Lena Lowfreq</h3><p class="act__slot">Day 1 · 20:00 · Rooftop Stage</p><p class="act__text">Bass-heavy house and old-school breaks until the harbor lights come on.</p></div>
+        </article>
+        <article class="act" style="--a:#2D9CDB;--b:#FFE14D" data-reveal>
+          <div class="act__art" aria-hidden="true"><span class="act__init">TC</span></div>
+          <div class="act__body"><p class="act__tag">Live band</p><h3 class="act__name">Tarmac Choir</h3><p class="act__slot">Day 2 · 15:30 · Rooftop Stage</p><p class="act__text">A twelve-piece brass and drum line that marches the crowd down to the final.</p></div>
+        </article>
+        <article class="act" style="--a:#FF3B30;--b:#2D9CDB" data-reveal>
+          <div class="act__art" aria-hidden="true"><span class="act__init">SW</span></div>
+          <div class="act__body"><p class="act__tag">DJ set</p><h3 class="act__name">DJ Saltwater</h3><p class="act__slot">Day 2 · 21:00 · Rooftop Stage</p><p class="act__text">The closing set. Funk edits, baile bass and one very long encore.</p></div>
+        </article>
+        <article class="act" style="--a:#FFE14D;--b:#2D9CDB" data-reveal>
+          <div class="act__art" aria-hidden="true"><span class="act__init">TA</span></div>
+          <div class="act__body"><p class="act__tag">Dunk contest</p><h3 class="act__name">Theo “Rimshot” Abara</h3><p class="act__slot">Day 2 · 16:30 · Court 3</p><p class="act__text">Defending dunk champ. Clears a parked cargo bike from a standing start.</p></div>
+        </article>
+        <article class="act" style="--a:#FF3B30;--b:#FFE14D" data-reveal>
+          <div class="act__art" aria-hidden="true"><span class="act__init">MS</span></div>
+          <div class="act__body"><p class="act__tag">Dunk contest</p><h3 class="act__name">Mika “Jetpack” Sol</h3><p class="act__slot">Day 2 · 16:30 · Court 3</p><p class="act__text">Five-eleven, a 44-inch vertical and zero fear of the rim.</p></div>
+        </article>
+        <article class="act" style="--a:#2D9CDB;--b:#FF3B30" data-reveal>
+          <div class="act__art" aria-hidden="true"><span class="act__init">LC</span></div>
+          <div class="act__body"><p class="act__tag">Halftime show</p><h3 class="act__name">The Lift Crew</h3><p class="act__slot">Both days · Center Court</p><p class="act__text">A trampoline dunk team that turns every timeout into a highlight reel.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Reviews ===== -->
+  <section class="section section--alt" id="reviews" aria-labelledby="reviews-title">
+    <div class="wrap reviews">
+      <div class="score" data-reveal>
+        <p class="kicker">Last summer</p>
+        <h2 id="reviews-title">Fans gave it a 4.8.</h2>
+        <div class="score__big"><span class="score__num">4.8</span><span class="score__of">out of 5</span></div>
+        <div class="stars" role="img" aria-label="4.8 out of 5 stars">
+          <svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg>
+        </div>
+        <p class="score__count">from 2,140 attendee reviews</p>
+        <div class="bars">
+          <div class="bar"><span class="bar__label">Atmosphere</span><span class="bar__track"><span class="bar__fill" style="--v:.98"></span></span><span class="bar__val">4.9</span></div>
+          <div class="bar"><span class="bar__label">Quality of play</span><span class="bar__track"><span class="bar__fill" style="--v:.96"></span></span><span class="bar__val">4.8</span></div>
+          <div class="bar"><span class="bar__label">Food and drinks</span><span class="bar__track"><span class="bar__fill" style="--v:.9"></span></span><span class="bar__val">4.5</span></div>
+          <div class="bar"><span class="bar__label">Getting there</span><span class="bar__track"><span class="bar__fill" style="--v:.86"></span></span><span class="bar__val">4.3</span></div>
+        </div>
+        <dl class="stats">
+          <div><dt>Fans over two days</dt><dd>11,600</dd></div>
+          <div><dt>Say they're coming back</dt><dd>94%</dd></div>
+        </dl>
+      </div>
+      <div class="quotes">
+        <figure class="quote" data-reveal>
+          <div class="stars stars--sm" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></div>
+          <blockquote><p>I came for one game and stayed until the final buzzer on Sunday. The rooftop at sunset is unreal.</p></blockquote>
+          <figcaption><span class="avatar" style="--a:#FFE14D" aria-hidden="true">PN</span><span><strong>Priya N.</strong><span>Courtside, both days</span></span></figcaption>
+        </figure>
+        <figure class="quote quote--offset" data-reveal>
+          <div class="stars stars--sm" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></div>
+          <blockquote><p>Twelve-second shot clock, no breaks, everybody hooping. Best basketball I have watched live in years.</p></blockquote>
+          <figcaption><span class="avatar" style="--a:#2D9CDB" aria-hidden="true">MD</span><span><strong>Marcus D.</strong><span>General, Day 2</span></span></figcaption>
+        </figure>
+        <figure class="quote" data-reveal>
+          <div class="stars stars--sm" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></div>
+          <blockquote><p>My daughter did the youth clinic and has not stopped practicing her footwork since.</p></blockquote>
+          <figcaption><span class="avatar" style="--a:#FF3B30" aria-hidden="true">AL</span><span><strong>Ana L.</strong><span>VIP Rooftop</span></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Rain or refund ===== -->
+  <section class="guarantee" id="rain" aria-labelledby="rain-title">
+    <div class="wrap guarantee__grid">
+      <div class="guarantee__copy" data-reveal>
+        <svg class="guarantee__icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M18 40h30a10 10 0 0 0 1.5-19.9A14 14 0 0 0 22.4 17 11.5 11.5 0 0 0 18 40z" fill="currentColor"/>
+          <path d="M22 46l-3 8M33 46l-3 8M44 46l-3 8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <p class="kicker kicker--ink">Rain or refund</p>
+        <h2 id="rain-title">If the sky calls the game, you get your money back.</h2>
+        <p class="guarantee__lede">Outdoor courts, honest weather policy. If rain stops play for more than two hours on your day, we refund that day automatically. No forms, no phone calls.</p>
+      </div>
+      <ol class="steps">
+        <li class="step" data-reveal><span class="step__n">01</span><h3>We watch the radar from 06:00</h3><p>Weather updates go out by text and on this page every hour.</p></li>
+        <li class="step" data-reveal><span class="step__n">02</span><h3>Play stops for two hours or more</h3><p>The delay is measured from the first whistle stop on Center Court.</p></li>
+        <li class="step" data-reveal><span class="step__n">03</span><h3>Refund lands in 5 business days</h3><p>Back to your original payment method, fees included.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq">
+      <div class="sec-head" data-reveal>
+        <p class="kicker">FAQ</p>
+        <h2 id="faq-title">Before you head down.</h2>
+        <p class="sec-lede">Still stuck? Find the crew in yellow at the Pier 9 gate.</p>
+      </div>
+      <div class="faq__list" data-reveal>
+        <details class="faq__item" open>
+          <summary><span>Can I leave and come back?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>Yes. Your wristband gives unlimited re-entry until gates close at 22:00 each day.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary><span>Do kids need a ticket?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>Kids under 10 get in free with a paying adult, one child per adult. Everyone 10 and older needs a ticket.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary><span>What is the difference between Courtside and VIP Rooftop?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>Courtside gets you a reserved seat right on Center Court. VIP Rooftop gets you the shaded lounge above it, with drinks, private restrooms, a screen showing every game and the Day 2 meet-the-players hour.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary><span>How do I get to Dockside Courts?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>Take the harbor ferry to Pier 9 or the Line 4 tram to Dockside. Bike parking is free and staffed. There is no car parking on site.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary><span>Can I transfer or resell my ticket?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>Transfers are free until 24 hours before gates open. Reselling above face value cancels the ticket.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary><span>Is the venue accessible?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>All four courts have step-free routes and accessible seating, and there is a quiet room behind Court 3. Companion tickets are free.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Final call ===== -->
+  <section class="cta" aria-labelledby="cta-title">
+    <svg class="cta__court" viewBox="0 0 600 560" aria-hidden="true" focusable="false"><use href="#i-court"/></svg>
+    <div class="wrap cta__inner" data-reveal>
+      <p class="kicker">Tip-off is coming</p>
+      <h2 class="cta__title" id="cta-title">The ball is in <span>your hands.</span></h2>
+      <p class="cta__lede">Courtside is 68% sold and the bracket is almost full. Twelve seconds. Take the shot.</p>
+      <div class="hero__ctas cta__btns">
+        <a class="btn btn--volt btn--lg" href="#tickets">Get tickets <span class="btn__sub">from $18</span></a>
+        <a class="btn btn--ghost btn--lg" href="#register">Register a team</a>
+      </div>
+      <p class="cta__meta">Gates open 10:00 · Pier 9, Dockside Courts</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <a class="brand" href="#top">
+        <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#i-crown"/></svg></span>
+        <span class="brand__name">Tarmora Crown <b>3x3</b></span>
+      </a>
+      <p>Two days of 3x3 streetball on the waterfront. Run by players, for players.</p>
+    </div>
+    <nav class="footer__col" aria-label="Event">
+      <h2 class="footer__h">Event</h2>
+      <ul>
+        <li><a href="#bracket">Bracket</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#lineup">Lineup</a></li>
+        <li><a href="#tickets">Tickets</a></li>
+      </ul>
+    </nav>
+    <nav class="footer__col" aria-label="Help">
+      <h2 class="footer__h">Help</h2>
+      <ul>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#rain">Rain or refund</a></li>
+        <li><a href="#register">Team registration</a></li>
+        <li><a href="#faq">Accessibility</a></li>
+      </ul>
+    </nav>
+    <form class="news" data-news novalidate aria-labelledby="news-title">
+      <h2 class="footer__h" id="news-title">Lineup drops first</h2>
+      <p>One email when new acts are announced. Nothing else.</p>
+      <div class="news__row">
+        <label class="vh" for="news-email">Email address</label>
+        <input id="news-email" type="email" required autocomplete="email" placeholder="you@example.com">
+        <button class="btn btn--volt btn--sm" type="submit">Join</button>
+      </div>
+      <p class="news__status" data-news-status role="status"></p>
+    </form>
+  </div>
+  <div class="wrap footer__base">
+    <p>© 2026 Tarmora Crown 3x3. A fictional event created for this demo.</p>
+    <p><a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<div class="buybar" data-buybar role="region" aria-label="Ticket summary" hidden>
+  <div class="buybar__info"><span class="buybar__count" data-bar-count></span><span class="buybar__total" data-bar-total></span></div>
+  <button class="btn btn--volt btn--sm" type="button" data-bar-go>Review order</button>
+</div>
+
+<script src="page-streetball-3x3-tournament.js"></script>
+</body>
+</html>

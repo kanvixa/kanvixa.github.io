@@ -1,0 +1,280 @@
+{
+  "slug": "glass-shapes-3d",
+  "title": "Floating Glass Shapes",
+  "kind": "3d",
+  "category": "3D Abstract",
+  "description": "Five glass shapes (a torus, a capsule, an icosahedron and two smaller twins) float in front of a giant headline and bend it in real time with three.js transmission, dispersion and clearcoat. The pointer tilts the glass, a click sends a shape spinning with a springy pop, and four light presets restage the scene with a diagonal wipe. Without WebGL2 a matching CSS glass composition stays in place as a static preview.",
+  "tags": [
+    "3d",
+    "three.js",
+    "webgl",
+    "glass",
+    "refraction",
+    "transmission",
+    "hero",
+    "interactive",
+    "presets"
+  ],
+  "tier": {
+    "value": "L",
+    "reason": "A three.js scene with five MeshPhysicalMaterial transmission shapes, a canvas-painted backdrop that copies the h1 layout word by word, a shader wipe between presets, raycast click and hover physics, an on-demand render loop and a CSS glass fallback aligned to the same positions."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/glass-shapes-3d/",
+    "files": [
+      "index.html",
+      "glass-shapes-3d.css",
+      "glass-shapes-3d.js"
+    ],
+    "note": "index.html holds the markup, the import map for three.js 0.185.0 from jsDelivr, the Bricolage Grotesque link from Google Fonts and the <noscript> rules. glass-shapes-3d.css holds the stage, panels, controls, presets and the CSS glass shown while loading and as the fallback. glass-shapes-3d.js is an ES module that wires the controls and builds the scene. pt.js (Portuguese dictionary) and ../i18n.js (shared storefront language loader) are demo-only and not needed in a port."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/glass-shapes-3d.tsx",
+      "from": "index.html",
+      "role": "the component markup (header with brand, readout, status chip and pause button; stage with the h1 and the CSS glass spans; foot with intro and controls) plus an effect that mounts the scene on the root and runs its cleanup on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/glass-shapes-3d-scene.ts",
+      "from": "glass-shapes-3d.js",
+      "role": "the control wiring and the three.js scene as an exported mount(root) function that returns a cleanup, with all option constants, SHAPES, BLOBS, the shaders and the backdrop painting (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/glass-shapes-3d.css",
+      "from": "glass-shapes-3d.css",
+      "role": "the @property registrations, .gs tokens, the four light presets, stage, panels, controls, CSS glass and reduced-motion rules, as global CSS (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "three",
+      "version": "0.185.0",
+      "license": "MIT",
+      "url": "https://www.npmjs.com/package/three/v/0.185.0"
+    },
+    {
+      "name": "Bricolage Grotesque (Google Fonts, opsz 12..96, wght 500..800)",
+      "version": "Google Fonts css2 API",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+    }
+  ],
+  "props": [
+    {
+      "name": "GLASS",
+      "where": "glass-shapes-3d.js",
+      "type": "object",
+      "default": "{ ior: 1.5, thickness: 1.4, dispersion: 0.4, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.08, attenuationDistance: 3, environmentIntensity: 0.9 }",
+      "note": "Shared by all five MeshPhysicalMaterial shapes. The IOR, Thickness and Dispersion readouts in the header are written from GLASS.ior, GLASS.thickness and GLASS.dispersion at start."
+    },
+    {
+      "name": "KEY_LIGHT",
+      "where": "glass-shapes-3d.js",
+      "type": "number",
+      "default": "1.6",
+      "note": "Intensity of the single white DirectionalLight at (3, 5, 6)."
+    },
+    {
+      "name": "CAMERA_FOV / CAMERA_Z",
+      "where": "glass-shapes-3d.js",
+      "type": "number (degrees) / number (world units)",
+      "default": "35 / 9"
+    },
+    {
+      "name": "MAX_DPR / MAX_TEXTURE_SIDE",
+      "where": "glass-shapes-3d.js",
+      "type": "number / number (device pixels)",
+      "default": "2 / 2560"
+    },
+    {
+      "name": "SHAPES",
+      "where": "glass-shapes-3d.js",
+      "type": "array of { id, kind, size, z, wide, tall, tint, tilt, phase }",
+      "default": "torus 0.19 #ddd6fe, capsule 0.18 #fde68a, icosahedron 0.13 #a7f3d0, torus-small 0.075 #fef3c7, icosahedron-small 0.06 #f5f3ff",
+      "note": "Coupled with the .gs__glass--<id> rules in the CSS: --x/--y = wide, --tx/--ty = tall, --tint = tint, and --w is twice size (the capsule uses --w .151 and --h .36 for its 0.42 radius and 1.16 body). The data-gs-spin values of the Spin buttons must match an id."
+    },
+    {
+      "name": "POINTER_LEAN / POINTER_SHIFT / POINTER_EASE",
+      "where": "glass-shapes-3d.js",
+      "type": "number",
+      "default": "0.42 / 0.2 / 5"
+    },
+    {
+      "name": "DRIFT_AMPLITUDE / DRIFT_SPEED / IDLE_SPIN",
+      "where": "glass-shapes-3d.js",
+      "type": "number",
+      "default": "0.12 / 0.6 / 0.16"
+    },
+    {
+      "name": "SPIN_IMPULSE / SPIN_MAX / SPIN_DAMPING / SPIN_REST",
+      "where": "glass-shapes-3d.js",
+      "type": "number",
+      "default": "14 / 30 / 1.4 / 0.02"
+    },
+    {
+      "name": "POP_KICK / POP_STIFFNESS / POP_DAMPING",
+      "where": "glass-shapes-3d.js",
+      "type": "number",
+      "default": "2.4 / 170 / 13",
+      "note": "Spring that scales a clicked shape."
+    },
+    {
+      "name": "HOVER_SCALE / HOVER_EASE",
+      "where": "glass-shapes-3d.js",
+      "type": "number",
+      "default": "1.06 / 12"
+    },
+    {
+      "name": "DRAG_TOLERANCE",
+      "where": "glass-shapes-3d.js",
+      "type": "number (px)",
+      "default": "6"
+    },
+    {
+      "name": "REDUCED_TURN / REDUCED_TURN_MS",
+      "where": "glass-shapes-3d.js",
+      "type": "number (radians) / number (ms)",
+      "default": "Math.PI / 2 / 450",
+      "note": "The quarter turn used instead of a free spin under reduced motion."
+    },
+    {
+      "name": "PRESET_FADE_MS / --gs-preset-fade",
+      "where": "glass-shapes-3d.js / glass-shapes-3d.css, .gs",
+      "type": "number (ms) / CSS time",
+      "default": "900 / 900ms",
+      "note": "Coupled: the WebGL wipe and the CSS color cross-fade should last the same."
+    },
+    {
+      "name": "WIPE_SOFTNESS",
+      "where": "glass-shapes-3d.js",
+      "type": "number",
+      "default": "0.35"
+    },
+    {
+      "name": "TALL_STAGE / @container (max-aspect-ratio: 5/4)",
+      "where": "glass-shapes-3d.js / glass-shapes-3d.css",
+      "type": "number / container query",
+      "default": "1.25 / 5/4",
+      "note": "Coupled: below this stage aspect both versions switch to the tall anchors."
+    },
+    {
+      "name": "UNIT_HEIGHT_RATIO / --gs-unit",
+      "where": "glass-shapes-3d.js / glass-shapes-3d.css, .gs__fallback",
+      "type": "number / CSS length",
+      "default": "1.45 / min(100cqw,145cqh)",
+      "note": "Coupled: the stage unit is min(stage width, stage height × 1.45) in both."
+    },
+    {
+      "name": "GRID_STEP / --gs-grid-step",
+      "where": "glass-shapes-3d.js / glass-shapes-3d.css, .gs",
+      "type": "number (px) / CSS length",
+      "default": "56 / 56px",
+      "note": "Coupled."
+    },
+    {
+      "name": "GRID_ALPHA / --gs-grid-alpha",
+      "where": "glass-shapes-3d.js / glass-shapes-3d.css, .gs",
+      "type": "number / percentage",
+      "default": "0.08 / 8%",
+      "note": "Coupled."
+    },
+    {
+      "name": "GRAIN_SIZE / GRAIN_ALPHA",
+      "where": "glass-shapes-3d.js",
+      "type": "number (px) / number",
+      "default": "128 / 0.06"
+    },
+    {
+      "name": "BLOBS",
+      "where": "glass-shapes-3d.js",
+      "type": "array of { color, x, y, r }",
+      "default": "c1 at (0.16, 0.2) r 0.62; c2 at (0.9, 0.12) r 0.46; c3 at (0.78, 1.02) r 0.55",
+      "note": "Coupled with the three radial-gradient layers of .gs__backdrop (62vmax at 16% 20%, 46vmax at 90% 12%, 55vmax at 78% 102%)."
+    },
+    {
+      "name": "data-preset / --gs-base, --gs-c1, --gs-c2, --gs-c3, --gs-headline",
+      "where": "index.html, main.gs / glass-shapes-3d.css",
+      "type": "'violet' | 'amber' | 'mint' | 'midnight' / CSS colors",
+      "default": "'violet' (#2e1065, #7c3aed, #f59e0b, #c4b5fd, #f5f3ff)",
+      "note": "Each preset needs a .gs[data-preset] rule, a matching [data-swatch] rule and swatch span, and a radio with the same value; the script reads the WebGL palette from the swatch. Amber noon also switches --gs-ink to #111827 and the panels to light glass."
+    },
+    {
+      "name": "--gs-display",
+      "where": "glass-shapes-3d.css, .gs",
+      "type": "CSS font-family",
+      "default": "\"Bricolage Grotesque\",ui-sans-serif,system-ui,sans-serif",
+      "note": "The script reads the headline font from the h1's computed style."
+    },
+    {
+      "name": "--gs-accent / --gs-accent-ink",
+      "where": "glass-shapes-3d.css, .gs",
+      "type": "CSS color",
+      "default": "#6d28d9 / #f5f3ff"
+    },
+    {
+      "name": "--gs-radius / --gs-control / --gs-pad",
+      "where": "glass-shapes-3d.css, .gs",
+      "type": "CSS length",
+      "default": "20px / 40px (44px with pointer: coarse) / clamp(16px,3vw,32px)"
+    },
+    {
+      "name": "--gs-reveal",
+      "where": "glass-shapes-3d.css, .gs",
+      "type": "CSS time",
+      "default": "700ms",
+      "note": "Fade-in of the canvas over the CSS version."
+    },
+    {
+      "name": "CHIP_TEXT",
+      "where": "glass-shapes-3d.js",
+      "type": "object",
+      "default": "{ loading: 'Warming up…', webgl: 'Live WebGL', fallback: 'Static preview' }"
+    },
+    {
+      "name": "FALLBACK_PARAM",
+      "where": "glass-shapes-3d.js",
+      "type": "string",
+      "default": "'fallback'",
+      "note": "Any ?fallback query parameter forces the static CSS version."
+    },
+    {
+      "name": "FONT_TIMEOUT_MS",
+      "where": "glass-shapes-3d.js",
+      "type": "number (ms)",
+      "default": "1500",
+      "note": "Longest wait for the display face before the first paint; the texture repaints when document.fonts.ready resolves."
+    },
+    {
+      "name": "Headline",
+      "where": "index.html, h1[data-gs-title]",
+      "type": "text",
+      "default": "'Bend the light.'"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the scene starts with motion paused: no drift, no idle rotation and no pointer lean (the shapes ease back to a neutral tilt), and the render loop stops once everything is still. Clicking a shape or a Spin button turns it a quarter turn in 450 ms with an ease-out instead of a free spin with a pop. Changing the light preset repaints the WebGL backdrop at once instead of the 900 ms diagonal wipe, and the CSS removes the color cross-fade, the canvas reveal fade, the loading-dot pulse and the pressed scale on controls. Mouse hover still eases a shape up to 1.06. The Play motion button lets the visitor opt back into drift and idle rotation; if reduced motion is switched on while the page is open, motion is paused.",
+    "other": [
+      "The headline is a real h1 that stays in the accessibility tree; the canvas painted over it has role=\"img\" and an aria-label, and is aria-hidden unless the live scene is running.",
+      "A status chip with role=\"status\" reports the mode: Warming up…, Live WebGL or Static preview.",
+      "Light presets are native radio buttons in a fieldset with a legend; the Spin buttons sit in a role=\"group\" labelled by its heading; the pause button keeps its text for assistive technology when it is visually hidden below 560 px.",
+      "Controls that need the scene are inert while it loads and removed in the static fallback.",
+      ":focus-visible shows a 2px outline in the ink color with a 3px offset; for the radios the outline is drawn on the visible option pill.",
+      "Controls are 40 px tall, 44 px under pointer: coarse.",
+      "Without JavaScript a <noscript> rule hides the live-only controls and shows the static description next to the CSS glass composition.",
+      "The render loop pauses when the tab is hidden or the scene is off screen; a lost WebGL context switches to the static fallback."
+    ],
+    "gaps": [
+      "Clicking shapes and the pointer lean are pointer-only; the Spin buttons give keyboard access to the three large shapes, but the two small shapes have no button.",
+      "Text on the translucent panels sits over a blurred, colorful backdrop; its contrast was not measured for every preset.",
+      "Browsers without backdrop-filter show the panels and the CSS glass without blur.",
+      "Browsers without @property switch preset colors in the CSS version without a cross-fade.",
+      "Only WebGL2 is accepted; WebGL1-only devices get the static fallback.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Vitrayl"
+  ]
+}

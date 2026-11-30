@@ -4,7 +4,19 @@
   "kind": "system-screen",
   "category": "System screens / onboarding and help",
   "description": "A product tour that dims the screen, cuts a spotlight around each target marked with data-tour, and places a balloon with an arrow, a step counter and Next, Back and Skip controls. A searchable Help panel lists every step and starts the tour from any of them, and the tour starts by itself when the demo loads.",
-  "tags": ["tour", "onboarding", "spotlight", "coach-marks", "tooltip", "help-panel", "walkthrough", "keyboard", "vanilla-js", "no-build", "no-dependencies"],
+  "tags": [
+    "tour",
+    "onboarding",
+    "spotlight",
+    "coach-marks",
+    "tooltip",
+    "help-panel",
+    "walkthrough",
+    "keyboard",
+    "vanilla-js",
+    "no-build",
+    "no-dependencies"
+  ],
   "tier": {
     "value": "L",
     "reason": "A reusable kit: target discovery, spotlight and balloon positioning, scrolling to targets, keyboard and focus handling, a help index, and an example screen to run it on."
@@ -12,26 +24,97 @@
   "free": false,
   "source": {
     "folder": "demos/guided-tour-kit/",
-    "files": ["index.html", "guided-tour-kit.css", "guided-tour-kit.js"],
+    "files": [
+      "index.html",
+      "guided-tour-kit.css",
+      "guided-tour-kit.js"
+    ],
     "note": "Self-contained: no images, no network requests. The example screen (SCREEN, renderProjects and the .gt-app markup) only exists to give the tour something to point at."
   },
   "files": [
-    { "path": "src/{{brand}}/guided-tour-kit/guided-tour-kit.js", "from": "guided-tour-kit.js", "role": "TOUR configuration, reveal, place, startTour, endTour, keyboard handling, help panel logic (leave out SCREEN and the example-screen rendering)" },
-    { "path": "src/{{brand}}/guided-tour-kit/guided-tour-kit.css", "from": "guided-tour-kit.css", "role": "variables, tour layer (spotlight, balloon, arrow), help panel, buttons (leave out the example-screen rules)" },
-    { "path": "src/{{brand}}/guided-tour-kit/TourLayer.<ext>", "from": "index.html", "role": "markup of #layer (spotlight and balloon) and the #live region; extension follows the detected stack" },
-    { "path": "src/{{brand}}/guided-tour-kit/HelpPanel.<ext>", "from": "index.html", "role": "markup of #help: search field, list of steps, empty message" }
+    {
+      "path": "src/{{brand}}/guided-tour-kit/guided-tour-kit.js",
+      "from": "guided-tour-kit.js",
+      "role": "TOUR configuration, reveal, place, startTour, endTour, keyboard handling, help panel logic (leave out SCREEN and the example-screen rendering)"
+    },
+    {
+      "path": "src/{{brand}}/guided-tour-kit/guided-tour-kit.css",
+      "from": "guided-tour-kit.css",
+      "role": "variables, tour layer (spotlight, balloon, arrow), help panel, buttons (leave out the example-screen rules)"
+    },
+    {
+      "path": "src/{{brand}}/guided-tour-kit/TourLayer.<ext>",
+      "from": "index.html",
+      "role": "markup of #layer (spotlight and balloon) and the #live region; extension follows the detected stack"
+    },
+    {
+      "path": "src/{{brand}}/guided-tour-kit/HelpPanel.<ext>",
+      "from": "index.html",
+      "role": "markup of #help: search field, list of steps, empty message"
+    }
   ],
   "dependencies": [],
   "props": [
-    { "name": "TOUR.steps", "where": "guided-tour-kit.js", "type": "{ target, title, body }[]", "default": "5 steps: metrics, search, filter, activity, help", "note": "target must equal the value of a data-tour attribute in the page. Steps whose target is missing or not displayed are skipped when the tour starts, and the counter adapts." },
-    { "name": "data-tour", "where": "index.html, any element", "type": "HTML attribute", "default": "set on 5 elements of the example screen", "note": "This is the only thing the host screen needs." },
-    { "name": "TOUR.autoStart", "where": "guided-tour-kit.js", "type": "boolean", "default": "true", "note": "The automatic start does not move focus. There is no 'already seen' memory in the source." },
-    { "name": "TOUR.spotlightPadding / TOUR.gap / TOUR.margin", "where": "guided-tour-kit.js", "type": "number (px)", "default": "8 / 14 / 8", "note": "Air around the target, distance from spotlight to balloon, distance kept from the viewport edge." },
-    { "name": "Tour look", "where": "guided-tour-kit.css, :root", "type": "CSS", "default": "--tour-dim rgba(0,0,0,.74), --tour-radius 12px, --tour-pop-w 340px, --tour-speed .28s, --help-w 360px" },
-    { "name": "Colors", "where": "guided-tour-kit.css, :root", "type": "CSS color", "default": "--bg #0b0c0a, --card #151713, --line #262a22, --text #f1f3ec, --muted #9aa191, --accent #c8f060, --on-accent #0b0c0a, --warn #f0b860" },
-    { "name": "Button and counter texts", "where": "index.html and guided-tour-kit.js, go()", "type": "string", "default": "'Skip tour', 'Back', 'Next', 'Finish', counter '2 of 5'", "note": "'Next', 'Finish', the counter and the live-region sentence are written in go(); the others are in the markup." },
-    { "name": "Help panel texts", "where": "index.html, #help", "type": "HTML", "default": "title 'Help', lead sentence, search placeholder, empty message" },
-    { "name": "SCREEN", "where": "guided-tour-kit.js", "type": "object", "default": "brand 'Harborline', 4 metrics, 8 projects, 7 activity entries", "note": "Example screen only. Discard it when installing the kit on a real screen." }
+    {
+      "name": "TOUR.steps",
+      "where": "guided-tour-kit.js",
+      "type": "{ target, title, body }[]",
+      "default": "5 steps: metrics, search, filter, activity, help",
+      "note": "target must equal the value of a data-tour attribute in the page. Steps whose target is missing or not displayed are skipped when the tour starts, and the counter adapts."
+    },
+    {
+      "name": "data-tour",
+      "where": "index.html, any element",
+      "type": "HTML attribute",
+      "default": "set on 5 elements of the example screen",
+      "note": "This is the only thing the host screen needs."
+    },
+    {
+      "name": "TOUR.autoStart",
+      "where": "guided-tour-kit.js",
+      "type": "boolean",
+      "default": "true",
+      "note": "The automatic start does not move focus. There is no 'already seen' memory in the source."
+    },
+    {
+      "name": "TOUR.spotlightPadding / TOUR.gap / TOUR.margin",
+      "where": "guided-tour-kit.js",
+      "type": "number (px)",
+      "default": "8 / 14 / 8",
+      "note": "Air around the target, distance from spotlight to balloon, distance kept from the viewport edge."
+    },
+    {
+      "name": "Tour look",
+      "where": "guided-tour-kit.css, :root",
+      "type": "CSS",
+      "default": "--tour-dim rgba(0,0,0,.74), --tour-radius 12px, --tour-pop-w 340px, --tour-speed .28s, --help-w 360px"
+    },
+    {
+      "name": "Colors",
+      "where": "guided-tour-kit.css, :root",
+      "type": "CSS color",
+      "default": "--bg #0b0c0a, --card #151713, --line #262a22, --text #f1f3ec, --muted #9aa191, --accent #c8f060, --on-accent #0b0c0a, --warn #f0b860"
+    },
+    {
+      "name": "Button and counter texts",
+      "where": "index.html and guided-tour-kit.js, go()",
+      "type": "string",
+      "default": "'Skip tour', 'Back', 'Next', 'Finish', counter '2 of 5'",
+      "note": "'Next', 'Finish', the counter and the live-region sentence are written in go(); the others are in the markup."
+    },
+    {
+      "name": "Help panel texts",
+      "where": "index.html, #help",
+      "type": "HTML",
+      "default": "title 'Help', lead sentence, search placeholder, empty message"
+    },
+    {
+      "name": "SCREEN",
+      "where": "guided-tour-kit.js",
+      "type": "object",
+      "default": "brand 'Harborline', 4 metrics, 8 projects, 7 activity entries",
+      "note": "Example screen only. Discard it when installing the kit on a real screen."
+    }
   ],
   "a11y": {
     "reducedMotion": "With prefers-reduced-motion: reduce every transition and animation is disabled and targets are scrolled into place instantly instead of smoothly.",
@@ -53,5 +136,7 @@
       "Completion is not remembered; with autoStart the tour opens on every load.",
       "The author syntax-checked the script but did not run the demo in a browser; behavior described here is read from the code."
     ]
-  }
+  },
+  "fictionalContent": false,
+  "inventedNames": []
 }

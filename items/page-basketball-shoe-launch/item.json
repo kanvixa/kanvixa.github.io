@@ -1,0 +1,224 @@
+{
+  "slug": "page-basketball-shoe-launch",
+  "title": "Basketball Shoe Launch Page",
+  "kind": "page",
+  "category": "Sales Page",
+  "description": "A dark, high-energy launch page for a fictional high-top basketball shoe. Every shoe is drawn in inline SVG and recolors across the page when a colorway is picked; the hero shoe flips to its outsole with a counting traction score. The page also has lab tabs that become a swipe carousel on phones, an indoor/outdoor tread-wear diagram, rating bars by position, a live bundle calculator with a simulated pre-order, an FAQ and a sticky pre-order bar on phones.",
+  "tags": [
+    "landing-page",
+    "product-launch",
+    "basketball",
+    "sneaker",
+    "pre-order",
+    "colorway-switcher",
+    "svg-illustration",
+    "tabs",
+    "bundle-calculator",
+    "dark"
+  ],
+  "tier": {
+    "value": "XL",
+    "reason": "Full landing page with ten sections, footer and sticky bar. One SVG shoe is cloned into seven slots and recolored through CSS tokens. It also has a 3D flip with count-up, ARIA tabs synced to a scroll-snap carousel, a bundle calculator with validation and a simulated request, scroll reveals and loops that pause off screen."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/page-basketball-shoe-launch/",
+    "files": [
+      "index.html",
+      "page-basketball-shoe-launch.css",
+      "page-basketball-shoe-launch.js",
+      "pt.js"
+    ],
+    "note": "index.html also loads the shared ../i18n.js (outside the item folder) for the Portuguese version. The only external request is the Anton font from fonts.googleapis.com. Most selectors in the stylesheet are bare class names (.btn, .nav, .tab, .panel, .item, .wrap...), not scoped under .lv, and the stylesheet also styles *, html and body."
+  },
+  "files": [
+    {
+      "path": "pages/{{brand}}/page-basketball-shoe-launch.tsx",
+      "from": "index.html",
+      "role": "the page markup: nav, ten sections, footer and sticky bar, with the colorway held as state on the .lv root (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/lv-shoe.tsx",
+      "from": "index.html",
+      "role": "the shared SVG defs (gradients, patterns, filters) rendered once, and the side-view shoe group rendered as a component in the hero and in every [data-shoe-slot] location instead of being cloned"
+    },
+    {
+      "path": "pages/{{brand}}/page-basketball-shoe-launch.behavior.ts",
+      "from": "page-basketball-shoe-launch.js",
+      "role": "the option constants and COLORWAYS data, plus nav, flip, tabs/carousel, durability, bundle, newsletter, sticky bar, reveal and loop-pausing logic as setup functions that return a cleanup"
+    },
+    {
+      "path": "pages/{{brand}}/page-basketball-shoe-launch.css",
+      "from": "page-basketball-shoe-launch.css",
+      "role": "tokens, colorway token blocks, section styles, keyframes and the reduced-motion block, with bare class selectors scoped to the page root"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Anton (Google Fonts)",
+      "version": "not pinned: Google Fonts css2 API, family=Anton, weight 400, display=swap",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Anton"
+    }
+  ],
+  "props": [
+    {
+      "name": "ROOT_SELECTOR",
+      "where": "page-basketball-shoe-launch.js",
+      "type": "string",
+      "default": "'.lv'",
+      "note": "The script exits when no root is found. Every query is scoped to it, except the tab panels (document.getElementById) and the document/window listeners."
+    },
+    {
+      "name": "TRACTION_SCORE",
+      "where": "page-basketball-shoe-launch.js",
+      "type": "number",
+      "default": "96",
+      "note": "Target of the count-up on the flipped outsole. Coupled with the hard-coded '96/100' hero stat in index.html."
+    },
+    {
+      "name": "COUNT_DURATION",
+      "where": "page-basketball-shoe-launch.js",
+      "type": "number (ms)",
+      "default": "1100",
+      "note": "Ease-out cubic count-up from 0."
+    },
+    {
+      "name": "MOBILE_QUERY",
+      "where": "page-basketball-shoe-launch.js",
+      "type": "media query string",
+      "default": "'(max-width: 760px)'",
+      "note": "Coupled with the @media (max-width:760px) block in the CSS that turns the lab view into a scroll-snap carousel and shows the sticky bar."
+    },
+    {
+      "name": "PRICES",
+      "where": "page-basketball-shoe-launch.js",
+      "type": "object",
+      "default": "{ shoe: 160, socks: 24, bag: 68 }",
+      "note": "Keys socks and bag match the add-on checkbox values. The prices are also written by hand in index.html ($160 in hero, colorway meta, bundle item and sticky bar; $24; $68) and must be changed together."
+    },
+    {
+      "name": "BUNDLE_SAVING",
+      "where": "page-basketball-shoe-launch.js",
+      "type": "number",
+      "default": "20",
+      "note": "Applied only when every add-on is checked. Coupled with the 'save $20' copy in the bundle header."
+    },
+    {
+      "name": "RESERVE_DELAY",
+      "where": "page-basketball-shoe-launch.js",
+      "type": "number (ms)",
+      "default": "1400",
+      "note": "Length of the simulated reservation request (setTimeout) before the success status and a random LFT-1-XXXXXX code appear."
+    },
+    {
+      "name": "SCROLLED_AT",
+      "where": "page-basketball-shoe-launch.js",
+      "type": "number (px)",
+      "default": "8",
+      "note": "Scroll offset after which the nav gets .is-scrolled (blurred backdrop)."
+    },
+    {
+      "name": "REVEAL_THRESHOLD / REVEAL_MARGIN",
+      "where": "page-basketball-shoe-launch.js",
+      "type": "number / rootMargin string",
+      "default": "0 / '0px 0px 10% 0px'"
+    },
+    {
+      "name": "COLORWAYS",
+      "where": "page-basketball-shoe-launch.js",
+      "type": "object keyed by colorway",
+      "default": "home: Home Court, LFT-1-001; volt: Ion Night, LFT-1-002; uv: Ultraviolet, LFT-1-003; chalk: Chalk, LFT-1-004 (each with a desc sentence)",
+      "note": "Keys must match the radio values in index.html and the .lv[data-colorway=\"...\"] token blocks in the CSS. The initial name, SKU and description of 'home' are also written in the markup."
+    },
+    {
+      "name": "data-colorway",
+      "where": "index.html, .lv root",
+      "type": "'home' | 'volt' | 'uv' | 'chalk'",
+      "default": "home",
+      "note": "Drives every --lv-* token. The CSS also has .lv[data-colorway=\"home\"] overrides for .tr-teeth and .tread__key--worn."
+    },
+    {
+      "name": "--lv-upper, --lv-panel, --lv-strap, --lv-collar, --lv-mark, --lv-lace, --lv-eyelet, --lv-stitch, --lv-mid, --lv-window, --lv-out, --lv-out-line, --lv-glow, --lv-stage, --lv-stage-type",
+      "where": "page-basketball-shoe-launch.css, .lv and .lv[data-colorway] blocks",
+      "type": "CSS colors",
+      "default": "Home Court: #FF5B14, #111014, #F3F0EA, #111014, #F3F0EA, #F3F0EA, #111014, rgba(255,255,255,.55), #F3F0EA, #22D3A6, #1d1b22, #4a4552, rgba(255,91,20,.5), #1b1a20, rgba(255,91,20,.34)",
+      "note": "One full set per colorway. The swatch chips in index.html use their own inline --a/--b colors."
+    },
+    {
+      "name": "--flame / --violet / --mint / --volt / --ink / --paper",
+      "where": "page-basketball-shoe-launch.css, .lv",
+      "type": "CSS colors",
+      "default": "#FF5B14 / #6C5CE7 / #22D3A6 / #D4FF3A / #111014 / #F3F0EA",
+      "note": "--flame is the dominant accent. --flame-text #b33906 is its readable variant on light sections. Several shadows hard-code rgba(255,91,20,…)."
+    },
+    {
+      "name": "--f-display",
+      "where": "page-basketball-shoe-launch.css, .lv",
+      "type": "font stack",
+      "default": "\"Anton\",\"Impact\",\"Arial Narrow Bold\",sans-serif"
+    },
+    {
+      "name": "--max / --pad / --nav-h / --sec-y / --sticky-top",
+      "where": "page-basketball-shoe-launch.css, .lv",
+      "type": "CSS lengths",
+      "default": "1240px / clamp(16px,4vw,40px) / 72px / clamp(72px,10vw,144px) / 104px",
+      "note": "html scroll-padding-top is a separate 88px and .summary uses top:96px; adjust them with --nav-h."
+    },
+    {
+      "name": "--flip-dur / --reveal-dur / --stagger",
+      "where": "page-basketball-shoe-launch.css, .lv",
+      "type": "CSS time",
+      "default": ".9s / .7s / 90ms",
+      "note": "Reveal delay is var(--d) × --stagger; --d is set inline per block (0 to 3)."
+    },
+    {
+      "name": "--tread-depth / --wear",
+      "where": "page-basketball-shoe-launch.css, .lv and .dura",
+      "type": "SVG length / number 0 to 1",
+      "default": "30px / .14 indoor, .59 outdoor",
+      "note": "--wear is the worn share of a 2.1 mm tooth. It is coupled with the '0.3 mm worn' and '1.2 mm worn' labels and the 86% / 41% facts in index.html."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce, every CSS animation inside .lv is removed: the hero float, badge ping, ticker, zone pulse and pin ring, guarantee stamp spin and button spinner. html smooth scrolling is turned off. The hero flip becomes a 0.2s opacity crossfade between the shoe and the outsole instead of a 3D rotation, and the traction score shows 96 at once with no count-up. Lab slides crossfade without scaling. Meter fills, rating bars, the tread-wear line and the jersey-number stroke jump to their final state. Hover lifts on the flip, swatches, bundle items and rating cards are removed, and the sticky bar appears without sliding. If the setting is on when the page loads, scroll reveals are skipped and every block is visible from the start. Tab-driven carousel scrolling on phones uses an instant jump.",
+    "other": [
+      "Skip link to #main, a sticky header with a labelled primary nav, main, a labelled footer nav and a labelled aside for the quick pre-order bar.",
+      "The mobile menu button toggles aria-expanded, switches its label between 'Open menu' and 'Close menu', and Escape closes the menu and returns focus to the button.",
+      "The hero shoe is a native button with aria-pressed. When flipped, a polite live region announces 'Outsole view. Traction score 96 out of 100.'",
+      "Performance zones use role=tablist, tab and tabpanel with roving tabindex. Arrow Left/Right wrap, and Home and End jump to the ends.",
+      "Colorways and court surface are native radio groups in fieldsets. The colorway description is a polite live region.",
+      "The size select is required on submit: it gets aria-invalid, a linked error message in a live region, and focus. The reservation result is shown in a role=status element.",
+      "The newsletter email has a visually hidden label, aria-invalid on bad input and a live message.",
+      "All decorative SVG, the giant LFT-1 type, the sticker and the ticker are aria-hidden. The colorway stage shoe and the tread diagram are role=img with labels.",
+      "Every interactive element shows a 3px :focus-visible outline: mint on dark sections, violet on light sections.",
+      "Infinite loops pause while their element is off screen (IntersectionObserver on [data-loop]) and while the tab is hidden."
+    ],
+    "gaps": [
+      "Outside reduced motion, the ticker, badge ping, hero float and stamp spin loop while visible, with no pause control.",
+      "The lab-view carousel is aria-hidden. On phones its content is reachable only through the tabs, which repeat the same zones.",
+      "The selected state of the court-surface segment and the swatch outline rely on CSS :has(); browsers without it show no highlight on the segment label.",
+      "Without JavaScript the shoe slots stay empty, the tabs, colorway and surface controls do nothing, and the sticky bar never appears. Only the first tab panel and the FAQ work.",
+      "The open mobile menu does not trap focus and does not close on an outside click.",
+      "Pre-order and newsletter submissions are simulated in the browser; nothing is sent.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Loftline",
+    "Loftline Athletic",
+    "Loftline Lab",
+    "LFT-1",
+    "LFT-1 Outdoor",
+    "Home Court",
+    "Ion Night",
+    "Ultraviolet",
+    "Chalk",
+    "GRP-7",
+    "Grip Crew Socks",
+    "Court Kit Bag",
+    "Teo Marchetti-Kane",
+    "Vessmoor Tides"
+  ]
+}

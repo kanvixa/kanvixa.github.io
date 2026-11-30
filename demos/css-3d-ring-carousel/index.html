@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Ring Carousel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
+<link rel="stylesheet" href="css-3d-ring-carousel.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+
+<main class="stage" data-ring-carousel>
+  <header class="top">
+    <div class="intro">
+      <h1>3D ring carousel</h1>
+      <p>Drag, swipe sideways, use the arrow keys or click any card to turn the ring. The front card steps forward and its reflection glides across the floor.</p>
+    </div>
+    <div class="presets" role="group" aria-label="Ring layout">
+      <button type="button" class="preset" data-preset="gallery" aria-pressed="true">
+        <span class="preset__name">Gallery</span>
+        <span class="preset__meta">8 cards</span>
+      </button>
+      <button type="button" class="preset" data-preset="panorama" aria-pressed="false">
+        <span class="preset__name">Panorama</span>
+        <span class="preset__meta">12 cards</span>
+      </button>
+      <button type="button" class="preset" data-preset="spotlight" aria-pressed="false">
+        <span class="preset__name">Spotlight</span>
+        <span class="preset__meta">5 cards</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="viewport" aria-label="Curated mixes" data-ring-viewport>
+    <div class="rig" data-ring-rig>
+      <div class="rig__spot" aria-hidden="true"></div>
+      <div class="ring" data-ring>
+        <div class="ring__floor" aria-hidden="true"></div>
+        <ul class="ring__list" id="ring-list" data-ring-list></ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="controls">
+    <p class="hint">
+      <span>Drag</span>
+      <span class="hint__tap">Tap a card</span>
+      <span class="hint__wheel"><kbd>Shift</kbd> + wheel</span>
+      <span class="hint__keys"><kbd>←</kbd><kbd>→</kbd> Keys</span>
+    </p>
+
+    <div class="bar">
+      <button type="button" class="nav" data-ring-prev aria-label="Previous mix" aria-controls="ring-list">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+      </button>
+      <div class="caption">
+        <p class="caption__index" aria-hidden="true"><b data-caption-index></b><span data-caption-total></span></p>
+        <div class="caption__body">
+          <p class="caption__title" data-caption-title></p>
+          <p class="caption__meta" data-caption-meta></p>
+          <span class="ticks" aria-hidden="true" data-ring-ticks></span>
+        </div>
+      </div>
+      <button type="button" class="nav" data-ring-next aria-label="Next mix" aria-controls="ring-list">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+      </button>
+    </div>
+
+    <div class="auto">
+      <button type="button" class="switch" role="switch" aria-checked="false" data-ring-autoplay>
+        <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+        <span class="switch__label">Auto-rotate</span>
+      </button>
+      <span class="auto__note" data-ring-rm-note hidden>Off with reduced motion</span>
+    </div>
+
+    <p class="sr-only" aria-live="polite" data-ring-live></p>
+  </div>
+</main>
+
+<script src="css-3d-ring-carousel.js"></script>
+</body>
+</html>

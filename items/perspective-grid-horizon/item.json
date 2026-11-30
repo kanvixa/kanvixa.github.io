@@ -1,0 +1,228 @@
+{
+  "slug": "perspective-grid-horizon",
+  "title": "Perspective Grid Horizon",
+  "kind": "background",
+  "category": "Backgrounds",
+  "description": "A canvas 2D grid floor that rolls toward the viewer under a glowing sun and horizon, while a soft fog band swallows the far lines. Moving the pointer tilts the vanishing point, the horizon places itself below the content blocks you mark, and the shared fog slider and pause button drive three palettes: neon, monochrome and daylight.",
+  "tags": [
+    "background",
+    "canvas-2d",
+    "perspective-grid",
+    "synthwave",
+    "horizon",
+    "fog",
+    "pointer-tilt",
+    "hero-background",
+    "vivid"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "One canvas 2D renderer with real logic: perspective-correct grid rows and columns, a fog band, layout that measures the content to place the horizon and size the sun, one shared animation loop with visibility, resize and devicePixelRatio handling, and three palettes."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/perspective-grid-horizon/",
+    "files": [
+      "index.html",
+      "perspective-grid-horizon.css",
+      "perspective-grid-horizon.js",
+      "pt.js"
+    ],
+    "note": "index.html holds the three demo panels (neon, mono, daylight) and the page-wide controls. Styles live in perspective-grid-horizon.css. The renderer, the controls and the demo-content interactions live in perspective-grid-horizon.js. pt.js holds the Portuguese strings for the storefront and is not needed in a port. The only external request is the Unbounded font from Google Fonts."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/perspective-grid-horizon.tsx",
+      "from": "perspective-grid-horizon.js",
+      "role": "a panel component that renders the canvas behind its children, creates the GridHorizon renderer in an effect and destroys it on unmount; the palette, speed, horizon, sun position, fog and paused values become props (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/perspective-grid-horizon.css",
+      "from": "perspective-grid-horizon.css",
+      "role": "the .pgh panel, .pgh__canvas and .pgh__content rules, the three palette modifiers with their --pgh-fallback gradients, and the tokens the panel reads, scoped to the panel instead of :root (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Unbounded (Google Fonts)",
+      "version": "Google Fonts css2, weights 500 and 700, display=swap",
+      "license": "SIL Open Font License 1.1",
+      "url": "https://fonts.google.com/specimen/Unbounded"
+    }
+  ],
+  "props": [
+    {
+      "name": "data-palette",
+      "where": "index.html, [data-pgh] panel; read in perspective-grid-horizon.js as PALETTES[d.palette]",
+      "type": "'neon' | 'mono' | 'daylight'",
+      "default": "DEFAULT_PALETTE 'neon' (demo panels: neon, mono, daylight)",
+      "note": "An unknown name falls back to neon. Must match the .pgh--neon, .pgh--mono or .pgh--day modifier on the same panel."
+    },
+    {
+      "name": "data-speed",
+      "where": "index.html, [data-pgh] panel",
+      "type": "number, grid rows per second",
+      "default": "DEFAULT_SPEED 0.9 (demo panels: 1.1, 0.6, 0.8)"
+    },
+    {
+      "name": "data-horizon",
+      "where": "index.html, [data-pgh] panel",
+      "type": "number, fraction of panel height, clamped 0.2 to 0.9",
+      "default": "DEFAULT_HORIZON 0.6 (demo panels: 0.62, 0.58, 0.58)",
+      "note": "This is the highest the horizon may sit; it is pushed lower to stay HORIZON_GAP below the content and capped so MIN_FLOOR stays visible."
+    },
+    {
+      "name": "data-sun-x",
+      "where": "index.html, [data-pgh] panel; read as dataset.sunX",
+      "type": "number, fraction of panel width, clamped 0 to 1",
+      "default": "DEFAULT_SUN_X 0.5 (demo panels: 0.76, 0.84, 0.84)",
+      "note": "Panels narrower than NARROW_WIDTH (520 px) always center the sun."
+    },
+    {
+      "name": "data-pgh-anchor",
+      "where": "index.html, content blocks inside a panel; ANCHOR_SELECTOR in perspective-grid-horizon.js",
+      "type": "attribute marker",
+      "default": "on .hero and .tonight (neon) and on .pgh__content (mono, daylight)",
+      "note": "The horizon sits below the lowest marked block and the sun shrinks rather than rise into a marked block above it. Each marked block is watched by the ResizeObserver."
+    },
+    {
+      "name": "HORIZON_GAP / MIN_FLOOR",
+      "where": "perspective-grid-horizon.js",
+      "type": "number, px",
+      "default": "64 / 120",
+      "note": "Coupled with --pgh-floor, the bottom padding that reserves the floor under the content."
+    },
+    {
+      "name": "DEFAULT_FOG",
+      "where": "perspective-grid-horizon.js",
+      "type": "number 0 to 1",
+      "default": "0.6",
+      "note": "When the [data-pgh-fog] slider is present its value replaces it at start; the slider markup mirrors it with value=\"60\", style=\"--fill:60%\" and an output reading 60%."
+    },
+    {
+      "name": "FOG_BELOW / FOG_ABOVE / FOG_ALPHA_MIN / FOG_STEPS",
+      "where": "perspective-grid-horizon.js",
+      "type": "[min, range] fractions / number / integer",
+      "default": "[0.06, 0.34] of floor height / [0.025, 0.08] of panel height / 0.45 / 6"
+    },
+    {
+      "name": "CELL_RATIO / CELL_MIN / CELL_MAX",
+      "where": "perspective-grid-horizon.js",
+      "type": "fraction of panel width / px / px",
+      "default": "0.1 / 56 / 140",
+      "note": "Width of the nearest grid cell."
+    },
+    {
+      "name": "LINE_WIDTH / GLOW_SCALE",
+      "where": "perspective-grid-horizon.js",
+      "type": "number",
+      "default": "1.3 / 4",
+      "note": "The glow stroke is LINE_WIDTH * GLOW_SCALE, drawn at the palette's glowAlpha under the sharp line."
+    },
+    {
+      "name": "MAX_ROWS / MAX_COLUMNS",
+      "where": "perspective-grid-horizon.js",
+      "type": "integer",
+      "default": "220 / 80"
+    },
+    {
+      "name": "TILT_X / TILT_Y / TILT_EASE",
+      "where": "perspective-grid-horizon.js",
+      "type": "fraction of width / px / number",
+      "default": "0.06 / 14 / 4",
+      "note": "TILT_Y is also subtracted when the sun is sized, so the sun clears the content at full tilt."
+    },
+    {
+      "name": "SUN_SINK / SUN_MIN_R / SUN_CLEARANCE / SUN_BAND_SPEED",
+      "where": "perspective-grid-horizon.js",
+      "type": "fraction / px / px / band spacings per second",
+      "default": "0.12 / 18 / 12 / 0.25"
+    },
+    {
+      "name": "WISP_COUNT / WISP_WRAP / WISP_OFFSET",
+      "where": "perspective-grid-horizon.js",
+      "type": "integer / fraction of width / fraction of width",
+      "default": "4 / 2.2 / 0.6"
+    },
+    {
+      "name": "DPR_CAP / MAX_DT",
+      "where": "perspective-grid-horizon.js",
+      "type": "number",
+      "default": "2 / 0.05 s"
+    },
+    {
+      "name": "PALETTES",
+      "where": "perspective-grid-horizon.js",
+      "type": "object of palettes: skyTop, skyMid, skyHorizon, floorFar, floorNear, line, lineAlpha, glowAlpha, blend, fog, fogAlpha, wisp, wispAlpha, haze, hazeAlpha, horizonLine, sunTop, sunBottom, sunSize, sunBands, sunGlow, sunGlowAlpha, reflectAlpha, star, stars, seed",
+      "default": "neon: line #FF2FD1, horizonLine #2FE6FF, sunTop #FFE45E, sunSize 0.2, sunBands true, stars 80, blend 'lighter'; mono: line #f2f2f6, sunSize 0.11, stars 45, blend 'lighter'; daylight: line #5a2fe0, sunTop #ffc94d, sunSize 0.13, stars 0, blend 'source-over'",
+      "note": "Colors are six-digit hex strings because rgba() parses them. Use blend 'source-over' for light palettes."
+    },
+    {
+      "name": "--pgh-fallback",
+      "where": "perspective-grid-horizon.css, .pgh--neon / .pgh--mono / .pgh--day",
+      "type": "CSS background",
+      "default": "neon: linear-gradient(180deg,#05010F 0%,#13062e 34%,#3b0c55 60%,#3f1160 66%,#25083a 72%,#06020f 100%)",
+      "note": "The look without JavaScript or without a 2D context. Its stops repeat the palette's skyTop, skyMid, skyHorizon, fog, floorFar and floorNear; change them together."
+    },
+    {
+      "name": "--pgh-min-h / --pgh-floor / --pgh-pad",
+      "where": "perspective-grid-horizon.css, :root and the palette modifiers",
+      "type": "CSS length",
+      "default": "--pgh-min-h 420px (neon clamp(560px,calc(100vh - 160px),780px), mono and day clamp(440px,62vh,560px)) / --pgh-floor clamp(200px,30vh,280px) (mono and day clamp(184px,26vh,240px)) / --pgh-pad clamp(20px,4vw,56px)"
+    },
+    {
+      "name": "--pgh-ink / --pgh-muted / --focus",
+      "where": "perspective-grid-horizon.css, .pgh and the palette modifiers",
+      "type": "CSS color",
+      "default": "--pgh-ink falls back to --ink #f6f1ff (day #1A0B3D) / --pgh-muted neon #cfc4ee, mono #babac4, day #3d3166 / --focus #fff (day #1A0B3D)"
+    },
+    {
+      "name": "--pgh-variant-content",
+      "where": "perspective-grid-horizon.css, :root",
+      "type": "CSS length",
+      "default": "27rem",
+      "note": "Content width in the mono and daylight panels."
+    },
+    {
+      "name": "PAUSED_CLASS",
+      "where": "perspective-grid-horizon.js",
+      "type": "string",
+      "default": "'is-paused'",
+      "note": "Set on [data-pgh-stage] (or body when missing) while paused; the stylesheet uses it to pause the eyebrow dot and equalizer animations."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the scene is drawn as one still frame: rows do not roll, the neon sun bands do not drift, stars do not twinkle, wisps do not move and pointer tilt is disabled and reset to center. The canvas only redraws on resize or when the fog slider changes. The pause button is disabled and reads \"Still by system setting\", a note under the controls explains the grid stays still, the eyebrow dot pulse and the equalizer bars stop (odd bars rest at scaleY .55), and button transitions and the hover lift are removed. The preference is followed live through a matchMedia change listener.",
+    "other": [
+      "The canvas is aria-hidden; all content in the panels is real DOM above it, with an h2 per panel referenced by aria-labelledby.",
+      "A visible pause button freezes the rows, sun bands, stars and wisps on every panel; its label switches between \"Pause motion\" and \"Play motion\".",
+      "The fog slider has a visible label and an output that shows the value in percent.",
+      "The controls sit in a role=group labelled \"Demo controls\".",
+      ":focus-visible shows a 2px outline in --focus: white on the dark panels, #1A0B3D on the daylight panel.",
+      "The waitlist form announces its result through a role=status paragraph tied to the input by aria-describedby, sets aria-invalid and returns focus to the input on error.",
+      "Reminder buttons are toggle buttons with aria-pressed.",
+      "The animation loop stops when the tab is hidden and skips panels outside the viewport (IntersectionObserver with a 64px margin)."
+    ],
+    "gaps": [
+      "While paused, moving the pointer still eases the vanishing point toward it; only reduced motion disables the tilt.",
+      "The fog slider and the pause button act on every panel on the page at once.",
+      "Without IntersectionObserver every panel keeps drawing, even off screen.",
+      "Without :has() the invalid waitlist field does not get its red ring; the status text still reports the error.",
+      "Without JavaScript the panels show the static --pgh-fallback gradient and the pause button and fog slider do nothing.",
+      "Teardown on pagehide does not remove the waitlist and reminder listeners of the demo content.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Gridfall Sessions",
+    "Velnoire",
+    "Tidewire",
+    "Rubessa Drive",
+    "Quillmere",
+    "Quillmere 3",
+    "Milevane",
+    "Saltmarsh Bay",
+    "Ember Ridge"
+  ]
+}

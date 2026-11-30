@@ -1,0 +1,152 @@
+{
+  "slug": "page-coffee-roastery",
+  "title": "Specialty Coffee Roastery Page",
+  "kind": "page",
+  "category": "Landing Pages",
+  "description": "A complete landing page for a specialty coffee roastery, where a roast slider recolors an SVG coffee bag, a flavor wheel filters and reorders the shop, and a subscription builder prices every plan by the cup. It also includes an origins map drawn from a dot grid with farm tabs, a brew guide accordion that rescales recipes by cup count, a review carousel, a newsletter form with validation and a cart drawer built on the native dialog element.",
+  "tags": [
+    "landing-page",
+    "ecommerce",
+    "coffee",
+    "product-filter",
+    "subscription-calculator",
+    "svg-map",
+    "cart-drawer",
+    "accordion",
+    "carousel",
+    "google-fonts"
+  ],
+  "tier": {
+    "value": "XL",
+    "reason": "Full page with nine parts and real logic: roast-to-color interpolation, a generated SVG flavor wheel with FLIP reordering, a cart with free-shipping progress, a price calculator with a tweened total, a dot-grid world map with tabs, a scaling recipe accordion and a review carousel."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/page-coffee-roastery/",
+    "files": [
+      "index.html",
+      "page-coffee-roastery.css",
+      "page-coffee-roastery.js",
+      "pt.js"
+    ],
+    "note": "Markup and the icon sprite are in index.html, all styles in page-coffee-roastery.css, all data and behavior in page-coffee-roastery.js (one IIFE). pt.js and the shared ../i18n.js only provide the Brazilian Portuguese demo translation. The only external request is the Fraunces stylesheet from fonts.googleapis.com, loaded without blocking render; the page falls back to Georgia."
+  },
+  "files": [
+    {
+      "path": "pages/{{brand}}/page-coffee-roastery.tsx",
+      "from": "index.html + page-coffee-roastery.js",
+      "role": "the page component: icon sprite, navigation, hero with roast slider, trust strip, shop with flavor wheel and grid, subscription builder, origins map, brew guide, reviews, footer with newsletter, cart dialog and toast, with state and effects that clean up on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-coffee-roastery.data.ts",
+      "from": "page-coffee-roastery.js",
+      "role": "the option constants and data tables: LEVELS, CATEGORIES, PRODUCTS, GRINDS, PLANS, SIZES, FREQ_SAVE, LAND, ROAST_STOPS and the timing and price constants (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-coffee-roastery.css",
+      "from": "page-coffee-roastery.css",
+      "role": "all page styles, custom properties and keyframes, scoped under the page root instead of :root, html and body (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Fraunces (Google Fonts)",
+      "version": "Google Fonts css2 API, variable: italic 0 and 1, opsz 9..144, wght 400..700",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Fraunces"
+    }
+  ],
+  "props": [
+    { "name": "--accent / --accent-deep / --accent-ink", "where": "page-coffee-roastery.css, :root", "type": "CSS color", "default": "#E8A25B / #C98236 / #A35F1C", "note": "Dominant caramel accent. --accent-ink is the accent used for text on light backgrounds." },
+    { "name": "--espresso / --espresso-2 / --forest / --cream / --sand / --sand-2", "where": "page-coffee-roastery.css, :root", "type": "CSS color", "default": "#1C120D / #26180F / #17231D / #FCF8F3 / #F3E7D8 / #EDE0D0" },
+    { "name": "--ink / --ink-2 / --on-dark / --on-dark-2", "where": "page-coffee-roastery.css, :root", "type": "CSS color", "default": "#2A1A12 / #6B5546 / #F7EEE3 / #CDBBA8" },
+    { "name": "--roast", "where": "page-coffee-roastery.css, :root", "type": "CSS color", "default": "#8E4D24", "note": "Overwritten on the hero element by the roast slider; tints the hero glow and the slider thumb." },
+    { "name": "--focus-ring", "where": "page-coffee-roastery.css, :root and .on-dark", "type": "CSS color", "default": "#B4452B (on dark sections #F2C14E)" },
+    { "name": "--nav-glass", "where": "page-coffee-roastery.css, :root", "type": "CSS color", "default": "rgba(28, 18, 13, .92)", "note": "Background of the scrolled or menu-open navigation." },
+    { "name": "--radius-s / --radius-m / --radius-l", "where": "page-coffee-roastery.css, :root", "type": "CSS length", "default": "12px / 20px / 28px" },
+    { "name": "--ease-out / --ease-spring", "where": "page-coffee-roastery.css, :root", "type": "CSS easing", "default": "cubic-bezier(.22, 1, .36, 1) / cubic-bezier(.34, 1.56, .64, 1)", "note": "The FLIP animation in the script hard-codes the same curve as --ease-out." },
+    { "name": "--reveal-lift / --reveal-ms", "where": "page-coffee-roastery.css, :root", "type": "CSS length / CSS time", "default": "40px / .9s", "note": "Scroll reveal is a lift only; opacity is never changed." },
+    { "name": "--font-display / --font-body", "where": "page-coffee-roastery.css, :root", "type": "font-family list", "default": "\"Fraunces\", Georgia, \"Times New Roman\", serif / ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif", "note": "The generated bag SVG also writes font-family=\"Fraunces, Georgia, serif\" literally." },
+    { "name": "--nav-h / --maxw / --gutter / --space-section", "where": "page-coffee-roastery.css, :root", "type": "CSS length", "default": "72px / 1200px / clamp(16px, 4vw, 40px) / clamp(72px, 10vw, 128px)", "note": "--nav-h also sets html scroll-padding-top and the hero top padding." },
+    { "name": "ROAST_START", "where": "page-coffee-roastery.js", "type": "number 0 to 100", "default": "48", "note": "Fallback only; the start value is read from the range input's value=\"48\" in index.html." },
+    { "name": "ROAST_STOPS", "where": "page-coffee-roastery.js", "type": "array of [position, hex]", "default": "[[0,'#E9D3A6'],[20,'#D29A55'],[42,'#9A5527'],[65,'#5E2E18'],[85,'#3A1D11'],[100,'#1D110B']]", "note": "Coupled with the identical gradients on .range tracks and .card__meter in the CSS." },
+    { "name": "DROP_TEMP", "where": "page-coffee-roastery.js", "type": "{ base, perPoint }", "default": "{ base: 196, perPoint: 0.3 }", "note": "°C shown as Drop temp; 48 gives the 210 °C written in index.html." },
+    { "name": "TICKER_MS / TICKER_ORDER", "where": "page-coffee-roastery.js", "type": "ms / product ids", "default": "2600 / ['mirador', 'gedeo', 'gatanga', 'ceiba', 'tres', 'gayo']", "note": "The first id must match the initial ticker text Huila, Colombia in index.html." },
+    { "name": "ORIGIN_ORDER / ORIGIN_START", "where": "page-coffee-roastery.js", "type": "product ids / product id", "default": "['ceiba', 'mirador', 'tres', 'gatanga', 'gedeo', 'gayo'] / 'mirador'" },
+    { "name": "ROASTERY / MAP_DOT_STEP", "where": "page-coffee-roastery.js", "type": "{ lon, lat } / map units", "default": "{ lon: 11, lat: 59 } / 2.4", "note": "Map projection is lon + 180, 90 - lat inside the SVG viewBox 65 24 270 106." },
+    { "name": "FREE_SHIPPING_AT", "where": "page-coffee-roastery.js", "type": "number (USD)", "default": "40", "note": "Coupled with the trust strip text Free shipping over $40 and the initial drawer text Add $40.00 more." },
+    { "name": "CAFE_CUP_PRICE", "where": "page-coffee-roastery.js", "type": "number (USD)", "default": "4.75", "note": "Coupled with the $4.75 café row in the receipt." },
+    { "name": "COMMODITY_PER_KG / PAY_SCALE_MAX", "where": "page-coffee-roastery.js", "type": "number (USD per kg)", "default": "3.6 / 10", "note": "Coupled with the hand-written $7.78 average and 2.2× stats in index.html, which are the mean of the six farm.paid values over COMMODITY_PER_KG." },
+    { "name": "WEEKS_PER_MONTH", "where": "page-coffee-roastery.js", "type": "number", "default": "52 / 12" },
+    { "name": "CUPS_MIN / CUPS_MAX", "where": "page-coffee-roastery.js", "type": "number", "default": "1 / 8", "note": "The starting count is parsed from the 2 cups output in index.html." },
+    { "name": "TOAST_MS / ADDED_MS / FLIP_MS / PRICE_TWEEN_MS / SPOT_MS", "where": "page-coffee-roastery.js", "type": "ms", "default": "2800 / 1400 / 460 / 420 / 1800", "note": "SPOT_MS matches the 1.8s spot keyframe duration in the CSS." },
+    { "name": "TILT", "where": "page-coffee-roastery.js", "type": "{ y, x } degrees", "default": "{ y: 14, x: 10 }" },
+    { "name": "BAG_WORDMARK", "where": "page-coffee-roastery.js", "type": "string", "default": "'KESTROVA'" },
+    { "name": "LEVELS", "where": "page-coffee-roastery.js", "type": "array of { max, name, notes }", "default": "Light 19, Medium-light 39, Medium 59, Medium-dark 79, Dark 100", "note": "Coupled with the Light / Medium / Dark scale labels and the initial Medium output and notes in index.html." },
+    { "name": "CATEGORIES", "where": "page-coffee-roastery.js", "type": "array of { name, color, notes }", "default": "Floral #A3405F, Fruity #A63A2A, Sweet #93560F, Roasty #5A2E17, three notes each", "note": "The wheel splits 360° evenly across all notes." },
+    { "name": "PRODUCTS", "where": "page-coffee-roastery.js", "type": "array of products with farm data", "default": "Six coffees, roast 18 to 84, price 16 to 23 per 250 g", "note": "Coupled with the All 6 coffees text, the reviews and the hero stats." },
+    { "name": "GRINDS", "where": "page-coffee-roastery.js", "type": "array of { id, name }", "default": "whole, espresso, moka, pourover, french, cold" },
+    { "name": "PLANS / SIZES / FREQ_SAVE", "where": "page-coffee-roastery.js", "type": "lookup objects", "default": "house 16, rotation 19, rare 26 / 250 g x1 16 cups, 500 g x1.85 33 cups, 1 kg x3.4 66 cups / 1: 0.15, 2: 0.12, 3: 0.10, 4: 0.08", "note": "Coupled with the option labels in index.html (from $16 / 250 g, About 16 cups, Save 15%) and with the default checked radios rotation, 500 and 2 that produce the initial $0.94 per cup." },
+    { "name": "data-g / data-ratio / data-unit", "where": "index.html, each [data-method] brew item", "type": "number / number / unit", "default": "Pour-over 15 / 16 / ml, French press 17 / 15 / ml, Espresso 18 / 2 / g, Cold brew 30 / 8 / ml", "note": "Grams per cup and the water ratio; the written meta lines (1:16 and so on) must match." }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the CSS removes every keyframe animation (drifting beans, floating bag, live dot pulse, map route flow and pin pulses, ticker slide, bag swap, card spotlight, origin panel fade, recipe tick, cart count bump, drawer slide) and hides the pin pulses, sets html scroll-behavior to auto, cancels the hero tilt, the scroll-reveal lift and the card hover lift, and shortens every transition to .01ms. The card spotlight becomes a static 4px accent ring. The script then never starts the origin ticker, skips the FLIP reorder of the shop grid, sets the per-cup price without tweening, does not add the swap and tick classes, ignores pointer tilt and uses instant scrolling for the closest-bag jump, Browse coffees and the review buttons. If the preference turns on while the page is open, the ticker stops, the tilt resets and all reveal blocks are put in place.",
+    "other": [
+      "Skip link to #main, landmarks for header, main navigation (aria-label Main), main, footer navigation (aria-label Footer) and footer; one h1, h2 per section.",
+      "Menu button has aria-expanded and aria-controls; Escape closes the mobile menu and returns focus to the button.",
+      "The roast slider is a native range input with a label, an output and an aria-valuetext that the script keeps in sync with the level name.",
+      "Flavor wheel segments are SVG groups with role checkbox, tabindex 0 and aria-checked, toggled by click, Enter or Space; below 720px they are replaced by buttons with aria-pressed.",
+      "The result count is a role status region; removing the last active note tag or clearing from the empty state moves focus to it.",
+      "Origin tabs use role tablist, tab and tabpanel with roving tabindex, Arrow keys, Home and End.",
+      "Brew guide uses buttons with aria-expanded and aria-controls; closed panels are visibility hidden. The cup stepper disables at its limits and moves focus to the other button.",
+      "The review track is a focusable region; previous and next buttons disable at each end and hand focus to the other button.",
+      "The cart is a native dialog opened with showModal; Escape or the backdrop closes it and focus returns to the cart button. Added items are announced through a role status toast.",
+      "The newsletter sets aria-invalid and writes the error into a role status message linked with aria-describedby.",
+      "Focus rings are 3px #B4452B on light surfaces and #F2C14E on dark sections.",
+      "Accent text on light backgrounds uses --accent-ink #A35F1C, noted in the CSS as 4.7:1 on cream."
+    ],
+    "gaps": [
+      "Without JavaScript the shop grid, flavor wheel, origins map and farm panel stay empty and the cart cannot open.",
+      "Outside reduced motion the bean drift, bag float, live dot and map routes loop with no pause control; they only pause when their section leaves the viewport.",
+      "Where dialog.showModal is missing the cart opens as a non-modal dialog without a focus trap.",
+      "Where IntersectionObserver is missing there is no reveal lift and the hero and map animations never pause off screen.",
+      "SVG elements with role checkbox are announced inconsistently across screen reader and browser pairs.",
+      "Footer links such as Gift cards, Shipping and Privacy point to # placeholders.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Kestrova Roasters",
+    "Kestrova",
+    "The Roast Letter",
+    "Gedeo Bloom",
+    "Gatanga Red",
+    "Ceiba Sunrise",
+    "Mirador",
+    "Três Pedras",
+    "Gayo Ember",
+    "Gedeo Florada",
+    "Gatanga Rubi",
+    "Ceiba Aurora",
+    "Gayo Brasa",
+    "Hirkoo Washing Station",
+    "Kiriti Hill Factory",
+    "Finca Las Ceibas",
+    "Finca El Mirador",
+    "Sítio Três Pedras",
+    "Bener Highlands Collective",
+    "Abebe Dinku",
+    "Wanjiru Kamau",
+    "Rosa Ixcoy",
+    "Luz Marina Ortega",
+    "Paulo and Ana Rezende",
+    "Sari Rahmah",
+    "Priya N.",
+    "Tomás R.",
+    "Hannah K.",
+    "Daniel O.",
+    "Mei L.",
+    "Jonas B."
+  ]
+}

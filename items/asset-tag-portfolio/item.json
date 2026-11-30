@@ -4,7 +4,25 @@
   "kind": "page",
   "category": "Pages / portfolio",
   "description": "A complete personal portfolio page styled as an equipment inventory: the name prints on yellow label-maker tape, every project is a brushed-aluminium asset tag with a generated barcode, and a red scanner laser reads the tags one by one. It ships with fictional English content, a second language behind a switch, six project sheets, a method section, skills and contact.",
-  "tags": ["page", "portfolio", "personal-site", "resume", "developer", "label-tape", "asset-tag", "barcode", "code-128", "industrial", "yellow-black", "bilingual", "i18n", "css-animation", "no-build", "no-dependencies", "single-file"],
+  "tags": [
+    "page",
+    "portfolio",
+    "personal-site",
+    "resume",
+    "developer",
+    "label-tape",
+    "asset-tag",
+    "barcode",
+    "code-128",
+    "industrial",
+    "yellow-black",
+    "bilingual",
+    "i18n",
+    "css-animation",
+    "no-build",
+    "no-dependencies",
+    "single-file"
+  ],
   "tier": {
     "value": "XL",
     "reason": "A full page in one file (sticky header with language switch, first screen with printing tape, isometric five-layer stack and a scanned row of six tags, badge with lanyard, experience, six project sheets built from seven reusable blocks, method chain, skills, contact, footer) with its own Code 128 generator, a 220-key second language, a tape that fits its own width, four responsive layouts and a reduced-motion mode."
@@ -12,43 +30,184 @@
   "free": false,
   "source": {
     "folder": "demos/asset-tag-portfolio/",
-    "files": ["index.html"],
+    "files": [
+      "index.html"
+    ],
     "note": "One self-contained file: the styles are in a single <style> block and the behavior in the last inline <script> (an IIFE, no exports, no mount or teardown function). A one-line script in <head> adds the class motion to <html> when the visitor has not asked for reduced motion; the CSS and the script both depend on it. Several class names and custom properties come from the original Portuguese source and were kept: ficha (project sheet), fichas, selo (chip), apoio (supporting line), impacto (outcome cards), camada, glifo, eixo, pulso (parts of the stack drawing), --pendente (amber of the pending state)."
   },
   "files": [
-    { "path": "src/{{brand}}/asset-tag-portfolio/AssetTagPortfolio.<ext>", "from": "index.html", "role": "page markup from <body>: skip link, icon symbols, header, the seven sections and the footer; extension follows the detected stack (html, jsx, tsx, vue, svelte)" },
-    { "path": "src/{{brand}}/asset-tag-portfolio/asset-tag-portfolio.css", "from": "index.html", "role": "the whole <style> block: font faces, color roles, tape, tags, laser, badge, sheets, method, skills, contact, responsive rules, reduced motion" },
-    { "path": "src/{{brand}}/asset-tag-portfolio/asset-tag-portfolio.js", "from": "index.html", "role": "the last <script> block: Code 128 barcodes, second language, tape fitting, scanner, stack pause button" },
-    { "path": "public/{{brand}}/asset-tag-portfolio/assets/", "from": "assets/", "role": "four font files and fourteen icons, referenced by relative URL from the CSS and from inline style attributes" }
+    {
+      "path": "src/{{brand}}/asset-tag-portfolio/AssetTagPortfolio.<ext>",
+      "from": "index.html",
+      "role": "page markup from <body>: skip link, icon symbols, header, the seven sections and the footer; extension follows the detected stack (html, jsx, tsx, vue, svelte)"
+    },
+    {
+      "path": "src/{{brand}}/asset-tag-portfolio/asset-tag-portfolio.css",
+      "from": "index.html",
+      "role": "the whole <style> block: font faces, color roles, tape, tags, laser, badge, sheets, method, skills, contact, responsive rules, reduced motion"
+    },
+    {
+      "path": "src/{{brand}}/asset-tag-portfolio/asset-tag-portfolio.js",
+      "from": "index.html",
+      "role": "the last <script> block: Code 128 barcodes, second language, tape fitting, scanner, stack pause button"
+    },
+    {
+      "path": "public/{{brand}}/asset-tag-portfolio/assets/",
+      "from": "assets/",
+      "role": "four font files and fourteen icons, referenced by relative URL from the CSS and from inline style attributes"
+    }
   ],
   "dependencies": [
-    { "package": "Archivo (variable font, weight 400 to 800, width 62% to 125%)", "version": "not stated in the source", "license": "license not verified: a comment in the original source says SIL Open Font License and that the files were downloaded from Google Fonts; no license text ships with the files", "note": "assets/fonts/archivo-latin.woff2 and archivo-latin-ext.woff2. Body text and small labels; the page uses font-stretch, so a static substitute changes the look." },
-    { "package": "Big Shoulders Display (variable font, weight 700 to 900)", "version": "not stated in the source", "license": "license not verified: same source comment as Archivo (SIL Open Font License); no license text ships with the files", "note": "assets/fonts/big-shoulders-display-latin.woff2 and big-shoulders-display-latin-ext.woff2. Tape, section titles, plate names, buttons." },
-    { "package": "lucide-static", "version": "1.49.0", "license": "ISC (stated in the header of each SVG; license text in assets/logos/LICENSE-lucide.txt, which also carries the MIT notice for icons derived from Feather)", "note": "Fourteen icons in assets/logos/generico-*.svg, used as CSS masks on the skill chips. Not an npm dependency of the page: the files are copied." }
+    {
+      "package": "Archivo (variable font, weight 400 to 800, width 62% to 125%)",
+      "version": "not stated in the source",
+      "license": "license not verified: a comment in the original source says SIL Open Font License and that the files were downloaded from Google Fonts; no license text ships with the files",
+      "note": "assets/fonts/archivo-latin.woff2 and archivo-latin-ext.woff2. Body text and small labels; the page uses font-stretch, so a static substitute changes the look."
+    },
+    {
+      "package": "Big Shoulders Display (variable font, weight 700 to 900)",
+      "version": "not stated in the source",
+      "license": "license not verified: same source comment as Archivo (SIL Open Font License); no license text ships with the files",
+      "note": "assets/fonts/big-shoulders-display-latin.woff2 and big-shoulders-display-latin-ext.woff2. Tape, section titles, plate names, buttons."
+    },
+    {
+      "package": "lucide-static",
+      "version": "1.49.0",
+      "license": "ISC (stated in the header of each SVG; license text in assets/logos/LICENSE-lucide.txt, which also carries the MIT notice for icons derived from Feather)",
+      "note": "Fourteen icons in assets/logos/generico-*.svg, used as CSS masks on the skill chips. Not an npm dependency of the page: the files are copied."
+    }
   ],
   "media": [
-    { "path": "assets/fonts/archivo-latin.woff2", "format": "woff2", "size": "90 KB" },
-    { "path": "assets/fonts/archivo-latin-ext.woff2", "format": "woff2", "size": "86 KB" },
-    { "path": "assets/fonts/big-shoulders-display-latin.woff2", "format": "woff2", "size": "35 KB" },
-    { "path": "assets/fonts/big-shoulders-display-latin-ext.woff2", "format": "woff2", "size": "30 KB" },
-    { "path": "assets/logos/generico-*.svg", "format": "svg, 14 files", "size": "under 1 KB each" },
-    { "path": "assets/logos/LICENSE-lucide.txt", "format": "text", "size": "3 KB" }
+    {
+      "path": "assets/fonts/archivo-latin.woff2",
+      "format": "woff2",
+      "size": "90 KB"
+    },
+    {
+      "path": "assets/fonts/archivo-latin-ext.woff2",
+      "format": "woff2",
+      "size": "86 KB"
+    },
+    {
+      "path": "assets/fonts/big-shoulders-display-latin.woff2",
+      "format": "woff2",
+      "size": "35 KB"
+    },
+    {
+      "path": "assets/fonts/big-shoulders-display-latin-ext.woff2",
+      "format": "woff2",
+      "size": "30 KB"
+    },
+    {
+      "path": "assets/logos/generico-*.svg",
+      "format": "svg, 14 files",
+      "size": "under 1 KB each"
+    },
+    {
+      "path": "assets/logos/LICENSE-lucide.txt",
+      "format": "text",
+      "size": "3 KB"
+    }
   ],
   "props": [
-    { "name": "Name", "where": "index.html: <title>, meta description, .mark, .t-name, .badge-name, .badge-initials, footer paragraph (key foot), data-code of .bc--badge and .bc--foot; PT.title, PT.desc and PT.foot in the script", "type": "text", "default": "Alex Morgan / AM / ALEX-MORGAN / ALEXMORGAN.EXAMPLE", "note": "The name is written in each of these places; there is no single variable. The initials block replaces a photo and is drawn in CSS (.badge-initials, 8.5rem)." },
-    { "name": "Tape text", "where": "index.html: .t-name and .t-tag (key t_tag) inside h1.tape", "type": "text", "default": "Alex Morgan · Software Engineer", "note": "Printed in uppercase on one line. fitTape() shrinks the font through --fit when the text is wider than the tape, so a long name gets smaller instead of wrapping. Below 720 px and from 901 to 1180 px the name and the tagline take two lines." },
-    { "name": "Texts and second language", "where": "index.html: every element with data-i18n (text) or data-i18n-attr (attribute:key pairs); object PT in the script", "type": "HTML text plus a key-value object", "default": "English in the markup, Portuguese in PT, 220 keys; lang starts as 'en'", "note": "English is read once from the markup; the other language replaces textContent, so an element with data-i18n must contain text only. Coupled: each key in the markup needs the same key in PT. The choice is kept in localStorage under asset-tag-lang. To ship one language, delete PT, the pt entry of LIVE and the two buttons in .lang." },
-    { "name": "Projects", "where": "index.html: one li.tag in ol.tags (first screen) and one article.ficha in .fichas, linked by id (#p-ledger-sync and the others)", "type": "HTML", "default": "6 projects, AT-001 to AT-006: Ledger Sync, Fleet Board, Signal Desk, Stock Lens, Pulse Survey, Route Planner", "note": "Coupled with the number of projects: grid-template-columns of .tags (6, then 3 below 1180 px, then 2 below 720 px), the .tag:nth-child(2) to (6) texture offsets, the sentence in key projects_p and the number in the last .enode. The readout line counts the tags by itself. Alternate .ficha and .ficha--r to keep the plate switching sides." },
-    { "name": "Project state", "where": "index.html: data-state on li.tag, data-final=\"impl\" on a tag still rolling out, class pl--impl on its plate, span.stamp in its title", "type": "prod | impl", "default": "five prod, one impl", "note": "With motion on, the script sets every tag to idle, then read (amber), then data-final or prod. Without motion the data-state written in the markup is what shows." },
-    { "name": "Sheet blocks", "where": "index.html, inside .ficha-body: .impacto, ol.flow, dl.spec, dl.spec.spec--split, dl.spec.spec--num, .ba, ul.feat, ul.cables, .ficha-links", "type": "HTML", "default": "each of the six sheets uses a different mix", "note": ".flow has six fixed columns: keep six steps or change its grid-template-columns. .impacto takes 2 to 4 cards. In .spec--split the classes sp-sit, sp-did, sp-how and sp-res place the four standard cells. .feat li.is-next draws a hollow square." },
-    { "name": "--c1 / --on-c1", "where": "index.html, :root", "type": "CSS colors", "default": "#F2C500 / #111214", "note": "Tape color and the text on it. --tape, --tape-ink-2 and --c1-deep derive from them. The same color fills the About, Method and Contact sections (.field), the buttons and the flow strips, so --on-c1 must stay readable on --c1. Also hard-coded and not derived: the yellow %23F2C500 in the favicon data URI." },
-    { "name": "--c2 / --on-c2 / --c3 / --on-c3", "where": "index.html, :root", "type": "CSS colors", "default": "#F2C500 / #111214 / #F2C500 / #111214", "note": "c2: accents on dark (focus ring, active language, numbers, stack axis and pulse). c3: small labels on the aluminium tags and skill group titles, plus the lower stack layers. They do not follow --c1: change all three for a single-color theme." },
-    { "name": "--ink / --alu / --paper / --laser / --pendente", "where": "index.html, :root", "type": "CSS colors", "default": "#111214 / #BFC4C9 / #F7F7F2 / #E5231B / #F39200", "note": "Page background, aluminium of tags and plates, paper of titles and chips, scanner laser, amber of the checking and rolling-out states." },
-    { "name": "Barcodes", "where": "index.html: any element with class bc and data-code; code128B() and barcodeSVG() in the script", "type": "text, printable ASCII (codes 32 to 126)", "default": "AT-001 to AT-006 on the sheet plates, ALEX-MORGAN on the badge, ALEXMORGAN.EXAMPLE in the footer", "note": "Real Code 128 set B with check digit, drawn as one SVG path. A character outside the range throws a RangeError and stops the script: no accents in data-code." },
-    { "name": "Stack layers", "where": "index.html: figure.stack, groups g.camada.l1 to l5 in the SVG and the five li in ol.stack-rot (keys sk1 to sk5 and sk1_t to sk5_t)", "type": "SVG plus HTML", "default": "Network, Infrastructure, Data, Services, AI", "note": "Coupled: the translate() of each SVG group, the --y percentage of its label and the cy of its node and ping. Keep labels short: they sit about 58 px apart at 1280 px." },
-    { "name": "Experience, education, method, skills, contact", "where": "index.html: ol.trail, .edu, section#method (ol.chain with four li.enode), dl.groups (li.selo.gen with --m:url(assets/logos/...)), section#contact", "type": "HTML", "default": "four jobs, one degree, two certifications, four method steps, six skill groups, two contact buttons", "note": ".chain has four fixed columns. Every outgoing link is href=\"#\": the two contact buttons, the two links at the end of each sheet." },
-    { "name": "Timing", "where": "index.html: .motion .tape (animation feed), scan() and its start delay in the script, st-corre and st-ping keyframes", "type": "CSS durations and milliseconds", "default": "tape 3 s after 0.35 s; scan starts 3400 ms after load and takes 220 + 380 + 120 ms per tag; stack pulse loops every 6 s", "note": "The scan waits for the tape: change both together." },
-    { "name": "--maxw / --g / --bar-h / --f-d / --f-b", "where": "index.html, :root", "type": "CSS custom properties", "default": "1344px / clamp(16px,3.4vw,48px) / 72px (60px on phones) / Big Shoulders Display stack / Archivo stack", "note": "Content width, side gutter, header height (used by scroll-padding-top and the sticky plates), display and body font stacks." }
+    {
+      "name": "Name",
+      "where": "index.html: <title>, meta description, .mark, .t-name, .badge-name, .badge-initials, footer paragraph (key foot), data-code of .bc--badge and .bc--foot; PT.title, PT.desc and PT.foot in the script",
+      "type": "text",
+      "default": "Alex Morgan / AM / ALEX-MORGAN / ALEXMORGAN.EXAMPLE",
+      "note": "The name is written in each of these places; there is no single variable. The initials block replaces a photo and is drawn in CSS (.badge-initials, 8.5rem)."
+    },
+    {
+      "name": "Tape text",
+      "where": "index.html: .t-name and .t-tag (key t_tag) inside h1.tape",
+      "type": "text",
+      "default": "Alex Morgan · Software Engineer",
+      "note": "Printed in uppercase on one line. fitTape() shrinks the font through --fit when the text is wider than the tape, so a long name gets smaller instead of wrapping. Below 720 px and from 901 to 1180 px the name and the tagline take two lines."
+    },
+    {
+      "name": "Texts and second language",
+      "where": "index.html: every element with data-i18n (text) or data-i18n-attr (attribute:key pairs); object PT in the script",
+      "type": "HTML text plus a key-value object",
+      "default": "English in the markup, Portuguese in PT, 220 keys; lang starts as 'en'",
+      "note": "English is read once from the markup; the other language replaces textContent, so an element with data-i18n must contain text only. Coupled: each key in the markup needs the same key in PT. The choice is kept in localStorage under asset-tag-lang. To ship one language, delete PT, the pt entry of LIVE and the two buttons in .lang."
+    },
+    {
+      "name": "Projects",
+      "where": "index.html: one li.tag in ol.tags (first screen) and one article.ficha in .fichas, linked by id (#p-ledger-sync and the others)",
+      "type": "HTML",
+      "default": "6 projects, AT-001 to AT-006: Ledger Sync, Fleet Board, Signal Desk, Stock Lens, Pulse Survey, Route Planner",
+      "note": "Coupled with the number of projects: grid-template-columns of .tags (6, then 3 below 1180 px, then 2 below 720 px), the .tag:nth-child(2) to (6) texture offsets, the sentence in key projects_p and the number in the last .enode. The readout line counts the tags by itself. Alternate .ficha and .ficha--r to keep the plate switching sides."
+    },
+    {
+      "name": "Project state",
+      "where": "index.html: data-state on li.tag, data-final=\"impl\" on a tag still rolling out, class pl--impl on its plate, span.stamp in its title",
+      "type": "prod | impl",
+      "default": "five prod, one impl",
+      "note": "With motion on, the script sets every tag to idle, then read (amber), then data-final or prod. Without motion the data-state written in the markup is what shows."
+    },
+    {
+      "name": "Sheet blocks",
+      "where": "index.html, inside .ficha-body: .impacto, ol.flow, dl.spec, dl.spec.spec--split, dl.spec.spec--num, .ba, ul.feat, ul.cables, .ficha-links",
+      "type": "HTML",
+      "default": "each of the six sheets uses a different mix",
+      "note": ".flow has six fixed columns: keep six steps or change its grid-template-columns. .impacto takes 2 to 4 cards. In .spec--split the classes sp-sit, sp-did, sp-how and sp-res place the four standard cells. .feat li.is-next draws a hollow square."
+    },
+    {
+      "name": "--c1 / --on-c1",
+      "where": "index.html, :root",
+      "type": "CSS colors",
+      "default": "#F2C500 / #111214",
+      "note": "Tape color and the text on it. --tape, --tape-ink-2 and --c1-deep derive from them. The same color fills the About, Method and Contact sections (.field), the buttons and the flow strips, so --on-c1 must stay readable on --c1. Also hard-coded and not derived: the yellow %23F2C500 in the favicon data URI."
+    },
+    {
+      "name": "--c2 / --on-c2 / --c3 / --on-c3",
+      "where": "index.html, :root",
+      "type": "CSS colors",
+      "default": "#F2C500 / #111214 / #F2C500 / #111214",
+      "note": "c2: accents on dark (focus ring, active language, numbers, stack axis and pulse). c3: small labels on the aluminium tags and skill group titles, plus the lower stack layers. They do not follow --c1: change all three for a single-color theme."
+    },
+    {
+      "name": "--ink / --alu / --paper / --laser / --pendente",
+      "where": "index.html, :root",
+      "type": "CSS colors",
+      "default": "#111214 / #BFC4C9 / #F7F7F2 / #E5231B / #F39200",
+      "note": "Page background, aluminium of tags and plates, paper of titles and chips, scanner laser, amber of the checking and rolling-out states."
+    },
+    {
+      "name": "Barcodes",
+      "where": "index.html: any element with class bc and data-code; code128B() and barcodeSVG() in the script",
+      "type": "text, printable ASCII (codes 32 to 126)",
+      "default": "AT-001 to AT-006 on the sheet plates, ALEX-MORGAN on the badge, ALEXMORGAN.EXAMPLE in the footer",
+      "note": "Real Code 128 set B with check digit, drawn as one SVG path. A character outside the range throws a RangeError and stops the script: no accents in data-code."
+    },
+    {
+      "name": "Stack layers",
+      "where": "index.html: figure.stack, groups g.camada.l1 to l5 in the SVG and the five li in ol.stack-rot (keys sk1 to sk5 and sk1_t to sk5_t)",
+      "type": "SVG plus HTML",
+      "default": "Network, Infrastructure, Data, Services, AI",
+      "note": "Coupled: the translate() of each SVG group, the --y percentage of its label and the cy of its node and ping. Keep labels short: they sit about 58 px apart at 1280 px."
+    },
+    {
+      "name": "Experience, education, method, skills, contact",
+      "where": "index.html: ol.trail, .edu, section#method (ol.chain with four li.enode), dl.groups (li.selo.gen with --m:url(assets/logos/...)), section#contact",
+      "type": "HTML",
+      "default": "four jobs, one degree, two certifications, four method steps, six skill groups, two contact buttons",
+      "note": ".chain has four fixed columns. Every outgoing link is href=\"#\": the two contact buttons, the two links at the end of each sheet."
+    },
+    {
+      "name": "Timing",
+      "where": "index.html: .motion .tape (animation feed), scan() and its start delay in the script, st-corre and st-ping keyframes",
+      "type": "CSS durations and milliseconds",
+      "default": "tape 3 s after 0.35 s; scan starts 3400 ms after load and takes 220 + 380 + 120 ms per tag; stack pulse loops every 6 s",
+      "note": "The scan waits for the tape: change both together."
+    },
+    {
+      "name": "--maxw / --g / --bar-h / --f-d / --f-b",
+      "where": "index.html, :root",
+      "type": "CSS custom properties",
+      "default": "1344px / clamp(16px,3.4vw,48px) / 72px (60px on phones) / Big Shoulders Display stack / Archivo stack",
+      "note": "Content width, side gutter, header height (used by scroll-padding-top and the sticky plates), display and body font stacks."
+    }
   ],
   "a11y": {
     "reducedMotion": "A script in <head> adds the class motion to <html> only when prefers-reduced-motion is not reduce. Without that class the tape is shown already printed, the scanner never runs (every tag shows its final state and the readout line is complete from the start), the stack pulse does not move and its pause button is hidden, and switching language swaps the text without the falling-tape animation. A media query also turns off every animation and transition and hides the laser. Smooth scrolling is on only for no-preference. The setting is read once at load.",
@@ -75,5 +234,9 @@
       "On laptops shorter than 860 px the one-line description of each tag in the first screen is hidden; it is still in each project sheet.",
       "The page has no mount or teardown: the script runs once at load and leaves a resize listener on the window."
     ]
-  }
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Alex Morgan"
+  ]
 }

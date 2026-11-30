@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Floating Glass Shapes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
+<link rel="stylesheet" href="glass-shapes-3d.css">
+<noscript><style>
+.gs [data-needs-webgl],.gs__presets,.gs__chip,.gs [data-only="live"]{display:none!important}
+.gs [data-only="static"]{display:block!important}
+</style></noscript>
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<main class="gs" data-glass-shapes data-mode="loading" data-preset="violet">
+  <div class="gs__backdrop" aria-hidden="true"></div>
+  <canvas class="gs__canvas" data-gs-canvas role="img" aria-hidden="true" aria-label="Five glass shapes float in front of the headline and bend it"></canvas>
+
+  <header class="gs__header">
+    <div class="gs__brand gs__panel">
+      <svg class="gs__logo" viewBox="0 0 32 32" aria-hidden="true">
+        <defs>
+          <linearGradient id="gs-logo-fill" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#c4b5fd"/>
+            <stop offset=".55" stop-color="#6d28d9"/>
+            <stop offset="1" stop-color="#f59e0b"/>
+          </linearGradient>
+        </defs>
+        <path d="M16 3.5 29 27.5H3Z" fill="url(#gs-logo-fill)"/>
+        <path d="M16 3.5 19.5 27.5" stroke="#f5f3ff" stroke-opacity=".75" stroke-width="1.4" fill="none"/>
+        <path d="M1.5 17.5h8.5" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>Vitrayl</span>
+    </div>
+    <div class="gs__tools">
+      <dl class="gs__readout gs__panel" data-needs-webgl>
+        <div><dt>IOR</dt><dd data-gs-readout="ior">1.50</dd></div>
+        <div><dt>Thickness</dt><dd data-gs-readout="thickness">1.40</dd></div>
+        <div><dt>Dispersion</dt><dd data-gs-readout="dispersion">0.40</dd></div>
+      </dl>
+      <p class="gs__chip gs__panel" role="status"><span class="gs__dot" aria-hidden="true"></span><span data-gs-chip>Warming up…</span></p>
+      <button class="gs__button gs__button--panel gs__pause" type="button" data-gs-pause data-state="playing" data-needs-webgl>
+        <svg class="gs__icon gs__icon--pause" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="3.4" height="12" rx="1.2"/><rect x="11.6" y="4" width="3.4" height="12" rx="1.2"/></svg>
+        <svg class="gs__icon gs__icon--play" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.5 4.2v11.6c0 .8.9 1.3 1.6.8l8.6-5.8c.6-.4.6-1.2 0-1.6L8.1 3.4c-.7-.5-1.6 0-1.6.8Z"/></svg>
+        <span class="gs__pause-text" data-gs-pause-text>Pause motion</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="gs__stage" data-gs-stage>
+    <h1 class="gs__title" data-gs-title>Bend the light.</h1>
+    <!-- CSS glass at the positions of the WebGL shapes: visible while the scene loads and as the static fallback. -->
+    <div class="gs__fallback" aria-hidden="true">
+      <span class="gs__glass gs__ring gs__glass--torus"></span>
+      <span class="gs__glass gs__pill gs__glass--capsule"></span>
+      <span class="gs__glass gs__gem gs__glass--icosahedron"></span>
+      <span class="gs__glass gs__ring gs__glass--torus-small"></span>
+      <span class="gs__glass gs__gem gs__glass--icosahedron-small"></span>
+    </div>
+  </div>
+
+  <div class="gs__foot">
+    <div class="gs__intro gs__panel">
+      <p class="gs__eyebrow">Real-time glass for product heroes</p>
+      <p class="gs__lede" data-only="live">Move your pointer and the glass leans after it; click any shape to send it spinning, or switch the light to restage the scene.</p>
+      <p class="gs__lede" data-only="static">A still frame of the scene, shown when live WebGL is unavailable.</p>
+    </div>
+    <div class="gs__controls gs__panel">
+      <fieldset class="gs__group gs__presets">
+        <legend class="gs__label">Light</legend>
+        <div class="gs__options">
+          <label class="gs__preset"><input class="gs__radio" type="radio" name="gs-preset" value="violet" autocomplete="off" data-gs-preset checked><span class="gs__opt"><span class="gs__swatch" data-swatch="violet" aria-hidden="true"></span>Violet bloom</span></label>
+          <label class="gs__preset"><input class="gs__radio" type="radio" name="gs-preset" value="amber" autocomplete="off" data-gs-preset><span class="gs__opt"><span class="gs__swatch" data-swatch="amber" aria-hidden="true"></span>Amber noon</span></label>
+          <label class="gs__preset"><input class="gs__radio" type="radio" name="gs-preset" value="mint" autocomplete="off" data-gs-preset><span class="gs__opt"><span class="gs__swatch" data-swatch="mint" aria-hidden="true"></span>Mint tide</span></label>
+          <label class="gs__preset"><input class="gs__radio" type="radio" name="gs-preset" value="midnight" autocomplete="off" data-gs-preset><span class="gs__opt"><span class="gs__swatch" data-swatch="midnight" aria-hidden="true"></span>Midnight</span></label>
+        </div>
+      </fieldset>
+      <div class="gs__group" role="group" aria-labelledby="gs-spin-label" data-needs-webgl>
+        <p class="gs__label" id="gs-spin-label">Spin a shape</p>
+        <div class="gs__options">
+          <button class="gs__button" type="button" data-gs-spin="torus">
+            <svg class="gs__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><ellipse cx="10" cy="10" rx="7.5" ry="5.5"/><ellipse cx="10" cy="9.4" rx="3" ry="1.5"/></svg>
+            <span>Torus</span>
+          </button>
+          <button class="gs__button" type="button" data-gs-spin="capsule">
+            <svg class="gs__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6.6" y="2.5" width="6.8" height="15" rx="3.4" transform="rotate(35 10 10)"/></svg>
+            <span>Capsule</span>
+          </button>
+          <button class="gs__button" type="button" data-gs-spin="icosahedron">
+            <svg class="gs__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5 16.5 6.3v7.4L10 17.5l-6.5-3.8V6.3Z"/><path d="m10 2.5 0 4.3m0 0-3.7 6.1h7.4Zm-6.5-.5L10 6.8l6.5-.5M6.3 12.9l-2.8.8m9.4-.8 2.6.8M6.3 12.9 10 17.5l3.7-4.6"/></svg>
+            <span>Icosahedron</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<script type="module" src="glass-shapes-3d.js"></script>
+</body>
+</html>

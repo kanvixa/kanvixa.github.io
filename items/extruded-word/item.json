@@ -4,7 +4,18 @@
   "kind": "3d-element",
   "category": "3D elements / typography",
   "description": "One giant word extruded in 3D stands behind an HTML headline, lit softly and casting a real shadow on the page background. It turns a little toward the pointer and sways gently when idle.",
-  "tags": ["three.js", "3d", "typography", "extruded-text", "hero", "headline", "parallax", "shadow", "no-build", "earthy"],
+  "tags": [
+    "three.js",
+    "3d",
+    "typography",
+    "extruded-text",
+    "hero",
+    "headline",
+    "parallax",
+    "shadow",
+    "no-build",
+    "earthy"
+  ],
   "tier": {
     "value": "M",
     "reason": "A single extruded geometry with two materials, one shadow-casting light and pointer parallax; small scene, careful fit and fallbacks."
@@ -12,33 +23,128 @@
   "free": false,
   "source": {
     "folder": "demos/extruded-word/",
-    "files": ["index.html", "extruded-word.js", "extruded-word.css", "nome_fonte.js"],
+    "files": [
+      "index.html",
+      "extruded-word.js",
+      "extruded-word.css",
+      "nome_fonte.js"
+    ],
     "note": "The module exports CONFIG, mount(root, options) and dispose(). mount returns a teardown function; index.html calls it from an inline module script."
   },
   "files": [
-    { "path": "src/{{brand}}/extruded-word/extruded-word.js", "from": "extruded-word.js", "role": "scene, fit to the stage, parallax, loop, teardown" },
-    { "path": "src/{{brand}}/extruded-word/extruded-word.css", "from": "extruded-word.css", "role": "stage, text overlay, fallback note, state classes" },
-    { "path": "src/{{brand}}/extruded-word/anton-glyphs.js", "from": "nome_fonte.js", "role": "glyph outlines, unchanged, with the license header" },
-    { "path": "src/{{brand}}/extruded-word/ExtrudedWord.<ext>", "from": "index.html", "role": "markup (root, canvas, text, fallback note) plus mount and teardown; extension follows the detected stack (html, jsx, tsx, vue, svelte)" }
+    {
+      "path": "src/{{brand}}/extruded-word/extruded-word.js",
+      "from": "extruded-word.js",
+      "role": "scene, fit to the stage, parallax, loop, teardown"
+    },
+    {
+      "path": "src/{{brand}}/extruded-word/extruded-word.css",
+      "from": "extruded-word.css",
+      "role": "stage, text overlay, fallback note, state classes"
+    },
+    {
+      "path": "src/{{brand}}/extruded-word/anton-glyphs.js",
+      "from": "nome_fonte.js",
+      "role": "glyph outlines, unchanged, with the license header"
+    },
+    {
+      "path": "src/{{brand}}/extruded-word/ExtrudedWord.<ext>",
+      "from": "index.html",
+      "role": "markup (root, canvas, text, fallback note) plus mount and teardown; extension follows the detected stack (html, jsx, tsx, vue, svelte)"
+    }
   ],
   "dependencies": [
-    { "package": "three", "version": "0.185.0", "license": "MIT", "note": "Core plus three/addons/loaders/FontLoader.js and three/addons/geometries/TextGeometry.js." },
-    { "package": "Anton (glyph outlines in nome_fonte.js)", "version": "bundled file", "license": "SIL OFL 1.1 (The Anton Project Authors; stated in the file header)", "note": "Not an npm package. Keep the header comment when the file is moved or renamed." },
-    { "package": "@types/three", "version": "match three 0.185.x", "license": "MIT", "note": "Only for TypeScript projects. Not referenced by the source; version not pinned there." }
+    {
+      "package": "three",
+      "version": "0.185.0",
+      "license": "MIT",
+      "note": "Core plus three/addons/loaders/FontLoader.js and three/addons/geometries/TextGeometry.js."
+    },
+    {
+      "package": "Anton (glyph outlines in nome_fonte.js)",
+      "version": "bundled file",
+      "license": "SIL OFL 1.1 (The Anton Project Authors; stated in the file header)",
+      "note": "Not an npm package. Keep the header comment when the file is moved or renamed."
+    },
+    {
+      "package": "@types/three",
+      "version": "match three 0.185.x",
+      "license": "MIT",
+      "note": "Only for TypeScript projects. Not referenced by the source; version not pinned there."
+    }
   ],
   "media": [
-    { "file": "nome_fonte.js", "type": "font-outlines", "license": "SIL OFL 1.1 (Anton, The Anton Project Authors; stated in the file header)", "note": "Contains only these glyphs: R U A N S I Q E H B and space (uppercase only). mount() throws an Error naming the missing characters for any other letter. To use other letters, convert a font you are licensed to use into three.js typeface JSON (the format read by FontLoader, for example with the open-source facetype.js converter restricted to the characters you need), export the object as the default export of a module and pass it as the font option. The extra fields of the bundled file (alturaMaiuscula) are not used by this item." }
+    {
+      "file": "nome_fonte.js",
+      "type": "font-outlines",
+      "license": "SIL OFL 1.1 (Anton, The Anton Project Authors; stated in the file header)",
+      "note": "Contains only these glyphs: R U A N S I Q E H B and space (uppercase only). mount() throws an Error naming the missing characters for any other letter. To use other letters, convert a font you are licensed to use into three.js typeface JSON (the format read by FontLoader, for example with the open-source facetype.js converter restricted to the characters you need), export the object as the default export of a module and pass it as the font option. The extra fields of the bundled file (alturaMaiuscula) are not used by this item."
+    }
   ],
   "props": [
-    { "name": "--sand / --sage / --ink / --rust / --pad", "where": "extruded-word.css, .extruded-word", "type": "CSS custom properties", "default": "#ddd2b4 / #a9b592 / #1d231c / #b5532a / clamp(20px, 5vw, 72px)", "note": "Page gradient, text color, eyebrow color and the outer margin." },
-    { "name": "word", "where": "extruded-word.js, CONFIG", "type": "string", "default": "RISE", "note": "Every character must exist in font. The bundled glyph file has only R U A N S I Q E H B and space, so HUB, RISE, BASE or SUNRISE work and most other words do not." },
-    { "name": "font", "where": "extruded-word.js, CONFIG", "type": "three.js typeface JSON object", "default": "the default export of nome_fonte.js (Anton)", "note": "Any typeface JSON readable by FontLoader works; the word is fitted by its bounding box." },
-    { "name": "colors", "where": "extruded-word.js, CONFIG", "type": "object of CSS colors", "default": "face #efe8d2, side #b5532a, shadow #1d231c", "note": "Front of the letters, extruded walls, shadow tint. Partial overrides are merged." },
-    { "name": "depth / shadowOpacity / wallGap", "where": "extruded-word.js, CONFIG", "type": "number", "default": "0.3 / 0.3 / 0.55", "note": "Extrusion as a fraction of the font size, shadow strength, and the distance from the letters to the invisible shadow wall (larger = shadow further away)." },
-    { "name": "widthFraction / maxHeightFraction / lift", "where": "extruded-word.js, CONFIG", "type": "number", "default": "0.86 / 0.42 / 0.34", "note": "Fit of the word to the stage and its vertical position. lift is coupled with `top: 54%` of .extruded-word__copy in the CSS." },
-    { "name": "baseTurn / parallax / sway / swaySpeed", "where": "extruded-word.js, CONFIG", "type": "[x, y] in rad / number / number / number", "default": "[0.12, 0.3] / 0.16 / 0.05 / 0.5", "note": "Resting rotation (shows the top and one flank), extra turn at the stage edge (rad, mouse only), idle swing (rad) and its speed (rad/s)." },
-    { "name": "Text", "where": "index.html: .extruded-word__eyebrow, .extruded-word__title, .extruded-word__hint", "type": "HTML", "default": "English placeholder copy", "note": "One eyebrow, one h1 and one instruction line. The hint is hidden in the still frame and in the fallback." },
-    { "name": "maxPixelRatio / reducedMotion / forceFallback", "where": "extruded-word.js, CONFIG", "type": "number / null or boolean / boolean", "default": "2 / null / false", "note": "Upper limit for devicePixelRatio; null follows the OS setting (read once at mount), true or false forces it; true behaves as if WebGL 2 were missing." }
+    {
+      "name": "--sand / --sage / --ink / --rust / --pad",
+      "where": "extruded-word.css, .extruded-word",
+      "type": "CSS custom properties",
+      "default": "#ddd2b4 / #a9b592 / #1d231c / #b5532a / clamp(20px, 5vw, 72px)",
+      "note": "Page gradient, text color, eyebrow color and the outer margin."
+    },
+    {
+      "name": "word",
+      "where": "extruded-word.js, CONFIG",
+      "type": "string",
+      "default": "RISE",
+      "note": "Every character must exist in font. The bundled glyph file has only R U A N S I Q E H B and space, so HUB, RISE, BASE or SUNRISE work and most other words do not."
+    },
+    {
+      "name": "font",
+      "where": "extruded-word.js, CONFIG",
+      "type": "three.js typeface JSON object",
+      "default": "the default export of nome_fonte.js (Anton)",
+      "note": "Any typeface JSON readable by FontLoader works; the word is fitted by its bounding box."
+    },
+    {
+      "name": "colors",
+      "where": "extruded-word.js, CONFIG",
+      "type": "object of CSS colors",
+      "default": "face #efe8d2, side #b5532a, shadow #1d231c",
+      "note": "Front of the letters, extruded walls, shadow tint. Partial overrides are merged."
+    },
+    {
+      "name": "depth / shadowOpacity / wallGap",
+      "where": "extruded-word.js, CONFIG",
+      "type": "number",
+      "default": "0.3 / 0.3 / 0.55",
+      "note": "Extrusion as a fraction of the font size, shadow strength, and the distance from the letters to the invisible shadow wall (larger = shadow further away)."
+    },
+    {
+      "name": "widthFraction / maxHeightFraction / lift",
+      "where": "extruded-word.js, CONFIG",
+      "type": "number",
+      "default": "0.86 / 0.42 / 0.34",
+      "note": "Fit of the word to the stage and its vertical position. lift is coupled with `top: 54%` of .extruded-word__copy in the CSS."
+    },
+    {
+      "name": "baseTurn / parallax / sway / swaySpeed",
+      "where": "extruded-word.js, CONFIG",
+      "type": "[x, y] in rad / number / number / number",
+      "default": "[0.12, 0.3] / 0.16 / 0.05 / 0.5",
+      "note": "Resting rotation (shows the top and one flank), extra turn at the stage edge (rad, mouse only), idle swing (rad) and its speed (rad/s)."
+    },
+    {
+      "name": "Text",
+      "where": "index.html: .extruded-word__eyebrow, .extruded-word__title, .extruded-word__hint",
+      "type": "HTML",
+      "default": "English placeholder copy",
+      "note": "One eyebrow, one h1 and one instruction line. The hint is hidden in the still frame and in the fallback."
+    },
+    {
+      "name": "maxPixelRatio / reducedMotion / forceFallback",
+      "where": "extruded-word.js, CONFIG",
+      "type": "number / null or boolean / boolean",
+      "default": "2 / null / false",
+      "note": "Upper limit for devicePixelRatio; null follows the OS setting (read once at mount), true or false forces it; true behaves as if WebGL 2 were missing."
+    }
   ],
   "a11y": {
     "reducedMotion": "With prefers-reduced-motion: reduce (or ?reduced in the demo, or reducedMotion: true): one still frame, the word rests at baseTurn with its shadow; no animation loop, no input, the hint line is hidden and the root has is-still. The frame is drawn again on resize.",
@@ -55,5 +161,7 @@
       "With JavaScript off, or if the CDN fails without a bundler, the fallback note stays hidden: the stage shows only the background and the text.",
       "The headline overlaps the letters by design; contrast between the text color and both letter colors must be rechecked after any color change."
     ]
-  }
+  },
+  "fictionalContent": false,
+  "inventedNames": []
 }

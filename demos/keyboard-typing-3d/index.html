@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Mechanical Keyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap">
+<link rel="stylesheet" href="keyboard-typing-3d.css">
+<noscript><style>.stage__loading{display:none}</style></noscript>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.0/examples/jsm/"
+  }
+}
+</script>
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="intro">
+      <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Tactil T60 · interactive render</p>
+      <h1>3D mechanical keyboard</h1>
+      <p class="lede">Type on your keyboard or tap the keys: every press sinks the cap and sends a backlight wave rippling across the board.</p>
+    </div>
+    <fieldset class="themes">
+      <legend class="themes__label">Keycap theme</legend>
+      <div class="themes__list">
+        <label class="chip"><input type="radio" name="kb-theme" value="coral" checked><span class="chip__swatch" aria-hidden="true"><i></i><i></i><i></i></span><span>Coral</span></label>
+        <label class="chip"><input type="radio" name="kb-theme" value="lagoon"><span class="chip__swatch" aria-hidden="true"><i></i><i></i><i></i></span><span>Lagoon</span></label>
+        <label class="chip"><input type="radio" name="kb-theme" value="sherbet"><span class="chip__swatch" aria-hidden="true"><i></i><i></i><i></i></span><span>Sherbet</span></label>
+        <label class="chip"><input type="radio" name="kb-theme" value="midnight"><span class="chip__swatch" aria-hidden="true"><i></i><i></i><i></i></span><span>Midnight</span></label>
+      </div>
+    </fieldset>
+  </header>
+
+  <main class="main">
+    <div class="readout" id="kb-readout">
+      <p class="readout__meta"><span class="readout__prev" id="kb-prev" hidden></span><span class="readout__hint" id="kb-hint"><kbd>Enter</kbd> sends the line · <kbd>Esc</kbd> clears it</span></p>
+      <div class="readout__row">
+        <span class="readout__prompt" aria-hidden="true">›</span>
+        <div class="readout__line is-empty" id="kb-line" role="textbox" aria-readonly="true" aria-label="Typed text"><span class="readout__text" id="kb-text"></span><span class="readout__caret" aria-hidden="true"></span><span class="readout__placeholder">Start typing…</span></div>
+        <dl class="stats">
+          <div class="stats__item"><dt>WPM</dt><dd id="kb-wpm">—</dd></div>
+          <div class="stats__item"><dt>Keys</dt><dd id="kb-keys">0</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <section class="stage" id="kb-stage" aria-label="Interactive keyboard">
+      <div class="stage__backdrop" aria-hidden="true"></div>
+      <div class="stage__view" id="kb-view" tabindex="0" role="group" aria-label="3D keyboard. Type on your keyboard or click a key to press it." aria-describedby="kb-status-text"></div>
+      <p class="stage__loading" id="kb-loading"><span class="spinner" aria-hidden="true"></span>Loading the 3D keyboard…</p>
+      <p class="stage__note" id="kb-note" hidden>WebGL is not available here, so this is the CSS version of the keyboard.</p>
+      <noscript><p class="stage__note">Turn on JavaScript to play with the keyboard.</p></noscript>
+    </section>
+
+    <div class="bar">
+      <p class="status" id="kb-status" data-mode="idle"><span class="status__dot" aria-hidden="true"></span><span id="kb-status-text" role="status">Click the board, then type</span></p>
+      <div class="bar__actions">
+        <button class="switch" id="kb-backlight" type="button" role="switch" aria-checked="true"><span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span><span>Backlight</span></button>
+        <button class="btn" id="kb-clear" type="button" disabled><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg><span>Clear text</span></button>
+      </div>
+    </div>
+  </main>
+</div>
+<script type="module" src="keyboard-typing-3d.js"></script>
+</body>
+</html>

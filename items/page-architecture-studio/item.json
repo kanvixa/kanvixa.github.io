@@ -1,0 +1,129 @@
+{
+  "slug": "page-architecture-studio",
+  "title": "Architecture Studio Portfolio Page",
+  "kind": "page",
+  "category": "Landing Pages",
+  "description": "A complete landing page for an architecture studio whose elevations, floor plan, section and site plan are generated as SVG and inked stroke by stroke over a faint pencil underlay. The page includes a filterable project index with a cursor-following preview and inline panels, drawing tabs with a redraw button, a services accordion, a timeline that fills as you scroll, an awards table and a validated enquiry form with sending and success states. It uses a paper, ink and terracotta palette with Instrument Serif display type, and the navigation bar switches to ink over dark sections.",
+  "tags": [
+    "page",
+    "landing-page",
+    "architecture",
+    "portfolio",
+    "svg-line-drawing",
+    "web-animations-api",
+    "editorial",
+    "accordion",
+    "tabs",
+    "contact-form"
+  ],
+  "tier": {
+    "value": "XL",
+    "reason": "Full landing page with eight sections, a procedural SVG drawing kit with a stroke-by-stroke pen animation, a cursor-following preview, ARIA tabs, an accordion, scroll-driven timeline progress, scroll reveals and a validated form."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/page-architecture-studio/",
+    "files": [
+      "index.html",
+      "page-architecture-studio.css",
+      "page-architecture-studio.js",
+      "pt.js"
+    ],
+    "note": "index.html holds the markup. The styles are in page-architecture-studio.css and all behavior plus every drawing is in page-architecture-studio.js. pt.js holds the Brazilian Portuguese strings read by the shared ../i18n.js, which lives outside the item folder and is not needed for a port. The only external request is the Google Fonts stylesheet for Instrument Serif."
+  },
+  "files": [
+    {
+      "path": "pages/{{brand}}/page-architecture-studio.tsx",
+      "from": "index.html",
+      "role": "the page component with the nav, hero, project index, featured project, practice, studio, awards, contact and footer markup, keeping every id, aria attribute and data-* hook (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-architecture-studio.css",
+      "from": "page-architecture-studio.css",
+      "role": "design tokens, layout, drawing styles, keyframes, responsive and reduced-motion rules, scoped to the page root (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/architecture-drawings.ts",
+      "from": "page-architecture-studio.js",
+      "role": "the drawing kit (L, R, C, P, X, svg, ground, person, tree, dimH, level, north, sawtooth), ELEV, heroDrawing, planDrawing, sectionDrawing, siteDrawing, the DRAWINGS map, renderDrawing and penDraw with PEN and DRAW_CAP"
+    },
+    {
+      "path": "pages/{{brand}}/use-architecture-studio.ts",
+      "from": "page-architecture-studio.js",
+      "role": "the page behavior: nav state and mobile menu, filters, inline panels and floating preview, tabs, accordion, timeline progress, scroll reveal and contact form, with full teardown"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Instrument Serif",
+      "version": "Google Fonts css2, ital@0;1 (400 regular and italic), display=swap",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Instrument+Serif"
+    }
+  ],
+  "props": [
+    { "name": "--paper / --paper-2 / --white", "where": "page-architecture-studio.css, :root", "type": "CSS color", "default": "#EDEAE4 / #E3DFD7 / #FFFFFF", "note": "The page background, the Studio section background and the drawing sheets. The nav glass uses rgba(237, 234, 228, .86), which is --paper written out." },
+    { "name": "--ink", "where": "page-architecture-studio.css, :root", "type": "CSS color", "default": "#141414", "note": "Text, dark sections and the nav in its .is-dark state (rgba(20, 20, 20, .86)). Several rgba(20, 20, 20, …) borders and shadows repeat this value." },
+    { "name": "--accent / --accent-hover / --accent-text / --accent-light", "where": "page-architecture-studio.css, :root", "type": "CSS color", "default": "#C2552D / #AB4724 / #A3401C / #E07A52", "note": "--accent-text is the accent for small text on paper and --accent-light the accent for small text on ink. rgba(194, 85, 45, …) repeats --accent in the hero glow, .btn--accent shadows, the field focus ring and the reached timeline dot, and the brand mark in index.html strokes #C2552D inline. These values must all change together." },
+    { "name": "--muted / --muted-light", "where": "page-architecture-studio.css, :root", "type": "CSS color", "default": "#5A5F57 / #A9ADA5", "note": "Body text on paper and on ink." },
+    { "name": "--dw-ink / --dw-accent / --dw-dim / --dw-text / --dw-ghost", "where": "page-architecture-studio.css, :root", "type": "CSS color / number", "default": "var(--ink) / var(--accent) / #6E736B / #4C5049 / .3", "note": "Stroke colors of the SVG drawings and the opacity of the pencil underlay." },
+    { "name": "--serif / --sans / --mono", "where": "page-architecture-studio.css, :root", "type": "font stack", "default": "\"Instrument Serif\", \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif / ui-sans-serif, system-ui, … / ui-monospace, \"SF Mono\", …" },
+    { "name": "--gutter / --max / --nav-h / --section-y", "where": "page-architecture-studio.css, :root", "type": "CSS length", "default": "clamp(20px, 4vw, 56px) / 1360px / 72px / clamp(80px, 9vw, 144px)", "note": "--nav-h also sets scroll-padding-top, the hero min-height, the mobile menu offset and the sticky offsets of the featured drawings and the studio intro." },
+    { "name": "--ease-out", "where": "page-architecture-studio.css, :root", "type": "CSS easing", "default": "cubic-bezier(.16, 1, .3, 1)" },
+    { "name": "--preview-w", "where": "page-architecture-studio.css, :root", "type": "CSS length", "default": "340px", "note": "Width of the floating hover preview." },
+    { "name": "PEN", "where": "page-architecture-studio.js", "type": "object", "default": "{ msPerUnit: 2.6, minStroke: 90, maxStroke: 780, overlap: 0.36, textFade: 420, ease: 'cubic-bezier(.55,.05,.35,1)' }", "note": "Stroke duration is length × msPerUnit, clamped to minStroke..maxStroke. The next stroke starts after overlap × the previous duration. Labels fade in over textFade ms." },
+    { "name": "DRAW_CAP", "where": "page-architecture-studio.js", "type": "object, ms", "default": "{ hero: 3600, preview: 1400, inline: 2200, featured: 2800, check: 900 }", "note": "The longest total time each drawing may take. Longer plans are scaled down to fit." },
+    { "name": "PREVIEW_FOLLOW / PREVIEW_GAP", "where": "page-architecture-studio.js", "type": "number 0..1 / px", "default": "0.18 / 28" },
+    { "name": "PREVIEW_MIN_WIDTH", "where": "page-architecture-studio.js", "type": "px", "default": "900", "note": "Coupled with the CSS rule @media (hover: none), (pointer: coarse), (max-width: 899px) that hides .preview." },
+    { "name": "ROW_STAGGER / REVEAL_STAGGER", "where": "page-architecture-studio.js", "type": "ms", "default": "45 / 90", "note": "Delay between rows after a filter change, and between .rv children of a [data-stagger] group." },
+    { "name": "REVEAL_MARGIN", "where": "page-architecture-studio.js", "type": "IntersectionObserver rootMargin", "default": "'0px 0px -8% 0px'" },
+    { "name": "SEND_DELAY", "where": "page-architecture-studio.js", "type": "ms", "default": "1100", "note": "Simulated sending time. The form makes no network request." },
+    { "name": "MIN_MESSAGE", "where": "page-architecture-studio.js", "type": "characters", "default": "20", "note": "Coupled with the error text 'A few more words, please (at least 20 characters).' in the script and its entry in pt.js." },
+    { "name": "MENU_BREAKPOINT", "where": "page-architecture-studio.js", "type": "px", "default": "880", "note": "Coupled with @media (max-width: 880px) in the CSS. Above this width the mobile menu is closed on resize." }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce, smooth anchor scrolling is turned off. The hero text appears without its rise and the .rv blocks are visible at once with no reveal transition. The timeline is shown fully filled with every dot reached, and the script attaches no scroll tracking to it. Every drawing (hero, inline rows, preview, featured tabs, success check) shows its ink complete at once, with no pen animation. The hero status never switches to 'Drawing…'. The unfold and fade animations of row panels, service panels, tab panels, the mobile menu, the success panel and the filtered rows are removed. The floating preview jumps to the cursor with no easing, no fade and no tilt. The hover slides of row names, service titles, award names and button icons are removed, while their color changes remain. The busy spinner and the status blink are static. The nav link underline, the button press scale, the menu icon morph and the color fades still transition. The script reads the preference at load for the timeline and the reveals, and again at each call for the drawings, the preview and the filters.",
+    "other": [
+      "A skip link goes to #main. The page uses header, nav (aria-label 'Main'), main, section elements labelled by their headings, and footer landmarks.",
+      "The mobile menu toggle exposes aria-expanded and aria-controls. Escape closes the menu and returns focus to the toggle, and choosing a link closes it.",
+      "The filter chips are buttons with aria-pressed in a labelled group. The project count is an aria-live polite region.",
+      "Project rows and service headings are buttons with aria-expanded and aria-controls. Service panels are regions labelled by their button.",
+      "The drawing tabs follow the ARIA tabs pattern: roving tabindex, aria-selected, ArrowLeft, ArrowRight, Home and End with wrap-around, and focusable tab panels.",
+      "Each generated drawing is an svg with role=img and an aria-label. The floating preview is aria-hidden because the same elevation opens inline in each row.",
+      "The awards table has a visually hidden caption and column headers with scope.",
+      "Form fields have labels. Errors are linked with aria-describedby and set aria-invalid. On a failed submit, focus moves to the first invalid field. The submit button sets aria-busy while sending, and focus moves to the success panel.",
+      "Every interactive element shows a 2px accent :focus-visible outline. Contrast values are commented in the palette (muted text 5.4:1 on paper, muted-light text 8:1 on ink)."
+    ],
+    "gaps": [
+      "The floating preview only responds to a fine pointer at 900 px and above. Keyboard and touch users reach the same drawing through the inline panel.",
+      "Annotation text inside the drawings is not exposed separately, because each drawing is a single role=img.",
+      "At 720 px and below the awards table is restyled with display: block and grid, which can remove its table semantics in some browsers.",
+      "Form errors are not in a live region. They are announced through aria-describedby when the field receives focus.",
+      "The 'Drawing…' / 'Drawn' status in the hero title block is not announced.",
+      "While a mouse is over the project list, the rows that are not hovered drop to 42% opacity, which lowers their contrast.",
+      "Without JavaScript the copy is readable, but the drawings stay empty, project rows, filters, tabs and Redraw do nothing, and below 880 px the menu links are hidden.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Skelvå",
+    "Halde Library",
+    "Fjellgate Housing",
+    "Casa Sal",
+    "Vesla Ferry Terminal",
+    "Brisol Works",
+    "Ostra Market Hall",
+    "Brygge Studios",
+    "Kirkeby Chapel",
+    "Nordkyst Cultural Trust",
+    "Ingrid Vestrheim",
+    "Tomás Arruda",
+    "Tvarne Timber Prize",
+    "Kestrel Award for Public Interiors",
+    "Brennholm Housing Review",
+    "Salvado Medal for Coastal Architecture",
+    "Fjordlys Civic Space Award",
+    "Skjoldmark Prize for Emerging Practices"
+  ]
+}

@@ -113,5 +113,9 @@
       "The contrast of the letter colors against the background was not measured.",
       "Not run in a browser by the author: the code was checked for syntax and its selectors were read against the markup, nothing more."
     ]
-  }
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Nuvrek Labs"
+  ]
 }

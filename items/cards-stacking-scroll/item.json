@@ -1,0 +1,255 @@
+{
+  "slug": "cards-stacking-scroll",
+  "title": "Stacking Cards on Scroll",
+  "kind": "section",
+  "category": "Scroll Sections",
+  "description": "A product-tour section where four colored module cards pin under numbered folder tabs and stack on top of each other as you scroll. Each covered card shrinks and dims, the tab of the front card lights up, and the product mock inside each card builds itself in with staggered bars, rings and checklists. Tabs jump straight to any card, and reduced motion or short viewports get a plain list of the same cards.",
+  "tags": [
+    "scroll",
+    "sticky",
+    "stacking-cards",
+    "cards",
+    "tabs",
+    "product-tour",
+    "saas",
+    "reveal",
+    "container-queries"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "A single section with real logic: CSS sticky stacking driven by a scroll-scheduled script that computes per-card scale, dim and tab counter-shift, plus tab jumps, overflow detection, an IntersectionObserver reveal and a full teardown."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/cards-stacking-scroll/",
+    "files": [
+      "index.html",
+      "cards-stacking-scroll.css",
+      "cards-stacking-scroll.js",
+      "pt.js"
+    ],
+    "note": "Styles live in cards-stacking-scroll.css; its first block, 'Page shell (demo only)', styles *, html and body for the demo page. index.html loads Bricolage Grotesque from Google Fonts. pt.js and ../i18n.js only provide the storefront's Brazilian Portuguese translation; i18n.js is shared by the storefront and is not part of this item."
+  },
+  "files": [
+    {
+      "path": "sections/{{brand}}/cards-stacking-scroll.tsx",
+      "from": "index.html, cards-stacking-scroll.js",
+      "role": "the section markup (header, ordered list of four card items with tabs, copy and role=\"img\" mocks, outro) and an effect that calls initStack on the section root after mount and calls the returned destroy on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "sections/{{brand}}/cards-stacking-scroll.css",
+      "from": "cards-stacking-scroll.css",
+      "role": "tokens on .cs-section, list and stacking layouts, tabs, card variants, mock styles, reveal choreography and breakpoints as global CSS, without the demo page-shell rules (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Bricolage Grotesque",
+      "version": "Google Fonts css2, variable axes opsz 12..96 and wght 600..800, display=swap",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+    }
+  ],
+  "props": [
+    {
+      "name": "--cs-count",
+      "where": "cards-stacking-scroll.css, .cs-section",
+      "type": "integer",
+      "default": "4",
+      "note": "Must equal the number of [data-stack-item] elements. Tab width, card height and margins are derived from it. Each item also needs an inline --i from 0 to count - 1."
+    },
+    {
+      "name": "--i",
+      "where": "index.html, inline style on each .cs-item",
+      "type": "integer",
+      "default": "0, 1, 2, 3",
+      "note": "Card position; sets the sticky top, the bottom margin and the tab's horizontal slot."
+    },
+    {
+      "name": "--cs-card-max",
+      "where": "cards-stacking-scroll.css, .cs-section",
+      "type": "CSS length",
+      "default": "580px (760px at max-width 899px)",
+      "note": "Upper limit of the stacked card height; --cs-card-h is the smaller of this and the viewport height minus the stack offsets."
+    },
+    {
+      "name": "--cs-card-radius",
+      "where": "cards-stacking-scroll.css, .cs-section",
+      "type": "CSS length",
+      "default": "28px (20px at max-width 600px)",
+      "note": "Also feeds --cs-tab-inset and the mock radius."
+    },
+    {
+      "name": "--cs-tab-h / --cs-tab-gap / --cs-tab-max / --cs-tab-fillet",
+      "where": "cards-stacking-scroll.css, .cs-section",
+      "type": "CSS length",
+      "default": "40px / 8px / 176px / 12px (34px / 6px / 176px / 8px at max-width 600px)",
+      "note": "--cs-tab-h is part of --cs-stack-top, --cs-stack-gap, the list top padding and the card scroll-margin-top."
+    },
+    {
+      "name": "--cs-stack-top",
+      "where": "cards-stacking-scroll.css, .cs-section",
+      "type": "CSS length",
+      "default": "calc(var(--cs-tab-h) + clamp(12px, 3vh, 28px))",
+      "note": "Sticky top of the first card. Add the height of a fixed site header here; the script reads the resulting sticky top for tab jumps."
+    },
+    {
+      "name": "--cs-stack-step",
+      "where": "cards-stacking-scroll.css, .cs-section",
+      "type": "CSS length",
+      "default": "clamp(14px, 1.4vw + 6px, 26px) (12px at max-width 600px)",
+      "note": "Vertical offset between pinned cards."
+    },
+    {
+      "name": "--cs-stack-bottom / --cs-stack-gap / --cs-hold",
+      "where": "cards-stacking-scroll.css, .cs-section",
+      "type": "CSS length",
+      "default": "clamp(12px, 3vh, 32px) / calc(var(--cs-tab-h) + clamp(32px, 8vh, 72px)) / clamp(64px, 16vh, 160px)",
+      "note": "Space kept under the stack, gap between cards in the list, and the extra scroll the finished stack stays pinned before it releases."
+    },
+    {
+      "name": "--cs-fade",
+      "where": "cards-stacking-scroll.css, .cs-section",
+      "type": "CSS length",
+      "default": "28px (24px at max-width 600px)",
+      "note": "Height of the mask fade on a mock that the script marks with is-clipped."
+    },
+    {
+      "name": "--cs-paper / --cs-ink / --cs-indigo / --cs-coral / --cs-green / --cs-muted",
+      "where": "cards-stacking-scroll.css, .cs-section",
+      "type": "CSS color",
+      "default": "#F4F1EC / #1A1A1A / #5B5BD6 / #FF7F50 / #20B486 / #5C5850",
+      "note": "Card variants map these through --card-bg, --card-fg, --card-copy, --card-kicker, --card-glow, --mock-bg and --now on .cs-card, .cs-card--onboard, .cs-card--grow and .cs-card--pay."
+    },
+    {
+      "name": "--cs-display / --cs-body",
+      "where": "cards-stacking-scroll.css, .cs-section",
+      "type": "CSS font-family",
+      "default": "\"Bricolage Grotesque\",ui-sans-serif,system-ui,sans-serif / ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif"
+    },
+    {
+      "name": "--cs-ease",
+      "where": "cards-stacking-scroll.css, .cs-section",
+      "type": "CSS easing",
+      "default": "cubic-bezier(.22,1,.36,1)",
+      "note": "Used by the reveal transforms, meters, chart bars and progress ring."
+    },
+    {
+      "name": "--d",
+      "where": "index.html, inline style on [data-reveal] elements",
+      "type": "integer",
+      "default": "0 to 5 per mock",
+      "note": "Reveal stagger: delay is 140ms + --d × 80ms (meters and bars 320ms + --d × 80ms)."
+    },
+    {
+      "name": "--w / --h",
+      "where": "index.html, inline style on meter, pair and chart elements",
+      "type": "number 0 to 1",
+      "default": "per element, for example .72 and .84",
+      "note": "Bar length (scaleX) and chart bar height."
+    },
+    {
+      "name": "stroke-dashoffset of .cs-ring-value",
+      "where": "cards-stacking-scroll.css",
+      "type": "number",
+      "default": "36",
+      "note": "100 minus the 64% label in index.html; change both together."
+    },
+    {
+      "name": "STACK_QUERY",
+      "where": "cards-stacking-scroll.js",
+      "type": "media query string",
+      "default": "'(prefers-reduced-motion: no-preference) and (min-height: 36rem)'",
+      "note": "Must stay identical to the stacking @media rule in the CSS."
+    },
+    {
+      "name": "MOTION_QUERY",
+      "where": "cards-stacking-scroll.js",
+      "type": "media query string",
+      "default": "'(prefers-reduced-motion: no-preference)'",
+      "note": "Gates the mock reveal and smooth tab jumps."
+    },
+    {
+      "name": "SCALE_STEP / MIN_SCALE",
+      "where": "cards-stacking-scroll.js",
+      "type": "number",
+      "default": "0.025 / 0.925",
+      "note": "Scale lost per card stacked on top, and its floor."
+    },
+    {
+      "name": "DIM_STEP / MAX_DIM",
+      "where": "cards-stacking-scroll.js",
+      "type": "number",
+      "default": "0.1 / 0.3",
+      "note": "Brightness lost per card stacked on top, and its cap."
+    },
+    {
+      "name": "FRONT_AT",
+      "where": "cards-stacking-scroll.js",
+      "type": "number 0 to 1",
+      "default": "0.5",
+      "note": "Arrival progress at which a card becomes the front card (is-front, aria-current on its tab)."
+    },
+    {
+      "name": "REVEAL_AT",
+      "where": "cards-stacking-scroll.js",
+      "type": "number 0 to 1",
+      "default": "0.85",
+      "note": "A card's mock reveals when its top passes this fraction of the viewport height."
+    },
+    {
+      "name": "JUMP_PADDING",
+      "where": "cards-stacking-scroll.js",
+      "type": "number (px)",
+      "default": "16",
+      "note": "Space kept above a tab when jumping to a card in list mode."
+    },
+    {
+      "name": "STACK_ROOT / FIT_SELECTOR / CLIPPED_CLASS",
+      "where": "cards-stacking-scroll.js",
+      "type": "string",
+      "default": "'[data-stack-root]' / '.cs-mock' / 'is-clipped'",
+      "note": "is-clipped is styled in the stacking @media rule."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the cards render as a plain vertical list: no sticky pinning, no scaling or dimming, the 'Scroll to stack all four modules' hint is hidden, every mock is shown complete at once (the script marks every card is-revealed and never sets data-motion), the live dot never pulses, and tab clicks jump instantly with scrollTo behavior 'auto'. The same list layout is used when the viewport is shorter than 36rem, but there the reveal and smooth tab jumps stay on.",
+    "other": [
+      "The section is a <section> labelled by its h2; the cards are an ordered list, and each card is an <article> labelled by its h3.",
+      "Each tab is a real link to its card's id, reachable by keyboard, with an inset 2px :focus-visible outline; without JavaScript the links still jump natively.",
+      "Clicking or activating a tab moves focus to the card article (tabindex=\"-1\"), which shows a 3px :focus-visible outline.",
+      "While stacking, the front card's tab carries aria-current=\"true\".",
+      "Each product mock is a single role=\"img\" with an aria-label summary; candidate names and avatar initials are drawn with CSS attr() from data attributes, so they are not read separately.",
+      "Below 600px wide the tab labels are visually hidden but stay in the link's accessible name.",
+      "The closing figures are a <dl>; the fine print states that the brand is fictional.",
+      "Calculated contrast of card text: white on #5B5BD6 about 5.4:1, #1A1A1A on #FF7F50 about 7:1, #1A1A1A on #20B486 about 6.6:1, #5C5850 on #F4F1EC about 6.3:1."
+    ],
+    "gaps": [
+      "Outside reduced motion, the live dot on card 01 pulses without end while that card is the front card and the section is on screen; there is no pause control.",
+      "The script listens to window scroll and reads window.scrollY, so it assumes the page itself scrolls.",
+      "Browsers without overflow: clip, color-mix() or container queries lose the decoration clipping, the tab number pill tint or the compact mock layouts respectively.",
+      "The hint text and the four hint tiles say four modules and do not follow --cs-count.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Tessendi",
+    "Tessendi HR",
+    "Tessendi Recruit",
+    "Tessendi Onboard",
+    "Tessendi Grow",
+    "Tessendi Pay",
+    "Noor Haddad",
+    "Theo Lindqvist",
+    "Mila Kowalczyk",
+    "Sana Mirza",
+    "Ravi Okafor",
+    "Ines Duarte",
+    "Elsa Brandt",
+    "Aiko Tanaka",
+    "Ana Ruiz",
+    "Kofi",
+    "Jonah Pike"
+  ]
+}

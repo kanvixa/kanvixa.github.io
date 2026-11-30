@@ -35,7 +35,7 @@ const SISTEMAS = {
     ] },
   },
   gria: {
-    nome: 'Ledgra', linha: 'Finance and accounting in one place, with month-end close in sight.', cor: '#0b4a8f',
+    nome: 'Balvio', linha: 'Finance and accounting in one place, with month-end close in sight.', cor: '#0b4a8f',
     numeros: [[2314, 'entries this month'], [96, 'accounts reconciled'], [7, 'open issues'], [3, 'days to close']],
     tabela: { titulo: "Today's reconciliation", colunas: ['Account', 'Transactions', 'Status', 'Owner'], linhas: [
       ['Main bank account', '184', 'reconciled', 'Marina'],

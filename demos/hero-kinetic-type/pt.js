@@ -4,7 +4,7 @@ window.KX_PT = {
   'Book a demo': 'Agende uma demo',
   'Campaign studio for small teams': 'Estúdio de campanhas para times pequenos',
   'Design bolder pages. Build faster brands. Launch louder stories. Scale smarter products.': 'Crie páginas ousadas. Construa marcas fortes. Lance histórias vibrantes. Escale produtos melhores.',
-  'Write once, publish in every format. Loudmouth turns one idea into landing pages, launch posts and pitch decks that look like they came from the same brand.': 'Escreva uma vez, publique em todos os formatos. A Loudmouth transforma uma ideia em landing pages, posts de lançamento e pitch decks com cara de uma marca só.',
+  'Write once, publish in every format. Brashwell turns one idea into landing pages, launch posts and pitch decks that look like they came from the same brand.': 'Escreva uma vez, publique em todos os formatos. A Brashwell transforma uma ideia em landing pages, posts de lançamento e pitch decks com cara de uma marca só.',
   'Start for free': 'Comece grátis',
   'See real campaigns': 'Veja campanhas reais',
 };

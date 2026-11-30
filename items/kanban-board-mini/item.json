@@ -1,0 +1,236 @@
+{
+  "slug": "kanban-board-mini",
+  "title": "Mini Kanban Board",
+  "kind": "component",
+  "category": "Data Display",
+  "description": "A compact four-column kanban board where you move cards by mouse drag, touch press-and-hold or the keyboard, and a placeholder slot opens where the card will land. Column counts, WIP-limit meters and warnings, a done-progress bar and an over-limit alert are recalculated from the DOM on every move, and a Reset button restores the starting order. It comes in a light comfortable variant and a dark compact variant, with live-region announcements and a reduced-motion mode.",
+  "tags": [
+    "kanban",
+    "drag-and-drop",
+    "board",
+    "wip-limit",
+    "keyboard-accessible",
+    "flip-animation",
+    "pointer-events",
+    "live-region",
+    "task-management"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "A single component with real logic: pointer, touch-hold and keyboard moves, slot hit-testing, edge auto-scroll, FLIP and settle animations, derived WIP states, reset and a teardown function."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/kanban-board-mini/",
+    "files": [
+      "index.html",
+      "kanban-board-mini.css",
+      "kanban-board-mini.js",
+      "pt.js"
+    ],
+    "note": "index.html holds the markup of two boards on a demo stage. Styles are in kanban-board-mini.css and behavior is in kanban-board-mini.js. pt.js holds the Brazilian Portuguese strings for the storefront, and ../i18n.js is the shared demo loader; a port needs neither. The only external request is the Google Fonts stylesheet for Plus Jakarta Sans."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/kanban-board-mini-core.ts",
+      "from": "kanban-board-mini.js",
+      "role": "the framework-free engine: exports initBoard(root) and returns its destroy function; replaces the auto-init at load and the window.KanbanMini global (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/kanban-board-mini.tsx",
+      "from": "index.html",
+      "role": "the board markup (header, keyboard hint, columns, cards, help text, live region, drag layer) rendered once from data, with initBoard called in an effect on the root ref and destroy on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/kanban-board-mini.css",
+      "from": "kanban-board-mini.css",
+      "role": "the board, theme, density, card, slot, meter and reduced-motion rules as a global stylesheet, without the demo page rules"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Plus Jakarta Sans",
+      "version": "Google Fonts css2, weights 400, 500, 600, 700, 800",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Plus+Jakarta+Sans"
+    }
+  ],
+  "props": [
+    {
+      "name": "BOARD_SELECTOR",
+      "where": "kanban-board-mini.js",
+      "type": "CSS selector string",
+      "default": "'[data-kanban]'",
+      "note": "Used only by the auto-init at the bottom of the script."
+    },
+    {
+      "name": "DRAG_THRESHOLD",
+      "where": "kanban-board-mini.js",
+      "type": "number (px)",
+      "default": "5",
+      "note": "Distance a mouse or pen travels before a press becomes a drag."
+    },
+    {
+      "name": "TOUCH_HOLD_MS / TOUCH_SLOP",
+      "where": "kanban-board-mini.js",
+      "type": "number (ms) / number (px)",
+      "default": "240 / 8",
+      "note": "A touch drag starts after a 240 ms hold. If the finger moves more than 8 px first, the press is dropped so the swipe scrolls."
+    },
+    {
+      "name": "SLOT_MS / SETTLE_MS / MOVE_MS / LIFT_MS / PULSE_MS",
+      "where": "kanban-board-mini.js",
+      "type": "number (ms)",
+      "default": "220 / 260 / 200 / 200 / 340",
+      "note": "Slot open and close, release flight into the slot, keyboard and reset FLIP glide, tilt in and out, count bump."
+    },
+    {
+      "name": "EDGE_ZONE / MAX_SCROLL_STEP",
+      "where": "kanban-board-mini.js",
+      "type": "number (px) / number (px per frame)",
+      "default": "56 / 16",
+      "note": "Auto-scroll of the columns and of the window while dragging near an edge."
+    },
+    {
+      "name": "HIT_MARGIN_X / HIT_MARGIN_Y",
+      "where": "kanban-board-mini.js",
+      "type": "number (px)",
+      "default": "24 / 48",
+      "note": "Margin around .kb-scroll that still counts as over the board. Beyond it, the slot returns to the card's origin."
+    },
+    {
+      "name": "DRAG_ROTATE / DRAG_SCALE",
+      "where": "kanban-board-mini.js",
+      "type": "CSS angle string / number string",
+      "default": "'-2deg' / '1.04'",
+      "note": "Coupled with rotate and scale in .kb-card.is-dragging in kanban-board-mini.css. Change both together."
+    },
+    {
+      "name": "CARRY_ROTATE / CARRY_SCALE",
+      "where": "kanban-board-mini.js",
+      "type": "CSS angle string / number string",
+      "default": "'-1.5deg' / '1.03'",
+      "note": "Coupled with rotate and scale in .kb-card.is-lifted in kanban-board-mini.css. Change both together."
+    },
+    {
+      "name": "EASE_OUT / EASE_POP",
+      "where": "kanban-board-mini.js",
+      "type": "CSS easing string",
+      "default": "'cubic-bezier(.2,.8,.2,1)' / 'cubic-bezier(.34,1.56,.64,1)'",
+      "note": "Same values as --ease-out and --ease-pop in :root of the stylesheet."
+    },
+    {
+      "name": "data-wip",
+      "where": "index.html, each .kb-col",
+      "type": "integer, 0 = no limit",
+      "default": "Light board 5 / 3 / 2 / 0; dark board 4 / 2 / 2 / 0",
+      "note": "Coupled with the static .kb-count__limit text ('/5' and so on), which the script never rewrites. A column with 0 should use .kb-meter--none and no .kb-count__limit."
+    },
+    {
+      "name": "data-kb-done",
+      "where": "index.html, one .kb-col per board",
+      "type": "boolean attribute",
+      "default": "on the fourth column (Done / Resolved)",
+      "note": "Drives the 'X of Y done' summary, the progress bar and the check on card titles."
+    },
+    {
+      "name": "--col-dot",
+      "where": "index.html, inline style on each .kb-col",
+      "type": "CSS color",
+      "default": "Light #8E8CA8, #6E56CF, #F5A524, #22A06B; dark #ABAAC6, #9C88FF, #F5A524, #4ADE9B",
+      "note": "Falls back to --kb-accent."
+    },
+    {
+      "name": "kb--dark / kb--compact",
+      "where": "index.html, class on .kb",
+      "type": "modifier class",
+      "default": "light board: neither; dark board: both"
+    },
+    {
+      "name": "--kb-board / --kb-col / --kb-card / --kb-text / --kb-sub",
+      "where": "kanban-board-mini.css, .kb",
+      "type": "CSS color",
+      "default": "#FFFFFF / #F3F2F8 / #FFFFFF / #1C1C28 / #5D5D72 (.kb--dark: #1C1C28 / #24243A / #2E2E48 / #F6F6F9 / #ABAAC6)"
+    },
+    {
+      "name": "--kb-accent / --kb-accent-ink / --kb-on-accent",
+      "where": "kanban-board-mini.css, .kb",
+      "type": "CSS color",
+      "default": "#6E56CF / #5A42BF / #FFFFFF (.kb--dark: #9C88FF / #C8BCFF / #1C1C28)",
+      "note": "--kb-accent-soft, --kb-track and the --kb-check stroke color are written out separately per theme and should follow the accent."
+    },
+    {
+      "name": "--kb-warn / --kb-warn-ink / --kb-warn-soft",
+      "where": "kanban-board-mini.css, .kb",
+      "type": "CSS color",
+      "default": "#F5A524 / #8A5300 / rgba(245, 165, 36, .18) (.kb--dark ink #F7B94F, soft rgba(245, 165, 36, .16))"
+    },
+    {
+      "name": "--kb-gap",
+      "where": "kanban-board-mini.css, .kb",
+      "type": "CSS length",
+      "default": "8px",
+      "note": "Space between cards. The slot height is --kb-slot-h plus --kb-gap."
+    },
+    {
+      "name": "--kb-card-pad / --kb-card-radius / --kb-title-size",
+      "where": "kanban-board-mini.css, .kb",
+      "type": "CSS length",
+      "default": "12px / 12px / 14px (.kb--compact: 8px 12px / 10px / 13px)"
+    },
+    {
+      "name": "--kb-col-gap / --kb-col-w",
+      "where": "kanban-board-mini.css, .kb",
+      "type": "CSS length / grid track size",
+      "default": "12px / minmax(min(72vw, 264px), 1fr)"
+    },
+    {
+      "name": "--kb-empty-min / --kb-scroll-room",
+      "where": "kanban-board-mini.css, .kb",
+      "type": "CSS length",
+      "default": "136px / 16px",
+      "note": "Height of the empty-column drop well; space under the columns so a lifted card's shadow is not clipped (also used as a negative margin)."
+    },
+    {
+      "name": "--kb-team-size / --kb-team-overlap",
+      "where": "kanban-board-mini.css, .kb",
+      "type": "CSS length",
+      "default": "30px / 6px"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce, the script skips every Web Animations call. The check runs on each action, so switching the setting takes effect without a reload. There is no tilt-in on pick-up and no slot open or close animation. A released card is placed in its slot at once, with no settle flight. Keyboard moves and Reset jump instead of gliding (no FLIP), and the count pills do not bump. Keyboard focus moves call scrollIntoView with behavior 'auto' instead of 'smooth'. The stylesheet removes the transitions on cards, lifted cards, columns, count pills, the Reset button, the progress fill and the meter segments. It also removes the pop of the slot well and the grow of new meter segments, and the hover lift of cards. Dragging, keyboard carry, the slot, the WIP states and the announcements all still work. The dragged card keeps a static -2deg tilt and the carried card a static -1.5deg tilt. The component has no infinite animation in any mode.",
+    "other": [
+      "Each card is an <li tabindex=\"0\"> in an <ol> labelled by its column heading. Each column is a <section> labelled by its <h3>, and every card gets aria-describedby pointing to a visually hidden help sentence.",
+      "Keyboard: arrows move focus between cards. Space or Enter picks a card up, arrows move it within and across columns, Space or Enter drops it, and Escape returns it to its origin. Tabbing away while carrying drops the card where it is.",
+      "A polite live region announces pick-up, each position, drops, cancels, column and edge limits, WIP-limit breaches and the reset.",
+      "Escape also cancels a pointer drag. A drag is cancelled when the tab is hidden or the pointer is cancelled.",
+      "Cards show a 2px accent outline on :focus-visible, and the Reset button a 2px accent outline with a 2px offset.",
+      "Reset uses aria-disabled instead of disabled, so it stays in the tab order while the board is in its starting order.",
+      "Avatars are aria-hidden, and visually hidden 'Assignee:' and 'Story points:' text gives their meaning.",
+      "On touch and coarse pointers the keyboard hint is replaced by 'Press and hold a card to drag it'. A short swipe still scrolls the columns.",
+      "Secondary text (--kb-sub) is above 4.5:1 against both the board and the column backgrounds in each theme."
+    ],
+    "gaps": [
+      "Not tested with a screen reader.",
+      "The drag state is conveyed only through the live region and the help text. There is no aria-roledescription or listbox pattern on the cards.",
+      "A dragged card keeps a 0.26s box-shadow transition under reduced motion, because .kb-card.is-dragging sets its own transition.",
+      "Browsers without color-mix() lose the column target and over-limit tints, the empty-well and slot styling, and the Reset hover color.",
+      "The order lives only in the DOM. The component emits no change event and does not persist the board."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Vellicor",
+    "Vellicor Mobile",
+    "Drovanta",
+    "Drovanta Platform",
+    "Mira Okafor",
+    "Dario Kim",
+    "Rhea Tan",
+    "Sami Petrov",
+    "Noor Haddad",
+    "Ivo Lind",
+    "Cass Mbeki"
+  ]
+}

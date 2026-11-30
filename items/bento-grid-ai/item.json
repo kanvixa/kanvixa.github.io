@@ -1,0 +1,115 @@
+{
+  "slug": "bento-grid-ai",
+  "title": "AI Features Bento Grid",
+  "kind": "section",
+  "category": "Bento Grids",
+  "description": "A six-tile bento section for an AI design tool where each feature tile is a live demo you can replay: prompt to wireframe, voice note to brief, instant localization, palette extraction from a canvas image and an animated usage meter. A model picker restyles the whole grid by transitioning registered accent color properties, and a ring sweeps outward across the tiles from the picker. Every tile opens in its finished state and nothing plays until a visitor presses a play button.",
+  "tags": [
+    "bento-grid",
+    "ai",
+    "features",
+    "section",
+    "canvas",
+    "interactive",
+    "theme-switcher",
+    "wireframe",
+    "color-palette",
+    "@property"
+  ],
+  "tier": {
+    "value": "L",
+    "reason": "Rich section with six tiles, a shared rAF timeline engine gated by IntersectionObserver and page visibility, two DPR-aware canvases, a pixel-sampling palette extractor and a grid-wide accent theme driven by registered custom properties."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/bento-grid-ai/",
+    "files": [
+      "index.html",
+      "bento-grid-ai.css",
+      "bento-grid-ai.js",
+      "pt.js"
+    ],
+    "note": "index.html holds the markup and loads Bricolage Grotesque from Google Fonts. bento-grid-ai.css holds every style, bento-grid-ai.js mounts each [data-bento] root on load. pt.js and ../i18n.js only translate the storefront demo; the script falls back to English when window.kxT is missing."
+  },
+  "files": [
+    {
+      "path": "sections/{{brand}}/bento-grid-ai.tsx",
+      "from": "index.html",
+      "role": "the section markup (heading, six tiles, swatch template, fine print) with a ref on the .bento root and an effect that calls the mount function and runs its teardown on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "sections/{{brand}}/bento-grid-ai.mount.ts",
+      "from": "bento-grid-ai.js",
+      "role": "options, TRANSLATIONS, SCENES, canvas helpers, extractPalette() and mountBento(root), exported and returning its teardown function instead of auto-mounting every [data-bento] in the document (extension follows the detected stack)"
+    },
+    {
+      "path": "sections/{{brand}}/bento-grid-ai.css",
+      "from": "bento-grid-ai.css",
+      "role": "the three @property rules, tokens, section, grid, tile and per-tile styles, keyframes, breakpoints and the reduced-motion block, as global CSS scoped under .bento"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Bricolage Grotesque (Google Fonts)",
+      "version": "variable, axes opsz 12..96 and wght 500..800, display=swap",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+    }
+  ],
+  "props": [
+    { "name": "--accent / --accent-ink / --on-accent", "where": "bento-grid-ai.css, @property rules and .bento", "type": "CSS color", "default": "#5B3DF5 / #4A2DE0 / #FFFFFF (data-model=\"canvas\")", "note": "Registered with @property so they transition. .bento[data-model=\"brisk\"]: #00B8D9 / #007C93 / #14121F; .bento[data-model=\"atelier\"]: #FFB020 / #8A5A00 / #14121F. Keep in sync with the inline --c / --c-on on each .model label." },
+    { "name": "data-model", "where": "index.html, section.bento; radio values in [data-model-picker]", "type": "'brisk' | 'canvas' | 'atelier'", "default": "\"canvas\"", "note": "applyModel() writes the checked radio value to root.dataset.model on mount and on change; each value needs a matching .bento[data-model] rule (canvas uses the base .bento values)." },
+    { "name": "--bg / --ink / --ink-2 / --ink-3 / --tile / --line / --skel / --mute-fill", "where": "bento-grid-ai.css, :root", "type": "CSS color", "default": "#F8F7FF / #14121F / #45425A / #66637A / #FFFFFF / #E8E5F4 / #ECE9F7 / #DCD8EA" },
+    { "name": "--ready", "where": "bento-grid-ai.css, :root", "type": "CSS color", "default": "#2FD39A", "note": "Status dot when the wireframe is done." },
+    { "name": "--radius / --gap / --pad", "where": "bento-grid-ai.css, :root", "type": "CSS length", "default": "24px (20px below 600px) / 16px / clamp(18px, 2vw, 24px)" },
+    { "name": "--accent-ms", "where": "bento-grid-ai.css, :root", "type": "CSS time", "default": "700ms", "note": "Accent transition length; ACCENT_REPAINT_MS must stay at least this long." },
+    { "name": "--wf-stagger", "where": "bento-grid-ai.css, :root", "type": "CSS time", "default": "90ms", "note": "Overwritten on the root by RESOLVE_STAGGER_MS at mount." },
+    { "name": "--font-display", "where": "bento-grid-ai.css, :root", "type": "font stack", "default": "\"Bricolage Grotesque\", ui-sans-serif, system-ui, sans-serif" },
+    { "name": "ROOT_SELECTOR", "where": "bento-grid-ai.js", "type": "string", "default": "'[data-bento]'" },
+    { "name": "PROMPT_START_MS / TYPE_MS / TYPE_TO_GENERATE_MS / GENERATE_MS", "where": "bento-grid-ai.js", "type": "number (ms)", "default": "250 / 26 per character / 320 / 1800", "note": "Prompt-to-wireframe timeline: typing, pause, skeleton shimmer." },
+    { "name": "RESOLVE_STAGGER_MS / RESOLVE_SETTLE_MS", "where": "bento-grid-ai.js", "type": "number (ms)", "default": "90 / 650", "note": "RESOLVE_SETTLE_MS covers the longest .wf-b transition (.55s) in the stylesheet." },
+    { "name": "VOICE_MS / VOICE_BAR_PX / VOICE_GAP_PX / VOICE_WORD_BUMPS / VOICE_MUTED", "where": "bento-grid-ai.js", "type": "number / number / number / number / color", "default": "5200 / 3 / 3 / 11 / '#D8D4EA'", "note": "The voice clock label is formatted from VOICE_MS (0:05); the waveform's aria-label says 5 seconds and must change with it." },
+    { "name": "FLIP_INTERVAL_MS / FLIP_SETTLE_MS", "where": "bento-grid-ai.js", "type": "number (ms)", "default": "1500 / 800", "note": "FLIP_SETTLE_MS must be at least the .75s .flip__card transition." },
+    { "name": "TRANSLATIONS", "where": "bento-grid-ai.js", "type": "array of { code, lang, text }", "default": "ES, DE, JA versions of the source sentence", "note": "Coupled with the [data-lang-item] list items in the markup (EN plus one per entry)." },
+    { "name": "SCENES", "where": "bento-grid-ai.js", "type": "array of { name, draw(ctx, w, h) }", "default": "Dusk coast, Citrus market, Glacier lake", "note": "The first name is also in the markup chip and canvas aria-label." },
+    { "name": "SCAN_MS / SCAN_TAIL_MS", "where": "bento-grid-ai.js", "type": "number (ms)", "default": "1600 / 450" },
+    { "name": "SWATCH_COUNT / MERGE_DISTANCE / SAMPLE_TARGET / MARK_INSET", "where": "bento-grid-ai.js", "type": "number", "default": "5 / 46 / 12000 / 0.07", "note": "SWATCH_COUNT matches the five .swatch-li.is-loading placeholders in the markup." },
+    { "name": "COUNT_MS", "where": "bento-grid-ai.js", "type": "number (ms)", "default": "1400", "note": "Usage counters count up from zero; final values come from data-value attributes, segment widths from --w and bar heights from --h in the markup." },
+    { "name": "ACCENT_REPAINT_MS", "where": "bento-grid-ai.js", "type": "number (ms)", "default": "760", "note": "How long the waveform canvas is redrawn after a model change; covers --accent-ms." },
+    { "name": "SWEEP_MS_PER_PX", "where": "bento-grid-ai.js", "type": "number", "default": "0.6", "note": "Delay per pixel of distance from the model tile for the tile-sweep ring." },
+    { "name": "COPY_RESET_MS", "where": "bento-grid-ai.js", "type": "number (ms)", "default": "1400" },
+    { "name": "MAX_DPR / FRAME_CAP_MS / FALLBACK_ACCENT", "where": "bento-grid-ai.js", "type": "number / number / color", "default": "2 / 64 / '#5B3DF5'" }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce no play button runs a timeline; each one jumps its tile straight to a finished state (wireframe at Layout ready, full transcript and result, the translation card swapped to the next language without the 3D turn, the next palette scene with all swatches and markers shown, usage counters and bars at final values). Picking a model recolors the grid instantly with no sweep ring and redraws the waveform once. CSS removes the tile hover lift, the button and option scale, spinners, caret, shimmer, status pulse and scan line, and the transitions on the flip card, meter segments, daily bars, swatches, markers and transcript words; wireframe blocks keep only a 0.2s opacity fade. If the setting turns on during a run, running tiles settle at once. Nothing autoplays in either mode.",
+    "other": [
+      "The section is labelled by its h2 and each tile is an <article> labelled by its h3.",
+      "Play buttons are native buttons with descriptive aria-labels; the model picker is a fieldset of native radios with a visually hidden legend.",
+      "The wireframe preview is aria-hidden and described by a visually hidden paragraph; its status label (Waiting for prompt, Generating layout, Layout ready) is a role=status region.",
+      "The waveform and the 14-day chart are role=img with aria-labels; the palette canvas is role=img and its aria-label follows the current scene.",
+      "Swatches are buttons labelled 'Copy #HEX'; the copy result, or a 'Copying is blocked here' message when the clipboard is unavailable or blocked by permissions policy, is written to a role=status paragraph.",
+      "The credit meter is role=meter with aria-valuemin, aria-valuemax and aria-valuenow; the active language chip gets aria-current and the hidden flip face gets aria-hidden.",
+      ":focus-visible draws a 2px outline in --accent-ink with a 3px offset; for model options the outline is drawn on the label through :has().",
+      "Secondary text (#66637A on #F8F7FF) measures about 5.4:1.",
+      "Runs only advance while their tile is intersecting the viewport and the tab is visible; off-screen tiles get is-offscreen, which pauses their CSS animations."
+    ],
+    "gaps": [
+      "Browsers without :has() show no ring on the selected model and no focus outline on model options, because the input's own outline is removed.",
+      "Browsers without @property swap accent colors without a transition.",
+      "During a voice run, words not yet reached are #BDB9D0, which is below 4.5:1 until the run ends.",
+      "Changing the model updates the 'Running on' pill text but does not announce it through a live region.",
+      "Without JavaScript the palette canvas stays blank, the swatch list stays as loading placeholders and the play buttons do nothing.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Plotwyn",
+    "Plotwyn Studio",
+    "Plotwyn Brisk",
+    "Plotwyn Canvas",
+    "Plotwyn Atelier",
+    "Frondelle",
+    "Aiko Tan"
+  ]
+}

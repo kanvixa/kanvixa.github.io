@@ -4,7 +4,19 @@
   "kind": "3d-element",
   "category": "3D elements / data visualization",
   "description": "A globe made of evenly spread dots with pulsing markers and arcs that travel between them. It turns on its own, can be dragged with mouse or touch, and uses no map data and no library besides three.js.",
-  "tags": ["three.js", "3d", "globe", "data-visualization", "arcs", "network", "hero", "particles", "drag-to-rotate", "no-build", "dark"],
+  "tags": [
+    "three.js",
+    "3d",
+    "globe",
+    "data-visualization",
+    "arcs",
+    "network",
+    "hero",
+    "particles",
+    "drag-to-rotate",
+    "no-build",
+    "dark"
+  ],
   "tier": {
     "value": "L",
     "reason": "Point-cloud globe, great-circle arcs drawn as animated tubes, pulsing markers, drag with inertia, keyboard control and full teardown in one dependency-free module."
@@ -12,32 +24,130 @@
   "free": false,
   "source": {
     "folder": "demos/data-globe/",
-    "files": ["index.html", "data-globe.js", "data-globe.css"],
+    "files": [
+      "index.html",
+      "data-globe.js",
+      "data-globe.css"
+    ],
     "note": "The module exports CONFIG, mount(root, options) and dispose(). mount returns a teardown function; index.html calls it from an inline module script."
   },
   "files": [
-    { "path": "src/{{brand}}/data-globe/data-globe.js", "from": "data-globe.js", "role": "scene, markers, arcs, input, loop, teardown" },
-    { "path": "src/{{brand}}/data-globe/data-globe.css", "from": "data-globe.css", "role": "stage, text overlay, fallback note, state classes" },
-    { "path": "src/{{brand}}/data-globe/DataGlobe.<ext>", "from": "index.html", "role": "markup (root, canvas, text, fallback note) plus mount and teardown; extension follows the detected stack (html, jsx, tsx, vue, svelte)" }
+    {
+      "path": "src/{{brand}}/data-globe/data-globe.js",
+      "from": "data-globe.js",
+      "role": "scene, markers, arcs, input, loop, teardown"
+    },
+    {
+      "path": "src/{{brand}}/data-globe/data-globe.css",
+      "from": "data-globe.css",
+      "role": "stage, text overlay, fallback note, state classes"
+    },
+    {
+      "path": "src/{{brand}}/data-globe/DataGlobe.<ext>",
+      "from": "index.html",
+      "role": "markup (root, canvas, text, fallback note) plus mount and teardown; extension follows the detected stack (html, jsx, tsx, vue, svelte)"
+    }
   ],
   "dependencies": [
-    { "package": "three", "version": "0.185.0", "license": "MIT", "note": "Core only." },
-    { "package": "@types/three", "version": "match three 0.185.x", "license": "MIT", "note": "Only for TypeScript projects. Not referenced by the source; version not pinned there." }
+    {
+      "package": "three",
+      "version": "0.185.0",
+      "license": "MIT",
+      "note": "Core only."
+    },
+    {
+      "package": "@types/three",
+      "version": "match three 0.185.x",
+      "license": "MIT",
+      "note": "Only for TypeScript projects. Not referenced by the source; version not pinned there."
+    }
   ],
   "media": [],
   "props": [
-    { "name": "--bg / --text / --accent / --pad", "where": "data-globe.css, .data-globe", "type": "CSS custom properties", "default": "#0b0c0a / #f1f3ec / #c8f060 / clamp(20px, 5vw, 72px)", "note": "Page colors and the outer margin. The background is a radial gradient that ends in --bg." },
-    { "name": "colors", "where": "data-globe.js, CONFIG", "type": "object of CSS colors", "default": "globe #11140e, dots #f1f3ec, arc #c8f060, marker #c8f060", "note": "globe is the solid body that hides the far side. Partial overrides are merged." },
-    { "name": "dotCount / dotSize / dotOpacity", "where": "data-globe.js, CONFIG", "type": "number", "default": "2600 / 0.014 / 0.6", "note": "dotSize is the dot diameter in globe radii." },
-    { "name": "markers", "where": "data-globe.js, CONFIG", "type": "array of [latitude, longitude] in degrees", "default": "8 fictional points: [41,-28] [14,22] [-22,-44] [55,58] [-33,36] [22,-82] [3,112] [-12,168]", "note": "Longitude 0 faces the viewer at startAngle 0." },
-    { "name": "arcs", "where": "data-globe.js, CONFIG", "type": "array of [from, to] marker indexes", "default": "7 routes: [0,1] [0,2] [1,3] [1,4] [5,0] [3,6] [6,7]", "note": "Coupled with markers: every index must exist, and the two ends of an arc must not be the same point or exact opposites on the globe." },
-    { "name": "arcLift / arcWidth", "where": "data-globe.js, CONFIG", "type": "number (globe radii)", "default": "0.22 / 0.006", "note": "Arc height per radian of distance and the stroke radius." },
-    { "name": "arcSpeed / arcTail / trackOpacity / pulseSpeed", "where": "data-globe.js, CONFIG", "type": "number", "default": "0.28 / 0.35 / 0.2 / 0.6", "note": "Trips per second, stroke length as a share of the arc, opacity of the faint full route, marker pulses per second." },
-    { "name": "spinSpeed / startAngle / tilt", "where": "data-globe.js, CONFIG", "type": "number", "default": "0.12 / 0 / 0.3", "note": "Idle turn (rad/s, 0 stands still), yaw at mount and the fixed lean of the axis (rad)." },
-    { "name": "dragSpeed / fill / stillTime", "where": "data-globe.js, CONFIG", "type": "number", "default": "0.006 / 0.72 / 1.7", "note": "Rad per dragged pixel, share of the free space the radius may take, and the moment (s) shown in the still frame." },
-    { "name": "Wide layout", "where": "data-globe.js layout() and data-globe.css .is-wide", "type": "coupled values", "default": "root at least 720 px wide and not taller than wide", "note": "The globe moves right (halfW * 0.3) and the text takes 34% on the left. Change both together." },
-    { "name": "Text", "where": "index.html: .data-globe__eyebrow, .data-globe__title, .data-globe__hint", "type": "HTML", "default": "English placeholder copy", "note": "One eyebrow, one h1 and one instruction line. The hint is hidden in the still frame and in the fallback." },
-    { "name": "maxPixelRatio / reducedMotion / forceFallback", "where": "data-globe.js, CONFIG", "type": "number / null or boolean / boolean", "default": "2 / null / false", "note": "Upper limit for devicePixelRatio; null follows the OS setting (read once at mount), true or false forces it; true behaves as if WebGL 2 were missing." }
+    {
+      "name": "--bg / --text / --accent / --pad",
+      "where": "data-globe.css, .data-globe",
+      "type": "CSS custom properties",
+      "default": "#0b0c0a / #f1f3ec / #c8f060 / clamp(20px, 5vw, 72px)",
+      "note": "Page colors and the outer margin. The background is a radial gradient that ends in --bg."
+    },
+    {
+      "name": "colors",
+      "where": "data-globe.js, CONFIG",
+      "type": "object of CSS colors",
+      "default": "globe #11140e, dots #f1f3ec, arc #c8f060, marker #c8f060",
+      "note": "globe is the solid body that hides the far side. Partial overrides are merged."
+    },
+    {
+      "name": "dotCount / dotSize / dotOpacity",
+      "where": "data-globe.js, CONFIG",
+      "type": "number",
+      "default": "2600 / 0.014 / 0.6",
+      "note": "dotSize is the dot diameter in globe radii."
+    },
+    {
+      "name": "markers",
+      "where": "data-globe.js, CONFIG",
+      "type": "array of [latitude, longitude] in degrees",
+      "default": "8 fictional points: [41,-28] [14,22] [-22,-44] [55,58] [-33,36] [22,-82] [3,112] [-12,168]",
+      "note": "Longitude 0 faces the viewer at startAngle 0."
+    },
+    {
+      "name": "arcs",
+      "where": "data-globe.js, CONFIG",
+      "type": "array of [from, to] marker indexes",
+      "default": "7 routes: [0,1] [0,2] [1,3] [1,4] [5,0] [3,6] [6,7]",
+      "note": "Coupled with markers: every index must exist, and the two ends of an arc must not be the same point or exact opposites on the globe."
+    },
+    {
+      "name": "arcLift / arcWidth",
+      "where": "data-globe.js, CONFIG",
+      "type": "number (globe radii)",
+      "default": "0.22 / 0.006",
+      "note": "Arc height per radian of distance and the stroke radius."
+    },
+    {
+      "name": "arcSpeed / arcTail / trackOpacity / pulseSpeed",
+      "where": "data-globe.js, CONFIG",
+      "type": "number",
+      "default": "0.28 / 0.35 / 0.2 / 0.6",
+      "note": "Trips per second, stroke length as a share of the arc, opacity of the faint full route, marker pulses per second."
+    },
+    {
+      "name": "spinSpeed / startAngle / tilt",
+      "where": "data-globe.js, CONFIG",
+      "type": "number",
+      "default": "0.12 / 0 / 0.3",
+      "note": "Idle turn (rad/s, 0 stands still), yaw at mount and the fixed lean of the axis (rad)."
+    },
+    {
+      "name": "dragSpeed / fill / stillTime",
+      "where": "data-globe.js, CONFIG",
+      "type": "number",
+      "default": "0.006 / 0.72 / 1.7",
+      "note": "Rad per dragged pixel, share of the free space the radius may take, and the moment (s) shown in the still frame."
+    },
+    {
+      "name": "Wide layout",
+      "where": "data-globe.js layout() and data-globe.css .is-wide",
+      "type": "coupled values",
+      "default": "root at least 720 px wide and not taller than wide",
+      "note": "The globe moves right (halfW * 0.3) and the text takes 34% on the left. Change both together."
+    },
+    {
+      "name": "Text",
+      "where": "index.html: .data-globe__eyebrow, .data-globe__title, .data-globe__hint",
+      "type": "HTML",
+      "default": "English placeholder copy",
+      "note": "One eyebrow, one h1 and one instruction line. The hint is hidden in the still frame and in the fallback."
+    },
+    {
+      "name": "maxPixelRatio / reducedMotion / forceFallback",
+      "where": "data-globe.js, CONFIG",
+      "type": "number / null or boolean / boolean",
+      "default": "2 / null / false",
+      "note": "Upper limit for devicePixelRatio; null follows the OS setting (read once at mount), true or false forces it; true behaves as if WebGL 2 were missing."
+    }
   ],
   "a11y": {
     "reducedMotion": "With prefers-reduced-motion: reduce (or ?reduced in the demo, or reducedMotion: true): one still frame, the globe stands at startAngle with every arc frozen at stillTime; no animation loop, no input, the hint line is hidden and the root has is-still. The frame is drawn again on resize.",
@@ -55,5 +165,7 @@
       "With JavaScript off, or if the CDN fails without a bundler, the fallback note stays hidden: the stage shows only the background and the text.",
       "Markers and routes have no text labels or table alternative: the data is illustrative only."
     ]
-  }
+  },
+  "fictionalContent": false,
+  "inventedNames": []
 }

@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Horizontal Scroll Panels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
+<link rel="stylesheet" href="horizontal-scroll-panels.css">
+<style>
+/* ---------- Demo page only: everything outside the .hsp section ---------- */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F2EFE9;color:#1B1B1B;overflow-x:clip}
+.demo-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* The outro shows that the pinned section releases the page when the story ends. */
+.demo-outro{background:#1B1B1B;color:#F2EFE9;padding:clamp(64px,10vw,128px) clamp(16px,5vw,64px);font:400 16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.demo-outro__inner{display:grid;gap:32px;max-width:1160px;margin:0 auto}
+.demo-outro h2{margin:0;max-width:14ch;font:800 clamp(34px,5.4vw,68px)/.98 "Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;letter-spacing:-.04em;text-wrap:balance}
+.demo-outro p{margin:0;max-width:52ch;color:#BDB6AA;font-size:clamp(16px,1.4vw,18px)}
+.demo-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:0;padding:0;list-style:none;counter-reset:step}
+.demo-steps li{display:grid;gap:8px;padding:24px;border-radius:20px;background:#262626;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 24px 48px -28px rgba(0,0,0,.8);counter-increment:step}
+.demo-steps li::before{content:counter(step,decimal-leading-zero);font:800 14px/1 "Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;letter-spacing:.06em;color:#FF5E1A}
+.demo-steps b{font:700 21px/1.2 "Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;letter-spacing:-.02em}
+.demo-steps span{color:#BDB6AA}
+.demo-back{justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:#FF5E1A;color:#1B1B1B;font-weight:700;text-decoration:none;box-shadow:0 14px 28px -14px rgba(255,94,26,.7);transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s}
+.demo-back svg{width:18px;height:18px}
+.demo-back:hover{transform:translateY(-2px);box-shadow:0 18px 32px -14px rgba(255,94,26,.85)}
+.demo-back:active{transform:translateY(0) scale(.98)}
+.demo-back:focus-visible{outline:3px solid #F2EFE9;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.demo-back{transition:none}}
+</style>
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<main>
+  <h1 class="demo-sr">Hovanne Furniture: how the modular sofa comes together</h1>
+
+  <section class="hsp" id="hovanne-story" data-hsp aria-label="The Hovanne Module sofa in five panels">
+    <div class="hsp__pin">
+
+      <header class="hsp__hud">
+        <p class="hsp__brand">
+          <svg class="hsp__logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect width="32" height="32" rx="10" fill="#FF5E1A"/>
+            <rect x="11.5" y="9" width="9" height="7.5" rx="2" fill="#1B1B1B"/>
+            <path d="M7 15a2 2 0 0 1 2-2h1.5v5h11v-5H23a2 2 0 0 1 2 2v6H7z" fill="#1B1B1B"/>
+            <rect x="8" y="21" width="2" height="2.5" rx=".6" fill="#1B1B1B"/>
+            <rect x="22" y="21" width="2" height="2.5" rx=".6" fill="#1B1B1B"/>
+          </svg>
+          <span class="hsp__brand-name">Hovanne</span>
+          <span class="hsp__brand-line">Module Sofa</span>
+        </p>
+        <p class="hsp__hint" aria-hidden="true">Scroll to assemble <svg class="hsp__hint-arrow" viewBox="0 0 24 24" focusable="false"><path d="M4 12h15m-5-6 6 6-6 6"/></svg></p>
+      </header>
+
+      <div class="hsp__viewport">
+        <div class="hsp__track">
+
+          <!-- 01 · Five pieces -->
+          <article class="hsp__panel" data-theme="bone" data-label="Five pieces" aria-labelledby="hsp-t1">
+            <div class="hsp__copy">
+              <p class="hsp__stat"><span class="hsp__num">5</span> <span class="hsp__unit">modules</span></p>
+              <div class="hsp__text">
+                <p class="hsp__eyebrow"><span class="hsp__step">01</span> Five pieces</p>
+                <h2 class="hsp__title" id="hsp-t1">One sofa, five pieces.</h2>
+                <p class="hsp__body">Two arms, two seats and a chaise. Every piece fits through a 70 cm doorway and locks into the next without a single tool.</p>
+                <ul class="hsp__chips">
+                  <li>338 cm assembled</li>
+                  <li>Fits a 70 cm door</li>
+                </ul>
+              </div>
+              <div class="hsp__detail">
+                <h3 class="hsp__detail-title">In the boxes</h3>
+                <dl class="hsp__spec">
+                  <div><dt><span class="hsp__glyph" style="--w:34" aria-hidden="true"></span>Arm</dt><dd>2 × 34 cm</dd></div>
+                  <div><dt><span class="hsp__glyph" style="--w:90" aria-hidden="true"></span>Seat</dt><dd>2 × 90 cm</dd></div>
+                  <div><dt><span class="hsp__glyph hsp__glyph--low" style="--w:90" aria-hidden="true"></span>Chaise</dt><dd>1 × 90 cm</dd></div>
+                </dl>
+                <p class="hsp__detail-note"><span>Depth 96 cm</span><span>Seat height 44 cm</span></p>
+              </div>
+            </div>
+            <div class="hsp__figure" aria-hidden="true"></div>
+          </article>
+
+          <!-- 02 · The frame -->
+          <article class="hsp__panel" data-theme="sand" data-label="The frame" aria-labelledby="hsp-t2">
+            <div class="hsp__copy">
+              <p class="hsp__stat"><span class="hsp__num">0</span> <span class="hsp__unit">tools</span></p>
+              <div class="hsp__text">
+                <p class="hsp__eyebrow"><span class="hsp__step">02</span> The frame</p>
+                <h2 class="hsp__title" id="hsp-t2">A frame that needs no tools.</h2>
+                <p class="hsp__body">Kiln-dried ash with steel corner plates. Each module stands on its own, so the two seats lock first and the sofa grows out from the middle.</p>
+                <ul class="hsp__chips">
+                  <li>10-year frame warranty</li>
+                  <li>Holds 140 kg per seat</li>
+                </ul>
+              </div>
+              <div class="hsp__detail">
+                <h3 class="hsp__detail-title">Seat frame, from above</h3>
+                <svg class="hsp__diagram" viewBox="0 0 240 140" aria-hidden="true" focusable="false">
+                  <rect x="24" y="24" width="192" height="92" rx="6" fill="none" stroke="#C49A5A" stroke-width="10"/>
+                  <path d="M72 29v82M120 29v82M168 29v82" stroke="#C49A5A" stroke-width="6" opacity=".55"/>
+                  <path d="M29 70h182" stroke="#C49A5A" stroke-width="4" opacity=".35"/>
+                  <path d="M16 42V16h26M198 16h26v26M224 98v26h-26M42 124H16V98" fill="none" stroke="#FF5E1A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <ul class="hsp__legend">
+                  <li><span class="hsp__key" style="--k:#C49A5A" aria-hidden="true"></span>Kiln-dried ash</li>
+                  <li><span class="hsp__key" style="--k:#FF5E1A" aria-hidden="true"></span>Steel corner plate</li>
+                </ul>
+              </div>
+            </div>
+            <div class="hsp__figure" aria-hidden="true"></div>
+          </article>
+
+          <!-- 03 · The click -->
+          <article class="hsp__panel" data-theme="sky" data-label="The click" aria-labelledby="hsp-t3">
+            <div class="hsp__copy">
+              <p class="hsp__stat"><span class="hsp__num">4</span> <span class="hsp__unit">minutes</span></p>
+              <div class="hsp__text">
+                <p class="hsp__eyebrow"><span class="hsp__step">03</span> The click</p>
+                <h2 class="hsp__title" id="hsp-t3">Line it up. Hear the click.</h2>
+                <p class="hsp__body">Magnetic guides pull the seams straight and a spring latch closes with a click you can hear. Most homes go from boxes to sofa in about four minutes.</p>
+                <ul class="hsp__chips">
+                  <li>No tools, no screws</li>
+                  <li>Unclicks just as fast</li>
+                </ul>
+              </div>
+              <div class="hsp__detail">
+                <h3 class="hsp__detail-title">The latch, side view</h3>
+                <svg class="hsp__diagram" viewBox="0 0 240 140" aria-hidden="true" focusable="false">
+                  <rect class="s-fab" x="12" y="36" width="104" height="92" rx="16"/>
+                  <rect class="s-fab" x="124" y="36" width="104" height="92" rx="16"/>
+                  <rect class="s-hi" x="22" y="44" width="84" height="10" rx="5" opacity=".6"/>
+                  <rect class="s-hi" x="134" y="44" width="84" height="10" rx="5" opacity=".6"/>
+                  <rect x="106" y="60" width="10" height="22" rx="2" fill="#1B1B1B"/>
+                  <rect x="124" y="60" width="10" height="22" rx="2" fill="#1B1B1B"/>
+                  <path d="M98 104h38v-10" fill="none" stroke="#1B1B1B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M142 114l8-10 8 10 8-10 8 10 8-10" fill="none" stroke="#FF5E1A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M120 24V10M106 26l-7-10M134 26l7-10" stroke="#FF5E1A" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+                <ul class="hsp__legend">
+                  <li><span class="hsp__key" style="--k:#1B1B1B" aria-hidden="true"></span>Magnet</li>
+                  <li><span class="hsp__key" style="--k:#FF5E1A" aria-hidden="true"></span>Spring latch</li>
+                </ul>
+              </div>
+            </div>
+            <div class="hsp__figure" aria-hidden="true"></div>
+          </article>
+
+          <!-- 04 · The fabric -->
+          <article class="hsp__panel" data-theme="ink" data-label="The fabric" aria-labelledby="hsp-t4">
+            <div class="hsp__copy">
+              <p class="hsp__stat"><span class="hsp__num">12</span> <span class="hsp__unit">fabrics</span></p>
+              <div class="hsp__text">
+                <p class="hsp__eyebrow"><span class="hsp__step">04</span> The fabric</p>
+                <h2 class="hsp__title" id="hsp-t4">Twelve fabrics, zipped on.</h2>
+                <p class="hsp__body">Every cover zips off for the wash or for a change of mood. Try three of the twelve here and the sofa follows.</p>
+                <fieldset class="hsp__swatches">
+                  <legend>Fabric</legend>
+                  <label class="hsp__swatch" style="--sw:#2E5AAC"><input type="radio" name="hsp-fabric" value="harbor" checked><span class="hsp__swatch-dot" aria-hidden="true"></span>Harbor blue</label>
+                  <label class="hsp__swatch" style="--sw:#3F6B4E"><input type="radio" name="hsp-fabric" value="moss"><span class="hsp__swatch-dot" aria-hidden="true"></span>Moss green</label>
+                  <label class="hsp__swatch" style="--sw:#6E3B6B"><input type="radio" name="hsp-fabric" value="plum"><span class="hsp__swatch-dot" aria-hidden="true"></span>Plum</label>
+                </fieldset>
+              </div>
+              <div class="hsp__detail">
+                <h3 class="hsp__detail-title">Performance weave</h3>
+                <svg class="hsp__diagram" viewBox="0 0 240 120" aria-hidden="true" focusable="false">
+                  <defs>
+                    <pattern id="hsp-weave" width="16" height="16" patternUnits="userSpaceOnUse">
+                      <rect class="s-lo" width="16" height="16"/>
+                      <rect class="s-fab" x="1" y="1" width="14" height="6" rx="3"/>
+                      <rect class="s-hi" x="1" y="9" width="6" height="6" rx="3"/>
+                      <rect class="s-hi" x="9" y="9" width="6" height="6" rx="3"/>
+                    </pattern>
+                  </defs>
+                  <rect x="4" y="4" width="232" height="112" rx="16" fill="url(#hsp-weave)"/>
+                  <path d="M20 96h200" stroke="#1B1B1B" stroke-width="6" stroke-dasharray="3 3"/>
+                  <rect x="150" y="87" width="22" height="18" rx="5" fill="#FF5E1A"/>
+                  <rect x="156" y="103" width="10" height="12" rx="3" fill="#FF5E1A"/>
+                </svg>
+                <ul class="hsp__checks">
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4L18 8.5"/></svg>60,000 rub cycles</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4L18 8.5"/></svg>Machine washable at 30 °C</li>
+                </ul>
+              </div>
+            </div>
+            <div class="hsp__figure" aria-hidden="true"></div>
+          </article>
+
+          <!-- 05 · One piece -->
+          <article class="hsp__panel" data-theme="orange" data-label="One piece" aria-labelledby="hsp-t5">
+            <div class="hsp__copy">
+              <p class="hsp__stat"><span class="hsp__num">1</span> <span class="hsp__unit">sofa</span></p>
+              <div class="hsp__text">
+                <p class="hsp__eyebrow"><span class="hsp__step">05</span> One piece</p>
+                <h2 class="hsp__title" id="hsp-t5">Now it is one piece.</h2>
+                <p class="hsp__body">Five modules, one continuous seat. Turn it into an L, split it across two rooms, or add a seat when you move.</p>
+                <div class="hsp__buy">
+                  <p class="hsp__price"><span>From</span> <strong>$2,480</strong></p>
+                  <a class="hsp__cta" href="#hsp-outro">See delivery options <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-5-6 6 6-6 6"/></svg></a>
+                </div>
+                <p class="hsp__fine">© 2026 Hovanne Furniture · Fictional brand created for this demo.</p>
+              </div>
+              <div class="hsp__detail">
+                <h3 class="hsp__detail-title">What arrives</h3>
+                <ul class="hsp__checks">
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4L18 8.5"/></svg>3 flat boxes, 28 kg each at most</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4L18 8.5"/></svg>Setup help on request</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12.5l4 4L18 8.5"/></svg>100-night home trial</li>
+                </ul>
+              </div>
+            </div>
+            <div class="hsp__figure" aria-hidden="true"></div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- The sofa that assembles while the panels move. The script clones it into each .hsp__figure for the stacked layout. -->
+      <div class="hsp__sofa" aria-hidden="true">
+        <svg viewBox="0 0 1240 360" focusable="false">
+          <g data-mod="0" data-cx="215" data-cy="230" data-rx="50">
+            <ellipse class="hsp-mod__shadow" cx="215" cy="334" rx="50" ry="8" opacity=".22"/>
+            <g class="hsp-mod__body">
+              <rect class="s-fab" x="172" y="148" width="86" height="150" rx="28"/>
+              <rect class="s-hi" x="182" y="155" width="66" height="14" rx="7" opacity=".7"/>
+              <rect class="s-lo" x="240" y="180" width="18" height="110" rx="6" opacity=".5"/>
+              <rect class="s-lo" x="176" y="284" width="80" height="34" rx="6"/>
+              <rect class="s-leg" x="188" y="316" width="12" height="14" rx="2"/>
+              <rect class="s-leg" x="230" y="316" width="12" height="14" rx="2"/>
+              <g class="hsp-mod__tag"><text x="215" y="112" text-anchor="middle">Arm</text><line x1="215" y1="122" x2="215" y2="136"/><circle cx="215" cy="141" r="4"/></g>
+            </g>
+          </g>
+          <g data-mod="1" data-cx="380" data-cy="210" data-rx="122">
+            <ellipse class="hsp-mod__shadow" cx="380" cy="334" rx="122" ry="9" opacity=".22"/>
+            <g class="hsp-mod__body">
+              <rect class="s-lo" x="262" y="84" width="236" height="160" rx="24"/>
+              <rect class="s-fab" x="274" y="96" width="212" height="122" rx="28"/>
+              <rect class="s-hi" x="292" y="104" width="176" height="12" rx="6" opacity=".55"/>
+              <rect class="s-hi" x="264" y="204" width="232" height="32" rx="14"/>
+              <rect class="s-fab" x="264" y="222" width="232" height="66" rx="16"/>
+              <rect class="s-hi" x="282" y="234" width="196" height="3" rx="1.5" opacity=".45"/>
+              <rect class="s-lo" x="268" y="284" width="224" height="34" rx="6"/>
+              <rect class="s-leg" x="282" y="316" width="12" height="14" rx="2"/>
+              <rect class="s-leg" x="466" y="316" width="12" height="14" rx="2"/>
+              <g class="hsp-mod__tag"><text x="380" y="48" text-anchor="middle">Seat</text><line x1="380" y1="58" x2="380" y2="72"/><circle cx="380" cy="77" r="4"/></g>
+            </g>
+          </g>
+          <g data-mod="2" data-cx="620" data-cy="210" data-rx="122">
+            <ellipse class="hsp-mod__shadow" cx="620" cy="334" rx="122" ry="9" opacity=".22"/>
+            <g class="hsp-mod__body">
+              <rect class="s-lo" x="502" y="84" width="236" height="160" rx="24"/>
+              <rect class="s-fab" x="514" y="96" width="212" height="122" rx="28"/>
+              <rect class="s-hi" x="532" y="104" width="176" height="12" rx="6" opacity=".55"/>
+              <rect class="s-hi" x="504" y="204" width="232" height="32" rx="14"/>
+              <rect class="s-fab" x="504" y="222" width="232" height="66" rx="16"/>
+              <rect class="s-hi" x="522" y="234" width="196" height="3" rx="1.5" opacity=".45"/>
+              <rect class="s-lo" x="508" y="284" width="224" height="34" rx="6"/>
+              <rect class="s-leg" x="522" y="316" width="12" height="14" rx="2"/>
+              <rect class="s-leg" x="706" y="316" width="12" height="14" rx="2"/>
+              <g class="hsp-mod__tag"><text x="620" y="48" text-anchor="middle">Seat</text><line x1="620" y1="58" x2="620" y2="72"/><circle cx="620" cy="77" r="4"/></g>
+            </g>
+          </g>
+          <g data-mod="3" data-cx="860" data-cy="230" data-rx="122">
+            <ellipse class="hsp-mod__shadow" cx="860" cy="334" rx="122" ry="9" opacity=".22"/>
+            <g class="hsp-mod__body">
+              <rect class="s-lo" x="742" y="150" width="236" height="94" rx="22"/>
+              <rect class="s-fab" x="756" y="160" width="208" height="48" rx="24"/>
+              <rect class="s-hi" x="772" y="167" width="176" height="9" rx="4.5" opacity=".55"/>
+              <rect class="s-hi" x="744" y="196" width="232" height="40" rx="14"/>
+              <rect class="s-fab" x="744" y="222" width="232" height="66" rx="16"/>
+              <rect class="s-hi" x="762" y="234" width="196" height="3" rx="1.5" opacity=".45"/>
+              <rect class="s-lo" x="748" y="284" width="224" height="34" rx="6"/>
+              <rect class="s-leg" x="762" y="316" width="12" height="14" rx="2"/>
+              <rect class="s-leg" x="946" y="316" width="12" height="14" rx="2"/>
+              <g class="hsp-mod__tag"><text x="860" y="114" text-anchor="middle">Chaise</text><line x1="860" y1="124" x2="860" y2="138"/><circle cx="860" cy="143" r="4"/></g>
+            </g>
+          </g>
+          <g data-mod="4" data-cx="1025" data-cy="230" data-rx="50">
+            <ellipse class="hsp-mod__shadow" cx="1025" cy="334" rx="50" ry="8" opacity=".22"/>
+            <g class="hsp-mod__body">
+              <rect class="s-fab" x="982" y="148" width="86" height="150" rx="28"/>
+              <rect class="s-hi" x="992" y="155" width="66" height="14" rx="7" opacity=".7"/>
+              <rect class="s-lo" x="982" y="180" width="18" height="110" rx="6" opacity=".5"/>
+              <rect class="s-lo" x="984" y="284" width="80" height="34" rx="6"/>
+              <rect class="s-leg" x="996" y="316" width="12" height="14" rx="2"/>
+              <rect class="s-leg" x="1038" y="316" width="12" height="14" rx="2"/>
+              <g class="hsp-mod__tag"><text x="1025" y="112" text-anchor="middle">Arm</text><line x1="1025" y1="122" x2="1025" y2="136"/><circle cx="1025" cy="141" r="4"/></g>
+            </g>
+          </g>
+          <g class="hsp-pillow" data-cx="588" data-cy="174" opacity="0">
+            <g transform="rotate(-8 588 174)">
+              <rect x="546" y="134" width="84" height="80" rx="24" fill="#FF5E1A"/>
+              <rect x="558" y="142" width="40" height="8" rx="4" fill="#FF8A52" opacity=".85"/>
+              <path d="M560 196c18 -12 38 -12 56 0" fill="none" stroke="#C9430B" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+            </g>
+          </g>
+          <circle class="hsp-click" data-ring="1" cx="500" cy="252" r="12" stroke-width="5" opacity="0"/>
+          <circle class="hsp-click" data-ring="3" cx="740" cy="252" r="12" stroke-width="5" opacity="0"/>
+          <circle class="hsp-click" data-ring="0" cx="260" cy="252" r="12" stroke-width="5" opacity="0"/>
+          <circle class="hsp-click" data-ring="4" cx="980" cy="252" r="12" stroke-width="5" opacity="0"/>
+        </svg>
+      </div>
+
+      <nav class="hsp__rail" aria-label="Story progress">
+        <p class="hsp__count" aria-live="polite"><span class="hsp-sr">Panel</span> <b data-hsp-now>01</b><span class="hsp__count-total"><span aria-hidden="true">/</span><span class="hsp-sr"> of </span>05</span></p>
+        <div class="hsp__bar">
+          <span class="hsp__bar-track" aria-hidden="true"><span class="hsp__fill"></span></span>
+          <ol class="hsp__ticks">
+            <li><button class="hsp__tick" type="button" data-hsp-go="0"><span class="hsp-sr">Five pieces</span></button></li>
+            <li><button class="hsp__tick" type="button" data-hsp-go="1"><span class="hsp-sr">The frame</span></button></li>
+            <li><button class="hsp__tick" type="button" data-hsp-go="2"><span class="hsp-sr">The click</span></button></li>
+            <li><button class="hsp__tick" type="button" data-hsp-go="3"><span class="hsp-sr">The fabric</span></button></li>
+            <li><button class="hsp__tick" type="button" data-hsp-go="4"><span class="hsp-sr">One piece</span></button></li>
+          </ol>
+        </div>
+        <p class="hsp__now" data-hsp-label aria-hidden="true">Five pieces</p>
+      </nav>
+
+    </div>
+  </section>
+
+  <section class="demo-outro" id="hsp-outro" aria-labelledby="demo-outro-title">
+    <div class="demo-outro__inner">
+      <h2 id="demo-outro-title">Delivered in three boxes.</h2>
+      <p>Pick a two-hour window at checkout. The courier carries every box to the room and takes the packaging away.</p>
+      <ol class="demo-steps">
+        <li><b>Order today</b><span>Stock ships within 48 hours.</span></li>
+        <li><b>Pick a window</b><span>Two-hour slots, weekends included.</span></li>
+        <li><b>Click it together</b><span>Four minutes, no tools.</span></li>
+      </ol>
+      <a class="demo-back" href="#hovanne-story"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to the start</a>
+    </div>
+  </section>
+</main>
+<script src="horizontal-scroll-panels.js"></script>
+</body>
+</html>

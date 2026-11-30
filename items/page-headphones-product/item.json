@@ -1,0 +1,121 @@
+{
+  "slug": "page-headphones-product",
+  "title": "Wireless Headphones Product Page",
+  "kind": "page",
+  "category": "Landing Pages",
+  "description": "A dark, amber-accented product landing page for fictional over-ear headphones, with a scroll-driven exploded view that takes eleven SVG parts apart and puts them back together. A noise-cancelling switch flattens a live canvas waveform, equalizer presets reshape an animated curve and spectrum, a slider reads remaining battery off an SVG chart, and finish swatches repaint every headphone drawing on the page. It also includes a stats strip, an expandable spec table, a review carousel, a buy box with quantity, total and a simulated add-to-bag, an FAQ and a footer with a validated newsletter form.",
+  "tags": [
+    "landing-page",
+    "product-page",
+    "headphones",
+    "scroll-driven",
+    "exploded-view",
+    "svg",
+    "canvas",
+    "equalizer",
+    "e-commerce",
+    "dark-theme"
+  ],
+  "tier": {
+    "value": "XL",
+    "reason": "Full landing page with nine content sections plus navigation and footer, a scroll-linked sticky exploded view with eleven animated SVG parts, two canvas animation loops, a shared SVG sprite recolored through CSS custom properties, tabs, a carousel, a chart slider, a buy form and a newsletter form."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/page-headphones-product/",
+    "files": [
+      "index.html",
+      "page-headphones-product.css",
+      "page-headphones-product.js",
+      "pt.js"
+    ],
+    "note": "Styles live in page-headphones-product.css and behavior in page-headphones-product.js (a classic script wrapped in an IIFE). The only external request is the Bricolage Grotesque stylesheet from fonts.googleapis.com. pt.js holds the Brazilian Portuguese strings and index.html also loads ../i18n.js, the storefront's shared translation script, which lives outside the item folder and is not part of the port."
+  },
+  "files": [
+    {
+      "path": "pages/{{brand}}/page-headphones-product.tsx",
+      "from": "index.html",
+      "role": "the page markup: the hidden SVG sprite, navigation, all sections and the footer, with every DOM lookup scoped to a root ref (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-headphones-product.css",
+      "from": "page-headphones-product.css",
+      "role": "design tokens, section styles, SVG part styles, breakpoints and the reduced-motion block, scoped to the page root (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-headphones-product.behavior.ts",
+      "from": "page-headphones-product.js",
+      "role": "the options constants and the init functions (nav, ANC waveform, exploded view, equalizer, battery chart, finishes, specs, reviews, buy box, newsletter), each returning a cleanup (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Bricolage Grotesque",
+      "version": "Google Fonts css2, axes opsz 12..96 and wght 500..800, display=swap",
+      "license": "SIL Open Font License 1.1",
+      "url": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+    }
+  ],
+  "props": [
+    { "name": "PRICE", "where": "page-headphones-product.js", "type": "number (US dollars)", "default": "379", "note": "Coupled with the hard-coded '$379' in the hero button 'Buy · $379', the buy box price, the initial total and the instalment text 'or 4 interest-free payments of $94.75' in index.html." },
+    { "name": "QTY_MIN / QTY_MAX", "where": "page-headphones-product.js", "type": "number", "default": "1 / 5" },
+    { "name": "ADD_DELAY / ADDED_HOLD", "where": "page-headphones-product.js", "type": "number (ms)", "default": "800 / 2200", "note": "Simulated add-to-bag request time and how long 'Added to bag' stays on the button." },
+    { "name": "ANC_AMBIENT_DB / ANC_REDUCTION_DB", "where": "page-headphones-product.js", "type": "number (dB)", "default": "68 / 42", "note": "Coupled with the initial '68 dB' output, the '−42 dB' hero badge and the '42 dB' stat in index.html." },
+    { "name": "ANC_EASE / ANC_RESIDUAL", "where": "page-headphones-product.js", "type": "number", "default": "0.0032 / 0.035", "note": "Per-millisecond easing of the waveform amplitude and the ripple left on the flat line." },
+    { "name": "EQ_DB_RANGE", "where": "page-headphones-product.js", "type": "number (dB)", "default": "6", "note": "Coupled with the '+6 dB', '0' and '−6 dB' labels in .eq__scale." },
+    { "name": "EQ_BARS / EQ_EASE", "where": "page-headphones-product.js", "type": "number", "default": "56 / 0.006" },
+    { "name": "PRESETS", "where": "page-headphones-product.js", "type": "array of { id, title, gains[10], desc, tags[] }", "default": "reference, bass, vocal, night", "note": "Order must match the four role=tab buttons; each gains array has 10 values to match the 10 .eq__freqs labels." },
+    { "name": "FINISHES", "where": "page-headphones-product.js", "type": "object of { name, desc, vars }", "default": "bone, obsidian, ember, slate", "note": "Keys must match the value of the radio inputs with data-finish in both fieldsets; the bone vars equal the --hp-* defaults in :root." },
+    { "name": "EXPLODE_PARTS", "where": "page-headphones-product.js", "type": "array of { id, dx, dy, from, to }", "default": "11 parts: band, cushion, slider-l, slider-r, cup-l, cup-r, pad-l, pad-r, driver-l, driver-r, board-r", "note": "ids match data-part, data-chip and data-leader in index.html; leader coordinates and chip left/top percentages are placed for the fully exploded positions, so changing dx/dy means moving them too." },
+    { "name": "EXPLODE_STEPS", "where": "page-headphones-product.js", "type": "array of progress values", "default": "[0, 0.1, 0.32, 0.56]", "note": "One entry per data-step caption (four)." },
+    { "name": "EXPLODE_DWELL / CHIP_AT / LEADER_FROM", "where": "page-headphones-product.js", "type": "number 0 to 1", "default": "0.06 / 0.92 / 0.72" },
+    { "name": "BATTERY", "where": "page-headphones-product.js", "type": "object", "default": "{ x0: 56, x1: 616, y0: 24, y1: 244, hours: 60, ancOn: 48, ancOff: 60 }", "note": "Must match the chart paths, axis labels and aria-label in index.html, and the range input max of 60." },
+    { "name": "DPR_CAP", "where": "page-headphones-product.js", "type": "number", "default": "2" },
+    { "name": "--explode-length", "where": "page-headphones-product.css, :root", "type": "CSS length", "default": "420vh", "note": "Scroll length of the pinned exploded view on screens wider than 720 px." },
+    { "name": "--nav-h", "where": "page-headphones-product.css, :root", "type": "CSS length", "default": "72px", "note": "Nav height, sticky top of the exploded view and scroll-padding-top." },
+    { "name": "--ink / --bone / --amber / --amber-hi / --amber-ink", "where": "page-headphones-product.css, :root", "type": "CSS color", "default": "#0A0A0A / #E9E4DA / #D97706 / #F59E0B / #8A4504", "note": "Several amber and ink values are also written literally in the SVG sprite, the brand mark and the canvas drawing code." },
+    { "name": "--hp-band / --hp-band-hi / --hp-band-lo / --hp-cup / --hp-cup-hi / --hp-cup-lo / --hp-pad / --hp-pad-hi / --hp-trim", "where": "page-headphones-product.css, :root", "type": "CSS color", "default": "#D6CFC2 / #F6F1E8 / #9E9585 / #E9E4DA / #FFFFFF / #AEA595 / #2A2622 / #4A443D / #D97706", "note": "Bone finish; overwritten by FINISHES[id].vars when a swatch is chosen." },
+    { "name": "--hp-fade", "where": "page-headphones-product.css, :root", "type": "CSS time", "default": ".7s", "note": "Cross-fade of the finish colors." },
+    { "name": "--font-display", "where": "page-headphones-product.css, :root", "type": "font stack", "default": "\"Bricolage Grotesque\",ui-sans-serif,system-ui,sans-serif" },
+    { "name": "--wrap / --gutter", "where": "page-headphones-product.css, :root", "type": "CSS length", "default": "1200px / clamp(16px,4vw,40px)" },
+    { "name": "--chart-label", "where": "page-headphones-product.css, .chart", "type": "CSS length (SVG units)", "default": "13px (18px at 720 px and below, 24px at 480 px and below)" }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce, smooth anchor scrolling is turned off, every CSS animation is removed and transitions are cut to 0.01ms (the hero rings, the floating product, the stock pulse dot, the bag badge bump and the add-to-bag spinner stay still). The exploded view is no longer pinned: the section takes its natural height and shows the headphones fully exploded with every leader line and label chip visible, all four captions open, and the progress meter and scroll hint hidden. The ANC waveform and equalizer canvases do not run their animation loops; each draws a single static frame and redraws at the new state when the switch or a preset changes. The equalizer pause button is hidden. The battery chart lines are drawn from the start instead of drawing in, and the review arrows jump instead of scrolling smoothly.",
+    "other": [
+      "Skip link to #main, a sticky header, a labelled primary nav, main and a footer with a labelled footer nav.",
+      "Below 1025 px the nav collapses behind a button with aria-expanded, aria-controls and an aria-label that switches between 'Open menu' and 'Close menu'; Escape closes it and returns focus to the button.",
+      "The nav link of the section in the middle of the viewport gets aria-current=\"true\" (IntersectionObserver).",
+      "The noise-cancelling control is a button with role=switch and aria-checked, labelled by its visible heading.",
+      "The sound presets are a tablist with roving tabindex; Arrow keys, Home and End move the selection and focus, and the single tabpanel's aria-labelledby follows the selected tab.",
+      "A 'Pause visualizer' button stops the equalizer animation and switches to 'Resume visualizer'. The canvas loops also stop off screen and in a hidden tab.",
+      "The battery slider is a native range input with a visible label and an aria-valuetext in hours; the readouts are output and dl elements.",
+      "Finish swatches are native radio inputs in a fieldset with a legend; the dot shows a focus ring on :focus-visible.",
+      "The spec toggle uses aria-expanded and aria-controls on a hidden tbody.",
+      "The reviews carousel is a region with aria-roledescription carousel, slides are groups labelled '1 of 6' to '6 of 6', the track is focusable for keyboard scrolling, and the arrows get aria-disabled at either end.",
+      "Quantity buttons use aria-disabled at the limits and the value is an output with aria-live polite; add-to-bag sets aria-busy while pending and announces 'Added to your bag.' in a role=status element.",
+      "The newsletter form reports success or 'Enter a valid email address.' in a role=status paragraph tied to the input with aria-describedby, sets aria-invalid and returns focus to the input on error.",
+      "Decorative SVGs, the waveform canvas and the label chips are aria-hidden; the product drawings, exploded view, equalizer canvas, battery chart and star ratings carry role=img with an aria-label.",
+      "Muted body text #A8A196 on the #0A0A0A background (about 7.7:1 calculated); :focus-visible draws a 2px amber outline, ink on the light battery section."
+    ],
+    "gaps": [
+      "Outside reduced motion the hero rings, the floating product and the stock pulse animate indefinitely, and the ANC waveform has no pause control (it stops only off screen or in a hidden tab).",
+      "Without JavaScript the collapsed menu below 1025 px cannot be opened, the exploded view stays assembled, the extra spec rows stay hidden and the switch, tabs, slider, swatches, carousel arrows and forms do nothing.",
+      "If a 2D canvas context is unavailable, the ANC switch and the preset tabs are left without behavior because their init functions return early.",
+      "The exploded-view parts and label chips are not announced individually; screen readers get the SVG's aria-label and the captions.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Hushveld",
+    "Hushveld One",
+    "Hushveld Audio",
+    "Maya O.",
+    "Teo L.",
+    "Priya R.",
+    "Jonas W.",
+    "Lucía F.",
+    "Kenji A."
+  ]
+}

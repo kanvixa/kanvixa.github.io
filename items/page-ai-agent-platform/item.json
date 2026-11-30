@@ -1,0 +1,130 @@
+{
+  "slug": "page-ai-agent-platform",
+  "title": "AI Agent Platform Landing Page",
+  "kind": "page",
+  "category": "Landing Pages",
+  "description": "A dark, violet-and-cyan landing page for a fictional AI agent platform. The hero has a live run log that streams tool calls, verify steps and token cost. A workflow builder lets visitors drag nodes on a canvas and watch a glowing thought trace travel the path. The page also has a bento feature grid, a customer proof block, a monthly/yearly pricing toggle, an FAQ accordion, a closing CTA and a full footer.",
+  "tags": [
+    "landing-page",
+    "saas",
+    "ai-agents",
+    "workflow-builder",
+    "canvas",
+    "run-log",
+    "bento-grid",
+    "pricing-toggle",
+    "accordion",
+    "dark"
+  ],
+  "tier": {
+    "value": "XL",
+    "reason": "Complete landing page with nine content blocks. It includes a pausable streaming run log, a draggable canvas node graph with an animated trace and a phone step-list fallback, ARIA tabs, a billing switch, an accordion and scroll reveal, each with its own teardown."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/page-ai-agent-platform/",
+    "files": [
+      "index.html",
+      "page-ai-agent-platform.css",
+      "page-ai-agent-platform.js",
+      "pt.js"
+    ],
+    "note": "Markup in index.html, all styles in page-ai-agent-platform.css, all behavior in page-ai-agent-platform.js. pt.js holds the Brazilian Portuguese strings read by the shared ../i18n.js, which lives outside the item folder and is optional: the script falls back to English when window.kxT is missing. The only external request is the Sora font stylesheet from fonts.googleapis.com."
+  },
+  "files": [
+    {
+      "path": "pages/{{brand}}/page-ai-agent-platform.tsx",
+      "from": "index.html",
+      "role": "the page markup (nav, hero with run log shell, logo strip, bento, workflow builder shell, proof, pricing, FAQ, CTA, footer) and one effect that mounts the behavior modules on refs and runs their teardown on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-ai-agent-platform.behavior.ts",
+      "from": "page-ai-agent-platform.js",
+      "role": "the options constants, helpers, createTimer and the initNav, initRunLog, initWorkflow, initPricing, initFaq, initSpotlight and initReveal functions, each returning its teardown"
+    },
+    {
+      "path": "pages/{{brand}}/page-ai-agent-platform.data.ts",
+      "from": "page-ai-agent-platform.js",
+      "role": "LOG_STEPS, TEMPLATES, ICONS and KIND_LABELS as exported data"
+    },
+    {
+      "path": "pages/{{brand}}/page-ai-agent-platform.css",
+      "from": "page-ai-agent-platform.css",
+      "role": "design tokens, kind colors, every section style, the keyframes and the reduced-motion block, scoped to the page root"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Sora (Google Fonts)",
+      "version": "weights 500, 600 and 700 from the css2 API (Google Fonts serves the current release; there is no pinned version)",
+      "license": "SIL Open Font License 1.1",
+      "url": "https://fonts.google.com/specimen/Sora"
+    }
+  ],
+  "props": [
+    { "name": "--accent / --accent-deep / --cyan", "where": "page-ai-agent-platform.css, :root", "type": "CSS color", "default": "#7C5CFF / #5B3DF5 / #22D3EE", "note": "Coupled with COLORS.violet and COLORS.cyan in the script, the rgba(124,92,255,…) and rgba(34,211,238,…) literals in draw() and drawTrace(), the #rl-grad stops of the logo SVG and the two evals polyline strokes in index.html." },
+    { "name": "--bg / --bg-raise / --bg-card / --text / --muted / --faint", "where": "page-ai-agent-platform.css, :root", "type": "CSS color", "default": "#0B0B14 / #11111F / #14142A / #F5F3FF / #A9A6C8 / #8F8CB0" },
+    { "name": "--pink / --mint / --amber", "where": "page-ai-agent-platform.css, :root", "type": "CSS color", "default": "#FF6B9A / #5EEAB5 / #FFB86B" },
+    { "name": "[data-kind] --k / --k-bg", "where": "page-ai-agent-platform.css, kind rules", "type": "CSS color pair per kind", "default": "trigger #FF8DB0, plan #B4A3FF, tool #67E3F5, verify #6EF0C0, handoff #FFC58A, done #F5F3FF", "note": "Shared by log tags, workflow nodes, steps and the inspector chip." },
+    { "name": "--nav-h / --wrap / --gutter / --section-pad", "where": "page-ai-agent-platform.css, :root", "type": "CSS length", "default": "64px / 1200px / clamp(16px, 4vw, 40px) / clamp(56px, 6.5vw, 96px)", "note": "--nav-h also sets html scroll-padding-top." },
+    { "name": "--radius-sm / --radius / --radius-lg", "where": "page-ai-agent-platform.css, :root", "type": "CSS length", "default": "10px / 16px / 24px" },
+    { "name": "--ease-out / --ease-in-out", "where": "page-ai-agent-platform.css, :root", "type": "cubic-bezier", "default": "cubic-bezier(.22, 1, .36, 1) / cubic-bezier(.65, 0, .35, 1)" },
+    { "name": "--font-display / --font-body / --font-mono", "where": "page-ai-agent-platform.css, :root", "type": "font stack", "default": "\"Sora\", ui-sans-serif, system-ui, sans-serif / system UI stack / system mono stack" },
+    { "name": "TRACE_MS / --trace-ms", "where": "page-ai-agent-platform.js / page-ai-agent-platform.css", "type": "milliseconds", "default": "760 / 760ms", "note": "The script writes TRACE_MS into --trace-ms on the builder root; it also times the phone rail dot and fill transition." },
+    { "name": "LOG_PREFILL", "where": "page-ai-agent-platform.js", "type": "integer", "default": "3", "note": "Steps already resolved on first paint." },
+    { "name": "LOG_PENDING_MS / LOG_GAP_MS / LOG_LOOP_HOLD_MS", "where": "page-ai-agent-platform.js", "type": "milliseconds", "default": "750 / 700 / 4500" },
+    { "name": "TOKEN_PRICE_USD", "where": "page-ai-agent-platform.js", "type": "number", "default": "0.0000032", "note": "Cost shown in the run log footer is tokens × this value." },
+    { "name": "LOG_STEPS", "where": "page-ai-agent-platform.js", "type": "array of { kind, text, code?, result?, ms, tok }", "default": "8 steps of the Refund triage run", "note": "The ms values add up to 41000, which matches the '41 s' in the last step, the 41 s stat and TEMPLATES.refund.seconds." },
+    { "name": "NODE_RUN_MS / RUN_LOOP_HOLD_MS", "where": "page-ai-agent-platform.js", "type": "milliseconds", "default": "900 / 2800" },
+    { "name": "TRACE_TAIL / TRACE_SAMPLES", "where": "page-ai-agent-platform.js", "type": "number / integer", "default": "0.28 / 22" },
+    { "name": "NODE_MARGIN / DRAG_THRESHOLD", "where": "page-ai-agent-platform.js", "type": "px", "default": "10 / 4" },
+    { "name": "NUDGE / NUDGE_BIG", "where": "page-ai-agent-platform.js", "type": "share of the canvas", "default": "0.02 / 0.06", "note": "Arrow key step, with Shift for the larger one." },
+    { "name": "TEMPLATES", "where": "page-ai-agent-platform.js", "type": "object keyed by template id: { name, seconds, nodes[{ id, kind, label, detail, x, y }], edges, path }", "default": "refund (41 s), incident (134 s), access (252 s)", "note": "Keys must match data-template on the tab buttons. The tab subtitles ('6 steps', '6 steps', '7 steps') match path lengths 6, 6 and 7." },
+    { "name": "COLORS", "where": "page-ai-agent-platform.js", "type": "object", "default": "{ violet: '#7C5CFF', cyan: '#22D3EE', edge: 'rgba(245,243,255,.18)', port: '#0E0E1B' }" },
+    { "name": "DPR_CAP", "where": "page-ai-agent-platform.js", "type": "number", "default": "2" },
+    { "name": "FLOW_LIST_QUERY", "where": "page-ai-agent-platform.js", "type": "media query", "default": "'(max-width: 760px)'", "note": "Must match the @media (max-width: 760px) rule that hides .wf__stage and shows .wf__list." },
+    { "name": "NAV_DESKTOP_QUERY", "where": "page-ai-agent-platform.js", "type": "media query", "default": "'(min-width: 861px)'", "note": "Pairs with the CSS breakpoints max-width: 860px and min-width: 861px for the mobile menu." },
+    { "name": "REVEAL_MARGIN", "where": "page-ai-agent-platform.js", "type": "IntersectionObserver rootMargin", "default": "'0px 0px -6% 0px'" },
+    { "name": "data-monthly / data-yearly / data-yearly-total", "where": "index.html, .plan__amount and .plan__note", "type": "number", "default": "Starter 29 / 23 / 276; Growth 149 / 119 / 1428", "note": "data-yearly-total is data-yearly × 12. Keep the 'Save 20%' badge consistent with them." },
+    { "name": "--w on .spend__bar and .memory__bar", "where": "index.html, inline style", "type": "CSS percentage", "default": "spend 37%; memory 100%, 36%, 4%", "note": "37% matches $1,846 of the $5,000 daily cap." },
+    { "name": "--d on .reveal", "where": "index.html, inline style", "type": "CSS time", "default": "0ms when absent; 60ms to 180ms on staggered cards", "note": "Reveal stagger delay." }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce, the CSS sets scroll-behavior to auto. It removes the hero glow drift, the live dot pulse, the run-log line entry, the node entry and running ring, and the price swap animations. The pending spinner becomes a static cyan ring. Transitions on the rail dot and fill, the run-log progress bar, the FAQ panels and the switch knob are removed, and hover and press transforms on buttons and connector tiles are dropped. The script never adds has-reveal, so all content is visible at once. The hero run log loads with all 8 steps resolved and the status reads Complete. The pause button is disabled and the run does not loop. Replay streams the steps once on their timers and stops. The log scrolls instantly. The workflow builder shows the finished run at once: every node on the path is marked done, the travelled edges are lit and the status reads 'Last run complete in …'. No requestAnimationFrame loop runs. Run agent and the template tabs redraw that finished state. Node dragging and arrow-key moves still work.",
+    "other": [
+      "Skip link to #main; landmarks: header, nav 'Primary' and 'Mobile', main, footer with three labelled nav blocks; every section is labelled by its heading.",
+      "Mobile menu toggle exposes aria-expanded and aria-controls, switches its label between 'Open menu' and 'Close menu', and Escape closes it and returns focus to the toggle.",
+      "Template tabs use role=tablist/tab/tabpanel with roving tabindex; ArrowLeft, ArrowRight, Home and End move between them.",
+      "Workflow nodes are native buttons described by the hint 'Drag nodes or move them with the arrow keys'; arrow keys move a node (Shift for a larger step). The inspector is announced politely only after a user selection; the automatic run is silent.",
+      "Run log is an <ol role=log aria-live=off> that is keyboard focusable (tabindex=0) for scrolling, with its focus ring drawn on the card. The pause button uses aria-pressed.",
+      "Billing control is a button with role=switch, aria-checked and the label 'Bill yearly'; the Monthly and Yearly words are aria-hidden but also clickable.",
+      "FAQ buttons sit in h3 headings with aria-expanded and aria-controls pointing at role=region panels; closed panels are visibility: hidden.",
+      ":focus-visible shows a 2px cyan outline with a 3px offset everywhere.",
+      "Body copy is #F5F3FF, muted copy #A9A6C8 and faint copy #8F8CB0 on #0B0B14 (calculated contrast about 18:1, 8:1 and 6:1).",
+      "The run log and the builder pause when the tab is hidden or they are off screen; hero glows pause when the hero is off screen."
+    ],
+    "gaps": [
+      "Not tested with a screen reader.",
+      "On wide screens the graph edges are drawn on an aria-hidden canvas, so branches are not exposed to assistive technology; the step list that marks branches is only shown below 761 px.",
+      "Moving a node does not announce its new position.",
+      "Outside reduced motion the workflow run loops while the builder is on screen and has no pause control; the hero glows drift continuously while visible.",
+      "Reduced motion is read when each part starts; changing the setting while the page is open only partly applies until reload.",
+      "Without JavaScript the run log and the node stage stay empty, the mobile menu cannot open and only the first FAQ answer is open.",
+      "Without canvas 2D support the nodes show but no edges or trace are drawn.",
+      "The Sora font is an external request to fonts.googleapis.com."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Ostavio",
+    "Ostavio Labs",
+    "Crateloom",
+    "Quorvane",
+    "Tidewell",
+    "Kestrava",
+    "Brindlo",
+    "Veyra",
+    "Mara Reyes",
+    "Dana Okafor"
+  ]
+}

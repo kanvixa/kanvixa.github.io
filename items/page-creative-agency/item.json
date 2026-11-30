@@ -1,0 +1,153 @@
+{
+  "slug": "page-creative-agency",
+  "title": "Creative Agency Landing Page",
+  "kind": "page",
+  "category": "Landing Pages",
+  "description": "A bold landing page for a fictional brand and product design studio in ink, fire orange and lime: an oversized hero headline with a looping ticker, a fullscreen menu that opens as a circle growing out of its button, and a View cursor that grows over project cards. Below the hero are a filterable work grid with seeded generative SVG covers and case-study dialogs, a services accordion, process tabs that draw a kiln firing curve, a client wall with a testimonial, a snap-scrolling team carousel with generated portraits, a validated contact form with a simulated send and a footer with a live local clock. Every visual is drawn in CSS or SVG, and the only external request is the Archivo font from Google Fonts.",
+  "tags": [
+    "landing-page",
+    "agency",
+    "portfolio",
+    "fullscreen-menu",
+    "custom-cursor",
+    "generative-svg",
+    "tabs",
+    "accordion",
+    "dialog",
+    "google-fonts"
+  ],
+  "tier": {
+    "value": "XL",
+    "reason": "Full landing page with seven sections, footer, fullscreen menu, case dialog, filter, accordion, ARIA tabs with an animated SVG chart, carousel, validated form, seeded SVG art generators and a lerped custom cursor."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/page-creative-agency/",
+    "files": [
+      "index.html",
+      "page-creative-agency.css",
+      "page-creative-agency.js",
+      "pt.js"
+    ],
+    "note": "Markup in index.html, all styles in page-creative-agency.css, all behavior and the SVG art generators in page-creative-agency.js. pt.js holds the Brazilian Portuguese strings and is read by the shared ../i18n.js loader, which belongs to the demo host. The only external request is the Google Fonts stylesheet for Archivo. Covers and portraits are SVG strings generated at runtime from data attributes; there are no image files. The contact addresses use the reserved .example domain (hello@kilnstudio.example)."
+  },
+  "files": [
+    {
+      "path": "pages/{{brand}}/page-creative-agency.tsx",
+      "from": "index.html",
+      "role": "the page markup: nav and fullscreen menu, hero, work, services, process, clients, team, contact, footer, case dialog and cursor layer, plus one effect that starts the behaviors and returns their cleanup (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-creative-agency.css",
+      "from": "page-creative-agency.css",
+      "role": "design tokens, every section's styles, keyframes and the reduced-motion block, with the document-wide rules scoped to the page root"
+    },
+    {
+      "path": "pages/{{brand}}/page-creative-agency.art.ts",
+      "from": "page-creative-agency.js",
+      "role": "rng(), the six COVERS generators, HAIRCUTS, coverSVG(), avatarSVG() and the COLORS, PALETTES, TONES, SKIN and HAIR tables"
+    },
+    {
+      "path": "pages/{{brand}}/page-creative-agency.data.ts",
+      "from": "page-creative-agency.js",
+      "role": "the PROJECTS record that fills the case-study dialog"
+    },
+    {
+      "path": "pages/{{brand}}/page-creative-agency.behavior.ts",
+      "from": "page-creative-agency.js",
+      "role": "initNavState, initMenu, initFilter, initCases, initServices, initProcess, initTeam, initForm, initClock, initReveal, initHeroPause and initCursor, scoped to a root element, each returning a cleanup"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Archivo (Google Fonts)",
+      "version": "variable font, axes wdth 62..125 and wght 400..900, css2 API with display=swap",
+      "license": "SIL Open Font License 1.1",
+      "url": "https://fonts.google.com/specimen/Archivo"
+    }
+  ],
+  "props": [
+    { "name": "--ink / --ink-2 / --ink-3", "where": "page-creative-agency.css, :root", "type": "CSS color", "default": "#0E0E0E / #161616 / #1F1F1F", "note": "Mirrored by COLORS.ink, COLORS.ink2 and COLORS.ink3 in page-creative-agency.js; change both." },
+    { "name": "--paper", "where": "page-creative-agency.css, :root", "type": "CSS color", "default": "#F2F2F2", "note": "Mirrored by COLORS.paper." },
+    { "name": "--fire / --fire-hot", "where": "page-creative-agency.css, :root", "type": "CSS color", "default": "#FF4D00 / #FF6A2B", "note": "Dominant accent. Mirrored by COLORS.fire; also hard-coded as #FF4D00 in the hero sun SVG and as rgba(255, 77, 0, …) in several shadows, the curve bands, the curve halo and the cursor." },
+    { "name": "--lime", "where": "page-creative-agency.css, :root", "type": "CSS color", "default": "#B8FF5C", "note": "Mirrored by COLORS.lime; also hard-coded as #B8FF5C in the hero orb and two client logo SVGs in index.html, and as rgba(184, 255, 92, …) in the hero glow and the nav dot." },
+    { "name": "--ash / --muted / --moss", "where": "page-creative-agency.css, :root", "type": "CSS color", "default": "#6B6B6B / #A3A3A3 / #2F3A22", "note": "Muted text on paper, on ink and on lime. COLORS.ash mirrors --ash." },
+    { "name": "--font", "where": "page-creative-agency.css, :root", "type": "font-family list", "default": "\"Archivo\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif", "note": "font-stretch values from 70% to 125% rely on the wdth axis." },
+    { "name": "--display / --h2", "where": "page-creative-agency.css, :root", "type": "CSS length", "default": "clamp(44px, min(15vw, 17vh), 232px) / clamp(36px, 6vw, 92px)", "note": "--display is capped by viewport height so the whole hero fits the first screen." },
+    { "name": "--gutter / --max", "where": "page-creative-agency.css, :root", "type": "CSS length", "default": "clamp(16px, 4vw, 64px) / 1440px" },
+    { "name": "--nav-h", "where": "page-creative-agency.css, :root", "type": "CSS length", "default": "72px (64px below 600px)", "note": "Also sets section scroll-margin-top and the menu's top padding." },
+    { "name": "--radius / --panel-r / --section-pad", "where": "page-creative-agency.css, :root", "type": "CSS length", "default": "24px / clamp(28px, 4vw, 56px) / clamp(80px, 11vw, 152px)" },
+    { "name": "--art-bleed", "where": "page-creative-agency.css, :root", "type": "number", "default": "1.015", "note": "Scale of generated art inside its rounded mask." },
+    { "name": "--ease-out / --ease-io", "where": "page-creative-agency.css, :root", "type": "CSS easing", "default": "cubic-bezier(.22, 1, .36, 1) / cubic-bezier(.65, 0, .35, 1)" },
+    { "name": "--menu-dur", "where": "page-creative-agency.css, :root", "type": "CSS time", "default": ".7s", "note": "Coupled with MENU_CLOSE_MS (700) in page-creative-agency.js." },
+    { "name": "--stagger", "where": "page-creative-agency.css, :root", "type": "CSS time", "default": "70ms", "note": "Delay step of the menu links and menu aside." },
+    { "name": "--ticker-dur / --orb-dur", "where": "page-creative-agency.css, :root", "type": "CSS time", "default": "42s / 18s", "note": "One ticker loop and one turn of the burst inside the hero orb." },
+    { "name": "--reveal-shift", "where": "page-creative-agency.css, :root", "type": "CSS length", "default": "24px" },
+    { "name": "--cursor-max / --cursor-dot / --cursor-link", "where": "page-creative-agency.css, :root", "type": "CSS length / number / number", "default": "104px / .12 / .42", "note": "Disc diameter in View mode, scale at rest, scale over links and buttons." },
+    { "name": "MENU_CLOSE_MS / MENU_CLOSE_MS_REDUCED", "where": "page-creative-agency.js", "type": "number (ms)", "default": "700 / 200", "note": "Delay before the menu gets hidden after closing; the first is coupled with --menu-dur." },
+    { "name": "CURSOR_LERP", "where": "page-creative-agency.js", "type": "number 0 to 1", "default": "0.2", "note": "Set to 1 under reduced motion." },
+    { "name": "CARD_STAGGER_MS", "where": "page-creative-agency.js", "type": "number (ms)", "default": "70", "note": "Entrance delay step of filtered cards." },
+    { "name": "REVEAL_MARGIN", "where": "page-creative-agency.js", "type": "IntersectionObserver rootMargin", "default": "'0px 0px 15% 0px'" },
+    { "name": "SUBMIT_DELAY_MS", "where": "page-creative-agency.js", "type": "number (ms)", "default": "1200", "note": "Simulated send time; nothing is sent." },
+    { "name": "SCROLLED_AT", "where": "page-creative-agency.js", "type": "number (px)", "default": "24", "note": "Scroll offset at which the nav gets its blurred backdrop (class is-scrolled)." },
+    { "name": "CLOCK_ZONE / CLOCK_INTERVAL_MS", "where": "page-creative-agency.js", "type": "IANA time zone / number (ms)", "default": "'Europe/Amsterdam' / 30000", "note": "Coupled with the 'in Rotterdam' label in the footer." },
+    { "name": "COVER_W / COVER_H / COVER_BLEED", "where": "page-creative-agency.js", "type": "number", "default": "400 / 500 / 10", "note": "Cover viewBox; 400:500 matches the 4 / 5 aspect-ratio of .card__cover." },
+    { "name": "CURVE_ENDS", "where": "page-creative-agency.js", "type": "array of [x, y]", "default": "[[170, 170], [330, 70], [500, 60], [620, 150]]", "note": "End points of the four data-seg paths in index.html; coupled with the path data, the four data-band rects, the four tabs and panels, and the marker's initial translate(170 170)." },
+    { "name": "PALETTES / TONES", "where": "page-creative-agency.js", "type": "object", "default": "PALETTES keys fire, lime, ink, paper; TONES keys fire, lime, paper, ink", "note": "Selected per element with data-palette (covers) and data-tone (portraits)." },
+    { "name": "PROJECTS", "where": "page-creative-agency.js", "type": "object keyed by project id", "default": "northvane, otterly, mirafon, fernhouse, lithica, tidewell", "note": "client, discipline, year, summary and three metrics per project. Keys must match data-project on the cards; discipline strings are passed through kxT." },
+    { "name": "data-cover / data-seed / data-palette", "where": "index.html, .card__cover", "type": "string / integer / string", "default": "covers: waves 7 fire, dots 21 lime, rings 3 ink, blocks 42 paper, stripes 15 ink, orbit 9 fire", "note": "data-cover is one of waves, dots, rings, blocks, stripes, orbit." },
+    { "name": "data-avatar / data-tone", "where": "index.html, .person__img and .quote__avatar", "type": "integer seed / string", "default": "11 fire, 24 lime, 37 paper, 52 ink, 63 fire, 79 lime; quote 88 fire" },
+    { "name": "data-discipline", "where": "index.html, .card", "type": "string", "default": "branding, product or motion", "note": "Matched by the data-filter chips; the chip counts (6, 2, 2, 2) are written in the markup and must be updated by hand." },
+    { "name": "EMAIL_RE", "where": "page-creative-agency.js, initForm", "type": "RegExp", "default": "/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/", "note": "The name must be longer than one character after trimming." }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce, a global rule cuts every CSS animation and transition to .01ms with one iteration and no delay, and the ticker, the hero orb burst and the form spinner have no animation at all, so nothing loops. The hero headline and meta appear in place, the fullscreen menu fades in over .2s instead of the circular clip-path reveal, and its links and contact block are shown without the slide-in. Cards lose the hover lift, and covers and portraits lose the hover zoom. Smooth anchor scrolling is off (scroll-behavior is only set under no-preference). In the script, scroll-reveal blocks are shown at once, filtered cards appear without the staggered entrance, the menu is hidden 200 ms after closing, the team arrows scroll instantly and the custom cursor follows the mouse with no easing. The firing curve still moves to the selected phase, without the drawing animation.",
+    "other": [
+      "Skip link to #main, a header, one main landmark, a footer, and two labelled nav elements (Main inside the menu, Footer).",
+      "Menu toggle with aria-expanded and aria-controls; its label switches between Menu and Close. While the menu is open, main and footer are made inert (aria-hidden where inert is unsupported), the body scroll is locked, and Escape closes the menu and returns focus to the toggle.",
+      "Work filter chips use aria-pressed inside a labelled group; a polite live region announces how many projects are shown.",
+      "Each card title is a button with aria-haspopup=\"dialog\" and aria-describedby pointing at its description; on keyboard focus the card shows the same View badge as the mouse cursor.",
+      "Case studies open in a native dialog with showModal() and aria-labelledby; Close, the close icon, Escape and a backdrop click close it and focus returns to the card button.",
+      "Services accordion: buttons with aria-expanded and aria-controls, panels with role=region and aria-labelledby; collapsed panels are visibility: hidden so their content is not focusable.",
+      "Process tabs follow the ARIA tabs pattern with roving tabindex: Arrow keys move and wrap, Home and End jump to the ends. The firing curve is an SVG with role=img and a text label.",
+      "Team carousel: the strip is focusable (tabindex=0, aria-label Team members) and scrolls with the arrow keys; the previous and next buttons have aria-label, aria-controls and aria-disabled at the ends.",
+      "Contact form: visible labels, a fieldset with a legend for the budget, aria-invalid and aria-describedby error messages, focus moves to the first invalid field, and the result is written to a role=status element.",
+      ":focus-visible draws a 3px outline whose color switches per surface through --focus (lime on dark surfaces, ink on fire, lime and paper surfaces).",
+      "The custom cursor, the ticker, the hero sun and orb and the giant footer wordmark are aria-hidden. The cursor only runs for a hover-capable fine pointer and hides on any key press.",
+      "Muted text tokens are documented in the stylesheet as 4.7:1 (--ash on paper) and 7.6:1 (--muted on ink)."
+    ],
+    "gaps": [
+      "Outside reduced motion the ticker and the orb burst loop for as long as the hero is on screen, with no pause control.",
+      "Opening the menu does not move focus into it, and focus is not trapped inside the menu.",
+      "Where dialog.showModal is unavailable the case study opens as a non-modal dialog without a focus trap; Escape still closes it.",
+      "The carousel buttons stay focusable when aria-disabled is true.",
+      "Without JavaScript the covers and portraits are empty, the menu, filter, case studies and the other three process tabs are unavailable, and the clock shows --:--.",
+      "The contact form does not send anything; the success message is simulated.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Brennara Studio",
+    "Brennara",
+    "Northvane",
+    "Northvane Transit",
+    "Otterly",
+    "Mirafon",
+    "M2",
+    "Fernhouse",
+    "Lithica",
+    "Tidewell",
+    "Tidewell Festival",
+    "Pellucid",
+    "Brask & Co.",
+    "Hedda Mårsk",
+    "Inès Valdmar",
+    "Tomás Rehn",
+    "Zoë Akinde",
+    "Ryō Takeda-Hale",
+    "Lucía Ferro",
+    "Joëlle Marquardt",
+    "Ada Meyer"
+  ]
+}

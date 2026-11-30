@@ -1,0 +1,42 @@
+// Brazilian Portuguese for this demo. Each key is the exact English text of a text node or attribute; see ../i18n.js.
+window.KX_PT = {
+  'Floating Glass Orbs': 'Esferas de vidro flutuantes',
+  'Floating glass orbs': 'Esferas de vidro flutuantes',
+  'Translucent orbs drift behind frosted cards that catch their color through the blur, and slide away from your pointer.':
+    'Esferas translúcidas flutuam atrás de cartões de vidro fosco, tingem o vidro com sua cor através do desfoque e se afastam quando o cursor chega perto.',
+  'Pause motion': 'Pausar animação',
+  'Resume motion': 'Retomar animação',
+  'Reduced motion is on, so the orbs stay still.': 'O movimento reduzido está ativado, então as esferas ficam paradas.',
+  'Warm set': 'Tons quentes',
+  'Cool set': 'Tons frios',
+  'Monochrome set': 'Monocromático',
+  'New in 3.2': 'Novo na 3.2',
+  'Focus rooms that glow like golden hour': 'Salas de foco com a luz do fim de tarde',
+  'Halden dims the noise, batches your pings and keeps one task in view until it is done.':
+    'O Halden reduz o ruído, agrupa as notificações e mantém uma única tarefa à vista até você terminar.',
+  'Avg. deep-work block': 'Bloco médio de foco',
+  'Fewer context switches': 'Menos trocas de contexto',
+  'Teams onboard': 'Equipes ativas',
+  '2,400': '2.400',
+  'Start free trial': 'Começar teste grátis',
+  'Watch the 2-min tour': 'Ver o tour de 2 min',
+  'No card required · Cancel anytime': 'Sem cartão de crédito · Cancele quando quiser',
+  'All systems normal': 'Tudo funcionando normalmente',
+  'Sync metrics': 'Métricas de sincronização',
+  'Uptime': 'Disponibilidade',
+  'Latency': 'Latência',
+  '99.98%': '99,98%',
+  'uptime over the last 90 days': 'de disponibilidade nos últimos 90 dias',
+  'median sync time across all regions': 'tempo mediano de sincronização em todas as regiões',
+  'Uptime trend for the last 90 days, with one short dip': 'Tendência de disponibilidade nos últimos 90 dias, com uma queda rápida',
+  'Latency trend for the last 90 days, steadily falling': 'Tendência de latência nos últimos 90 dias, em queda constante',
+  'Quiet hours': 'Horário de silêncio',
+  'Weeknights, 10 PM to 8 AM': 'Noites de semana, das 22h às 8h',
+  '3 alerts are waiting until 8 AM. Favorites can still ring through.':
+    '3 alertas aguardam até as 8h. Seus contatos favoritos ainda podem tocar.',
+  'Alerts arrive the moment they happen. Switch on to hold them overnight.':
+    'Os alertas chegam na hora. Ative para segurá-los durante a noite.',
+  'Held until 8 AM': 'Retidos até as 8h',
+  'Delivering live': 'Entregando na hora',
+  'Edit schedule': 'Editar horário',
+};

@@ -1,0 +1,252 @@
+{
+  "slug": "phone-scroll-3d",
+  "title": "3D Phone Scroll Showcase",
+  "kind": "3d",
+  "category": "3D Product",
+  "description": "A sticky scroll story where a three.js phone turns toward each caption, recolors its rim lights and swaps its live screen, then arcs toward the viewer and flips to show its triple camera. A step rail, a finish picker that recolors the phone and a pre-order block with loading and reserved states complete the section. Without WebGL an SVG product shot takes the phone's place.",
+  "tags": [
+    "3d",
+    "three.js",
+    "webgl",
+    "scroll",
+    "scrollytelling",
+    "sticky",
+    "product-showcase",
+    "phone",
+    "canvas-texture"
+  ],
+  "tier": {
+    "value": "L",
+    "reason": "A three.js scene with extruded geometry, physical materials and four canvas-drawn screens, driven by sticky scroll progress with damping, plus a responsive layout, an SVG fallback and full teardown."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/phone-scroll-3d/",
+    "files": [
+      "index.html",
+      "phone-scroll-3d.css",
+      "phone-scroll-3d.js",
+      "pt.js"
+    ],
+    "note": "index.html loads three 0.185.0 from jsDelivr through an import map and Sora from Google Fonts. phone-scroll-3d.js is an ES module that auto-mounts on [data-phone-scroll] and exports mountPhoneScroll(root), which returns a destroy function. three and the RoomEnvironment addon are loaded with dynamic import() only after a WebGL2 check. pt.js and the shared ../i18n.js only translate the demo into Portuguese."
+  },
+  "files": [
+    {
+      "path": "sections/{{brand}}/phone-scroll-3d.tsx",
+      "from": "index.html",
+      "role": "the showcase markup (HUD bar and step rail, sticky stage with canvas and SVG fallback, four captions, finish picker) and the buy section; calls mountPhoneScroll on a ref in an effect and runs its destroy on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "sections/{{brand}}/phone-scroll-3d-scene.ts",
+      "from": "phone-scroll-3d.js",
+      "role": "mountPhoneScroll(root): scroll progress, caption fading, step rail, finish and pre-order logic, the three.js phone, canvas screen textures and teardown, without the auto-mount line (extension follows the detected stack)"
+    },
+    {
+      "path": "sections/{{brand}}/phone-scroll-3d.css",
+      "from": "phone-scroll-3d.css",
+      "role": "all styles, including the global @property --card-a rule, the layout breakpoints and the reduced-motion block"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "three",
+      "version": "0.185.0",
+      "license": "MIT",
+      "url": "https://github.com/mrdoob/three.js"
+    },
+    {
+      "name": "Sora (Google Fonts, weights 400, 500, 600, 700)",
+      "version": "Google Fonts CSS2 API",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Sora"
+    }
+  ],
+  "props": [
+    {
+      "name": "mountPhoneScroll(root)",
+      "where": "phone-scroll-3d.js, export",
+      "type": "function (HTMLElement) => () => void",
+      "default": "auto-called on every element matching ROOT_SELECTOR",
+      "note": "Returns destroy(), which cancels frames, clears the reserve timer, removes every listener and observer and disposes geometries, materials, textures, the environment and the renderer."
+    },
+    {
+      "name": "ROOT_SELECTOR",
+      "where": "phone-scroll-3d.js",
+      "type": "string",
+      "default": "'[data-phone-scroll]'"
+    },
+    {
+      "name": "NARROW_QUERY",
+      "where": "phone-scroll-3d.js",
+      "type": "media query string",
+      "default": "'(max-width:759px),(max-aspect-ratio:19/20)'",
+      "note": "Must match the narrow-layout @media rule in phone-scroll-3d.css (and the short-phone rule built from it)."
+    },
+    {
+      "name": "NARROW_TOP_PX / HEIGHT_NARROW / NARROW_CARD_GAP",
+      "where": "phone-scroll-3d.js",
+      "type": "number",
+      "default": "76 / 0.36 / 24",
+      "note": "Coupled with the narrow CSS: .ps-fallback top:76px and height:36%, --glow-y calc(76px + 18%), and .ps-step bottom padding 24px."
+    },
+    {
+      "name": "HEIGHT_WIDE / MAX_PHONE_PX / WIDTH_LIMIT_WIDE / WIDTH_LIMIT_NARROW",
+      "where": "phone-scroll-3d.js",
+      "type": "number",
+      "default": "0.72 / 640 / 0.34 / 0.7",
+      "note": "Phone size as fractions of the stage, with a pixel cap on wide layouts."
+    },
+    {
+      "name": "DAMPING",
+      "where": "phone-scroll-3d.js",
+      "type": "number",
+      "default": "6",
+      "note": "How fast pose, tilt and finish colors catch up with their targets."
+    },
+    {
+      "name": "EASE_START / EASE_END",
+      "where": "phone-scroll-3d.js",
+      "type": "number 0 to 1",
+      "default": "0.15 / 0.85",
+      "note": "Within each step the pose holds until EASE_START and arrives at EASE_END."
+    },
+    {
+      "name": "FLIP_LIFT / FLIP_LIFT_NARROW / FLIP_RISE",
+      "where": "phone-scroll-3d.js",
+      "type": "number",
+      "default": "0.9 / 0.4 / 0.03",
+      "note": "Arc toward the viewer (world units) and rise (fraction of view height) during the final flip."
+    },
+    {
+      "name": "FLOAT_AMPLITUDE / FLOAT_SPEED / TILT_MAX",
+      "where": "phone-scroll-3d.js",
+      "type": "number",
+      "default": "0.012 / 1.1 / 0.1",
+      "note": "Idle bob and mouse tilt; both off under reduced motion."
+    },
+    {
+      "name": "SCREEN_FADE_MS / RESERVE_DELAY_MS",
+      "where": "phone-scroll-3d.js",
+      "type": "number (ms)",
+      "default": "520 / 700"
+    },
+    {
+      "name": "CAPTION_FADE_START / CAPTION_FADE_END",
+      "where": "phone-scroll-3d.js",
+      "type": "number, fraction of stage height",
+      "default": "0.04 / 0.2"
+    },
+    {
+      "name": "CAMERA_FOV / CAMERA_Z / DPR_CAP",
+      "where": "phone-scroll-3d.js",
+      "type": "number",
+      "default": "30 / 6 / 2"
+    },
+    {
+      "name": "PHONE / SCREEN_INSET",
+      "where": "phone-scroll-3d.js",
+      "type": "object / number",
+      "default": "{ w: 0.74, h: 1.52, d: 0.085, r: 0.12, bevel: 0.018 } / 0.03"
+    },
+    {
+      "name": "SW / SH",
+      "where": "phone-scroll-3d.js",
+      "type": "number (px)",
+      "default": "600 / 1284",
+      "note": "Screen texture size; all draw functions use these coordinates, and the ratio matches the screen mesh."
+    },
+    {
+      "name": "ENV_INTENSITY / SCREEN_ENV / BACK_ENV / MODULE_ENV / RING_ENV / LENS_ENV",
+      "where": "phone-scroll-3d.js",
+      "type": "number",
+      "default": "0.55 / 0.2 / 0.4 / 0.35 / 0.35 / 0.14"
+    },
+    {
+      "name": "POSES",
+      "where": "phone-scroll-3d.js",
+      "type": "array of { x, y, z, rx, ry, rz, scale }",
+      "default": "4 poses; the last has ry Math.PI + 0.38 and scale 1.05 (the flip to the back)",
+      "note": "Length must equal STEP_LIGHTS, SCREENS, the [data-step] captions and the [data-goto] rail buttons (4)."
+    },
+    {
+      "name": "TONES / STEP_LIGHTS",
+      "where": "phone-scroll-3d.js",
+      "type": "RGB arrays",
+      "default": "violet [123,97,255], cyan [0,209,255], pink [255,77,141]; steps: violet+cyan, violet+pink, cyan+violet, pink+violet",
+      "note": "Drive the two rim lights and --glow-a / --glow-b. Match the data-tone values on the captions and rail."
+    },
+    {
+      "name": "SCREENS",
+      "where": "phone-scroll-3d.js",
+      "type": "array of draw functions",
+      "default": "[drawLock, drawFocus, drawHealth, drawCamera]"
+    },
+    {
+      "name": "FINISHES / DEFAULT_FINISH",
+      "where": "phone-scroll-3d.js",
+      "type": "object / string",
+      "default": "violet #8a83b8/#251c45, glacier #dfe6ee/#b9c7d8, flare #c07a93/#4a1430 / 'violet'",
+      "note": "Keys match the finish radio values; colors match each swatch's --sw-frame/--sw-back and the --finish-frame/--finish-back defaults on .ps."
+    },
+    {
+      "name": "--stage-h",
+      "where": "phone-scroll-3d.css, :root",
+      "type": "CSS length",
+      "default": "100vh (100svh where supported)"
+    },
+    {
+      "name": "--end-dwell",
+      "where": "phone-scroll-3d.css, .ps",
+      "type": "CSS length",
+      "default": "calc(var(--stage-h) * .3)",
+      "note": "Extra scroll on the last step before the sticky stage releases."
+    },
+    {
+      "name": "--card-shift / --card-dim",
+      "where": "phone-scroll-3d.css, :root",
+      "type": "CSS length / number",
+      "default": "24px / .55",
+      "note": "Offset and opacity of inactive captions."
+    },
+    {
+      "name": "--violet / --cyan / --pink / --bg / --violet-deep",
+      "where": "phone-scroll-3d.css, :root",
+      "type": "CSS color",
+      "default": "#7B61FF / #00D1FF / #FF4D8D / #0A0A0F / #6A4DF5"
+    },
+    {
+      "name": "--font-display",
+      "where": "phone-scroll-3d.css, :root",
+      "type": "font stack",
+      "default": "\"Sora\",ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",sans-serif",
+      "note": "FONT_STACK in the script uses the same family for the canvas screens."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the render loop does not run: the phone snaps to the pose, light colors and finish of the active step and is redrawn once per change, with no damping, idle bob or mouse tilt, and screens switch without the cross-fade. Rail buttons and Replay jump instead of smooth-scrolling, html scroll-behavior stays auto, captions keep their place with only a 0.2s linear opacity change, the scroll-hint shimmer and the loading spinner are static, and the canvas, fallback and button transitions are removed. Captions still fade as they scroll past, tied directly to scroll position.",
+    "other": [
+      "The canvas and the SVG fallback sit in one element with role=\"img\" and an aria-label describing the phone and the flip; the SVG itself is aria-hidden.",
+      "The step rail is a <nav aria-label=\"Showcase steps\"> of buttons; the current one carries aria-current=\"step\". Under 760 px the labels are visually hidden but still read.",
+      "The finish picker is a fieldset with a legend and native radio inputs; under 480 px the swatch names are visually hidden but still read.",
+      "Pre-order sets aria-busy while loading and writes its result to a role=\"status\" aria-live=\"polite\" line. Replay the tour moves focus to the first rail button.",
+      "A caption that contains focus is shown at full opacity and in place (:focus-within).",
+      "Every interactive element shows a 2px white :focus-visible outline. Muted text #A9A9BC on #0A0A0F is about 8.5:1; white on the #6A4DF5 buttons is about 5.2:1.",
+      "Without WebGL2, if three fails to load or the context is lost, data-mode=\"fallback\" keeps the SVG product shot, which slides to the left for the Health step."
+    ],
+    "gaps": [
+      "Inactive captions are shown at 55% opacity, which lowers their text contrast below 4.5:1 until they become active or receive focus.",
+      "The text drawn on the phone screens (canvas texture) is not exposed to assistive technology beyond the role=\"img\" label.",
+      "Outside reduced motion the idle bob runs while the section is on screen and the scroll-hint shimmer loops; there is no pause control.",
+      "Scroll progress is read from the window; the section does not work inside a separate scrolling container.",
+      "The pre-order is simulated with a timer; nothing is sent.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Kaevo",
+    "Kaevo One",
+    "Kaevo Devices",
+    "Kaevo Health"
+  ]
+}

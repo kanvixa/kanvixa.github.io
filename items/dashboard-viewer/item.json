@@ -4,7 +4,23 @@
   "kind": "system-screen",
   "category": "System screens / analytics and charts",
   "description": "A dashboard screen that draws only what a configuration object describes: a 12-column grid of KPI, line, bar, stacked bar, donut and table blocks, with two example dashboards (Sales and Support) behind a selector. The charts are hand-drawn SVG with axes, grid lines, legends and tooltips for pointer and keyboard, a 7, 30 or 90 day filter recalculates every block from seeded data, and the screen exports to PDF through the print style sheet and to CSV.",
-  "tags": ["dashboard", "analytics", "chart", "svg", "config-driven", "kpi", "line-chart", "bar-chart", "donut", "data-table", "csv-export", "print", "vanilla-js", "no-build", "no-dependencies"],
+  "tags": [
+    "dashboard",
+    "analytics",
+    "chart",
+    "svg",
+    "config-driven",
+    "kpi",
+    "line-chart",
+    "bar-chart",
+    "donut",
+    "data-table",
+    "csv-export",
+    "print",
+    "vanilla-js",
+    "no-build",
+    "no-dependencies"
+  ],
   "tier": {
     "value": "L",
     "reason": "A configuration-driven viewer with six block types, four SVG chart renderers with tooltips and keyboard reading, a period filter over a seeded data set, and print and CSV export."
@@ -12,26 +28,99 @@
   "free": false,
   "source": {
     "folder": "demos/dashboard-viewer/",
-    "files": ["index.html", "dashboard-viewer.css", "dashboard-viewer.js"],
+    "files": [
+      "index.html",
+      "dashboard-viewer.css",
+      "dashboard-viewer.js"
+    ],
     "note": "Self-contained: no chart library, no images, no network requests. The blocks are HTML and inline SVG written by the script from the configuration."
   },
   "files": [
-    { "path": "src/{{brand}}/dashboard-viewer/DashboardViewer.<ext>", "from": "index.html", "role": "markup: heading, dashboard selector, period selector, export buttons, status message, empty grid and live region; extension follows the detected stack" },
-    { "path": "src/{{brand}}/dashboard-viewer/dashboard-viewer.css", "from": "dashboard-viewer.css", "role": "variables, page layout, 12-column grid, block styles, chart marks, tooltip, table, breakpoints and the print style sheet" },
-    { "path": "src/{{brand}}/dashboard-viewer/dashboard-viewer.js", "from": "dashboard-viewer.js", "role": "the two example configurations, seeded data, block models, the four chart renderers, tooltip and keyboard handling, period filter, PDF and CSV export" }
+    {
+      "path": "src/{{brand}}/dashboard-viewer/DashboardViewer.<ext>",
+      "from": "index.html",
+      "role": "markup: heading, dashboard selector, period selector, export buttons, status message, empty grid and live region; extension follows the detected stack"
+    },
+    {
+      "path": "src/{{brand}}/dashboard-viewer/dashboard-viewer.css",
+      "from": "dashboard-viewer.css",
+      "role": "variables, page layout, 12-column grid, block styles, chart marks, tooltip, table, breakpoints and the print style sheet"
+    },
+    {
+      "path": "src/{{brand}}/dashboard-viewer/dashboard-viewer.js",
+      "from": "dashboard-viewer.js",
+      "role": "the two example configurations, seeded data, block models, the four chart renderers, tooltip and keyboard handling, period filter, PDF and CSV export"
+    }
   ],
   "dependencies": [],
   "props": [
-    { "name": "DASHBOARDS", "where": "dashboard-viewer.js", "type": "{ [key]: { name, title, subtitle, seed, metrics, dimensions, blocks } }", "default": "two entries: sales (9 blocks) and support (7 blocks)", "note": "Each key becomes a button in the dashboard selector. DASHBOARD is the entry on screen; state.dash ('sales') and state.days (30) choose the first view." },
-    { "name": "blocks[]", "where": "dashboard-viewer.js, inside each dashboard", "type": "{ type, span, title, metric | metrics, by, axis, goodWhen }", "default": "types kpi, line, bars, stacked, donut, table; span 1 to 12", "note": "kpi uses metric and optional goodWhen 'down'; line uses metrics[]; bars, stacked and donut use metric and by; table uses metrics[] and by. Blocks split by a dimension need metrics with agg 'sum'. An unknown type renders a message instead of failing." },
-    { "name": "metrics", "where": "dashboard-viewer.js, inside each dashboard", "type": "{ label, format, agg, base, trend, weekend, noise, decimals }", "default": "sales: revenue, cost, orders, conversion, refunds; support: tickets, resolved, firstResponse, satisfaction", "note": "format is 'currency', 'number', 'percent' or 'minutes'; agg is 'sum' or 'avg'. base, trend, weekend and noise only feed the example generator makeSeries()." },
-    { "name": "dimensions", "where": "dashboard-viewer.js, inside each dashboard", "type": "{ [key]: { label, weight }[] }", "default": "sales: channel, region, product; support: priority, channel, topic", "note": "weight feeds the example generator makeShares(). The charts use four categories because the fifth series color has low contrast." },
-    { "name": "PERIODS / BUCKET_DAYS / HISTORY_DAYS / END_DATE", "where": "dashboard-viewer.js", "type": "number[] / object / number / timestamp", "default": "[7, 30, 90] / { 7: 1, 30: 3, 90: 9 } / 180 / June 30, 2026 (UTC)", "note": "Coupled: HISTORY_DAYS must be at least twice the longest period, because every KPI and table compares with the previous period. BUCKET_DAYS sets the days per column of a stacked chart." },
-    { "name": "PAD / SERIES_COLORS", "where": "dashboard-viewer.js", "type": "object (px) / number", "default": "{ top 10, right 12, bottom 26, left 46 } / 5", "note": "SERIES_COLORS must match the number of --s variables in the CSS." },
-    { "name": "Series colors", "where": "dashboard-viewer.css, :root", "type": "CSS color", "default": "--s1 ink #1d231c, --s2 rust #b5532a, --s3 moss #5f7048, --s4 ochre #9a7428, --s5 sage #a9b592" },
-    { "name": "Colors", "where": "dashboard-viewer.css, :root", "type": "CSS color", "default": "--sand #ddd2b4, --card #e7dec4, --line #b9ae8c, --sage #a9b592, --ink #1d231c, --rust #b5532a, --moss #5f7048, --ochre #9a7428, --rust-ink #8a3a18, --moss-ink #3f4d36, --muted #4d5546" },
-    { "name": "Measures", "where": "dashboard-viewer.css, :root", "type": "CSS length", "default": "--chart-h 190px, --table-max-h 216px, --gap 16px, --radius 10px, --touch 44px, --tip-w 240px", "note": "The print style sheet overrides --chart-h (42mm) and --gap (3mm) and sets @page to A4 landscape with a 10mm margin." },
-    { "name": "Texts", "where": "index.html and dashboard-viewer.js", "type": "string", "default": "'Export PDF', 'Export CSV', PRINT_BLOCKED, TYPE_NAMES, 'vs. previous N days', table headings 'Share' and 'Change', the CSV headings in tableCsvRows()" }
+    {
+      "name": "DASHBOARDS",
+      "where": "dashboard-viewer.js",
+      "type": "{ [key]: { name, title, subtitle, seed, metrics, dimensions, blocks } }",
+      "default": "two entries: sales (9 blocks) and support (7 blocks)",
+      "note": "Each key becomes a button in the dashboard selector. DASHBOARD is the entry on screen; state.dash ('sales') and state.days (30) choose the first view."
+    },
+    {
+      "name": "blocks[]",
+      "where": "dashboard-viewer.js, inside each dashboard",
+      "type": "{ type, span, title, metric | metrics, by, axis, goodWhen }",
+      "default": "types kpi, line, bars, stacked, donut, table; span 1 to 12",
+      "note": "kpi uses metric and optional goodWhen 'down'; line uses metrics[]; bars, stacked and donut use metric and by; table uses metrics[] and by. Blocks split by a dimension need metrics with agg 'sum'. An unknown type renders a message instead of failing."
+    },
+    {
+      "name": "metrics",
+      "where": "dashboard-viewer.js, inside each dashboard",
+      "type": "{ label, format, agg, base, trend, weekend, noise, decimals }",
+      "default": "sales: revenue, cost, orders, conversion, refunds; support: tickets, resolved, firstResponse, satisfaction",
+      "note": "format is 'currency', 'number', 'percent' or 'minutes'; agg is 'sum' or 'avg'. base, trend, weekend and noise only feed the example generator makeSeries()."
+    },
+    {
+      "name": "dimensions",
+      "where": "dashboard-viewer.js, inside each dashboard",
+      "type": "{ [key]: { label, weight }[] }",
+      "default": "sales: channel, region, product; support: priority, channel, topic",
+      "note": "weight feeds the example generator makeShares(). The charts use four categories because the fifth series color has low contrast."
+    },
+    {
+      "name": "PERIODS / BUCKET_DAYS / HISTORY_DAYS / END_DATE",
+      "where": "dashboard-viewer.js",
+      "type": "number[] / object / number / timestamp",
+      "default": "[7, 30, 90] / { 7: 1, 30: 3, 90: 9 } / 180 / June 30, 2026 (UTC)",
+      "note": "Coupled: HISTORY_DAYS must be at least twice the longest period, because every KPI and table compares with the previous period. BUCKET_DAYS sets the days per column of a stacked chart."
+    },
+    {
+      "name": "PAD / SERIES_COLORS",
+      "where": "dashboard-viewer.js",
+      "type": "object (px) / number",
+      "default": "{ top 10, right 12, bottom 26, left 46 } / 5",
+      "note": "SERIES_COLORS must match the number of --s variables in the CSS."
+    },
+    {
+      "name": "Series colors",
+      "where": "dashboard-viewer.css, :root",
+      "type": "CSS color",
+      "default": "--s1 ink #1d231c, --s2 rust #b5532a, --s3 moss #5f7048, --s4 ochre #9a7428, --s5 sage #a9b592"
+    },
+    {
+      "name": "Colors",
+      "where": "dashboard-viewer.css, :root",
+      "type": "CSS color",
+      "default": "--sand #ddd2b4, --card #e7dec4, --line #b9ae8c, --sage #a9b592, --ink #1d231c, --rust #b5532a, --moss #5f7048, --ochre #9a7428, --rust-ink #8a3a18, --moss-ink #3f4d36, --muted #4d5546"
+    },
+    {
+      "name": "Measures",
+      "where": "dashboard-viewer.css, :root",
+      "type": "CSS length",
+      "default": "--chart-h 190px, --table-max-h 216px, --gap 16px, --radius 10px, --touch 44px, --tip-w 240px",
+      "note": "The print style sheet overrides --chart-h (42mm) and --gap (3mm) and sets @page to A4 landscape with a 10mm margin."
+    },
+    {
+      "name": "Texts",
+      "where": "index.html and dashboard-viewer.js",
+      "type": "string",
+      "default": "'Export PDF', 'Export CSV', PRINT_BLOCKED, TYPE_NAMES, 'vs. previous N days', table headings 'Share' and 'Change', the CSV headings in tableCsvRows()"
+    }
   ],
   "a11y": {
     "reducedMotion": "The viewer has no animation of its own: blocks and charts are drawn in their final state. With prefers-reduced-motion: reduce the style sheet also disables any transition or animation, so the screen is the same.",
@@ -55,5 +144,9 @@
       "On touch screens a tooltip stays open until the chart loses focus.",
       "The author syntax-checked the script and ran Node assertions on the pure functions (seeded generator, scales, CSV, block markup), but the demo was not run in a browser by the author; layout, print output and interaction described here are read from the code."
     ]
-  }
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Tamberlow Supply Co."
+  ]
 }

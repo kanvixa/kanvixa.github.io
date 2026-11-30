@@ -1,0 +1,180 @@
+{
+  "slug": "iridescent-fluid-shader",
+  "title": "Iridescent Fluid Shader",
+  "kind": "background",
+  "category": "Shader Backgrounds",
+  "description": "A raw WebGL background of slow, folding oil-on-water color with thin-film interference fringes where the currents meet, which you can stir with the pointer. Three variants (Pastel, Dark, High contrast) are plain uniform sets that glide into each other. A layered CSS gradient fallback takes over when WebGL is missing, the context is lost or the static mode is forced, and the loop pauses off screen and in hidden tabs.",
+  "tags": [
+    "shader",
+    "webgl",
+    "glsl",
+    "iridescent",
+    "fluid",
+    "thin-film",
+    "domain-warping",
+    "interactive",
+    "gradient-fallback",
+    "background"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "One fragment shader on a full-screen triangle, wrapped in a reusable renderer class with pointer stirring, variant easing, context-loss handling, a pixel budget, off-screen pausing and a CSS fallback."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/iridescent-fluid-shader/",
+    "files": [
+      "index.html",
+      "iridescent-fluid-shader.css",
+      "iridescent-fluid-shader.js"
+    ],
+    "note": "The IridescentFluid class, VARIANTS, both shaders and all option constants are in iridescent-fluid-shader.js; the demo controller at the bottom of that file drives the stage and the gallery. Styles, the @property color registrations and the CSS fallback are in iridescent-fluid-shader.css. Instrument Serif loads from Google Fonts; pt.js and ../i18n.js only localize the demo. No other external requests, no library."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/iridescent-fluid.ts",
+      "from": "iridescent-fluid-shader.js",
+      "role": "framework-free module: the IridescentFluid class, VARIANTS, CONTEXT_ATTRS, VERT and FRAG shaders, the helpers and the option constants (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/IridescentFluidBackground.tsx",
+      "from": "iridescent-fluid-shader.js, index.html",
+      "role": "the .fluid host with its canvas; creates one IridescentFluid in an effect, maps variant, playing, stir and forced-fallback props to setVariant, setPlaying, setStir and setForcedFallback, follows prefers-reduced-motion and calls destroy() on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/iridescent-fluid-shader.css",
+      "from": "iridescent-fluid-shader.css",
+      "role": "the five @property color registrations, the .fluid host, the layered fallback gradients, the ::before sheen and ::after film ring, the data-variant overrides, and the stage and control styles under a component prefix (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/IridescentFluidStage.tsx",
+      "from": "index.html, iridescent-fluid-shader.js",
+      "role": "the full-viewport stage: background plus glass panel with the variant segmented control, Play/Pause button, Static fallback switch, status and fps chips, driven by the onChange and onFps callbacks (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Instrument Serif (Google Fonts, regular and italic 400)",
+      "version": "Google Fonts CSS2 API, family=Instrument+Serif:ital@0;1",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Instrument+Serif"
+    }
+  ],
+  "props": [
+    {
+      "name": "VARIANTS",
+      "where": "iridescent-fluid-shader.js",
+      "type": "object of { base, colors[4], film, filmFreq, depth, ink, grain }",
+      "default": "pastel: #F4F1FF, [#9BF6FF, #FFC6FF, #CAFFBF, #BDB2FF], 0.6, 7, 0.22, 0, 0.018 / dark: #0E0B1F, [#9BF6FF, #FFC6FF, #CAFFBF, #BDB2FF], 0.95, 8, 0.86, 0.15, 0.03 / contrast: #05030E, [#00E1FF, #FF3BD4, #8DFF3C, #6A4DFF], 1, 10.5, 0.7, 0.08, 0.025",
+      "note": "Colors must be 6-digit hex (rgb() reads fixed offsets). Coupled with the .fluid fallback colors and .fluid[data-variant] rules in the CSS, the .stage[data-variant] panel tokens, the radio values, the data-apply values and the swatches in index.html."
+    },
+    {
+      "name": "DEFAULT_VARIANT",
+      "where": "iridescent-fluid-shader.js",
+      "type": "string",
+      "default": "'dark'",
+      "note": "Used when the variant option is not a key of VARIANTS. The stage markup also starts with data-variant=\"dark\"."
+    },
+    {
+      "name": "FLOW_SPEED / START_TIME / TILE_TIME_STEP",
+      "where": "iridescent-fluid-shader.js",
+      "type": "number",
+      "default": "1 / 36 / 9",
+      "note": "START_TIME is the shader time of the first frame and of the reduced-motion still; gallery card i starts at START_TIME + (i + 1) * TILE_TIME_STEP. The FRAG shader scales time again with uTime * 0.055."
+    },
+    {
+      "name": "VARIANT_EASE",
+      "where": "iridescent-fluid-shader.js",
+      "type": "number per second",
+      "default": "3.2",
+      "note": "Exponential glide of the uniforms to a new variant while the loop runs; when the loop is stopped the new variant is applied at once."
+    },
+    {
+      "name": "POINTER_EASE / STIR_DRAG / STIR_SWIRL / STIR_MAX_PUSH / STIR_MAX_SWIRL / STIR_DECAY",
+      "where": "iridescent-fluid-shader.js",
+      "type": "number",
+      "default": "7 / 0.9 / 5 / 0.22 / 1.4 / 1.6",
+      "note": "Pointer stirring. The radius of the stir is set in FRAG by exp(-dot(d, d) * 7.0)."
+    },
+    {
+      "name": "MAX_DPR / MAX_PIXELS / HERO_RENDER_SCALE / TILE_RENDER_SCALE",
+      "where": "iridescent-fluid-shader.js",
+      "type": "number",
+      "default": "2 / 2000000 / 0.85 / 0.7",
+      "note": "Drawing buffer = host size × min(devicePixelRatio, MAX_DPR) × renderScale, then scaled down until width × height ≤ MAX_PIXELS."
+    },
+    {
+      "name": "OFFSCREEN_MARGIN",
+      "where": "iridescent-fluid-shader.js",
+      "type": "CSS margin string",
+      "default": "'64px'",
+      "note": "rootMargin of the IntersectionObserver that stops the loop off screen."
+    },
+    {
+      "name": "FPS_STALL",
+      "where": "iridescent-fluid-shader.js",
+      "type": "number (seconds)",
+      "default": "0.25",
+      "note": "A longer frame gap restarts the fps sample instead of reporting a near-zero value."
+    },
+    {
+      "name": "CONTEXT_ATTRS",
+      "where": "iridescent-fluid-shader.js",
+      "type": "WebGLContextAttributes",
+      "default": "alpha false, antialias false, depth false, stencil false, premultipliedAlpha true, preserveDrawingBuffer false, powerPreference 'low-power'"
+    },
+    {
+      "name": "IridescentFluid options: variant / renderScale / pointerTarget / autoplay / stir / timeOffset / onChange / onFps",
+      "where": "iridescent-fluid-shader.js, constructor",
+      "type": "string / number / EventTarget / boolean / boolean / number / function / function",
+      "default": "DEFAULT_VARIANT / 1 / the canvas parent / true / true / 0 / null / null",
+      "note": "onChange(instance) runs on every state update; onFps(value) receives a rounded fps about once per second, or null when the loop stops."
+    },
+    {
+      "name": "--fb-base / --fb-1 / --fb-2 / --fb-3 / --fb-4",
+      "where": "iridescent-fluid-shader.css, .fluid and .fluid[data-variant]",
+      "type": "CSS color (registered with @property)",
+      "default": "dark: #0E0B1F / #9BF6FF8C / #FFC6FF80 / #CAFFBF66 / #BDB2FF99; pastel: #F4F1FF / #9BF6FF / #FFC6FF / #CAFFBF / #BDB2FF; contrast: #05030E / #00E1FFB3 / #FF3BD4B3 / #8DFF3C80 / #6A4DFFCC",
+      "note": "The static fallback; keep it in step with VARIANTS."
+    },
+    {
+      "name": "--fb-ring-blend / --fb-ring-opacity",
+      "where": "iridescent-fluid-shader.css, .fluid",
+      "type": "mix-blend-mode / number",
+      "default": "screen / .75 (pastel: normal / .55; contrast: screen / .9)"
+    },
+    {
+      "name": "--fade",
+      "where": "iridescent-fluid-shader.css, :root",
+      "type": "CSS time",
+      "default": ".9s",
+      "note": "Crossfade of the fallback colors between variants."
+    },
+    {
+      "name": "--font-display / --film-ring / --ease-out",
+      "where": "iridescent-fluid-shader.css, :root",
+      "type": "font stack / gradient / easing",
+      "default": "\"Instrument Serif\",ui-serif,Georgia,\"Times New Roman\",serif / conic-gradient(from 120deg,#9BF6FF,#FFC6FF,#FFE6A7,#CAFFBF,#BDB2FF,#9BF6FF) / cubic-bezier(.16,1,.3,1)"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce at load, every renderer is created with autoplay and stir off and draws one still frame (the stage at shader time 36, the cards at 45, 54 and 63); the status reads \"Still frame · reduced motion\" and the \"Move to stir\" hint is hidden. Changing variant applies the new colors at once instead of gliding, Apply to stage and Preview on stage jump instead of scrolling smoothly, and the CSS removes the panel entrance, the status-dot pulse, the fallback color crossfade, the card lift and the button and switch transitions. The Play button stays available, so a visitor can still start the flow on purpose; stirring stays off. A change of the setting while the page is open is followed live, and a stage the visitor paused stays paused.",
+    "other": [
+      "Every canvas has aria-hidden=\"true\"; the shader is decorative.",
+      "The status chip has role=\"status\", so Live, Paused, Static fallback and the reduced-motion and no-WebGL messages are announced; the fps chip is aria-hidden.",
+      "Variants are native radio inputs in a fieldset with a visually hidden legend \"Variant\"; the fallback toggle is a native checkbox with role=\"switch\"; Apply to stage and Preview on stage use aria-pressed.",
+      "Play/Pause, the fallback switch and Preview on stage are disabled when WebGL is unavailable, and Play/Pause is disabled while the static fallback is shown.",
+      "Radios, buttons and the switch show a 2px :focus-visible outline in a per-variant --focus color.",
+      "The loop stops when the tab is hidden, when its host is off screen and when the page is unloaded (pagehide destroys every renderer and releases its WebGL context)."
+    ],
+    "gaps": [
+      "Only the stage has a pause control; the three gallery cards animate whenever they are on screen outside reduced motion.",
+      "Stirring is pointer-only and has no keyboard equivalent (it is decorative).",
+      "The panel is translucent over moving color; text contrast was reasoned for the darkest and lightest backdrops but not measured on every frame.",
+      "The demo creates four WebGL contexts (stage and three cards).",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": false,
+  "inventedNames": []
+}

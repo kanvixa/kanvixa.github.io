@@ -1,0 +1,103 @@
+{
+  "slug": "chart-line-interactive",
+  "title": "Interactive Line Chart",
+  "kind": "component",
+  "category": "Charts",
+  "description": "An SVG line chart card with soft area gradients, a glowing crosshair dot that rides the curve and ranges that morph between 7 days, 30 days and 12 months. Legend toggles rescale the axis, an animated KPI and delta badge summarise the range, and the tooltip steers clear of the lines it reads out or pins to the top of the plot on phones. Three variants share one script: two revenue series with a range switcher and an empty state, a single-series subscriber count on an axis that starts near the data, and a refund-rate percentage with a dashed target line.",
+  "tags": [
+    "chart",
+    "line-chart",
+    "svg",
+    "data-visualization",
+    "tooltip",
+    "crosshair",
+    "dashboard",
+    "keyboard-accessible"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "One component with real logic: monotone cubic sampling, path morphing between ranges, eased crosshair and collision-aware tooltip, legend toggles with an empty state, an animated KPI and keyboard inspection with a live region."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/chart-line-interactive/",
+    "files": [
+      "index.html",
+      "chart-line-interactive.css",
+      "chart-line-interactive.js",
+      "pt.js"
+    ],
+    "note": "index.html holds the markup of the three cards and loads Geist from Google Fonts, pt.js and the shared ../i18n.js. The script builds the SVG, tooltip and live region at runtime and reads its fictional data from seeded generators in CHARTS. No library."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/chart-line-interactive.tsx",
+      "from": "chart-line-interactive.js",
+      "role": "the card component: markup from index.html (head, range switcher, legend, plot, empty state) and the mount() logic run in an effect that returns destroy() (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/chart-line-interactive.data.ts",
+      "from": "chart-line-interactive.js",
+      "role": "the CHARTS configs and the seeded revenueData, subscriberData and refundData generators, kept as replaceable sample data (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/chart-line-interactive.css",
+      "from": "chart-line-interactive.css",
+      "role": "the --lc-* tokens and every .lc-* rule and keyframe, with the demo page rules (body, .stage, .intro, .board, .side) left out (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Geist (Google Fonts)",
+      "version": "wght 400..700 via the css2 API, no version pinned",
+      "license": "SIL Open Font License 1.1",
+      "url": "https://fonts.google.com/specimen/Geist"
+    }
+  ],
+  "props": [
+    { "name": "SELECTOR", "where": "chart-line-interactive.js", "type": "string", "default": "'[data-line-chart]'", "note": "The attribute value picks the config in CHARTS: revenue, subscribers or refunds." },
+    { "name": "PIN_QUERY / PIN_MIN_PLOT", "where": "chart-line-interactive.js", "type": "media query / number (px)", "default": "'(max-width: 640px)' / 280", "note": "When either matches, the tooltip becomes a readout bar pinned above the lines (.is-pinned). The CSS phone layout of the legend also switches at 640px." },
+    { "name": "PINNED_GAP", "where": "chart-line-interactive.js", "type": "number (px)", "default": "12" },
+    { "name": "MARGIN", "where": "chart-line-interactive.js", "type": "object (px)", "default": "{ top: 16, right: 16, bottom: 30 }", "note": "The left margin is computed from the widest y label plus Y_GUTTER and 2px." },
+    { "name": "Y_GUTTER / X_LABEL_GAP", "where": "chart-line-interactive.js", "type": "number (px)", "default": "14 / 24" },
+    { "name": "AXIS_FONT", "where": "chart-line-interactive.js", "type": "CSS font shorthand", "default": "'500 11px \"Geist\", ui-sans-serif, system-ui, sans-serif'", "note": "Used to measure axis labels on a canvas. Must match .lc-axis text and --lc-font in the CSS." },
+    { "name": "SAMPLE_PX", "where": "chart-line-interactive.js", "type": "number (px)", "default": "3", "note": "Spacing of the curve samples; also the step of the tooltip collision scan." },
+    { "name": "MORPH_MS / FOLLOW_MS / KPI_MS", "where": "chart-line-interactive.js", "type": "number (ms)", "default": "700 / 70 / 650", "note": "Path morph on range and legend changes, time constant of the crosshair and tooltip easing, KPI count tween." },
+    { "name": "TIP_GAP / TIP_CLEAR / TIP_FLIP", "where": "chart-line-interactive.js", "type": "number (px) / number (px) / share of plot width", "default": "18 / 14 / 0.55" },
+    { "name": "END_DATE", "where": "chart-line-interactive.js", "type": "UTC timestamp", "default": "Date.UTC(2026, 2, 30)", "note": "Last day of the generated daily data. Monthly data runs from April 2024 for 24 months." },
+    { "name": "NUMBER_FORMATS / DELTA_FORMAT", "where": "chart-line-interactive.js", "type": "Intl.NumberFormat sets", "default": "currency (USD), number, percent; delta percent with one decimal and signDisplay 'exceptZero'", "note": "Locale is pt-BR when window.KX_LANG is 'pt', else en-US." },
+    { "name": "CHARTS.<key>.format / summary / yStart / yTicks / tipAtRest", "where": "chart-line-interactive.js", "type": "'currency'|'number'|'percent' / 'sum'|'last' / 'zero'|'auto' / number / boolean", "default": "revenue: 'currency', 'sum', 'zero', 4, true · subscribers: 'number', 'last', 'auto', 3, false · refunds: 'percent', 'last', 'zero', 3, false", "note": "'sum' compares the range total with the previous range; 'last' compares the last point with the first. tipAtRest false adds .is-quiet, hiding the floating tooltip until the chart is inspected." },
+    { "name": "CHARTS.<key>.initialRange", "where": "chart-line-interactive.js", "type": "'7d'|'30d'|'12m'", "default": "'30d' for all three", "note": "Must match the button with aria-pressed=\"true\" in the markup." },
+    { "name": "CHARTS.refunds.lowerIsBetter / target", "where": "chart-line-interactive.js", "type": "boolean / { value, label }", "default": "true / { value: 0.02, label: 'Target' }", "note": "lowerIsBetter flips the good and bad tone of the delta badge." },
+    { "name": "CHARTS.<key>.series", "where": "chart-line-interactive.js", "type": "array of { key, name, color }", "default": "revenue: subscriptions 'Subscriptions' #38BDF8, services 'Services' #A78BFA · subscribers: subscribers 'Active subscribers' #38BDF8 · refunds: refunds 'Refund rate' #A78BFA", "note": "key must match data-series on the legend buttons and the keys in each point's values." },
+    { "name": "--lc-bg / --lc-text / --lc-muted", "where": "chart-line-interactive.css, :root", "type": "CSS color", "default": "#0A0F1C / #E2E8F0 / #94A3B8" },
+    { "name": "--lc-sky / --lc-violet", "where": "chart-line-interactive.css, :root", "type": "CSS color", "default": "#38BDF8 / #A78BFA", "note": "Card accent, focus ring and range thumb glow. Series colors are set separately in CHARTS." },
+    { "name": "--lc-good / --lc-bad", "where": "chart-line-interactive.css, :root", "type": "CSS color", "default": "#6EE7B7 / #FDA4AF", "note": "Delta badge tones." },
+    { "name": "--lc-radius / --lc-gap / --lc-ease", "where": "chart-line-interactive.css, :root", "type": "CSS length / CSS length / easing", "default": "20px / clamp(16px,2vw,24px) / cubic-bezier(.22,1,.36,1)" },
+    { "name": "--lc-font", "where": "chart-line-interactive.css, :root", "type": "font-family list", "default": "\"Geist\",ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif", "note": "Coupled with AXIS_FONT in the script." }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the pulsing dot halos and the eyebrow ping are removed, the axis label fade and the empty-state fade are removed, and transitions on the range thumb, series, crosshair, dots, tooltip, swatches and legend items are turned off. The script then skips the path morph (lines redraw at once on range or legend changes), snaps the crosshair and tooltip to the selected point instead of easing, and writes the KPI value without counting. The preference is read again when it changes. All interactions keep working.",
+    "other": [
+      "Each plot is a focusable element with role=group and an aria-label that names the chart and the arrow-key interaction; ArrowLeft and ArrowRight step between points, Home and End jump to the first and last point, Escape returns to the latest point.",
+      "A visually hidden aria-live=\"polite\" paragraph announces the date and every visible series value on each keyboard step, on keyboard focus and after a range change while the plot is focused.",
+      "The SVG and the floating tooltip are aria-hidden; the KPI, delta and caption are plain text in the card.",
+      "Range buttons sit in a labelled role=group and legend toggles are native buttons; both expose their state with aria-pressed.",
+      "When both legend series are off, an empty state explains why and offers a Show all series button that restores them and moves focus to the first legend button.",
+      ":focus-visible shows a 2px #38BDF8 outline on every control, with a 4px offset on the plot.",
+      "Muted text #94A3B8 on the #1E293B card surface calculates to about 5.7:1; body text #E2E8F0 is higher.",
+      "The plot uses touch-action: pan-y so vertical page scrolling still works on touch screens; the endless pulses pause while the card is off screen or the tab is hidden."
+    ],
+    "gaps": [
+      "Values inspected with a pointer are shown only in the aria-hidden tooltip and are not announced.",
+      "Outside reduced motion the dot and eyebrow pulses loop while on screen and there is no pause control.",
+      "Without IntersectionObserver the pulses never pause off screen; without ResizeObserver the chart relayouts on window resize only.",
+      "The keyboard hint row is hidden on touch devices and below 641px.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Solvane"
+  ]
+}

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Animated Product Bento Grid</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
+<link rel="stylesheet" href="bento-grid-product.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<main>
+  <section class="bento is-still" data-bento aria-labelledby="bento-title">
+    <div class="bento__inner">
+
+      <header class="bento__head">
+        <p class="bento__eyebrow">
+          <svg class="bento__logo" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <defs><linearGradient id="nl-logo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#F472B6"/></linearGradient></defs>
+            <rect width="24" height="24" rx="7" fill="url(#nl-logo)"/>
+            <path d="M7.5 16.5v-9l9 9v-9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="bento__brand">Lettrova · the writing app</span>
+        </p>
+        <button class="bento__toggle" type="button" data-motion-toggle data-state="playing" hidden>
+          <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3" width="3" height="10" rx="1"/><rect x="9.5" y="3" width="3" height="10" rx="1"/></svg>
+          <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6l7.6-4.8z"/></svg>
+          <span class="bento__toggle-label" data-motion-label>Pause motion</span>
+        </button>
+        <h2 class="bento__title" id="bento-title">Everything you write, <span class="bento__grad">in one calm place.</span></h2>
+        <p class="bento__lede">Live drafts, real-time co-editing and a sync engine that never asks you to press save.</p>
+      </header>
+
+      <div class="bento__grid">
+
+        <!-- Editor · 2 x 2 -->
+        <article class="tile tile--editor" data-tile="editor" style="--glow:#8B5CF6" aria-labelledby="t-editor">
+          <div class="tile__meta">
+            <p class="tile__kicker">Editor</p>
+            <h3 class="tile__title" id="t-editor">A live editor that keeps up with you</h3>
+            <p class="tile__text">Markdown shortcuts, focus mode and autosave on every keystroke.</p>
+          </div>
+          <div class="doc" data-editor aria-hidden="true">
+            <div class="doc__bar">
+              <span class="doc__crumb"><span>Journal</span><span class="doc__sep">/</span><b>Lisbon offsite</b></span>
+              <span class="doc__tools">
+                <span><svg viewBox="0 0 24 24"><path d="M6 4v16M18 4v16M6 12h12"/></svg></span>
+                <span><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></span>
+                <span class="is-on"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"/></svg></span>
+                <span><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span>
+              </span>
+              <span class="doc__status">
+                <span class="doc__words"><span data-editor-words>226</span> words</span>
+                <span class="save" data-editor-save>Saved</span>
+              </span>
+            </div>
+            <div class="doc__page">
+              <p class="doc__h">Field notes, day two</p>
+              <div class="ed-flow" data-editor-flow></div>
+            </div>
+            <div class="doc__foot">
+              <span class="doc__peers"><span style="--c:#22C55E">KO</span><span style="--c:#A78BFA">MR</span></span>
+              <span class="doc__reading">Kofi and Mara are reading</span>
+              <span class="doc__time"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>1 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Shared cursors · 2 x 1 -->
+        <article class="tile tile--cursors" data-tile="cursors" style="--glow:#F472B6" aria-labelledby="t-cursors">
+          <div class="tile__meta">
+            <p class="tile__kicker">Collaboration</p>
+            <h3 class="tile__title" id="t-cursors">Write together, live</h3>
+            <p class="tile__text">Every cursor and selection shows up the moment it happens.</p>
+            <div class="presence">
+              <span class="presence__faces" aria-hidden="true"><span style="--c:#F472B6">IA</span><span style="--c:#22C55E">KO</span><span style="--c:#A78BFA">MR</span></span>
+              <span class="presence__label"><span class="presence__dot" aria-hidden="true"></span>3 editing now</span>
+            </div>
+          </div>
+          <div class="collab" data-collab aria-hidden="true">
+            <p class="collab__title">Launch narrative · v3</p>
+            <p class="collab__text">We should lead with <mark data-mark style="--c:#F472B6">the outline view</mark>, then show <mark data-mark style="--c:#22C55E">offline sync</mark> and close on <mark data-mark style="--c:#A78BFA">the pricing story</mark>.</p>
+            <span class="cursor" data-cursor style="--c:#F472B6"><svg viewBox="0 0 16 16"><path d="M1.5 1.2l12 5.1-5.2 1.6-1.9 5.3z" fill="currentColor" stroke="#0B0C10" stroke-width="1.2" stroke-linejoin="round"/></svg><span class="cursor__name">Ines</span></span>
+            <span class="cursor" data-cursor style="--c:#22C55E"><svg viewBox="0 0 16 16"><path d="M1.5 1.2l12 5.1-5.2 1.6-1.9 5.3z" fill="currentColor" stroke="#0B0C10" stroke-width="1.2" stroke-linejoin="round"/></svg><span class="cursor__name">Kofi</span></span>
+            <span class="cursor" data-cursor style="--c:#A78BFA"><svg viewBox="0 0 16 16"><path d="M1.5 1.2l12 5.1-5.2 1.6-1.9 5.3z" fill="currentColor" stroke="#0B0C10" stroke-width="1.2" stroke-linejoin="round"/></svg><span class="cursor__name">Mara</span></span>
+          </div>
+        </article>
+
+        <!-- Sync orb · 1 x 1 -->
+        <article class="tile tile--sync tile--meta-end" data-tile="sync" style="--glow:#22C55E" aria-labelledby="t-sync">
+          <div class="tile__meta">
+            <h3 class="tile__title" id="t-sync">Sync that stays quiet</h3>
+            <p class="tile__text">Laptop, phone and tablet, always in step.</p>
+          </div>
+          <div class="sync" data-sync data-state="synced" aria-hidden="true">
+            <div class="orb">
+              <span class="orb__ring"></span><span class="orb__ring"></span>
+              <span class="orb__core orb__core--synced"></span>
+              <span class="orb__core orb__core--syncing"></span>
+              <span class="orb__core orb__core--offline"></span>
+              <span class="orb__shine"></span>
+              <svg class="orb__icon orb__icon--synced" viewBox="0 0 24 24"><path d="M6.5 12.5l3.6 3.6L17.5 8.7"/></svg>
+              <svg class="orb__icon orb__icon--syncing" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3M4.5 12a7.5 7.5 0 0 1 12.8-5.3"/><path d="M17.3 3.5v3.3H14M6.7 20.5v-3.3H10"/></svg>
+              <svg class="orb__icon orb__icon--offline" viewBox="0 0 24 24"><path d="M7.5 18h9.5a4 4 0 0 0 .9-7.9 6 6 0 0 0-10.7-1.5A4.8 4.8 0 0 0 7.5 18z"/><path d="M4 4l16 16"/></svg>
+            </div>
+            <div class="sync__status">
+              <p class="sync__label" data-sync-label>Up to date</p>
+              <p class="sync__detail" data-sync-detail>3 devices · just now</p>
+              <span class="sync__bar"><span></span></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Templates stack · 1 x 1 -->
+        <article class="tile tile--templates tile--meta-end" data-tile="templates" style="--glow:#A78BFA" aria-labelledby="t-templates">
+          <div class="tile__foot">
+            <div class="tile__meta">
+              <h3 class="tile__title" id="t-templates">Start from a template</h3>
+              <p class="tile__text">Briefs, journals and outlines, ready to fill.</p>
+            </div>
+            <button class="icon-btn" type="button" data-stack-next aria-label="Next template">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <div class="stack" data-stack aria-hidden="true">
+            <div class="tcard" data-card style="--tc:#8B5CF6;--pos:0">
+              <span class="tcard__row"><span class="tcard__tag">Meetings</span><span class="tcard__num">01</span></span>
+              <span class="tcard__name">Meeting notes</span>
+              <span class="tcard__lines"><i style="--w:92%"></i><i style="--w:64%"></i></span>
+            </div>
+            <div class="tcard" data-card style="--tc:#F472B6;--pos:1">
+              <span class="tcard__row"><span class="tcard__tag">Writing</span><span class="tcard__num">02</span></span>
+              <span class="tcard__name">Essay outline</span>
+              <span class="tcard__lines"><i style="--w:78%"></i><i style="--w:88%"></i></span>
+            </div>
+            <div class="tcard" data-card style="--tc:#22C55E;--pos:2">
+              <span class="tcard__row"><span class="tcard__tag">Personal</span><span class="tcard__num">03</span></span>
+              <span class="tcard__name">Daily journal</span>
+              <span class="tcard__lines"><i style="--w:70%"></i><i style="--w:52%"></i></span>
+            </div>
+            <div class="tcard" data-card style="--tc:#A78BFA;--pos:3">
+              <span class="tcard__row"><span class="tcard__tag">Work</span><span class="tcard__num">04</span></span>
+              <span class="tcard__name">Product brief</span>
+              <span class="tcard__lines"><i style="--w:86%"></i><i style="--w:60%"></i></span>
+            </div>
+            <div class="tcard" data-card style="--tc:#F9A8D4;--pos:4">
+              <span class="tcard__row"><span class="tcard__tag">Long-form</span><span class="tcard__num">05</span></span>
+              <span class="tcard__name">Book chapter</span>
+              <span class="tcard__lines"><i style="--w:94%"></i><i style="--w:72%"></i></span>
+            </div>
+          </div>
+          <p class="sr-only" aria-live="polite" data-stack-live></p>
+        </article>
+
+        <!-- Stats · 1 x 1 -->
+        <article class="tile tile--stats tile--meta-end" data-tile="stats" style="--glow:#22C55E" aria-labelledby="t-stats">
+          <div class="tile__meta">
+            <h3 class="tile__title" id="t-stats">Progress you can feel</h3>
+            <p class="tile__text">Words, streaks and reading time.</p>
+          </div>
+          <div class="stats" data-stats aria-hidden="true">
+            <div class="stats__top">
+              <span class="stats__num" data-stats-total>12,480</span>
+              <span class="chip chip--up"><svg viewBox="0 0 12 12"><path d="M6 10V2.5M2.8 5.5L6 2.3l3.2 3.2"/></svg>18%</span>
+              <span class="stats__pop" data-stats-pop></span>
+            </div>
+            <p class="stats__sub">words this week</p>
+            <div class="bars">
+              <span class="bar" style="--h:.52"></span>
+              <span class="bar" style="--h:.74"></span>
+              <span class="bar" style="--h:.44"></span>
+              <span class="bar is-today" data-stats-today style="--h:.6"></span>
+              <span class="bar is-future"></span>
+              <span class="bar is-future"></span>
+              <span class="bar is-future"></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Calendar · 1 x 2 -->
+        <article class="tile tile--cal tile--meta-end" data-tile="calendar" style="--glow:#F472B6" aria-labelledby="t-cal">
+          <div class="tile__meta">
+            <h3 class="tile__title" id="t-cal">Plan the writing</h3>
+            <p class="tile__text">Streaks, deadlines and scheduled posts in one view.</p>
+          </div>
+          <div class="cal" aria-hidden="true">
+            <div class="cal__head">
+              <span class="cal__month" data-cal-month>June 2026</span>
+              <span class="chip chip--streak"><svg viewBox="0 0 16 16"><path d="M8 1.5c.6 2.4 3.6 3.7 3.6 7.1A3.6 3.6 0 0 1 8 12.3a3.6 3.6 0 0 1-3.6-3.7c0-1.4.7-2.5 1.6-3.2.1 1.1.6 1.9 1.3 2.2C7 5.7 7.4 3.4 8 1.5z"/></svg>18-day streak</span>
+            </div>
+            <div class="cal__week" data-cal-week></div>
+            <div class="cal__grid" data-cal-grid></div>
+            <ul class="cal__events">
+              <li><span class="cal__date">Jun 24</span><span class="cal__what">Publish the outline essay</span></li>
+              <li><span class="cal__date cal__date--soft">Jun 26</span><span class="cal__what">Newsletter draft due</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Version history · 1 x 1 -->
+        <article class="tile tile--history tile--meta-end" data-tile="history" style="--glow:#8B5CF6" aria-labelledby="t-history">
+          <div class="tile__meta">
+            <h3 class="tile__title" id="t-history">Every version, kept</h3>
+            <p class="tile__text">Scrub back to any draft.</p>
+          </div>
+          <div class="hist" data-history>
+            <div class="hist__track" role="group" aria-label="Versions">
+              <span class="hist__rail" aria-hidden="true"><span class="hist__fill"></span></span>
+              <button class="hist__pt" type="button" data-ver aria-pressed="false" aria-label="Version from 09:12"><span class="hist__dot" aria-hidden="true"></span><span class="hist__time">09:12</span></button>
+              <button class="hist__pt" type="button" data-ver aria-pressed="false" aria-label="Version from 10:47"><span class="hist__dot" aria-hidden="true"></span><span class="hist__time">10:47</span></button>
+              <button class="hist__pt" type="button" data-ver aria-pressed="false" aria-label="Version from 13:05"><span class="hist__dot" aria-hidden="true"></span><span class="hist__time">13:05</span></button>
+              <button class="hist__pt" type="button" data-ver aria-pressed="true" aria-label="Now, current version"><span class="hist__dot" aria-hidden="true"></span><span class="hist__time">Now</span></button>
+            </div>
+            <div class="hist__diff" data-history-diff>
+              <p class="diff diff--del"><span class="diff__sign" aria-hidden="true">−</span><span class="sr-only">Removed: </span><span class="diff__text" data-diff-del>Three pricing tiers</span></p>
+              <p class="diff diff--add"><span class="diff__sign" aria-hidden="true">+</span><span class="sr-only">Added: </span><span class="diff__text" data-diff-add>Two plans, one free</span></p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="bento__fine">© 2026 Lettrova · Fictional brand created for this demo.</p>
+    </div>
+  </section>
+</main>
+<script src="bento-grid-product.js"></script>
+</body>
+</html>

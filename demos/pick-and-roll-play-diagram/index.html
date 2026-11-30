@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Animated Pick and Roll Play Diagram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pick-and-roll-play-diagram.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<main class="stage">
+  <div class="shell" data-play-diagram>
+    <header class="top">
+      <div class="intro">
+        <p class="eyebrow">Playbook · Half-court sets</p>
+        <h1>Pick and roll play diagram</h1>
+        <p class="lede">Watch a ball screen unfold on a coach's half court, then scrub the timeline or switch the coverage to see how the read changes.</p>
+      </div>
+      <div class="variants">
+        <div class="seg seg--plays" role="group" aria-label="Choose a play">
+          <button class="seg__btn" type="button" data-play="classic" aria-pressed="true"><span class="dot" aria-hidden="true"></span>Classic Pick and Roll</button>
+          <button class="seg__btn" type="button" data-play="pop" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Pick and Pop</button>
+          <button class="seg__btn" type="button" data-play="spain" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Spain Pick and Roll</button>
+        </div>
+        <div class="cov">
+          <span class="cov__label" id="prd-cov-label">Coverage</span>
+          <div class="seg seg--cov" role="group" aria-labelledby="prd-cov-label">
+            <button class="seg__btn" type="button" data-coverage="drop" aria-pressed="true"><span class="dot" aria-hidden="true"></span>Drop</button>
+            <button class="seg__btn" type="button" data-coverage="hedge" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Hedge</button>
+          </div>
+        </div>
+        <p class="cov__hint" id="prd-cov-hint">Drop: the screener's defender sinks into the paint and protects the rim.</p>
+      </div>
+    </header>
+
+    <section class="board" aria-label="Play diagram">
+      <div class="board__court">
+        <figure class="court">
+          <svg id="prd-court" viewBox="-20 -20 540 510" role="img" aria-labelledby="prd-court-title prd-court-desc">
+            <title id="prd-court-title">Half-court play diagram</title>
+            <desc id="prd-court-desc">Offensive players are numbered circles and defenders are X marks. Solid arrows are cuts, zigzags are dribbles, dashed lines are passes and a T-bar marks a screen.</desc>
+            <defs>
+              <pattern id="prd-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+                <circle cx="10" cy="10" r="1.1" fill="#1D2430" fill-opacity=".1"/>
+              </pattern>
+            </defs>
+            <defs id="prd-masks"></defs>
+            <rect x="-20" y="-20" width="540" height="510" fill="url(#prd-dots)"/>
+            <g class="court-lines" aria-hidden="true">
+              <rect class="cl cl--paint" x="170" y="0" width="160" height="190"/>
+              <path class="cl" d="M190 190A60 60 0 0 0 310 190"/>
+              <path class="cl cl--dash" d="M190 190A60 60 0 0 1 310 190"/>
+              <path class="cl" d="M30 0V142A237.5 237.5 0 0 0 470 142V0"/>
+              <path class="cl" d="M210 40V52.5A40 40 0 0 0 290 52.5V40"/>
+              <path class="cl" d="M160 70h10M330 70h10M160 100h10M330 100h10M160 130h10M330 130h10M160 160h10M330 160h10"/>
+              <path class="cl" d="M190 470A60 60 0 0 1 310 470"/>
+              <path class="cl" d="M230 470A20 20 0 0 1 270 470"/>
+              <rect class="cl cl--bound" x="0" y="0" width="500" height="470"/>
+              <path class="cl cl--board" d="M220 40H280"/>
+              <path class="cl" d="M250 40V45"/>
+              <circle class="cl cl--rim" cx="250" cy="52.5" r="7.5"/>
+            </g>
+            <g id="prd-ghost"></g>
+            <g id="prd-trails"></g>
+            <g id="prd-live"></g>
+            <g id="prd-fx">
+              <circle id="prd-ripple" class="ripple" cx="250" cy="52.5" r="8" opacity="0"/>
+              <text id="prd-score" class="score" x="290" y="32" opacity="0">+2</text>
+            </g>
+            <g id="prd-tokens"></g>
+          </svg>
+        </figure>
+
+        <div class="transport" role="group" aria-label="Playback">
+          <button class="tbtn" id="prd-prev" type="button" aria-label="Previous step" title="Previous step">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h2.2v14H7zM19 5.6v12.8L10 12z"/></svg>
+          </button>
+          <button class="tbtn tbtn--play" id="prd-play" type="button" aria-label="Play animation" title="Play animation">
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.8v14.4L19.5 12z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg>
+          </button>
+          <button class="tbtn" id="prd-next" type="button" aria-label="Next step" title="Next step">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.8 5H17v14h-2.2zM5 5.6v12.8L14 12z"/></svg>
+          </button>
+          <div class="scrub">
+            <div class="scrub__track" id="prd-segs" aria-hidden="true"></div>
+            <input id="prd-scrub" type="range" min="0" max="9500" step="10" value="0" aria-label="Timeline">
+          </div>
+          <span class="time" id="prd-time">0:00.0 / 0:09.5</span>
+        </div>
+      </div>
+
+      <aside class="panel" aria-label="Play steps">
+        <div class="panel__head">
+          <p class="panel__play" id="prd-play-name">Classic Pick and Roll</p>
+          <p class="panel__sum" id="prd-play-sum">Ball screen at the top of the key, then the screener rolls hard to the rim.</p>
+        </div>
+
+        <div class="caption" id="prd-caption" aria-live="off" aria-atomic="true">
+          <div class="caption__top">
+            <span class="caption__num" id="prd-cap-num" aria-hidden="true">01</span>
+            <span class="caption__of" id="prd-cap-of">Step 1 of 5</span>
+          </div>
+          <h2 id="prd-cap-title">Set the screen</h2>
+          <p class="caption__text" id="prd-cap-text">5 sprints up from the block and sets a wide screen on X1's right hip while 1 waits for it to arrive.</p>
+          <p class="read" id="prd-read"><span class="read__chip" id="prd-read-chip">Drop coverage</span><span id="prd-read-text">X5 sinks to the free-throw line and stays below the screen.</span></p>
+        </div>
+
+        <ol class="steps" id="prd-steps" aria-label="Steps"></ol>
+
+        <ul class="legend" aria-label="Legend">
+          <li class="lg lg--off"><svg viewBox="0 0 34 14" aria-hidden="true"><path class="lg__line" d="M2 7H25"/><path class="lg__head" d="M32 7l-8-4.6v9.2z"/></svg>Cut or roll</li>
+          <li class="lg lg--off"><svg viewBox="0 0 34 14" aria-hidden="true"><path class="lg__line" d="M2 7l3-4 3 8 3-8 3 8 3-8 3 8 2-4"/><path class="lg__head" d="M32 7l-8-4.6v9.2z"/></svg>Dribble</li>
+          <li class="lg lg--pass"><svg viewBox="0 0 34 14" aria-hidden="true"><path class="lg__line lg__line--dash" d="M2 7H25"/><path class="lg__head" d="M32 7l-8-4.6v9.2z"/></svg>Pass</li>
+          <li class="lg lg--off"><svg viewBox="0 0 34 14" aria-hidden="true"><path class="lg__line" d="M2 7H28M28 1V13"/></svg>Screen</li>
+          <li class="lg lg--def"><svg viewBox="0 0 34 14" aria-hidden="true"><path class="lg__line" d="M2 7H25"/><path class="lg__head" d="M32 7l-8-4.6v9.2z"/></svg>Defender move</li>
+          <li class="lg lg--pass"><svg viewBox="0 0 34 14" aria-hidden="true"><path class="lg__line lg__line--dot" d="M2 12Q16 -3 31 9"/></svg>Shot</li>
+        </ul>
+
+        <p class="keys">
+          <span class="keys__play"><kbd>Space</kbd> play or pause</span>
+          <span><kbd>←</kbd> <kbd>→</kbd> step</span>
+          <span><kbd>Home</kbd> <kbd>End</kbd> start or end</span>
+        </p>
+      </aside>
+    </section>
+  </div>
+</main>
+<script src="pick-and-roll-play-diagram.js"></script>
+</body>
+</html>

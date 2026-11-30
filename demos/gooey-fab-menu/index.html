@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gooey Floating Action Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;display=swap">
+<link rel="stylesheet" href="gooey-fab-menu.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+
+<!-- Shared goo filter: blur, then an alpha threshold that melts nearby shapes and erases thin necks, then a soft colored glow. -->
+<svg class="gfab-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="gfab-goo" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="goo"/>
+      <feGaussianBlur in="goo" stdDeviation="9" result="soft"/>
+      <feOffset in="soft" dy="10" result="drop"/>
+      <feColorMatrix in="drop" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .5 0" result="glow"/>
+      <feMerge><feMergeNode in="glow"/><feMergeNode in="goo"/></feMerge>
+    </filter>
+  </defs>
+</svg>
+
+<main class="stage">
+  <header class="intro">
+    <h1>Gooey floating action menu</h1>
+    <p>Each action splits off the main button as a drop of liquid, stretching a bridge that snaps the moment it pulls free.</p>
+  </header>
+
+  <div class="variants">
+
+    <!-- 01 Radial -->
+    <section class="variant" aria-labelledby="radial-title">
+      <div class="variant__head">
+        <span class="variant__index" aria-hidden="true">01</span>
+        <div>
+          <h2 id="radial-title">Radial burst</h2>
+          <p>Five actions fan out on an arc. Hover or use the arrows and the liquid link follows.</p>
+        </div>
+      </div>
+      <div class="surface surface--mood" data-gfab-scope>
+        <div class="mock" aria-hidden="true">
+          <div class="app-bar">
+            <div>
+              <p class="app-bar__kicker">Moodboard</p>
+              <p class="app-bar__title">Spring drop ’26</p>
+            </div>
+            <div class="avatars"><span style="--a:#FFB86B">MO</span><span style="--a:#C9B8FF">JR</span><span class="avatars__more">+3</span></div>
+          </div>
+          <div class="tiles">
+            <div class="tile tile--dusk"><span>Dusk palette</span></div>
+            <div class="tile tile--grain"><span>Soft grain</span></div>
+            <div class="tile tile--type"><b>Aa</b><span>Type study</span></div>
+            <div class="tile tile--rings"><span>Lookbook</span></div>
+          </div>
+          <div class="tabbar">
+            <svg class="tab-ico is-active" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>
+            <svg class="tab-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
+            <span class="tabbar__gap"></span>
+            <svg class="tab-ico" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>
+            <svg class="tab-ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-5 8-5s6.5 1 8 5"/></svg>
+          </div>
+        </div>
+
+        <div class="gfab" data-gfab data-layout="radial" data-tether="true" data-open data-current="2"
+             style="--gfab-main:#FF5C8A;--gfab-main-2:#FFB86B;--gfab-ink:#1B1033">
+          <button class="gfab__toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="mood-menu" aria-label="Add to moodboard">
+            <svg class="gfab__icon gfab__plus" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <ul class="gfab__menu" id="mood-menu" role="menu" aria-label="Add to moodboard" aria-orientation="horizontal">
+            <li role="none"><button class="gfab__item" type="button" role="menuitem" tabindex="-1" data-toast="Photo picker opened" style="--fill:#FFB86B">
+              <svg class="gfab__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>
+              <span class="gfab__label">Photo</span></button></li>
+            <li role="none"><button class="gfab__item" type="button" role="menuitem" tabindex="-1" data-toast="Recording a voice note" style="--fill:#FF8A78">
+              <svg class="gfab__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+              <span class="gfab__label">Voice note</span></button></li>
+            <li role="none"><button class="gfab__item" type="button" role="menuitem" tabindex="-1" data-toast="Sketch pad ready" style="--fill:#FF5C8A">
+              <svg class="gfab__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>
+              <span class="gfab__label">Sketch</span></button></li>
+            <li role="none"><button class="gfab__item" type="button" role="menuitem" tabindex="-1" data-toast="Pick a place on the map" style="--fill:#C35CD6;--ink:#FFFFFF">
+              <svg class="gfab__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+              <span class="gfab__label">Place</span></button></li>
+            <li role="none"><button class="gfab__item" type="button" role="menuitem" tabindex="-1" data-toast="Poll drafted with 2 options" style="--fill:#7B5CFF;--ink:#FFFFFF">
+              <svg class="gfab__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>
+              <span class="gfab__label">Poll</span></button></li>
+          </ul>
+          <p class="gfab__toast" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Linear up -->
+    <section class="variant" aria-labelledby="stack-title">
+      <div class="variant__head">
+        <span class="variant__index" aria-hidden="true">02</span>
+        <div>
+          <h2 id="stack-title">Linear stack</h2>
+          <p>Actions rise in a column and peel off one by one, labels sliding in beside them.</p>
+        </div>
+      </div>
+      <div class="surface surface--tasks" data-gfab-scope>
+        <div class="mock" aria-hidden="true">
+          <div class="app-bar">
+            <div>
+              <p class="app-bar__kicker">Trevolo · Today</p>
+              <p class="app-bar__title">6 of 9 done</p>
+            </div>
+            <span class="ring"></span>
+          </div>
+          <ul class="tasks">
+            <li class="task is-done"><span class="task__check"></span><span class="task__text">Review onboarding copy</span><span class="task__tag">Content</span></li>
+            <li class="task"><span class="task__check"></span><span class="task__text">Sync with Lena on pricing</span><span class="task__tag">Growth</span></li>
+            <li class="task"><span class="task__check"></span><span class="task__text">Export icon set v3</span><span class="task__tag">Design</span></li>
+            <li class="task"><span class="task__check"></span><span class="task__text">Book studio for Friday shoot</span><span class="task__tag">Ops</span></li>
+            <li class="task"><span class="task__check"></span><span class="task__text">Draft launch-week thread</span><span class="task__tag">Content</span></li>
+          </ul>
+        </div>
+
+        <div class="gfab" data-gfab data-layout="up" data-open
+             style="--gfab-main:#7B5CFF;--gfab-main-2:#9670FF;--gfab-ink:#FFFFFF;--gfab-item-fill:#FFFFFF;--gfab-item-ink:#1B1033;--gfab-label-bg:#120A26;--gfab-label-ink:#FFFFFF">
+          <button class="gfab__toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="create-menu" aria-label="Create">
+            <svg class="gfab__icon gfab__plus" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <ul class="gfab__menu" id="create-menu" role="menu" aria-label="Create" aria-orientation="vertical">
+            <li role="none"><button class="gfab__item" type="button" role="menuitem" tabindex="-1" data-toast="Task added to Today">
+              <svg class="gfab__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+              <span class="gfab__label">Task</span></button></li>
+            <li role="none"><button class="gfab__item" type="button" role="menuitem" tabindex="-1" data-toast="Event created for 3:00 PM">
+              <svg class="gfab__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+              <span class="gfab__label">Event</span></button></li>
+            <li role="none"><button class="gfab__item" type="button" role="menuitem" tabindex="-1" data-toast="Reminder set for tomorrow, 9:00 AM">
+              <svg class="gfab__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>
+              <span class="gfab__label">Reminder</span></button></li>
+            <li role="none"><button class="gfab__item" type="button" role="menuitem" tabindex="-1" data-toast="Blank note created">
+              <svg class="gfab__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>
+              <span class="gfab__label">Note</span></button></li>
+          </ul>
+          <p class="gfab__toast" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Horizontal toolbar -->
+    <section class="variant" aria-labelledby="toolbar-title">
+      <div class="variant__head">
+        <span class="variant__index" aria-hidden="true">03</span>
+        <div>
+          <h2 id="toolbar-title">Liquid toolbar</h2>
+          <p>Toggles stay fused into one liquid bar that only snaps free where it leaves the button.</p>
+        </div>
+      </div>
+      <div class="surface surface--doc" data-gfab-scope>
+        <div class="app-bar" aria-hidden="true">
+          <div>
+            <p class="app-bar__kicker">Scrivetta · Draft</p>
+            <p class="app-bar__title">Field notes: Lisbon offsite</p>
+          </div>
+          <span class="pill">Saved</span>
+        </div>
+        <article class="doc">
+          <p>Day two started late and nobody minded. By noon we had one rule for the week: <span class="doc__target" data-doc-target>the tide decides the schedule</span>. Workshops move when the surf is good, and the roadmap review waits for low water.</p>
+          <p>Afternoons belong to the long table on the terrace. Three teams, one whiteboard and no slides until Thursday, when Marta walks everyone through the Q3 plan.</p>
+          <p>Open question for Friday: do we ship the beta before the next swell, or after it?</p>
+        </article>
+
+        <div class="gfab" data-gfab data-layout="toolbar" data-close-on-select="false" data-open
+             style="--gfab-main:#FFB86B;--gfab-main-2:#FF8A78;--gfab-ink:#1B1033;--gfab-item-fill:#FF5C8A;--gfab-item-fill-on:#FFFFFF;--gfab-label-bg:#120A26;--gfab-label-ink:#FFFFFF">
+          <button class="gfab__toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="format-menu" aria-label="Format text">
+            <span class="gfab__swap">
+              <svg class="gfab__icon gfab__swap-idle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></svg>
+              <svg class="gfab__icon gfab__swap-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+            </span>
+          </button>
+          <ul class="gfab__menu" id="format-menu" role="menu" aria-label="Text formatting" aria-orientation="horizontal">
+            <li role="none"><button class="gfab__item" type="button" role="menuitemcheckbox" aria-checked="false" tabindex="-1" data-action="bold">
+              <svg class="gfab__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z"/></svg>
+              <span class="gfab__label">Bold</span></button></li>
+            <li role="none"><button class="gfab__item" type="button" role="menuitemcheckbox" aria-checked="false" tabindex="-1" data-action="italic">
+              <svg class="gfab__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 5h-8M14 19H6M14.5 5l-5 14"/></svg>
+              <span class="gfab__label">Italic</span></button></li>
+            <li role="none"><button class="gfab__item" type="button" role="menuitemcheckbox" aria-checked="true" tabindex="-1" data-action="highlight">
+              <svg class="gfab__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 15l8-8 3 3-8 8H8z"/><path d="M5 20h14"/></svg>
+              <span class="gfab__label">Highlight</span></button></li>
+            <li role="none"><button class="gfab__item" type="button" role="menuitemcheckbox" aria-checked="false" tabindex="-1" data-action="link">
+              <svg class="gfab__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>
+              <span class="gfab__label">Link</span></button></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="stage__foot">
+    <ul class="keys" aria-label="Keyboard shortcuts">
+      <li><kbd>Enter</kbd> <span>opens or closes the menu</span></li>
+      <li>
+        <kbd><svg class="kbd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="sr-only">Left arrow</span></kbd>
+        <kbd><svg class="kbd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="sr-only">Right arrow</span></kbd>
+        <kbd><svg class="kbd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span class="sr-only">Up arrow</span></kbd>
+        <kbd><svg class="kbd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg><span class="sr-only">Down arrow</span></kbd>
+        <span>move between actions</span>
+      </li>
+      <li><kbd>Esc</kbd> <span>closes and returns focus</span></li>
+    </ul>
+    <p class="fineprint">Trevolo and Scrivetta are fictional apps created for this demo.</p>
+  </footer>
+</main>
+
+<script src="gooey-fab-menu.js"></script>
+</body>
+</html>

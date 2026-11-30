@@ -34,6 +34,42 @@
   "locked": true
  },
  {
+  "slug": "ai-chat-composer",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "AI Prompt Composer",
+  "kind": "component",
+  "tier": "M",
+  "fictional": true,
+  "blurb": "A dark AI chat input that grows with the message, takes attachment chips with an upload ring, switches models from a listbox and opens slash commands as you type.",
+  "tags": [
+   "ai",
+   "chat",
+   "composer",
+   "textarea"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "ai-model-compare",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "AI Model Comparison Section",
+  "kind": "section",
+  "tier": "L",
+  "fictional": true,
+  "blurb": "A dark evaluation console where one prompt streams three simulated model answers side by side, each with its own pace, a live caret and live TTFT, total time, token count and cost counters.",
+  "tags": [
+   "ai",
+   "llm",
+   "model-comparison",
+   "evaluation"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
   "slug": "app-shell",
   "demo": true,
   "thumb": "thumb.png",
@@ -57,12 +93,31 @@
   "title": "Asset Tag Portfolio",
   "kind": "page",
   "tier": "XL",
+  "fictional": true,
   "blurb": "A complete personal portfolio page styled as an equipment inventory: the name prints on yellow label-maker tape, every project is a brushed-aluminium asset tag with a generated barcode, and a red scanner laser reads the tags one by one.",
   "tags": [
    "page",
    "portfolio",
    "personal-site",
    "resume"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "audio-player-waveform",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Waveform Audio Player",
+  "kind": "component",
+  "tier": "M",
+  "fictional": true,
+  "blurb": "A dark music player that simulates playback over a seeded, canvas-drawn waveform you can scrub with the pointer or the keyboard, in three variants: a full player with a queue, a compact bar and a mini floating dock.",
+  "tags": [
+   "audio-player",
+   "waveform",
+   "canvas",
+   "music"
   ],
   "prompts": false,
   "locked": true
@@ -124,12 +179,67 @@
   ]
  },
  {
+  "slug": "basketball-3d-pebbled",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "3D Basketball with Pebbled Leather",
+  "kind": "3d",
+  "tier": "L",
+  "fictional": true,
+  "blurb": "A three.js basketball with a procedurally pressed pebble grain, eight recessed channel seams and a drop-and-bounce simulation with squash, stretch and a live HUD.",
+  "tags": [
+   "3d",
+   "three.js",
+   "webgl",
+   "basketball"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "bento-grid-ai",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "AI Features Bento Grid",
+  "kind": "section",
+  "tier": "L",
+  "fictional": true,
+  "blurb": "A six-tile bento section for an AI design tool where each feature tile is a live demo you can replay: prompt to wireframe, voice note to brief, instant localization, palette extraction from a canvas image and an animated usage meter.",
+  "tags": [
+   "bento-grid",
+   "ai",
+   "features",
+   "section"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "bento-grid-product",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Animated Product Bento Grid",
+  "kind": "section",
+  "tier": "L",
+  "fictional": true,
+  "blurb": "A dark, full-viewport product bento section for a fictional writing app, with seven tiles that each run their own small animation: a self-typing editor, live shared cursors, a sync status orb, a rotating template stack, a ticking word counter, a filling heat-map calendar and a scrubbable version history.",
+  "tags": [
+   "bento",
+   "bento-grid",
+   "feature-grid",
+   "product"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
   "slug": "business-hub",
   "demo": true,
   "thumb": "thumb.png",
-  "title": "Nortiq Hub: Twenty Business Systems in One Shell",
+  "title": "Quorvik Hub: Twenty Business Systems in One Shell",
   "kind": "system",
   "tier": "XL",
+  "fictional": true,
   "blurb": "A complete internal business portal in plain JavaScript: sign-in with four demo profiles, a dashboard, administration screens, a guided tour, search, three themes plus high contrast, and Portuguese/English switching.",
   "tags": [
    "portal",
@@ -277,6 +387,7 @@
   "kind": "component",
   "tier": "S",
   "free": true,
+  "fictional": true,
   "blurb": "A profile card of frosted glass, a blurred and tinted translucent panel, floating over large color blobs that drift slowly behind it.",
   "tags": [
    "card",
@@ -298,6 +409,7 @@
   "title": "Holographic Card",
   "kind": "component",
   "tier": "S",
+  "fictional": true,
   "blurb": "A collectible-style card with a rainbow foil and a glare that follow the pointer while the card tilts in 3D toward the light.",
   "tags": [
    "card",
@@ -349,6 +461,7 @@
   "title": "Tilt Parallax Card",
   "kind": "component",
   "tier": "S",
+  "fictional": true,
   "blurb": "A card built from stacked layers that tilts in 3D toward the pointer while each layer slides by its own depth, so scenery, badge and title separate into planes.",
   "tags": [
    "card",
@@ -360,18 +473,55 @@
   "locked": true
  },
  {
+  "slug": "cards-stacking-scroll",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Stacking Cards on Scroll",
+  "kind": "section",
+  "tier": "M",
+  "fictional": true,
+  "blurb": "A product-tour section where four colored module cards pin under numbered folder tabs and stack on top of each other as you scroll.",
+  "tags": [
+   "scroll",
+   "sticky",
+   "stacking-cards",
+   "cards"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
   "slug": "chaptered-product-page",
   "demo": true,
   "thumb": "thumb.png",
   "title": "Chaptered Product Page",
   "kind": "page",
   "tier": "XL",
+  "fictional": true,
   "blurb": "A complete product launch page where one 3D product crosses five numbered chapters and the scroll works as the camera, ending in a chapter where the visitor turns the product by drag.",
   "tags": [
    "three.js",
    "3d",
    "page",
    "product-launch"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "chart-line-interactive",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Interactive Line Chart",
+  "kind": "component",
+  "tier": "M",
+  "fictional": true,
+  "blurb": "An SVG line chart card with soft area gradients, a glowing crosshair dot that rides the curve and ranges that morph between 7 days, 30 days and 12 months.",
+  "tags": [
+   "chart",
+   "line-chart",
+   "svg",
+   "data-visualization"
   ],
   "prompts": false,
   "locked": true
@@ -411,6 +561,42 @@
   "locked": true
  },
  {
+  "slug": "credit-card-3d",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "3D Metal Credit Card",
+  "kind": "3d",
+  "tier": "L",
+  "fictional": true,
+  "blurb": "A three.js payment card in brushed steel, gold or colored glass that leans toward the pointer, flips on a spring and sweeps a screen-blended highlight across its finish.",
+  "tags": [
+   "3d",
+   "three.js",
+   "webgl",
+   "credit-card"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "css-3d-ring-carousel",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "3D Ring Carousel",
+  "kind": "animation",
+  "tier": "M",
+  "fictional": true,
+  "blurb": "Cards stand on a turning CSS 3D ring above a glossy floor.",
+  "tags": [
+   "carousel",
+   "3d",
+   "css-3d",
+   "ring"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
   "slug": "cursor-blend-ring",
   "demo": true,
   "thumb": "thumb.png",
@@ -418,6 +604,7 @@
   "kind": "animation",
   "tier": "S",
   "free": true,
+  "fictional": true,
   "blurb": "A ring follows the pointer with a short delay, grows into a filled disc over links and buttons, and inverts the colors underneath it with mix-blend-mode.",
   "tags": [
    "cursor",
@@ -440,6 +627,7 @@
   "title": "Cursor Spotlight Reveal",
   "kind": "animation",
   "tier": "S",
+  "fictional": true,
   "blurb": "The section is shown grey and dimmed, and its real colors appear only inside a soft circle that follows the pointer.",
   "tags": [
    "cursor",
@@ -474,6 +662,7 @@
   "title": "Dashboard Viewer",
   "kind": "system",
   "tier": "L",
+  "fictional": true,
   "blurb": "A dashboard screen that draws only what a configuration object describes: a 12-column grid of KPI, line, bar, stacked bar, donut and table blocks, with two example dashboards (Sales and Support) behind a selector.",
   "tags": [
    "dashboard",
@@ -497,6 +686,77 @@
    "3d",
    "globe",
    "data-visualization"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "data-table-sortable",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Sortable Data Table",
+  "kind": "component",
+  "tier": "M",
+  "fictional": true,
+  "blurb": "A customer-accounts table with sortable columns, accent-insensitive search, status filter chips with live counts, row selection and a sticky bulk-actions bar with undo, plus 12-month MRR sparklines that redraw whenever the order changes.",
+  "tags": [
+   "table",
+   "data-table",
+   "sorting",
+   "filtering"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "date-range-picker",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Date Range Picker",
+  "kind": "component",
+  "tier": "M",
+  "fictional": true,
+  "blurb": "A date range picker with presets, a dashed hover-preview band, and a counter badge that follows the end date and turns red when a rule is broken.",
+  "tags": [
+   "date-range-picker",
+   "calendar",
+   "forms",
+   "popover"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "dither-gradient-shader",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Dithered Gradient Shader",
+  "kind": "background",
+  "tier": "M",
+  "blurb": "A flowing WebGL gradient quantized to two, three or four colors through an ordered Bayer matrix, with a glow you steer with the pointer and live controls for matrix size (off, 2×2 to 16×16) and pixel size (1 to 12 px).",
+  "tags": [
+   "shader",
+   "webgl",
+   "dither",
+   "bayer-matrix"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "dock-magnify",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Magnify Dock Bar",
+  "kind": "component",
+  "tier": "M",
+  "fictional": true,
+  "blurb": "A frosted app dock whose icons grow toward the pointer and push their neighbors aside, hop once while their window opens and keep a glowing dot while they run.",
+  "tags": [
+   "dock",
+   "navigation",
+   "magnify",
+   "app-launcher"
   ],
   "prompts": false,
   "locked": true
@@ -559,6 +819,7 @@
   "title": "FAQ Accordion with Search",
   "kind": "section",
   "tier": "M",
+  "fictional": true,
   "blurb": "An FAQ built on native details elements, with a search field that filters the questions and highlights the typed term in questions and answers.",
   "tags": [
    "faq",
@@ -570,18 +831,108 @@
   "locked": true
  },
  {
+  "slug": "feature-sticky-scroll",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Sticky Scroll Feature Story",
+  "kind": "section",
+  "tier": "L",
+  "fictional": true,
+  "blurb": "A four-step feature story for a fictional CRM: as the copy scrolls, a pinned product mockup changes state while the same contact card and deal value glide from the inbox to an enriched profile, a pipeline board and a quarterly forecast.",
+  "tags": [
+   "sticky-scroll",
+   "scrollytelling",
+   "feature-section",
+   "shared-element-transition"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "floating-glass-orbs",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Floating Glass Orbs",
+  "kind": "background",
+  "tier": "M",
+  "fictional": true,
+  "blurb": "Glossy translucent orbs float behind frosted glass cards, and the blur tints each card with the colors passing under it.",
+  "tags": [
+   "background",
+   "glassmorphism",
+   "frosted-glass",
+   "backdrop-filter"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "flow-field-particles",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Flow Field Particles",
+  "kind": "background",
+  "tier": "M",
+  "blurb": "A full-viewport canvas background where thousands of particles ride a drifting, seeded noise field and their fading trails weave into a silk-like texture.",
+  "tags": [
+   "background",
+   "generative",
+   "flow-field",
+   "particles"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
   "slug": "footer-mega-reveal",
   "demo": true,
   "thumb": "thumb.png",
   "title": "Mega Footer with Brand Reveal",
   "kind": "section",
   "tier": "M",
+  "fictional": true,
   "blurb": "A large footer with a newsletter field that validates inline and sends nothing, four columns of links, and a giant brand name whose letters rise one by one when the visitor reaches the end of the page.",
   "tags": [
    "footer",
    "mega-footer",
    "newsletter",
    "form-validation"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "glass-shapes-3d",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Floating Glass Shapes",
+  "kind": "3d",
+  "tier": "L",
+  "fictional": true,
+  "blurb": "Five glass shapes (a torus, a capsule, an icosahedron and two smaller twins) float in front of a giant headline and bend it in real time with three.js transmission, dispersion and clearcoat.",
+  "tags": [
+   "3d",
+   "three.js",
+   "webgl",
+   "glass"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "gooey-fab-menu",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Gooey Floating Action Menu",
+  "kind": "animation",
+  "tier": "M",
+  "fictional": true,
+  "blurb": "A floating action button whose actions split off as drops of liquid.",
+  "tags": [
+   "fab",
+   "floating-action-button",
+   "menu",
+   "gooey"
   ],
   "prompts": false,
   "locked": true
@@ -599,6 +950,42 @@
    "onboarding",
    "spotlight",
    "coach-marks"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "hero-ai-prompt",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "AI Prompt Hero",
+  "kind": "section",
+  "tier": "L",
+  "fictional": true,
+  "blurb": "A dark AI app-builder hero in which a prompt box with a breathing gradient ring streams a build log while a mini app assembles block by block in a live preview.",
+  "tags": [
+   "hero",
+   "ai",
+   "prompt-box",
+   "glow-ring"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "hero-dashboard-tilt",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Dashboard Tilt Reveal Hero",
+  "kind": "section",
+  "tier": "L",
+  "fictional": true,
+  "blurb": "A SaaS hero whose product dashboard starts tilted back in perspective and straightens to face the viewer as you scroll, while a reflected glow on the floor grows brighter and wider.",
+  "tags": [
+   "hero",
+   "dashboard",
+   "scroll-animation",
+   "perspective"
   ],
   "prompts": false,
   "locked": true
@@ -644,6 +1031,7 @@
   "title": "Hero Kinetic Type",
   "kind": "section",
   "tier": "M",
+  "fictional": true,
   "blurb": "A hero built around a kinetic headline: three rows of condensed type, each inside a color block.",
   "tags": [
    "hero",
@@ -661,6 +1049,7 @@
   "title": "Hero Split Marquee",
   "kind": "section",
   "tier": "M",
+  "fictional": true,
   "blurb": "A two-tone hero split into an upper and a lower half, each crossed by a band of giant condensed text running in the opposite direction of the other.",
   "tags": [
    "hero",
@@ -672,12 +1061,31 @@
   "locked": true
  },
  {
+  "slug": "horizontal-scroll-panels",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Horizontal Scroll Panels",
+  "kind": "section",
+  "tier": "L",
+  "fictional": true,
+  "blurb": "A pinned section that turns vertical scrolling into a horizontal run through five colored panels while an SVG modular sofa assembles itself piece by piece underneath.",
+  "tags": [
+   "horizontal-scroll",
+   "scroll-driven",
+   "sticky",
+   "storytelling"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
   "slug": "hub-ai-service-results",
   "demo": true,
   "thumb": "thumb.png",
   "title": "AI Customer Service Results",
   "kind": "system",
   "tier": "M",
+  "fictional": true,
   "blurb": "A results dashboard that measures what each outbound messaging campaign returns, month by month: messages sent, replies, quotes, orders and revenue.",
   "tags": [
    "ai",
@@ -712,6 +1120,7 @@
   "title": "Budget Control",
   "kind": "system",
   "tier": "M",
+  "fictional": true,
   "blurb": "A budget-versus-actual screen that shows, account by account, how much was planned, how much is committed in purchase orders and how much has been spent, so a manager knows what still fits before buying.",
   "tags": [
    "budget",
@@ -933,6 +1342,7 @@
   "title": "People Management Home",
   "kind": "system",
   "tier": "M",
+  "fictional": true,
   "blurb": "An HR home screen that gathers what is due: exit interviews, 30 and 90 day check-ins, half-year feedback and vacations about to expire, ordered from the oldest deadline.",
   "tags": [
    "hr",
@@ -1012,6 +1422,77 @@
   "locked": true
  },
  {
+  "slug": "integrations-orbit-hub",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Integrations Orbit Hub",
+  "kind": "section",
+  "tier": "L",
+  "fictional": true,
+  "blurb": "A dark integrations section where thirteen app icons circle a central hub on two counter-rotating rings, while cyan events and purple actions pulse along curved canvas lines in both directions.",
+  "tags": [
+   "integrations",
+   "orbit",
+   "canvas",
+   "search"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "iridescent-fluid-shader",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Iridescent Fluid Shader",
+  "kind": "background",
+  "tier": "M",
+  "blurb": "A raw WebGL background of slow, folding oil-on-water color with thin-film interference fringes where the currents meet, which you can stir with the pointer.",
+  "tags": [
+   "shader",
+   "webgl",
+   "glsl",
+   "iridescent"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "kanban-board-mini",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Mini Kanban Board",
+  "kind": "component",
+  "tier": "M",
+  "fictional": true,
+  "blurb": "A compact four-column kanban board where you move cards by mouse drag, touch press-and-hold or the keyboard, and a placeholder slot opens where the card will land.",
+  "tags": [
+   "kanban",
+   "drag-and-drop",
+   "board",
+   "wip-limit"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "keyboard-typing-3d",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "3D Mechanical Keyboard",
+  "kind": "3d",
+  "tier": "L",
+  "fictional": true,
+  "blurb": "A three.js 60 % mechanical keyboard that sinks each keycap as you type on your own keyboard or tap it on screen, while a backlight wave ripples across the board from every press.",
+  "tags": [
+   "3d",
+   "three.js",
+   "webgl",
+   "keyboard"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
   "slug": "label-tape",
   "demo": true,
   "thumb": "thumb.png",
@@ -1046,6 +1527,42 @@
   "locked": true
  },
  {
+  "slug": "light-caustics-shader",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Light Caustics Shader",
+  "kind": "background",
+  "tier": "M",
+  "fictional": true,
+  "blurb": "A full-bleed WebGL background of sunlight rippling across a pool floor, with a chromatic split that fringes the brightest lines and a soft glint that follows the pointer.",
+  "tags": [
+   "shader",
+   "webgl",
+   "glsl",
+   "caustics"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "live-game-scoreboard",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Live Game Scoreboard with Play-by-Play",
+  "kind": "section",
+  "tier": "L",
+  "fictional": true,
+  "blurb": "A broadcast-style basketball scorebug with rolling digits, a ticking shot clock, mirrored team stat bars, live top-performer cards and a filterable play-by-play feed, all driven by a seeded game simulation.",
+  "tags": [
+   "scoreboard",
+   "live-score",
+   "play-by-play",
+   "basketball"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
   "slug": "mini-kpi-card",
   "demo": true,
   "thumb": "thumb.png",
@@ -1074,6 +1591,7 @@
   "title": "Browser Mockup",
   "kind": "component",
   "tier": "S",
+  "fictional": true,
   "blurb": "A browser-window frame in HTML and CSS only: window buttons, tabs, an address bar and a viewport slot that scrolls inside.",
   "tags": [
    "mockup",
@@ -1091,6 +1609,7 @@
   "title": "Laptop Mockup",
   "kind": "component",
   "tier": "S",
+  "fictional": true,
   "blurb": "A laptop drawn in CSS whose lid starts closed and opens when the laptop enters the viewport, with a screen slot that scrolls inside.",
   "tags": [
    "mockup",
@@ -1109,6 +1628,7 @@
   "kind": "component",
   "tier": "S",
   "free": true,
+  "fictional": true,
   "blurb": "A phone frame in HTML and CSS only, with an island or a notch, a status bar, side buttons, a soft shadow and a screen slot that scrolls on its own.",
   "tags": [
    "mockup",
@@ -1136,6 +1656,24 @@
    "terminal",
    "cli",
    "typing"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "notification-center-panel",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Notification Center Panel",
+  "kind": "component",
+  "tier": "M",
+  "fictional": true,
+  "blurb": "A notification bell with an unread badge that opens a tabbed inbox: All, Mentions and System tabs, an Unread only filter, mark all as read, archive by button or by swipe with an undo bar, and earlier items that load behind a skeleton.",
+  "tags": [
+   "notifications",
+   "bell",
+   "inbox",
+   "popover"
   ],
   "prompts": false,
   "locked": true
@@ -1286,12 +1824,622 @@
   "locked": true
  },
  {
+  "slug": "otp-input",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "One-Time Code Input",
+  "kind": "component",
+  "tier": "S",
+  "fictional": true,
+  "blurb": "A six-box verification code field with auto-advance, Backspace and arrow-key navigation, paste and one-time-code autofill spreading, and a resend button with a countdown ring.",
+  "tags": [
+   "otp",
+   "one-time-code",
+   "verification",
+   "two-factor"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "page-ai-agent-platform",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "AI Agent Platform Landing Page",
+  "kind": "page",
+  "tier": "XL",
+  "fictional": true,
+  "blurb": "A dark, violet-and-cyan landing page for a fictional AI agent platform.",
+  "tags": [
+   "landing-page",
+   "saas",
+   "ai-agents",
+   "workflow-builder"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "page-architecture-studio",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Architecture Studio Portfolio Page",
+  "kind": "page",
+  "tier": "XL",
+  "fictional": true,
+  "blurb": "A complete landing page for an architecture studio whose elevations, floor plan, section and site plan are generated as SVG and inked stroke by stroke over a faint pencil underlay.",
+  "tags": [
+   "page",
+   "landing-page",
+   "architecture",
+   "portfolio"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "page-basketball-indoor-outdoor",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Indoor and Outdoor Basketball Sales Page",
+  "kind": "page",
+  "tier": "XL",
+  "fictional": true,
+  "blurb": "A complete sales page for a fictional all-surface basketball.",
+  "tags": [
+   "sales-page",
+   "landing-page",
+   "ecommerce",
+   "product-page"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "page-basketball-shoe-launch",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Basketball Shoe Launch Page",
+  "kind": "page",
+  "tier": "XL",
+  "fictional": true,
+  "blurb": "A dark, high-energy launch page for a fictional high-top basketball shoe.",
+  "tags": [
+   "landing-page",
+   "product-launch",
+   "basketball",
+   "sneaker"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "page-coffee-beans-single-origin",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Single-Origin Coffee Beans Sales Page",
+  "kind": "page",
+  "tier": "XL",
+  "fictional": true,
+  "blurb": "A complete sales page for a single-origin coffee lot, with a live buy box that redraws an SVG coffee bag as you choose grind, size and subscription, and morphs the beans in the bag window into grounds.",
+  "tags": [
+   "sales-page",
+   "ecommerce",
+   "coffee",
+   "subscription"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "page-coffee-club-roast-quiz",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Coffee Subscription Club with Roast Quiz",
+  "kind": "page",
+  "tier": "XL",
+  "fictional": true,
+  "blurb": "A complete coffee subscription landing page whose centerpiece is a five-question roast quiz that sweeps a needle across a light-to-dark meter, tints a coffee bag to the result and recommends a plan.",
+  "tags": [
+   "landing-page",
+   "subscription",
+   "quiz",
+   "pricing-toggle"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "page-coffee-roastery",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Specialty Coffee Roastery Page",
+  "kind": "page",
+  "tier": "XL",
+  "fictional": true,
+  "blurb": "A complete landing page for a specialty coffee roastery, where a roast slider recolors an SVG coffee bag, a flavor wheel filters and reorders the shop, and a subscription builder prices every plan by the cup.",
+  "tags": [
+   "landing-page",
+   "ecommerce",
+   "coffee",
+   "product-filter"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "page-creative-agency",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Creative Agency Landing Page",
+  "kind": "page",
+  "tier": "XL",
+  "fictional": true,
+  "blurb": "A bold landing page for a fictional brand and product design studio in ink, fire orange and lime: an oversized hero headline with a looping ticker, a fullscreen menu that opens as a circle growing out of its button, and a View cursor that grows over project cards.",
+  "tags": [
+   "landing-page",
+   "agency",
+   "portfolio",
+   "fullscreen-menu"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "page-custom-jersey-builder",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Custom Basketball Jersey Store",
+  "kind": "page",
+  "tier": "XL",
+  "fictional": true,
+  "blurb": "A complete landing page for a fictional custom basketball jersey store, built around a live SVG jersey builder that arches the player's name across the back, flips to the front and recolors in real time.",
+  "tags": [
+   "landing-page",
+   "ecommerce",
+   "product-configurator",
+   "svg"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "page-dev-cli-tool",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Developer CLI Tool Landing Page",
+  "kind": "page",
+  "tier": "XL",
+  "fictional": true,
+  "blurb": "A dark, terminal-first landing page for a fictional deployment CLI, with a terminal that types out a full production deploy and an ASCII progress bar that fills as you scroll the page.",
+  "tags": [
+   "landing-page",
+   "developer-tools",
+   "cli",
+   "terminal"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "page-espresso-machine-exploded",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Home Espresso Machine Sales Page with Exploded View",
+  "kind": "page",
+  "tier": "XL",
+  "fictional": true,
+  "blurb": "A complete sales page for a fictional dual-boiler home espresso machine, built around an SVG exploded view that takes the machine apart part by part as you scroll, with numbered hotspots and a details panel.",
+  "tags": [
+   "sales-page",
+   "product-page",
+   "exploded-view",
+   "scroll-driven"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "page-ev-hatchback",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Electric Car Product Page",
+  "kind": "page",
+  "tier": "XL",
+  "fictional": true,
+  "blurb": "A complete product landing page for a fictional compact electric hatchback, with an SVG car that drives in, spins its wheels and sweeps its headlight on.",
+  "tags": [
+   "page",
+   "landing-page",
+   "electric-car",
+   "configurator"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "page-fitness-app",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Fitness App Landing Page",
+  "kind": "page",
+  "tier": "XL",
+  "fictional": true,
+  "blurb": "A dark landing page for a fictional heart-rate training app.",
+  "tags": [
+   "landing-page",
+   "fitness",
+   "heart-rate",
+   "canvas"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "page-headphones-product",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Wireless Headphones Product Page",
+  "kind": "page",
+  "tier": "XL",
+  "fictional": true,
+  "blurb": "A dark, amber-accented product landing page for fictional over-ear headphones, with a scroll-driven exploded view that takes eleven SVG parts apart and puts them back together.",
+  "tags": [
+   "landing-page",
+   "product-page",
+   "headphones",
+   "scroll-driven"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "page-music-festival",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Music Festival Landing Page",
+  "kind": "page",
+  "tier": "XL",
+  "fictional": true,
+  "blurb": "A complete landing page for a fictional three-day lakeside electronic music festival, with an SVG sunset horizon whose equalizer bars pulse at 124 BPM without any audio.",
+  "tags": [
+   "landing-page",
+   "music-festival",
+   "event",
+   "schedule"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "page-neobank-card",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Neobank Card Landing Page",
+  "kind": "page",
+  "tier": "XL",
+  "fictional": true,
+  "blurb": "A dark, lime-accented landing page for a fictional neobank card.",
+  "tags": [
+   "landing-page",
+   "fintech",
+   "neobank",
+   "credit-card"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "page-product-analytics",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Product Analytics SaaS Page",
+  "kind": "page",
+  "tier": "XL",
+  "fictional": true,
+  "blurb": "A complete landing page for a fictional product analytics SaaS, with a live hero dashboard: a canvas line chart that streams new points, an animated trial-to-paid funnel and a keyboard-navigable retention cohort grid that fills in a diagonal wave.",
+  "tags": [
+   "landing-page",
+   "saas",
+   "product-analytics",
+   "dashboard"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "page-running-shoe-cushion",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Running Shoe Sales Page with Cushioning Cross-Section",
+  "kind": "page",
+  "tier": "XL",
+  "fictional": true,
+  "blurb": "A complete sales page for a fictional running shoe, built around a live midsole cross-section where a slider moves the strike point from heel to toe and 180 foam cells squash and spring back on a spring model.",
+  "tags": [
+   "page",
+   "product-page",
+   "ecommerce",
+   "running-shoe"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "page-shooting-app-tracker",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Basketball Shooting App Sales Page",
+  "kind": "page",
+  "tier": "XL",
+  "fictional": true,
+  "blurb": "A dark, orange-accented sales page for a camera-based basketball shot-tracking app, led by an SVG phone where live shots arc onto a half court and the session stats update after every make and miss.",
+  "tags": [
+   "landing-page",
+   "sales-page",
+   "basketball",
+   "sports-app"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "page-skincare-brand",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Clean Skincare Brand Page",
+  "kind": "page",
+  "tier": "XL",
+  "fictional": true,
+  "blurb": "A complete landing page for a fictional clean-skincare brand, with glass bottles drawn in SVG whose liquid tilts and ripples as you scroll, a four-step skin quiz that loads its result into a working morning and evening routine builder, a filterable ingredient glossary, an animated hydration chart, star-filtered reviews and a bundle offer with live pricing.",
+  "tags": [
+   "landing-page",
+   "skincare",
+   "ecommerce",
+   "quiz"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "page-sneaker-limited-drop",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Limited Sneaker Drop with Raffle",
+  "kind": "page",
+  "tier": "XL",
+  "fictional": true,
+  "blurb": "A full landing page for a numbered sneaker release sold only by raffle.",
+  "tags": [
+   "landing-page",
+   "sneaker",
+   "raffle",
+   "limited-drop"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "page-streetball-3x3-tournament",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "3x3 Streetball Tournament Ticket Page",
+  "kind": "page",
+  "tier": "XL",
+  "fictional": true,
+  "blurb": "A complete ticket landing page for a fictional two-day 3x3 streetball tournament, styled as an asphalt-black poster with a volt-yellow accent.",
+  "tags": [
+   "landing-page",
+   "tickets",
+   "event",
+   "sports"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "page-vsl-course-launch",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Video Sales Letter Course Page",
+  "kind": "page",
+  "tier": "XL",
+  "fictional": true,
+  "blurb": "A complete video sales letter landing page for an online course.",
+  "tags": [
+   "landing-page",
+   "vsl",
+   "sales-page",
+   "online-course"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "page-vsl-mentorship-program",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Mentorship Program Sales Page with VSL",
+  "kind": "page",
+  "tier": "XL",
+  "fictional": true,
+  "blurb": "A complete sales page for an application-only, 90-day group mentorship, opening on a video sales letter player with chapters, captions and speed control beside a 30-dot seat ring that fills as the visitor scrolls.",
+  "tags": [
+   "page",
+   "sales-page",
+   "vsl",
+   "mentorship"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "page-youth-basketball-camp",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Youth Basketball Summer Camp Enrollment",
+  "kind": "page",
+  "tier": "XL",
+  "fictional": true,
+  "blurb": "A complete enrollment landing page for a fictional youth basketball summer camp.",
+  "tags": [
+   "page",
+   "landing-page",
+   "enrollment",
+   "multi-step-form"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "particle-galaxy-3d",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Particle Galaxy",
+  "kind": "3d",
+  "tier": "L",
+  "blurb": "An interactive spiral galaxy of 60,000 additive-blended points (36,000 on narrow windows) drawn with three.js, with a glowing core, a distant starfield and a glass control panel.",
+  "tags": [
+   "three.js",
+   "webgl",
+   "particles",
+   "galaxy"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "particles-text-form",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Particle Text Formation",
+  "kind": "animation",
+  "tier": "M",
+  "blurb": "Thousands of canvas particles swarm into a word, scatter away from the pointer and glow from a violet-to-pink rest color through cyan to white the faster they travel.",
+  "tags": [
+   "particles",
+   "text-effect",
+   "canvas-2d",
+   "typography"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "perspective-grid-horizon",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Perspective Grid Horizon",
+  "kind": "background",
+  "tier": "M",
+  "fictional": true,
+  "blurb": "A canvas 2D grid floor that rolls toward the viewer under a glowing sun and horizon, while a soft fog band swallows the far lines.",
+  "tags": [
+   "background",
+   "canvas-2d",
+   "perspective-grid",
+   "synthwave"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "phone-scroll-3d",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "3D Phone Scroll Showcase",
+  "kind": "3d",
+  "tier": "L",
+  "fictional": true,
+  "blurb": "A sticky scroll story where a three.js phone turns toward each caption, recolors its rim lights and swaps its live screen, then arcs toward the viewer and flips to show its triple camera.",
+  "tags": [
+   "3d",
+   "three.js",
+   "webgl",
+   "scroll"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "pick-and-roll-play-diagram",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Animated Pick and Roll Play Diagram",
+  "kind": "animation",
+  "tier": "M",
+  "blurb": "A coach's half-court whiteboard in SVG that animates three pick-and-roll sets step by step: cuts, zigzag dribbles, dashed passes, screens and a shot arc draw themselves while numbered players, X defenders and the ball move along them.",
+  "tags": [
+   "basketball",
+   "pick-and-roll",
+   "play-diagram",
+   "svg"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "pixel-dissolve-transition",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Pixel Dissolve Transition",
+  "kind": "animation",
+  "tier": "M",
+  "fictional": true,
+  "blurb": "A canvas transition that breaks the current panel into a grid of pixels, flies them into a field sorted by hue, recolors them and lands them as the next artwork.",
+  "tags": [
+   "transition",
+   "pixel",
+   "dissolve",
+   "canvas"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "player-card-flip-stats",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Player Trading Card that Flips to Stats",
+  "kind": "component",
+  "tier": "M",
+  "fictional": true,
+  "blurb": "Collectible basketball cards with a foil sheen, glare and sparkle that follow the pointer while the card tilts in 3D, then flip on click, tap, Enter or Space to a stats back with a season stat line, a hexagon attribute radar and a career sparkline.",
+  "tags": [
+   "card",
+   "trading-card",
+   "flip",
+   "3d-tilt"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "playoff-bracket-interactive",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Interactive Playoff Bracket",
+  "kind": "section",
+  "tier": "L",
+  "fictional": true,
+  "blurb": "A sixteen-team, best-of-seven playoff bracket where West and East converge on a glowing cup, with connector lines that draw in round by round and a team-path trace on hover or focus.",
+  "tags": [
+   "bracket",
+   "playoffs",
+   "tournament",
+   "sports"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
   "slug": "preloader-counter-curtain",
   "demo": true,
   "thumb": "thumb.png",
   "title": "Preloader Counter Curtain",
   "kind": "animation",
   "tier": "S",
+  "fictional": true,
   "blurb": "A full-screen preloader with a giant counter that runs from 0 to 100, then three color curtains lift one after the other and reveal the page.",
   "tags": [
    "preloader",
@@ -1371,12 +2519,67 @@
   "locked": true
  },
  {
+  "slug": "pricing-usage-calculator",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Usage-Based Pricing Calculator",
+  "kind": "section",
+  "tier": "M",
+  "fictional": true,
+  "blurb": "A usage-based pricing section where sliders for API requests, team seats and storage price every plan live, and a gold Best fit badge springs across to the cheapest one.",
+  "tags": [
+   "pricing",
+   "calculator",
+   "usage-based",
+   "slider"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "product-color-configurator",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Product Color Configurator",
+  "kind": "section",
+  "tier": "L",
+  "fictional": true,
+  "blurb": "A sneaker configurator section where each new color for the upper, sole or laces is painted across an inline SVG shoe with a brush-edged sweep from heel to toe.",
+  "tags": [
+   "configurator",
+   "e-commerce",
+   "product",
+   "color-picker"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "product-configurator-bottle",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "3D Bottle Configurator",
+  "kind": "3d",
+  "tier": "L",
+  "fictional": true,
+  "blurb": "A three.js product configurator for an insulated steel bottle: pick a color, a finish and a cap, type an engraving and watch it wrap around the bottle in real time while the total updates.",
+  "tags": [
+   "3d",
+   "three.js",
+   "product-configurator",
+   "webgl"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
   "slug": "reading-scroll-effects",
   "demo": true,
   "thumb": "thumb.png",
   "title": "Reading Scroll Effects",
   "kind": "animation",
   "tier": "M",
+  "fictional": true,
   "blurb": "A long reading page with a set of scroll effects: masked headline reveals, feature bands where a mini screen assembles in 3D layers behind a giant number, a pinned horizontal strip, a timeline that draws itself, a progress bar with a section counter and a footer name that reacts to the pointer.",
   "tags": [
    "no-dependencies",
@@ -1428,6 +2631,7 @@
   "title": "Screen Dive",
   "kind": "section",
   "tier": "L",
+  "fictional": true,
   "blurb": "A 3D laptop sits beside the headline; on a button press, or as the visitor scrolls, the camera flies into its screen and the picture on the screen becomes a live HTML demo app.",
   "tags": [
    "three.js",
@@ -1439,18 +2643,126 @@
   "locked": true
  },
  {
+  "slug": "scroll-zoom-reveal",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Scroll Zoom Reveal",
+  "kind": "animation",
+  "tier": "M",
+  "blurb": "A pinned scroll effect where a small window set inside a headline grows with scroll until its live generative canvas scene fills the screen.",
+  "tags": [
+   "scroll",
+   "zoom",
+   "reveal",
+   "clip-path"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "shot-chart-heatmap-court",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Shot Chart Heatmap on a Half Court",
+  "kind": "component",
+  "tier": "M",
+  "fictional": true,
+  "blurb": "An interactive basketball shot chart on an SVG half court that shades fourteen zones by field-goal percentage against the league average, or plots every make and miss as dots that pop in from the rim outward.",
+  "tags": [
+   "basketball",
+   "shot-chart",
+   "heatmap",
+   "svg"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "smartwatch-3d",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "3D Smartwatch Showcase",
+  "kind": "3d",
+  "tier": "L",
+  "fictional": true,
+  "blurb": "A three.js smartwatch built from primitives.",
+  "tags": [
+   "3d",
+   "three.js",
+   "webgl",
+   "smartwatch"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "standings-table-streaks",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Sortable Conference Standings with Streaks",
+  "kind": "component",
+  "tier": "M",
+  "fictional": true,
+  "blurb": "A sports standings table for a fictional conference with East and West tabs, ten sortable columns, last-ten form dots and streak pills that turn solid at five games or more.",
+  "tags": [
+   "table",
+   "standings",
+   "sortable",
+   "sports"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "svg-path-draw",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "SVG Line Drawing",
+  "kind": "animation",
+  "tier": "M",
+  "fictional": true,
+  "blurb": "Four inline SVG drawings (a product sketch, a hand signature, a delivery route and a line chart) draw themselves stroke by stroke as you scroll down and erase as you scroll back up.",
+  "tags": [
+   "svg",
+   "line-drawing",
+   "stroke-dashoffset",
+   "scroll-linked"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
   "slug": "testimonials-marquee-wall",
   "demo": true,
   "thumb": "thumb.png",
   "title": "Testimonials Marquee Wall",
   "kind": "section",
   "tier": "M",
+  "fictional": true,
   "blurb": "A wall of testimonial cards in columns that scroll vertically in an endless loop, each at its own speed and one in the opposite direction.",
   "tags": [
    "testimonials",
    "marquee",
    "wall",
    "social-proof"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "testimonials-spotlight-carousel",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Spotlight Testimonial Carousel",
+  "kind": "section",
+  "tier": "M",
+  "fictional": true,
+  "blurb": "A full-viewport testimonial section where a coral spotlight glides across a deep plum panel to a new spot for every story, the quote sharpens in word by word and a result card shows the headline figure with before-and-after bars.",
+  "tags": [
+   "testimonials",
+   "carousel",
+   "social-proof",
+   "spotlight"
   ],
   "prompts": false,
   "locked": true
@@ -1463,6 +2775,7 @@
   "kind": "animation",
   "tier": "S",
   "free": true,
+  "fictional": true,
   "blurb": "Real, selectable text filled with a gradient that keeps flowing, plus a glint of light that sweeps across it once per loop.",
   "tags": [
    "text-effect",
@@ -1486,6 +2799,7 @@
   "kind": "animation",
   "tier": "S",
   "free": true,
+  "fictional": true,
   "blurb": "Text that decodes from random characters to its real wording, left to right, when it enters the screen and again on hover or focus.",
   "tags": [
    "text-effect",
@@ -1508,6 +2822,7 @@
   "title": "Text Split Reveal",
   "kind": "animation",
   "tier": "S",
+  "fictional": true,
   "blurb": "A headline or paragraph is split into letters or words, each inside its own mask, and rises into place when it scrolls into view.",
   "tags": [
    "text-effect",
@@ -1525,6 +2840,7 @@
   "title": "Text Variable Wave",
   "kind": "animation",
   "tier": "S",
+  "fictional": true,
   "blurb": "A wave travels through the letters of a short line, making them heavier and wider at the crest through font-variation-settings when the font has a weight axis.",
   "tags": [
    "text-effect",
@@ -1599,6 +2915,7 @@
   "title": "TV Wallboard",
   "kind": "system",
   "tier": "L",
+  "fictional": true,
   "blurb": "A full-screen office television board that rotates on its own through five slide types: a big number with target and change, a top-five ranking, a line chart drawn in SVG, announcement cards, and a clock with upcoming events.",
   "tags": [
    "wallboard",
@@ -1616,12 +2933,31 @@
   "title": "Vanilla UI Kit",
   "kind": "component",
   "tier": "L",
+  "fictional": true,
   "blurb": "Twenty interface components written as plain JavaScript functions that return DOM elements: buttons, badges, stats, alerts, charts, tabs, a sortable table, validated form fields, toasts, a drawer and stacking dialogs.",
   "tags": [
    "ui-kit",
    "components",
    "vanilla-js",
    "no-build"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
+  "slug": "workspace-room-3d",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Isometric Workspace Room",
+  "kind": "3d",
+  "tier": "XL",
+  "fictional": true,
+  "blurb": "A low-poly isometric studio built from three.js primitives that works as a portfolio hero: click the monitor, shelf, plant or window to open a side panel with projects, a bio, a now-list and a contact form, or click the desk lamp to fade the room into a night shift.",
+  "tags": [
+   "three.js",
+   "webgl",
+   "isometric",
+   "low-poly"
   ],
   "prompts": false,
   "locked": true

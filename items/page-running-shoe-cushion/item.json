@@ -1,0 +1,263 @@
+{
+  "slug": "page-running-shoe-cushion",
+  "title": "Running Shoe Sales Page with Cushioning Cross-Section",
+  "kind": "page",
+  "category": "Sales Page",
+  "description": "A complete sales page for a fictional running shoe, built around a live midsole cross-section where a slider moves the strike point from heel to toe and 180 foam cells squash and spring back on a spring model. The page also has a colorway picker, an upper breakdown with tabs and hotspots, a road-or-trail recommender driven by pace, a size grid with sold-out widths and a fit finder, filterable reviews, a two-pair bundle, an FAQ, a final call to action and a sticky buy bar on phones. Everything is drawn in inline SVG and CSS with no dependencies.",
+  "tags": [
+    "page",
+    "product-page",
+    "ecommerce",
+    "running-shoe",
+    "svg",
+    "interactive",
+    "spring-physics",
+    "size-picker",
+    "tabs",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "XL",
+    "reason": "Full landing page with nine sections plus footer, a per-frame spring simulation of 36 x 5 SVG cells, and seven connected interactive widgets sharing one cart, colorway, width and size state."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/page-running-shoe-cushion/",
+    "files": [
+      "index.html",
+      "page-running-shoe-cushion.css",
+      "page-running-shoe-cushion.js",
+      "pt.js"
+    ],
+    "note": "Markup and the shared SVG sprite (#shoe, #lugs, #star) are in index.html, styles in page-running-shoe-cushion.css, all behavior in page-running-shoe-cushion.js (one IIFE). pt.js holds the Brazilian Portuguese strings and index.html also loads the storefront helper ../i18n.js, which lives outside the item folder and is not needed in a port. System font stack, no external requests."
+  },
+  "files": [
+    {
+      "path": "pages/{{brand}}/page-running-shoe-cushion.tsx",
+      "from": "index.html",
+      "role": "the page markup: SVG sprite, sticky nav, hero, benefits, cross-section, upper breakdown, terrain recommender, size and fit, reviews, bundle, FAQ, final call to action, footer, phone buy bar and toast; calls the init function after mount and its cleanup on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-running-shoe-cushion.css",
+      "from": "page-running-shoe-cushion.css",
+      "role": "design tokens, colorway variables, every component style, responsive breakpoints and the reduced-motion block, scoped to the page root"
+    },
+    {
+      "path": "pages/{{brand}}/page-running-shoe-cushion.client.ts",
+      "from": "page-running-shoe-cushion.js",
+      "role": "an init(root) function returning a cleanup: cross-section geometry and spring loop, nav menu, colorway, tabs, terrain recommender, size grid and fit finder, reviews filter, bundle, newsletter validation, buy bar and reveal observers (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-running-shoe-cushion.pt.ts",
+      "from": "pt.js",
+      "role": "optional Brazilian Portuguese dictionary, plugged into the project's i18n if it has one"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "SIZE_MIN / SIZE_MAX / SIZE_STEP",
+      "where": "page-running-shoe-cushion.js",
+      "type": "number",
+      "default": "7 / 13 / 0.5",
+      "note": "Builds the size grid and clamps the fit finder. The finder notes 'a 7 is the closest fit' and 'a 13 is the closest fit' hard-code the limits in text and in pt.js."
+    },
+    {
+      "name": "DEFAULT_SIZE",
+      "where": "page-running-shoe-cushion.js",
+      "type": "number",
+      "default": "9"
+    },
+    {
+      "name": "SOLD_OUT",
+      "where": "page-running-shoe-cushion.js",
+      "type": "object of width -> size[]",
+      "default": "{ standard: [12.5], wide: [7, 13], xwide: [7, 7.5, 12.5, 13] }",
+      "note": "Keys must match the values of the name=\"width\" radios (standard, wide, xwide)."
+    },
+    {
+      "name": "MIXED_TRAIL_PACE",
+      "where": "page-running-shoe-cushion.js",
+      "type": "number, seconds per km",
+      "default": "345",
+      "note": "On 'Paths and gravel', paces slower than this pick the Trail model. The note copy says 'about 5:45 per kilometer'."
+    },
+    {
+      "name": "#pace min / max / step / value",
+      "where": "index.html",
+      "type": "range attributes, seconds per km",
+      "default": "210 / 480 / 5 / 330",
+      "note": "initTerrain hard-codes the same span as (sec - 210) / 270 and k = 30 / 270; the note copy says '3:30 and 8:00'. Change them together."
+    },
+    {
+      "name": "TOAST_MS",
+      "where": "page-running-shoe-cushion.js",
+      "type": "number, ms",
+      "default": "2800"
+    },
+    {
+      "name": "STRIDE_MS",
+      "where": "page-running-shoe-cushion.js",
+      "type": "number, ms",
+      "default": "1900",
+      "note": "Length of 'Play one stride'."
+    },
+    {
+      "name": "SPRING_STRIKE / SPRING_FOAM",
+      "where": "page-running-shoe-cushion.js",
+      "type": "{ k, c } stiffness and damping",
+      "default": "{ k: 170, c: 26 } / { k: 320, c: 14 }",
+      "note": "The strike point glides near critical damping; the cells are underdamped and overshoot slightly."
+    },
+    {
+      "name": "STATE_RANGE",
+      "where": "page-running-shoe-cushion.js",
+      "type": "[number, number]",
+      "default": "[0.06, 0.94]",
+      "note": "Maps data-state 0..1 of the three static figures onto the presets data-strike=\"6\" and data-strike=\"94\"."
+    },
+    {
+      "name": "REVEAL_MARGIN",
+      "where": "page-running-shoe-cushion.js",
+      "type": "IntersectionObserver rootMargin",
+      "default": "'0px 0px -40px 0px'"
+    },
+    {
+      "name": "SOLE",
+      "where": "page-running-shoe-cushion.js",
+      "type": "object, units of the 800 x 350 viewBox of #xsFig",
+      "default": "{ x0: 40, x1: 760, ground: 304, topHeel: 122, topFore: 169, rocker: 0.7, toeRise: 44, heelBevel: 8, outsole: 10 }",
+      "note": "topHeel and topFore match the '38 mm' and '30 mm' tick marks drawn in #xsFig (y 122 and 169)."
+    },
+    {
+      "name": "STACK_HEEL / STACK_FORE",
+      "where": "page-running-shoe-cushion.js",
+      "type": "number, mm",
+      "default": "38 / 30",
+      "note": "PX_PER_MM is derived from SOLE.ground, SOLE.topHeel and STACK_HEEL. The same figures appear in hero chips, readouts, specs and copy."
+    },
+    {
+      "name": "COLS / ROWS / PLATE_ROW",
+      "where": "page-running-shoe-cushion.js",
+      "type": "integer",
+      "default": "36 / 5 / 2"
+    },
+    {
+      "name": "COMP_MAX / FLEX_MAX",
+      "where": "page-running-shoe-cushion.js",
+      "type": "number",
+      "default": "0.3 / 14",
+      "note": "Peak compression as a share of the local stack (also scales the compression meter) and plate flex in degrees at toe-off."
+    },
+    {
+      "name": "STRIKE_X / TOE_TAPER_X / PLATE_GAP / CELL_GAP",
+      "where": "page-running-shoe-cushion.js",
+      "type": "viewBox units",
+      "default": "[76, 716] / 560 / 7 / 1.6"
+    },
+    {
+      "name": "COLOR_REST / COLOR_LOAD",
+      "where": "page-running-shoe-cushion.js",
+      "type": "{ fill, stroke } RGB arrays",
+      "default": "{ fill: [239,252,248], stroke: [127,224,203] } / { fill: [207,221,255], stroke: [46,107,255] }",
+      "note": "Mirror the legend swatches .lg--rest (#EFFCF8 / #7FE0CB) and .lg--load (#CFDDFF / #2E6BFF) in the CSS."
+    },
+    {
+      "name": "COLORWAYS / WIDTHS / WIDTHS_LONG / SPECS",
+      "where": "page-running-shoe-cushion.js",
+      "type": "label maps",
+      "default": "COLORWAYS { glacier: 'Glacier', ember: 'Ember', midnight: 'Midnight' }; WIDTHS { standard: 'Standard', wide: 'Wide', xwide: 'Extra wide' }; WIDTHS_LONG { standard: 'Standard width', wide: 'Wide (2E)', xwide: 'Extra wide (4E)' }; SPECS { road: ['248 g','38/30 mm','Road rubber'], trail: ['276 g','36/28 mm','4 mm lugs','Rock-guard film'] }"
+    },
+    {
+      "name": "[data-colorway] --su / --sa / --sf / --so / --sl / --sm",
+      "where": "page-running-shoe-cushion.css",
+      "type": "CSS colors read by the #shoe symbol",
+      "default": "glacier #FFFFFF/#2E6BFF/#B8F2E6/#101828/#2E6BFF/#98A2B3; ember #FF8A3D/#101828/#FFF1E6/#101828/#FFFFFF/#B54708; midnight #1D2939/#FF8A3D/#E4E7EC/#0B1220/#FF8A3D/#667085",
+      "note": "body starts with data-colorway=\"glacier\"; #pairBShoe starts with \"ember\". Swatch --c1/--c2 inline styles and the radio values in the colorway, pairA and pairB groups must match."
+    },
+    {
+      "name": "--blue / --mint / --orange / --ink / --bg",
+      "where": "page-running-shoe-cushion.css, :root",
+      "type": "CSS color",
+      "default": "#2E6BFF / #B8F2E6 / #FF8A3D / #101828 / #F6F8FC"
+    },
+    {
+      "name": "--nav-h / --wrap / --gutter / --section-pad",
+      "where": "page-running-shoe-cushion.css, :root",
+      "type": "CSS length",
+      "default": "72px / 1200px / clamp(16px,4vw,40px) / clamp(56px,6.5vw,88px)",
+      "note": "--nav-h also sets scroll-padding-top and the sticky offsets of the rating summary and the recommendation card."
+    },
+    {
+      "name": "--radius / --radius-lg",
+      "where": "page-running-shoe-cushion.css, :root",
+      "type": "CSS length",
+      "default": "24px / 32px"
+    },
+    {
+      "name": "--d",
+      "where": "index.html, inline on .reveal elements",
+      "type": "integer",
+      "default": "0",
+      "note": "Reveal stagger step, multiplied by 90ms in the CSS."
+    },
+    {
+      "name": "data-strike",
+      "where": "index.html, .preset buttons",
+      "type": "number 0-100",
+      "default": "6 / 50 / 94",
+      "note": "Coupled with STATE_RANGE. The slider #strike starts at value 8 with style --p:8%."
+    },
+    {
+      "name": "data-distance / data-rating",
+      "where": "index.html, li.review",
+      "type": "'5k' | 'half' | 'marathon' / integer 1-5",
+      "default": "eight reviews",
+      "note": "Filter counts, the average and the star distribution are computed from these attributes."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce every CSS animation and transition is shortened to .001ms with a single iteration, smooth scrolling is turned off, all .reveal blocks are visible, the hero shoe sits still at -4deg, the 'Play one stride' button is hidden and three static figures (heel strike, midstance, toe-off) with their compression figures appear under the cross-section. In the script, moving the slider or a preset snaps the foam cells to their target with no spring loop, playing a stride is refused, and the colorway pop, the recommendation pop, the review stagger and the fit-card flash are skipped; scrollIntoView uses behavior 'auto'. Turning the setting on while the page is open cancels the animation frame, stops a playing stride and snaps the figure.",
+    "other": [
+      "Skip link to #main; header, nav (Primary, Shop, Support), main and footer landmarks; each section is labelled by its heading.",
+      "Menu toggle exposes aria-expanded and aria-controls; Escape closes the open menu and returns focus to the toggle.",
+      "Upper breakdown is a vertical tablist with roving tabindex: arrow keys, Home and End move between tabs and panels use role=tabpanel.",
+      "The strike slider is a native range input with a label, an <output> and an aria-valuetext naming the gait phase; the cross-section and load curve SVGs have role=img with descriptive labels.",
+      "Colorway, width, size, terrain and feel choices are native radio inputs in fieldsets with legends; sold-out sizes are disabled and carry a visually hidden ', sold out'.",
+      "Review filters use aria-pressed; star ratings are role=img with an 'n out of 5 stars' label.",
+      "The recommendation change is announced through a polite live region (#recLive); the fit finder result, the toast and the newsletter message are status or polite live regions.",
+      "The phone buy bar is made inert while it is hidden.",
+      "Every interactive element shows a 3px :focus-visible outline (blue, white on the dark CTA card and footer).",
+      "Body text #101828 and #344054 and muted text #5B6478 on white or #F6F8FC stay above 5:1 contrast.",
+      "Outside reduced motion the infinite animations (hero float, pulse dots, active hotspot) are paused with animation-play-state when their section leaves the viewport, and the cross-section animation frame runs only while cells are moving, the figure is on screen and the tab is visible."
+    ],
+    "gaps": [
+      "The numbered hotspots on the shoe are aria-hidden spans that respond to clicks only; keyboard users reach the same content through the tabs.",
+      "The live readouts beside the cross-section are not announced when the slider moves; only the slider's aria-valuetext changes.",
+      "Outside reduced motion the hero float and pulse dots loop with no pause control while they are on screen.",
+      "With JavaScript disabled the size grid, foam cells, star ratings, readouts and summaries stay empty.",
+      "Without IntersectionObserver every reveal block shows at once and the phone buy bar never appears.",
+      "The cart, the newsletter and the checkout are demo state only: nothing is sent or stored.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Stridewell",
+    "Plumacell 3",
+    "Plumacell 3 Trail",
+    "Plumacell 2",
+    "Glacier",
+    "Ember",
+    "Midnight",
+    "Harbor City Marathon",
+    "Priya N.",
+    "Mateo R.",
+    "Jun S.",
+    "Elena K.",
+    "Dev P.",
+    "Ama O.",
+    "Tomás L.",
+    "Hana W."
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "slug": "page-ev-hatchback",
+  "title": "Electric Car Product Page",
+  "kind": "page",
+  "category": "Landing Pages",
+  "description": "A complete product landing page for a fictional compact electric hatchback, with an SVG car that drives in, spins its wheels and sweeps its headlight on. A live configurator repaints every car and swaps the rims, a range estimator recalculates from trim, temperature, speed, climate and wheels, and the page continues with an interior bento grid, charging tabs with an animated route map, trims with a cash or monthly toggle, a validated reservation form with loading and success states, an FAQ and a footer. Everything is drawn with CSS, inline SVG and plain JavaScript, with no dependencies.",
+  "tags": [
+    "page",
+    "landing-page",
+    "electric-car",
+    "configurator",
+    "range-calculator",
+    "product-page",
+    "svg-illustration",
+    "tabs",
+    "form-validation",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "XL",
+    "reason": "Full landing page with fixed navigation, seven content sections and a footer, a shared state that links the configurator, range model, trim cards and reservation form, script-drawn SVG cars with Web Animations entrances, ARIA tabs, scroll-spy, scroll reveals and a validated form."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/page-ev-hatchback/",
+    "files": [
+      "index.html",
+      "page-ev-hatchback.css",
+      "page-ev-hatchback.js",
+      "pt.js"
+    ],
+    "note": "Markup in index.html, all styles in page-ev-hatchback.css, all behavior in page-ev-hatchback.js (one IIFE). pt.js holds the Brazilian Portuguese strings read by the shared demo script ../i18n.js, which is not part of the item; the page script falls back to English when window.kxT is missing. System font stack, no external requests."
+  },
+  "files": [
+    {
+      "path": "pages/{{brand}}/page-ev-hatchback.tsx",
+      "from": "index.html",
+      "role": "the page component: skip link, fixed navigation, hero, design configurator, range estimator, interior bento, charging tabs and map, trims, reservation form with FAQ, and footer (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-ev-hatchback.css",
+      "from": "page-ev-hatchback.css",
+      "role": "design tokens and every page style, scoped under the page root instead of :root, html and body (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-ev-hatchback-car.tsx",
+      "from": "page-ev-hatchback.js",
+      "role": "the side-view car and rim drawings (BODY_D, WINDOW_D, MIRROR_D, LIGHT_D, TAIL_D, carSVG, wheelSVG, rimSVG) as a component with a variant for the hero, config and summary frames"
+    },
+    {
+      "path": "pages/{{brand}}/page-ev-hatchback.data.ts",
+      "from": "page-ev-hatchback.js",
+      "role": "TRIMS, PAINTS, WHEELS, RANGE_MODEL, COLORS, CAR_LABELS, CAR_VIEWBOX and the timing constants"
+    },
+    {
+      "path": "pages/{{brand}}/use-page-ev-hatchback.ts",
+      "from": "page-ev-hatchback.js",
+      "role": "page state and behavior: prices, range estimate and count tween, drive-in and wheel-swap animations, tabs, mobile menu and scroll-spy, reveals, map pulse, reservation form; returns a teardown"
+    },
+    {
+      "path": "pages/{{brand}}/page-ev-hatchback.pt.ts",
+      "from": "pt.js",
+      "role": "Brazilian Portuguese strings keyed by the English text, wired into the project's own i18n only if it has one"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    { "name": "--accent", "where": "page-ev-hatchback.css, :root", "type": "CSS color", "default": "#00C2FF", "note": "The single accent. Also hard-coded as #00C2FF in rgba() glows, inline SVG fills in index.html, the checks data-URI and COLORS.accent / COLORS.lightGlow in the script; change them together." },
+    { "name": "--accent-ink", "where": "page-ev-hatchback.css, :root", "type": "CSS color", "default": "#006A96", "note": "Accent dark enough for text and focus rings on light surfaces." },
+    { "name": "--ink / --ink-2 / --ink-deep / --paper / --white", "where": "page-ev-hatchback.css, :root", "type": "CSS color", "default": "#0F172A / #1E293B / #0A1020 / #F3F4F6 / #FFFFFF" },
+    { "name": "--rose / --rose-ink", "where": "page-ev-hatchback.css, :root", "type": "CSS color", "default": "#E11D48 / #BE123C", "note": "Reserved for taillights, calipers, the low-range battery and form errors; COLORS.caliper and COLORS.tail use #E11D48." },
+    { "name": "--slate / --slate-ink", "where": "page-ev-hatchback.css, :root", "type": "CSS color", "default": "#94A3B8 / #475569" },
+    { "name": "--paint", "where": "page-ev-hatchback.css, :root; set on document.body by setPaint()", "type": "CSS color", "default": "#00C2FF", "note": "Body colour of every car and the glows behind the hero and config cars. Must equal PAINTS[state.paint].hex at load." },
+    { "name": "--font-display / --font-body", "where": "page-ev-hatchback.css, :root", "type": "font stack", "default": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI Variable Display\" (display only), \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif" },
+    { "name": "--wrap / --gutter / --sec", "where": "page-ev-hatchback.css, :root", "type": "CSS length", "default": "1200px / clamp(16px, 4vw, 40px) / clamp(72px, 9vw, 112px)" },
+    { "name": "--nav-h", "where": "page-ev-hatchback.css, :root", "type": "CSS length", "default": "68px", "note": "Height of the fixed nav; also drives hero top padding, the mobile menu offset, the sticky config stage and [id] scroll-margin-top." },
+    { "name": "--ease-out / --ease-io", "where": "page-ev-hatchback.css, :root", "type": "CSS easing", "default": "cubic-bezier(.16, 1, .3, 1) / cubic-bezier(.65, 0, .35, 1)" },
+    { "name": "--reveal-step / --reveal-shift", "where": "page-ev-hatchback.css, :root", "type": "CSS time / CSS length", "default": "90ms / 24px", "note": "Stagger per --d index (set inline as style=\"--d:1\" to \"--d:3\") and the rise distance of scroll reveals." },
+    { "name": "--wltp-share", "where": "page-ev-hatchback.css, .battery; overwritten by bindRange()", "type": "number 0 to 1", "default": ".769", "note": "Position of the WLTP mark on the battery bar; the script sets it to 1 / RANGE_MODEL.barScale." },
+    { "name": "--p", "where": "index.html, inline on each .power", "type": "number 0 to 1", "default": "1 / .088 / .044", "note": "Peak-power bar fill for 250, 22 and 11 kW (value divided by 250)." },
+    { "name": "--c / --delay", "where": "index.html, inline on .swatch__chip / .pin__pulse", "type": "CSS color / CSS time", "default": "paint hex per swatch / 0s, .5s, 1s, 1.5s", "note": "Swatch colours must match PAINTS[key].hex." },
+    { "name": "DRIVE_IN", "where": "page-ev-hatchback.js", "type": "object", "default": "{ distance: 160, duration: 1800, turns: 2.75, easing: 'cubic-bezier(.16,1,.3,1)', lightDelay: 1150, lightDuration: 800, threshold: 0.35 }", "note": "Drive-in of cars inside [data-entrance] mounts (hero and config). The headlight glow and beam fade uses lightDuration × 1.6." },
+    { "name": "WHEEL_SWAP", "where": "page-ev-hatchback.js", "type": "object", "default": "{ duration: 700, easing: 'cubic-bezier(.65,0,.35,1)' }", "note": "One reverse turn of every rim when the wheel option changes." },
+    { "name": "REVEAL", "where": "page-ev-hatchback.js", "type": "IntersectionObserver options", "default": "{ threshold: 0, rootMargin: '0px 0px -10% 0px' }" },
+    { "name": "COUNT_MS / LIVE_DEBOUNCE_MS / FORM_DELAY_MS", "where": "page-ev-hatchback.js", "type": "number (ms)", "default": "650 / 500 / 1400", "note": "Range number tween, delay before the polite live region announces the estimate, simulated reservation time." },
+    { "name": "NAV_BREAKPOINT", "where": "page-ev-hatchback.js", "type": "number (px)", "default": "860", "note": "Coupled with @media (max-width: 860px) in the CSS; above it a resize closes the mobile menu." },
+    { "name": "REF_PREFIX", "where": "page-ev-hatchback.js", "type": "string", "default": "'AX-26-'", "note": "Followed by a random number from 1000 to 9999 on the success screen." },
+    { "name": "CAR_VIEWBOX / TIGHT_FRAME", "where": "page-ev-hatchback.js", "type": "object / Set", "default": "{ full: '0 0 880 300', tight: '24 44 760 252' } / new Set(['config', 'summary'])", "note": "Cars in TIGHT_FRAME are cropped to the body and drawn without the headlight beam." },
+    { "name": "RANGE_MODEL", "where": "page-ev-hatchback.js", "type": "object", "default": "{ optimalTemp: 21, tempLoss: 0.00018, refSpeed: 90, aeroShare: 0.3, climateMild: 0.97, climateHarsh: 0.92, harshBelow: 10, harshAbove: 28, tripKm: 1000, firstLeg: 0.9, chargeLeg: 0.7, barScale: 1.3, lowShare: 0.6 }", "note": "tripKm is also printed in the label 'Stops on a 1,000 km trip'." },
+    { "name": "TRIMS", "where": "page-ev-hatchback.js", "type": "object", "default": "standard { price 34900, monthly 349, range 410, battery 58, accel 7.4 }, long { 39900, 399, 512, 77, 5.9 }, dual { 46500, 469, 478, 77, 4.4 }", "note": "The trim cards, hero specs and 'From €34,900' line in index.html repeat these figures as static text; change both." },
+    { "name": "PAINTS", "where": "page-ev-hatchback.js", "type": "object", "default": "cyan Spark Cyan #00C2FF €0, frost Arctic Frost #E6EAF0 €0, rose Signal Rose #E11D48 €1200, navy Midnight Navy #1E2A44 €900, lunar Grey #94A3B8 €700 (Lunar Grey)", "note": "Keys match the value of the paint radios in index.html." },
+    { "name": "WHEELS", "where": "page-ev-hatchback.js", "type": "object", "default": "aero Aero 18″ €0 factor 1, turbine Turbine 19″ €800 factor 0.97, split Split 20″ €1400 factor 0.94", "note": "Keys match the wheels radios and data-rim / data-wheel-delta attributes; factor scales both the WLTP read-out and the estimate." },
+    { "name": "COLORS", "where": "page-ev-hatchback.js", "type": "object", "default": "{ tire: '#0B1220', sidewall: '#273449', rim: '#D5DCE6', rimEdge: '#AEB8C6', rimDark: '#0B1220', caliper: '#E11D48', light: '#BFF3FF', lightGlow: '#00C2FF', tail: '#E11D48', accent: '#00C2FF' }" },
+    { "name": "state", "where": "page-ev-hatchback.js", "type": "object", "default": "{ trim: 'long', paint: 'cyan', wheels: 'aero', temp: 12, speed: 110, climate: true, billing: 'cash' }", "note": "Coupled with the checked radios, the selected #res-trim option and the #temp (value 12), #speed (value 110) and #climate (checked) inputs; bindRange() reads temp, speed and climate from the inputs." }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the cars appear parked with no drive-in, wheel spin or headlight sweep, and changing wheels swaps the rims without a turn. Scroll reveals are not set up, so every section is visible at once and the map route is drawn. The map pins do not pulse, the range number jumps to its new value instead of counting, the battery bar, route, paint colour and config glow change without transitions, the power bars do not grow, the loading spinner is static, smooth anchor scrolling is off, and buttons, swatches and bento cards no longer move on hover or press. Short colour and state transitions on controls (tabs, switch, menu icon, FAQ plus sign) remain. The reveal and map choices are read once when the script starts.",
+    "other": [
+      "Skip link to #main, a header, a main landmark, a navigation landmark labelled Primary and a footer navigation labelled Footer; every section is labelled by its h2.",
+      "The mobile menu button exposes aria-expanded and aria-controls, switches its label between Open menu and Close menu, and closes on Escape (returning focus to the button), on a link click and when the window grows past 860 px.",
+      "Scroll-spy marks the current section link with aria-current=\"true\".",
+      "Charging options are ARIA tabs with roving tabindex: Arrow Left and Arrow Right wrap, Home and End jump, and each panel is focusable.",
+      "Paint, wheel, trim and billing choices are native radio inputs inside fieldsets with legends; paint swatches carry a visually hidden name and a title.",
+      "Sliders use labelled native range inputs with <output> read-outs; the estimate is announced through a polite live region 500 ms after the last change.",
+      "The reservation form validates name, email and terms on submit, sets aria-invalid, links each error through aria-describedby and moves focus to the first invalid field; the submit button gets aria-busy while loading and focus moves to the success panel.",
+      "Cars, the cockpit and the map are SVGs with role=\"img\" and an aria-label; decorative icons are aria-hidden.",
+      "Every interactive element shows a 3px :focus-visible outline in #006A96 on light surfaces and #00C2FF on dark ones."
+    ],
+    "gaps": [
+      "Without JavaScript the car mounts, rim previews, prices, configurator read-outs and range results stay empty.",
+      "The open mobile menu does not trap focus and does not close on an outside click.",
+      "Outside reduced motion the map pins pulse continuously while the map is on screen, with no pause control.",
+      "The script has no teardown: its listeners, IntersectionObservers and timers stay for the life of the page.",
+      "The reservation is simulated: nothing is sent and the reference number is random.",
+      "Browsers without color-mix() show no coloured glow under the hero car.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Arvesk",
+    "Arvesk Mobility",
+    "Ixen",
+    "Ixen Dual Motor",
+    "Arvesk Grid",
+    "Arvesk Studio Harbor",
+    "Arvesk Studio Northgate",
+    "Spark Cyan",
+    "Arctic Frost",
+    "Signal Rose",
+    "Midnight Navy",
+    "Lunar Grey",
+    "Aero 18″",
+    "Turbine 19″",
+    "Split 20″",
+    "Rowan Tessier",
+    "Lívia Tavares"
+  ]
+}

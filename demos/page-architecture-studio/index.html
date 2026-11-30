@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skelvå — Architecture Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="page-architecture-studio.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" data-nav>
+  <div class="nav__inner">
+    <a class="brand" href="#top" aria-label="Skelvå, back to top">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect x="1.5" y="1.5" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M7 25V13.5l9-6.5 9 6.5V25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M16 25v-8" fill="none" stroke="#C2552D" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="brand__name">Skelvå</span>
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-menu-toggle>
+      <span class="nav__bars" aria-hidden="true"></span><span>Menu</span>
+    </button>
+    <nav class="nav__menu" id="nav-menu" aria-label="Main" data-menu>
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#featured">Featured</a></li>
+        <li><a href="#practice">Practice</a></li>
+        <li><a href="#studio">Studio</a></li>
+        <li><a href="#awards">Awards</a></li>
+      </ul>
+      <a class="btn btn--ink btn--sm" href="#contact">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ Hero ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__text">
+      <p class="eyebrow" style="--i:0">Architecture &amp; landscape · Oslo / Lisbon</p>
+      <h1 id="hero-title" class="hero__title" style="--i:1">Quiet buildings for <em>northern</em> light.</h1>
+      <p class="hero__lede" style="--i:2">Skelvå designs libraries, homes and public rooms along two coastlines, from timber halls above the Arctic Circle to lime-washed courtyard houses on the Atlantic.</p>
+      <div class="hero__cta" style="--i:3">
+        <a class="btn btn--ink" href="#work">See selected work
+          <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--line" href="#contact">Start a project</a>
+      </div>
+      <dl class="hero__meta" style="--i:4">
+        <div><dt>Founded</dt><dd>2009</dd></div>
+        <div><dt>Built works</dt><dd>62</dd></div>
+        <div><dt>On site now</dt><dd>7</dd></div>
+      </dl>
+    </div>
+    <figure class="sheet sheet--hero">
+      <div class="sheet__paper"><div class="sheet__draw" data-drawing="hero"></div></div>
+      <figcaption class="titleblock">
+        <span class="titleblock__name"><b>Halde Library</b></span>
+        <span>South elevation</span>
+        <span>Scale 1:200</span>
+        <span class="titleblock__sheet">Sheet A-201</span>
+        <span class="titleblock__status" data-draw-status>Drawn</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Project index ============ -->
+  <section class="section index" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section__head rv">
+        <div>
+          <p class="eyebrow">Index</p>
+          <h2 id="work-title" class="h2">Selected work, 2014–2024</h2>
+        </div>
+        <p class="section__lede">Hover a row to pull up its elevation. On a touch screen, tap a row to open it.</p>
+      </div>
+
+      <div class="index__bar rv">
+        <div class="filters" role="group" aria-label="Filter projects by type">
+          <button class="chip-btn" type="button" aria-pressed="true" data-filter="all">All</button>
+          <button class="chip-btn" type="button" aria-pressed="false" data-filter="cultural">Cultural</button>
+          <button class="chip-btn" type="button" aria-pressed="false" data-filter="residential">Residential</button>
+          <button class="chip-btn" type="button" aria-pressed="false" data-filter="civic">Civic</button>
+          <button class="chip-btn" type="button" aria-pressed="false" data-filter="workplace">Workplace</button>
+        </div>
+        <p class="index__count" aria-live="polite" data-count>8 projects</p>
+      </div>
+
+      <div class="index__head" aria-hidden="true"><span>No.</span><span>Project</span><span>Location</span><span>Type</span><span>Year</span><span></span></div>
+
+      <ol class="index__list" data-index>
+        <li class="project" data-type="cultural">
+          <button class="row" type="button" aria-expanded="false" aria-controls="pv-halde" data-project="halde">
+            <span class="row__no">01</span><span class="row__name">Halde Library</span><span class="row__loc">Tromsø, Norway</span><span class="row__type">Cultural</span><span class="row__year">2024</span><span class="row__icon" aria-hidden="true"></span>
+          </button>
+          <div class="row__panel" id="pv-halde" hidden>
+            <div class="row__sheet"><div class="row__drawing" data-drawing="halde"></div></div>
+            <div class="row__info"><p>A timber reading hall on a stone plinth, lit by five north-facing roof lights.</p><p class="row__scale">South elevation · 1:200</p></div>
+          </div>
+        </li>
+        <li class="project" data-type="residential">
+          <button class="row" type="button" aria-expanded="false" aria-controls="pv-fjellgate" data-project="fjellgate">
+            <span class="row__no">02</span><span class="row__name">Fjellgate Housing</span><span class="row__loc">Bergen, Norway</span><span class="row__type">Residential</span><span class="row__year">2023</span><span class="row__icon" aria-hidden="true"></span>
+          </button>
+          <div class="row__panel" id="pv-fjellgate" hidden>
+            <div class="row__sheet"><div class="row__drawing" data-drawing="fjellgate"></div></div>
+            <div class="row__info"><p>Forty-two rental flats stepping up the hillside, each with a deep south-facing balcony.</p><p class="row__scale">South elevation · 1:200</p></div>
+          </div>
+        </li>
+        <li class="project" data-type="residential">
+          <button class="row" type="button" aria-expanded="false" aria-controls="pv-casasal" data-project="casasal">
+            <span class="row__no">03</span><span class="row__name">Casa Sal</span><span class="row__loc">Comporta, Portugal</span><span class="row__type">Residential</span><span class="row__year">2022</span><span class="row__icon" aria-hidden="true"></span>
+          </button>
+          <div class="row__panel" id="pv-casasal" hidden>
+            <div class="row__sheet"><div class="row__drawing" data-drawing="casasal"></div></div>
+            <div class="row__info"><p>A single-storey lime house around a sheltered courtyard, built by local masons.</p><p class="row__scale">South elevation · 1:200</p></div>
+          </div>
+        </li>
+        <li class="project" data-type="civic">
+          <button class="row" type="button" aria-expanded="false" aria-controls="pv-vesla" data-project="vesla">
+            <span class="row__no">04</span><span class="row__name">Vesla Ferry Terminal</span><span class="row__loc">Stavanger, Norway</span><span class="row__type">Civic</span><span class="row__year">2021</span><span class="row__icon" aria-hidden="true"></span>
+          </button>
+          <div class="row__panel" id="pv-vesla" hidden>
+            <div class="row__sheet"><div class="row__drawing" data-drawing="vesla"></div></div>
+            <div class="row__info"><p>A glass waiting room under a 36-metre timber canopy that cantilevers over the quay.</p><p class="row__scale">South elevation · 1:200</p></div>
+          </div>
+        </li>
+        <li class="project" data-type="workplace">
+          <button class="row" type="button" aria-expanded="false" aria-controls="pv-brisol" data-project="brisol">
+            <span class="row__no">05</span><span class="row__name">Brisol Works</span><span class="row__loc">Lisbon, Portugal</span><span class="row__type">Workplace</span><span class="row__year">2020</span><span class="row__icon" aria-hidden="true"></span>
+          </button>
+          <div class="row__panel" id="pv-brisol" hidden>
+            <div class="row__sheet"><div class="row__drawing" data-drawing="brisol"></div></div>
+            <div class="row__info"><p>A nine-storey office with fixed oak fins that cut solar gain by a third.</p><p class="row__scale">South elevation · 1:200</p></div>
+          </div>
+        </li>
+        <li class="project" data-type="civic">
+          <button class="row" type="button" aria-expanded="false" aria-controls="pv-ostra" data-project="ostra">
+            <span class="row__no">06</span><span class="row__name">Ostra Market Hall</span><span class="row__loc">Porto, Portugal</span><span class="row__type">Civic</span><span class="row__year">2018</span><span class="row__icon" aria-hidden="true"></span>
+          </button>
+          <div class="row__panel" id="pv-ostra" hidden>
+            <div class="row__sheet"><div class="row__drawing" data-drawing="ostra"></div></div>
+            <div class="row__info"><p>Five brick vaults restored and reopened as a covered market for 64 traders.</p><p class="row__scale">South elevation · 1:200</p></div>
+          </div>
+        </li>
+        <li class="project" data-type="workplace">
+          <button class="row" type="button" aria-expanded="false" aria-controls="pv-brygge" data-project="brygge">
+            <span class="row__no">07</span><span class="row__name">Brygge Studios</span><span class="row__loc">Oslo, Norway</span><span class="row__type">Workplace</span><span class="row__year">2016</span><span class="row__icon" aria-hidden="true"></span>
+          </button>
+          <div class="row__panel" id="pv-brygge" hidden>
+            <div class="row__sheet"><div class="row__drawing" data-drawing="brygge"></div></div>
+            <div class="row__info"><p>Five harbour warehouses turned into workshops, with our own Oslo studio in the fourth.</p><p class="row__scale">South elevation · 1:200</p></div>
+          </div>
+        </li>
+        <li class="project" data-type="cultural">
+          <button class="row" type="button" aria-expanded="false" aria-controls="pv-kirkeby" data-project="kirkeby">
+            <span class="row__no">08</span><span class="row__name">Kirkeby Chapel</span><span class="row__loc">Røros, Norway</span><span class="row__type">Cultural</span><span class="row__year">2014</span><span class="row__icon" aria-hidden="true"></span>
+          </button>
+          <div class="row__panel" id="pv-kirkeby" hidden>
+            <div class="row__sheet"><div class="row__drawing" data-drawing="kirkeby"></div></div>
+            <div class="row__info"><p>A steep timber chapel for a mining town of 900 people, with a single slit of glass facing the altar.</p><p class="row__scale">South elevation · 1:200</p></div>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="preview" data-preview aria-hidden="true">
+      <div class="preview__card">
+        <div class="preview__head"><span class="preview__no" data-preview-no>01</span><span class="preview__name" data-preview-name>Halde Library</span></div>
+        <div class="preview__draw" data-preview-draw></div>
+        <p class="preview__foot">South elevation · 1:200</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Featured project ============ -->
+  <section class="section featured" id="featured" aria-labelledby="featured-title" data-nav-dark>
+    <div class="wrap featured__grid">
+      <div class="featured__text">
+        <p class="eyebrow rv">Featured project</p>
+        <h2 id="featured-title" class="h2 rv">Halde Library</h2>
+        <p class="featured__sub rv">Tromsø, Norway · Completed 2024</p>
+        <p class="featured__body rv">A public library raised on a stone plinth above the harbour. Five north-facing roof lights bring soft, even daylight deep into the reading hall, so from February to October the lamps stay off for most of the day.</p>
+        <dl class="facts rv">
+          <div><dt>Gross area</dt><dd>4,800 m²</dd></div>
+          <div><dt>Client</dt><dd>Nordkyst Cultural Trust</dd></div>
+          <div><dt>Structure</dt><dd>Cross-laminated timber</dd></div>
+          <div><dt>Embodied carbon</dt><dd>212 kg CO₂e/m²</dd></div>
+        </dl>
+        <blockquote class="quote rv">
+          <p>“We wanted a room where you notice the weather before you notice the walls.”</p>
+          <footer>Ingrid Vestrheim, founding partner</footer>
+        </blockquote>
+      </div>
+
+      <div class="featured__drawings rv">
+        <div class="tabs" role="tablist" aria-label="Drawing type" data-tablist>
+          <button class="tab" role="tab" type="button" id="tab-plan" aria-selected="true" aria-controls="panel-plan" tabindex="0" data-tab>Floor plan</button>
+          <button class="tab" role="tab" type="button" id="tab-section" aria-selected="false" aria-controls="panel-section" tabindex="-1" data-tab>Section</button>
+          <button class="tab" role="tab" type="button" id="tab-site" aria-selected="false" aria-controls="panel-site" tabindex="-1" data-tab>Site</button>
+        </div>
+        <div class="sheet sheet--featured" data-featured-sheet>
+          <div class="tabpanel" role="tabpanel" id="panel-plan" aria-labelledby="tab-plan" tabindex="0">
+            <div class="sheet__paper"><div class="sheet__draw" data-drawing="plan"></div></div>
+            <p class="tabpanel__caption">Ground floor plan · 1:250</p>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="panel-section" aria-labelledby="tab-section" tabindex="0" hidden>
+            <div class="sheet__paper"><div class="sheet__draw" data-drawing="section"></div></div>
+            <p class="tabpanel__caption">Section A–A · 1:200</p>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="panel-site" aria-labelledby="tab-site" tabindex="0" hidden>
+            <div class="sheet__paper"><div class="sheet__draw" data-drawing="site"></div></div>
+            <p class="tabpanel__caption">Site plan · 1:1000</p>
+          </div>
+        </div>
+        <div class="featured__tools">
+          <button class="btn btn--ghost btn--sm" type="button" data-redraw>
+            <svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.8h-2.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Redraw
+          </button>
+          <span class="featured__hint">Use the arrow keys to switch drawings.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Services ============ -->
+  <section class="section practice" id="practice" aria-labelledby="practice-title">
+    <div class="wrap">
+      <div class="section__head rv">
+        <div>
+          <p class="eyebrow">Practice</p>
+          <h2 id="practice-title" class="h2">What we take on</h2>
+        </div>
+        <p class="section__lede">Five ways of working, usually combined. A partner leads every project from first sketch to handover.</p>
+      </div>
+      <ul class="services">
+        <li class="svc rv">
+          <h3 class="svc__h"><button class="svc__btn" type="button" id="svc-1-btn" aria-expanded="true" aria-controls="svc-1" data-acc>
+            <span class="svc__no">01</span><span class="svc__title">Architecture</span><span class="svc__tag">New buildings, 400 to 20,000 m²</span><span class="svc__icon" aria-hidden="true"></span>
+          </button></h3>
+          <div class="svc__panel" id="svc-1" role="region" aria-labelledby="svc-1-btn">
+            <p>Public, cultural and residential buildings from feasibility to site supervision. We sketch by hand first, then detail everything for timber.</p>
+            <ul><li>Feasibility and briefing</li><li>Planning applications</li><li>Construction drawings</li></ul>
+          </div>
+        </li>
+        <li class="svc rv">
+          <h3 class="svc__h"><button class="svc__btn" type="button" id="svc-2-btn" aria-expanded="false" aria-controls="svc-2" data-acc>
+            <span class="svc__no">02</span><span class="svc__title">Adaptive reuse</span><span class="svc__tag">Warehouses, schools, churches</span><span class="svc__icon" aria-hidden="true"></span>
+          </button></h3>
+          <div class="svc__panel" id="svc-2" role="region" aria-labelledby="svc-2-btn" hidden>
+            <p>We extend the life of existing structures before proposing new ones. A third of our current work keeps more than 70% of the original fabric.</p>
+            <ul><li>Condition surveys</li><li>Carbon comparisons</li><li>Heritage consents</li></ul>
+          </div>
+        </li>
+        <li class="svc rv">
+          <h3 class="svc__h"><button class="svc__btn" type="button" id="svc-3-btn" aria-expanded="false" aria-controls="svc-3" data-acc>
+            <span class="svc__no">03</span><span class="svc__title">Interiors</span><span class="svc__tag">Libraries, offices, homes</span><span class="svc__icon" aria-hidden="true"></span>
+          </button></h3>
+          <div class="svc__panel" id="svc-3" role="region" aria-labelledby="svc-3-btn" hidden>
+            <p>Joinery, lighting and furniture designed with the building, so the inside is never an afterthought.</p>
+            <ul><li>Bespoke joinery</li><li>Lighting design</li><li>Wayfinding</li></ul>
+          </div>
+        </li>
+        <li class="svc rv">
+          <h3 class="svc__h"><button class="svc__btn" type="button" id="svc-4-btn" aria-expanded="false" aria-controls="svc-4" data-acc>
+            <span class="svc__no">04</span><span class="svc__title">Landscape &amp; masterplanning</span><span class="svc__tag">Waterfronts, campuses, villages</span><span class="svc__icon" aria-hidden="true"></span>
+          </button></h3>
+          <div class="svc__panel" id="svc-4" role="region" aria-labelledby="svc-4-btn" hidden>
+            <p>Site strategies that start with wind, water and the walk from the bus stop.</p>
+            <ul><li>Site analysis</li><li>Public realm</li><li>Phasing plans</li></ul>
+          </div>
+        </li>
+        <li class="svc rv">
+          <h3 class="svc__h"><button class="svc__btn" type="button" id="svc-5-btn" aria-expanded="false" aria-controls="svc-5" data-acc>
+            <span class="svc__no">05</span><span class="svc__title">Competitions</span><span class="svc__tag">Open and invited</span><span class="svc__icon" aria-hidden="true"></span>
+          </button></h3>
+          <div class="svc__panel" id="svc-5" role="region" aria-labelledby="svc-5-btn" hidden>
+            <p>We enter four to six competitions a year and have won eleven since 2012.</p>
+            <ul><li>Concept design</li><li>Jury presentations</li><li>Physical models</li></ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ Studio timeline ============ -->
+  <section class="section studio" id="studio" aria-labelledby="studio-title">
+    <div class="wrap studio__grid">
+      <div class="studio__intro">
+        <p class="eyebrow rv">Studio</p>
+        <h2 id="studio-title" class="h2 rv">Seventeen years, two coasts</h2>
+        <p class="section__lede rv">From a two-desk office above a boatyard to 38 people in Oslo and Lisbon.</p>
+        <dl class="stats" data-stagger>
+          <div class="stat rv"><dt>People</dt><dd>38</dd></div>
+          <div class="stat rv"><dt>Studios</dt><dd>2</dd></div>
+          <div class="stat rv"><dt>Competition wins</dt><dd>11</dd></div>
+        </dl>
+      </div>
+      <ol class="timeline" data-timeline>
+        <li class="tl rv"><span class="tl__year">2009</span><h3>Founded in Oslo</h3><p>Ingrid Vestrheim and Tomás Arruda open a two-desk office above a boatyard.</p></li>
+        <li class="tl rv"><span class="tl__year">2012</span><h3>First competition win</h3><p>Kirkeby Chapel, a timber chapel for a mining town of 900 people.</p></li>
+        <li class="tl rv"><span class="tl__year">2016</span><h3>Brygge Studios</h3><p>We convert five harbour warehouses into workshops and move into the fourth.</p></li>
+        <li class="tl rv"><span class="tl__year">2019</span><h3>Lisbon studio opens</h3><p>A second studio to lead our work in Portugal and northern Spain.</p></li>
+        <li class="tl rv"><span class="tl__year">2022</span><h3>Timber first</h3><p>Every new project is tested in mass timber before any other structure is considered.</p></li>
+        <li class="tl rv"><span class="tl__year">2024</span><h3>Halde Library opens</h3><p>Our largest public building to date welcomes 1,200 visitors on its first day.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ Awards ============ -->
+  <section class="section awards" id="awards" aria-labelledby="awards-title" data-nav-dark>
+    <div class="wrap">
+      <div class="section__head rv">
+        <div>
+          <p class="eyebrow">Recognition</p>
+          <h2 id="awards-title" class="h2">Awards &amp; press</h2>
+        </div>
+        <p class="section__lede">31 awards since 2012, nine of them international. Juries keep mentioning the light.</p>
+      </div>
+      <table class="awards__table rv">
+        <caption class="vh">Selected awards</caption>
+        <thead><tr><th scope="col">Year</th><th scope="col">Award</th><th scope="col">Project</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><td class="aw__year">2025</td><td class="aw__name">Tvarne Timber Prize</td><td class="aw__proj">Halde Library</td><td><span class="badge badge--win">Winner</span></td></tr>
+          <tr><td class="aw__year">2024</td><td class="aw__name">Kestrel Award for Public Interiors</td><td class="aw__proj">Halde Library</td><td><span class="badge badge--win">Winner</span></td></tr>
+          <tr><td class="aw__year">2023</td><td class="aw__name">Brennholm Housing Review</td><td class="aw__proj">Fjellgate Housing</td><td><span class="badge">Shortlisted</span></td></tr>
+          <tr><td class="aw__year">2022</td><td class="aw__name">Salvado Medal for Coastal Architecture</td><td class="aw__proj">Casa Sal</td><td><span class="badge badge--win">Winner</span></td></tr>
+          <tr><td class="aw__year">2021</td><td class="aw__name">Fjordlys Civic Space Award</td><td class="aw__proj">Vesla Ferry Terminal</td><td><span class="badge">Commended</span></td></tr>
+          <tr><td class="aw__year">2019</td><td class="aw__name">Skjoldmark Prize for Emerging Practices</td><td class="aw__proj">Skelvå</td><td><span class="badge badge--win">Winner</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ Contact ============ -->
+  <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact__grid">
+      <div class="contact__intro">
+        <p class="eyebrow rv">Contact</p>
+        <h2 id="contact-title" class="h2 rv">Tell us about your site</h2>
+        <p class="section__lede rv">Send a few lines about the place, the brief and the timeline. A partner reads every enquiry and replies within two working days.</p>
+        <div class="studios" data-stagger>
+          <div class="studio-card rv">
+            <h3>Oslo</h3>
+            <address>Kaigata 14<br>0150 Oslo, Norway</address>
+            <a href="tel:+475550142">+47 555-0142</a>
+          </div>
+          <div class="studio-card rv">
+            <h3>Lisbon</h3>
+            <address>Rua do Vento Norte 22<br>1200-118 Lisbon, Portugal</address>
+            <a href="tel:+3515550187">+351 555-0187</a>
+          </div>
+        </div>
+        <p class="contact__hours rv"><span>Office hours</span> Mon–Fri, 08:30–17:00 local time</p>
+        <p class="contact__mail rv"><a href="mailto:studio@example.com">studio@example.com</a></p>
+      </div>
+
+      <div class="form-card rv">
+        <form class="form" data-form novalidate aria-label="Enquiry form">
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+            <p class="field__err" id="e-name"></p>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+            <p class="field__err" id="e-email"></p>
+          </div>
+          <div class="field">
+            <label for="f-org">Organisation <span class="opt">(optional)</span></label>
+            <input id="f-org" name="org" type="text" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="f-type">Project type</label>
+            <select id="f-type" name="type" required aria-describedby="e-type">
+              <option value="">Choose one</option>
+              <option value="public">Public or cultural</option>
+              <option value="housing">Housing</option>
+              <option value="home">Private home</option>
+              <option value="workplace">Workplace</option>
+              <option value="reuse">Adaptive reuse</option>
+              <option value="unsure">Not sure yet</option>
+            </select>
+            <p class="field__err" id="e-type"></p>
+          </div>
+          <fieldset class="field field--full">
+            <legend>Budget</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="budget" value="lt2" checked><span>Under €2M</span></label>
+              <label class="chip"><input type="radio" name="budget" value="2-10"><span>€2–10M</span></label>
+              <label class="chip"><input type="radio" name="budget" value="10-40"><span>€10–40M</span></label>
+              <label class="chip"><input type="radio" name="budget" value="gt40"><span>Over €40M</span></label>
+            </div>
+          </fieldset>
+          <div class="field field--full">
+            <label for="f-site">Where is the site?</label>
+            <input id="f-site" name="site" type="text" placeholder="City or region">
+          </div>
+          <div class="field field--full">
+            <label for="f-msg">About the project</label>
+            <textarea id="f-msg" name="message" rows="5" required placeholder="Site, brief, timeline, anything we should know" aria-describedby="e-msg"></textarea>
+            <p class="field__err" id="e-msg"></p>
+          </div>
+          <div class="form__foot">
+            <button class="btn btn--accent" type="submit" data-submit><span data-submit-label>Send enquiry</span></button>
+            <p class="form__note">We never share your details. No newsletter unless you ask.</p>
+          </div>
+        </form>
+
+        <div class="form-done" data-done tabindex="-1" hidden>
+          <svg class="dw dw--check" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <circle class="k" cx="32" cy="32" r="28"/>
+            <path class="a" d="M20 33l8 8 16-18"/>
+          </svg>
+          <h3>Enquiry received</h3>
+          <p>Thank you. A partner will read your brief and reply within two working days.</p>
+          <button class="btn btn--line btn--sm" type="button" data-again>Send another enquiry</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" data-nav-dark>
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__about">
+        <p class="footer__claim">Architecture for cold light and long winters, drawn by hand in Oslo and Lisbon.</p>
+        <a class="btn btn--accent" href="#contact">Start a project</a>
+      </div>
+      <div>
+        <h2 class="footer__h">Studios</h2>
+        <ul class="footer__list"><li>Kaigata 14, Oslo</li><li>Rua do Vento Norte 22, Lisbon</li></ul>
+      </div>
+      <div>
+        <h2 class="footer__h">Index</h2>
+        <ul class="footer__list">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#practice">Practice</a></li>
+          <li><a href="#studio">Studio</a></li>
+          <li><a href="#awards">Awards</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__h">Careers</h2>
+        <p class="footer__text">We are hiring two project architects in Oslo.</p>
+        <a class="footer__link" href="mailto:jobs@example.com">jobs@example.com</a>
+      </div>
+    </div>
+    <p class="footer__word" aria-hidden="true">Skelvå</p>
+    <div class="footer__legal">
+      <p>© 2026 Skelvå · Fictional studio created for this demo.</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </div>
+</footer>
+
+<script src="page-architecture-studio.js"></script>
+</body>
+</html>

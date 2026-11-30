@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solvarra Drift · Music Festival Landing Page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="page-music-festival.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<div class="sd" id="top" data-festival>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ========== Navigation ========== -->
+  <header class="nav" data-nav>
+    <div class="nav__inner wrap">
+      <a class="brand" href="#top" aria-label="Solvarra Drift, back to top">
+        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="sd-mark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE14D"/><stop offset="1" stop-color="#FF4FD8"/></linearGradient></defs>
+          <path d="M6 24a14 14 0 0 1 28 0Z" fill="url(#sd-mark)"/>
+          <rect x="3" y="26" width="34" height="2.5" rx="1.25" fill="#2EF2C5"/>
+          <rect x="9" y="31" width="22" height="2" rx="1" fill="#2EF2C5" opacity=".55"/>
+        </svg>
+        <span class="brand__name" translate="no">Solvarra Drift</span>
+      </a>
+      <nav class="nav__menu" aria-label="Main">
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="sd-nav-links" data-nav-toggle>
+          <span class="nav__burger" aria-hidden="true"></span><span>Menu</span>
+        </button>
+        <ul class="nav__links" id="sd-nav-links" role="list" data-nav-links>
+          <li><a href="#lineup">Lineup</a></li>
+          <li><a href="#schedule">Schedule</a></li>
+          <li><a href="#map">Map</a></li>
+          <li><a href="#tickets">Tickets</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--pink nav__cta" href="#tickets">Get tickets</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ========== Hero ========== -->
+    <section class="hero" aria-labelledby="sd-hero-title" data-hero>
+      <div class="hero__art" aria-hidden="true">
+        <svg class="horizon" data-horizon viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" focusable="false">
+          <defs>
+            <linearGradient id="sd-sky" x1="0" y1="0" x2="0" y2="600" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#120A2A"/><stop offset=".42" stop-color="#22104F"/><stop offset=".78" stop-color="#5B177A"/><stop offset="1" stop-color="#C2389F"/>
+            </linearGradient>
+            <linearGradient id="sd-sun" x1="0" y1="330" x2="0" y2="600" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#FFE14D"/><stop offset=".55" stop-color="#FF9F45"/><stop offset="1" stop-color="#FF4FD8"/>
+            </linearGradient>
+            <radialGradient id="sd-glow" cx="1180" cy="560" r="560" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#FF4FD8" stop-opacity=".55"/><stop offset=".45" stop-color="#FF4FD8" stop-opacity=".18"/><stop offset="1" stop-color="#FF4FD8" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="sd-lake" x1="0" y1="600" x2="0" y2="900" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#3A1468"/><stop offset="1" stop-color="#120A2A"/>
+            </linearGradient>
+            <linearGradient id="sd-bar" x1="0" y1="600" x2="0" y2="360" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#2EF2C5"/><stop offset=".55" stop-color="#FF4FD8"/><stop offset="1" stop-color="#FFE14D"/>
+            </linearGradient>
+            <linearGradient id="sd-fade" x1="0" y1="600" x2="0" y2="860" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="sd-hline" x1="0" y1="0" x2="1600" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#2EF2C5" stop-opacity=".25"/><stop offset=".74" stop-color="#FFE14D"/><stop offset="1" stop-color="#FF4FD8" stop-opacity=".45"/>
+            </linearGradient>
+            <mask id="sd-reflect-mask" maskUnits="userSpaceOnUse" x="0" y="600" width="1600" height="300">
+              <rect x="0" y="600" width="1600" height="300" fill="url(#sd-fade)"/>
+            </mask>
+            <clipPath id="sd-above"><rect width="1600" height="600"/></clipPath>
+            <clipPath id="sd-below"><rect y="600" width="1600" height="300"/></clipPath>
+          </defs>
+          <rect width="1600" height="600" fill="url(#sd-sky)"/>
+          <g fill="#F7F1FF">
+            <circle cx="120" cy="80" r="1.6" opacity=".8"/><circle cx="260" cy="150" r="1.1" opacity=".5"/>
+            <circle cx="380" cy="60" r="1.4" opacity=".7"/><circle cx="520" cy="120" r="1" opacity=".5"/>
+            <circle cx="640" cy="40" r="1.8" opacity=".85"/><circle cx="760" cy="170" r="1.2" opacity=".5"/>
+            <circle cx="880" cy="90" r="1" opacity=".6"/><circle cx="990" cy="30" r="1.5" opacity=".8"/>
+            <circle cx="1080" cy="140" r="1.1" opacity=".5"/><circle cx="1240" cy="70" r="1.6" opacity=".8"/>
+            <circle cx="1360" cy="150" r="1" opacity=".55"/><circle cx="1470" cy="50" r="1.3" opacity=".75"/>
+            <circle cx="1540" cy="190" r="1" opacity=".5"/><circle cx="200" cy="260" r="1" opacity=".4"/>
+            <circle cx="450" cy="240" r="1.2" opacity=".45"/><circle cx="700" cy="280" r=".9" opacity=".35"/>
+            <circle cx="1500" cy="300" r="1" opacity=".35"/><circle cx="60" cy="200" r="1.2" opacity=".5"/>
+          </g>
+          <circle cx="1180" cy="560" r="560" fill="url(#sd-glow)" data-glow/>
+          <g clip-path="url(#sd-above)">
+            <g class="horizon__sun">
+              <g data-halo fill="none" stroke-width="2">
+                <circle cx="1180" cy="560" r="278" stroke="#FFE14D" stroke-opacity=".35"/>
+                <circle cx="1180" cy="560" r="330" stroke="#FF4FD8" stroke-opacity=".28"/>
+                <circle cx="1180" cy="560" r="396" stroke="#FF4FD8" stroke-opacity=".16"/>
+              </g>
+              <circle cx="1180" cy="560" r="230" fill="url(#sd-sun)"/>
+            </g>
+          </g>
+          <path d="M0 600V572C90 560 170 548 260 556C360 566 430 586 540 580C640 574 700 548 820 552C930 556 990 584 1080 588C1160 592 1240 590 1330 578C1420 566 1500 560 1600 566V600Z" fill="#2A0E52"/>
+          <path d="M0 600V586C140 572 260 578 380 590C460 598 520 600 560 600Z" fill="#1D0B3D"/>
+          <rect y="600" width="1600" height="300" fill="url(#sd-lake)"/>
+          <g clip-path="url(#sd-below)">
+            <rect data-ripple x="970" y="612" width="420" height="7" rx="3.5" fill="#FFB347" opacity=".6"/>
+            <rect data-ripple x="1000" y="632" width="360" height="8" rx="4" fill="#FF8A5B" opacity=".55"/>
+            <rect data-ripple x="1030" y="656" width="300" height="9" rx="4.5" fill="#FF6CB8" opacity=".5"/>
+            <rect data-ripple x="1065" y="684" width="230" height="10" rx="5" fill="#FF4FD8" opacity=".42"/>
+            <rect data-ripple x="1100" y="716" width="160" height="10" rx="5" fill="#FF4FD8" opacity=".32"/>
+            <rect data-ripple x="1135" y="752" width="90" height="10" rx="5" fill="#FF4FD8" opacity=".22"/>
+          </g>
+          <g mask="url(#sd-reflect-mask)" opacity=".45"><use href="#sd-eq-bars" transform="matrix(1 0 0 -1 0 1200)"/></g>
+          <rect data-hline x="0" y="593" width="1600" height="14" rx="7" fill="url(#sd-hline)" opacity=".5"/>
+          <g id="sd-eq-bars" data-eq fill="url(#sd-bar)"></g>
+          <rect x="0" y="599" width="1600" height="2" fill="#F7F1FF" opacity=".9"/>
+        </svg>
+      </div>
+
+      <div class="hero__content wrap">
+        <p class="eyebrow hero__eyebrow"><span class="live-dot" aria-hidden="true"></span>June 19–21 · Lake Varra, Norhaven</p>
+        <h1 class="hero__title" id="sd-hero-title" translate="no"><span>Solvarra</span> <span class="hero__accent">Drift</span></h1>
+        <p class="hero__lead">Three days of electronic music on the shore of Lake Varra, from the longest afternoon of the year to its shortest night.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--pink btn--lg" href="#tickets"><span>Get tickets</span><span class="btn__sub">from €84</span></a>
+          <a class="btn btn--ghost btn--lg" href="#lineup">See the lineup</a>
+        </div>
+
+        <div class="hero__bottom">
+          <div class="countdown glass" data-countdown data-state="before">
+            <p class="sr">Doors open Friday, June 19 at 16:00 Central European Summer Time.</p>
+            <div class="countdown__cells" role="timer" aria-label="Countdown to doors opening" data-cd-timer>
+              <div class="cd"><span class="cd__num" data-cd="days">00</span><span class="cd__label">Days</span></div>
+              <span class="cd__sep" aria-hidden="true">:</span>
+              <div class="cd"><span class="cd__num" data-cd="hours">00</span><span class="cd__label">Hours</span></div>
+              <span class="cd__sep" aria-hidden="true">:</span>
+              <div class="cd"><span class="cd__num" data-cd="minutes">00</span><span class="cd__label">Minutes</span></div>
+              <span class="cd__sep" aria-hidden="true">:</span>
+              <div class="cd"><span class="cd__num" data-cd="seconds">00</span><span class="cd__label">Seconds</span></div>
+            </div>
+            <p class="countdown__status" data-cd-status>until doors open · Friday 16:00 CEST</p>
+          </div>
+
+          <div class="tempo glass">
+            <span class="tempo__dot" data-beat-dot aria-hidden="true"></span>
+            <div class="tempo__read">
+              <p class="tempo__label">Horizon tempo</p>
+              <p class="tempo__value"><span class="tempo__bpm">124</span> BPM</p>
+            </div>
+            <p class="sr">The horizon line pulses like an equalizer, without any sound.</p>
+            <button class="chip-btn tempo__toggle" type="button" aria-pressed="false" data-motion-toggle>
+              <svg class="chip-btn__icon chip-btn__icon--pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3" y="2" width="3.5" height="12" rx="1.2"/><rect x="9.5" y="2" width="3.5" height="12" rx="1.2"/></svg>
+              <svg class="chip-btn__icon chip-btn__icon--play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2.6v10.8c0 .8.9 1.3 1.6.8l8-5.4a1 1 0 0 0 0-1.6l-8-5.4C4.9 1.3 4 1.8 4 2.6Z"/></svg>
+              <span data-motion-label>Pause motion</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Marquee band (decorative) ========== -->
+    <div class="band" aria-hidden="true" data-band>
+      <div class="band__strip">
+        <div class="band__track">
+          <div class="band__group"><span translate="no">Solvarra Drift</span><i>✦</i><span>June 19–21</span><i>✦</i><span>Lake Varra</span><i>✦</i><span>3 stages</span><i>✦</i><span>24 artists</span><i>✦</i><span>Sunset 22:14</span><i>✦</i><span>124 BPM horizon</span><i>✦</i></div>
+          <div class="band__group"><span translate="no">Solvarra Drift</span><i>✦</i><span>June 19–21</span><i>✦</i><span>Lake Varra</span><i>✦</i><span>3 stages</span><i>✦</i><span>24 artists</span><i>✦</i><span>Sunset 22:14</span><i>✦</i><span>124 BPM horizon</span><i>✦</i></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== Lineup ========== -->
+    <section class="section" id="lineup" aria-labelledby="sd-lineup-title">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow">Lineup · 24 artists</p>
+          <h2 class="sec-title" id="sd-lineup-title">Bigger name, bigger tile.</h2>
+          <p class="lead">Headliners take the sunset slots and the rest of the bill builds through the afternoon. Select any artist to jump to their set.</p>
+        </div>
+        <ul class="lineup" role="list" data-lineup>
+          <li class="act act--w3" data-reveal><a class="act__link" href="#schedule" data-artist="Halvoryn Static"><span class="act__art" aria-hidden="true"></span><span class="act__tag">Headliner</span><span class="act__name" translate="no">Halvoryn Static</span><span class="act__meta"><span>Fri</span> · <span translate="no">melodic techno</span></span></a></li>
+          <li class="act act--w3" data-reveal><a class="act__link" href="#schedule" data-artist="Mirevale"><span class="act__art" aria-hidden="true"></span><span class="act__tag">Headliner</span><span class="act__name" translate="no">Mirevale</span><span class="act__meta"><span>Sat</span> · <span translate="no">melodic techno</span></span></a></li>
+          <li class="act act--w3" data-reveal><a class="act__link" href="#schedule" data-artist="Oro &amp; the Vantides"><span class="act__art" aria-hidden="true"></span><span class="act__tag">Headliner</span><span class="act__name" translate="no">Oro &amp; the Vantides</span><span class="act__meta"><span>Sun</span> · <span translate="no">house</span></span></a></li>
+
+          <li class="act act--w2" data-reveal><a class="act__link" href="#schedule" data-artist="Cassia Moor"><span class="act__art" aria-hidden="true"></span><span class="act__name" translate="no">Cassia Moor</span><span class="act__meta"><span>Fri</span> · <span translate="no">melodic techno</span></span></a></li>
+          <li class="act act--w2" data-reveal><a class="act__link" href="#schedule" data-artist="Neon Fathom"><span class="act__art" aria-hidden="true"></span><span class="act__name" translate="no">Neon Fathom</span><span class="act__meta"><span>Fri</span> · <span translate="no">electro</span></span></a></li>
+          <li class="act act--w2" data-reveal><a class="act__link" href="#schedule" data-artist="Tessaract Bloom"><span class="act__art" aria-hidden="true"></span><span class="act__name" translate="no">Tessaract Bloom</span><span class="act__meta"><span>Sat</span> · <span translate="no">electro</span></span></a></li>
+          <li class="act act--w2" data-reveal><a class="act__link" href="#schedule" data-artist="Juno Ferro"><span class="act__art" aria-hidden="true"></span><span class="act__name" translate="no">Juno Ferro</span><span class="act__meta"><span>Sat</span> · <span translate="no">UK garage</span></span></a></li>
+          <li class="act act--w2" data-reveal><a class="act__link" href="#schedule" data-artist="Glassveil Kids"><span class="act__art" aria-hidden="true"></span><span class="act__name" translate="no">Glassveil Kids</span><span class="act__meta"><span>Sun</span> · <span translate="no">house</span></span></a></li>
+          <li class="act act--w2" data-reveal><a class="act__link" href="#schedule" data-artist="Saltwater Arcade"><span class="act__art" aria-hidden="true"></span><span class="act__name" translate="no">Saltwater Arcade</span><span class="act__meta"><span>Sun</span> · <span translate="no">house</span></span></a></li>
+
+          <li class="act act--w1" data-reveal><a class="act__link" href="#schedule" data-artist="Pale Signal"><span class="act__art" aria-hidden="true"></span><span class="act__name" translate="no">Pale Signal</span><span class="act__meta"><span>Fri</span> · <span translate="no">ambient</span></span></a></li>
+          <li class="act act--w1" data-reveal><a class="act__link" href="#schedule" data-artist="Sandeli Club"><span class="act__art" aria-hidden="true"></span><span class="act__name" translate="no">Sandeli Club</span><span class="act__meta"><span>Fri</span> · <span translate="no">deep house</span></span></a></li>
+          <li class="act act--w1" data-reveal><a class="act__link" href="#schedule" data-artist="Ama Rosette"><span class="act__art" aria-hidden="true"></span><span class="act__name" translate="no">Ama Rosette</span><span class="act__meta"><span>Fri</span> · <span translate="no">afro house</span></span></a></li>
+          <li class="act act--w1" data-reveal><a class="act__link" href="#schedule" data-artist="Kip Varga"><span class="act__art" aria-hidden="true"></span><span class="act__name" translate="no">Kip Varga</span><span class="act__meta"><span>Fri</span> · <span translate="no">breaks</span></span></a></li>
+          <li class="act act--w1" data-reveal><a class="act__link" href="#schedule" data-artist="Mosswire"><span class="act__art" aria-hidden="true"></span><span class="act__name" translate="no">Mosswire</span><span class="act__meta"><span>Fri</span> · <span translate="no">drum &amp; bass</span></span></a></li>
+          <li class="act act--w1" data-reveal><a class="act__link" href="#schedule" data-artist="Quill Kahale"><span class="act__art" aria-hidden="true"></span><span class="act__name" translate="no">Quill Kahale</span><span class="act__meta"><span>Sat</span> · <span translate="no">downtempo</span></span></a></li>
+          <li class="act act--w1" data-reveal><a class="act__link" href="#schedule" data-artist="Fenn &amp; Ivo"><span class="act__art" aria-hidden="true"></span><span class="act__name" translate="no">Fenn &amp; Ivo</span><span class="act__meta"><span>Sat</span> · <span translate="no">deep house</span></span></a></li>
+          <li class="act act--w1" data-reveal><a class="act__link" href="#schedule" data-artist="Static Orchard"><span class="act__art" aria-hidden="true"></span><span class="act__name" translate="no">Static Orchard</span><span class="act__meta"><span>Sat</span> · <span translate="no">breaks</span></span></a></li>
+          <li class="act act--w1" data-reveal><a class="act__link" href="#schedule" data-artist="Dusk Arcana"><span class="act__art" aria-hidden="true"></span><span class="act__name" translate="no">Dusk Arcana</span><span class="act__meta"><span>Sat</span> · <span translate="no">ambient</span></span></a></li>
+          <li class="act act--w1" data-reveal><a class="act__link" href="#schedule" data-artist="Velvet Parallax"><span class="act__art" aria-hidden="true"></span><span class="act__name" translate="no">Velvet Parallax</span><span class="act__meta"><span>Sat</span> · <span translate="no">electro</span></span></a></li>
+          <li class="act act--w1" data-reveal><a class="act__link" href="#schedule" data-artist="Marigold Loop"><span class="act__art" aria-hidden="true"></span><span class="act__name" translate="no">Marigold Loop</span><span class="act__meta"><span>Sun</span> · <span translate="no">downtempo</span></span></a></li>
+          <li class="act act--w1" data-reveal><a class="act__link" href="#schedule" data-artist="Yelena Brisk"><span class="act__art" aria-hidden="true"></span><span class="act__name" translate="no">Yelena Brisk</span><span class="act__meta"><span>Sun</span> · <span translate="no">UK garage</span></span></a></li>
+          <li class="act act--w1" data-reveal><a class="act__link" href="#schedule" data-artist="Sora Delacroix"><span class="act__art" aria-hidden="true"></span><span class="act__name" translate="no">Sora Delacroix</span><span class="act__meta"><span>Sun</span> · <span translate="no">afro house</span></span></a></li>
+          <li class="act act--w1" data-reveal><a class="act__link" href="#schedule" data-artist="Rhea Solberg"><span class="act__art" aria-hidden="true"></span><span class="act__name" translate="no">Rhea Solberg</span><span class="act__meta"><span>Sun</span> · <span translate="no">ambient</span></span></a></li>
+          <li class="act act--w1" data-reveal><a class="act__link" href="#schedule" data-artist="Tinman Coast"><span class="act__art" aria-hidden="true"></span><span class="act__name" translate="no">Tinman Coast</span><span class="act__meta"><span>Sun</span> · <span translate="no">drum &amp; bass</span></span></a></li>
+
+          <li class="act act--more" data-reveal><a class="act__link" href="#schedule"><span class="act__name">Who plays when?</span><span class="act__meta">Open the schedule <span aria-hidden="true">→</span></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== Schedule ========== -->
+    <section class="section section--tint" id="schedule" aria-labelledby="sd-schedule-title" data-schedule>
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow">Schedule · local time</p>
+          <h2 class="sec-title" id="sd-schedule-title">Plan the long days.</h2>
+          <p class="lead">Pick a day, narrow it to one stage and star the sets you can’t miss. Every night peaks right after sunset.</p>
+        </div>
+
+        <div class="sched-controls" data-reveal>
+          <div class="daytabs" role="tablist" aria-label="Festival day">
+            <button class="daytab" type="button" role="tab" id="sd-tab-fri" aria-selected="true" aria-controls="sd-sched-panel" data-day="fri"><span class="daytab__d">Friday</span><span class="daytab__n">June 19</span></button>
+            <button class="daytab" type="button" role="tab" id="sd-tab-sat" aria-selected="false" aria-controls="sd-sched-panel" tabindex="-1" data-day="sat"><span class="daytab__d">Saturday</span><span class="daytab__n">June 20</span></button>
+            <button class="daytab" type="button" role="tab" id="sd-tab-sun" aria-selected="false" aria-controls="sd-sched-panel" tabindex="-1" data-day="sun"><span class="daytab__d">Sunday</span><span class="daytab__n">June 21</span></button>
+          </div>
+          <div class="stagefilter" role="group" aria-label="Filter by stage">
+            <button class="pill" type="button" aria-pressed="true" data-stage="all">All stages</button>
+            <button class="pill" type="button" aria-pressed="false" data-stage="sunfield" translate="no"><span class="sw sw--sunfield" aria-hidden="true"></span>Sunfield</button>
+            <button class="pill" type="button" aria-pressed="false" data-stage="tidepool" translate="no"><span class="sw sw--tidepool" aria-hidden="true"></span>Tidepool</button>
+            <button class="pill" type="button" aria-pressed="false" data-stage="hollow" translate="no"><span class="sw sw--hollow" aria-hidden="true"></span>The Hollow</button>
+          </div>
+        </div>
+
+        <div class="sched" id="sd-sched-panel" role="tabpanel" aria-labelledby="sd-tab-fri" tabindex="0" data-sched-panel>
+          <div class="sched__scroll" data-sched-scroll>
+            <div class="sched__grid" role="list" data-sched-grid></div>
+          </div>
+          <div class="sched__empty" data-sched-empty hidden>
+            <p class="sched__empty-title">No sets on this stage today.</p>
+            <p>The Hollow is a weekend-only stage. Try Saturday or Sunday.</p>
+            <button class="btn btn--ghost" type="button" data-show-all>Show all stages</button>
+          </div>
+        </div>
+        <span id="sd-save-label" hidden>Save to my plan</span>
+        <p class="sched__saved" aria-live="polite" data-saved>No sets starred yet. Tap the star on any set to build your plan.</p>
+      </div>
+    </section>
+
+    <!-- ========== Site map ========== -->
+    <section class="section" id="map" aria-labelledby="sd-map-title">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow">Site map</p>
+          <h2 class="sec-title" id="sd-map-title">Find your shore.</h2>
+          <p class="lead">Eight zones around one lake, ten minutes from end to end. Select a zone for opening hours and what you’ll find there.</p>
+        </div>
+
+        <div class="map" data-map data-reveal>
+          <div class="map__canvas" data-map-canvas>
+            <svg class="map__svg" viewBox="0 0 800 520" role="group" aria-label="Festival site map of Lake Varra" focusable="false">
+              <defs>
+                <linearGradient id="sd-map-lake" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#2EF2C5" stop-opacity=".38"/><stop offset="1" stop-color="#2EF2C5" stop-opacity=".08"/>
+                </linearGradient>
+                <pattern id="sd-map-dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#F7F1FF" opacity=".08"/></pattern>
+              </defs>
+              <rect width="800" height="520" rx="28" fill="#1B1140"/>
+              <rect width="800" height="520" rx="28" fill="url(#sd-map-dots)"/>
+              <path d="M470 0H772A28 28 0 0 1 800 28V330C740 340 700 300 650 290C600 280 560 250 540 200C520 150 490 90 470 0Z" fill="url(#sd-map-lake)"/>
+              <g fill="none" stroke="#2EF2C5" stroke-opacity=".25" stroke-width="1.5" stroke-linecap="round">
+                <path d="M600 60c20-6 40-6 60 0s40 6 60 0"/><path d="M640 270c14-5 28-5 42 0s28 5 42 0"/><path d="M540 110c14-5 28-5 42 0"/>
+              </g>
+              <text class="map__lake-label" x="700" y="110" text-anchor="middle">Lake Varra</text>
+              <g fill="none" stroke="#F7F1FF" stroke-opacity=".28" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round">
+                <path d="M520 450C515 380 470 345 436 388"/><path d="M520 450C500 360 455 330 425 300"/>
+                <path d="M425 255C350 230 250 200 170 190"/><path d="M345 340C300 320 220 290 160 270"/>
+                <path d="M592 476H628"/><path d="M500 260L600 205"/><path d="M210 360C240 340 260 345 270 360"/>
+              </g>
+              <g fill="#2EF2C5" opacity=".22">
+                <circle cx="40" cy="300" r="12"/><circle cx="62" cy="460" r="14"/><circle cx="210" cy="460" r="11"/><circle cx="240" cy="300" r="10"/>
+                <circle cx="30" cy="400" r="9"/><circle cx="250" cy="430" r="12"/><circle cx="90" cy="480" r="9"/>
+              </g>
+
+              <g class="zone zone--sunfield" data-zone="sunfield" tabindex="0" role="button" aria-label="Sunfield Stage" aria-expanded="false" aria-controls="sd-map-pop">
+                <path class="zone__shape" d="M330 210Q420 160 500 200L520 300Q440 330 350 310Z"/>
+                <g class="zone__pin" data-pin><circle cx="425" cy="255" r="17"/><text x="425" y="256">1</text></g>
+              </g>
+              <g class="zone zone--tidepool" data-zone="tidepool" tabindex="0" role="button" aria-label="Tidepool Stage" aria-expanded="false" aria-controls="sd-map-pop">
+                <path class="zone__shape" d="M616 140H704A16 16 0 0 1 720 156V204A16 16 0 0 1 704 220H616A16 16 0 0 1 600 204V156A16 16 0 0 1 616 140Z"/>
+                <g class="zone__pin" data-pin><circle cx="660" cy="180" r="17"/><text x="660" y="181">2</text></g>
+              </g>
+              <g class="zone zone--hollow" data-zone="hollow" tabindex="0" role="button" aria-label="The Hollow" aria-expanded="false" aria-controls="sd-map-pop">
+                <path class="zone__shape" d="M60 330Q120 290 200 310Q250 340 230 400Q190 450 110 440Q50 420 60 330Z"/>
+                <g class="zone__pin" data-pin><circle cx="150" cy="370" r="17"/><text x="150" y="371">3</text></g>
+              </g>
+              <g class="zone zone--camp" data-zone="camp" tabindex="0" role="button" aria-label="Drift Camp" aria-expanded="false" aria-controls="sd-map-pop">
+                <path class="zone__shape" d="M48 36H296Q320 36 320 60V166Q320 190 296 190H48Q24 190 24 166V60Q24 36 48 36Z"/>
+                <g class="zone__tents" aria-hidden="true"><path d="M60 80l10-16 10 16Z"/><path d="M96 80l10-16 10 16Z"/><path d="M232 80l10-16 10 16Z"/><path d="M268 80l10-16 10 16Z"/><path d="M60 160l10-16 10 16Z"/><path d="M96 160l10-16 10 16Z"/><path d="M232 160l10-16 10 16Z"/><path d="M268 160l10-16 10 16Z"/></g>
+                <g class="zone__pin" data-pin><circle cx="170" cy="113" r="17"/><text x="170" y="114">4</text></g>
+              </g>
+              <g class="zone zone--market" data-zone="market" tabindex="0" role="button" aria-label="Ember Market" aria-expanded="false" aria-controls="sd-map-pop">
+                <path class="zone__shape" d="M270 340H420Q436 340 436 356V420Q436 436 420 436H270Q254 436 254 420V356Q254 340 270 340Z"/>
+                <g class="zone__pin" data-pin><circle cx="345" cy="388" r="17"/><text x="345" y="389">5</text></g>
+              </g>
+              <g class="zone zone--wellness" data-zone="wellness" tabindex="0" role="button" aria-label="Grove Wellness" aria-expanded="false" aria-controls="sd-map-pop">
+                <path class="zone__shape" d="M60 220Q110 200 170 220Q200 250 170 275Q110 295 60 270Q40 245 60 220Z"/>
+                <g class="zone__pin" data-pin><circle cx="115" cy="247" r="17"/><text x="115" y="248">6</text></g>
+              </g>
+              <g class="zone zone--gate" data-zone="gate" tabindex="0" role="button" aria-label="Main Gate" aria-expanded="false" aria-controls="sd-map-pop">
+                <path class="zone__shape" d="M462 448H578Q592 448 592 462V504H448V462Q448 448 462 448Z"/>
+                <g class="zone__pin" data-pin><circle cx="520" cy="476" r="17"/><text x="520" y="477">7</text></g>
+              </g>
+              <g class="zone zone--shuttle" data-zone="shuttle" tabindex="0" role="button" aria-label="Shuttle &amp; Bikes" aria-expanded="false" aria-controls="sd-map-pop">
+                <path class="zone__shape" d="M644 400H766Q782 400 782 416V486Q782 502 766 502H644Q628 502 628 486V416Q628 400 644 400Z"/>
+                <g class="zone__pin" data-pin><circle cx="705" cy="451" r="17"/><text x="705" y="452">8</text></g>
+              </g>
+              <g class="map__compass" aria-hidden="true"><circle cx="376" cy="484" r="18"/><path d="M376 470l6 16-6-4-6 4Z"/><text x="376" y="499">N</text></g>
+            </svg>
+
+            <div class="pop" id="sd-map-pop" role="region" aria-labelledby="sd-map-pop-title" aria-live="polite" data-map-pop hidden>
+              <div class="pop__head">
+                <span class="pop__num" data-pop-num aria-hidden="true">1</span>
+                <h3 class="pop__title" id="sd-map-pop-title" data-pop-title>Sunfield Stage</h3>
+                <button class="pop__close" type="button" aria-label="Close zone details" data-pop-close><span aria-hidden="true">×</span></button>
+              </div>
+              <div class="pop__body" data-pop-body></div>
+              <button class="pop__link" type="button" data-pop-stage hidden><span>See this stage’s sets</span> <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+
+          <ol class="map__legend" role="list" aria-label="Map zones">
+            <li><button class="legend-btn legend-btn--sunfield" type="button" aria-expanded="false" aria-controls="sd-map-pop" data-zone-btn="sunfield"><span class="legend-btn__num" aria-hidden="true">1</span><span class="legend-btn__text"><span class="legend-btn__name">Sunfield Stage</span><span class="legend-btn__kind">Main stage</span></span></button></li>
+            <li><button class="legend-btn legend-btn--tidepool" type="button" aria-expanded="false" aria-controls="sd-map-pop" data-zone-btn="tidepool"><span class="legend-btn__num" aria-hidden="true">2</span><span class="legend-btn__text"><span class="legend-btn__name">Tidepool Stage</span><span class="legend-btn__kind">Lake stage</span></span></button></li>
+            <li><button class="legend-btn legend-btn--hollow" type="button" aria-expanded="false" aria-controls="sd-map-pop" data-zone-btn="hollow"><span class="legend-btn__num" aria-hidden="true">3</span><span class="legend-btn__text"><span class="legend-btn__name" translate="no">The Hollow</span><span class="legend-btn__kind">Forest stage</span></span></button></li>
+            <li><button class="legend-btn legend-btn--camp" type="button" aria-expanded="false" aria-controls="sd-map-pop" data-zone-btn="camp"><span class="legend-btn__num" aria-hidden="true">4</span><span class="legend-btn__text"><span class="legend-btn__name">Drift Camp</span><span class="legend-btn__kind">Camping</span></span></button></li>
+            <li><button class="legend-btn legend-btn--market" type="button" aria-expanded="false" aria-controls="sd-map-pop" data-zone-btn="market"><span class="legend-btn__num" aria-hidden="true">5</span><span class="legend-btn__text"><span class="legend-btn__name">Ember Market</span><span class="legend-btn__kind">Food &amp; drink</span></span></button></li>
+            <li><button class="legend-btn legend-btn--wellness" type="button" aria-expanded="false" aria-controls="sd-map-pop" data-zone-btn="wellness"><span class="legend-btn__num" aria-hidden="true">6</span><span class="legend-btn__text"><span class="legend-btn__name">Grove Wellness</span><span class="legend-btn__kind">Wellness &amp; care</span></span></button></li>
+            <li><button class="legend-btn legend-btn--gate" type="button" aria-expanded="false" aria-controls="sd-map-pop" data-zone-btn="gate"><span class="legend-btn__num" aria-hidden="true">7</span><span class="legend-btn__text"><span class="legend-btn__name">Main Gate</span><span class="legend-btn__kind">Entry</span></span></button></li>
+            <li><button class="legend-btn legend-btn--shuttle" type="button" aria-expanded="false" aria-controls="sd-map-pop" data-zone-btn="shuttle"><span class="legend-btn__num" aria-hidden="true">8</span><span class="legend-btn__text"><span class="legend-btn__name">Shuttle &amp; Bikes</span><span class="legend-btn__kind">Transport</span></span></button></li>
+          </ol>
+
+          <div class="zone-data" hidden>
+            <div data-zone-info="sunfield" data-num="1" data-stage="sunfield">
+              <h3>Sunfield Stage</h3>
+              <p>The main stage on the west shore, facing the sunset. Headliners start right after the sun goes down.</p>
+              <ul><li>Capacity 18,000</li><li>14:00–02:00</li><li>Step-free viewing deck</li></ul>
+            </div>
+            <div data-zone-info="tidepool" data-num="2" data-stage="tidepool">
+              <h3>Tidepool Stage</h3>
+              <p>A floating stage on the old ferry pier. House, garage and breaks until late.</p>
+              <ul><li>Capacity 6,500</li><li>14:00–02:00</li><li>Waterside bar</li></ul>
+            </div>
+            <div data-zone-info="hollow" data-num="3" data-stage="hollow">
+              <h3 translate="no">The Hollow</h3>
+              <p>A clearing in the pines for ambient sets and late-night experiments. Open Saturday and Sunday.</p>
+              <ul><li>Capacity 1,800</li><li>17:00–02:00</li><li>Silent-disco headsets</li></ul>
+            </div>
+            <div data-zone-info="camp" data-num="4">
+              <h3>Drift Camp</h3>
+              <p>Tent pitches, hot showers and phone charging, an eight-minute walk from Sunfield.</p>
+              <ul><li>2,400 pitches</li><li>Open 24 hours</li><li>Quiet hours 03:00–09:00</li></ul>
+            </div>
+            <div data-zone-info="market" data-num="5">
+              <h3>Ember Market</h3>
+              <p>Twenty-two kitchens, mostly plant-based, plus free water refills and the top-up desk.</p>
+              <ul><li>22 kitchens</li><li>12:00–03:00</li><li>Cashless only</li></ul>
+            </div>
+            <div data-zone-info="wellness" data-num="6">
+              <h3>Grove Wellness</h3>
+              <p>Morning yoga, a cold plunge and a calm tent run by trained crew.</p>
+              <ul><li>Yoga at 10:00</li><li>Medical tent</li><li>Calm space</li></ul>
+            </div>
+            <div data-zone-info="gate" data-num="7">
+              <h3>Main Gate</h3>
+              <p>Wristband exchange and bag check. Arrive before 18:00 to skip the longest queues.</p>
+              <ul><li>Opens 13:00</li><li>Bag check</li><li>Lost and found</li></ul>
+            </div>
+            <div data-zone-info="shuttle" data-num="8">
+              <h3>Shuttle &amp; Bikes</h3>
+              <p>Shuttles to Varra station every 15 minutes, plus 400 free bike racks.</p>
+              <ul><li>Every 15 min</li><li>400 bike racks</li><li>Last shuttle 03:30</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Tickets ========== -->
+    <section class="section section--tint" id="tickets" aria-labelledby="sd-tickets-title" data-tickets>
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow">Tickets · phase 2</p>
+          <h2 class="sec-title" id="sd-tickets-title">Pick your pass.</h2>
+          <p class="lead">Prices include the lake clean-up levy. A €4.50 booking fee applies per ticket, and every order can be split into three payments.</p>
+        </div>
+
+        <div class="tickets">
+          <div class="tiers">
+            <article class="tier" data-tier data-price="84" data-max="8" data-reveal>
+              <div class="tier__head">
+                <h3 class="tier__name" data-tier-name>Day Pass</h3>
+                <p class="tier__price"><span class="tier__amount">€84</span> <span class="tier__per">per person</span></p>
+              </div>
+              <p class="tier__note">One day of your choice, picked at checkout.</p>
+              <ul class="tier__perks" role="list"><li>All three stages</li><li>Free water refills</li><li>Single entry</li></ul>
+              <div class="stepper" role="group" aria-label="Day Pass quantity">
+                <button class="stepper__btn" type="button" data-step="-1" aria-label="Remove one Day Pass">−</button>
+                <input class="stepper__input" type="number" inputmode="numeric" min="0" max="8" value="0" aria-label="Number of Day Passes">
+                <button class="stepper__btn" type="button" data-step="1" aria-label="Add one Day Pass">+</button>
+              </div>
+            </article>
+
+            <article class="tier tier--featured" data-tier data-price="189" data-max="8" data-reveal>
+              <div class="tier__head">
+                <span class="tier__badge">Most picked</span>
+                <h3 class="tier__name" data-tier-name>Weekend Pass</h3>
+                <p class="tier__price"><span class="tier__amount">€189</span> <span class="tier__per">per person</span></p>
+              </div>
+              <p class="tier__note">Friday to Sunday, with re-entry until 23:00 every night.</p>
+              <ul class="tier__perks" role="list"><li>All three stages</li><li>Re-entry until 23:00</li><li>Free shuttle from Varra station</li></ul>
+              <div class="stepper" role="group" aria-label="Weekend Pass quantity">
+                <button class="stepper__btn" type="button" data-step="-1" aria-label="Remove one Weekend Pass">−</button>
+                <input class="stepper__input" type="number" inputmode="numeric" min="0" max="8" value="0" aria-label="Number of Weekend Passes">
+                <button class="stepper__btn" type="button" data-step="1" aria-label="Add one Weekend Pass">+</button>
+              </div>
+            </article>
+
+            <article class="tier" data-tier data-price="249" data-max="8" data-reveal>
+              <div class="tier__head">
+                <h3 class="tier__name" data-tier-name>Weekend + Camp</h3>
+                <p class="tier__price"><span class="tier__amount">€249</span> <span class="tier__per">per person</span></p>
+              </div>
+              <p class="tier__note">The full drift: your pass plus a pitch in Drift Camp.</p>
+              <ul class="tier__perks" role="list"><li>Weekend Pass included</li><li>Tent pitch for two</li><li>Hot showers and charging</li></ul>
+              <div class="stepper" role="group" aria-label="Weekend + Camp quantity">
+                <button class="stepper__btn" type="button" data-step="-1" aria-label="Remove one Weekend + Camp">−</button>
+                <input class="stepper__input" type="number" inputmode="numeric" min="0" max="8" value="0" aria-label="Number of Weekend + Camp passes">
+                <button class="stepper__btn" type="button" data-step="1" aria-label="Add one Weekend + Camp">+</button>
+              </div>
+            </article>
+
+            <article class="tier tier--vip" data-tier data-price="429" data-max="4" data-reveal>
+              <div class="tier__head">
+                <span class="tier__badge tier__badge--hot">Only 112 left</span>
+                <h3 class="tier__name" data-tier-name translate="no">Drift VIP</h3>
+                <p class="tier__price"><span class="tier__amount">€429</span> <span class="tier__per">per person</span></p>
+              </div>
+              <p class="tier__note">A raised deck at Sunfield, faster entry and a lakeside lounge.</p>
+              <ul class="tier__perks" role="list"><li>Weekend Pass included</li><li>Sunfield viewing deck</li><li>Priority entry lane</li></ul>
+              <div class="stepper" role="group" aria-label="Drift VIP quantity">
+                <button class="stepper__btn" type="button" data-step="-1" aria-label="Remove one Drift VIP">−</button>
+                <input class="stepper__input" type="number" inputmode="numeric" min="0" max="4" value="0" aria-label="Number of Drift VIP passes">
+                <button class="stepper__btn" type="button" data-step="1" aria-label="Add one Drift VIP">+</button>
+              </div>
+            </article>
+          </div>
+
+          <aside class="summary" aria-labelledby="sd-summary-title" data-reveal>
+            <h3 class="summary__title" id="sd-summary-title">Your order</h3>
+            <ul class="summary__lines" role="list" data-lines></ul>
+            <p class="summary__empty" data-empty>Your basket is empty. Add a pass to see the total.</p>
+            <dl class="summary__totals">
+              <div><dt>Tickets</dt><dd data-sub>€0.00</dd></div>
+              <div><dt>Booking fees</dt><dd data-fees>€0.00</dd></div>
+              <div class="summary__total"><dt>Total</dt><dd aria-live="polite" data-total>€0.00</dd></div>
+            </dl>
+            <button class="btn btn--pink btn--block" type="button" aria-disabled="true" data-checkout><span class="btn__spinner" aria-hidden="true"></span><span data-checkout-label>Continue to checkout</span></button>
+            <p class="summary__fine">Up to 8 of each pass per order, 4 for VIP. Split payment is available at checkout.</p>
+            <p class="summary__status" role="status" data-status></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FAQ ========== -->
+    <section class="section" id="faq" aria-labelledby="sd-faq-title">
+      <div class="wrap faq">
+        <div class="sec-head faq__head" data-reveal>
+          <p class="eyebrow">FAQ</p>
+          <h2 class="sec-title" id="sd-faq-title">Before you drift.</h2>
+          <p class="lead">Can’t find it here? The crew answers within a day, and the help desk by the Main Gate is open all weekend.</p>
+        </div>
+        <div class="faq__list">
+          <details class="faq__item" data-reveal><summary><span>What’s the minimum age?</span><span class="faq__icon" aria-hidden="true"></span></summary><p>Solvarra Drift is 18+. Bring a photo ID: wristbands are only exchanged against the name on the ticket.</p></details>
+          <details class="faq__item" data-reveal><summary><span>Can I leave and come back?</span><span class="faq__icon" aria-hidden="true"></span></summary><p>Yes. Weekend and camping wristbands allow re-entry until 23:00 each night. Day passes are single entry.</p></details>
+          <details class="faq__item" data-reveal><summary><span>How do I get to Lake Varra?</span><span class="faq__icon" aria-hidden="true"></span></summary><p>Shuttles leave Varra station every 15 minutes from 12:00 to 03:30. Cyclists get 400 free racks next to the Main Gate.</p></details>
+          <details class="faq__item" data-reveal><summary><span>Is the site cashless?</span><span class="faq__icon" aria-hidden="true"></span></summary><p>Fully cashless. Pay by card or phone at every bar and kitchen; top-up points sit next to the Ember Market.</p></details>
+          <details class="faq__item" data-reveal><summary><span>What happens if it rains?</span><span class="faq__icon" aria-hidden="true"></span></summary><p>We play on. Sunfield and Tidepool are covered at the front and The Hollow sits under the pines. Only lightning pauses the shows.</p></details>
+          <details class="faq__item" data-reveal><summary><span>Can I resell my ticket?</span><span class="faq__icon" aria-hidden="true"></span></summary><p>Through the official resale page only, at face value, until June 12. Name changes are free.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== Footer ========== -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <div class="footer__pitch">
+          <p class="footer__big">See you at sunset.</p>
+          <p class="footer__text">Set times, shuttle updates and the 2027 early bird, before anyone else.</p>
+          <form class="news" novalidate data-news>
+            <label class="news__label" for="sd-news-email">Email address</label>
+            <div class="news__row">
+              <input class="news__input" id="sd-news-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" aria-describedby="sd-news-msg">
+              <button class="btn btn--mint" type="submit">Notify me</button>
+            </div>
+            <p class="news__msg" id="sd-news-msg" aria-live="polite" data-news-msg></p>
+          </form>
+        </div>
+        <nav class="footer__nav" aria-label="Footer">
+          <div>
+            <p class="footer__heading">Festival</p>
+            <ul role="list"><li><a href="#lineup">Lineup</a></li><li><a href="#schedule">Schedule</a></li><li><a href="#map">Site map</a></li><li><a href="#tickets">Tickets</a></li></ul>
+          </div>
+          <div>
+            <p class="footer__heading">Plan your trip</p>
+            <ul role="list"><li><a href="#map">Getting there</a></li><li><a href="#map">Camping</a></li><li><a href="#faq">FAQ</a></li><li><a href="#top">Back to top</a></li></ul>
+          </div>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2026 Solvarra Drift Collective · Fictional brand created for this demo.</p>
+        <p>Lake Varra, Norhaven</p>
+      </div>
+    </div>
+  </footer>
+</div>
+<script src="page-music-festival.js"></script>
+</body>
+</html>

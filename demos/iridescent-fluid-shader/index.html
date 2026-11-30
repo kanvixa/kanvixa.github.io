@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iridescent Fluid Shader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="iridescent-fluid-shader.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<main>
+  <section class="stage" data-stage data-variant="dark" data-state="live" aria-labelledby="stage-title">
+    <div class="fluid" data-variant="dark">
+      <canvas data-fluid aria-hidden="true"></canvas>
+    </div>
+
+    <div class="stage__bar">
+      <p class="chip chip--hint">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4a8 8 0 1 0 8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 8.5a3.5 3.5 0 1 0 3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
+        <span>Move to stir</span>
+      </p>
+      <div class="stage__meta">
+        <p class="chip" role="status"><span class="status__dot" aria-hidden="true"></span><span data-status>Starting</span></p>
+        <p class="chip chip--fps" aria-hidden="true"><b data-fps>—</b> fps</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <p class="eyebrow">Shader background · Raw WebGL</p>
+      <h1 id="stage-title">Iridescent <em>fluid</em></h1>
+      <p class="lede">Raw WebGL oil-on-water color with thin-film interference fringes where the currents meet; move your pointer to stir the flow.</p>
+
+      <div class="controls">
+        <fieldset class="seg">
+          <legend class="sr-only">Variant</legend>
+          <label><input type="radio" name="variant" value="pastel"><span>Pastel</span></label>
+          <label><input type="radio" name="variant" value="dark" checked><span>Dark</span></label>
+          <label><input type="radio" name="variant" value="contrast"><span>High contrast</span></label>
+        </fieldset>
+        <div class="controls__row">
+          <button class="btn" type="button" data-toggle-play data-playing="true">
+            <svg class="i-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></svg>
+            <svg class="i-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg>
+            <span data-play-label>Pause</span>
+          </button>
+          <label class="switch">
+            <input type="checkbox" role="switch" data-toggle-fallback>
+            <span class="switch__track" aria-hidden="true"></span>
+            <span>Static fallback</span>
+          </label>
+        </div>
+      </div>
+
+      <ul class="specs">
+        <li>One draw call, no library</li>
+        <li>Pauses off screen and when hidden</li>
+        <li>CSS gradient fallback</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="gallery" aria-labelledby="gallery-title">
+    <header class="gallery__head">
+      <p class="eyebrow">Variants</p>
+      <h2 id="gallery-title">Three moods, one shader</h2>
+      <p>Each variant is just a set of uniforms: a base tone, four pool colors and the strength of the interference film.</p>
+    </header>
+
+    <div class="grid">
+      <article class="card">
+        <div class="fluid fluid--card" data-tile data-variant="pastel">
+          <canvas data-fluid aria-hidden="true"></canvas>
+        </div>
+        <div class="card__body">
+          <h3>Pastel</h3>
+          <p>Milky base, soft pools and a gentle film. Made for light product pages.</p>
+          <div class="card__foot">
+            <ul class="swatches" aria-hidden="true"><li style="--sw:#F4F1FF"></li><li style="--sw:#9BF6FF"></li><li style="--sw:#FFC6FF"></li><li style="--sw:#CAFFBF"></li><li style="--sw:#BDB2FF"></li></ul>
+            <button class="btn btn--card" type="button" data-apply="pastel" aria-pressed="false">Apply to stage</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="fluid fluid--card" data-tile data-variant="dark">
+          <canvas data-fluid aria-hidden="true"></canvas>
+          <span class="badge">Default</span>
+        </div>
+        <div class="card__body">
+          <h3>Dark</h3>
+          <p>Pastel color drifting over ink, with bright fringes at every edge.</p>
+          <div class="card__foot">
+            <ul class="swatches" aria-hidden="true"><li style="--sw:#0E0B1F"></li><li style="--sw:#9BF6FF"></li><li style="--sw:#FFC6FF"></li><li style="--sw:#CAFFBF"></li><li style="--sw:#BDB2FF"></li></ul>
+            <button class="btn btn--card" type="button" data-apply="dark" aria-pressed="true">Apply to stage</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="fluid fluid--card" data-tile data-variant="contrast">
+          <canvas data-fluid aria-hidden="true"></canvas>
+        </div>
+        <div class="card__body">
+          <h3>High contrast</h3>
+          <p>Saturated pools on near-black and the densest fringes. Built for hero banners and launches.</p>
+          <div class="card__foot">
+            <ul class="swatches" aria-hidden="true"><li style="--sw:#05030E"></li><li style="--sw:#00E1FF"></li><li style="--sw:#FF3BD4"></li><li style="--sw:#8DFF3C"></li><li style="--sw:#6A4DFF"></li></ul>
+            <button class="btn btn--card" type="button" data-apply="contrast" aria-pressed="false">Apply to stage</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="fluid fluid--card" data-fallback-card data-variant="dark"></div>
+        <div class="card__body">
+          <h3>Static fallback</h3>
+          <p>Layered CSS gradients that follow the active variant. Shown when WebGL is missing or the context is lost.</p>
+          <div class="card__foot">
+            <button class="btn btn--card" type="button" data-preview-fallback aria-pressed="false">Preview on stage</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+<script src="iridescent-fluid-shader.js"></script>
+</body>
+</html>

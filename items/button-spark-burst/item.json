@@ -124,5 +124,7 @@
       "A click at viewport position 0, 0 is treated as a keyboard click and bursts from the center.",
       "Not run in a browser by the author; not tested with a screen reader."
     ]
-  }
+  },
+  "fictionalContent": false,
+  "inventedNames": []
 }

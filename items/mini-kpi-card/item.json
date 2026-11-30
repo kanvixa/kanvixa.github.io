@@ -105,5 +105,7 @@
       "Individual data points are not exposed to assistive technology, only the summary.",
       "Color contrast was chosen by eye for the dark palette and not measured with a tool."
     ]
-  }
+  },
+  "fictionalContent": false,
+  "inventedNames": []
 }

@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hushveld One · Wireless Headphones</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
+<link rel="stylesheet" href="page-headphones-product.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Shared drawing of the headphones. Every product view on the page reuses these parts with <use>,
+     so one change of the --hp-* custom properties repaints all of them. -->
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="st-band-hi"/><stop offset=".5" class="st-band"/><stop offset="1" class="st-band-lo"/>
+    </linearGradient>
+    <linearGradient id="g-cup-l" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" class="st-cup-lo"/><stop offset=".32" class="st-cup-hi"/><stop offset=".7" class="st-cup"/><stop offset="1" class="st-cup-lo"/>
+    </linearGradient>
+    <linearGradient id="g-cup-r" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" class="st-cup-lo"/><stop offset=".32" class="st-cup-hi"/><stop offset=".7" class="st-cup"/><stop offset="1" class="st-cup-lo"/>
+    </linearGradient>
+    <linearGradient id="g-pad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" class="st-pad"/><stop offset=".55" class="st-pad-hi"/><stop offset="1" class="st-pad"/>
+    </linearGradient>
+    <linearGradient id="g-metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4B5563"/><stop offset=".45" stop-color="#E5E7EB"/><stop offset=".62" stop-color="#9CA3AF"/><stop offset="1" stop-color="#374151"/>
+    </linearGradient>
+    <radialGradient id="g-driver" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FCD34D"/><stop offset=".45" stop-color="#D97706"/><stop offset="1" stop-color="#431407"/>
+    </radialGradient>
+    <symbol id="i-star" viewBox="0 0 20 20"><path d="M10 1.6l2.5 5.3 5.8.7-4.3 4 1.1 5.8L10 14.6l-5.1 2.8 1.1-5.8-4.3-4 5.8-.7z"/></symbol>
+
+    <g id="hp-band">
+      <path class="hp-band" d="M128 318C128 96 472 96 472 318"/>
+      <path class="hp-sheen" d="M136 296C138 92 462 92 464 296"/>
+      <path class="hp-mark" d="M290 144h20"/>
+    </g>
+    <g id="hp-cushion">
+      <path class="hp-cushion" d="M162 250C168 150 432 150 438 250"/>
+      <path class="hp-stitch" d="M162 250C168 150 432 150 438 250"/>
+    </g>
+    <g id="hp-slider-l">
+      <rect class="hp-metal" x="116" y="292" width="24" height="56" rx="8"/>
+      <rect class="hp-slot" x="124" y="300" width="8" height="34" rx="4"/>
+      <circle class="hp-hinge" cx="128" cy="346" r="9"/>
+    </g>
+    <g id="hp-slider-r">
+      <rect class="hp-metal" x="460" y="292" width="24" height="56" rx="8"/>
+      <rect class="hp-slot" x="468" y="300" width="8" height="34" rx="4"/>
+      <circle class="hp-hinge" cx="472" cy="346" r="9"/>
+    </g>
+    <g id="hp-cup-l">
+      <rect class="hp-shell-l" x="84" y="330" width="78" height="190" rx="39"/>
+      <rect class="hp-gloss" x="97" y="348" width="9" height="154" rx="4.5"/>
+      <rect class="hp-trim" x="84" y="384" width="5" height="82" rx="2.5"/>
+      <circle class="hp-mic" cx="123" cy="344" r="2.4"/><circle class="hp-mic" cx="123" cy="506" r="2.4"/>
+    </g>
+    <g id="hp-cup-r">
+      <rect class="hp-shell-r" x="438" y="330" width="78" height="190" rx="39"/>
+      <rect class="hp-gloss" x="494" y="348" width="9" height="154" rx="4.5"/>
+      <rect class="hp-trim" x="511" y="384" width="5" height="82" rx="2.5"/>
+      <circle class="hp-mic" cx="477" cy="344" r="2.4"/><circle class="hp-mic" cx="477" cy="506" r="2.4"/>
+    </g>
+    <g id="hp-pad-l">
+      <rect class="hp-pad" x="150" y="346" width="44" height="158" rx="22"/>
+      <rect class="hp-pad-seam" x="157" y="358" width="30" height="134" rx="15"/>
+    </g>
+    <g id="hp-pad-r">
+      <rect class="hp-pad" x="406" y="346" width="44" height="158" rx="22"/>
+      <rect class="hp-pad-seam" x="413" y="358" width="30" height="134" rx="15"/>
+    </g>
+    <g id="hp-driver-l">
+      <ellipse class="hp-driver-rim" cx="160" cy="425" rx="18" ry="72"/>
+      <ellipse class="hp-driver-cone" cx="160" cy="425" rx="12" ry="54"/>
+      <ellipse class="hp-driver-ring" cx="160" cy="425" rx="7.5" ry="34"/>
+      <ellipse class="hp-driver-cap" cx="160" cy="425" rx="3.5" ry="14"/>
+    </g>
+    <g id="hp-driver-r">
+      <ellipse class="hp-driver-rim" cx="440" cy="425" rx="18" ry="72"/>
+      <ellipse class="hp-driver-cone" cx="440" cy="425" rx="12" ry="54"/>
+      <ellipse class="hp-driver-ring" cx="440" cy="425" rx="7.5" ry="34"/>
+      <ellipse class="hp-driver-cap" cx="440" cy="425" rx="3.5" ry="14"/>
+    </g>
+    <g id="hp-board-r">
+      <path class="hp-board" d="M462 382L482 372V472L462 482Z"/>
+      <path class="hp-chip" d="M466 398L478 392V410L466 416Z"/>
+      <path class="hp-cell" d="M466 430L478 424V458L466 464Z"/>
+    </g>
+    <g id="hp-all">
+      <use href="#hp-driver-l"/><use href="#hp-driver-r"/><use href="#hp-board-r"/>
+      <use href="#hp-pad-l"/><use href="#hp-pad-r"/>
+      <use href="#hp-cup-l"/><use href="#hp-cup-r"/>
+      <use href="#hp-slider-l"/><use href="#hp-slider-r"/>
+      <use href="#hp-cushion"/><use href="#hp-band"/>
+    </g>
+  </defs>
+</svg>
+
+<header class="nav" data-nav>
+  <div class="nav__inner wrap">
+    <a class="brand" href="#top" aria-label="Hushveld home">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#D97706"/><path d="M9 19c0-6 3-10 7-10s7 4 7 10" fill="none" stroke="#0A0A0A" stroke-width="2.6" stroke-linecap="round"/><rect x="6.5" y="17" width="5" height="8.5" rx="2.5" fill="#0A0A0A"/><rect x="20.5" y="17" width="5" height="8.5" rx="2.5" fill="#0A0A0A"/></svg>
+      <span class="brand__name">Hushveld</span>
+    </a>
+    <nav class="nav__menu" aria-label="Primary">
+      <ul class="nav__links" id="nav-links">
+        <li><a href="#design">Design</a></li>
+        <li><a href="#sound">Sound</a></li>
+        <li><a href="#battery">Battery</a></li>
+        <li><a href="#colors">Colors</a></li>
+        <li><a href="#specs">Specs</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+      </ul>
+    </nav>
+    <div class="nav__actions">
+      <a class="bag" href="#buy" data-bag>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span class="sr">Bag</span>
+        <span class="bag__count" data-bag-count hidden>0</span>
+      </a>
+      <a class="btn btn--primary btn--sm nav__buy" href="#buy">Buy now</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu" data-nav-toggle>
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero__grid wrap">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>New · Hushveld One</p>
+        <h1 id="hero-title" class="display"><span>Silence,</span> <span class="accent">sculpted.</span></h1>
+        <p class="lede">Over-ear headphones with 40 mm beryllium drivers, eight-mic adaptive noise cancelling and 60 hours between charges.</p>
+
+        <div class="anc" data-anc>
+          <div class="anc__head">
+            <div>
+              <p class="anc__label" id="anc-label">Adaptive noise cancelling</p>
+              <p class="anc__meta"><span>Ambient</span> <output class="anc__db" data-anc-db>68 dB</output></p>
+            </div>
+            <button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="anc-label" data-anc-toggle>
+              <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+              <span class="switch__text" data-anc-state>Off</span>
+            </button>
+          </div>
+          <canvas class="anc__wave" data-anc-wave aria-hidden="true"></canvas>
+          <p class="anc__hint">Flip the switch and watch the street noise flatten.</p>
+        </div>
+
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#buy">Buy · $379</a>
+          <a class="btn btn--ghost" href="#design">See how it's built</a>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <div class="hero__glow" aria-hidden="true"></div>
+        <div class="ring" style="--i:4%;--d:0s" aria-hidden="true"></div>
+        <div class="ring" style="--i:14%;--d:-1.6s" aria-hidden="true"></div>
+        <div class="ring" style="--i:24%;--d:-3.2s" aria-hidden="true"></div>
+        <svg class="hero__product" viewBox="64 116 472 424" role="img" aria-label="Hushveld One over-ear headphones"><use href="#hp-all"/></svg>
+        <div class="float float--a"><strong>−42 dB</strong><span>noise reduction</span></div>
+        <div class="float float--b"><strong>60 h</strong><span>battery life</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key numbers -->
+  <section class="stats" aria-label="Key numbers">
+    <ul class="stats__list wrap">
+      <li><strong>42<small>dB</small></strong><span>adaptive noise reduction</span></li>
+      <li><strong>60<small>h</small></strong><span>playback per charge</span></li>
+      <li><strong>248<small>g</small></strong><span>total weight</span></li>
+      <li><strong>8</strong><span>beam-forming mics</span></li>
+    </ul>
+  </section>
+
+  <!-- Exploded view -->
+  <section class="explode" id="design" aria-labelledby="design-title" data-explode>
+    <div class="explode__sticky">
+      <div class="explode__grid wrap">
+        <div class="explode__copy">
+          <p class="eyebrow">The build</p>
+          <h2 id="design-title" class="h2">Eleven parts. Not one rattle.</h2>
+          <ol class="steps">
+            <li class="step is-active" data-step><span class="step__n">01</span><div><h3>Assembled</h3><div class="step__body"><p>248 grams, balanced on a single-piece aluminum spine.</p></div></div></li>
+            <li class="step" data-step><span class="step__n">02</span><div><h3>Frame</h3><div class="step__body"><p>A memory-foam crown floats under the band while stainless sliders click through 12 detents.</p></div></div></li>
+            <li class="step" data-step><span class="step__n">03</span><div><h3>Acoustics</h3><div class="step__body"><p>Sealed shells, slow-rebound pads and 40 mm beryllium drivers angled 8° toward your ear.</p></div></div></li>
+            <li class="step" data-step><span class="step__n">04</span><div><h3>Intelligence</h3><div class="step__body"><p>A dual-core chip reads eight mics 50,000 times a second and cancels noise before you notice it.</p></div></div></li>
+          </ol>
+          <div class="explode__meter" aria-hidden="true">
+            <span>Assembled</span><span class="meter"><i data-explode-bar></i></span><span>Exploded</span>
+          </div>
+          <p class="explode__hint">Scroll to take it apart. Scroll back to rebuild it.</p>
+        </div>
+
+        <div class="explode__stage">
+          <div class="stage">
+            <svg class="stage__svg" viewBox="-60 40 720 600" role="img" aria-label="Exploded view of Hushveld One: headband, crown cushion, sliders, shells, ear pads, drivers and logic board">
+              <g data-part="driver-l"><use href="#hp-driver-l"/></g>
+              <g data-part="driver-r"><use href="#hp-driver-r"/></g>
+              <g data-part="board-r"><use href="#hp-board-r"/></g>
+              <g data-part="pad-l"><use href="#hp-pad-l"/></g>
+              <g data-part="pad-r"><use href="#hp-pad-r"/></g>
+              <g data-part="cup-l"><use href="#hp-cup-l"/></g>
+              <g data-part="cup-r"><use href="#hp-cup-r"/></g>
+              <g data-part="slider-l"><use href="#hp-slider-l"/></g>
+              <g data-part="slider-r"><use href="#hp-slider-r"/></g>
+              <g data-part="cushion"><use href="#hp-cushion"/></g>
+              <g data-part="band"><use href="#hp-band"/></g>
+              <g class="leaders">
+                <g class="leader" data-leader="band"><path pathLength="1" d="M436 126L580 80"/><circle cx="436" cy="126" r="4"/></g>
+                <g class="leader" data-leader="cushion"><path pathLength="1" d="M300 150L300 214"/><circle cx="300" cy="150" r="4"/></g>
+                <g class="leader" data-leader="slider-l"><path pathLength="1" d="M78 272L30 176"/><circle cx="78" cy="272" r="4"/></g>
+                <g class="leader" data-leader="cup-l"><path pathLength="1" d="M27 538L30 606"/><circle cx="27" cy="538" r="4"/></g>
+                <g class="leader" data-leader="driver-l"><path pathLength="1" d="M136 376L190 330"/><circle cx="136" cy="376" r="4"/></g>
+                <g class="leader" data-leader="pad-r"><path pathLength="1" d="M384 526L430 606"/><circle cx="384" cy="526" r="4"/></g>
+                <g class="leader" data-leader="board-r"><path pathLength="1" d="M512 394L596 318"/><circle cx="512" cy="394" r="4"/></g>
+              </g>
+            </svg>
+            <div class="chips" aria-hidden="true">
+              <span class="chip" data-chip="band" style="left:88.89%;top:6.67%"><span class="chip__n">01</span>Headband</span>
+              <span class="chip" data-chip="cushion" style="left:50%;top:29%"><span class="chip__n">02</span>Crown cushion</span>
+              <span class="chip" data-chip="slider-l" style="left:12.5%;top:22.67%"><span class="chip__n">03</span>Sliders</span>
+              <span class="chip" data-chip="cup-l" style="left:12.5%;top:94.33%"><span class="chip__n">04</span>Shell</span>
+              <span class="chip" data-chip="driver-l" style="left:34.72%;top:48.33%"><span class="chip__n">05</span>Driver</span>
+              <span class="chip" data-chip="pad-r" style="left:68.06%;top:94.33%"><span class="chip__n">06</span>Ear pad</span>
+              <span class="chip" data-chip="board-r" style="left:91.11%;top:46.33%"><span class="chip__n">07</span>Logic board</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phone layout: the exploded view becomes stacked cards -->
+    <ol class="pcards wrap">
+      <li class="pcard"><svg viewBox="112 128 376 210" aria-hidden="true"><use href="#hp-band"/></svg><div><span class="pcard__n">01</span><h3>Headband</h3><p>One-piece aluminum spine, bead-blasted and anodized.</p></div></li>
+      <li class="pcard pcard--light"><svg viewBox="146 158 308 104" aria-hidden="true"><use href="#hp-cushion"/></svg><div><span class="pcard__n">02</span><h3>Crown cushion</h3><p>Memory foam wrapped in a breathable knit.</p></div></li>
+      <li class="pcard"><svg viewBox="104 284 48 76" aria-hidden="true"><use href="#hp-slider-l"/></svg><div><span class="pcard__n">03</span><h3>Sliders</h3><p>Stainless steel with 12 soft detents per side.</p></div></li>
+      <li class="pcard"><svg viewBox="76 322 94 206" aria-hidden="true"><use href="#hp-cup-l"/></svg><div><span class="pcard__n">04</span><h3>Shell</h3><p>Sealed acoustic chamber holding four of the eight mics.</p></div></li>
+      <li class="pcard"><svg viewBox="130 345 60 160" aria-hidden="true"><use href="#hp-driver-l"/></svg><div><span class="pcard__n">05</span><h3>Driver</h3><p>40 mm beryllium-coated dome, angled 8° toward the ear.</p></div></li>
+      <li class="pcard pcard--light"><svg viewBox="398 338 60 174" aria-hidden="true"><use href="#hp-pad-r"/></svg><div><span class="pcard__n">06</span><h3>Ear pad</h3><p>Slow-rebound foam in protein leather; swaps by magnet.</p></div></li>
+      <li class="pcard"><svg viewBox="450 360 44 130" aria-hidden="true"><use href="#hp-board-r"/></svg><div><span class="pcard__n">07</span><h3>Logic board</h3><p>Dual-core ANC chip and a 1,100 mAh cell.</p></div></li>
+    </ol>
+  </section>
+
+  <!-- Sound profile -->
+  <section class="sound section" id="sound" aria-labelledby="sound-title">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow">Sound profile</p>
+        <h2 id="sound-title" class="h2">Tuned in an anechoic room. Yours in one tap.</h2>
+        <p class="lede">Pick a preset and watch the curve reshape. Every tuning runs on the headphones, so it follows you to every app and device.</p>
+      </header>
+
+      <div class="eq" data-eq>
+        <div class="tabs" role="tablist" aria-label="Sound presets">
+          <button class="tab" type="button" role="tab" id="tab-reference" aria-selected="true" aria-controls="eq-panel">Reference</button>
+          <button class="tab" type="button" role="tab" id="tab-bass" aria-selected="false" aria-controls="eq-panel" tabindex="-1">Bass Lift</button>
+          <button class="tab" type="button" role="tab" id="tab-vocal" aria-selected="false" aria-controls="eq-panel" tabindex="-1">Vocal</button>
+          <button class="tab" type="button" role="tab" id="tab-night" aria-selected="false" aria-controls="eq-panel" tabindex="-1">Night</button>
+        </div>
+        <div class="eq__panel" role="tabpanel" id="eq-panel" aria-labelledby="tab-reference" tabindex="0">
+          <div class="eq__viz">
+            <div class="eq__scale" aria-hidden="true"><span style="top:12%">+6 dB</span><span style="top:50%">0</span><span style="top:88%">−6 dB</span></div>
+            <canvas class="eq__canvas" data-eq-canvas role="img" aria-label="Equalizer curve and live spectrum for the selected preset"></canvas>
+            <ol class="eq__freqs" aria-hidden="true"><li>31</li><li>62</li><li>125</li><li>250</li><li>500</li><li>1k</li><li>2k</li><li>4k</li><li>8k</li><li>16k</li></ol>
+          </div>
+          <div class="eq__info">
+            <p class="eq__kicker">Preset</p>
+            <h3 class="eq__title" data-eq-title>Reference</h3>
+            <p class="eq__desc" data-eq-desc>Our studio target: flat through the mids with a touch of air above 4 kHz. What the engineer heard, you hear.</p>
+            <p class="eq__kicker">Best for</p>
+            <ul class="eq__tags" data-eq-tags><li>Mixing</li><li>Classical</li><li>Jazz</li></ul>
+            <button class="btn btn--ghost btn--sm eq__pause" type="button" data-eq-pause>Pause visualizer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Battery -->
+  <section class="battery section theme-light" id="battery" aria-labelledby="battery-title" data-battery>
+    <div class="battery__grid wrap">
+      <div class="battery__copy">
+        <p class="eyebrow">Battery</p>
+        <h2 id="battery-title" class="h2">Sixty hours. Ten minutes for six more.</h2>
+        <p class="lede">Measured at 50% volume with mixed music. Drag the slider to see what is left after a workday, a week of commutes or a long-haul flight.</p>
+        <div class="battery__stats">
+          <div><strong>48 h</strong><span>with noise cancelling</span></div>
+          <div><strong>60 h</strong><span>without noise cancelling</span></div>
+        </div>
+        <div class="quick">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+          <p><strong>10 min</strong> <span>on USB-C gives you 6 hours of playback.</span></p>
+        </div>
+      </div>
+
+      <figure class="chart">
+        <ul class="chart__legend">
+          <li><i class="dot dot--amber" aria-hidden="true"></i>ANC on</li>
+          <li><i class="dot dot--ink" aria-hidden="true"></i>ANC off</li>
+        </ul>
+        <svg class="chart__svg" viewBox="0 0 640 290" role="img" aria-label="Battery remaining over 60 hours: with ANC on it lasts 48 hours, with ANC off it lasts 60 hours">
+          <defs>
+            <linearGradient id="g-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D97706" stop-opacity=".28"/><stop offset="1" stop-color="#D97706" stop-opacity="0"/></linearGradient>
+          </defs>
+          <g class="chart__grid">
+            <path d="M56 24H616M56 79H616M56 134H616M56 189H616"/>
+            <path class="chart__axis" d="M56 244H616"/>
+          </g>
+          <g class="chart__ylabels">
+            <text x="44" y="28">100%</text><text x="44" y="138">50%</text><text x="44" y="248">0%</text>
+          </g>
+          <g class="chart__xlabels">
+            <text x="56" y="272">0 h</text><text x="168" y="272">12 h</text><text x="280" y="272">24 h</text><text x="392" y="272">36 h</text><text x="504" y="272">48 h</text><text x="616" y="272">60 h</text>
+          </g>
+          <path class="chart__area" d="M56 24L504 244H56Z"/>
+          <path class="bat-line bat-line--off" pathLength="1" d="M56 24L616 244"/>
+          <path class="bat-line bat-line--on" pathLength="1" d="M56 24L504 244"/>
+          <g class="chart__cursor">
+            <line data-bat-cursor x1="280" y1="24" x2="280" y2="244"/>
+            <circle class="chart__dot chart__dot--off" data-bat-dot-off cx="280" cy="156" r="7"/>
+            <circle class="chart__dot chart__dot--on" data-bat-dot-on cx="280" cy="134" r="7"/>
+          </g>
+        </svg>
+        <div class="chart__controls">
+          <div class="chart__rangehead">
+            <label for="bat-hours">Listening time</label>
+            <output for="bat-hours" data-bat-h>24 h</output>
+          </div>
+          <input class="range" type="range" id="bat-hours" min="0" max="60" step="1" value="24" data-bat-range>
+          <dl class="chart__read">
+            <div><dt>ANC on</dt><dd data-bat-on>50%</dd></div>
+            <div><dt>ANC off</dt><dd data-bat-off>60%</dd></div>
+          </dl>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Colors -->
+  <section class="colors section" id="colors" aria-labelledby="colors-title">
+    <div class="colors__grid wrap">
+      <div class="colors__visual">
+        <span class="colors__word" aria-hidden="true" data-finish-name>Bone</span>
+        <svg class="colors__product" viewBox="64 116 472 424" role="img" aria-label="Hushveld One in the selected finish"><use href="#hp-all"/></svg>
+      </div>
+      <div class="colors__copy">
+        <p class="eyebrow">Colors</p>
+        <h2 id="colors-title" class="h2">Four finishes. One quiet attitude.</h2>
+        <fieldset class="swatches">
+          <legend>Finish</legend>
+          <label class="swatch"><input type="radio" name="finish" value="bone" data-finish checked><span class="swatch__dot" style="--sw:#E9E4DA;--sw2:#9E9585"></span><span class="swatch__name">Bone</span></label>
+          <label class="swatch"><input type="radio" name="finish" value="obsidian" data-finish><span class="swatch__dot" style="--sw:#2A2A2E;--sw2:#0C0C0D"></span><span class="swatch__name">Obsidian</span></label>
+          <label class="swatch"><input type="radio" name="finish" value="ember" data-finish><span class="swatch__dot" style="--sw:#D97706;--sw2:#4A2202"></span><span class="swatch__name">Ember</span></label>
+          <label class="swatch"><input type="radio" name="finish" value="slate" data-finish><span class="swatch__dot" style="--sw:#4B5563;--sw2:#1C222B"></span><span class="swatch__name">Slate</span></label>
+        </fieldset>
+        <div class="finish">
+          <h3 class="finish__name" data-finish-name>Bone</h3>
+          <p class="finish__desc" data-finish-desc>Warm off-white aluminum with a soft-touch matte finish and amber trim.</p>
+          <p class="finish__stock"><span class="pulse" aria-hidden="true"></span>In stock · ships in 2 days</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specs -->
+  <section class="specs section" id="specs" aria-labelledby="specs-title">
+    <div class="specs__grid wrap">
+      <header class="section__head">
+        <p class="eyebrow">Specs</p>
+        <h2 id="specs-title" class="h2">Every number, on the record.</h2>
+        <p class="lede">Measured in our lab, published in full. No asterisks.</p>
+      </header>
+      <div class="specs__body">
+        <table class="spec-table">
+          <caption class="sr">Hushveld One technical specifications</caption>
+          <tbody>
+            <tr><th scope="row">Drivers</th><td>40 mm beryllium-coated dynamic</td></tr>
+            <tr><th scope="row">Frequency response</th><td>4 Hz – 40 kHz</td></tr>
+            <tr><th scope="row">Noise cancelling</th><td>Adaptive hybrid, 8 mics, up to 42 dB</td></tr>
+            <tr><th scope="row">Battery life</th><td>60 h with ANC off, 48 h with ANC on</td></tr>
+            <tr><th scope="row">Fast charge</th><td>10 min for 6 h of playback</td></tr>
+            <tr><th scope="row">Bluetooth</th><td>5.4 with multipoint for 2 devices</td></tr>
+            <tr><th scope="row">Codecs</th><td>LC3, AAC, SBC</td></tr>
+            <tr><th scope="row">Weight</th><td>248 g</td></tr>
+          </tbody>
+          <tbody id="specs-more" hidden>
+            <tr><th scope="row">Spatial audio</th><td>Head-tracked, with per-ear calibration</td></tr>
+            <tr><th scope="row">Controls</th><td>Capacitive swipe pad and one physical button</td></tr>
+            <tr><th scope="row">Water resistance</th><td>IPX4 sweat and splash resistant</td></tr>
+            <tr><th scope="row">Wired audio</th><td>USB-C digital and 3.5 mm analog</td></tr>
+            <tr><th scope="row">In the box</th><td>Folding case, USB-C cable, 3.5 mm cable, flight adapter</td></tr>
+          </tbody>
+        </table>
+        <button class="btn btn--ghost btn--sm specs__toggle" type="button" aria-expanded="false" aria-controls="specs-more" data-specs-toggle>
+          <span data-specs-label>Show all specs</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="reviews section" id="reviews" aria-labelledby="reviews-title">
+    <div class="reviews__grid wrap">
+      <aside class="score">
+        <p class="eyebrow">Reviews</p>
+        <h2 id="reviews-title" class="h2">Owners, unfiltered.</h2>
+        <p class="score__big">4.8 <span>out of 5</span></p>
+        <svg class="stars" viewBox="0 0 108 20" role="img" aria-label="5 out of 5 stars"><use href="#i-star" x="0" width="20" height="20"/><use href="#i-star" x="22" width="20" height="20"/><use href="#i-star" x="44" width="20" height="20"/><use href="#i-star" x="66" width="20" height="20"/><use href="#i-star" x="88" width="20" height="20"/></svg>
+        <p class="score__count">Based on 2,184 verified reviews</p>
+        <ul class="dist">
+          <li><span>5 stars</span><i style="--w:82%" aria-hidden="true"></i><span>82%</span></li>
+          <li><span>4 stars</span><i style="--w:12%" aria-hidden="true"></i><span>12%</span></li>
+          <li><span>3 stars</span><i style="--w:4%" aria-hidden="true"></i><span>4%</span></li>
+          <li><span>2 stars</span><i style="--w:1%" aria-hidden="true"></i><span>1%</span></li>
+          <li><span>1 star</span><i style="--w:1%" aria-hidden="true"></i><span>1%</span></li>
+        </ul>
+      </aside>
+
+      <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Customer reviews" data-carousel>
+        <ul class="carousel__track" tabindex="0" aria-label="Review cards" data-track>
+          <li class="review" role="group" aria-roledescription="slide" aria-label="1 of 6">
+            <svg class="stars stars--sm" viewBox="0 0 108 20" role="img" aria-label="5 out of 5 stars"><use href="#i-star" x="0" width="20" height="20"/><use href="#i-star" x="22" width="20" height="20"/><use href="#i-star" x="44" width="20" height="20"/><use href="#i-star" x="66" width="20" height="20"/><use href="#i-star" x="88" width="20" height="20"/></svg>
+            <h3>The quietest room I own</h3>
+            <p>I edit dialogue on trains now. The ANC kills the rumble without that pressure-in-your-ears feeling, and Reference mode is closer to my studio monitors than I expected.</p>
+            <footer class="review__who"><span class="avatar" style="--a:#D97706;--b:#7C2D12" aria-hidden="true">MO</span><span><strong>Maya O. · London</strong><small>Sound designer · Bone</small></span></footer>
+          </li>
+          <li class="review" role="group" aria-roledescription="slide" aria-label="2 of 6">
+            <svg class="stars stars--sm" viewBox="0 0 108 20" role="img" aria-label="5 out of 5 stars"><use href="#i-star" x="0" width="20" height="20"/><use href="#i-star" x="22" width="20" height="20"/><use href="#i-star" x="44" width="20" height="20"/><use href="#i-star" x="66" width="20" height="20"/><use href="#i-star" x="88" width="20" height="20"/></svg>
+            <h3>Two long-hauls, one charge</h3>
+            <p>Out and back across two continents on a single charge with ANC on the whole way. The pads stayed cool, which no other pair has managed.</p>
+            <footer class="review__who"><span class="avatar" style="--a:#4B5563;--b:#111827" aria-hidden="true">TL</span><span><strong>Teo L. · Stockholm</strong><small>Frequent flyer · Obsidian</small></span></footer>
+          </li>
+          <li class="review" role="group" aria-roledescription="slide" aria-label="3 of 6">
+            <svg class="stars stars--sm" viewBox="0 0 108 20" role="img" aria-label="5 out of 5 stars"><use href="#i-star" x="0" width="20" height="20"/><use href="#i-star" x="22" width="20" height="20"/><use href="#i-star" x="44" width="20" height="20"/><use href="#i-star" x="66" width="20" height="20"/><use href="#i-star" x="88" width="20" height="20"/></svg>
+            <h3>Calls finally sound like me</h3>
+            <p>Colleagues stopped asking me to repeat myself. The mics pick my voice out of an open-plan office as if they know which one is mine.</p>
+            <footer class="review__who"><span class="avatar" style="--a:#F59E0B;--b:#B45309" aria-hidden="true">PR</span><span><strong>Priya R. · Singapore</strong><small>Product manager · Ember</small></span></footer>
+          </li>
+          <li class="review" role="group" aria-roledescription="slide" aria-label="4 of 6">
+            <svg class="stars stars--sm" viewBox="0 0 108 20" role="img" aria-label="4 out of 5 stars"><use href="#i-star" x="0" width="20" height="20"/><use href="#i-star" x="22" width="20" height="20"/><use href="#i-star" x="44" width="20" height="20"/><use href="#i-star" x="66" width="20" height="20"/><use class="star-off" href="#i-star" x="88" width="20" height="20"/></svg>
+            <h3>Transparency mode is the hero</h3>
+            <p>One tap on the cup and traffic is back in the room. I would like a slightly firmer clamp for running, but for everything else they are perfect.</p>
+            <footer class="review__who"><span class="avatar" style="--a:#9CA3AF;--b:#374151" aria-hidden="true">JW</span><span><strong>Jonas W. · Munich</strong><small>Bike commuter · Slate</small></span></footer>
+          </li>
+          <li class="review" role="group" aria-roledescription="slide" aria-label="5 of 6">
+            <svg class="stars stars--sm" viewBox="0 0 108 20" role="img" aria-label="5 out of 5 stars"><use href="#i-star" x="0" width="20" height="20"/><use href="#i-star" x="22" width="20" height="20"/><use href="#i-star" x="44" width="20" height="20"/><use href="#i-star" x="66" width="20" height="20"/><use href="#i-star" x="88" width="20" height="20"/></svg>
+            <h3>Bass Lift without the mud</h3>
+            <p>Cellos stay cellos. The low end grows but the mids never get buried, and the magnetic pads mean I can swap them after a sweaty summer.</p>
+            <footer class="review__who"><span class="avatar" style="--a:#E9E4DA;--b:#A39B8C" aria-hidden="true">LF</span><span><strong>Lucía F. · Seville</strong><small>Music student · Bone</small></span></footer>
+          </li>
+          <li class="review" role="group" aria-roledescription="slide" aria-label="6 of 6">
+            <svg class="stars stars--sm" viewBox="0 0 108 20" role="img" aria-label="5 out of 5 stars"><use href="#i-star" x="0" width="20" height="20"/><use href="#i-star" x="22" width="20" height="20"/><use href="#i-star" x="44" width="20" height="20"/><use href="#i-star" x="66" width="20" height="20"/><use href="#i-star" x="88" width="20" height="20"/></svg>
+            <h3>Night mode saved my sleep</h3>
+            <p>Soft, warm and never shrill. I fall asleep with them on, and auto-pause stops the album the moment I do.</p>
+            <footer class="review__who"><span class="avatar" style="--a:#6B7280;--b:#0A0A0A" aria-hidden="true">KA</span><span><strong>Kenji A. · Tokyo</strong><small>Night-shift nurse · Obsidian</small></span></footer>
+          </li>
+        </ul>
+        <div class="carousel__nav">
+          <button class="icon-btn" type="button" aria-label="Previous review" data-prev><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="icon-btn" type="button" aria-label="Next review" data-next><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Buy box -->
+  <section class="buy section" id="buy" aria-labelledby="buy-title">
+    <div class="wrap">
+      <div class="buy__card">
+        <div class="buy__visual">
+          <svg class="buy__product" viewBox="64 116 472 424" role="img" aria-label="Hushveld One in the selected finish"><use href="#hp-all"/></svg>
+          <p class="buy__badge">Free engraving on the band</p>
+        </div>
+        <form class="buy__form" data-buy>
+          <p class="eyebrow">Order · Hushveld One</p>
+          <h2 id="buy-title" class="h2">Make it yours.</h2>
+          <p class="buy__sub">Wireless over-ear headphones in <span data-finish-name>Bone</span></p>
+          <p class="buy__price"><strong>$379</strong> <span>or 4 interest-free payments of $94.75</span></p>
+
+          <fieldset class="swatches swatches--compact">
+            <legend>Finish</legend>
+            <label class="swatch"><input type="radio" name="buy-finish" value="bone" data-finish checked><span class="swatch__dot" style="--sw:#E9E4DA;--sw2:#9E9585"></span><span class="sr">Bone</span></label>
+            <label class="swatch"><input type="radio" name="buy-finish" value="obsidian" data-finish><span class="swatch__dot" style="--sw:#2A2A2E;--sw2:#0C0C0D"></span><span class="sr">Obsidian</span></label>
+            <label class="swatch"><input type="radio" name="buy-finish" value="ember" data-finish><span class="swatch__dot" style="--sw:#D97706;--sw2:#4A2202"></span><span class="sr">Ember</span></label>
+            <label class="swatch"><input type="radio" name="buy-finish" value="slate" data-finish><span class="swatch__dot" style="--sw:#4B5563;--sw2:#1C222B"></span><span class="sr">Slate</span></label>
+          </fieldset>
+
+          <div class="buy__row">
+            <div class="qty">
+              <span class="qty__label" id="qty-label">Quantity</span>
+              <div class="qty__ctrl" role="group" aria-labelledby="qty-label">
+                <button class="qty__btn" type="button" aria-label="Decrease quantity" aria-disabled="true" data-qty="-1">−</button>
+                <output class="qty__val" aria-live="polite" data-qty-val>1</output>
+                <button class="qty__btn" type="button" aria-label="Increase quantity" data-qty="1">+</button>
+              </div>
+            </div>
+            <div class="total"><span>Total</span><strong data-total>$379</strong></div>
+          </div>
+
+          <button class="btn btn--primary btn--block add" type="submit" data-add>
+            <span class="add__spinner" aria-hidden="true"></span>
+            <span data-add-label>Add to bag</span>
+          </button>
+          <p class="sr" role="status" data-buy-status></p>
+
+          <ul class="perks">
+            <li>Free 2-day shipping</li>
+            <li>60-day returns</li>
+            <li>2-year warranty</li>
+          </ul>
+
+          <div class="faq">
+            <details>
+              <summary>What's in the box</summary>
+              <p>Hushveld One, a folding hard case, a 1 m USB-C cable, a 3.5 mm audio cable and a flight adapter.</p>
+            </details>
+            <details>
+              <summary>Shipping and returns</summary>
+              <p>Free 2-day shipping on every order. Changed your mind? Send them back within 60 days, even if you wore them on a flight.</p>
+            </details>
+            <details>
+              <summary>Warranty</summary>
+              <p>Two years of cover on parts and labor, plus a flat-fee battery replacement after that.</p>
+            </details>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__grid wrap">
+    <div class="footer__brand">
+      <a class="brand" href="#top" aria-label="Hushveld home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#D97706"/><path d="M9 19c0-6 3-10 7-10s7 4 7 10" fill="none" stroke="#0A0A0A" stroke-width="2.6" stroke-linecap="round"/><rect x="6.5" y="17" width="5" height="8.5" rx="2.5" fill="#0A0A0A"/><rect x="20.5" y="17" width="5" height="8.5" rx="2.5" fill="#0A0A0A"/></svg>
+        <span class="brand__name">Hushveld</span>
+      </a>
+      <p>Sound for people who would rather hear less of the world and more of the music.</p>
+    </div>
+    <nav class="footer__cols" aria-label="Footer">
+      <div><h3>Product</h3><ul><li><a href="#top">Hushveld One headphones</a></li><li><a href="#buy">Carry case</a></li><li><a href="#buy">Replacement pads</a></li><li><a href="#buy">Gift cards</a></li></ul></div>
+      <div><h3>Support</h3><ul><li><a href="#specs">Pairing guide</a></li><li><a href="#specs">Firmware updates</a></li><li><a href="#buy">Warranty claims</a></li><li><a href="#top">Contact us</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="#top">Our story</a></li><li><a href="#top">Careers</a></li><li><a href="#top">Press kit</a></li><li><a href="#top">Sustainability</a></li></ul></div>
+    </nav>
+    <form class="news" novalidate data-news>
+      <h3>Firmware notes, first.</h3>
+      <p>One email a month about updates, new tunings and early access.</p>
+      <label class="sr" for="news-email">Email address</label>
+      <div class="news__row">
+        <input id="news-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="news-status">
+        <button class="btn btn--primary btn--sm" type="submit">Subscribe</button>
+      </div>
+      <p class="news__status" id="news-status" role="status" data-news-status></p>
+    </form>
+  </div>
+  <div class="footer__legal wrap">
+    <p>© 2026 Hushveld Audio · Fictional brand created for this demo.</p>
+    <p><a href="#top">Privacy</a> <a href="#top">Terms</a></p>
+  </div>
+</footer>
+
+<script src="page-headphones-product.js"></script>
+</body>
+</html>

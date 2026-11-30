@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arcwyn · Shot tracking from your phone camera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+<link rel="stylesheet" href="page-shooting-app-tracker.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Icon sprite and the shared half-court drawing (300 x 282 units, rim at 150,31.5) -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-logo" viewBox="0 0 32 32">
+    <circle cx="16" cy="16" r="14" fill="#FF6B2C"/>
+    <path d="M2.5 16h27M16 2v28M7 6.5c5 5 5 14 0 19M25 6.5c-5 5-5 14 0 19" fill="none" stroke="#0B1020" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-star" viewBox="0 0 20 20"><path fill="currentColor" d="M10 1.6l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L10 15l-5.3 2.8 1.1-5.9L1.5 7.8l5.9-.8z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="M4.5 10.5l3.6 3.6 7.4-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4.5v11M4.5 10h11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 20 20"><path d="M7.5 4.5l5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="court-lines" viewBox="0 0 300 282">
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="1" y="1" width="298" height="280" rx="12"/>
+      <rect x="102" y="1" width="96" height="113"/>
+      <path d="M114 114a36 36 0 0 0 72 0"/>
+      <path d="M114 114a36 36 0 0 1 72 0" stroke-dasharray="5 6"/>
+      <path d="M18 1v84.2a142.5 142.5 0 0 0 264 0V1"/>
+      <path d="M126 31.5a24 24 0 0 0 48 0"/>
+      <path d="M132 24h36" stroke-width="2.5"/>
+      <circle cx="150" cy="31.5" r="4.5"/>
+      <path d="M114 281a36 36 0 0 1 72 0"/>
+    </g>
+  </symbol>
+</svg>
+
+<header class="nav" id="top">
+  <div class="wrap nav__inner">
+    <a class="brand" href="#top" aria-label="Arcwyn home">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg>
+      <span class="brand__word">Arcwyn</span>
+    </a>
+    <nav class="nav__menu" id="nav-menu" aria-label="Primary">
+      <ul class="nav__links">
+        <li><a href="#tracking">Tracking</a></li>
+        <li><a href="#drills">Drills</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--ghost btn--sm nav__login" href="#pricing">Log in</a>
+      <a class="btn btn--primary btn--sm" href="#cta">Start free trial</a>
+      <button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__bg" aria-hidden="true">
+      <svg class="hero__court" viewBox="0 0 300 282" focusable="false"><use href="#court-lines" width="300" height="282"/></svg>
+    </div>
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="eyebrow__tag">New</span> Now tracking arc angle and release time</p>
+        <h1 id="hero-title">Every make. Every miss. <span class="grad">Counted.</span></h1>
+        <p class="lede">Lean your phone against your bag, start a session and shoot. Arcwyn spots every make and miss from the camera, plots it on your court and shows you where your shot is heating up.</p>
+        <div class="hero__ctas" id="hero-ctas">
+          <a class="btn btn--primary btn--lg" href="#cta">Start free trial</a>
+          <a class="btn btn--ghost btn--lg" href="#how">See how it tracks</a>
+        </div>
+        <p class="hero__fine">14 days of Pro free · No card for the Free plan</p>
+        <ul class="proof">
+          <li>
+            <span class="stars" style="--rating:94%" role="img" aria-label="4.7 out of 5 stars">
+              <span class="stars__row" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+              <span class="stars__row stars__fill" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+            </span>
+            <span><strong>4.7</strong> 12,480 ratings</span>
+          </li>
+          <li><strong>41M</strong> shots tracked</li>
+          <li><strong>1,900+</strong> teams and clubs</li>
+        </ul>
+      </div>
+
+      <div class="hero__device">
+        <div class="hero__halo" aria-hidden="true"></div>
+        <div class="phone">
+          <svg class="phone__svg" id="phone-svg" viewBox="0 0 360 760" role="img" aria-labelledby="phone-title phone-desc">
+            <title id="phone-title">Arcwyn live session</title>
+            <desc id="phone-desc">A phone screen plots each shot on a half court: green dots are makes, red crosses are misses, and the session percentage updates after every shot.</desc>
+            <defs>
+              <linearGradient id="ph-frame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#36437A"/><stop offset=".5" stop-color="#141C3C"/><stop offset="1" stop-color="#2C3868"/></linearGradient>
+              <linearGradient id="ph-screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1532"/><stop offset="1" stop-color="#070B18"/></linearGradient>
+              <radialGradient id="ph-glow" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#FF6B2C" stop-opacity=".24"/><stop offset="1" stop-color="#FF6B2C" stop-opacity="0"/></radialGradient>
+              <linearGradient id="ph-cta" x1="0" x2="1"><stop offset="0" stop-color="#FF6B2C"/><stop offset="1" stop-color="#FF9152"/></linearGradient>
+            </defs>
+            <rect x="1" y="1" width="358" height="758" rx="60" fill="url(#ph-frame)"/>
+            <rect x="11" y="11" width="338" height="738" rx="50" fill="url(#ph-screen)"/>
+            <rect x="11" y="11" width="338" height="320" rx="50" fill="url(#ph-glow)"/>
+            <rect x="136" y="24" width="88" height="26" rx="13" fill="#02040A"/>
+            <text class="ph-status" x="44" y="43">9:41</text>
+            <g fill="#E9EEFF">
+              <rect x="266" y="36" width="3.5" height="5" rx="1"/><rect x="271.5" y="34" width="3.5" height="7" rx="1"/><rect x="277" y="32" width="3.5" height="9" rx="1"/><rect x="282.5" y="30" width="3.5" height="11" rx="1"/>
+              <rect x="294" y="30" width="24" height="12" rx="3.5" fill="none" stroke="#E9EEFF" stroke-opacity=".6"/><rect x="296.5" y="32.5" width="16" height="7" rx="2"/>
+            </g>
+
+            <circle class="ph-live" cx="40" cy="86" r="5"/>
+            <text class="ph-title" x="54" y="91">Live session</text>
+            <text class="ph-sub" x="320" y="91" text-anchor="end">Court 2</text>
+
+            <rect class="ph-card" x="28" y="108" width="304" height="96" rx="20"/>
+            <text class="ph-label" x="46" y="134">Session FG%</text>
+            <text class="ph-big" x="44" y="184" id="ph-pct">0%</text>
+            <text class="ph-label" x="212" y="134" text-anchor="middle">Streak</text>
+            <text class="ph-mid" x="212" y="168" text-anchor="middle" id="ph-streak">0</text>
+            <text class="ph-small" x="212" y="190" text-anchor="middle">in a row</text>
+            <text class="ph-label" x="314" y="134" text-anchor="end">Makes</text>
+            <text class="ph-mid" x="314" y="168" text-anchor="end" id="ph-makes">0/0</text>
+            <text class="ph-small" x="314" y="190" text-anchor="end" id="ph-three">3PT 0%</text>
+
+            <g transform="translate(30 222)">
+              <rect class="ph-court" width="300" height="282" rx="12"/>
+              <use href="#court-lines" width="300" height="282" class="ph-lines"/>
+              <circle class="ph-rim" id="ph-rim" cx="150" cy="31.5" r="7"/>
+              <g id="ph-dots"></g>
+              <g id="ph-flights"></g>
+              <g class="ph-toast" id="ph-toast">
+                <rect class="ph-toast__bg" x="64" y="116" width="172" height="48" rx="24"/>
+                <text class="ph-toast__txt" x="150" y="146" text-anchor="middle">Session saved</text>
+              </g>
+            </g>
+
+            <text class="ph-label" x="30" y="532">Last 10 shots</text>
+            <text class="ph-small" x="330" y="532" text-anchor="end" id="ph-last">Warming up</text>
+            <g id="ph-chips" transform="translate(40 556)"></g>
+
+            <rect class="ph-card" x="28" y="582" width="304" height="76" rx="18"/>
+            <text class="ph-label" x="46" y="605">Hot zone</text>
+            <text class="ph-val" x="46" y="628" id="ph-hot">Warming up</text>
+            <text class="ph-small" x="46" y="647" id="ph-hot-sub">3 shots per zone</text>
+            <text class="ph-label" x="212" y="605">Arc</text>
+            <text class="ph-val" x="212" y="632" id="ph-arc">47°</text>
+            <text class="ph-label" x="266" y="605">Release</text>
+            <text class="ph-val" x="266" y="632" id="ph-rel">0.46s</text>
+
+            <rect x="40" y="676" width="280" height="48" rx="24" fill="url(#ph-cta)"/>
+            <text class="ph-cta" x="180" y="706" text-anchor="middle">End session</text>
+            <rect x="130" y="736" width="100" height="5" rx="2.5" fill="#E9EEFF" fill-opacity=".5"/>
+          </svg>
+        </div>
+        <div class="float float--a" aria-hidden="true">
+          <span class="float__label">Release time</span>
+          <strong>0.46s</strong>
+          <span class="float__delta">−0.08s this week</span>
+        </div>
+        <div class="float float--b" aria-hidden="true">
+          <span class="float__label">Corner 3</span>
+          <strong>+11 pts</strong>
+          <span class="float__delta">in 30 days</span>
+        </div>
+        <button class="sim-btn" id="sim-btn" type="button" data-state="live">
+          <span class="sim-btn__dot" aria-hidden="true"></span><span id="sim-btn-label">Pause live demo</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRUST ============ -->
+  <section class="trust" aria-labelledby="trust-title">
+    <div class="wrap">
+      <p class="trust__title" id="trust-title">Tracking shots for 1,900+ high school, club and college programs</p>
+      <ul class="trust__list">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="currentColor"/></svg>Brennick Kestrels</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>Marrowby Prep</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7z" fill="currentColor"/></svg>Cedarholt Youth Club</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l10 18H2z" fill="currentColor"/></svg>Quarrow Lions</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l10 10-10 10L2 12z" fill="currentColor"/></svg>Port Velling Academy</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16v10a8 8 0 01-16 0z" fill="currentColor"/></svg>Tessmoor Elite</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ TRACKING ============ -->
+  <section class="section" id="tracking" aria-labelledby="tracking-title">
+    <div class="wrap">
+      <header class="section__head reveal">
+        <p class="kicker">Shot tracking</p>
+        <h2 id="tracking-title">See exactly where your shot runs hot.</h2>
+        <p class="section__lede">Every session builds your chart. Switch the range to see how today stacks up against the last week and the last month.</p>
+      </header>
+
+      <div class="tabs reveal" role="tablist" aria-label="Time range">
+        <button class="tabs__btn" type="button" role="tab" id="tab-session" aria-selected="true" aria-controls="tracker-panel" data-range="session">Last session</button>
+        <button class="tabs__btn" type="button" role="tab" id="tab-week" aria-selected="false" aria-controls="tracker-panel" tabindex="-1" data-range="week">7 days</button>
+        <button class="tabs__btn" type="button" role="tab" id="tab-month" aria-selected="false" aria-controls="tracker-panel" tabindex="-1" data-range="month">30 days</button>
+      </div>
+
+      <div class="tracker" id="tracker-panel" role="tabpanel" aria-labelledby="tab-session" tabindex="0">
+        <ul class="kpis">
+          <li class="kpi reveal" style="--i:0"><span class="kpi__label">Field goal %</span><strong class="kpi__value" id="k-fg">52.5%</strong><span class="kpi__sub"><span id="k-fg-delta">+10</span> pts since start</span></li>
+          <li class="kpi reveal" style="--i:1"><span class="kpi__label">Shots tracked</span><strong class="kpi__value" id="k-att">80</strong><span class="kpi__sub"><span id="k-makes">42</span> makes</span></li>
+          <li class="kpi reveal" style="--i:2"><span class="kpi__label">3-point %</span><strong class="kpi__value" id="k-three">45%</strong><span class="kpi__sub"><span id="k-three-m">18</span> of <span id="k-three-a">40</span> from deep</span></li>
+          <li class="kpi kpi--best reveal" style="--i:3"><span class="kpi__label">Hottest zone</span><strong class="kpi__value" id="k-best">Paint</strong><span class="kpi__sub"><span id="k-best-pct">67%</span> on <span id="k-best-att">18</span> shots</span></li>
+        </ul>
+
+        <div class="tracker__grid">
+          <article class="panel panel--line reveal" aria-labelledby="line-title">
+            <header class="panel__head">
+              <div>
+                <h3 id="line-title">FG% over time</h3>
+                <p class="panel__cap" id="line-cap">FG% per 10-shot block</p>
+              </div>
+              <p class="legend"><span class="legend__sw legend__sw--line" aria-hidden="true"></span>Your FG% <span class="legend__sw legend__sw--avg" aria-hidden="true"></span>Range average</p>
+            </header>
+            <div class="chart" id="line-wrap">
+              <svg class="chart__svg" id="line-chart" viewBox="0 0 640 380" role="group" aria-label="Line chart of field goal percentage over the selected range"></svg>
+              <div class="tip" id="line-tip" aria-hidden="true"></div>
+            </div>
+            <dl class="insights">
+              <div class="insight insight--peak"><dt>Peak</dt><dd><strong id="in-peak">70%</strong><span id="in-peak-at">Shots 41–50</span></dd></div>
+              <div class="insight insight--low"><dt>Low point</dt><dd><strong id="in-low">40%</strong><span id="in-low-at">Shots 1–10</span></dd></div>
+              <div class="insight"><dt>Swing</dt><dd><strong id="in-swing">30 pts</strong><span>peak to low</span></dd></div>
+            </dl>
+          </article>
+
+          <article class="panel reveal" style="--i:1" aria-labelledby="zones-title">
+            <header class="panel__head">
+              <div>
+                <h3 id="zones-title">Zone breakdown</h3>
+                <p class="panel__cap">Hover, tap or tab to a zone for the split</p>
+              </div>
+              <p class="heat" aria-hidden="true"><span>Cold</span><span class="heat__bar"></span><span>Hot</span></p>
+            </header>
+            <div class="chart chart--court" id="zone-wrap">
+              <svg class="zone-svg" viewBox="0 0 300 282" role="group" aria-label="Shooting zones on a half court">
+                <defs><clipPath id="zone-clip"><rect width="300" height="282" rx="12"/></clipPath></defs>
+                <rect class="zone-bg" width="300" height="282" rx="12"/>
+                <g clip-path="url(#zone-clip)">
+                  <path class="zone" data-zone="threeL" tabindex="0" role="img" aria-label="Left 3" d="M0 0H18V85.2A142.5 142.5 0 0 0 96.6 163.6L48.8 282H0Z"/>
+                  <path class="zone" data-zone="threeT" tabindex="0" role="img" aria-label="Top 3" d="M96.6 163.6A142.5 142.5 0 0 0 203.4 163.6L251.2 282H48.8Z"/>
+                  <path class="zone" data-zone="threeR" tabindex="0" role="img" aria-label="Right 3" d="M300 0H282V85.2A142.5 142.5 0 0 1 203.4 163.6L251.2 282H300Z"/>
+                  <path class="zone" data-zone="midL" tabindex="0" role="img" aria-label="Left mid-range" d="M18 0H102V114H150V174A142.5 142.5 0 0 1 18 85.2Z"/>
+                  <path class="zone" data-zone="midR" tabindex="0" role="img" aria-label="Right mid-range" d="M282 0H198V114H150V174A142.5 142.5 0 0 0 282 85.2Z"/>
+                  <path class="zone" data-zone="paint" tabindex="0" role="img" aria-label="Paint" d="M102 0H198V114H102Z"/>
+                </g>
+                <use href="#court-lines" width="300" height="282" class="zone-lines"/>
+                <text class="zone-pct" data-for="paint" x="150" y="80">67%</text>
+                <text class="zone-pct" data-for="midL" x="60" y="112">50%</text>
+                <text class="zone-pct" data-for="midR" x="240" y="112">58%</text>
+                <text class="zone-pct" data-for="threeL" x="36" y="212">36%</text>
+                <text class="zone-pct" data-for="threeT" x="150" y="236">42%</text>
+                <text class="zone-pct" data-for="threeR" x="264" y="212">57%</text>
+              </svg>
+              <div class="tip" id="zone-tip" aria-hidden="true"></div>
+            </div>
+            <ul class="zlist" id="zone-list" aria-label="Field goal percentage by zone"></ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DRILLS ============ -->
+  <section class="section section--alt" id="drills" aria-labelledby="drills-title">
+    <div class="wrap">
+      <header class="section__head reveal">
+        <p class="kicker">Drill library</p>
+        <h2 id="drills-title">Drills built by shooting coaches, graded by your camera.</h2>
+        <p class="section__lede">Pick a drill, hit start and Arcwyn scores every rep. Add a few to your plan and it builds tonight's session.</p>
+      </header>
+
+      <div class="carousel reveal" role="region" aria-roledescription="carousel" aria-label="Drill library">
+        <div class="carousel__bar">
+          <p class="plan-status" id="plan-status" aria-live="polite">Your plan is empty. Add a drill to build a session.</p>
+          <div class="carousel__ctrl">
+            <span class="carousel__count" id="drill-count">1 / 6</span>
+            <button class="icon-btn icon-btn--prev" id="drill-prev" type="button" aria-label="Previous drills"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#i-chev"/></svg></button>
+            <button class="icon-btn" id="drill-next" type="button" aria-label="Next drills"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#i-chev"/></svg></button>
+          </div>
+        </div>
+
+        <ul class="carousel__track" id="drill-track" tabindex="0" aria-label="Drills">
+          <li class="drill drill--form">
+            <div class="drill__art">
+              <svg viewBox="0 0 300 200" aria-hidden="true" focusable="false">
+                <use href="#court-lines" width="300" height="282" class="drill__lines"/>
+                <path class="drill__path" d="M150 104V56"/>
+                <circle class="spot" cx="150" cy="56" r="8"/><circle class="spot" cx="150" cy="80" r="8"/><circle class="spot" cx="150" cy="104" r="8"/>
+              </svg>
+            </div>
+            <div class="drill__body">
+              <span class="pill">Form Shooting</span>
+              <h3>One-Hand Form Ladder</h3>
+              <p>Start a step from the rim with your guide hand off the ball. Every five makes moves you back a step, and Arcwyn grades the arc on each rep.</p>
+              <ul class="drill__meta"><li><strong>8</strong> min</li><li><strong>50</strong> shots</li><li>Beginner</li></ul>
+              <div class="drill__foot">
+                <span class="drill__target">Target <strong>70%</strong></span>
+                <button class="btn-add" type="button" aria-pressed="false" data-minutes="8"><svg class="btn-add__plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg><svg class="btn-add__check" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="btn-add__label">Add to plan</span></button>
+              </div>
+            </div>
+          </li>
+          <li class="drill drill--form">
+            <div class="drill__art">
+              <svg viewBox="0 0 300 200" aria-hidden="true" focusable="false">
+                <use href="#court-lines" width="300" height="282" class="drill__lines"/>
+                <circle class="drill__ring" cx="150" cy="114" r="20"/>
+                <circle class="spot" cx="150" cy="114" r="9"/>
+              </svg>
+            </div>
+            <div class="drill__body">
+              <span class="pill">Form Shooting</span>
+              <h3>Free Throw Pressure Ladder</h3>
+              <p>Hit two in a row to climb a level, miss twice and drop one. Crowd noise and a shot clock kick in on the last three levels.</p>
+              <ul class="drill__meta"><li><strong>10</strong> min</li><li><strong>40</strong> shots</li><li>All levels</li></ul>
+              <div class="drill__foot">
+                <span class="drill__target">Target <strong>80%</strong></span>
+                <button class="btn-add" type="button" aria-pressed="false" data-minutes="10"><svg class="btn-add__plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg><svg class="btn-add__check" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="btn-add__label">Add to plan</span></button>
+              </div>
+            </div>
+          </li>
+          <li class="drill drill--catch">
+            <div class="drill__art">
+              <svg viewBox="0 0 300 200" aria-hidden="true" focusable="false">
+                <use href="#court-lines" width="300" height="282" class="drill__lines"/>
+                <path class="drill__path" d="M10 44L42 142L150 186L258 142L290 44"/>
+                <circle class="spot" cx="10" cy="44" r="8"/><circle class="spot" cx="42" cy="142" r="8"/><circle class="spot" cx="150" cy="186" r="8"/><circle class="spot" cx="258" cy="142" r="8"/><circle class="spot" cx="290" cy="44" r="8"/>
+              </svg>
+            </div>
+            <div class="drill__body">
+              <span class="pill">Catch-and-Shoot</span>
+              <h3>Five-Spot Spot-Up</h3>
+              <p>Fifteen catch-and-shoot threes from each spot, corner to corner. Release time is logged from the catch to the top of your shot.</p>
+              <ul class="drill__meta"><li><strong>12</strong> min</li><li><strong>75</strong> shots</li><li>Intermediate</li></ul>
+              <div class="drill__foot">
+                <span class="drill__target">Target <strong>40%</strong></span>
+                <button class="btn-add" type="button" aria-pressed="false" data-minutes="12"><svg class="btn-add__plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg><svg class="btn-add__check" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="btn-add__label">Add to plan</span></button>
+              </div>
+            </div>
+          </li>
+          <li class="drill drill--catch">
+            <div class="drill__art">
+              <svg viewBox="0 0 300 200" aria-hidden="true" focusable="false">
+                <use href="#court-lines" width="300" height="282" class="drill__lines"/>
+                <path class="drill__path" d="M10 60L40 150Q150 205 260 150L290 60"/>
+                <circle class="spot" cx="10" cy="60" r="8"/><circle class="spot spot--ghost" cx="40" cy="150" r="7"/><circle class="spot spot--ghost" cx="260" cy="150" r="7"/><circle class="spot" cx="290" cy="60" r="8"/>
+              </svg>
+            </div>
+            <div class="drill__body">
+              <span class="pill">Catch-and-Shoot</span>
+              <h3>Corner Relocate</h3>
+              <p>Shoot from the corner, sprint to the wing, then cross to the opposite corner. Built to train your feet as much as your shot.</p>
+              <ul class="drill__meta"><li><strong>10</strong> min</li><li><strong>60</strong> shots</li><li>Advanced</li></ul>
+              <div class="drill__foot">
+                <span class="drill__target">Target <strong>38%</strong></span>
+                <button class="btn-add" type="button" aria-pressed="false" data-minutes="10"><svg class="btn-add__plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg><svg class="btn-add__check" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="btn-add__label">Add to plan</span></button>
+              </div>
+            </div>
+          </li>
+          <li class="drill drill--dribble">
+            <div class="drill__art">
+              <svg viewBox="0 0 300 200" aria-hidden="true" focusable="false">
+                <use href="#court-lines" width="300" height="282" class="drill__lines"/>
+                <path class="drill__path" d="M150 190Q118 160 106 118M150 190Q182 160 194 118"/>
+                <circle class="spot spot--ghost" cx="150" cy="190" r="7"/><circle class="spot" cx="106" cy="118" r="8"/><circle class="spot" cx="194" cy="118" r="8"/>
+              </svg>
+            </div>
+            <div class="drill__body">
+              <span class="pill">Off the Dribble</span>
+              <h3>Elbow Pull-Up Series</h3>
+              <p>Attack from the top with one or two dribbles and rise at either elbow. The chart splits your makes by dribble hand.</p>
+              <ul class="drill__meta"><li><strong>12</strong> min</li><li><strong>60</strong> shots</li><li>Intermediate</li></ul>
+              <div class="drill__foot">
+                <span class="drill__target">Target <strong>48%</strong></span>
+                <button class="btn-add" type="button" aria-pressed="false" data-minutes="12"><svg class="btn-add__plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg><svg class="btn-add__check" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="btn-add__label">Add to plan</span></button>
+              </div>
+            </div>
+          </li>
+          <li class="drill drill--dribble">
+            <div class="drill__art">
+              <svg viewBox="0 0 300 200" aria-hidden="true" focusable="false">
+                <use href="#court-lines" width="300" height="282" class="drill__lines"/>
+                <path class="drill__path" d="M86 124L54 166M214 124L246 166"/>
+                <circle class="spot spot--ghost" cx="86" cy="124" r="7"/><circle class="spot" cx="54" cy="166" r="8"/><circle class="spot spot--ghost" cx="214" cy="124" r="7"/><circle class="spot" cx="246" cy="166" r="8"/>
+              </svg>
+            </div>
+            <div class="drill__body">
+              <span class="pill">Off the Dribble</span>
+              <h3>Step-Back Wing Reps</h3>
+              <p>Jab, step back and fire from the wing three. Arcwyn flags the reps where your balance drifts on the landing.</p>
+              <ul class="drill__meta"><li><strong>9</strong> min</li><li><strong>45</strong> shots</li><li>Advanced</li></ul>
+              <div class="drill__foot">
+                <span class="drill__target">Target <strong>36%</strong></span>
+                <button class="btn-add" type="button" aria-pressed="false" data-minutes="9"><svg class="btn-add__plus" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg><svg class="btn-add__check" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="btn-add__label">Add to plan</span></button>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT TRACKS ============ -->
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <header class="section__head section__head--center reveal">
+        <p class="kicker">How it tracks</p>
+        <h2 id="how-title">Three steps. No sensors.</h2>
+        <p class="section__lede">Arcwyn uses the camera you already own. No smart ball, no wristband, no rebounder to rent.</p>
+      </header>
+      <ol class="steps">
+        <li class="step reveal" style="--i:0">
+          <div class="step__art">
+            <svg viewBox="0 0 280 150" aria-hidden="true" focusable="false">
+              <defs><linearGradient id="cone-grad" x1="0" x2="1"><stop offset="0" stop-color="#FF6B2C" stop-opacity=".5"/><stop offset="1" stop-color="#FF6B2C" stop-opacity="0"/></linearGradient></defs>
+              <path d="M80 62L232 24V110Z" fill="url(#cone-grad)"/>
+              <rect x="244" y="14" width="6" height="66" rx="2" fill="#E9EEFF" fill-opacity=".5"/>
+              <path d="M220 70l4 20h16l4-20" fill="none" stroke="#E9EEFF" stroke-opacity=".4" stroke-width="1.5"/>
+              <ellipse cx="232" cy="68" rx="13" ry="4" fill="none" stroke="#FF6B2C" stroke-width="3"/>
+              <path d="M48 110l-9 18M72 110l9 18" stroke="#E9EEFF" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="40" y="32" width="40" height="78" rx="9" fill="#18224A" stroke="#E9EEFF" stroke-opacity=".45" stroke-width="2"/>
+              <circle cx="71" cy="44" r="3.5" fill="#20E3B2"/>
+              <path d="M28 130h66" stroke="#E9EEFF" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="step__num">01</span>
+          <h3>Prop up your phone</h3>
+          <p>Lean it against your bag or a water bottle at the baseline, camera facing the rim. Arcwyn frames the hoop for you.</p>
+        </li>
+        <li class="step reveal" style="--i:1">
+          <div class="step__art">
+            <svg viewBox="0 0 280 150" aria-hidden="true" focusable="false">
+              <path d="M76 84Q146 -14 216 52" fill="none" stroke="#FF6B2C" stroke-width="2.5" stroke-dasharray="1 8" stroke-linecap="round"/>
+              <circle cx="70" cy="104" r="20" fill="#FF6B2C"/>
+              <path d="M50 104h40M70 84v40M57 90q9 14 0 28M83 90q-9 14 0 28" fill="none" stroke="#0B1020" stroke-width="2"/>
+              <rect x="44" y="78" width="52" height="52" rx="6" fill="none" stroke="#20E3B2" stroke-width="2" stroke-dasharray="6 5"/>
+              <rect x="44" y="58" width="64" height="17" rx="4" fill="#20E3B2"/>
+              <text class="art-tag" x="50" y="70.5">ball 0.99</text>
+              <rect x="196" y="40" width="52" height="34" rx="6" fill="none" stroke="#3B82F6" stroke-width="2" stroke-dasharray="6 5"/>
+              <ellipse cx="222" cy="58" rx="13" ry="4" fill="none" stroke="#FF6B2C" stroke-width="3"/>
+              <rect x="196" y="20" width="58" height="17" rx="4" fill="#3B82F6"/>
+              <text class="art-tag" x="202" y="32.5">rim 0.97</text>
+            </svg>
+          </div>
+          <span class="step__num">02</span>
+          <h3>Shoot like you always do</h3>
+          <p>On-device vision finds the ball, the rim and your feet 60 times a second, so every make, miss and spot is logged without a tap.</p>
+        </li>
+        <li class="step reveal" style="--i:2">
+          <div class="step__art">
+            <svg viewBox="0 0 280 150" aria-hidden="true" focusable="false">
+              <rect x="40" y="8" width="200" height="134" rx="12" fill="#0F1838"/>
+              <g fill="none" stroke="#E9EEFF" stroke-opacity=".25" stroke-width="1.5">
+                <path d="M52 8v42a88 88 0 0 0 176 0V8"/>
+                <rect x="112" y="8" width="56" height="62"/>
+              </g>
+              <circle cx="140" cy="24" r="4.5" fill="none" stroke="#FF6B2C" stroke-width="2"/>
+              <g fill="#20E3B2" stroke="#0B1020" stroke-width="1.2">
+                <circle cx="132" cy="48" r="5"/><circle cx="160" cy="58" r="5"/><circle cx="92" cy="88" r="5"/><circle cx="200" cy="76" r="5"/><circle cx="142" cy="126" r="5"/><circle cx="62" cy="36" r="5"/><circle cx="214" cy="112" r="5"/>
+              </g>
+              <path d="M106 98l8 8M114 98l-8 8M206 36l8 8M214 36l-8 8M170 114l8 8M178 114l-8 8" stroke="#FF4D6D" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="step__num">03</span>
+          <h3>Read your chart</h3>
+          <p>Shots land on your court map the moment they drop. Zone splits, arc and release time are waiting when you pick the phone back up.</p>
+        </li>
+      </ol>
+      <ul class="facts reveal">
+        <li><strong>98.1%</strong><span>make and miss accuracy in lab testing</span></li>
+        <li><strong>60 fps</strong><span>on-device vision</span></li>
+        <li><strong>0</strong><span>sensors or wearables</span></li>
+        <li><strong>Offline</strong><span>syncs when you are back online</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ REVIEWS ============ -->
+  <section class="section section--alt" id="reviews" aria-labelledby="reviews-title">
+    <div class="wrap">
+      <header class="section__head reveal">
+        <p class="kicker">Reviews</p>
+        <h2 id="reviews-title">Coaches run practice on it. Players can't put it down.</h2>
+        <p class="section__lede">Rated 4.7 by players, parents and coaches who log their shots every week.</p>
+      </header>
+      <div class="reviews">
+        <aside class="rating reveal" aria-label="Average rating">
+          <p class="rating__score">4.7</p>
+          <span class="stars stars--lg" style="--rating:94%" role="img" aria-label="4.7 out of 5 stars">
+            <span class="stars__row" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+            <span class="stars__row stars__fill" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+          </span>
+          <p class="rating__count">12,480 ratings</p>
+          <ul class="rating__bars">
+            <li><span>5</span><span class="bar"><i style="--w:78%"></i></span><span>78%</span></li>
+            <li><span>4</span><span class="bar"><i style="--w:14%"></i></span><span>14%</span></li>
+            <li><span>3</span><span class="bar"><i style="--w:5%"></i></span><span>5%</span></li>
+            <li><span>2</span><span class="bar"><i style="--w:2%"></i></span><span>2%</span></li>
+            <li><span>1</span><span class="bar"><i style="--w:1%"></i></span><span>1%</span></li>
+          </ul>
+        </aside>
+        <div class="reviews__main">
+          <div class="seg reveal" role="group" aria-label="Filter reviews">
+            <button class="seg__btn" type="button" aria-pressed="true" data-filter="all">All</button>
+            <button class="seg__btn" type="button" aria-pressed="false" data-filter="coach">Coaches</button>
+            <button class="seg__btn" type="button" aria-pressed="false" data-filter="player">Players</button>
+          </div>
+          <ul class="rcards">
+            <li class="rcard reveal" data-role="coach">
+              <span class="stars stars--sm" style="--rating:100%" role="img" aria-label="5 out of 5 stars"><span class="stars__row stars__fill stars__fill--solid" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span></span>
+              <blockquote><p>We went from guessing to knowing. My guards saw their corner three was 11 points worse than the wing and fixed it in three weeks.</p></blockquote>
+              <div class="rcard__who"><span class="avatar" style="--a:#FF6B2C;--b:#FFB36B" aria-hidden="true">DW</span><span><strong>Dana Whitlow</strong><span>Head coach, Brennick girls varsity</span></span><span class="tag tag--coach">Coach</span></div>
+            </li>
+            <li class="rcard reveal" style="--i:1" data-role="player">
+              <span class="stars stars--sm" style="--rating:100%" role="img" aria-label="5 out of 5 stars"><span class="stars__row stars__fill stars__fill--solid" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span></span>
+              <blockquote><p>I get 300 shots up before school and the app counts every one. Watching my chart turn green is honestly addictive.</p></blockquote>
+              <div class="rcard__who"><span class="avatar" style="--a:#20E3B2;--b:#3B82F6" aria-hidden="true">MA</span><span><strong>Malik Arden</strong><span>Point guard, 16</span></span><span class="tag tag--player">Player</span></div>
+            </li>
+            <li class="rcard reveal" data-role="coach">
+              <span class="stars stars--sm" style="--rating:100%" role="img" aria-label="5 out of 5 stars"><span class="stars__row stars__fill stars__fill--solid" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span></span>
+              <blockquote><p>The Team plan replaced our clipboard charts. I assign drills on Sunday night and check the results before Monday practice.</p></blockquote>
+              <div class="rcard__who"><span class="avatar" style="--a:#3B82F6;--b:#8B5CF6" aria-hidden="true">TR</span><span><strong>Theo Ramires</strong><span>Program director, Marrowby Prep</span></span><span class="tag tag--coach">Coach</span></div>
+            </li>
+            <li class="rcard reveal" style="--i:1" data-role="player">
+              <span class="stars stars--sm" style="--rating:80%" role="img" aria-label="4 out of 5 stars"><span class="stars__row" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span class="stars__row stars__fill" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span></span>
+              <blockquote><p>The release time stat changed my catch-and-shoot. I was at 0.71 seconds in September, now I'm at 0.48.</p></blockquote>
+              <div class="rcard__who"><span class="avatar" style="--a:#FF4D6D;--b:#FF6B2C" aria-hidden="true">JK</span><span><strong>Jo Kessling</strong><span>College walk-on</span></span><span class="tag tag--player">Player</span></div>
+            </li>
+            <li class="rcard reveal" data-role="player">
+              <span class="stars stars--sm" style="--rating:100%" role="img" aria-label="5 out of 5 stars"><span class="stars__row stars__fill stars__fill--solid" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span></span>
+              <blockquote><p>Tracking works even in our dim church gym. My free throws went from 61% to 78% over the summer.</p></blockquote>
+              <div class="rcard__who"><span class="avatar" style="--a:#FFC94D;--b:#FF6B2C" aria-hidden="true">PN</span><span><strong>Priya Nand</strong><span>Shooting guard, 14</span></span><span class="tag tag--player">Player</span></div>
+            </li>
+            <li class="rcard reveal" style="--i:1" data-role="coach">
+              <span class="stars stars--sm" style="--rating:80%" role="img" aria-label="4 out of 5 stars"><span class="stars__row" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span class="stars__row stars__fill" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span></span>
+              <blockquote><p>My 12U kids now compete on the shooting leaderboard instead of their phones. Parents ask me for the drill list every week.</p></blockquote>
+              <div class="rcard__who"><span class="avatar" style="--a:#20E3B2;--b:#22D3EE" aria-hidden="true">EH</span><span><strong>Evan Holt</strong><span>12U club coach</span></span><span class="tag tag--coach">Coach</span></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section class="section" id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <header class="section__head section__head--center reveal">
+        <p class="kicker">Pricing</p>
+        <h2 id="pricing-title">Start free. Upgrade when your shot does.</h2>
+        <p class="section__lede">Every paid plan starts with 14 days free. Switch to annual billing and save 20%.</p>
+      </header>
+
+      <div class="billing reveal">
+        <span class="billing__opt is-on" data-billing="monthly">Monthly</span>
+        <button class="switch" id="billing-switch" type="button" role="switch" aria-checked="false" aria-label="Annual billing"><span class="switch__knob" aria-hidden="true"></span></button>
+        <span class="billing__opt" data-billing="annual">Annual <em class="save">Save 20%</em></span>
+      </div>
+
+      <div class="plans">
+        <article class="plan reveal" style="--i:0" aria-labelledby="plan-free">
+          <h3 id="plan-free">Free</h3>
+          <p class="plan__for">For anyone getting shots up</p>
+          <p class="plan__price"><span class="plan__amt">$0</span></p>
+          <p class="plan__note">Free forever</p>
+          <a class="btn btn--ghost btn--block" href="#cta">Download free</a>
+          <ul class="plan__list">
+            <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>3 tracked sessions a week</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Makes, misses and FG%</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Half-court shot chart</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>7 days of history</li>
+          </ul>
+        </article>
+        <article class="plan plan--pro reveal" style="--i:1" aria-labelledby="plan-pro">
+          <p class="plan__badge">Most popular</p>
+          <h3 id="plan-pro">Pro</h3>
+          <p class="plan__for">For players chasing a real percentage</p>
+          <p class="plan__price"><span class="plan__amt" data-monthly="$9.99" data-annual="$7.99">$9.99</span><span class="plan__per">/mo</span></p>
+          <p class="plan__note" data-monthly="Billed monthly" data-annual="$95.88 billed yearly">Billed monthly</p>
+          <a class="btn btn--primary btn--block" href="#cta">Start 14-day free trial</a>
+          <ul class="plan__list">
+            <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Unlimited sessions</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Zone heat maps and trends</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Arc angle and release time</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>120+ coach-built drills</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Full history and CSV export</li>
+          </ul>
+        </article>
+        <article class="plan reveal" style="--i:2" aria-labelledby="plan-team">
+          <h3 id="plan-team">Team</h3>
+          <p class="plan__for">For coaches running a program</p>
+          <p class="plan__price"><span class="plan__amt" data-monthly="$49" data-annual="$39">$49</span><span class="plan__per">/mo</span></p>
+          <p class="plan__note" data-monthly="Billed monthly" data-annual="$468 billed yearly">Billed monthly</p>
+          <a class="btn btn--ghost btn--block" href="#cta">Start team trial</a>
+          <ul class="plan__list">
+            <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Pro for up to 15 players</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Coach dashboard and roster</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Assign drills and see results</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Team leaderboards</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Priority support</li>
+          </ul>
+        </article>
+      </div>
+
+      <aside class="guarantee reveal" aria-labelledby="guarantee-title">
+        <svg class="guarantee__badge" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+          <circle cx="48" cy="48" r="44" fill="none" stroke="#20E3B2" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/>
+          <circle cx="48" cy="48" r="34" fill="rgba(32,227,178,.12)"/>
+          <text class="badge-num" x="48" y="54" text-anchor="middle">14</text>
+          <text class="badge-sub" x="48" y="70" text-anchor="middle">days</text>
+        </svg>
+        <div class="guarantee__text">
+          <h3 id="guarantee-title">14-day free trial, no strings</h3>
+          <p>Try Pro or Team for two weeks. If your chart isn't telling you something new by day 14, cancel in two taps and you won't pay a cent.</p>
+        </div>
+        <ul class="guarantee__points">
+          <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>No charge before day 15</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Reminder two days before billing</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Your history stays on Free</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section section--alt" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <header class="section__head reveal">
+        <p class="kicker">FAQ</p>
+        <h2 id="faq-title">Questions, answered.</h2>
+        <p class="section__lede">Can't find what you need? A real person on our team replies within one business day.</p>
+        <a class="btn btn--ghost faq__contact" href="#faq">Contact support</a>
+      </header>
+      <div class="faq reveal">
+        <div class="faq__item is-open">
+          <h3><button class="faq__q" type="button" id="faq-q1" aria-expanded="true" aria-controls="faq-a1"><span>Do I need any extra hardware?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
+          <div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>No. Arcwyn runs on any phone from the last five years. Lean it against a bag, a water bottle or a cheap tripod at the baseline, with the camera pointed at the rim.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <h3><button class="faq__q" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2"><span>How accurate is the make and miss detection?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
+          <div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div><p>In our lab tests across 60,000 shots, Arcwyn called makes and misses correctly 98.1% of the time. Shot locations land within about a foot and a half of where you released the ball.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <h3><button class="faq__q" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3"><span>Does it work outdoors and in dim gyms?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
+          <div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p>Yes. The model is trained on outdoor courts, school gyms and low-light rec centers. Harsh backlight, like shooting straight into the sun, can lower accuracy.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <h3><button class="faq__q" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4"><span>Can I use it without an internet connection?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
+          <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p>Tracking runs fully on your phone, so sessions work offline. Your chart and stats sync to your account the next time you are connected.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <h3><button class="faq__q" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5"><span>What happens when the free trial ends?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
+          <div class="faq__a" id="faq-a5" role="region" aria-labelledby="faq-q5"><div><p>We remind you two days before day 14. If you do nothing, billing starts on day 15. Cancel before that and you move to the Free plan with your history intact.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <h3><button class="faq__q" type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6"><span>Can a whole team share one subscription?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
+          <div class="faq__a" id="faq-a6" role="region" aria-labelledby="faq-q6"><div><p>The Team plan covers up to 15 players and two coaches. Each player gets their own login and chart, and coaches see everyone in one dashboard.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="cta" id="cta" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta__panel reveal">
+        <svg class="cta__court" viewBox="0 0 300 282" aria-hidden="true" focusable="false"><use href="#court-lines" width="300" height="282"/></svg>
+        <h2 id="cta-title">Your next 500 shots should count.</h2>
+        <p class="cta__lede">Start 14 days of Pro free. We'll email you the download link and your trial code.</p>
+        <form class="cta__form" id="cta-form" novalidate>
+          <label class="sr-only" for="cta-email">Email address</label>
+          <input id="cta-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <button class="btn btn--dark btn--lg" type="submit" id="cta-submit">Start free trial</button>
+        </form>
+        <p class="cta__msg" id="cta-msg" role="status" aria-live="polite"></p>
+        <p class="cta__fine">No card needed for Free · Cancel anytime</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <a class="brand" href="#top" aria-label="Arcwyn home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg>
+        <span class="brand__word">Arcwyn</span>
+      </a>
+      <p>Shot tracking from your phone camera. Built for players, coaches and the gym rats in between.</p>
+    </div>
+    <nav class="footer__col" aria-labelledby="f-product"><h3 id="f-product">Product</h3><ul><li><a href="#tracking">Shot tracking</a></li><li><a href="#drills">Drill library</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#top">Changelog</a></li></ul></nav>
+    <nav class="footer__col" aria-labelledby="f-teams"><h3 id="f-teams">Teams</h3><ul><li><a href="#pricing">For coaches</a></li><li><a href="#pricing">For clubs</a></li><li><a href="#reviews">Team dashboard</a></li></ul></nav>
+    <nav class="footer__col" aria-labelledby="f-company"><h3 id="f-company">Company</h3><ul><li><a href="#top">About</a></li><li><a href="#top">Careers</a></li><li><a href="#top">Privacy</a></li><li><a href="#top">Terms</a></li></ul></nav>
+  </div>
+  <div class="wrap footer__base">
+    <p>© 2026 Arcwyn · Fictional brand created for this demo.</p>
+    <p>Made for the late-night gym.</p>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar" inert>
+  <p class="mbar__text"><strong>14 days free</strong><span>then $9.99/mo · cancel anytime</span></p>
+  <a class="btn btn--primary btn--sm" href="#cta">Start free trial</a>
+</div>
+
+<script src="page-shooting-app-tracker.js"></script>
+</body>
+</html>

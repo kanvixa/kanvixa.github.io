@@ -1,0 +1,222 @@
+/* Floating Glass Shapes: stage, controls and the CSS glass shown while the scene loads and as the static fallback. */
+
+/* Registered so a preset change cross-fades the CSS backdrop and the panels (loading and fallback states). */
+@property --gs-base{syntax:'<color>';inherits:true;initial-value:#2e1065}
+@property --gs-c1{syntax:'<color>';inherits:true;initial-value:#7c3aed}
+@property --gs-c2{syntax:'<color>';inherits:true;initial-value:#f59e0b}
+@property --gs-c3{syntax:'<color>';inherits:true;initial-value:#c4b5fd}
+@property --gs-headline{syntax:'<color>';inherits:true;initial-value:#f5f3ff}
+@property --gs-ink{syntax:'<color>';inherits:true;initial-value:#f5f3ff}
+@property --gs-ink-soft{syntax:'<color>';inherits:true;initial-value:#d6d0f2}
+@property --gs-panel{syntax:'<color>';inherits:true;initial-value:rgba(17,24,39,.62)}
+@property --gs-panel-strong{syntax:'<color>';inherits:true;initial-value:rgba(17,24,39,.88)}
+@property --gs-chip{syntax:'<color>';inherits:true;initial-value:rgba(245,243,255,.08)}
+@property --gs-chip-hover{syntax:'<color>';inherits:true;initial-value:rgba(245,243,255,.16)}
+@property --gs-line{syntax:'<color>';inherits:true;initial-value:rgba(245,243,255,.16)}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;background:#111827;overflow-x:clip;-webkit-font-smoothing:antialiased}
+
+/* ---------- Tokens ---------- */
+.gs{
+  --gs-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif; /* the script reads the headline font from the h1 */
+  --gs-ui:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --gs-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --gs-space:8px;
+  --gs-pad:clamp(16px,3vw,32px);
+  --gs-radius:20px;
+  --gs-control:40px;
+  --gs-accent:#6d28d9;
+  --gs-accent-ink:#f5f3ff;
+  --gs-grid-step:56px;            /* GRID_STEP in the script */
+  --gs-grid-alpha:8%;             /* GRID_ALPHA in the script */
+  --gs-ease:cubic-bezier(.22,1,.36,1);
+  --gs-reveal:700ms;
+  --gs-preset-fade:900ms;         /* PRESET_FADE_MS in the script */
+}
+
+/* ---------- Light presets (backdrop colors are read by the script from the matching swatch) ---------- */
+.gs,[data-swatch="violet"]{--gs-base:#2e1065;--gs-c1:#7c3aed;--gs-c2:#f59e0b;--gs-c3:#c4b5fd;--gs-headline:#f5f3ff}
+.gs[data-preset="amber"],[data-swatch="amber"]{--gs-base:#f59e0b;--gs-c1:#fde68a;--gs-c2:#fb923c;--gs-c3:#6d28d9;--gs-headline:#111827}
+.gs[data-preset="mint"],[data-swatch="mint"]{--gs-base:#065f46;--gs-c1:#10b981;--gs-c2:#a7f3d0;--gs-c3:#6d28d9;--gs-headline:#f5f3ff}
+.gs[data-preset="midnight"],[data-swatch="midnight"]{--gs-base:#111827;--gs-c1:#6d28d9;--gs-c2:#10b981;--gs-c3:#f59e0b;--gs-headline:#f5f3ff}
+.gs{--gs-ink:#f5f3ff;--gs-ink-soft:#d6d0f2;--gs-panel:rgba(17,24,39,.62);--gs-panel-strong:rgba(17,24,39,.88);--gs-chip:rgba(245,243,255,.08);--gs-chip-hover:rgba(245,243,255,.16);--gs-line:rgba(245,243,255,.16)}
+.gs[data-preset="amber"]{--gs-ink:#111827;--gs-ink-soft:#374151;--gs-panel:rgba(245,243,255,.74);--gs-panel-strong:rgba(245,243,255,.92);--gs-chip:rgba(17,24,39,.06);--gs-chip-hover:rgba(17,24,39,.12);--gs-line:rgba(255,255,255,.75)}
+
+/* ---------- Stage ---------- */
+.gs{
+  position:relative;isolation:isolate;overflow:clip;
+  display:grid;grid-template-rows:auto minmax(280px,1fr) auto;gap:calc(var(--gs-space) * 2);
+  min-height:100vh;min-height:100svh;padding:var(--gs-pad);
+  color:var(--gs-ink);background-color:var(--gs-base);
+  font:400 15px/1.5 var(--gs-ui);
+  transition:
+    --gs-base var(--gs-preset-fade) var(--gs-ease),--gs-c1 var(--gs-preset-fade) var(--gs-ease),
+    --gs-c2 var(--gs-preset-fade) var(--gs-ease),--gs-c3 var(--gs-preset-fade) var(--gs-ease),
+    --gs-headline var(--gs-preset-fade) var(--gs-ease),--gs-ink var(--gs-preset-fade) var(--gs-ease),
+    --gs-ink-soft var(--gs-preset-fade) var(--gs-ease),--gs-panel var(--gs-preset-fade) var(--gs-ease),
+    --gs-panel-strong var(--gs-preset-fade) var(--gs-ease),
+    --gs-chip var(--gs-preset-fade) var(--gs-ease),--gs-chip-hover var(--gs-preset-fade) var(--gs-ease),
+    --gs-line var(--gs-preset-fade) var(--gs-ease);
+}
+
+/* The same composition the script paints into the WebGL texture (BLOBS and the grid). */
+.gs__backdrop{
+  --gs-grid:color-mix(in srgb,var(--gs-headline) var(--gs-grid-alpha),transparent);
+  position:absolute;inset:0;z-index:0;
+  background:
+    linear-gradient(to right,var(--gs-grid) 1px,transparent 1px) 0 0/var(--gs-grid-step) var(--gs-grid-step),
+    linear-gradient(to bottom,var(--gs-grid) 1px,transparent 1px) 0 0/var(--gs-grid-step) var(--gs-grid-step),
+    radial-gradient(circle 62vmax at 16% 20%,var(--gs-c1),transparent),
+    radial-gradient(circle 46vmax at 90% 12%,var(--gs-c2),transparent),
+    radial-gradient(circle 55vmax at 78% 102%,var(--gs-c3),transparent),
+    var(--gs-base);
+}
+
+/* The canvas is opaque; once it fades in it covers the h1, which stays in the accessibility tree underneath. */
+.gs__canvas{position:absolute;inset:0;z-index:2;display:block;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity var(--gs-reveal) var(--gs-ease)}
+.gs[data-mode="webgl"] .gs__canvas{opacity:1;pointer-events:auto}
+
+.gs__stage{position:relative;z-index:1;display:grid;place-items:center;min-width:0;container-type:size}
+/* The script copies the h1's exact line breaks and size into the WebGL texture, so the hand-off is seamless. */
+.gs__title{
+  margin:0;max-width:100%;
+  font:800 clamp(56px,14vw,200px)/.92 var(--gs-display);
+  font-size:clamp(44px,min(24cqw,34cqh),208px);
+  letter-spacing:-.035em;
+  text-align:center;text-wrap:balance;overflow-wrap:break-word;color:var(--gs-headline);
+}
+
+.gs__header,.gs__foot{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:var(--gs-space);pointer-events:none;min-width:0}
+.gs__header{align-items:center;justify-content:space-between}
+.gs__foot{align-items:flex-end;justify-content:space-between;gap:calc(var(--gs-space) * 2)}
+.gs__tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--gs-space);min-width:0}
+
+/* ---------- Glass panels ---------- */
+.gs__panel{
+  pointer-events:auto;
+  background:var(--gs-panel);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+  border-radius:var(--gs-radius);
+  box-shadow:inset 0 1px 0 var(--gs-line),0 18px 44px -22px rgba(17,24,39,.6);
+}
+
+.gs__brand{display:inline-flex;align-items:center;gap:10px;min-height:var(--gs-control);padding:0 18px 0 10px;border-radius:999px;font:700 17px/1 var(--gs-display);letter-spacing:-.01em}
+.gs__logo{width:24px;height:24px;flex:none}
+
+.gs__readout{display:flex;gap:calc(var(--gs-space) * 2);margin:0;padding:0 18px;min-height:var(--gs-control);align-items:center;border-radius:999px}
+.gs__readout div{display:flex;align-items:baseline;gap:6px}
+.gs__readout dt{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gs-ink-soft)}
+.gs__readout dd{margin:0;font:500 13px/1 var(--gs-mono)}
+
+.gs__chip{display:inline-flex;align-items:center;gap:10px;margin:0;min-height:var(--gs-control);padding:0 16px 0 14px;border-radius:999px;font-size:13px;font-weight:500;white-space:nowrap}
+.gs__dot{width:8px;height:8px;flex:none;border-radius:50%;background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.28)}
+.gs[data-mode="webgl"] .gs__dot{background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.3)}
+.gs[data-mode="loading"] .gs__dot{animation:gs-pulse 1.2s ease-in-out infinite}
+@keyframes gs-pulse{50%{opacity:.35}}
+
+.gs__intro{flex:1 1 300px;max-width:460px;padding:18px 22px}
+.gs__eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gs-ink-soft)}
+.gs__eyebrow::before{content:"";width:18px;height:3px;flex:none;border-radius:2px;background:linear-gradient(90deg,#6d28d9,#f59e0b)}
+.gs__lede{margin:0;font-size:clamp(15px,1.3vw,16px);line-height:1.55;max-width:46ch}
+.gs__lede[data-only="static"]{display:none}
+.gs[data-mode="fallback"] .gs__lede[data-only="static"]{display:block}
+.gs[data-mode="fallback"] .gs__lede[data-only="live"]{display:none}
+
+.gs__controls{flex:0 1 auto;display:grid;gap:calc(var(--gs-space) * 2);padding:16px;min-width:0;max-width:100%}
+.gs__group{margin:0;padding:0;border:0;min-width:0}
+.gs__label{display:block;margin:0 0 var(--gs-space);padding:0;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gs-ink-soft)}
+.gs__options{display:flex;flex-wrap:wrap;gap:var(--gs-space)}
+
+/* ---------- Controls ---------- */
+.gs__preset{position:relative;display:inline-flex}
+.gs__radio{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.gs__opt,.gs__button{
+  display:inline-flex;align-items:center;gap:var(--gs-space);min-height:var(--gs-control);
+  border-radius:999px;font:500 13px/1 var(--gs-ui);color:var(--gs-ink);background:var(--gs-chip);
+  transition:background-color .2s ease,color .2s ease,box-shadow .2s ease,transform .2s var(--gs-ease);
+}
+.gs__opt{padding:0 14px 0 7px;pointer-events:none}
+.gs__preset:hover .gs__opt{background:var(--gs-chip-hover)}
+.gs__radio:checked + .gs__opt{background:var(--gs-accent);color:var(--gs-accent-ink);box-shadow:0 8px 20px -8px rgba(109,40,217,.8),inset 0 1px 0 rgba(255,255,255,.25)}
+.gs__preset:active .gs__opt{transform:scale(.97)}
+.gs__swatch{width:22px;height:22px;flex:none;border-radius:50%;
+  background:radial-gradient(circle at 25% 25%,var(--gs-c1),transparent 70%),radial-gradient(circle at 85% 15%,var(--gs-c2),transparent 60%),radial-gradient(circle at 70% 95%,var(--gs-c3),transparent 65%),var(--gs-base);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 2px 6px rgba(17,24,39,.3)}
+
+.gs__button{appearance:none;border:0;padding:0 14px 0 10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gs__button:hover{background:var(--gs-chip-hover)}
+.gs__button:active{transform:scale(.96)}
+.gs__button--panel{background:var(--gs-panel)}
+.gs__button--panel:hover{background:color-mix(in srgb,var(--gs-panel) 82%,var(--gs-ink))}
+.gs__icon{width:18px;height:18px;flex:none}
+.gs__pause[data-state="playing"] .gs__icon--play,.gs__pause[data-state="paused"] .gs__icon--pause{display:none}
+
+.gs :focus-visible{outline:2px solid var(--gs-ink);outline-offset:3px}
+.gs__radio:focus-visible{outline:none}
+.gs__radio:focus-visible + .gs__opt{outline:2px solid var(--gs-ink);outline-offset:3px}
+
+/* Controls that need the live scene: dimmed and inert while it loads (the script sets inert), removed in the fallback. */
+[data-needs-webgl]{transition:opacity var(--gs-reveal) var(--gs-ease)}
+.gs[data-mode="loading"] [data-needs-webgl]{opacity:.42}
+.gs[data-mode="fallback"] [data-needs-webgl]{display:none}
+
+/* ---------- CSS glass: shown while the scene loads and as the static fallback ---------- */
+/* Each shape sits where the WebGL scene places it (SHAPES in the script): --x/--y are the wide anchor,
+   --tx/--ty the tall anchor, both in stage half-extents with y up; --w and --h are sizes in stage units.
+   The stage unit is min(stage width, stage height × UNIT_HEIGHT_RATIO), so the hand-off to WebGL lines up. */
+.gs__fallback{--gs-unit:min(100cqw,145cqh);position:absolute;inset:0;pointer-events:none}
+/* Hidden once the opaque canvas has finished fading in over it. */
+.gs[data-mode="webgl"] .gs__fallback{visibility:hidden;transition:visibility 0s linear var(--gs-reveal)}
+
+.gs__glass{
+  --x:0;--y:0;--tx:var(--x);--ty:var(--y);--w:.2;--h:var(--w);
+  --tint:255 255 255;--turn:0deg;--squash:1;
+  position:absolute;left:calc(50% + var(--x) * 50%);top:calc(50% - var(--y) * 50%);
+  width:calc(var(--gs-unit) * var(--w));height:calc(var(--gs-unit) * var(--h));
+  translate:-50% -50%;transform:rotate(var(--turn)) scaleY(var(--squash));
+  background:
+    radial-gradient(110% 80% at 28% 16%,rgba(255,255,255,.62),rgba(255,255,255,0) 44%),
+    linear-gradient(150deg,rgb(var(--tint) / .42),rgb(var(--tint) / .06) 55%,rgb(var(--tint) / .28));
+  -webkit-backdrop-filter:blur(6px) saturate(1.7) brightness(1.08);backdrop-filter:blur(6px) saturate(1.7) brightness(1.08);
+  box-shadow:inset 0 2px 2px rgba(255,255,255,.7),inset 0 -14px 28px rgb(var(--tint) / .3),inset 0 0 0 1px rgba(255,255,255,.24);
+}
+@container (max-aspect-ratio: 5/4){ /* TALL_STAGE in the script */
+  .gs__glass{left:calc(50% + var(--tx) * 50%);top:calc(50% - var(--ty) * 50%)}
+}
+
+/* Torus: a ring with the geometry's hole (inner radius 0.36 of the outer), tilted into an ellipse. */
+.gs__ring{border-radius:50%;
+  -webkit-mask:radial-gradient(circle closest-side,transparent 35%,#000 36.5%);mask:radial-gradient(circle closest-side,transparent 35%,#000 36.5%)}
+.gs__pill{border-radius:999px}
+/* Icosahedron: a hexagon split into six facets of alternating light. */
+.gs__gem{
+  clip-path:polygon(50% 0,93.3% 25%,93.3% 75%,50% 100%,6.7% 75%,6.7% 25%);
+  background:
+    radial-gradient(70% 50% at 34% 20%,rgba(255,255,255,.4),rgba(255,255,255,0) 60%),
+    conic-gradient(rgba(255,255,255,.5) 0 60deg,rgb(var(--tint) / .16) 60deg 120deg,rgba(255,255,255,.3) 120deg 180deg,
+      rgb(var(--tint) / .1) 180deg 240deg,rgba(255,255,255,.36) 240deg 300deg,rgb(var(--tint) / .24) 300deg);
+}
+
+.gs__glass--torus{--x:-.72;--y:.5;--tx:-.42;--ty:.6;--w:.38;--tint:221 214 254;--turn:-14deg;--squash:.62}
+.gs__glass--capsule{--x:.72;--y:-.4;--tx:.62;--ty:-.42;--w:.151;--h:.36;--tint:253 230 138;--turn:38deg}
+.gs__glass--icosahedron{--x:.04;--y:-.66;--tx:-.32;--ty:-.62;--w:.26;--tint:167 243 208;--turn:8deg}
+.gs__glass--torus-small{--x:.32;--y:.74;--tx:.62;--ty:.78;--w:.15;--tint:254 243 199;--turn:24deg;--squash:.7}
+.gs__glass--icosahedron-small{--x:-.22;--y:.7;--tx:.18;--ty:-.88;--w:.12;--tint:245 243 255;--turn:-12deg}
+
+/* ---------- Responsive ---------- */
+@media (pointer:coarse){.gs{--gs-control:44px}}
+@media (max-width:899px){.gs__readout{display:none}}
+@media (max-width:559px){
+  .gs__pause{width:var(--gs-control);padding:0;justify-content:center}
+  .gs__pause-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  .gs__intro,.gs__controls{flex:1 1 100%;max-width:none}
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  .gs,.gs__canvas,.gs__opt,.gs__button,[data-needs-webgl],.gs[data-mode="webgl"] .gs__fallback{transition:none}
+  .gs[data-mode="loading"] .gs__dot{animation:none}
+  .gs__preset:active .gs__opt,.gs__button:active{transform:none}
+}

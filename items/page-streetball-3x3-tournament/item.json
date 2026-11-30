@@ -1,0 +1,260 @@
+{
+  "slug": "page-streetball-3x3-tournament",
+  "title": "3x3 Streetball Tournament Ticket Page",
+  "kind": "page",
+  "category": "Sales Page",
+  "description": "A complete ticket landing page for a fictional two-day 3x3 streetball tournament, styled as an asphalt-black poster with a volt-yellow accent. It includes a live gates-open countdown, a looping 12-second shot clock, an interactive bracket that traces any team's run, a schedule with day tabs and court filters, a validated team registration form and a ticket cart that compares single-day and weekend-pass prices. Below 721 px a sticky ticket bar follows the visitor once they reach the tickets or change the cart.",
+  "tags": [
+    "landing-page",
+    "tickets",
+    "event",
+    "sports",
+    "bracket",
+    "countdown",
+    "cart",
+    "schedule",
+    "anton"
+  ],
+  "tier": {
+    "value": "XL",
+    "reason": "Full landing page with thirteen blocks (navigation, hero, marquee, bracket, schedule, registration, tickets, lineup, reviews, guarantee, FAQ, final call, footer) plus a mobile ticket bar, and real logic: requestAnimationFrame shot clock, measured SVG bracket connectors, accessible tabs, form validation and a priced cart."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/page-streetball-3x3-tournament/",
+    "files": [
+      "index.html",
+      "page-streetball-3x3-tournament.css",
+      "page-streetball-3x3-tournament.js",
+      "pt.js"
+    ],
+    "note": "Markup and an inline SVG sprite (#i-star, #i-check, #i-crown, #i-court) in index.html; all styles in page-streetball-3x3-tournament.css; all behavior in one IIFE in page-streetball-3x3-tournament.js. index.html also loads the shared ../i18n.js loader, which is not part of the item. The only external request is the Anton font from Google Fonts. Both forms and the checkout are simulated with a timeout; nothing is sent."
+  },
+  "files": [
+    {
+      "path": "pages/{{brand}}/page-streetball-3x3-tournament.tsx",
+      "from": "index.html",
+      "role": "the page markup: SVG sprite, navigation, every section, footer and mobile ticket bar; the bracket games may be rendered from the data in the script instead of being appended at runtime (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-streetball-3x3-tournament.css",
+      "from": "page-streetball-3x3-tournament.css",
+      "role": "all page styles with the :root tokens, global base rules and the reduced-motion block scoped under the page root (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-streetball-3x3-tournament.logic.ts",
+      "from": "page-streetball-3x3-tournament.js",
+      "role": "the options, the data (TIERS, TEAMS, ROUND_OF_16, LATER_SCORES) and the ten init functions, rewritten as one init(root) that queries inside the page root and returns a cleanup function (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-streetball-3x3-tournament.pt.ts",
+      "from": "pt.js",
+      "role": "Brazilian Portuguese strings, including the runtime templates such as 'Game {n}' and '${n}'; create only when the project serves pt-BR, through its own i18n system"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Anton (Google Fonts)",
+      "version": "Google Fonts css2 API, weight 400 (no version number is published)",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Anton"
+    }
+  ],
+  "props": [
+    {
+      "name": "EVENT_MONTH / EVENT_DAY / GATES_HOUR",
+      "where": "page-streetball-3x3-tournament.js, Options",
+      "type": "number (month is zero-based) / number / number, local time",
+      "default": "7 / 22 / 10",
+      "note": "The countdown targets the next occurrence of this date and hour. Coupled with EVENT_DATES_TEMPLATE, PASS_LABELS, the 'Aug 22' and 'Aug 23' labels in the schedule tabs and pass radios, and the 'Gates open 10:00' line in the final call."
+    },
+    {
+      "name": "EVENT_DATES_TEMPLATE",
+      "where": "page-streetball-3x3-tournament.js, Options",
+      "type": "string with {year}",
+      "default": "'Aug 22–23, {year}'",
+      "note": "Written into every [data-date] element; {year} is the countdown target year. The markup default is 'Aug 22–23, 2026'."
+    },
+    {
+      "name": "SHOT_CLOCK_SECONDS",
+      "where": "page-streetball-3x3-tournament.js, Options",
+      "type": "number",
+      "default": "12",
+      "note": "Coupled with the twelve [data-tick] lines in the clock SVG (one lights per remaining second), the '12' in [data-clock-num] and the 'Twelve seconds' copy."
+    },
+    {
+      "name": "SHOW_TENTHS_BELOW / BUZZER_HOLD_MS",
+      "where": "page-streetball-3x3-tournament.js, Options",
+      "type": "number seconds / number ms",
+      "default": "5 / 900",
+      "note": "Below SHOW_TENTHS_BELOW the clock shows tenths and gets the is-late class; it holds on 0 for BUZZER_HOLD_MS before looping."
+    },
+    {
+      "name": "TICKET_MAX",
+      "where": "page-streetball-3x3-tournament.js, Options",
+      "type": "number",
+      "default": "8",
+      "note": "Per-tier maximum; the plus stepper gets aria-disabled at this value."
+    },
+    {
+      "name": "TIERS",
+      "where": "page-streetball-3x3-tournament.js, Options",
+      "type": "object of { label, day, weekend }",
+      "default": "general { 'General', 18, 29 }, courtside { 'Courtside', 45, 72 }, vip { 'VIP Rooftop', 95, 152 }",
+      "note": "Keys match data-tier on the three cards. The prices are also written in the markup (.tier__amt, .tier__weekend, 'from $18' buttons) and as pt.js keys ('$29', '$72', '$152'); change them together."
+    },
+    {
+      "name": "DEFAULT_QTY",
+      "where": "page-streetball-3x3-tournament.js, Options",
+      "type": "object of tier id to number",
+      "default": "{ general: 0, courtside: 2, vip: 0 }",
+      "note": "Coupled with the [data-qty] outputs in the markup (0, 2, 0) and the static total '$144' (2 × $72 weekend)."
+    },
+    {
+      "name": "PASS_LABELS",
+      "where": "page-streetball-3x3-tournament.js, Options",
+      "type": "object keyed by radio value",
+      "default": "day1 'Day 1 only · Aug 22', day2 'Day 2 only · Aug 23', weekend 'Weekend pass · both days'",
+      "note": "Keys match the pass radio values; the weekend radio is checked in the markup."
+    },
+    {
+      "name": "REG_TOTAL_SPOTS / REG_SPOTS_LEFT",
+      "where": "page-streetball-3x3-tournament.js, Options",
+      "type": "number / number",
+      "default": "16 / 5",
+      "note": "Coupled with the markup '5', 'of 16 spots left' and '11' and with the CSS fallback --fill:.6875 (11/16) on .spots__bar span."
+    },
+    {
+      "name": "FAKE_LATENCY_MS",
+      "where": "page-streetball-3x3-tournament.js, Options",
+      "type": "number ms",
+      "default": "1100",
+      "note": "Simulated wait for team registration and checkout. Replace the timeouts with real requests."
+    },
+    {
+      "name": "TEAMS / ROUND_OF_16 / LATER_SCORES / OUT_LABELS",
+      "where": "page-streetball-3x3-tournament.js, Options",
+      "type": "object of { name, seed } / 8 rows [teamA, teamB, scoreA, scoreB] / score pairs per later round [4, 2, 1] / 4 strings",
+      "default": "16 teams seeded 1 to 16; Harbor Hawks (seed 4) win the final 21–19",
+      "note": "Later rounds take the winners of the previous round in order. Coupled with the four round columns and tabs in the markup, the 'Defending champions' name and the bracket intro copy. Round of 16 games 5 to 8 are labelled Court 2, all others Center Court."
+    },
+    {
+      "name": "REVEAL_ROOT_MARGIN",
+      "where": "page-streetball-3x3-tournament.js, Options",
+      "type": "IntersectionObserver rootMargin",
+      "default": "'0px 0px 12% 0px'"
+    },
+    {
+      "name": "--volt / --signal / --court / --chalk / --ink",
+      "where": "page-streetball-3x3-tournament.css, :root",
+      "type": "CSS color",
+      "default": "#FFE14D / #FF3B30 / #2D9CDB / #F2F2F2 / #121212",
+      "note": "--signal-ink #C4160B and --court-ink #1668A0 are the darker variants for small text on the light cards; keep them in step with --signal and --court."
+    },
+    {
+      "name": "--display / --body",
+      "where": "page-streetball-3x3-tournament.css, :root",
+      "type": "font-family",
+      "default": "\"Anton\",\"Impact\",\"Arial Narrow\",sans-serif / system UI stack"
+    },
+    {
+      "name": "--nav-h / --wrap / --gutter / --section-pad",
+      "where": "page-streetball-3x3-tournament.css, :root",
+      "type": "CSS length",
+      "default": "72px / 1200px / 16px (32px from 720px) / clamp(64px,8.5vw,112px)",
+      "note": "--nav-h also sets scroll-padding-top and the sticky offset of the order summary."
+    },
+    {
+      "name": "--reveal-shift / --reveal-time / --ease / --ease-pop",
+      "where": "page-streetball-3x3-tournament.css, :root",
+      "type": "CSS length / time / easing",
+      "default": "20px / .7s / cubic-bezier(.16,1,.3,1) / cubic-bezier(.34,1.56,.64,1)"
+    },
+    {
+      "name": ".strip__track animation",
+      "where": "page-streetball-3x3-tournament.css, Marquee strip",
+      "type": "CSS time",
+      "default": "40s linear infinite",
+      "note": "The list is repeated four times in the markup and the keyframe moves the track by -50%."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the stylesheet sets every animation and transition to 1 ms with one iteration and no delay, removes the marquee scroll and the live-dot pulse entirely, cancels the hover lift on buttons, ticket tiers, lineup cards and schedule rows, and sets scroll-behavior to auto. The script skips the scroll reveal (every block is visible from the start), the countdown digit flip, the shot-clock number pop, the schedule row entrance and the total bump. The shot clock does not start on load: its button reads Run once and plays a single 12-second countdown that stops on 0 with the buzzer state instead of looping. Round-tab scrolling and the Review order button jump instead of gliding. The countdown digits still change once a second. Switching the preference while the page is open resets the shot clock and starts or stops it accordingly.",
+    "other": [
+      "Skip link to #main; header, nav (Primary), main and footer landmarks; footer link groups are navs labelled Event and Help.",
+      "Bracket rounds and schedule days are tablists with roving tabindex and ArrowLeft, ArrowRight, Home and End.",
+      "Each bracket team is a button with aria-pressed and an aria-label that states seed and score; the run summary is an aria-live polite region and Escape clears the trace.",
+      "Court filters are toggle buttons with aria-pressed; the session count is aria-live polite and an empty state appears when a court has no sessions that day.",
+      "Registration fields have labels, custom error messages linked with aria-describedby, aria-invalid, focus on the first invalid field, and focus moves to the success heading.",
+      "Ticket steppers have labelled buttons that switch to aria-disabled at 0 and at TICKET_MAX; the total is aria-live polite and aria-atomic; checkout and newsletter results use role=status.",
+      "The menu toggle exposes aria-expanded and a changing label; Escape closes the menu and returns focus to the toggle.",
+      "FAQ uses native details and summary; star ratings are role=img with a text label; decorative SVG is aria-hidden.",
+      ":focus-visible draws a 3px volt outline, switched to ink on the light cards.",
+      "Muted text #b5b5b5 and #9d9d9d on #121212 calculates to about 9:1 and 7:1; small red and blue text on the light cards uses the darker #C4160B and #1668A0."
+    ],
+    "gaps": [
+      "Not tested with a screen reader.",
+      "From 900 px up all four bracket columns are visible at once; the round tabs only highlight a column, so the tabpanel roles do not match what is shown.",
+      "Outside reduced motion the marquee and the live dot run continuously with no pause control; they only pause off screen. The shot clock has a Pause button.",
+      "Without JavaScript the bracket is empty, the countdown shows 00 and the order summary shows the $144 total with no order lines.",
+      "The selected style and focus ring of the pass cards rely on :has(); browsers without it show no visible checked state on those cards.",
+      "Bracket connector lines are hidden below 900 px, where the rounds become a horizontal snap scroller.",
+      "The script has no teardown: its listeners, observers and interval live for the whole page.",
+      "Forms and checkout are simulated with a timeout; nothing is submitted."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Tarmora Crown 3x3",
+    "Dockside Courts",
+    "Pier 9 Ballers",
+    "High Tide",
+    "Breakwater",
+    "Harbor Hawks",
+    "Concrete Saints",
+    "Rust Belt Rims",
+    "Southpaw Collective",
+    "Night Shift",
+    "Low Tide",
+    "Kiln Yard Bigs",
+    "Container Yard",
+    "Foghorns",
+    "Saltline",
+    "Crane Operators",
+    "Rooftop Runners",
+    "Overtime Club",
+    "Low Post Society",
+    "Lena Lowfreq",
+    "Tarmac Choir",
+    "DJ Saltwater",
+    "Theo “Rimshot” Abara",
+    "Mika “Jetpack” Sol",
+    "The Lift Crew",
+    "Priya N.",
+    "Marcus D.",
+    "Ana L.",
+    "Boleiros do Píer 9",
+    "Maré Alta",
+    "Quebra-Mar",
+    "Gaviões do Porto",
+    "Santos de Concreto",
+    "Aros de Ferrugem",
+    "Coletivo Canhoto",
+    "Turno da Noite",
+    "Maré Baixa",
+    "Gigantes da Olaria",
+    "Os Contêineres",
+    "Sirenes do Cais",
+    "Salineiros",
+    "Guindasteiros",
+    "Turma da Laje",
+    "Prorrogação FC",
+    "Garrafão Futebol Clube",
+    "Lena Grave",
+    "Fanfarra do Asfalto",
+    "DJ Maresia",
+    "Theo “Treme-Aro” Abara",
+    "Mika “Foguete” Sol",
+    "Trupe do Voo"
+  ]
+}

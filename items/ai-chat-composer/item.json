@@ -1,0 +1,263 @@
+{
+  "slug": "ai-chat-composer",
+  "title": "AI Prompt Composer",
+  "kind": "component",
+  "category": "AI Components",
+  "description": "A dark AI chat input that grows with the message, takes attachment chips with an upload ring, switches models from a listbox and opens slash commands as you type. A character ring and token estimate fade in near the limit, and the send arrow folds into a pulsing stop square while a simulated reply streams into the thread. A compact one-row layout takes over below 420 px of composer width.",
+  "tags": [
+    "ai",
+    "chat",
+    "composer",
+    "textarea",
+    "slash-commands",
+    "model-picker",
+    "file-attachments",
+    "character-counter",
+    "streaming",
+    "dark-ui"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "One component with real logic: auto-growing textarea, attachment list with validation, two keyboard-driven listboxes, a counter with three levels, a four-state send button and a cancellable simulated stream. No 3D and no page-level layout."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/ai-chat-composer/",
+    "files": [
+      "index.html",
+      "ai-chat-composer.css",
+      "ai-chat-composer.js",
+      "pt.js"
+    ],
+    "note": "index.html holds three composer instances (full, near the limit, forced compact), a decorative card that shows the four send-button states, and the shared SVG gradient #vx-gem. All styles are in ai-chat-composer.css. The only external request is the Geist font from fonts.googleapis.com. Uploads and replies are simulated in the script: no file leaves the browser and no network call is made. pt.js and ../i18n.js are the storefront translation layer."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/ai-chat-composer.tsx",
+      "from": "ai-chat-composer.js, index.html",
+      "role": "the composer component: the markup of one .cmp form (shell, chips, field, attach, model, slash and send buttons, both menus, file input, note and live region), the #vx-gem gradient defs, an optional thread list, and an effect that runs the mount() logic and returns its destroy function (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/ai-chat-composer-data.ts",
+      "from": "ai-chat-composer.js",
+      "role": "MODELS, MODEL_ORDER, COMMANDS, REPLIES and DEFAULT_REPLIES, kept apart so models, commands and the reply source are easy to replace (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/ai-chat-composer.css",
+      "from": "ai-chat-composer.css",
+      "role": "tokens scoped to the component, .cmp, .chip, .cmd-token, .send, .icon-btn, .ring, .gem, menu, .thread and .msg rules, file-kind colors, the .is-paused rule, keyframes and the reduced-motion block; the stage, intro, layout and card rules stay in the demo"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Geist (Google Fonts)",
+      "version": "Google Fonts css2, weights 400, 500, 600, 700, display=swap",
+      "license": "SIL Open Font License 1.1",
+      "url": "https://fonts.google.com/specimen/Geist"
+    }
+  ],
+  "props": [
+    {
+      "name": "data-composer",
+      "where": "index.html, form.cmp; SELECTOR in ai-chat-composer.js",
+      "type": "attribute marker",
+      "default": "'[data-composer]'",
+      "note": "Every matching form is mounted by init()."
+    },
+    {
+      "name": "data-limit",
+      "where": "index.html, form.cmp; DEFAULT_LIMIT in ai-chat-composer.js",
+      "type": "integer (characters)",
+      "default": "4000 when missing (demo: 4000, 280, 1000)"
+    },
+    {
+      "name": "data-model",
+      "where": "index.html, form.cmp",
+      "type": "'pro' | 'swift' | 'reason'",
+      "default": "'pro' when missing or unknown",
+      "note": "Must be a key of MODELS. The script writes the current model back to this attribute."
+    },
+    {
+      "name": "data-command",
+      "where": "index.html, form.cmp",
+      "type": "command id",
+      "default": "none (main demo: 'summarize')",
+      "note": "Preset command token; ignored unless it matches an id in COMMANDS."
+    },
+    {
+      "name": "data-files",
+      "where": "index.html, form.cmp",
+      "type": "JSON array of {name, size}",
+      "default": "'[]' (main demo: launch-brief.pdf 1258291 bytes, signups-q3.csv 88064 bytes)",
+      "note": "Preset chips shown without the upload animation; invalid JSON is ignored."
+    },
+    {
+      "name": "data-compact",
+      "where": "index.html, form.cmp",
+      "type": "'always' or absent",
+      "default": "absent",
+      "note": "'always' forces the one-row layout at any width."
+    },
+    {
+      "name": "data-thread",
+      "where": "index.html, form.cmp",
+      "type": "CSS selector",
+      "default": "none (no thread: sending still runs the stream state but no message is shown)",
+      "note": "Resolved with document.querySelector."
+    },
+    {
+      "name": "data-keep",
+      "where": "index.html, ol.thread",
+      "type": "integer",
+      "default": "0 = keep every message (side demos: 2)"
+    },
+    {
+      "name": "NEAR_RATIO / HOT_RATIO",
+      "where": "ai-chat-composer.js",
+      "type": "number 0 to 1",
+      "default": "0.8 / 0.9",
+      "note": "Counter appears at NEAR_RATIO, turns amber (--warn) at HOT_RATIO and red (--danger) above the limit, where sending is blocked."
+    },
+    {
+      "name": "CHARS_PER_TOKEN",
+      "where": "ai-chat-composer.js",
+      "type": "number",
+      "default": "4"
+    },
+    {
+      "name": "MAX_LINES / COMPACT_MAX_LINES",
+      "where": "ai-chat-composer.js",
+      "type": "integer",
+      "default": "8 / 5",
+      "note": "The textarea grows to this many lines, then scrolls. Line height is read from the computed style, which comes from --line-h."
+    },
+    {
+      "name": "COMPACT_BELOW / NARROW_BELOW",
+      "where": "ai-chat-composer.js",
+      "type": "number (px of composer width)",
+      "default": "420 / 520",
+      "note": "Measured on the form with ResizeObserver, not on the viewport."
+    },
+    {
+      "name": "MAX_FILES / MAX_FILE_MB",
+      "where": "ai-chat-composer.js",
+      "type": "integer",
+      "default": "5 / 20"
+    },
+    {
+      "name": "UPLOAD_MS / UPLOAD_MS_PER_MB / UPLOAD_MS_MAX",
+      "where": "ai-chat-composer.js",
+      "type": "number (ms)",
+      "default": "900 / 500 / 2400",
+      "note": "Duration of the simulated upload ring."
+    },
+    {
+      "name": "REDUCED_WORDS_PER_TICK / REDUCED_TICK_MS",
+      "where": "ai-chat-composer.js",
+      "type": "integer / number (ms)",
+      "default": "6 / 240",
+      "note": "Streaming pace under reduced motion; otherwise one word every MODELS[id].wordMs times a random 0.6 to 1.4."
+    },
+    {
+      "name": "STICK_PX / MENU_EDGE",
+      "where": "ai-chat-composer.js",
+      "type": "number (px)",
+      "default": "48 / 8"
+    },
+    {
+      "name": "RING_C / CHIP_RING_C",
+      "where": "ai-chat-composer.js",
+      "type": "number",
+      "default": "50.27 / 100.53",
+      "note": "Circumferences of the counter ring (r=8, stroke-dasharray='50.27' in the markup) and the upload ring (r=16 in renderChip). Change radius and constant together."
+    },
+    {
+      "name": "MODELS / MODEL_ORDER",
+      "where": "ai-chat-composer.js",
+      "type": "object / string[]",
+      "default": "pro: 'Ostrel 2 Pro', think 900, wordMs 45; swift: 'Ostrel 2 Swift', think 420, wordMs 28; reason: 'Ostrel 2 Reason', think 1700, wordMs 55, thinking 'Reasoning…'; order ['pro', 'swift', 'reason']",
+      "note": "The keys also appear in .gem[data-model='swift'] and .gem[data-model='reason'] in the CSS."
+    },
+    {
+      "name": "COMMANDS",
+      "where": "ai-chat-composer.js",
+      "type": "array of {id, desc, icon}",
+      "default": "summarize, rewrite, translate, table, plan, code",
+      "note": "Ids are coupled with the keys of REPLIES and with data-command."
+    },
+    {
+      "name": "REPLIES / DEFAULT_REPLIES",
+      "where": "ai-chat-composer.js",
+      "type": "object / array of {text, mono?}",
+      "default": "one canned reply per command; two default replies used in turn",
+      "note": "The simulated reply source; mono: true renders in the monospace block."
+    },
+    {
+      "name": "--accent / --accent-2",
+      "where": "ai-chat-composer.css, :root",
+      "type": "CSS color",
+      "default": "#8B5CF6 / #22D3EE",
+      "note": "Several rgba(139, 92, 246, …) and rgba(34, 211, 238, …) shadows and the #vx-gem gradient stops in index.html repeat these colors and must change with them."
+    },
+    {
+      "name": "--warn / --danger",
+      "where": "ai-chat-composer.css, :root",
+      "type": "CSS color",
+      "default": "#F5B83D / #FB7185"
+    },
+    {
+      "name": "--line-h",
+      "where": "ai-chat-composer.css, :root",
+      "type": "CSS length",
+      "default": "24px",
+      "note": "The script falls back to 24 when the computed line height cannot be parsed."
+    },
+    {
+      "name": "--send-size / --r-shell / --r-ctrl",
+      "where": "ai-chat-composer.css, :root",
+      "type": "CSS length",
+      "default": "40px (compact: 36px) / 20px / 10px"
+    },
+    {
+      "name": "--chips-fade / --thread-fade",
+      "where": "ai-chat-composer.css, :root",
+      "type": "CSS length",
+      "default": "32px / 28px"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the CSS removes the message, chip, command-token and menu entrance animations; removes the transforms of the send arrow, stop square, send and icon buttons and the model chevron, keeping only opacity and color transitions; shows the stop button's outer ring as a still outline at .55 opacity and stops the stop-square pulse; replaces the moving progress sweep with a still full-width bar; stops the streaming caret blink, the thinking dots and the label shimmer. The script, which checks the media query on every use, skips the simulated upload ring so attached files show their size at once, streams the reply six words every 240 ms instead of word by word, and jumps the thread to the newest message instead of smooth scrolling.",
+    "other": [
+      "Each composer is a <form> with an aria-label; the textarea has aria-label 'Message', aria-autocomplete='list' and aria-controls pointing at its command listbox.",
+      "The slash menu is a role='listbox' driven from the textarea with aria-activedescendant and aria-selected; Arrow Up and Down move, Enter or Tab pick, Escape closes and stays closed until the slash context changes.",
+      "The model button has aria-haspopup='listbox', aria-expanded and aria-controls; its options take focus in turn with Arrow keys, Home and End, Enter or Space select, Escape and Tab close and return focus to the button.",
+      "The send button is a native submit button with aria-disabled when empty or over the limit, and its aria-label switches between 'Send message' and 'Stop generating'. Enter sends (skipped during IME composition), Shift+Enter adds a line, Escape stops a reply, Backspace at the start of the field removes the command token.",
+      "A visually hidden aria-live='polite' region announces attachments, removals, command and model changes, sending, finishing and stopping; validation messages go to a role='status' note.",
+      "Each attachment chip has a remove button labelled 'Remove <file name>'; removing a focused chip moves focus to the next chip or back to the textarea.",
+      "Streaming assistant messages carry aria-busy until they finish; the threads are focusable ordered lists with an aria-label.",
+      "Every interactive element shows a 2px #22D3EE :focus-visible outline.",
+      "CSS animations pause while a [data-anim-scope] card is off screen (IntersectionObserver) and while the tab is hidden; reply timers wait while the tab is hidden and resume where they left off.",
+      "The 'Send button states' card is a static, aria-hidden illustration."
+    ],
+    "gaps": [
+      "Uploads and replies are simulated: no file is sent and no model is called.",
+      "Drag and drop has no keyboard equivalent other than the Attach files button, which opens the native file dialog.",
+      "Tab inside the open model menu closes it and returns focus to the model button instead of moving on.",
+      "Without JavaScript the counter is empty, the menus never open and submitting the form reloads the page.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Ostrel",
+    "Ostrel 2 Pro",
+    "Ostrel 2 Swift",
+    "Ostrel 2 Reason",
+    "Plenvo",
+    "Plenvo 2.0",
+    "Ines Rocha",
+    "Marco Tell",
+    "Aiko Naru",
+    "Dara Osei"
+  ]
+}

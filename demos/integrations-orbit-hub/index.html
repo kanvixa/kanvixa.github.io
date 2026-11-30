@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Integrations Orbit Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
+<link rel="stylesheet" href="integrations-orbit-hub.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<main>
+  <section class="ioh" aria-labelledby="ioh-title" data-orbit-hub>
+    <div class="ioh__bg" aria-hidden="true"></div>
+
+    <div class="ioh__inner">
+      <header class="ioh__head">
+        <p class="ioh-eyebrow"><span class="ioh-eyebrow__dot" aria-hidden="true"></span>Integrations</p>
+        <h2 class="ioh__title" id="ioh-title">Every app, in <span class="ioh__grad">one living flow.</span></h2>
+        <p class="ioh__lede">Relayvane talks to 140+ apps in both directions. Events stream in, actions stream out, most of them in under two seconds.</p>
+      </header>
+
+      <div class="ioh__search">
+        <label class="ioh-sr" for="ioh-q">Search integrations</label>
+        <div class="ioh-field">
+          <svg class="ioh-field__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <input class="ioh-field__input" id="ioh-q" type="search" placeholder="Search apps or categories" autocomplete="off" spellcheck="false" data-search>
+          <button class="ioh-field__clear" type="button" aria-label="Clear search" data-clear hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7L7 17"/></svg>
+          </button>
+        </div>
+        <div class="ioh__meta">
+          <p class="ioh-count" data-count>13 featured apps</p>
+          <div class="ioh-try" role="group" aria-label="Suggested searches">
+            <span class="ioh-try__label">Try</span>
+            <button class="ioh-try__chip" type="button" data-try>Payments</button>
+            <button class="ioh-try__chip" type="button" data-try>Team chat</button>
+            <button class="ioh-try__chip" type="button" data-try>Shipping</button>
+          </div>
+        </div>
+      </div>
+
+      <article class="ioh-card" aria-label="Integration details" data-card>
+        <div class="ioh-card__empty" data-empty hidden>
+          <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="6"/><circle cx="24" cy="24" r="17" stroke-dasharray="2 5"/><circle cx="38" cy="15" r="3.5"/></svg>
+          <p class="ioh-card__empty-title">No app selected</p>
+          <p>Pick an app on the orbit or in the list to see what it can automate.</p>
+        </div>
+
+        <div class="ioh-card__body" data-body>
+          <div class="ioh-card__top">
+            <span class="ioh-tile ioh-card__tile" data-f="tile"></span>
+            <div class="ioh-card__id">
+              <div class="ioh-card__line">
+                <h3 class="ioh-card__name" id="ioh-card-name" data-f="name">Tillwren</h3>
+                <span class="ioh-chip" data-f="status">Not connected</span>
+              </div>
+              <p class="ioh-card__meta"><span class="ioh-card__seg"><span data-f="cat">Storefront</span><span class="ioh-card__dot" aria-hidden="true">·</span></span> <span class="ioh-card__seg">Two-way sync</span></p>
+            </div>
+          </div>
+          <p class="ioh-card__blurb" data-f="blurb">Sync orders, stock and discount codes across every channel so nothing oversells.</p>
+          <dl class="ioh-flow">
+            <div class="ioh-flow__item ioh-flow__item--in">
+              <dt><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 7L7 17M7 9v8h8"/></svg>Trigger</dt>
+              <dd data-f="trigger">Order paid</dd>
+            </div>
+            <div class="ioh-flow__item ioh-flow__item--out">
+              <dt><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg>Action</dt>
+              <dd data-f="action">Adjust stock level</dd>
+            </div>
+          </dl>
+          <div class="ioh-card__foot">
+            <dl class="ioh-stats">
+              <div><dt>Avg. sync</dt><dd data-f="sync">0.6 s</dd></div>
+              <div><dt>Teams using it</dt><dd data-f="teams">8,129</dd></div>
+            </dl>
+            <button class="ioh-connect" type="button" aria-describedby="ioh-card-name" data-connect>
+              <span class="ioh-connect__spin" aria-hidden="true"></span>
+              <span data-f="connect">Connect</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <div class="ioh-stage">
+        <div class="ioh-orbit" data-orbit>
+          <canvas class="ioh-orbit__canvas" aria-hidden="true"></canvas>
+          <div class="ioh-hub" aria-hidden="true" data-hub>
+            <svg class="ioh-hub__logo" viewBox="0 0 48 48" focusable="false">
+              <defs>
+                <linearGradient id="ioh-logo-grad" x1="6" y1="42" x2="42" y2="6" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#22D3EE"/>
+                  <stop offset="1" stop-color="#A855F7"/>
+                </linearGradient>
+              </defs>
+              <g fill="none" stroke="url(#ioh-logo-grad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 27l-5 5a6 6 0 0 1-8.5-8.5l7-7a6 6 0 0 1 8.5 0"/>
+                <path d="M27 21l5-5a6 6 0 0 1 8.5 8.5l-7 7a6 6 0 0 1-8.5 0"/>
+              </g>
+              <circle cx="24" cy="24" r="2.6" fill="#F59E0B"/>
+            </svg>
+            <span class="ioh-hub__word">Relayvane</span>
+          </div>
+          <ul class="ioh-orbit__apps" aria-label="Integration orbit" data-apps></ul>
+        </div>
+
+        <div class="ioh-stage__foot">
+          <p class="ioh-live"><span class="ioh-live__dot" aria-hidden="true"></span><span class="ioh-live__num" data-counter>2,481,903</span> <span>events routed today</span></p>
+          <p class="ioh-legend"><span class="ioh-legend__in">Events in</span><span class="ioh-legend__out">Actions out</span></p>
+          <button class="ioh-pause" type="button" data-pause>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="ioh-pause__bars" d="M9 6.5v11M15 6.5v11"/><path class="ioh-pause__play" d="M8.5 6v12l9.5-6z"/></svg>
+            <span data-pause-label>Pause motion</span>
+          </button>
+        </div>
+      </div>
+
+      <ul class="ioh-list" aria-label="Integration list" data-list>
+        <li class="ioh-list__empty" data-list-empty hidden>No app matches that search. Try a category such as payments or chat.</li>
+      </ul>
+
+      <p class="ioh-fine">© 2026 Relayvane · Fictional brand and apps created for this demo.</p>
+    </div>
+
+    <p class="ioh-sr" role="status" data-status></p>
+  </section>
+</main>
+<script src="integrations-orbit-hub.js"></script>
+</body>
+</html>

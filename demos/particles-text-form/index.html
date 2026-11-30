@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Particle Text Formation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&display=swap">
+<link rel="stylesheet" href="particles-text-form.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<main class="stage">
+  <header class="intro">
+    <h1>Particle text formation</h1>
+    <p>Thousands of particles swarm into a word and scatter when your pointer passes through, glowing brighter the faster they travel.</p>
+  </header>
+
+  <section class="ptf" data-particle-text aria-label="Particle word playground">
+    <div class="ptf__viewport" data-viewport>
+      <canvas class="ptf__canvas" aria-hidden="true"></canvas>
+
+      <!-- The real word: read by screen readers, announced on change, shown as styled text when canvas is unavailable. -->
+      <p class="ptf__word" data-live aria-live="polite">Hello</p>
+
+      <div class="ptf__hud">
+        <dl class="ptf__stats">
+          <div class="ptf__stat"><dt>Particles</dt><dd data-hud="count">0</dd></div>
+          <div class="ptf__stat"><dt>In formation</dt><dd data-hud="formed">0%</dd></div>
+          <div class="ptf__stat ptf__stat--wide"><dt>Top speed</dt><dd data-hud="speed">0 px/s</dd></div>
+        </dl>
+        <div class="ptf__legend">
+          <span class="ptf__legend-title">Speed</span>
+          <span>Resting</span>
+          <span class="ptf__ramp" aria-hidden="true"></span>
+          <span>Rushing</span>
+        </div>
+      </div>
+
+      <p class="ptf__hint">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 3l14 7-6.2 2.1L10.6 18z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span data-hint>Move through the word to scatter it. Click or tap for a burst.</span>
+      </p>
+    </div>
+
+    <div class="ptf__controls">
+      <div class="ptf__words" role="group" aria-label="Words">
+        <button type="button" class="ptf__chip" data-word="Hello" aria-pressed="true">Hello</button>
+        <button type="button" class="ptf__chip" data-word="Launch" aria-pressed="false">Launch</button>
+        <button type="button" class="ptf__chip" data-word="Ship it" aria-pressed="false">Ship it</button>
+        <button type="button" class="ptf__chip" data-word="Wow" aria-pressed="false">Wow</button>
+      </div>
+
+      <form class="ptf__custom" data-custom>
+        <label class="visually-hidden" for="ptf-input">Type your own word</label>
+        <div class="ptf__field">
+          <input id="ptf-input" class="ptf__input" name="word" type="text" maxlength="10" placeholder="Your word" autocomplete="off" spellcheck="false" aria-describedby="ptf-error">
+          <button type="submit" class="ptf__btn ptf__btn--form">Form</button>
+        </div>
+        <p class="ptf__error" id="ptf-error" data-error role="status"></p>
+      </form>
+
+      <div class="ptf__actions">
+        <button type="button" class="ptf__btn ptf__btn--scatter" data-action="scatter">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>Scatter</span>
+        </button>
+        <button type="button" class="ptf__btn ptf__btn--ghost" data-action="pause" data-state="playing">
+          <svg data-icon="pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></svg>
+          <svg data-icon="play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>
+          <span data-pause-label>Pause</span>
+        </button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="particles-text-form.js"></script>
+</body>
+</html>

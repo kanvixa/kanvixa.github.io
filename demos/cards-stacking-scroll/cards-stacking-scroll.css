@@ -1,0 +1,335 @@
+/* ---------- Page shell (demo only) ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:#F4F1EC;color:#1A1A1A;font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+
+/* ---------- Stacking cards: tokens ---------- */
+.cs-section{
+  /* palette */
+  --cs-paper:#F4F1EC;
+  --cs-ink:#1A1A1A;
+  --cs-indigo:#5B5BD6;
+  --cs-coral:#FF7F50;
+  --cs-green:#20B486;
+  --cs-muted:#5C5850;
+  --cs-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --cs-body:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --cs-ease:cubic-bezier(.22,1,.36,1);
+
+  /* stack geometry; --cs-count must equal the number of cards */
+  --cs-count:4;
+  --cs-card-max:580px;
+  --cs-card-radius:28px;
+  --cs-tab-h:40px;
+  --cs-tab-gap:8px;
+  --cs-tab-max:176px;
+  --cs-tab-fillet:12px;
+  --cs-stack-top:calc(var(--cs-tab-h) + clamp(12px, 3vh, 28px));
+  --cs-stack-step:clamp(14px, 1.4vw + 6px, 26px);
+  --cs-stack-bottom:clamp(12px, 3vh, 32px);
+  --cs-stack-gap:calc(var(--cs-tab-h) + clamp(32px, 8vh, 72px));
+  --cs-hold:clamp(64px, 16vh, 160px);
+  --cs-fade:28px; /* height of the fade on a mock that is taller than its card */
+
+  /* derived: percentages resolve against the card width where they are used */
+  --cs-tab-inset:calc(var(--cs-card-radius) + var(--cs-tab-fillet) + 4.5%);
+  --cs-tab-w:min(calc((100% - 2 * var(--cs-tab-inset) - (var(--cs-count) - 1) * var(--cs-tab-gap)) / var(--cs-count)), var(--cs-tab-max));
+  --cs-card-h:min(var(--cs-card-max), calc(100vh - var(--cs-stack-top) - (var(--cs-count) - 1) * var(--cs-stack-step) - var(--cs-stack-bottom)));
+
+  position:relative;
+  padding:clamp(48px,7vw,88px) clamp(16px,4vw,48px) clamp(64px,9vw,120px);
+  background:
+    radial-gradient(55% 380px at 88% 0%, rgba(91,91,214,.14), transparent 70%),
+    radial-gradient(45% 320px at 4% 6%, rgba(255,127,80,.12), transparent 70%),
+    var(--cs-paper);
+  color:var(--cs-ink);
+  font-family:var(--cs-body);
+  overflow-x:clip; /* clip, not hidden: hidden would break position: sticky */
+}
+@supports (height:100svh){
+  .cs-section{--cs-card-h:min(var(--cs-card-max), calc(100svh - var(--cs-stack-top) - (var(--cs-count) - 1) * var(--cs-stack-step) - var(--cs-stack-bottom)))}
+}
+.cs-inner{max-width:1200px;margin-inline:auto}
+
+/* ---------- Header ---------- */
+.cs-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px clamp(32px,6vw,80px);align-items:end;margin-bottom:clamp(40px,6vw,64px)}
+.cs-eyebrow{display:inline-flex;align-items:center;gap:10px;max-width:100%;margin:0;padding:5px 16px 5px 5px;border-radius:999px;background:#fff;box-shadow:0 1px 2px rgba(26,26,26,.06),0 10px 28px -14px rgba(26,26,26,.3);font-size:14px;font-weight:650;white-space:nowrap}
+/* brand mark: three offset bars, a stack of cards seen edge-on */
+.cs-logo{flex:none;display:grid;align-content:center;justify-items:center;gap:2px;width:32px;height:32px;border-radius:999px;background:var(--cs-ink)}
+.cs-logo i{display:block;width:16px;height:5px;border-radius:3px;background:var(--cs-indigo);transform:translateX(-3px)}
+.cs-logo i:nth-child(2){background:var(--cs-coral);transform:none}
+.cs-logo i:nth-child(3){background:var(--cs-green);transform:translateX(3px)}
+.cs-eyebrow-brand{flex:none}
+.cs-eyebrow-sep{flex:none;width:4px;height:4px;border-radius:50%;background:#B3ADA2}
+.cs-eyebrow-note{min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--cs-muted);font-weight:500}
+.cs-title{margin:20px 0 0;font:700 clamp(36px,5vw,64px)/1 var(--cs-display);letter-spacing:-.035em;text-wrap:balance}
+.cs-title em{font-style:normal;color:var(--cs-indigo)}
+.cs-lede{margin:0;max-width:44ch;font-size:clamp(16px,1.3vw,18px);color:var(--cs-muted);text-wrap:pretty}
+.cs-hint{display:none;align-items:center;gap:12px;margin:20px 0 0;font-size:14px;font-weight:650}
+.cs-hint-tiles{display:flex;gap:4px}
+.cs-hint-tiles i{display:block;width:10px;height:10px;border-radius:3px;background:var(--cs-indigo)}
+.cs-hint-tiles i:nth-child(2){background:var(--cs-coral)}
+.cs-hint-tiles i:nth-child(3){background:var(--cs-green)}
+.cs-hint-tiles i:nth-child(4){background:var(--cs-ink)}
+
+/* ---------- List and cards (list layout by default) ---------- */
+.cs-list{list-style:none;margin:0;padding:var(--cs-tab-h) 0 0;display:flex;flex-direction:column;gap:var(--cs-stack-gap)}
+.cs-item{position:relative}
+
+.cs-card{
+  --card-bg:var(--cs-indigo);
+  --card-fg:#fff;
+  --card-copy:var(--card-fg);
+  --card-kicker:var(--card-fg);
+  --card-glow:rgba(255,255,255,.22);
+  --mock-bg:#fff;
+  --now:var(--cs-coral);
+  position:relative;
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+  gap:clamp(24px,4vw,56px);
+  padding:clamp(20px,4.2vw,56px);
+  border-radius:var(--cs-card-radius);
+  /* the glow sits low so the top edge stays flat and meets the tab seamlessly */
+  background:radial-gradient(70% 80% at 100% 110%, var(--card-glow), transparent 70%), var(--card-bg);
+  color:var(--card-fg);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.18),
+    0 -20px 48px -30px rgba(26,26,26,.55),
+    0 40px 80px -44px rgba(26,26,26,.55);
+  scroll-margin-top:calc(var(--cs-tab-h) + 16px);
+  outline:none;
+}
+.cs-card:focus-visible{outline:3px solid var(--cs-ink);outline-offset:4px}
+.cs-card--onboard{--card-bg:var(--cs-coral);--card-fg:var(--cs-ink);--card-glow:rgba(255,220,196,.75)}
+.cs-card--grow{--card-bg:var(--cs-green);--card-fg:var(--cs-ink);--card-glow:rgba(196,255,232,.6)}
+.cs-card--pay{--card-bg:var(--cs-ink);--card-fg:var(--cs-paper);--card-copy:#D6D0C6;--card-kicker:var(--cs-coral);--card-glow:rgba(91,91,214,.5);--mock-bg:#FBFAF7;--now:var(--cs-indigo)}
+.cs-card--pay:focus-visible{outline-color:var(--cs-indigo)}
+
+/* ---------- Numbered tab on the card edge ---------- */
+.cs-tab{
+  position:absolute;bottom:calc(100% - 1px);
+  left:calc(var(--cs-tab-inset) + var(--i) * (var(--cs-tab-w) + var(--cs-tab-gap)));
+  width:var(--cs-tab-w);height:var(--cs-tab-h);
+  display:flex;align-items:center;gap:10px;padding:0 10px;
+  border-radius:14px 14px 0 0;
+  background:var(--card-bg);color:var(--card-fg);
+  box-shadow:0 -10px 22px -16px rgba(26,26,26,.6);
+  font:650 14px/1 var(--cs-body);text-decoration:none;
+  transform:translateX(var(--tab-shift,0px)); /* set by the script so the tab keeps its place while the card scales */
+  -webkit-tap-highlight-color:transparent;
+}
+.cs-tab::before,.cs-tab::after{content:"";position:absolute;bottom:0;width:var(--cs-tab-fillet);height:var(--cs-tab-fillet);pointer-events:none}
+.cs-tab::before{right:100%;background:radial-gradient(circle at 0 0,transparent calc(var(--cs-tab-fillet) - .5px),var(--card-bg) var(--cs-tab-fillet))}
+.cs-tab::after{left:100%;background:radial-gradient(circle at 100% 0,transparent calc(var(--cs-tab-fillet) - .5px),var(--card-bg) var(--cs-tab-fillet))}
+.cs-tab-num{flex:none;display:inline-grid;place-items:center;min-width:32px;height:24px;padding:0 8px;border-radius:999px;background:color-mix(in srgb,var(--card-fg) 16%,transparent);font:700 13px/1 var(--cs-display);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.cs-tab-label{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-tab:hover .cs-tab-num{background:color-mix(in srgb,var(--card-fg) 30%,transparent)}
+.cs-item.is-front .cs-tab-num{background:var(--card-fg);color:var(--card-bg)}
+.cs-tab:active .cs-tab-num{transform:scale(.92)}
+.cs-tab:focus-visible{outline:2px solid var(--card-fg);outline-offset:-5px;border-radius:14px 14px 4px 4px}
+
+/* ---------- Card copy ---------- */
+.cs-copy{display:flex;flex-direction:column;gap:clamp(10px,1.4vw,16px);min-width:0}
+.cs-kicker{margin:0;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--card-kicker)}
+.cs-card-title{margin:0;font:700 clamp(25px,3.2vw,44px)/1.04 var(--cs-display);letter-spacing:-.03em;text-wrap:balance}
+.cs-card-text{margin:0;max-width:40ch;font-size:clamp(15px,1.25vw,17px);line-height:1.55;color:var(--card-copy);text-wrap:pretty}
+.cs-stat{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:auto 0 0;padding-top:16px;border-top:1px solid color-mix(in srgb,var(--card-fg) 26%,transparent);font-size:14px;font-weight:600;color:var(--card-copy)}
+.cs-stat strong{font:700 clamp(26px,3vw,40px)/1 var(--cs-display);letter-spacing:-.03em;color:var(--card-fg)}
+
+/* ---------- Mock UI (illustration, exposed as one image) ---------- */
+.cs-visual{display:flex;min-width:0;min-height:0}
+.cs-mock{
+  position:relative;flex:1;min-width:0;
+  display:flex;flex-direction:column;gap:14px;
+  padding:clamp(14px,2vw,22px);
+  border-radius:calc(var(--cs-card-radius) - 8px);
+  background:var(--mock-bg);color:var(--cs-ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 28px 56px -24px rgba(26,26,26,.45),0 4px 12px rgba(26,26,26,.08);
+  font-size:13px;line-height:1.35;
+  overflow:hidden;
+  container-type:inline-size;
+}
+.cs-mock-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.cs-mock-title{font-weight:700;font-size:14px;min-width:0}
+.cs-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:650;white-space:nowrap}
+.cs-chip--indigo{background:#ECECFB;color:#3B3BAA}
+.cs-chip--coral{background:#FFE6DC;color:#9A3A16}
+.cs-chip--green{background:#DBF4EA;color:#0C6449}
+.cs-live{width:7px;height:7px;border-radius:50%;background:var(--cs-green)}
+
+/* Initials and candidate names come from data attributes: the mock is a single role="img",
+   so they are never exposed on their own, and people's names need no translation. */
+.cs-avatar{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--a);color:var(--af);font-size:10px;font-weight:700;letter-spacing:.02em}
+.cs-avatar::before{content:attr(data-initials)}
+.cs-meter{display:block;height:5px;border-radius:3px;background:#E7E5F4;overflow:hidden}
+.cs-meter i{display:block;height:100%;border-radius:inherit;background:var(--cs-indigo);transform-origin:0 50%;transform:scaleX(var(--w))}
+
+.cs-check{position:relative;flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:2px solid #CBC5BB}
+.cs-check--on,.is-done .cs-check{background:var(--cs-green);border-color:var(--cs-green)}
+.cs-check--on::after,.is-done .cs-check::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.is-now .cs-check{border-color:var(--now)}
+.is-now .cs-check::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--now)}
+
+/* Hire */
+.cs-board{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:10px}
+.cs-col{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0;padding:10px;border-radius:14px;background:#F3F2FB;overflow:hidden}
+.cs-col-head{display:flex;justify-content:space-between;gap:6px;margin:0 2px 2px;font-size:12px;font-weight:650;color:var(--cs-muted)}
+.cs-col-head b{color:var(--cs-ink)}
+.cs-cand{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;padding:8px;border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(26,26,26,.08),0 6px 12px -8px rgba(26,26,26,.25)}
+.cs-cand-name{font-weight:650;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-cand-name::before{content:attr(data-name)}
+.cs-cand .cs-meter{grid-column:1/-1}
+.cs-cand--sent{background:#FBFAFF;box-shadow:inset 0 0 0 1.5px #D9D8F5}
+.cs-cand--sent .cs-meter i{background:#A9A8EC}
+.cs-more{margin:auto 2px 0;font-size:12px;color:var(--cs-muted)}
+.cs-toast{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--cs-ink);color:var(--cs-paper);box-shadow:0 14px 28px -16px rgba(26,26,26,.7)}
+.cs-toast-text{display:flex;flex-direction:column;min-width:0;font-size:12px;color:#D6D0C6}
+.cs-toast-text strong{font-size:13px;color:var(--cs-paper)}
+
+/* Onboard */
+.cs-onb-hero{display:flex;align-items:center;gap:16px}
+.cs-ring{position:relative;flex:none;display:grid;place-items:center;width:68px;height:68px}
+.cs-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.cs-ring circle{fill:none;stroke-width:4}
+.cs-ring-track{stroke:#FBE3D9}
+.cs-ring-value{stroke:var(--cs-coral);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:36} /* 100 minus the 64% label */
+.cs-ring b{position:relative;font:700 15px/1 var(--cs-display)}
+.cs-onb-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cs-onb-copy strong{font:700 17px/1.2 var(--cs-display);letter-spacing:-.01em}
+.cs-onb-copy span{color:var(--cs-muted)}
+.cs-days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px}
+.cs-days i{display:block;height:8px;border-radius:4px;background:#EFE9E1}
+.cs-days .is-done{background:var(--cs-coral)}
+.cs-days .is-today{background:color-mix(in srgb,var(--cs-coral) 40%,#fff);box-shadow:inset 0 0 0 1.5px var(--cs-coral)}
+.cs-checks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cs-checks li{display:flex;align-items:center;gap:10px;min-width:0;padding:10px 12px;border-radius:12px;background:#F6F3EE}
+.cs-check-label{flex:1;min-width:0;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-checks .is-done .cs-check-label{color:#6E695F}
+.cs-tag{flex:none;padding:3px 8px;border-radius:999px;background:#fff;font-size:11px;font-weight:650;color:var(--cs-muted);white-space:nowrap}
+.cs-checks .is-now .cs-tag{background:var(--cs-coral);color:var(--cs-ink)}
+
+/* Grow */
+.cs-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;font-weight:600;color:var(--cs-muted)}
+.cs-legend span{display:inline-flex;align-items:center;gap:6px}
+.cs-swatch{display:block;width:12px;height:8px;border-radius:3px}
+.cs-swatch--self,.cs-self{background:#B5E8D5}
+.cs-swatch--mgr,.cs-mgr{background:#0E8A63}
+.cs-skills{display:grid;gap:14px}
+.cs-skill{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:6px 12px}
+.cs-skill-name{font-weight:650}
+.cs-skill-score{font:700 15px/1 var(--cs-display)}
+.cs-pair{grid-column:1/-1;display:grid;gap:4px}
+.cs-pair i{display:block;height:8px;border-radius:4px;transform-origin:0 50%;transform:scaleX(var(--w))}
+.cs-goal{display:flex;flex-direction:column;gap:8px;margin-top:auto;padding:14px;border-radius:14px;background:#F1FAF6;box-shadow:inset 0 0 0 1px #D3EFE4}
+.cs-goal-kicker{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0C6449}
+.cs-goal-title{font:700 16px/1.25 var(--cs-display)}
+.cs-goal-row{display:flex;align-items:center;gap:10px}
+.cs-goal-row b{font-size:13px}
+.cs-meter--goal{flex:1;height:8px;border-radius:4px;background:#D3EFE4}
+.cs-meter--goal i{background:var(--cs-green)}
+.cs-peers{display:flex;align-items:center;gap:10px;color:var(--cs-muted);font-size:12px;font-weight:600}
+.cs-avatars{display:flex}
+.cs-avatars .cs-avatar{width:22px;height:22px;font-size:9px;box-shadow:0 0 0 2px #F1FAF6}
+.cs-avatars .cs-avatar+.cs-avatar{margin-left:-6px}
+
+/* Pay */
+.cs-amount{display:flex;flex-direction:column;gap:4px}
+.cs-amount-label{font-size:12px;font-weight:650;color:var(--cs-muted)}
+.cs-amount strong{font:800 clamp(28px,6cqi,40px)/1 var(--cs-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.cs-amount-sub{font-size:12px;color:var(--cs-muted)}
+.cs-chart{flex:1;min-height:72px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.cs-chart span{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:6px;min-width:0}
+.cs-chart b{position:relative;display:block}
+.cs-chart i{position:absolute;inset:auto 0 0;height:calc(var(--h) * 100%);border-radius:6px 6px 3px 3px;background:#DEDCF4;transform-origin:50% 100%}
+.cs-chart .is-now i{background:var(--cs-indigo)}
+.cs-chart small{text-align:center;font-size:11px;font-weight:600;color:var(--cs-muted)}
+.cs-mock--pay .cs-checks li{padding:8px 12px;background:#F1EEE8}
+.cs-pay-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+.cs-fake-btn{display:inline-flex;align-items:center;padding:10px 18px;border-radius:10px;background:var(--cs-indigo);color:#fff;font-weight:650;box-shadow:0 10px 20px -12px rgba(91,91,214,.9)}
+.cs-pay-note{font-size:12px;color:var(--cs-muted)}
+
+@container (max-width:400px){
+  .cs-board{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .cs-board .cs-col:nth-child(3){display:none}
+  .cs-col{gap:6px;padding:8px}
+  .cs-cand{gap:6px;padding:7px}
+  .cs-cand .cs-avatar{width:22px;height:22px;font-size:9px}
+  .cs-cand-name{font-size:11.5px}
+  .cs-tag{display:none}
+}
+@container (max-width:300px){
+  .cs-pay-note{display:none}
+  .cs-chart{gap:5px}
+}
+
+/* ---------- Closing row ---------- */
+.cs-outro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px 48px;align-items:end;margin-top:clamp(40px,6vw,72px);padding-top:clamp(32px,4vw,48px);border-top:1px solid rgba(26,26,26,.12)}
+.cs-outro-text{margin:0;font:700 clamp(24px,2.8vw,36px)/1.1 var(--cs-display);letter-spacing:-.02em;text-wrap:balance}
+.cs-outro-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:0}
+.cs-outro-stats div{display:flex;flex-direction:column-reverse;gap:6px;padding:20px;border-radius:20px;background:#fff;box-shadow:0 1px 2px rgba(26,26,26,.05),0 18px 36px -24px rgba(26,26,26,.35)}
+.cs-outro-stats dd{margin:0;font:700 clamp(28px,3vw,40px)/1 var(--cs-display);letter-spacing:-.03em}
+.cs-outro-stats div:first-child dd{color:var(--cs-indigo)}
+.cs-outro-stats dt{font-size:14px;color:var(--cs-muted)}
+.cs-fine{grid-column:1/-1;margin:clamp(8px,2vw,16px) 0 0;font-size:13px;color:var(--cs-muted)}
+
+/* ---------- Stacking mode: motion allowed and the viewport is tall enough ---------- */
+/* Keep this query identical to STACK_QUERY in cards-stacking-scroll.js */
+@media (prefers-reduced-motion:no-preference) and (min-height:36rem){
+  .cs-hint{display:flex}
+  .cs-list::after{content:"";flex:none;height:var(--cs-hold)}
+  .cs-item{
+    position:sticky;
+    top:calc(var(--cs-stack-top) + var(--i) * var(--cs-stack-step));
+    height:var(--cs-card-h);
+    /* equal margin-box bottoms make the whole stack release as one block */
+    margin-bottom:calc((var(--cs-count) - 1 - var(--i)) * var(--cs-stack-step));
+    transform-origin:50% 0;
+    transform:scale(var(--stack-scale,1));
+    filter:brightness(calc(1 - var(--stack-dim,0)));
+    will-change:transform;
+  }
+  .cs-card{height:100%}
+  .cs-tab-num{transition:background-color .3s ease,color .3s ease,transform .15s ease}
+  /* the script adds is-clipped when the card is too short for its mock: fade the cut instead of a hard edge */
+  .cs-mock.is-clipped{-webkit-mask-image:linear-gradient(#000 calc(100% - var(--cs-fade)),transparent);mask-image:linear-gradient(#000 calc(100% - var(--cs-fade)),transparent)}
+}
+
+/* ---------- Reveal choreography inside the mocks ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .cs-section[data-motion="on"] [data-reveal]{--cs-delay:calc(140ms + var(--d,0) * 80ms);transition:opacity .6s ease var(--cs-delay),transform .8s var(--cs-ease) var(--cs-delay)}
+  .cs-section[data-motion="on"] .cs-card:not(.is-revealed) [data-reveal]{opacity:0;transform:translateY(16px)}
+  .cs-section[data-motion="on"] :is(.cs-meter i,.cs-pair i,.cs-chart i){transition:transform 1s var(--cs-ease) calc(320ms + var(--d,0) * 80ms)}
+  .cs-section[data-motion="on"] .cs-card:not(.is-revealed) :is(.cs-meter i,.cs-pair i){transform:scaleX(0)}
+  .cs-section[data-motion="on"] .cs-card:not(.is-revealed) .cs-chart i{transform:scaleY(0)}
+  .cs-section[data-motion="on"] .cs-ring-value{transition:stroke-dashoffset 1.2s var(--cs-ease) .3s}
+  .cs-section[data-motion="on"] .cs-card:not(.is-revealed) .cs-ring-value{stroke-dashoffset:100}
+  .cs-item.is-front .cs-live{animation:cs-pulse 1.8s ease-out infinite}
+  @keyframes cs-pulse{
+    0%{box-shadow:0 0 0 0 rgba(32,180,134,.6)}
+    100%{box-shadow:0 0 0 7px rgba(32,180,134,0)}
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:899px){
+  /* single-column cards put the mock under the copy, so they need more height than the side-by-side layout */
+  .cs-section{--cs-card-max:760px}
+  .cs-head{grid-template-columns:minmax(0,1fr)}
+  .cs-card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:20px}
+  .cs-outro{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  .cs-section{--cs-tab-h:34px;--cs-tab-gap:6px;--cs-tab-fillet:8px;--cs-card-radius:20px;--cs-stack-step:12px;--cs-fade:24px}
+  .cs-tab{justify-content:center;padding:0;border-radius:10px 10px 0 0}
+  .cs-tab-num{min-width:30px;height:22px;padding:0 6px;font-size:12px}
+  .cs-tab-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .cs-kicker{font-size:12px;letter-spacing:.06em}
+  .cs-copy{gap:10px}
+  .cs-stat{padding-top:12px}
+  .cs-stat strong{font-size:24px}
+  .cs-mock{gap:12px}
+}
+@media (max-width:419px){
+  /* the pill keeps one line: the tagline is dropped rather than wrapped */
+  .cs-eyebrow-sep,.cs-eyebrow-note{display:none}
+}

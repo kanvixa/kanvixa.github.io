@@ -4,7 +4,22 @@
   "kind": "page",
   "category": "Pages / product launch",
   "description": "A complete product launch page where one 3D product crosses five numbered chapters and the scroll works as the camera, ending in a chapter where the visitor turns the product by drag. The product is modeled in code, so there are no model files and no images to host.",
-  "tags": ["three.js", "3d", "page", "product-launch", "landing-page", "scroll-driven", "scrollytelling", "sticky", "camera-path", "chapters", "procedural-geometry", "drag-to-rotate", "no-build", "earth-tones"],
+  "tags": [
+    "three.js",
+    "3d",
+    "page",
+    "product-launch",
+    "landing-page",
+    "scroll-driven",
+    "scrollytelling",
+    "sticky",
+    "camera-path",
+    "chapters",
+    "procedural-geometry",
+    "drag-to-rotate",
+    "no-build",
+    "earth-tones"
+  ],
   "tier": {
     "value": "XL",
     "reason": "A full page (header, five-chapter pinned tour, specs, call to action, footer) around a code-modeled product: scroll-driven camera path with rests, per-chapter colors with automatic text contrast, giant fitted words, dots and keyboard navigation, a free-rotation chapter with view buttons, still images for reduced motion, a text fallback and full teardown."
@@ -12,33 +27,136 @@
   "free": false,
   "source": {
     "folder": "demos/chaptered-product-page/",
-    "files": ["index.html", "chaptered-product-page.js", "product.js", "chaptered-product-page.css"],
+    "files": [
+      "index.html",
+      "chaptered-product-page.js",
+      "product.js",
+      "chaptered-product-page.css"
+    ],
     "note": "chaptered-product-page.js exports CONFIG, mount(root, options) and dispose(). mount returns a teardown function; index.html calls it from an inline module script. product.js exports createProduct and PRODUCT_COLORS."
   },
   "files": [
-    { "path": "src/{{brand}}/chaptered-product-page/chaptered-product-page.js", "from": "chaptered-product-page.js", "role": "scene, scroll reading, camera path, navigation, free-rotation chapter, still images, teardown" },
-    { "path": "src/{{brand}}/chaptered-product-page/product.js", "from": "product.js", "role": "the product model (the file to replace with the customer's own product)" },
-    { "path": "src/{{brand}}/chaptered-product-page/chaptered-product-page.css", "from": "chaptered-product-page.css", "role": "static layout, pinned stage, captions, controls, progress bar, dots, specs, call to action, footer" },
-    { "path": "src/{{brand}}/chaptered-product-page/ChapteredProductPage.<ext>", "from": "index.html", "role": "page markup (header, chapters, specs, call to action, footer) plus mount and teardown; extension follows the detected stack (html, jsx, tsx, vue, svelte)" }
+    {
+      "path": "src/{{brand}}/chaptered-product-page/chaptered-product-page.js",
+      "from": "chaptered-product-page.js",
+      "role": "scene, scroll reading, camera path, navigation, free-rotation chapter, still images, teardown"
+    },
+    {
+      "path": "src/{{brand}}/chaptered-product-page/product.js",
+      "from": "product.js",
+      "role": "the product model (the file to replace with the customer's own product)"
+    },
+    {
+      "path": "src/{{brand}}/chaptered-product-page/chaptered-product-page.css",
+      "from": "chaptered-product-page.css",
+      "role": "static layout, pinned stage, captions, controls, progress bar, dots, specs, call to action, footer"
+    },
+    {
+      "path": "src/{{brand}}/chaptered-product-page/ChapteredProductPage.<ext>",
+      "from": "index.html",
+      "role": "page markup (header, chapters, specs, call to action, footer) plus mount and teardown; extension follows the detected stack (html, jsx, tsx, vue, svelte)"
+    }
   ],
   "dependencies": [
-    { "package": "three", "version": "0.185.0", "license": "MIT", "note": "Core plus three/addons/environments/RoomEnvironment.js (reflections generated in code). A customer .glb also needs three/addons/loaders/GLTFLoader.js from the same package." },
-    { "package": "@types/three", "version": "match three 0.185.x", "license": "MIT", "note": "Only for TypeScript projects. Not referenced by the source; version not pinned there." }
+    {
+      "package": "three",
+      "version": "0.185.0",
+      "license": "MIT",
+      "note": "Core plus three/addons/environments/RoomEnvironment.js (reflections generated in code). A customer .glb also needs three/addons/loaders/GLTFLoader.js from the same package."
+    },
+    {
+      "package": "@types/three",
+      "version": "match three 0.185.x",
+      "license": "MIT",
+      "note": "Only for TypeScript projects. Not referenced by the source; version not pinned there."
+    }
   ],
   "media": [],
   "props": [
-    { "name": "chapters", "where": "chaptered-product-page.js, CONFIG", "type": "array of { bg, word, pose: { az, el, dist, target } }", "default": "5 entries. bg #ddd2b4, #a9b592, #46503c, #b5532a, #1d231c. word #cd9f7d, #8b9778, #5c664f, #874526, #363e2f. pose az -0.5, 0.35, 1.45, 2.69, 2*PI - 0.5; el 0.16, 1.08, 0.05, -0.42, 0.16; dist 7.1, 4.3, 4.6, 5.6, 7.4; target [0,0.14,0], [0,1.15,0.05], [0,0.55,0], [0,-0.35,0], [0,0.14,0]", "note": "One entry per [data-chapter] element, same order. The camera orbits target at dist; az 0 is the front (+z), el is the height angle, both in rad. Coupled: the number of [data-chapter] elements, the \"01 / 05\" numbers in the markup, and the 5.6 fallback of --cpp-screens in the CSS (chapters + tailHold). Captions are drawn over the giant word: keep word close to bg." },
-    { "name": "Chapter text", "where": "index.html: .cpp__word, .cpp__num, .cpp__title, .cpp__text inside each [data-chapter]", "type": "HTML", "default": "English placeholder copy for a fictional speaker; words HUMBO, TOUCH, WEAVE, POWER, YOURS", "note": "One giant word, one number, one heading (h1 in the first chapter, h2 after) and one sentence per chapter. Each word is fitted to wordWidth, so words of similar length look the same size. Header, specs, call to action and footer copy are plain HTML too." },
-    { "name": "text", "where": "chaptered-product-page.js, CONFIG", "type": "{ dark, light }", "default": "#1d231c / #fbf7ea", "note": "Caption color. The script picks, per background, the one with the higher contrast (background luminance below 0.2 gets light)." },
-    { "name": "createProduct / productColors / normalizeProduct", "where": "chaptered-product-page.js, CONFIG; model in product.js", "type": "function ({ colors, anisotropy }) => THREE.Object3D / object / boolean", "default": "createProduct from product.js / {} / false", "note": "The product model. productColors partially overrides PRODUCT_COLORS (fabric #ece4cf, shell #232a22, strap #b5532a, trim #b5532a, dial #d8cfb4, metal #8d9285, dark #10140f, light #ffd9a8). normalizeProduct: true scales any object to 2.72 units tall and centers it. A different product needs new poses." },
-    { "name": "views", "where": "chaptered-product-page.js, CONFIG", "type": "object keyed by the data-view value of each button", "default": "front { yaw 0, el 0.1 }, top { yaw 0, el 1.2 }, side { yaw -PI/2, el 0.1 }", "note": "Last chapter. yaw is measured from \"front facing the camera\"; el replaces the height angle of the last pose. Pressing a view turns auto-rotate off." },
-    { "name": "autoRotate / autoRotateSpeed / dragSpeed", "where": "chaptered-product-page.js, CONFIG", "type": "boolean / rad per second / rad per pixel", "default": "true / 0.35 / 0.008", "note": "Last chapter only. The switch in the markup starts with aria-checked=\"true\"; the script overwrites it from autoRotate." },
-    { "name": "tailHold / hold / smoothing", "where": "chaptered-product-page.js, CONFIG", "type": "number", "default": "0.6 / 0.12 / 7", "note": "Each chapter takes one stage height of scroll. tailHold is the extra scroll where the last chapter stays pinned; hold is the share of each chapter, at both ends, where the camera rests; smoothing is how fast the camera catches up with the scroll." },
-    { "name": "offsetWide / offsetNarrow", "where": "chaptered-product-page.js, CONFIG, resize() and the constants WIDE_REGION, NARROW_REGION; chaptered-product-page.css .is-wide", "type": "coupled values", "default": "0.15 / 0.17; wide when the stage is at least 860 px wide and 1.1 times wider than tall", "note": "Wide: the product moves right by 15% of the width and the caption takes 32% on the left. Narrow: the product moves up by 17% of the height and the caption sits on a panel at the bottom. Change script and CSS together." },
-    { "name": "lights / shadowOpacity / fov", "where": "chaptered-product-page.js, CONFIG", "type": "{ ambient, key, rim, env } / number / degrees", "default": "{ 0.9, 1.6, 0.8, 0.4 } / 0.3 / 30", "note": "key and rim ride on the camera; env is the strength of the generated studio reflections. These were set by calculation, not by eye: adjust after the first look." },
-    { "name": "wordWidth", "where": "chaptered-product-page.js, CONFIG", "type": "number", "default": "0.94", "note": "Width of each giant word as a share of the page width." },
-    { "name": "--cpp-sand / --cpp-sage / --cpp-green / --cpp-ink / --cpp-rust / --cpp-light / --cpp-pad / --cpp-sans / --cpp-display", "where": "chaptered-product-page.css, .cpp", "type": "CSS custom properties", "default": "#ddd2b4 / #a9b592 / #46503c / #1d231c / #b5532a / #fbf7ea / clamp(20px, 5vw, 72px) / system sans stack / system condensed stack starting with Impact", "note": "Colors of everything outside the pinned stage (header, static chapters, specs, call to action, footer), the outer margin and the two font stacks. Chapter backgrounds come from CONFIG.chapters." },
-    { "name": "snapshot / maxPixelRatio / reducedMotion / forceFallback", "where": "chaptered-product-page.js, CONFIG", "type": "[width, height] / number / null or boolean / boolean", "default": "[1200, 900] / 2 / null / false", "note": "Size of the still images made for reduced motion; upper limit for devicePixelRatio; null follows the OS setting (read once at mount), true or false forces it; true behaves as if WebGL 2 were missing." }
+    {
+      "name": "chapters",
+      "where": "chaptered-product-page.js, CONFIG",
+      "type": "array of { bg, word, pose: { az, el, dist, target } }",
+      "default": "5 entries. bg #ddd2b4, #a9b592, #46503c, #b5532a, #1d231c. word #cd9f7d, #8b9778, #5c664f, #874526, #363e2f. pose az -0.5, 0.35, 1.45, 2.69, 2*PI - 0.5; el 0.16, 1.08, 0.05, -0.42, 0.16; dist 7.1, 4.3, 4.6, 5.6, 7.4; target [0,0.14,0], [0,1.15,0.05], [0,0.55,0], [0,-0.35,0], [0,0.14,0]",
+      "note": "One entry per [data-chapter] element, same order. The camera orbits target at dist; az 0 is the front (+z), el is the height angle, both in rad. Coupled: the number of [data-chapter] elements, the \"01 / 05\" numbers in the markup, and the 5.6 fallback of --cpp-screens in the CSS (chapters + tailHold). Captions are drawn over the giant word: keep word close to bg."
+    },
+    {
+      "name": "Chapter text",
+      "where": "index.html: .cpp__word, .cpp__num, .cpp__title, .cpp__text inside each [data-chapter]",
+      "type": "HTML",
+      "default": "English placeholder copy for a fictional speaker; words HUMBO, TOUCH, WEAVE, POWER, YOURS",
+      "note": "One giant word, one number, one heading (h1 in the first chapter, h2 after) and one sentence per chapter. Each word is fitted to wordWidth, so words of similar length look the same size. Header, specs, call to action and footer copy are plain HTML too."
+    },
+    {
+      "name": "text",
+      "where": "chaptered-product-page.js, CONFIG",
+      "type": "{ dark, light }",
+      "default": "#1d231c / #fbf7ea",
+      "note": "Caption color. The script picks, per background, the one with the higher contrast (background luminance below 0.2 gets light)."
+    },
+    {
+      "name": "createProduct / productColors / normalizeProduct",
+      "where": "chaptered-product-page.js, CONFIG; model in product.js",
+      "type": "function ({ colors, anisotropy }) => THREE.Object3D / object / boolean",
+      "default": "createProduct from product.js / {} / false",
+      "note": "The product model. productColors partially overrides PRODUCT_COLORS (fabric #ece4cf, shell #232a22, strap #b5532a, trim #b5532a, dial #d8cfb4, metal #8d9285, dark #10140f, light #ffd9a8). normalizeProduct: true scales any object to 2.72 units tall and centers it. A different product needs new poses."
+    },
+    {
+      "name": "views",
+      "where": "chaptered-product-page.js, CONFIG",
+      "type": "object keyed by the data-view value of each button",
+      "default": "front { yaw 0, el 0.1 }, top { yaw 0, el 1.2 }, side { yaw -PI/2, el 0.1 }",
+      "note": "Last chapter. yaw is measured from \"front facing the camera\"; el replaces the height angle of the last pose. Pressing a view turns auto-rotate off."
+    },
+    {
+      "name": "autoRotate / autoRotateSpeed / dragSpeed",
+      "where": "chaptered-product-page.js, CONFIG",
+      "type": "boolean / rad per second / rad per pixel",
+      "default": "true / 0.35 / 0.008",
+      "note": "Last chapter only. The switch in the markup starts with aria-checked=\"true\"; the script overwrites it from autoRotate."
+    },
+    {
+      "name": "tailHold / hold / smoothing",
+      "where": "chaptered-product-page.js, CONFIG",
+      "type": "number",
+      "default": "0.6 / 0.12 / 7",
+      "note": "Each chapter takes one stage height of scroll. tailHold is the extra scroll where the last chapter stays pinned; hold is the share of each chapter, at both ends, where the camera rests; smoothing is how fast the camera catches up with the scroll."
+    },
+    {
+      "name": "offsetWide / offsetNarrow",
+      "where": "chaptered-product-page.js, CONFIG, resize() and the constants WIDE_REGION, NARROW_REGION; chaptered-product-page.css .is-wide",
+      "type": "coupled values",
+      "default": "0.15 / 0.17; wide when the stage is at least 860 px wide and 1.1 times wider than tall",
+      "note": "Wide: the product moves right by 15% of the width and the caption takes 32% on the left. Narrow: the product moves up by 17% of the height and the caption sits on a panel at the bottom. Change script and CSS together."
+    },
+    {
+      "name": "lights / shadowOpacity / fov",
+      "where": "chaptered-product-page.js, CONFIG",
+      "type": "{ ambient, key, rim, env } / number / degrees",
+      "default": "{ 0.9, 1.6, 0.8, 0.4 } / 0.3 / 30",
+      "note": "key and rim ride on the camera; env is the strength of the generated studio reflections. These were set by calculation, not by eye: adjust after the first look."
+    },
+    {
+      "name": "wordWidth",
+      "where": "chaptered-product-page.js, CONFIG",
+      "type": "number",
+      "default": "0.94",
+      "note": "Width of each giant word as a share of the page width."
+    },
+    {
+      "name": "--cpp-sand / --cpp-sage / --cpp-green / --cpp-ink / --cpp-rust / --cpp-light / --cpp-pad / --cpp-sans / --cpp-display",
+      "where": "chaptered-product-page.css, .cpp",
+      "type": "CSS custom properties",
+      "default": "#ddd2b4 / #a9b592 / #46503c / #1d231c / #b5532a / #fbf7ea / clamp(20px, 5vw, 72px) / system sans stack / system condensed stack starting with Impact",
+      "note": "Colors of everything outside the pinned stage (header, static chapters, specs, call to action, footer), the outer margin and the two font stacks. Chapter backgrounds come from CONFIG.chapters."
+    },
+    {
+      "name": "snapshot / maxPixelRatio / reducedMotion / forceFallback",
+      "where": "chaptered-product-page.js, CONFIG",
+      "type": "[width, height] / number / null or boolean / boolean",
+      "default": "[1200, 900] / 2 / null / false",
+      "note": "Size of the still images made for reduced motion; upper limit for devicePixelRatio; null follows the OS setting (read once at mount), true or false forces it; true behaves as if WebGL 2 were missing."
+    }
   ],
   "a11y": {
     "reducedMotion": "With prefers-reduced-motion: reduce (or ?reduced in the demo, or reducedMotion: true): the stage is not pinned and nothing follows the scroll. Each chapter is a block in normal flow with its own background, its text and one still image of the product rendered once at mount from that chapter's camera pose; the 3D scene is released right after. Dots, progress bar, view buttons and the switch are not shown. The root has is-still.",
@@ -63,5 +181,10 @@
       "The canvas is a picture for assistive technology (role=\"img\" with a label); the parts of the product are described only by the captions.",
       "The giant words use fonts installed on the device (Impact first); the letter shapes differ between systems, the width does not."
     ]
-  }
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Humbo",
+    "Humbo One"
+  ]
 }

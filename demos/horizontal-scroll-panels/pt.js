@@ -1,0 +1,86 @@
+// Brazilian Portuguese for this demo. Each key is the exact English text of a text node or attribute; see ../i18n.js.
+window.KX_PT = {
+  'Horizontal Scroll Panels': 'Painéis com rolagem horizontal',
+  'Hovanne Furniture: how the modular sofa comes together': 'Hovanne Furniture: como o sofá modular ganha forma',
+  'The Hovanne Module sofa in five panels': 'O sofá Hovanne Module em cinco painéis',
+  'Module Sofa': 'Sofá modular',
+  'Scroll to assemble': 'Role para montar',
+
+  'Story progress': 'Progresso da história',
+  'Panel': 'Painel',
+  'of': 'de',
+  'Five pieces': 'Cinco peças',
+  'The frame': 'A estrutura',
+  'The click': 'O clique',
+  'The fabric': 'O tecido',
+  'One piece': 'Uma peça só',
+
+  'modules': 'módulos',
+  'One sofa, five pieces.': 'Um sofá, cinco peças.',
+  'Two arms, two seats and a chaise. Every piece fits through a 70 cm doorway and locks into the next without a single tool.':
+    'Dois braços, dois assentos e uma chaise. Cada peça passa por uma porta de 70 cm e se encaixa na seguinte sem precisar de ferramenta nenhuma.',
+  '338 cm assembled': '338 cm montado',
+  'Fits a 70 cm door': 'Passa por porta de 70 cm',
+  'In the boxes': 'O que vem nas caixas',
+  'Arm': 'Braço',
+  'Seat': 'Assento',
+  'Chaise': 'Chaise',
+  'Depth 96 cm': 'Profundidade de 96 cm',
+  'Seat height 44 cm': 'Assento a 44 cm do chão',
+
+  'tools': 'ferramentas',
+  'A frame that needs no tools.': 'Uma estrutura que dispensa ferramentas.',
+  'Kiln-dried ash with steel corner plates. Each module stands on its own, so the two seats lock first and the sofa grows out from the middle.':
+    'Freixo seco em estufa com cantoneiras de aço. Cada módulo fica em pé sozinho: os dois assentos se encaixam primeiro e o sofá cresce a partir do meio.',
+  '10-year frame warranty': '10 anos de garantia na estrutura',
+  'Holds 140 kg per seat': 'Aguenta 140 kg por assento',
+  'Seat frame, from above': 'Estrutura do assento, vista de cima',
+  'Kiln-dried ash': 'Freixo seco em estufa',
+  'Steel corner plate': 'Cantoneira de aço',
+
+  'minutes': 'minutos',
+  'Line it up. Hear the click.': 'Alinhe. Ouça o clique.',
+  'Magnetic guides pull the seams straight and a spring latch closes with a click you can hear. Most homes go from boxes to sofa in about four minutes.':
+    'Guias magnéticas deixam as emendas certinhas e uma trava de mola fecha com um clique que dá para ouvir. Na maioria das casas, das caixas ao sofá montado são uns quatro minutos.',
+  'No tools, no screws': 'Sem ferramentas, sem parafusos',
+  'Unclicks just as fast': 'Desmonta com a mesma rapidez',
+  'The latch, side view': 'A trava, vista lateral',
+  'Magnet': 'Ímã',
+  'Spring latch': 'Trava de mola',
+
+  'fabrics': 'tecidos',
+  'Twelve fabrics, zipped on.': 'Doze tecidos, presos por zíper.',
+  'Every cover zips off for the wash or for a change of mood. Try three of the twelve here and the sofa follows.':
+    'Toda capa sai pelo zíper, seja para lavar ou para mudar o clima da sala. Experimente três dos doze aqui e veja o sofá trocar junto.',
+  'Fabric': 'Tecido',
+  'Harbor blue': 'Azul Porto',
+  'Moss green': 'Verde Musgo',
+  'Plum': 'Ameixa',
+  'Performance weave': 'Trama de alta resistência',
+  '60,000 rub cycles': '60 mil ciclos de abrasão',
+  'Machine washable at 30 °C': 'Lava na máquina a 30 °C',
+
+  'sofa': 'sofá',
+  'Now it is one piece.': 'Agora é uma peça só.',
+  'Five modules, one continuous seat. Turn it into an L, split it across two rooms, or add a seat when you move.':
+    'Cinco módulos, um assento contínuo. Monte em L, divida entre dois cômodos ou acrescente um assento quando mudar de casa.',
+  'From': 'A partir de',
+  '$2,480': 'US$ 2.480',
+  'See delivery options': 'Ver opções de entrega',
+  '© 2026 Hovanne Furniture · Fictional brand created for this demo.': '© 2026 Hovanne Furniture · Marca fictícia criada para esta demonstração.',
+  'What arrives': 'O que chega',
+  '3 flat boxes, 28 kg each at most': '3 caixas planas, de até 28 kg cada',
+  'Setup help on request': 'Ajuda na montagem, se você pedir',
+  '100-night home trial': '100 noites de teste em casa',
+
+  'Delivered in three boxes.': 'Chega em três caixas.',
+  'Pick a two-hour window at checkout. The courier carries every box to the room and takes the packaging away.':
+    'Escolha uma janela de duas horas ao finalizar a compra. O entregador leva cada caixa até o cômodo e já recolhe as embalagens.',
+  'Order today': 'Peça hoje',
+  'Stock ships within 48 hours.': 'Itens em estoque saem em até 48 horas.',
+  'Pick a window': 'Escolha o horário',
+  'Two-hour slots, weekends included.': 'Janelas de duas horas, inclusive no fim de semana.',
+  'Click it together': 'Encaixe as peças',
+  'Four minutes, no tools.': 'Quatro minutos, sem ferramentas.',
+  'Back to the start': 'Voltar ao início',
+};

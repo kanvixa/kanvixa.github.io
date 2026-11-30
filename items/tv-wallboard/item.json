@@ -4,7 +4,22 @@
   "kind": "system-screen",
   "category": "System screens / wallboards and signage",
   "description": "A full-screen office television board that rotates on its own through five slide types: a big number with target and change, a top-five ranking, a line chart drawn in SVG, announcement cards, and a clock with upcoming events. It refreshes its data once per cycle through a single fetchData() function, shows when it last updated, and keeps the last data on screen with a visible notice when the connection fails.",
-  "tags": ["wallboard", "tv", "signage", "dashboard", "carousel", "kpi", "ranking", "line-chart", "clock", "fullscreen", "auto-rotate", "vanilla-js", "no-build", "no-dependencies"],
+  "tags": [
+    "wallboard",
+    "tv",
+    "signage",
+    "dashboard",
+    "carousel",
+    "kpi",
+    "ranking",
+    "line-chart",
+    "clock",
+    "fullscreen",
+    "auto-rotate",
+    "vanilla-js",
+    "no-build",
+    "no-dependencies"
+  ],
   "tier": {
     "value": "L",
     "reason": "A complete screen with five slide renderers, a rotation engine with pause and progress, a refresh cycle with an offline state, auto-hiding controls and full-screen handling."
@@ -12,29 +27,119 @@
   "free": false,
   "source": {
     "folder": "demos/tv-wallboard/",
-    "files": ["index.html", "tv-wallboard.css", "tv-wallboard.js"],
+    "files": [
+      "index.html",
+      "tv-wallboard.css",
+      "tv-wallboard.js"
+    ],
     "note": "Self-contained: no images, no fonts to download, no network requests. fetchData() is a local simulation that changes the numbers a little on each cycle."
   },
   "files": [
-    { "path": "src/{{brand}}/tv-wallboard/TvWallboard.<ext>", "from": "index.html", "role": "markup of the board (#board): top bar with status and update stamp, slide stage, progress footer, control bar; extension follows the detected stack" },
-    { "path": "src/{{brand}}/tv-wallboard/tv-wallboard.css", "from": "tv-wallboard.css", "role": "variables, distance type scale, slide transition, the five slide layouts, footer, controls, narrow layout, reduced motion" },
-    { "path": "src/{{brand}}/tv-wallboard/tv-wallboard.js", "from": "tv-wallboard.js", "role": "example data (DATA), fetchData(), the five renderers (RENDER), rotation loop, refresh and offline state, controls, keyboard, full screen" }
+    {
+      "path": "src/{{brand}}/tv-wallboard/TvWallboard.<ext>",
+      "from": "index.html",
+      "role": "markup of the board (#board): top bar with status and update stamp, slide stage, progress footer, control bar; extension follows the detected stack"
+    },
+    {
+      "path": "src/{{brand}}/tv-wallboard/tv-wallboard.css",
+      "from": "tv-wallboard.css",
+      "role": "variables, distance type scale, slide transition, the five slide layouts, footer, controls, narrow layout, reduced motion"
+    },
+    {
+      "path": "src/{{brand}}/tv-wallboard/tv-wallboard.js",
+      "from": "tv-wallboard.js",
+      "role": "example data (DATA), fetchData(), the five renderers (RENDER), rotation loop, refresh and offline state, controls, keyboard, full screen"
+    }
   ],
   "dependencies": [],
   "props": [
-    { "name": "DATA.title", "where": "tv-wallboard.js", "type": "string", "default": "'Operations wallboard'" },
-    { "name": "DATA.slideSeconds / slide.seconds", "where": "tv-wallboard.js", "type": "number (seconds)", "default": "8 / 10 on the line chart only", "note": "seconds on a slide overrides the default for that slide." },
-    { "name": "DATA.controlsHideMs", "where": "tv-wallboard.js", "type": "number (milliseconds)", "default": "3000", "note": "Time without input before the controls and the cursor disappear." },
-    { "name": "DATA.slides", "where": "tv-wallboard.js", "type": "{ type, label, ... }[]", "default": "5 slides: kpi, ranking, line, notices, clock", "note": "type is a key of RENDER. The number and types of slides are read once at start; a refresh replaces only their contents." },
-    { "name": "kpi slide", "where": "tv-wallboard.js", "type": "{ value, target, unit, deltaPct, deltaLabel }", "default": "1284, 1500, 'orders', 6.4, 'compared with yesterday at this time'", "note": "A negative deltaPct switches the arrow and the wording to Down." },
-    { "name": "ranking slide", "where": "tv-wallboard.js", "type": "{ unit, rows: { name, value }[] }", "default": "5 rows", "note": "Rows are sorted by value and cut to five; the bar of the leader uses --rust." },
-    { "name": "line slide", "where": "tv-wallboard.js", "type": "{ unit, points: { x, y }[] }", "default": "9 hourly points", "note": "The axis maximum is the next multiple of 50. On narrow screens every second x label is hidden, so an odd number of points keeps the labels aligned." },
-    { "name": "notices slide / clock slide", "where": "tv-wallboard.js", "type": "{ items: { tag, tone?, title, text }[] } / { eventsLabel, events: { time, title, place }[] }", "default": "3 cards / 4 events", "note": "tone: 'alert' gives the card a rust edge. The clock reads the device time." },
-    { "name": "fetchData()", "where": "tv-wallboard.js", "type": "() => Promise<DATA-shaped object>", "default": "local simulation with a 400 ms delay", "note": "Replace it with the call to your API. A rejected promise shows the offline notice and keeps the last data." },
-    { "name": "TEXT", "where": "tv-wallboard.js", "type": "{ updated, offline, noFullscreen, failureOn, failureOff }", "default": "'Updated ', 'Connection lost, showing the last data', and three notes" },
-    { "name": "Colors", "where": "tv-wallboard.css, :root", "type": "CSS color", "default": "--ink #1d231c, --card #262d24, --line #3a4336, --sand #ddd2b4, --sage #a9b592, --rust #b5532a, --on-rust #fffaf0" },
-    { "name": "Measures and type scale", "where": "tv-wallboard.css, :root", "type": "CSS length / time", "default": "--pad clamp(16px, 3vw, 56px), --foot-h clamp(48px, 7vh, 80px), --radius clamp(8px, 1vw, 18px), --touch 48px, --slide-ms .6s, --fs-hero clamp(4.5rem, min(21vw, 32vh), 26rem), --fs-h2 clamp(1.4rem, 3.2vw, 4rem), --fs-body clamp(1.05rem, 2vw, 2.5rem), --fs-small clamp(.9rem, 1.4vw, 1.8rem)", "note": "The 720px breakpoint is written once, in the CSS." },
-    { "name": "Time and date format", "where": "tv-wallboard.js, hhmm() and longDate()", "type": "Intl options", "default": "24-hour HH:MM (en-GB) and a long en-US date" }
+    {
+      "name": "DATA.title",
+      "where": "tv-wallboard.js",
+      "type": "string",
+      "default": "'Operations wallboard'"
+    },
+    {
+      "name": "DATA.slideSeconds / slide.seconds",
+      "where": "tv-wallboard.js",
+      "type": "number (seconds)",
+      "default": "8 / 10 on the line chart only",
+      "note": "seconds on a slide overrides the default for that slide."
+    },
+    {
+      "name": "DATA.controlsHideMs",
+      "where": "tv-wallboard.js",
+      "type": "number (milliseconds)",
+      "default": "3000",
+      "note": "Time without input before the controls and the cursor disappear."
+    },
+    {
+      "name": "DATA.slides",
+      "where": "tv-wallboard.js",
+      "type": "{ type, label, ... }[]",
+      "default": "5 slides: kpi, ranking, line, notices, clock",
+      "note": "type is a key of RENDER. The number and types of slides are read once at start; a refresh replaces only their contents."
+    },
+    {
+      "name": "kpi slide",
+      "where": "tv-wallboard.js",
+      "type": "{ value, target, unit, deltaPct, deltaLabel }",
+      "default": "1284, 1500, 'orders', 6.4, 'compared with yesterday at this time'",
+      "note": "A negative deltaPct switches the arrow and the wording to Down."
+    },
+    {
+      "name": "ranking slide",
+      "where": "tv-wallboard.js",
+      "type": "{ unit, rows: { name, value }[] }",
+      "default": "5 rows",
+      "note": "Rows are sorted by value and cut to five; the bar of the leader uses --rust."
+    },
+    {
+      "name": "line slide",
+      "where": "tv-wallboard.js",
+      "type": "{ unit, points: { x, y }[] }",
+      "default": "9 hourly points",
+      "note": "The axis maximum is the next multiple of 50. On narrow screens every second x label is hidden, so an odd number of points keeps the labels aligned."
+    },
+    {
+      "name": "notices slide / clock slide",
+      "where": "tv-wallboard.js",
+      "type": "{ items: { tag, tone?, title, text }[] } / { eventsLabel, events: { time, title, place }[] }",
+      "default": "3 cards / 4 events",
+      "note": "tone: 'alert' gives the card a rust edge. The clock reads the device time."
+    },
+    {
+      "name": "fetchData()",
+      "where": "tv-wallboard.js",
+      "type": "() => Promise<DATA-shaped object>",
+      "default": "local simulation with a 400 ms delay",
+      "note": "Replace it with the call to your API. A rejected promise shows the offline notice and keeps the last data."
+    },
+    {
+      "name": "TEXT",
+      "where": "tv-wallboard.js",
+      "type": "{ updated, offline, noFullscreen, failureOn, failureOff }",
+      "default": "'Updated ', 'Connection lost, showing the last data', and three notes"
+    },
+    {
+      "name": "Colors",
+      "where": "tv-wallboard.css, :root",
+      "type": "CSS color",
+      "default": "--ink #1d231c, --card #262d24, --line #3a4336, --sand #ddd2b4, --sage #a9b592, --rust #b5532a, --on-rust #fffaf0"
+    },
+    {
+      "name": "Measures and type scale",
+      "where": "tv-wallboard.css, :root",
+      "type": "CSS length / time",
+      "default": "--pad clamp(16px, 3vw, 56px), --foot-h clamp(48px, 7vh, 80px), --radius clamp(8px, 1vw, 18px), --touch 48px, --slide-ms .6s, --fs-hero clamp(4.5rem, min(21vw, 32vh), 26rem), --fs-h2 clamp(1.4rem, 3.2vw, 4rem), --fs-body clamp(1.05rem, 2vw, 2.5rem), --fs-small clamp(.9rem, 1.4vw, 1.8rem)",
+      "note": "The 720px breakpoint is written once, in the CSS."
+    },
+    {
+      "name": "Time and date format",
+      "where": "tv-wallboard.js, hhmm() and longDate()",
+      "type": "Intl options",
+      "default": "24-hour HH:MM (en-GB) and a long en-US date"
+    }
   ],
   "a11y": {
     "reducedMotion": "With prefers-reduced-motion: reduce the slides change with a cut instead of a fade and slide, the progress bar does not run (it stays as a dim static bar) and the controls appear without a fade. The rotation itself continues and can be paused.",
@@ -59,5 +164,13 @@
       "Contrast figures were calculated from the palette values, not measured on a television.",
       "Not run in a browser by the author: the script was syntax-checked and its renderers were exercised in Node with a stub document, but layout, transitions, full screen and timing are described from the code."
     ]
-  }
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "North hub",
+    "Harbor dock",
+    "East line",
+    "Returns desk",
+    "Night shift"
+  ]
 }

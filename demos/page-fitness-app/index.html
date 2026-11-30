@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulsewave · Heart-rate guided training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;display=swap">
+<link rel="stylesheet" href="page-fitness-app.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<div class="pw" id="top" data-goal="strength">
+  <svg class="pw-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="pw-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.5s-7.8-4.7-9.5-9.6C1.3 7.4 3.4 4 6.9 4c2.2 0 3.9 1.3 5.1 3 1.2-1.7 2.9-3 5.1-3 3.5 0 5.6 3.4 4.4 6.9-1.7 4.9-9.5 9.6-9.5 9.6z"/></symbol>
+    <symbol id="pw-check" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".16"/><path d="M6 10.5l2.6 2.5L14 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="pw-mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#FF3B5C"/><path d="M5 17h5l2.5-6 4 12 3-9 2 3H27" fill="none" stroke="#08080C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+  <span class="pw-sentinel" data-nav-sentinel aria-hidden="true"></span>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" data-nav>
+    <div class="wrap nav__inner">
+      <a class="brand" href="#top" aria-label="Pulsewave home">
+        <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#pw-mark"/></svg>
+        <span class="brand__name">Pulsewave</span>
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="pw-menu" aria-label="Open menu" data-nav-toggle>
+        <span class="nav__burger" aria-hidden="true"></span>
+      </button>
+      <nav class="nav__menu" id="pw-menu" aria-label="Main" data-nav-menu>
+        <ul class="nav__links">
+          <li><a href="#goals">Goals</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#coaches">Coaches</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <div class="nav__actions">
+          <a class="nav__login" href="#pricing">Log in</a>
+          <a class="btn btn--primary btn--sm" href="#pricing" data-cta>Start free</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="wrap hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Heart-rate guided training</p>
+          <h1 class="display hero__title" id="hero-title">Train to the beat of <span class="hl">your own heart</span>.</h1>
+          <p class="hero__lede">Pulsewave reads your heart rate live and tunes every set, interval and stretch to what your body can handle today.</p>
+          <div class="cta-row">
+            <a class="btn btn--primary" href="#pricing" data-cta><svg class="btn__heart" aria-hidden="true" focusable="false"><use href="#pw-heart"/></svg>Start free for 14 days</a>
+            <a class="btn btn--ghost" href="#programs" data-cta>Browse programs</a>
+          </div>
+          <fieldset class="seg seg--goal">
+            <legend class="seg__legend">Train for</legend>
+            <div class="seg__track">
+              <label class="seg__opt"><input type="radio" name="hero-goal" value="strength" checked><span>Strength</span></label>
+              <label class="seg__opt"><input type="radio" name="hero-goal" value="endurance"><span>Endurance</span></label>
+              <label class="seg__opt"><input type="radio" name="hero-goal" value="mobility"><span>Mobility</span></label>
+              <span class="seg__pill" aria-hidden="true"></span>
+            </div>
+          </fieldset>
+          <div class="trust">
+            <div class="trust__faces" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <div class="trust__body">
+              <div class="trust__stars" role="img" aria-label="Rated 4.9 out of 5">
+                <svg aria-hidden="true" focusable="false"><use href="#pw-heart"/></svg><svg aria-hidden="true" focusable="false"><use href="#pw-heart"/></svg><svg aria-hidden="true" focusable="false"><use href="#pw-heart"/></svg><svg aria-hidden="true" focusable="false"><use href="#pw-heart"/></svg><svg aria-hidden="true" focusable="false"><use href="#pw-heart"/></svg>
+              </div>
+              <p class="trust__text">Loved by 86,000 members in 41 countries</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__device">
+          <figure class="phone" role="img" aria-label="Pulsewave app showing a live workout with heart rate">
+            <div class="phone__body" aria-hidden="true">
+              <span class="phone__island"></span>
+              <div class="screen">
+                <div class="screen__status">
+                  <span>9:41</span>
+                  <svg viewBox="0 0 44 12" focusable="false"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0.5" width="3" height="11.5" rx="1" fill="currentColor"/><rect x="24.5" y="1" width="17" height="10" rx="3" fill="none" stroke="currentColor" stroke-opacity=".5"/><rect x="26.5" y="3" width="11" height="6" rx="1.5" fill="currentColor"/><rect x="42.5" y="4.5" width="1.5" height="3" rx=".7" fill="currentColor" fill-opacity=".5"/></svg>
+                </div>
+                <div class="screen__swap" data-swap>
+                  <div class="screen__top">
+                    <div>
+                      <p class="screen__kicker" data-f="kicker">Today · Strength</p>
+                      <p class="screen__title" data-f="title">Lower Power 03</p>
+                    </div>
+                    <span class="screen__live"><span class="screen__live-dot"></span>Live</span>
+                  </div>
+                  <div class="screen__bpm">
+                    <svg class="screen__heart" data-phone-heart focusable="false"><use href="#pw-heart"/></svg>
+                    <span class="screen__bpm-num" data-f="bpm">128</span>
+                    <span class="screen__bpm-unit">BPM</span>
+                  </div>
+                  <p class="screen__zone" data-f="zone">Zone 3 · Tempo</p>
+                  <canvas class="screen__trace" data-trace="phone"></canvas>
+                  <div class="screen__zones" data-zones><span class="is-past"></span><span class="is-past"></span><span class="is-on"></span><span></span><span></span></div>
+                  <div class="screen__progress">
+                    <svg class="ring" viewBox="0 0 40 40" focusable="false"><circle class="ring__track" cx="20" cy="20" r="16"/><circle class="ring__fill" data-ring cx="20" cy="20" r="16" pathLength="100" transform="rotate(-90 20 20)" style="stroke-dashoffset:40"/></svg>
+                    <div>
+                      <p class="screen__pct" data-f="pct">60%</p>
+                      <p class="screen__plabel" data-f="plabel">Set 3 of 5</p>
+                    </div>
+                  </div>
+                  <div class="screen__stats">
+                    <div><b data-f="s0">312</b><span data-f="s0l">kcal</span></div>
+                    <div><b data-f="s1">24:18</b><span data-f="s1l">Time</span></div>
+                    <div><b data-f="s2">6.4 t</b><span data-f="s2l">Volume</span></div>
+                  </div>
+                  <div class="screen__tiz">
+                    <span class="screen__tiz-k">Time in zone</span>
+                    <div class="screen__tiz-bars" data-tiz>
+                      <span class="screen__tiz-bar" style="--h:13"><i class="screen__tiz-fill"></i><span class="screen__tiz-pct">6%</span></span>
+                      <span class="screen__tiz-bar" style="--h:50"><i class="screen__tiz-fill"></i><span class="screen__tiz-pct">24%</span></span>
+                      <span class="screen__tiz-bar is-on" style="--h:100"><i class="screen__tiz-fill"></i><span class="screen__tiz-pct">48%</span></span>
+                      <span class="screen__tiz-bar" style="--h:38"><i class="screen__tiz-fill"></i><span class="screen__tiz-pct">18%</span></span>
+                      <span class="screen__tiz-bar" style="--h:8"><i class="screen__tiz-fill"></i><span class="screen__tiz-pct">4%</span></span>
+                    </div>
+                  </div>
+                  <div class="screen__next">
+                    <span class="screen__next-k">Up next</span>
+                    <p class="screen__next-name" data-f="next">Romanian deadlift</p>
+                    <p class="screen__next-meta" data-f="nextMeta">4 × 8 · 70 kg</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </figure>
+          <div class="float float--recovery" aria-hidden="true">
+            <span class="float__label">Recovery</span>
+            <span class="float__value">84<small>/100</small></span>
+            <span class="float__sub">Ready to push</span>
+          </div>
+          <div class="float float--streak" aria-hidden="true">
+            <span class="float__label">Streak</span>
+            <span class="float__value">12<small>days</small></span>
+            <span class="float__week"><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="today"></i></span>
+          </div>
+        </div>
+      </div>
+      <div class="pulse-divider pulse-divider--hero" aria-hidden="true">
+        <canvas class="pulse-divider__canvas" data-trace="page"></canvas>
+        <span class="pulse-divider__bpm"><svg focusable="false"><use href="#pw-heart"/></svg><span data-bpm>72</span> BPM</span>
+      </div>
+    </section>
+
+    <!-- Goals -->
+    <section class="section goals" id="goals" aria-labelledby="goals-title">
+      <div class="wrap">
+        <header class="section__head section__head--split reveal">
+          <p class="eyebrow">Step 1 · Your goal</p>
+          <h2 class="display" id="goals-title">What are you training for?</h2>
+          <p class="section__lede">Pick one and the app, your programs and your coach line up behind it. Switch any time; your history comes with you.</p>
+        </header>
+        <fieldset class="goal-picker">
+          <legend class="sr-only">Training goal</legend>
+          <div class="reveal" style="--d:0">
+            <label class="goal goal--strength is-selected" data-goal-card="strength">
+              <input class="goal__input" type="radio" name="goal" value="strength" checked>
+              <span class="goal__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 20v-5M9 20v-9M14 20V7M19 20V3"/></svg></span>
+              <span class="goal__name">Strength</span>
+              <span class="goal__desc">Lift heavier with rest timers that wait for your heart rate, not the clock.</span>
+              <span class="goal__meta">48 programs · 3–4 days a week</span>
+              <span class="goal__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+            </label>
+          </div>
+          <div class="reveal" style="--d:1">
+            <label class="goal goal--endurance" data-goal-card="endurance">
+              <input class="goal__input" type="radio" name="goal" value="endurance">
+              <span class="goal__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h4l2.5-6 4 11 3-8 1.5 3H22"/></svg></span>
+              <span class="goal__name">Endurance</span>
+              <span class="goal__desc">Run, ride or row longer by spending more time in the zone that builds your engine.</span>
+              <span class="goal__meta">62 programs · 3–5 days a week</span>
+              <span class="goal__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+            </label>
+          </div>
+          <div class="reveal" style="--d:2">
+            <label class="goal goal--mobility" data-goal-card="mobility">
+              <input class="goal__input" type="radio" name="goal" value="mobility">
+              <span class="goal__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 21a18 18 0 0 1 18-18M7.5 21A13.5 13.5 0 0 1 21 7.5M12 21a9 9 0 0 1 9-9"/></svg></span>
+              <span class="goal__name">Mobility</span>
+              <span class="goal__desc">Loosen hips, spine and shoulders with flows that adapt to how stiff you feel today.</span>
+              <span class="goal__meta">34 programs · 10–30 minutes a day</span>
+              <span class="goal__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+            </label>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+
+    <!-- Programs carousel -->
+    <section class="section programs" id="programs" aria-labelledby="programs-title" data-programs>
+      <div class="wrap">
+        <div class="programs__head">
+          <header class="section__head reveal">
+            <p class="eyebrow" data-programs-eyebrow>Strength programs</p>
+            <h2 class="display" id="programs-title">Plans that move with you</h2>
+            <p class="section__lede">Written by Pulsewave coaches and adjusted every week from how your heart responded to the last one.</p>
+          </header>
+          <div class="carousel__arrows">
+            <button class="icon-btn" type="button" aria-label="Previous program" data-prev>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <button class="icon-btn" type="button" aria-label="Next program" data-next>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="carousel" role="region" aria-label="Training programs">
+          <ul class="carousel__track" tabindex="0" aria-label="Program list" data-track></ul>
+          <div class="carousel__dots" role="group" aria-label="Choose a program" data-dots></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="pulse-divider" aria-hidden="true">
+      <canvas class="pulse-divider__canvas" data-trace="page"></canvas>
+      <span class="pulse-divider__bpm"><svg focusable="false"><use href="#pw-heart"/></svg><span data-bpm>72</span> BPM</span>
+    </div>
+
+    <!-- Stats band -->
+    <section class="stats" aria-label="Pulsewave in numbers">
+      <ul class="wrap stats__grid" data-stats>
+        <li class="stat reveal" style="--d:0">
+          <p class="stat__value"><span data-count="2.4" data-decimals="1">2.4</span><span class="stat__suffix">M</span></p>
+          <p class="stat__label">sessions tracked in 2025</p>
+        </li>
+        <li class="stat reveal" style="--d:1">
+          <p class="stat__value"><span data-count="31" data-decimals="0">31</span><span class="stat__suffix">%</span></p>
+          <p class="stat__label">more time at threshold after 8 weeks, on average</p>
+        </li>
+        <li class="stat reveal" style="--d:2">
+          <p class="stat__value"><span data-count="4.9" data-decimals="1">4.9</span></p>
+          <p class="stat__label">average rating across 86,000 reviews</p>
+        </li>
+        <li class="stat reveal" style="--d:3">
+          <p class="stat__value"><span data-count="180" data-decimals="0">180</span><span class="stat__suffix">+</span></p>
+          <p class="stat__label">coach-built programs across every goal</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Coaches -->
+    <section class="section coaches" id="coaches" aria-labelledby="coaches-title">
+      <div class="wrap">
+        <header class="section__head section__head--split reveal">
+          <p class="eyebrow">Coaches</p>
+          <h2 class="display" id="coaches-title">Real coaches behind every rep</h2>
+          <p class="section__lede">Four specialists write the programs, record the cues you hear mid-set and answer Crew questions every week.</p>
+        </header>
+        <ul class="coaches__grid">
+          <li class="reveal" style="--d:0">
+            <article class="coach is-lead" data-coach-goal="strength" style="--c:var(--red)">
+              <div class="coach__head">
+                <svg class="coach__avatar" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="pw-av-zoe" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF3B5C"/><stop offset="1" stop-color="#5c0f22"/></linearGradient>
+                    <clipPath id="pw-avc-zoe"><circle cx="48" cy="48" r="48"/></clipPath>
+                  </defs>
+                  <g clip-path="url(#pw-avc-zoe)">
+                    <rect width="96" height="96" fill="url(#pw-av-zoe)"/>
+                    <path d="M12 100c2-20 17-31 36-31s34 11 36 31z" fill="#14141c"/>
+                    <path d="M34 72l14 10 14-10" fill="none" stroke="#FF3B5C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M41 58h14v12a7 7 0 0 1-14 0z" fill="#6f4429"/>
+                    <ellipse cx="48" cy="44" rx="16" ry="19" fill="#8d5a3b"/>
+                    <circle cx="48" cy="17" r="9" fill="#1a110d"/>
+                    <path d="M32 44c-1-14 6-22 16-22s17 8 16 22c-3-8-9-12-16-12s-13 4-16 12z" fill="#1a110d"/>
+                  </g>
+                </svg>
+                <span class="coach__badge">Your lead</span>
+              </div>
+              <div>
+                <h3 class="coach__name" translate="no">Zoë Okafor</h3>
+                <p class="coach__role">Strength lead</p>
+              </div>
+              <p class="coach__bio">Former competitive weightlifter who programs heavy days around how recovered you really are.</p>
+              <div class="coach__stats">
+                <p><b>14</b><span>years coaching</span></p>
+                <p><b>22</b><span>programs</span></p>
+              </div>
+            </article>
+          </li>
+          <li class="reveal" style="--d:1">
+            <article class="coach" data-coach-goal="endurance" style="--c:var(--blue)">
+              <div class="coach__head">
+                <svg class="coach__avatar" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="pw-av-theo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A86FF"/><stop offset="1" stop-color="#0f2a63"/></linearGradient>
+                    <clipPath id="pw-avc-theo"><circle cx="48" cy="48" r="48"/></clipPath>
+                  </defs>
+                  <g clip-path="url(#pw-avc-theo)">
+                    <rect width="96" height="96" fill="url(#pw-av-theo)"/>
+                    <path d="M12 100c2-20 17-31 36-31s34 11 36 31z" fill="#14141c"/>
+                    <path d="M30 78h36" stroke="#3A86FF" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M41 58h14v12a7 7 0 0 1-14 0z" fill="#dcae8c"/>
+                    <ellipse cx="48" cy="44" rx="16" ry="19" fill="#f1c6a4"/>
+                    <path d="M35 50c2 9 7 13 13 13s11-4 13-13c-3 4-8 6-13 6s-10-2-13-6z" fill="#c08a3e" opacity=".55"/>
+                    <path d="M31 42c-2-15 6-24 18-24 9 0 16 6 16 15-5-4-13-4-20-1-6 2-10 5-14 10z" fill="#d6a24e"/>
+                  </g>
+                </svg>
+                <span class="coach__badge">Your lead</span>
+              </div>
+              <div>
+                <h3 class="coach__name" translate="no">Théo Lindqvist</h3>
+                <p class="coach__role">Endurance lead</p>
+              </div>
+              <p class="coach__bio">Builds run, ride and row plans that keep most miles easy so the hard ones really count.</p>
+              <div class="coach__stats">
+                <p><b>11</b><span>years coaching</span></p>
+                <p><b>31</b><span>programs</span></p>
+              </div>
+            </article>
+          </li>
+          <li class="reveal" style="--d:2">
+            <article class="coach" data-coach-goal="mobility" style="--c:var(--yellow)">
+              <div class="coach__head">
+                <svg class="coach__avatar" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="pw-av-ines" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD23F"/><stop offset="1" stop-color="#9a6b10"/></linearGradient>
+                    <clipPath id="pw-avc-ines"><circle cx="48" cy="48" r="48"/></clipPath>
+                  </defs>
+                  <g clip-path="url(#pw-avc-ines)">
+                    <rect width="96" height="96" fill="url(#pw-av-ines)"/>
+                    <path d="M12 100c2-20 17-31 36-31s34 11 36 31z" fill="#14141c"/>
+                    <path d="M26 46c0-17 9-28 22-28s22 11 22 28v32H26z" fill="#3a2318"/>
+                    <path d="M41 58h14v12a7 7 0 0 1-14 0z" fill="#ad7550"/>
+                    <ellipse cx="48" cy="44" rx="16" ry="19" fill="#c68b62"/>
+                    <path d="M32 40c0-12 7-19 16-19s16 7 16 19c-5-6-10-9-16-9-5 0-11 3-16 9z" fill="#3a2318"/>
+                  </g>
+                </svg>
+                <span class="coach__badge">Your lead</span>
+              </div>
+              <div>
+                <h3 class="coach__name" translate="no">Inês Duarte</h3>
+                <p class="coach__role">Mobility lead</p>
+              </div>
+              <p class="coach__bio">Physiotherapist who turns stiff hips and desk shoulders into ten-minute daily wins.</p>
+              <div class="coach__stats">
+                <p><b>9</b><span>years coaching</span></p>
+                <p><b>18</b><span>programs</span></p>
+              </div>
+            </article>
+          </li>
+          <li class="reveal" style="--d:3">
+            <article class="coach" data-coach-goal="conditioning" style="--c:#FF7A5C">
+              <div class="coach__head">
+                <svg class="coach__avatar" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="pw-av-caio" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF3B5C"/><stop offset="1" stop-color="#FFD23F"/></linearGradient>
+                    <clipPath id="pw-avc-caio"><circle cx="48" cy="48" r="48"/></clipPath>
+                  </defs>
+                  <g clip-path="url(#pw-avc-caio)">
+                    <rect width="96" height="96" fill="url(#pw-av-caio)"/>
+                    <path d="M12 100c2-20 17-31 36-31s34 11 36 31z" fill="#14141c"/>
+                    <path d="M41 58h14v12a7 7 0 0 1-14 0z" fill="#93603d"/>
+                    <ellipse cx="48" cy="44" rx="16" ry="19" fill="#a8724c"/>
+                    <path d="M32 40c0-12 7-19 16-19s16 7 16 19c-4-5-10-7-16-7s-12 2-16 7z" fill="#2a1d16" opacity=".85"/>
+                    <path d="M32 35c5-4 10-5 16-5s11 1 16 5v6c-5-4-10-5-16-5s-11 1-16 5z" fill="#3A86FF"/>
+                  </g>
+                </svg>
+                <span class="coach__badge">Your lead</span>
+              </div>
+              <div>
+                <h3 class="coach__name" translate="no">Caio Brandão</h3>
+                <p class="coach__role">Conditioning coach</p>
+              </div>
+              <p class="coach__bio">Mixes kettlebells, sleds and sprints for hybrid athletes who hate having to choose.</p>
+              <div class="coach__stats">
+                <p><b>8</b><span>years coaching</span></p>
+                <p><b>15</b><span>programs</span></p>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="pulse-divider" aria-hidden="true">
+      <canvas class="pulse-divider__canvas" data-trace="page"></canvas>
+      <span class="pulse-divider__bpm"><svg focusable="false"><use href="#pw-heart"/></svg><span data-bpm>72</span> BPM</span>
+    </div>
+
+    <!-- Pricing -->
+    <section class="section pricing" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <header class="section__head section__head--center reveal">
+          <p class="eyebrow">Pricing</p>
+          <h2 class="display" id="pricing-title">Pay for progress, not for features</h2>
+          <p class="section__lede">Start free with any heart-rate strap. Upgrade when you want adaptive plans and a coach in your ear.</p>
+        </header>
+        <div class="billing reveal">
+          <fieldset class="seg seg--billing">
+            <legend class="sr-only">Billing period</legend>
+            <div class="seg__track" style="--n:2">
+              <label class="seg__opt"><input type="radio" name="billing" value="monthly" checked><span>Monthly</span></label>
+              <label class="seg__opt"><input type="radio" name="billing" value="yearly"><span>Yearly</span></label>
+              <span class="seg__pill" aria-hidden="true"></span>
+            </div>
+          </fieldset>
+          <span class="billing__save">Save up to 31%</span>
+        </div>
+        <div class="plans reveal">
+          <article class="plan">
+            <h3 class="plan__name">Starter</h3>
+            <p class="plan__tag">For trying heart-rate training on your own schedule.</p>
+            <p class="price"><span class="price__cur">$</span><span class="price__amount" data-price data-monthly="0" data-yearly="0">0</span><span class="price__per">/ month</span></p>
+            <p class="plan__note" data-note data-monthly="Free forever" data-yearly="Free forever">Free forever</p>
+            <a class="btn btn--ghost btn--block" href="#top" data-cta>Start free</a>
+            <ul class="plan__list">
+              <li><svg aria-hidden="true" focusable="false"><use href="#pw-check"/></svg>Live heart rate from any chest strap or watch</li>
+              <li><svg aria-hidden="true" focusable="false"><use href="#pw-check"/></svg>3 starter programs</li>
+              <li><svg aria-hidden="true" focusable="false"><use href="#pw-check"/></svg>Weekly progress summary</li>
+            </ul>
+          </article>
+          <article class="plan plan--featured">
+            <span class="plan__badge">Most popular</span>
+            <h3 class="plan__name">Pro</h3>
+            <p class="plan__tag">For training with a plan that adapts every week.</p>
+            <p class="price"><span class="price__cur">$</span><span class="price__amount" data-price data-monthly="14" data-yearly="9.92">14</span><span class="price__per">/ month</span></p>
+            <p class="plan__note" data-note data-monthly="Billed monthly" data-yearly="Billed $119 once a year">Billed monthly</p>
+            <a class="btn btn--primary btn--block" href="#top" data-cta><svg class="btn__heart" aria-hidden="true" focusable="false"><use href="#pw-heart"/></svg>Try Pro free for 14 days</a>
+            <ul class="plan__list">
+              <li><svg aria-hidden="true" focusable="false"><use href="#pw-check"/></svg>All 180+ programs for every goal</li>
+              <li><svg aria-hidden="true" focusable="false"><use href="#pw-check"/></svg>Adaptive load from your heart-rate data</li>
+              <li><svg aria-hidden="true" focusable="false"><use href="#pw-check"/></svg>Coach audio cues and form notes</li>
+              <li><svg aria-hidden="true" focusable="false"><use href="#pw-check"/></svg>Offline workouts and watch sync</li>
+            </ul>
+          </article>
+          <article class="plan">
+            <h3 class="plan__name">Crew</h3>
+            <p class="plan__tag">For partners, families and small training groups.</p>
+            <p class="price"><span class="price__cur">$</span><span class="price__amount" data-price data-monthly="24" data-yearly="16.58">24</span><span class="price__per">/ month</span></p>
+            <p class="plan__note" data-note data-monthly="Billed monthly" data-yearly="Billed $199 once a year">Billed monthly</p>
+            <a class="btn btn--ghost btn--block" href="#top" data-cta>Start a Crew</a>
+            <ul class="plan__list">
+              <li><svg aria-hidden="true" focusable="false"><use href="#pw-check"/></svg>Everything in Pro for up to 4 people</li>
+              <li><svg aria-hidden="true" focusable="false"><use href="#pw-check"/></svg>Shared challenges and a private leaderboard</li>
+              <li><svg aria-hidden="true" focusable="false"><use href="#pw-check"/></svg>Monthly video check-in with a coach</li>
+            </ul>
+          </article>
+        </div>
+        <p class="pricing__fine">Prices in USD. Cancel any time from Settings.</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq__layout">
+        <header class="section__head reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2 class="display" id="faq-title">Questions before your first session</h2>
+          <p class="section__lede">Still unsure? Coaches answer in the app within a day, and the first 14 days of Pro are on us.</p>
+        </header>
+        <ul class="faq__list reveal">
+          <li class="faq__item is-open" data-faq>
+            <h3 class="faq__q"><button class="faq__btn" type="button" id="pw-faq-1-btn" aria-expanded="true" aria-controls="pw-faq-1">Do I need a heart-rate strap?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="pw-faq-1" role="region" aria-labelledby="pw-faq-1-btn"><div><p>No. Pulsewave reads most chest straps and watches, and without one it estimates effort from your pace, your reps and how hard you say a set felt.</p></div></div>
+          </li>
+          <li class="faq__item" data-faq>
+            <h3 class="faq__q"><button class="faq__btn" type="button" id="pw-faq-2-btn" aria-expanded="false" aria-controls="pw-faq-2">How does adaptive load work?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="pw-faq-2" role="region" aria-labelledby="pw-faq-2-btn"><div><p>After each session we compare your heart-rate response with the plan. If recovery lags, the next workout gets lighter; if you bounce back fast, load goes up by 2 to 5%.</p></div></div>
+          </li>
+          <li class="faq__item" data-faq>
+            <h3 class="faq__q"><button class="faq__btn" type="button" id="pw-faq-3-btn" aria-expanded="false" aria-controls="pw-faq-3">Can I switch goals mid-program?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="pw-faq-3" role="region" aria-labelledby="pw-faq-3-btn"><div><p>Yes. Your history carries over, and the new program starts at a level matched to what you have already done.</p></div></div>
+          </li>
+          <li class="faq__item" data-faq>
+            <h3 class="faq__q"><button class="faq__btn" type="button" id="pw-faq-4-btn" aria-expanded="false" aria-controls="pw-faq-4">What happens after the free trial?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="pw-faq-4" role="region" aria-labelledby="pw-faq-4-btn"><div><p>Pro trials last 14 days. We remind you two days before the end, and you can cancel in two taps from Settings.</p></div></div>
+          </li>
+          <li class="faq__item" data-faq>
+            <h3 class="faq__q"><button class="faq__btn" type="button" id="pw-faq-5-btn" aria-expanded="false" aria-controls="pw-faq-5">Is my health data private?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="pw-faq-5" role="region" aria-labelledby="pw-faq-5-btn"><div><p>Your heart-rate data is encrypted on your phone and in transit, never sold, and you can export or delete all of it at any time.</p></div></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="pulse-divider" aria-hidden="true">
+      <canvas class="pulse-divider__canvas" data-trace="page"></canvas>
+      <span class="pulse-divider__bpm"><svg focusable="false"><use href="#pw-heart"/></svg><span data-bpm>72</span> BPM</span>
+    </div>
+
+    <!-- Final call to action -->
+    <section class="cta-final" aria-labelledby="cta-title">
+      <div class="wrap cta-final__inner reveal">
+        <h2 class="display cta-final__title" id="cta-title">Your next session starts at <span class="hl"><span data-bpm>72</span> BPM</span>.</h2>
+        <p class="section__lede">Pick a goal, pair a strap and press start. Pulsewave adjusts the rest from your first heartbeat.</p>
+        <div class="cta-row">
+          <a class="btn btn--primary" href="#pricing" data-cta><svg class="btn__heart" aria-hidden="true" focusable="false"><use href="#pw-heart"/></svg>Start free for 14 days</a>
+          <a class="btn btn--ghost" href="#pricing" data-cta>Compare plans</a>
+        </div>
+        <p class="cta-final__hint">Hover or focus a button and watch the pulse climb.</p>
+      </div>
+    </section>
+
+    <p class="sr-only" aria-live="polite" data-live></p>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="#top" aria-label="Pulsewave home">
+          <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#pw-mark"/></svg>
+          <span class="brand__name">Pulsewave</span>
+        </a>
+        <p class="footer__tag">Heart-rate guided training for strength, endurance and mobility.</p>
+      </div>
+      <nav class="footer__col" aria-label="Product">
+        <h2 class="footer__h">Product</h2>
+        <ul>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#coaches">Coaches</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#top">Changelog</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-label="Company">
+        <h2 class="footer__h">Company</h2>
+        <ul>
+          <li><a href="#top">About</a></li>
+          <li><a href="#top">Careers</a></li>
+          <li><a href="#top">Press kit</a></li>
+          <li><a href="#top">Contact</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-label="Support">
+        <h2 class="footer__h">Support</h2>
+        <ul>
+          <li><a href="#faq">Help center</a></li>
+          <li><a href="#faq">Supported straps</a></li>
+          <li><a href="#top">Privacy</a></li>
+          <li><a href="#top">Terms</a></li>
+        </ul>
+      </nav>
+      <form class="footer__news news" data-news novalidate>
+        <h2 class="footer__h">Training notes</h2>
+        <label class="news__label" for="pw-email">Get one training tip a week</label>
+        <div class="news__row">
+          <input class="news__input" id="pw-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <button class="btn btn--primary btn--sm" type="submit">Subscribe</button>
+        </div>
+        <p class="news__msg" data-news-msg aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="wrap footer__bottom">
+      <p>© 2026 Pulsewave Labs. Pulsewave is a fictional brand.</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+</div>
+<script src="page-fitness-app.js"></script>
+</body>
+</html>

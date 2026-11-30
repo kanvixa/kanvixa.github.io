@@ -1,0 +1,319 @@
+{
+  "slug": "data-table-sortable",
+  "title": "Sortable Data Table",
+  "kind": "component",
+  "category": "Data Display",
+  "description": "A customer-accounts table with sortable columns, accent-insensitive search, status filter chips with live counts, row selection and a sticky bulk-actions bar with undo, plus 12-month MRR sparklines that redraw whenever the order changes. Rows glide to their new places on sort and filter (FLIP), loading shows skeleton rows, and empty and no-result states have their own art and actions. A container query turns the table into labelled cards at 760px of card width and below, with a sort select replacing the column headers.",
+  "tags": [
+    "table",
+    "data-table",
+    "sorting",
+    "filtering",
+    "pagination",
+    "bulk-actions",
+    "sparkline",
+    "container-queries",
+    "dashboard"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "One component with real logic: sort, search, filter, pagination, range selection, bulk actions with undo, FLIP row motion, generated sparklines and a container-query card layout."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/data-table-sortable/",
+    "files": [
+      "index.html",
+      "data-table-sortable.css",
+      "data-table-sortable.js",
+      "pt.js"
+    ],
+    "note": "index.html holds the card markup and the shared SVG gradients; the tbody, stats, counts, page buttons and messages are filled by data-table-sortable.js. The Live data / Loading / Empty buttons and the Compact rows switch above the card are demo stage controls wired at the bottom of the script. pt.js and ../i18n.js are the storefront translation layer; the script falls back to plain English when window.kxT is missing. The only external request is the Geist font from Google Fonts."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/data-table-sortable.tsx",
+      "from": "data-table-sortable.js",
+      "role": "the component: the .dt card markup from index.html (SVG defs, header, toolbar, table head, empty and no-result states, bulk bar, footer, live region) and an effect that runs initDataTable on a ref and calls destroy() on unmount; setView and setCompact exposed as props (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/data-table-sortable.data.ts",
+      "from": "data-table-sortable.js",
+      "role": "OWNERS, PLANS, STATUSES, LOGO_TINTS and ACCOUNTS sample data, kept separate so it can be swapped for real data (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/data-table-sortable.css",
+      "from": "data-table-sortable.css",
+      "role": "tokens scoped to the card, table and card layouts in the dt container queries, bulk bar, skeleton, states and the five dt-* keyframes, as global CSS (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Geist (Google Fonts)",
+      "version": "variable, wght 400..700 (css2 API, display=swap)",
+      "license": "SIL Open Font License 1.1",
+      "url": "https://fonts.google.com/specimen/Geist"
+    }
+  ],
+  "props": [
+    {
+      "name": "ROOT_SELECTOR",
+      "where": "data-table-sortable.js",
+      "type": "CSS selector",
+      "default": "'[data-data-table]'",
+      "note": "Used only by the demo stage wiring; initDataTable(root) takes the element directly."
+    },
+    {
+      "name": "PAGE_SIZES / DEFAULT_PAGE_SIZE",
+      "where": "data-table-sortable.js",
+      "type": "number[] / number",
+      "default": "[8, 12, 24] / 8",
+      "note": "Coupled: DEFAULT_PAGE_SIZE must be one of PAGE_SIZES, because the Rows per page select is built from the list and set to the default. It also sets how many skeleton rows show while loading."
+    },
+    {
+      "name": "DEFAULT_SORT",
+      "where": "data-table-sortable.js",
+      "type": "{ key: 'account'|'owner'|'status'|'plan'|'mrr'|'seats'|'renewal', dir: 'asc'|'desc' }",
+      "default": "{ key: 'mrr', dir: 'desc' }",
+      "note": "Keys must exist in SORTERS, COLUMN_LABELS, a th[data-key] and an option of the sort select."
+    },
+    {
+      "name": "DESC_FIRST",
+      "where": "data-table-sortable.js",
+      "type": "Set of column keys",
+      "default": "new Set(['mrr', 'seats'])",
+      "note": "Columns whose first click (or selection in the narrow sort select) sorts high to low; the others start ascending. A second click on the same column reverses it."
+    },
+    {
+      "name": "INITIAL_SELECTION",
+      "where": "data-table-sortable.js",
+      "type": "string[] of account ids",
+      "default": "['quillmere', 'copperleaf']",
+      "note": "Preselected so the bulk bar is open on load. Ids are the first label of the domain (domain.split('.')[0]); use [] for no preselection."
+    },
+    {
+      "name": "SEARCH_DEBOUNCE_MS",
+      "where": "data-table-sortable.js",
+      "type": "number (ms)",
+      "default": "120"
+    },
+    {
+      "name": "REFRESH_MS",
+      "where": "data-table-sortable.js",
+      "type": "number (ms)",
+      "default": "900",
+      "note": "How long the Refresh button keeps the skeleton before returning to live data. It is a simulated load."
+    },
+    {
+      "name": "ROW_STAGGER_MS",
+      "where": "data-table-sortable.js",
+      "type": "number (ms)",
+      "default": "35",
+      "note": "Written to --dt-stagger on the root at init, overriding the 35ms CSS default; staggers both the sparkline redraw and the fade-up of entering rows."
+    },
+    {
+      "name": "FLIP_MS / FLIP_EASE",
+      "where": "data-table-sortable.js",
+      "type": "number (ms) / CSS easing",
+      "default": "460 / 'cubic-bezier(.22,1,.36,1)'",
+      "note": "Row glide and entering-row fade. FLIP_EASE matches --dt-ease in the CSS."
+    },
+    {
+      "name": "DUE_SOON_DAYS / REFERENCE_DATE",
+      "where": "data-table-sortable.js",
+      "type": "number / ISO date string",
+      "default": "30 / '2026-04-15'",
+      "note": "Renewals within DUE_SOON_DAYS of REFERENCE_DATE get an amber 'In n days' note; churned accounts show 'Ended'. REFERENCE_DATE is fixed so the demo never goes stale; use the real date for production data."
+    },
+    {
+      "name": "SPARK_W / SPARK_H / SPARK_PAD",
+      "where": "data-table-sortable.js",
+      "type": "number (viewBox units)",
+      "default": "100 / 30 / 4",
+      "note": "Sparkline viewBox; the SVG is stretched to --dt-spark-w by --dt-spark-h with preserveAspectRatio none."
+    },
+    {
+      "name": "SPARK_MONTHS / TRIAL_RAMP",
+      "where": "data-table-sortable.js",
+      "type": "number / number[]",
+      "default": "12 / [0.3, 0.55, 0.8]",
+      "note": "Coupled: the 'MRR · 12 months' header and cell label and the '12-month MRR trend' aria-label assume 12; churned series stop paying at month 8 or 9 (hard-coded in makeSeries), so SPARK_MONTHS must stay above 9."
+    },
+    {
+      "name": "SPARK_MIN_RANGE",
+      "where": "data-table-sortable.js",
+      "type": "number 0 to 1",
+      "default": "0.35",
+      "note": "Smallest vertical span as a share of the series peak, so nearly flat accounts draw nearly flat lines."
+    },
+    {
+      "name": "ACCOUNTS / OWNERS / PLANS / STATUSES / LOGO_TINTS",
+      "where": "data-table-sortable.js",
+      "type": "sample data",
+      "default": "48 accounts as [name, domain, owner index, plan, status, MRR, seats, renewal]; 6 owners with a hue; 4 plans and 4 statuses with a sort rank; 8 logo gradient pairs",
+      "note": "For churned accounts the MRR field is the MRR twelve months ago. Status keys (active, trial, risk, churned) are coupled with the filter chips' data-status, the data-count spans, the .pill--* and .dt-dot--* classes."
+    },
+    {
+      "name": "--dt-accent / --dt-accent-ink / --dt-accent-soft / --dt-accent-tint",
+      "where": "data-table-sortable.css, :root",
+      "type": "CSS color",
+      "default": "#2563EB / #1D4ED8 / #EAF0FF / #F6F8FF",
+      "note": "Coupled with literal values: the dt-spark-up and dt-logo-fill gradient stops in index.html, the rgba(37,99,235,…) shadows and focus ring, the hover tints #F7F9FC and #EFF3FE, the selected divider #DCE5FB and the dt-flash color #D3E0FF."
+    },
+    {
+      "name": "--dt-danger / --dt-danger-ink",
+      "where": "data-table-sortable.css, :root",
+      "type": "CSS color",
+      "default": "#DC2626 / #B91C1C",
+      "note": "Coupled with the dt-spark-down gradient stops in index.html."
+    },
+    {
+      "name": "--dt-ink / --dt-muted / --dt-control / --dt-line / --dt-line-soft / --dt-surface / --dt-subtle / --dt-head-bg",
+      "where": "data-table-sortable.css, :root",
+      "type": "CSS color",
+      "default": "#111827 / #5B6474 / #8A93A3 / #E5E7EB / #EEF0F3 / #FFFFFF / #F3F4F6 / #FAFAFB",
+      "note": "The select chevron is a data-URI SVG with #5B6474 baked in."
+    },
+    {
+      "name": "--dt-radius / --dt-cell-x",
+      "where": "data-table-sortable.css, :root",
+      "type": "CSS length",
+      "default": "20px / 14px"
+    },
+    {
+      "name": "--dt-row-h / --dt-row-h-compact",
+      "where": "data-table-sortable.css, :root",
+      "type": "CSS length",
+      "default": "64px / 48px",
+      "note": "The is-compact class (setCompact(true)) swaps the row height, sets --dt-spark-h to 24px, shrinks logos to 26px and hides the domain line."
+    },
+    {
+      "name": "--dt-spark-w / --dt-spark-h",
+      "where": "data-table-sortable.css, :root",
+      "type": "CSS length",
+      "default": "88px / 30px",
+      "note": "Table layout only; in the card layout the sparkline stretches up to 260px wide and 40px high."
+    },
+    {
+      "name": "--dt-draw / --dt-stagger",
+      "where": "data-table-sortable.css, :root",
+      "type": "CSS time",
+      "default": ".8s / 35ms",
+      "note": "--dt-stagger is overwritten by ROW_STAGGER_MS."
+    },
+    {
+      "name": "--dt-edge-fade",
+      "where": "data-table-sortable.css, :root",
+      "type": "CSS length",
+      "default": "28px",
+      "note": "Width of the fade on a clipped edge of the status chip row."
+    },
+    {
+      "name": "--dt-ease / --dt-spring / --dt-font",
+      "where": "data-table-sortable.css, :root",
+      "type": "CSS easing / CSS easing / font stack",
+      "default": "cubic-bezier(.22,1,.36,1) / cubic-bezier(.34,1.36,.64,1) / \"Geist\",ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif"
+    },
+    {
+      "name": "container breakpoints",
+      "where": "data-table-sortable.css, @container dt",
+      "type": "container width",
+      "default": "> 760px table, <= 760px cards; 760–1060px hides Owner; 760–920px also hides Plan and Seats; <= 560px tighter padding, icon-only Refresh, three-column bulk buttons; <= 520px 'Page n of total' replaces page buttons",
+      "note": "Measured on the .dt card (container dt / inline-size), not the viewport."
+    },
+    {
+      "name": "initDataTable(root) return value",
+      "where": "data-table-sortable.js",
+      "type": "{ setView(view), setCompact(bool), destroy() }",
+      "default": "view 'live', compact false",
+      "note": "setView accepts 'live', 'loading' or 'empty' and dispatches a dt:viewchange CustomEvent on the root with detail { view }. setView('loading') stays loading until another view is set."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the script skips the FLIP row glide and the sparkline redraw (motionOK() is checked on every render) and the jump back to the top of the card after a page change is an instant scroll instead of a smooth one. The CSS removes every animation and sets transition duration and delay to 0 inside the card and the stage preview controls, so the skeleton shimmer, refresh spinner, updated-row flash, sort-arrow change, switch thumb and bulk bar change instantly, and the bulk bar appears in place without sliding. Every state still appears: skeleton rows while loading, empty and no-result states, bulk and undo bars.",
+    "other": [
+      "The table keeps explicit role attributes (table, rowgroup, row, columnheader, cell) so the card layout, which sets display:block on table elements, keeps table semantics; a visually hidden caption explains that headers with a button sort.",
+      "Each sortable header holds a native button; the sorted th gets aria-sort ascending or descending, and the change is announced in a role=status live region.",
+      "The live region also announces match counts after search and filter, selection changes, bulk actions, archive and restore, page changes, loading and refresh.",
+      "Every row has a checkbox labelled 'Select {account name}'; the header checkbox is labelled 'Select all on page' (visually hidden in the table layout, visible in the card layout) and shows an indeterminate state for partial selection.",
+      "Status chips use aria-pressed; page buttons have 'Page n' labels and aria-current=\"page\"; the pagination sits in a nav labelled Pagination.",
+      "While loading, the table has aria-busy=true, skeleton rows are aria-hidden, and the sort buttons and Refresh get aria-disabled.",
+      "Each sparkline is role=img with an aria-label giving the 12-month start and end MRR.",
+      "Focus is managed: Archive moves focus to Undo, Undo and 'Select all n matching' move it to Mark active, and when the bulk bar closes with focus inside, focus goes to the first row checkbox or the search field. Page buttons keep focus on the current page.",
+      "Keyboard shortcuts: '/' focuses the search unless the user is typing in a field; Escape in the search clears it; Escape elsewhere in the card clears the selection.",
+      ":focus-visible draws a 2px accent outline (white inside the dark bulk bar); muted text #5B6474 on white is about 6:1 and checkbox borders about 3:1."
+    ],
+    "gaps": [
+      "Clicking anywhere on a row toggles it and shift-click selects a range on the current page; both are pointer-only. Keyboard users select with the checkboxes, 'Select all on page' and 'Select all n matching'.",
+      "Browsers without container query support apply neither the table nor the card layout rules.",
+      "Without Element.animate rows change place without gliding; without ResizeObserver the chip-row edge fade updates only on window resize and scroll.",
+      "Status changes and archives live in memory only and are lost on reload; Refresh is a simulated 900ms load.",
+      "Outside reduced motion, the skeleton shimmer in the Loading preview state runs until another state is chosen.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Coralis",
+    "Inés Duarte",
+    "Theo Lindqvist",
+    "Priya Raman",
+    "Jonah Weller",
+    "Aiko Mori",
+    "Rafael Costa",
+    "Inês Duarte",
+    "Téo Lindqvist",
+    "Priscila Ramos",
+    "Jonas Weller",
+    "Aiko Moriyama",
+    "Rafael Costa Lima",
+    "Fernhollow Analytics",
+    "Kestrel Ridge Outfitters",
+    "Quillmere Games",
+    "Opaline Skincare",
+    "Tessellate Architects",
+    "Driftglass Media",
+    "Copperleaf Clinics",
+    "Wrenfield Schools",
+    "Bramblestone Bakery",
+    "Nimbusk Cloudworks",
+    "Quillmark Legal",
+    "Saffronet Foods",
+    "Aldermoor Hotels",
+    "Glimmerbay Travel",
+    "Thistlecode",
+    "Umberline Fashion",
+    "Veridune Energy",
+    "Larkspur Pediatrics",
+    "Ironbark Fitness",
+    "Mosswater Farms",
+    "Pellucid Optics",
+    "Rivenhall Insurance",
+    "Sundrift Solar",
+    "Cobaltine Security",
+    "Emberfold Ceramics",
+    "Hollowpine Cabins",
+    "Juniper Vale Wines",
+    "Kiteframe Studio",
+    "Lodemark Freight",
+    "Meridale Credit Union",
+    "Nettlebrook Vets",
+    "Oxbow Ledger",
+    "Plumewood Interiors",
+    "Quintara Biotech",
+    "Rookery Audio",
+    "Silverfen Pharmacy",
+    "Tamberlyn Toys",
+    "Upwell Water Co.",
+    "Vantafield Sports",
+    "Wickerline Home",
+    "Yarrowby Gardens",
+    "Zephyrine Air",
+    "Ashgrove Accounting",
+    "Bellweather Rentals",
+    "Cindervale Studios",
+    "Duskwater Distillery",
+    "Everloom Textiles",
+    "Foxmere Publishing"
+  ]
+}

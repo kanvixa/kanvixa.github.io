@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixel Dissolve Transition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="pixel-dissolve-transition.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<main class="pd-stage" data-pixel-dissolve>
+
+  <header class="pd-intro">
+    <p class="pd-kicker"><span class="pd-kicker__px" aria-hidden="true"><i></i><i></i><i></i></span>Transitions · Canvas 2D</p>
+    <h1>Pixel dissolve transition</h1>
+    <p class="pd-lede">Each panel breaks into pixels that scatter, line up by color mid-flight and reassemble as the next artwork.</p>
+  </header>
+
+  <section class="pd-viewer" aria-label="Transition preview">
+    <div class="pd-frame" data-panel="0">
+      <canvas class="pd-canvas" role="img" aria-label="Signal Bloom: a rainbow bullseye beside a row of mint equalizer bars."></canvas>
+      <div class="pd-autobar" aria-hidden="true"><span class="pd-autobar__fill"></span></div>
+      <p class="pd-caption pd-glass"><span class="pd-caption__index">01 / 03</span><span class="pd-caption__title">Signal Bloom</span></p>
+      <div class="pd-phases pd-glass" aria-hidden="true">
+        <span class="pd-phase"><span class="pd-phase__label">Dissolve</span><span class="pd-phase__track"></span></span>
+        <span class="pd-phase"><span class="pd-phase__label">Sort</span><span class="pd-phase__track"></span></span>
+        <span class="pd-phase"><span class="pd-phase__label">Reform</span><span class="pd-phase__track"></span></span>
+      </div>
+    </div>
+
+    <div class="pd-bar">
+      <button class="pd-nav" type="button" data-step="-1" aria-label="Previous panel">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="pd-tabs" role="group" aria-label="Panels">
+        <button class="pd-tab" type="button" data-index="0" aria-current="true">
+          <span class="pd-tab__swatch" aria-hidden="true"></span>
+          <span class="pd-tab__text"><span class="pd-tab__num">01</span><span class="pd-tab__name">Signal Bloom</span></span>
+        </button>
+        <button class="pd-tab" type="button" data-index="1">
+          <span class="pd-tab__swatch" aria-hidden="true"></span>
+          <span class="pd-tab__text"><span class="pd-tab__num">02</span><span class="pd-tab__name">Neon Tide</span></span>
+        </button>
+        <button class="pd-tab" type="button" data-index="2">
+          <span class="pd-tab__swatch" aria-hidden="true"></span>
+          <span class="pd-tab__text"><span class="pd-tab__num">03</span><span class="pd-tab__name">Tile Theory</span></span>
+        </button>
+      </div>
+      <button class="pd-nav" type="button" data-step="1" aria-label="Next panel">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+
+    <div class="pd-meta">
+      <p class="pd-keys"><kbd>←</kbd><kbd>→</kbd> or <kbd>1</kbd>–<kbd>3</kbd> to switch panels</p>
+      <p class="pd-count"><strong class="pd-count__value">0</strong> pixels per transition</p>
+    </div>
+    <p class="pd-sr pd-status" aria-live="polite"></p>
+  </section>
+
+  <section class="pd-settings" aria-label="Transition settings">
+    <fieldset class="pd-field">
+      <legend>Pixel size</legend>
+      <div class="pd-seg">
+        <label class="pd-opt"><input type="radio" name="pd-size" value="6"><span class="pd-opt__face">6 px</span></label>
+        <label class="pd-opt"><input type="radio" name="pd-size" value="10" checked><span class="pd-opt__face">10 px</span></label>
+        <label class="pd-opt"><input type="radio" name="pd-size" value="16"><span class="pd-opt__face">16 px</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="pd-field">
+      <legend>Direction</legend>
+      <div class="pd-seg pd-seg--4">
+        <label class="pd-opt"><input type="radio" name="pd-direction" value="right" checked><span class="pd-opt__face pd-opt__face--icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>Right</span></label>
+        <label class="pd-opt"><input type="radio" name="pd-direction" value="down"><span class="pd-opt__face pd-opt__face--icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>Down</span></label>
+        <label class="pd-opt"><input type="radio" name="pd-direction" value="diagonal"><span class="pd-opt__face pd-opt__face--icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 9v9H9"/></svg>Diagonal</span></label>
+        <label class="pd-opt"><input type="radio" name="pd-direction" value="center"><span class="pd-opt__face pd-opt__face--icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><path d="M12 2.5v4.5M12 17v4.5M2.5 12H7M17 12h4.5"/></svg>Radial</span></label>
+      </div>
+    </fieldset>
+
+    <div class="pd-toggle">
+      <div class="pd-toggle__copy">
+        <span class="pd-toggle__label" id="pd-sort-label">Color sort</span>
+        <span class="pd-toggle__hint" id="pd-sort-hint">Pixels line up by hue mid-flight before they reform.</span>
+      </div>
+      <button class="pd-switch" type="button" role="switch" aria-checked="true" aria-labelledby="pd-sort-label" aria-describedby="pd-sort-hint" data-switch="sort"><span class="pd-switch__thumb"></span></button>
+    </div>
+
+    <div class="pd-toggle">
+      <div class="pd-toggle__copy">
+        <span class="pd-toggle__label" id="pd-auto-label">Autoplay</span>
+        <span class="pd-toggle__hint" id="pd-auto-hint">Next panel every <span class="pd-autoplay-seconds">6</span> seconds, paused on hover or keyboard focus.</span>
+      </div>
+      <button class="pd-switch" type="button" role="switch" aria-checked="true" aria-labelledby="pd-auto-label" aria-describedby="pd-auto-hint" data-switch="autoplay"><span class="pd-switch__thumb"></span></button>
+    </div>
+
+    <p class="pd-rm-note">Your system asks for reduced motion, so panels crossfade and these settings are switched off.</p>
+
+    <figure class="pd-palette">
+      <figcaption><span>Sorted palette</span><span class="pd-palette__name">Signal Bloom</span></figcaption>
+      <canvas class="pd-palette__strip" width="48" height="8" role="img" aria-label="Colors of the current panel, sorted by hue and lightness"></canvas>
+    </figure>
+  </section>
+
+</main>
+<script src="pixel-dissolve-transition.js"></script>
+</body>
+</html>

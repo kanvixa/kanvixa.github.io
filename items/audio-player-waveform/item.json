@@ -1,0 +1,233 @@
+{
+  "slug": "audio-player-waveform",
+  "title": "Waveform Audio Player",
+  "kind": "component",
+  "category": "Media",
+  "description": "A dark music player that simulates playback over a seeded, canvas-drawn waveform you can scrub with the pointer or the keyboard, in three variants: a full player with a queue, a compact bar and a mini floating dock. Each track brings its own generated SVG cover with two slowly counter-rotating gradient layers, an ambient glow that cross-fades to the track colors and a waveform that morphs from left to right on track change. Speed, volume, mute, like, previous and next work, and only one player plays at a time.",
+  "tags": [
+    "audio-player",
+    "waveform",
+    "canvas",
+    "music",
+    "playlist",
+    "slider",
+    "keyboard",
+    "container-queries",
+    "dark"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "One component with real logic: a simulated playback clock in a requestAnimationFrame loop, a seeded waveform generator drawn on a DPR-aware canvas, pointer and keyboard scrubbing on an ARIA slider, a queue, speed, volume and mute, and three container-query layouts."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/audio-player-waveform/",
+    "files": [
+      "index.html",
+      "audio-player-waveform.css",
+      "audio-player-waveform.js",
+      "pt.js"
+    ],
+    "note": "index.html holds the markup of the three variants (full, compact, mini) inside a demo stage. audio-player-waveform.css starts with demo-stage rules and continues with the component (.wp and descendants). audio-player-waveform.js is a self-starting IIFE that creates one WaveformPlayer per [data-wave-player] root. pt.js is the demo's Portuguese dictionary. The only external request is the Space Grotesk stylesheet from Google Fonts. No audio is loaded; playback is simulated."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/waveform-player-engine.ts",
+      "from": "audio-player-waveform.js",
+      "role": "the WaveformPlayer class, the TRACKS list, the seeded waveform generator, the SVG cover builder and the option constants, exported as a function that takes a root element and returns the instance with destroy() (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/audio-player-waveform.tsx",
+      "from": "index.html",
+      "role": "a component that renders the .wp-host wrapper and the data-role markup of one variant (full, compact or mini), starts the engine on its root in an effect and destroys it on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/audio-player-waveform.css",
+      "from": "audio-player-waveform.css",
+      "role": "the @property registrations, the --wp-* tokens, every .wp rule, the container queries, the keyframes and a reduced-motion block scoped to the component, as global CSS (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Space Grotesk (Google Fonts)",
+      "version": "Google Fonts css2 API, weights 500, 600 and 700 (the API serves the current release, no version pin)",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Space+Grotesk"
+    }
+  ],
+  "props": [
+    {
+      "name": "SELECTOR",
+      "where": "audio-player-waveform.js",
+      "type": "string",
+      "default": "'[data-wave-player]'",
+      "note": "Every match gets its own WaveformPlayer, stored on root.waveformPlayer."
+    },
+    {
+      "name": "PLAY_EVENT",
+      "where": "audio-player-waveform.js",
+      "type": "string",
+      "default": "'waveform-player:play'",
+      "note": "CustomEvent dispatched on document when a player starts. Every other instance pauses, so only one plays at a time."
+    },
+    {
+      "name": "TRACKS",
+      "where": "audio-player-waveform.js",
+      "type": "array of { title, artist, duration, seed, mark, art }",
+      "default": "5 tracks: Glasshouse Signal / Olvenne / 222 s, Night Ferry / Kestrome / 245 s, Copper Lungs / Marrowtide / 178 s, Soft Machinery / Olvenne / 211 s, Aster & Static / Vellicoe / 312 s",
+      "note": "duration is in seconds; seed drives the generated waveform; mark is one of 'rings', 'bars', 'arc', 'grid', 'slash'; art is [base, glow A, glow B, glow C] and art[1] / art[2] become --wp-c1 / --wp-c2. Titles and artists go through kxT(), so each needs a pt.js entry."
+    },
+    {
+      "name": "data-track / data-position",
+      "where": "index.html, each [data-wave-player] root",
+      "type": "integer index into TRACKS / number of seconds",
+      "default": "full: 0 / 84, compact: 1 / 38, mini: 2 / 112 (missing values: 0 / 0)",
+      "note": "Starting track and position. The markup's aria-valuemax, aria-valuenow and the text of title, artist, current and total match these values before the script runs and are overwritten by loadTrack()."
+    },
+    {
+      "name": "SEEK_STEP / SEEK_STEP_LARGE",
+      "where": "audio-player-waveform.js",
+      "type": "number (seconds)",
+      "default": "5 / 30",
+      "note": "Arrow keys and Page Up / Page Down on the waveform slider. The keyboard card in index.html states 5 and 30 seconds; change its text with them."
+    },
+    {
+      "name": "RESTART_THRESHOLD",
+      "where": "audio-player-waveform.js",
+      "type": "number (seconds)",
+      "default": "3",
+      "note": "Previous restarts the track when the position is past this value, otherwise loads the previous track."
+    },
+    {
+      "name": "SPEEDS",
+      "where": "audio-player-waveform.js",
+      "type": "number[]",
+      "default": "[0.75, 1, 1.25, 1.5, 2]",
+      "note": "The speed button cycles through it; rates other than 1 add .is-changed. Must contain 1, the starting rate."
+    },
+    {
+      "name": "DEFAULT_VOLUME / UNMUTE_VOLUME",
+      "where": "audio-player-waveform.js",
+      "type": "number 0 to 100",
+      "default": "72 / 40",
+      "note": "Coupled with value=\"72\" on each input.wp-vol__range and --fill: 72% on .wp-vol__range, which show before the script runs. UNMUTE_VOLUME is restored when unmuting from zero."
+    },
+    {
+      "name": "MORPH_MS / MORPH_STAGGER / INTRO_FLOOR",
+      "where": "audio-player-waveform.js",
+      "type": "number",
+      "default": "640 / 0.6 / 0.18",
+      "note": "Waveform transition on track change, the share of it spent sweeping left to right, and the bar height the first draw grows from."
+    },
+    {
+      "name": "SAMPLE_COUNT / MAX_FRAME_SECONDS",
+      "where": "audio-player-waveform.js",
+      "type": "number",
+      "default": "240 / 0.1",
+      "note": "Waveform resolution before it is resampled to the bar count; clamp on the simulated clock after a stalled frame."
+    },
+    {
+      "name": "--wp-accent / --wp-accent-ink / --wp-love",
+      "where": "audio-player-waveform.css, :root",
+      "type": "CSS color",
+      "default": "#1ED7A5 / #04261c / #FF5470",
+      "note": "Play button, focus ring, current time, volume fill and active queue row / icon color on the play button / liked heart. --wp-wave-played is a separate token; change it together with --wp-accent."
+    },
+    {
+      "name": "--wp-bg / --wp-surface / --wp-surface-2 / --wp-text / --wp-muted",
+      "where": "audio-player-waveform.css, :root",
+      "type": "CSS color",
+      "default": "#121212 / #1b1b1b / #2A2A2A / #F5F5F5 / #a9a9a9"
+    },
+    {
+      "name": "--wp-c1 / --wp-c2",
+      "where": "audio-player-waveform.css, @property",
+      "type": "<color>",
+      "default": "#1ED7A5 / #FF5470",
+      "note": "Registered so .wp can transition them over .9s; the script sets them per track from art[1] and art[2]. They color the cover fallback gradient, the cover shadow and the ambient glow."
+    },
+    {
+      "name": "--wp-wave-idle / --wp-wave-played / --wp-wave-played-edge / --wp-wave-hover / --wp-playhead",
+      "where": "audio-player-waveform.css, .wp",
+      "type": "CSS color",
+      "default": "#666 / #1ED7A5 / #8ef2d3 / rgba(220, 255, 244, .42) / #F5F5F5",
+      "note": "Read by measure() from the computed style of the waveform element. They are read on resize only, so a runtime theme change needs a resize or a call to measure()."
+    },
+    {
+      "name": "--wp-bar / --wp-gap",
+      "where": "audio-player-waveform.css, .wp, .wp--compact, .wp--mini",
+      "type": "unitless number (CSS px)",
+      "default": "3 / 2 (compact and mini: 2 / 2)",
+      "note": "Bar width and minimum gap, read by the script; the bar count follows the waveform width."
+    },
+    {
+      "name": "--wp-wave-h",
+      "where": "audio-player-waveform.css",
+      "type": "CSS length",
+      "default": "64px (full: 88px, full under a 640px container: 64px, compact: 40px, mini: 22px)"
+    },
+    {
+      "name": "--wp-radius",
+      "where": "audio-player-waveform.css, .wp",
+      "type": "CSS length",
+      "default": "28px (compact and mini: 22px)"
+    },
+    {
+      "name": "--wp-spin-a / --wp-spin-b",
+      "where": "audio-player-waveform.css, .wp",
+      "type": "CSS time",
+      "default": "24s / 37s",
+      "note": "One turn of each cover gradient layer; they only run while the player is playing and visible (.is-ticking)."
+    },
+    {
+      "name": "--wp-cover / --wp-queue-w",
+      "where": "audio-player-waveform.css, .wp--full",
+      "type": "CSS length",
+      "default": "clamp(160px, 22cqi, 240px) / 320px (under a 640px container --wp-cover is 96px)"
+    },
+    {
+      "name": "--wp-cover-size / --wp-vol-w",
+      "where": "audio-player-waveform.css, .wp--compact / .wp-vol__range",
+      "type": "CSS length",
+      "default": "56px (48px under a 560px container) / 96px fallback (compact under a 400px container: 80px)"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce a CSS rule sets animation: none on every element and pseudo-element, which removes the rotating cover gradients, the equalizer bars in the queue, the live-dot pulse, the stage entrance, the cover swap, the like pop and the queue drop-in. Transitions are limited to color, background-color, border-color and opacity, so the glow and cover colors switch without a cross-fade, the full player's cover is not scaled and the mini player does not lift on hover or focus. In the script the waveform morph is skipped (the new track's bars appear at full height at once, also when the setting changes during a morph) and the like pop class is never added. Nothing plays on its own: the clock and the playhead only move after the user presses Play.",
+    "other": [
+      "The waveform is an element with role=\"slider\", tabindex=\"0\", aria-label \"Track position\", aria-valuemin, aria-valuemax set to the track duration, aria-valuenow in whole seconds and aria-valuetext such as \"1:24 of 3:42\".",
+      "Arrow keys move 5 seconds, Page Up and Page Down 30 seconds, Home and End go to the start and the end, and Space toggles playback while the slider has focus. With keyboard focus a tooltip shows the playhead time.",
+      "The play button switches its aria-label between Play and Pause; the mute button between Mute and Unmute; the like button uses aria-pressed; the speed button has a visually hidden \"Playback speed\" label next to the visible rate.",
+      "The volume range is a native input with aria-label \"Volume\" and aria-valuetext as a percentage.",
+      "Queue rows are native buttons in an ordered list; the current track has aria-current=\"true\". Under a 640px container the queue is behind a toggle with aria-expanded and aria-controls.",
+      "Cover art, icons, the time readouts next to the slider and the tooltip are aria-hidden.",
+      "Every control shows a 2px #1ED7A5 :focus-visible outline with a 3px offset (6px on the waveform).",
+      "The loop runs only while a player is playing or morphing, visible (IntersectionObserver) and the tab is not hidden; the simulated clock does not advance meanwhile.",
+      "The canvas uses devicePixelRatio capped at 2 and redraws on resize through ResizeObserver, with a window resize listener as fallback."
+    ],
+    "gaps": [
+      "Playback is simulated; no audio element is created, so speed, volume and mute only change the interface.",
+      "Track changes and the Now playing / Paused status are not announced through a live region.",
+      "Space on the waveform slider toggles playback, which is not standard slider behavior.",
+      "Without JavaScript the players show an empty waveform, an empty queue and controls that do nothing; there is no designed no-JS fallback.",
+      "Without a 2D canvas context the waveform is not drawn; the slider still works from the keyboard.",
+      "Layout depends on container queries and color-mix(); without @property support the glow colors switch without a cross-fade.",
+      "Outside reduced motion the cover rotation and the equalizer run for as long as a track plays; Pause stops them.",
+      "Liked tracks are kept in memory per instance and are lost on reload.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Saltwerry Radio",
+    "Olvenne",
+    "Kestrome",
+    "Marrowtide",
+    "Vellicoe",
+    "Glasshouse Signal",
+    "Night Ferry",
+    "Copper Lungs",
+    "Soft Machinery",
+    "Aster & Static"
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "slug": "otp-input",
+  "title": "One-Time Code Input",
+  "kind": "component",
+  "category": "Forms",
+  "description": "A six-box verification code field with auto-advance, Backspace and arrow-key navigation, paste and one-time-code autofill spreading, and a resend button with a countdown ring. A correct code closes the gaps and merges the boxes into one green Verified pill; a wrong code turns the boxes red, shakes them and clears them after a short hold. Verification is a pluggable verify(code) function that may return a boolean or a Promise, and success fires a bubbling otp:success event.",
+  "tags": [
+    "otp",
+    "one-time-code",
+    "verification",
+    "two-factor",
+    "form",
+    "input",
+    "paste",
+    "countdown",
+    "no-dependencies"
+  ],
+  "tier": {
+    "value": "S",
+    "reason": "A single form component: one initOtp controller with a state machine, keyboard and paste handling and a timer, styled by one stylesheet."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/otp-input/",
+    "files": [
+      "index.html",
+      "otp-input.css",
+      "otp-input.js",
+      "pt.js"
+    ],
+    "note": "Component styles are in otp-input.css; the <style> block in index.html styles only the demo page (stage, cards, brand row, chips). otp-input.js holds initOtp() inside an IIFE plus demo wiring for the data-otp-reset and data-otp-play buttons. pt.js is the demo's Portuguese dictionary. Uses the system font stack; no external requests."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/otp-input-controller.ts",
+      "from": "otp-input.js",
+      "role": "initOtp(root, options) exported as a module function returning { reset, play, focus, destroy, state, value }, without the document-wide auto-init and demo wiring (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/otp-input.tsx",
+      "from": "index.html",
+      "role": "the .otp form markup (fieldset, hidden legend, six uncontrolled .otp__cell inputs, optional .otp__sep, .otp__pill, hidden .otp__value, status line, resend button with ring) and an effect that calls initOtp on mount and destroy on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/otp-input.css",
+      "from": "otp-input.css",
+      "role": "the @property --otp-gap rule, all .otp rules and the six otp-* keyframes, loaded as global CSS (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [],
+  "props": [
+    {
+      "name": "options.verify",
+      "where": "otp-input.js, initOtp(root, options)",
+      "type": "(code: string) => boolean | Promise<boolean>",
+      "default": "none; falls back to comparing with data-otp-code after VERIFY_DELAY",
+      "note": "A rejected promise is treated as a wrong code. Answers that arrive after a reset or replay are ignored."
+    },
+    {
+      "name": "data-otp-code",
+      "where": "index.html, form.otp",
+      "type": "string of digits",
+      "default": "\"482913\" (sign-in card), \"730514\" (device card)",
+      "note": "Demo verifier only. It exposes the expected code in the markup; remove it when options.verify is supplied."
+    },
+    {
+      "name": "data-otp-resend",
+      "where": "index.html, form.otp",
+      "type": "integer seconds",
+      "default": "\"30\" (sign-in card), \"15\" (device card)",
+      "note": "Coupled with the initial text of .otp__time (0:30 and 0:15), which the script overwrites on start."
+    },
+    {
+      "name": "data-otp-success",
+      "where": "index.html, form.otp",
+      "type": "string",
+      "default": "\"Code verified. You're signed in.\" / \"Device approved. Studio Laptop is now trusted.\"; script fallback 'Code verified.'"
+    },
+    {
+      "name": "data-otp-initial",
+      "where": "index.html, form#otp-device",
+      "type": "\"success\" or absent",
+      "default": "absent (sign-in card), \"success\" (device card)",
+      "note": "Only applies when every cell already holds a digit in the markup; starts in success without calling verify or firing otp:success."
+    },
+    {
+      "name": "SELECTOR",
+      "where": "otp-input.js",
+      "type": "string",
+      "default": "'[data-otp]'",
+      "note": "Used only by the demo auto-init."
+    },
+    {
+      "name": "VERIFY_DELAY",
+      "where": "otp-input.js",
+      "type": "number (ms)",
+      "default": "1200",
+      "note": "Delay of the demo verifier only."
+    },
+    {
+      "name": "ERROR_HOLD",
+      "where": "otp-input.js",
+      "type": "number (ms)",
+      "default": "900",
+      "note": "How long the wrong code stays before the boxes clear. Keep it longer than the .5s otp-shake animation."
+    },
+    {
+      "name": "RESEND_SECONDS",
+      "where": "otp-input.js",
+      "type": "number (s)",
+      "default": "30",
+      "note": "Used when data-otp-resend is missing or not a number."
+    },
+    {
+      "name": "TYPE_STEP",
+      "where": "otp-input.js",
+      "type": "number (ms)",
+      "default": "120",
+      "note": "Interval between digits when play() replays typing."
+    },
+    {
+      "name": "--otp-accent / --otp-accent-soft",
+      "where": "otp-input.css, .otp",
+      "type": "CSS color",
+      "default": "#A855F7 / rgba(168,85,247,.28)",
+      "note": "Several purple tints are hard-coded in the stylesheet (#C084FC focus border, #5B4F96 hover border, #D8B4FE resend label, #DDD6FE info message, rgba(168,85,247,…) fills); change them together when retheming."
+    },
+    {
+      "name": "--otp-success / --otp-error",
+      "where": "otp-input.css, .otp",
+      "type": "CSS color",
+      "default": "#34D399 / #FB7185",
+      "note": "The pill gradient (#34D399, #6EE7B7), its text #04261A, the burst ring and the message colors #6EE7B7 and #FDA4AF are hard-coded and do not follow these variables."
+    },
+    {
+      "name": "--otp-text / --otp-muted",
+      "where": "otp-input.css, .otp",
+      "type": "CSS color",
+      "default": "#F5F3FF / #B9B3D9"
+    },
+    {
+      "name": "--otp-cell-bg / --otp-cell-line / --otp-dot",
+      "where": "otp-input.css, .otp",
+      "type": "CSS color",
+      "default": "#15122C / #3B3466 / rgba(185,179,217,.42)"
+    },
+    {
+      "name": "--otp-deep",
+      "where": "otp-input.css, .otp",
+      "type": "CSS color",
+      "default": "#2E1065",
+      "note": "Declared but not referenced by any rule in otp-input.css."
+    },
+    {
+      "name": "--otp-cell / --otp-cell-h",
+      "where": "otp-input.css, .otp",
+      "type": "CSS length",
+      "default": "56px / clamp(48px,13vw,64px)",
+      "note": "--otp-cell is the widest a box gets; boxes shrink below it on narrow screens."
+    },
+    {
+      "name": "--otp-gap",
+      "where": "otp-input.css, @property and .otp",
+      "type": "CSS length",
+      "default": "clamp(6px,2.2vw,12px) (registered initial value 12px)",
+      "note": "Animated to 0px on success."
+    },
+    {
+      "name": "--otp-radius",
+      "where": "otp-input.css, .otp",
+      "type": "CSS length",
+      "default": "14px"
+    },
+    {
+      "name": "--otp-merge",
+      "where": "otp-input.css, .otp",
+      "type": "CSS time",
+      "default": ".45s",
+      "note": "Duration of the gap and radius merge; the pill fade, the burst and the check stroke are delayed by it."
+    },
+    {
+      "name": "cell count",
+      "where": "index.html, .otp__cell inputs",
+      "type": "markup",
+      "default": "6",
+      "note": "The script reads the length from the markup. The legend text, the Digit n of 6 aria-labels and the lead copy must change with it."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce every animation and transition inside .otp is set to none: no digit pop, no verifying wave, no shake, no spinner rotation, no gap merge, no pill scale or burst, and the focused box does not lift. Every state still shows: filled boxes, the static spinner ring with Checking code…, red boxes with the error message, and the Verified pill appearing at once with its check mark already drawn. The demo play() fills all digits at once instead of typing them one by one.",
+    "other": [
+      "The boxes sit in a fieldset with a visually hidden legend, and each box has an aria-label such as Digit 1 of 6.",
+      "Boxes use inputmode=numeric; the first has autocomplete=one-time-code so SMS autofill can fill the code, and the script spreads several digits across the boxes.",
+      "Arrow keys, Home and End move between boxes; Backspace clears and steps back; Delete clears; Enter submits a complete code.",
+      "Status messages are written into a p with role=status; aria-invalid is true on every box in the error state.",
+      "Boxes are read-only while verifying and after success, and leave the tab order after success; the Verified pill is aria-hidden and success is announced through the status message.",
+      "The resend button uses aria-disabled=true during the countdown and stays focusable.",
+      "Boxes show a 4px accent ring on :focus-visible plus a transparent outline for forced-colors mode; the resend button shows a 2px outline.",
+      "Light text (#F5F3FF and #B9B3D9) on dark violet surfaces, contrast above 4.5:1."
+    ],
+    "gaps": [
+      "The remaining countdown is not announced to assistive technology.",
+      "Without @property support the gap snaps closed instead of animating.",
+      "Without JavaScript the boxes are plain text inputs with no auto-advance and the hidden code field stays empty.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Lockweft",
+    "Studio Laptop"
+  ]
+}

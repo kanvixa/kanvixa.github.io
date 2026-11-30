@@ -1,0 +1,128 @@
+{
+  "slug": "page-basketball-indoor-outdoor",
+  "title": "Indoor and Outdoor Basketball Sales Page",
+  "kind": "page",
+  "category": "Sales Page",
+  "description": "A complete sales page for a fictional all-surface basketball. One Indoor/Outdoor switch changes the split hardwood and asphalt hero floor, the grip and durability claims, the zoomable pebble texture and a 30-day rebound chart. The page also includes a ball you can drop with real bounce physics, a layered cutaway with tabs, a size finder, a team bundle calculator, filterable reviews, a guarantee, an FAQ accordion and a sticky buy bar on phones.",
+  "tags": [
+    "sales-page",
+    "landing-page",
+    "ecommerce",
+    "product-page",
+    "sports",
+    "inline-svg",
+    "physics",
+    "data-chart",
+    "bundle-pricing",
+    "accordion"
+  ],
+  "tier": {
+    "value": "XL",
+    "reason": "Full landing page with eleven blocks between nav and footer, a shared surface state that drives five widgets, an rAF bounce simulation with Web Animations ripples, an eased zoom lens, a responsive SVG chart built in script, ARIA tabs, an accordion, a bundle price calculator and a phone buy bar."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/page-basketball-indoor-outdoor/",
+    "files": [
+      "index.html",
+      "page-basketball-indoor-outdoor.css",
+      "page-basketball-indoor-outdoor.js",
+      "pt.js"
+    ],
+    "note": "Classic script that runs as one IIFE at the end of <body>. index.html also loads ../i18n.js, the storefront's shared language loader, which lives outside the item folder. The only external request is the Big Shoulders Display stylesheet from fonts.googleapis.com. Every drawing is inline SVG or CSS. The ball, the pebble pattern and the star are symbols in a hidden SVG sprite at the top of <body>."
+  },
+  "files": [
+    {
+      "path": "pages/{{brand}}/page-basketball-indoor-outdoor.tsx",
+      "from": "index.html",
+      "role": "page component with all the markup: SVG sprite, nav, hero, grip, anatomy, sizes, bounce test, reviews, guarantee, bundle, FAQ, final CTA, footer, buy bar, toast and screen-reader status (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-basketball-indoor-outdoor.client.ts",
+      "from": "page-basketball-indoor-outdoor.js",
+      "role": "init function that takes the page root, wires every interaction and returns a cleanup function (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-basketball-indoor-outdoor.css",
+      "from": "page-basketball-indoor-outdoor.css",
+      "role": "tokens, section styles, surface switching, responsive and reduced-motion rules, with document-wide rules scoped to the page root"
+    },
+    {
+      "path": "pages/{{brand}}/page-basketball-indoor-outdoor.pt.ts",
+      "from": "pt.js",
+      "role": "optional Brazilian Portuguese string table, including the {placeholder} templates. Only needed when the project is localized."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Big Shoulders Display (Google Fonts)",
+      "version": "Google Fonts css2 API, weights 700, 800 and 900, display=swap",
+      "license": "SIL Open Font License 1.1",
+      "url": "https://fonts.google.com/specimen/Big+Shoulders+Display"
+    }
+  ],
+  "props": [
+    { "name": "DEFAULT_SURFACE", "where": "page-basketball-indoor-outdoor.js", "type": "'indoor' | 'outdoor'", "default": "'indoor'", "note": "The start call uses body[data-surface] first (\"indoor\" in index.html) and falls back to this value. The key must exist in SERIES and in BOUNCE.restitution." },
+    { "name": "DEFAULT_SIZE", "where": "page-basketball-indoor-outdoor.js", "type": "5 | 6 | 7", "default": "7", "note": "Coupled with the checked radio, the selected <option>s and the static \"Size 7\" and \"$69\" texts in index.html, which the script overwrites on load." },
+    { "name": "SIZES", "where": "page-basketball-indoor-outdoor.js", "type": "object keyed by size", "default": "{5: {price: 59, inches: 27.5, cm: 70, grams: 470, scale: 0.932}, 6: {price: 64, inches: 28.5, cm: 72.4, grams: 540, scale: 0.966}, 7: {price: 69, inches: 29.5, cm: 75, grams: 620, scale: 1}}", "note": "scale sets --scale on the size preview ball, measured against the dashed size 7 ring. The circumference and weight texts in the size cards and size table are static HTML and must be edited along with this object." },
+    { "name": "BUNDLE", "where": "page-basketball-indoor-outdoor.js", "type": "object", "default": "{balls: 6, pump: 29, bag: 49, price: {5: 309, 6: 329, 7: 349}, minQty: 1, maxQty: 20}", "note": "The \"separately\" price is SIZES[s].price × balls + pump + bag. Savings and price per ball are derived from it. The stepper input's min=\"1\" and max=\"20\" in index.html must match minQty and maxQty." },
+    { "name": "BOUNCE", "where": "page-basketball-indoor-outdoor.js", "type": "object", "default": "{gravity: 2600, restitution: {indoor: 0.6, outdoor: 0.52}, minSpeed: 170, dropRatio: 0.42, riseMs: 380, squashMax: 0.26, squashDecay: 13, squashFreq: 30, stretchMax: 0.1, spinPerSpeed: 0.08}", "note": "gravity is in px/s². The drop height is the stage height × dropRatio (minimum 60 px). Lower restitution gives fewer bounces." },
+    { "name": "LENS", "where": "page-basketball-indoor-outdoor.js", "type": "object", "default": "{zoom: 4, ease: 0.22, keyStep: 0.04, start: [0.62, 0.46], artWidth: 480}", "note": "artWidth must equal the width of the grip SVG viewBox (0 0 480 360). The \"4× zoom\" label in index.html is static and has to change together with zoom." },
+    { "name": "CHART", "where": "page-basketball-indoor-outdoor.js", "type": "object", "default": "{days: 30, yMin: 90, yMax: 140, yStep: 10, xStep: 5, tableStep: 5, narrow: 560, pad: {l: 52, r: 20, t: 30, b: 40}, padNarrow: {l: 40, r: 12, t: 28, b: 36}}", "note": "days must match the max=\"30\" and value=\"30\" of the scrub range. Every SERIES value must fall between yMin and yMax. Below narrow (560 px box width) the chart is 280 px tall, otherwise 340 px." },
+    { "name": "SERIES", "where": "page-basketball-indoor-outdoor.js", "type": "object of functions day → cm", "default": "indoor: pro 133 − 0.12d + 0.6 sin(dπ/10), gen 131 − 24(1 − e^(−d/12)) + 0.8 sin(2dπ/15); outdoor: pro 128 − 0.16d + 0.7 sin(dπ/7.5), gen 127 − 33(1 − e^(−d/10)) + 0.9 sin(dπ/6)", "note": "The script computes the kept-bounce percentages and the day-30 gap shown in the hero card and the stats from these functions. The 97, 83 and 20.4 written in index.html are only initial text." },
+    { "name": "REVEAL", "where": "page-basketball-indoor-outdoor.js", "type": "IntersectionObserver options", "default": "{rootMargin: '0px 0px -6% 0px', threshold: 0}" },
+    { "name": "ADD_DELAY_MS / ADDED_MS / TOAST_MS", "where": "page-basketball-indoor-outdoor.js", "type": "number (ms)", "default": "650 / 1600 / 3200", "note": "Simulated add-to-cart wait (150 ms under reduced motion), how long the \"Added\" state stays, and how long the toast stays." },
+    { "name": "AVATAR_COLORS", "where": "page-basketball-indoor-outdoor.js", "type": "string[]", "default": "['#E2661E', '#F2C14E', '#2F4858', '#A8440E', '#4C6B80', '#D88A31']", "note": "Avatars are picked from data-seed on each .avatar." },
+    { "name": "--orange / --orange-hi / --orange-ink", "where": "page-basketball-indoor-outdoor.css, :root", "type": "CSS color", "default": "#E2661E / #F27A30 / #A8440E", "note": "The ball gradients, chart gradient and several SVG fills in index.html hard-code #E2661E. Change those too." },
+    { "name": "--ink / --ink-2 / --ink-3 / --cream / --sand / --paper", "where": "page-basketball-indoor-outdoor.css, :root", "type": "CSS color", "default": "#1A1210 / #221814 / #2C201B / #F6EEE3 / #EDE1D0 / #FFF8EF" },
+    { "name": "--slate / --slate-2 / --slate-text / --gold / --muted / --muted-dark", "where": "page-basketball-indoor-outdoor.css, :root", "type": "CSS color", "default": "#2F4858 / #263B49 / #BCCBD6 / #F2C14E / #CDBEAC / #5E4F45" },
+    { "name": "--font-display / --font-body", "where": "page-basketball-indoor-outdoor.css, :root", "type": "font stack", "default": "\"Big Shoulders Display\", Impact, \"Arial Narrow\", sans-serif / ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif" },
+    { "name": "--nav-h", "where": "page-basketball-indoor-outdoor.css, :root", "type": "CSS length", "default": "72px", "note": "Sets the nav height, the scroll-padding-top, the hero min-height and the sticky offsets." },
+    { "name": "--ball / --floor-y", "where": "page-basketball-indoor-outdoor.css, :root", "type": "CSS length / percentage", "default": "clamp(150px, 18.5vw, 260px) / 17% (at 900 px and below: clamp(130px, 40vw, 210px) / 22%)" },
+    { "name": "--split-indoor / --split-outdoor / --seam-indoor / --seam-outdoor", "where": "page-basketball-indoor-outdoor.css, :root", "type": "clip-path polygon", "default": "polygon(82% 0, 100% 0, 100% 100%, 70% 100%) / polygon(30% 0, 100% 0, 100% 100%, 18% 100%) / polygon(81.2% 0, …, 69.2% 100%) / polygon(29.2% 0, …, 17.2% 100%)", "note": "Coupled: each seam polygon sits 0.8 percentage points left of its split polygon." },
+    { "name": "--radius / --radius-lg / --section-pad / --gutter", "where": "page-basketball-indoor-outdoor.css, :root", "type": "CSS length", "default": "20px / 28px / clamp(64px, 8vw, 112px) / clamp(16px, 4vw, 40px)" },
+    { "name": "--ease-out / --ease-spring", "where": "page-basketball-indoor-outdoor.css, :root", "type": "CSS easing", "default": "cubic-bezier(.22, 1, .36, 1) / cubic-bezier(.34, 1.4, .64, 1)" }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce, a CSS block cuts every transition and CSS animation to .01ms with no delay. Smooth anchor scrolling is off (it is only set under no-preference). Hover lifts on buttons, the ball and size cards are removed. The add-to-cart spinner becomes a static ring. Reveal-on-scroll content is shown at once. The script then does five things: the ball no longer drops and instead plays a single floor-ripple fade of 1.4 s with a readout explaining that motion is reduced; the grip lens jumps straight to the pointer or key position instead of easing; the anatomy cutaway starts exploded; the cart count does not bump; the add-to-cart wait drops from 650 ms to 150 ms. The page has no autoplay, no parallax and no infinite motion in either mode.",
+    "other": [
+      "Skip link to #main, a sticky header with a labelled primary nav, <main>, and a footer with two labelled navs.",
+      "The three surface switch groups are button groups with aria-pressed and stay in sync. A change is announced through a polite visually hidden status.",
+      "The layer tabs follow the ARIA tabs pattern with roving tabindex: arrow keys, Home and End.",
+      "The FAQ uses buttons with aria-expanded and aria-controls that open labelled regions.",
+      "The rebound chart is role=img with a <title> and a <desc> that the script rewrites per surface. The scrub range has aria-valuetext, and a data table sits in a <details> element.",
+      "The grip panel is focusable. Arrow keys move the zoom lens and Home centers it.",
+      "The drop ball is a <button> described by its hint. The bounce result goes to a role=status readout.",
+      "Live regions announce the size finder result, the review count, the toast, the newsletter message and the cart label (\"Cart, n items\").",
+      "Every control shows a 3px :focus-visible outline: gold on dark sections, ink on cream, sand and orange sections.",
+      "The menu button carries aria-expanded. Escape closes the menu and returns focus to the button."
+    ],
+    "gaps": [
+      "Not tested with a screen reader.",
+      "Without JavaScript the FAQ answers stay hidden, and the size card prices, star ratings, avatars, chart and data table are empty.",
+      "The visible focus ring on size cards relies on :has(); browsers without :has() show no ring on the hidden radio.",
+      "The open mobile menu does not trap focus.",
+      "The lens position on the grip panel is not announced.",
+      "The toast hides after 3.2 s and has no pause control.",
+      "The hero stat card and floor tags are aria-hidden; the same figures are exposed in the bounce test section."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Courtgrain",
+    "Courtgrain Pro",
+    "Courtgrain Athletics",
+    "Dana Okafor",
+    "Riverside Lynx",
+    "Mateo Lindqvist",
+    "Harbor Park",
+    "Priya Raman",
+    "Eastgate Hoops Academy",
+    "Jalen Price",
+    "Northfield",
+    "Tomás Aguilar",
+    "Calloway summer rec league",
+    "Keisha Brandt",
+    "Dockside Cages"
+  ]
+}

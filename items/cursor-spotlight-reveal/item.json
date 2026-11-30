@@ -108,5 +108,10 @@
       "backdrop-filter combined with mask-image on the same element was not verified in any browser.",
       "Not run in a browser by the author: the code was checked for syntax and its selectors were read against the markup, nothing more."
     ]
-  }
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Sunset run",
+    "Deep field"
+  ]
 }

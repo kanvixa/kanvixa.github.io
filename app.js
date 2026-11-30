@@ -74,7 +74,7 @@ const thumb = it => it.thumb ? `<img src="demos/${it.slug}/${it.thumb}" alt="" l
 
 function card(it) {
   return `<a class="card" href="#/item/${it.slug}">
-    <div class="thumb">${it.thumb ? thumb(it) : preview(it)}<span class="badge ${it.demo ? 'live' : ''}">${it.free ? 'Free · live demo' : it.demo ? 'Live demo' : KINDS[it.kind].replace(/s$/, '')}</span></div>
+    <div class="thumb">${it.thumb ? thumb(it) : preview(it)}<span class="badge ${it.demo ? 'live' : ''}">${it.free ? 'Free · live demo' : it.demo ? 'Live demo' : KINDS[it.kind].replace(/s$/, '')}</span>${it.fictional ? '<span class="chip-fictional">Fictional brand</span>' : ''}</div>
     <div class="meta"><div><b>${esc(titleOf(it))}</b><br><small>${esc(blurbOf(it))}</small></div><span class="price">${priceLabel(it)}</span></div>
   </a>`;
 }
@@ -133,6 +133,7 @@ async function item(slug) {
       <div class="frame-wrap" data-size="desktop">
         ${it.demo ? `<iframe src="demos/${slug}/index.html" title="${esc(titleOf(it))} live demo" ></iframe>` : `<div class="thumb">${preview(it)}</div>`}
       </div>
+      ${it.fictional ? '<p class="fictional-note">Demo content: the brand names, logos, products, people, testimonials and figures in this demo are invented to show the layout and do not represent real companies, products or people; any resemblance is unintentional. The license covers the layout and the code, not the right to use these names or images. Replace them before you publish.</p>' : ''}
     </section>
     <aside class="side">
       <span class="eyebrow">${KINDS[it.kind]}</span>
@@ -170,7 +171,10 @@ async function openSheet(it, tool, files) {
   let text, note = 'In the real store this unlocks with credits or a plan.';
   // Locked items (public build): the demo is open, code and prompts are not served.
   if (it.locked) { text = 'This item is part of the paid library. The live demo is open; the source files and the prompt pack unlock with a plan.\n\nFree items open here in full, code and prompts included.'; note = 'Paid item.'; }
-  else if (tool === 'code') text = (it.sources || files || []).join('\n') || null;
+  // Free items in the public build list their real files in it.sources: show the code itself, not only the paths.
+  else if (tool === 'code') text = it.sources ? (await Promise.all(it.sources.map(async p => `/* ===== ${p} ===== */\n${/\.(html|css|m?js|json|svg|txt|md)$/i.test(p)
+    ? await fetch(p).then(r => r.ok ? r.text() : '(not available)').catch(() => '(not available)') : '(binary file: download it from the demo folder)'}`))).join('\n\n')
+    : (files || []).join('\n') || null;
   else text = await fetch(`items/${it.slug}/prompts/${tool}.md`).then(r => r.ok ? r.text() : null).catch(() => null);
   if (!text && !it.locked) { text = 'The package for this item has not been written yet. Items marked Live demo carry the full prompt pack.'; note = 'Prototype placeholder.'; }
   $('#sheet-title').textContent = `${titleOf(it)} · ${name}`;
@@ -210,6 +214,7 @@ function license() {
     <h2>What you can do</h2><p>Use any item in unlimited personal, commercial and client projects. Change the code as much as you need.</p>
     <h2>What you cannot do</h2><p>Resell or redistribute the items as a library, template pack or competing catalog.</p>
     <h2>Third-party parts</h2><p>Each item lists its dependencies and their licenses. Open-source parts keep their own license and notices.</p>
+    <h2>Demo content</h2><p>Brand names, logos, products, people, testimonials, prices and figures in the demos are fictional sample content made to show the layout. They are not affiliated with, sponsored or endorsed by any real company or person, and any resemblance is unintentional. The license covers the layout and the code; it grants no right to use the sample names, logos or images as trademarks. Replace all sample content before you publish, never present sample testimonials as real, and search the trademark office before you adopt any name as your own brand. If someone points out a resemblance to a real brand or person, we will change the item.</p>
     <p>This page is a draft for the prototype and is not legal text.</p>
   </div>`;
 }

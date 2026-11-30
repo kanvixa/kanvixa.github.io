@@ -102,5 +102,11 @@
       "The featured demo card sways on load until the first pointer or keyboard interaction.",
       "Not run in a browser by the author; not tested with a screen reader."
     ]
-  }
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Color for interfaces",
+    "Dunes after dark",
+    "Signals from orbit"
+  ]
 }

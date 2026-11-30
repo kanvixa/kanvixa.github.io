@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Particle Galaxy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="particle-galaxy-3d.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.0/examples/jsm/"
+  }
+}
+</script>
+<noscript><style>.viewport.is-loading .loader{display:none}.viewport.is-loading .fallback-art{opacity:1}</style></noscript>
+</head>
+<body>
+<main class="stage" data-galaxy>
+  <header class="intro">
+    <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Interactive 3D</p>
+    <h1>Particle Galaxy</h1>
+    <p class="lede">Tens of thousands of stars spiral out from a warm core: drag to orbit, scroll to zoom, reshape the arms and press Regenerate to swirl a brand-new galaxy into place.</p>
+  </header>
+
+  <div class="viewport is-loading" data-galaxy-viewport tabindex="0" role="group" aria-label="Galaxy view" aria-describedby="pg-keys">
+    <div class="fallback-art">
+      <svg viewBox="-240 -200 480 400" role="img" aria-label="Still illustration of a spiral galaxy" focusable="false">
+        <defs>
+          <radialGradient id="pg-arm-gradient" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="190">
+            <stop offset="0" stop-color="#FFE7CC"/>
+            <stop offset=".16" stop-color="#FFB86C"/>
+            <stop offset=".5" stop-color="#BD93F9"/>
+            <stop offset="1" stop-color="#8BE9FD"/>
+          </radialGradient>
+          <radialGradient id="pg-core-gradient">
+            <stop offset="0" stop-color="#FFFFFF"/>
+            <stop offset=".22" stop-color="#FFE7CC" stop-opacity=".95"/>
+            <stop offset=".5" stop-color="#FFB86C" stop-opacity=".45"/>
+            <stop offset="1" stop-color="#BD93F9" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="pg-haze-gradient">
+            <stop offset="0" stop-color="#BD93F9" stop-opacity=".34"/>
+            <stop offset=".6" stop-color="#8BE9FD" stop-opacity=".08"/>
+            <stop offset="1" stop-color="#8BE9FD" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="pg-soften" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+          <path id="pg-arm" d="M10 0A10 10 0 0 1-10 0A56 56 0 0 1 102 0A102 102 0 0 1-102 0A148 148 0 0 1 46-148"/>
+        </defs>
+        <g fill="#FFFFFF">
+          <circle cx="-214" cy="-168" r="1.2" opacity=".7"/>
+          <circle cx="-172" cy="-121" r=".8" opacity=".5"/>
+          <circle cx="-128" cy="-182" r="1" opacity=".6"/>
+          <circle cx="-60" cy="-158" r=".7" opacity=".45"/>
+          <circle cx="18" cy="-188" r="1.3" opacity=".75"/>
+          <circle cx="96" cy="-170" r=".8" opacity=".5"/>
+          <circle cx="152" cy="-138" r="1.1" opacity=".65"/>
+          <circle cx="214" cy="-176" r=".9" opacity=".55"/>
+          <circle cx="226" cy="-92" r="1.2" opacity=".6"/>
+          <circle cx="198" cy="-24" r=".7" opacity=".45"/>
+          <circle cx="230" cy="58" r="1" opacity=".6"/>
+          <circle cx="182" cy="132" r="1.3" opacity=".7"/>
+          <circle cx="118" cy="176" r=".8" opacity=".5"/>
+          <circle cx="36" cy="188" r="1.1" opacity=".6"/>
+          <circle cx="-48" cy="170" r=".7" opacity=".45"/>
+          <circle cx="-122" cy="186" r="1.2" opacity=".65"/>
+          <circle cx="-188" cy="146" r=".9" opacity=".55"/>
+          <circle cx="-226" cy="84" r="1.1" opacity=".6"/>
+          <circle cx="-210" cy="8" r=".7" opacity=".45"/>
+          <circle cx="-230" cy="-62" r="1" opacity=".55"/>
+          <circle cx="-150" cy="-40" r=".8" opacity=".4"/>
+          <circle cx="140" cy="60" r=".8" opacity=".4"/>
+        </g>
+        <g fill="#8BE9FD">
+          <circle cx="-196" cy="-128" r="1.4" opacity=".7"/>
+          <circle cx="174" cy="-96" r="1.2" opacity=".65"/>
+          <circle cx="206" cy="160" r="1.5" opacity=".7"/>
+        </g>
+        <g fill="#BD93F9">
+          <circle cx="-92" cy="152" r="1.4" opacity=".7"/>
+          <circle cx="64" cy="-140" r="1.2" opacity=".65"/>
+        </g>
+        <g transform="rotate(-16) scale(1 .56)">
+          <circle r="190" fill="url(#pg-haze-gradient)"/>
+          <g fill="none" stroke="url(#pg-arm-gradient)" stroke-linecap="round">
+            <g filter="url(#pg-soften)" stroke-width="26" opacity=".32">
+              <use href="#pg-arm"/>
+              <use href="#pg-arm" transform="rotate(120)"/>
+              <use href="#pg-arm" transform="rotate(240)"/>
+            </g>
+            <g stroke-width="3.2" stroke-dasharray="0 9" opacity=".95">
+              <use href="#pg-arm"/>
+              <use href="#pg-arm" transform="rotate(120)"/>
+              <use href="#pg-arm" transform="rotate(240)"/>
+            </g>
+            <g stroke-width="1.6" stroke-dasharray="0 5" stroke-dashoffset="2.5" opacity=".7">
+              <use href="#pg-arm"/>
+              <use href="#pg-arm" transform="rotate(120)"/>
+              <use href="#pg-arm" transform="rotate(240)"/>
+            </g>
+          </g>
+          <circle r="64" fill="url(#pg-core-gradient)"/>
+        </g>
+      </svg>
+      <p class="loader" role="status"><span class="loader__ring" aria-hidden="true"></span>Charting the stars…</p>
+    </div>
+
+    <p class="hint" data-galaxy-hint>Drag to orbit · Scroll to zoom</p>
+
+    <dl class="readout">
+      <div><dt>Stars</dt><dd data-readout="stars">60,000</dd></div>
+      <div><dt>Arms</dt><dd data-readout="arms">3</dd></div>
+      <div><dt>Spin</dt><dd data-readout="spin">1.15</dd></div>
+      <div><dt>Catalog ID</dt><dd data-readout="id">PG-2F9A41</dd></div>
+    </dl>
+
+    <p class="notice" data-galaxy-notice hidden>Interactive 3D needs WebGL 2, so you are seeing a still galaxy.</p>
+    <p class="sr-only" id="pg-keys">Arrow keys orbit, plus and minus zoom, R regenerates, Home resets the view.</p>
+  </div>
+
+  <aside class="panel" data-galaxy-panel aria-labelledby="pg-panel-title">
+    <div class="panel__head">
+      <h2 id="pg-panel-title">Galaxy controls</h2>
+      <span class="badge"><span class="badge__dot" aria-hidden="true"></span><span data-galaxy-badge>Loading</span></span>
+    </div>
+
+    <fieldset class="panel__body" data-galaxy-controls disabled>
+      <legend class="sr-only">Galaxy settings</legend>
+
+      <div class="group" role="group" aria-labelledby="pg-presets-label">
+        <p class="group__label" id="pg-presets-label">Presets</p>
+        <div class="presets">
+          <button class="preset" type="button" data-preset="classic" aria-pressed="true"><span class="preset__name">Classic</span><span class="preset__meta">3 arms · spin 1.15</span></button>
+          <button class="preset" type="button" data-preset="grand" aria-pressed="false"><span class="preset__name">Grand design</span><span class="preset__meta">2 arms · spin 1.60</span></button>
+          <button class="preset" type="button" data-preset="pinwheel" aria-pressed="false"><span class="preset__name">Pinwheel</span><span class="preset__meta">5 arms · spin 0.85</span></button>
+          <button class="preset" type="button" data-preset="starburst" aria-pressed="false"><span class="preset__name">Starburst</span><span class="preset__meta">8 arms · spin 0.30</span></button>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="field">
+          <div class="field__row">
+            <label for="pg-arms">Arms</label>
+            <output for="pg-arms" data-output="arms">3</output>
+          </div>
+          <input class="range" id="pg-arms" type="range" min="2" max="8" step="1" value="3" data-param="arms" style="--fill:16.67%">
+        </div>
+        <div class="field">
+          <div class="field__row">
+            <label for="pg-spin">Spin</label>
+            <output for="pg-spin" data-output="spin">1.15</output>
+          </div>
+          <input class="range" id="pg-spin" type="range" min="0" max="2.4" step="0.05" value="1.15" data-param="spin" aria-describedby="pg-spin-hint" style="--fill:47.92%">
+          <p class="field__hint" id="pg-spin-hint">How tightly the arms wind around the core</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-regen" type="button" data-galaxy-regenerate>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 12a1.5 1.5 0 0 1 3 0a3 3 0 0 1-6 0a4.5 4.5 0 0 1 9 0a6 6 0 0 1-12 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>Regenerate</span>
+        </button>
+        <div class="actions__row">
+          <button class="btn-ghost" type="button" data-galaxy-play data-state="playing">
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></svg>
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>
+            <span data-galaxy-play-label>Pause rotation</span>
+          </button>
+          <button class="btn-ghost" type="button" data-galaxy-reset>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Reset view</span>
+          </button>
+        </div>
+      </div>
+    </fieldset>
+  </aside>
+
+  <p class="sr-only" role="status" data-galaxy-status></p>
+</main>
+<script type="module" src="particle-galaxy-3d.js"></script>
+</body>
+</html>

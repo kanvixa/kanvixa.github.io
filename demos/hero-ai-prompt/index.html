@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Prompt Hero · Velquin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="hero-ai-prompt.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<main>
+<section class="pl-hero" data-promptline aria-labelledby="pl-title">
+  <div class="pl-bg" aria-hidden="true"></div>
+
+  <header class="pl-nav">
+    <a class="pl-brand" href="#" aria-label="Velquin home">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+        <defs><linearGradient id="pl-mark-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs>
+        <rect width="32" height="32" rx="9" fill="url(#pl-mark-g)"/>
+        <path d="M10 11l5 5-5 5" fill="none" stroke="#09090F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M17.5 21H23" stroke="#09090F" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      <span>Velquin</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="pl-links">
+        <li><a href="#">Product</a></li>
+        <li><a href="#">Templates</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Changelog</a></li>
+      </ul>
+    </nav>
+    <div class="pl-nav__cta">
+      <a class="pl-signin" href="#">Sign in</a>
+      <a class="pl-start" href="#">Start free</a>
+    </div>
+  </header>
+
+  <div class="pl-inner">
+    <a class="pl-eyebrow" href="#">
+      <span class="pl-eyebrow__tag">New</span>
+      <span class="pl-eyebrow__text">Velq-3 now builds full-stack apps</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+
+    <h1 id="pl-title" class="pl-title">Describe it. <span class="pl-grad">Watch it build.</span></h1>
+    <p class="pl-lede">Velquin turns one sentence into a working app with screens, data and logic, and streams every step while it builds.</p>
+
+    <div class="pl-composer" data-composer data-state="idle">
+      <div class="pl-ring pl-ring--idle" aria-hidden="true"><i class="pl-ring__halo"></i><i class="pl-ring__edge"></i></div>
+      <div class="pl-ring pl-ring--race" aria-hidden="true"><i class="pl-ring__halo"></i><i class="pl-ring__edge"></i></div>
+
+      <form class="pl-box" data-form novalidate>
+        <label class="pl-sr" for="pl-prompt">Describe the app you want to build</label>
+        <textarea class="pl-input" id="pl-prompt" data-input rows="2" maxlength="500" autocomplete="off" aria-describedby="pl-hint" placeholder="Describe the app you want to build, for example a habit tracker with streaks and reminders"></textarea>
+
+        <div class="pl-file" data-file-chip hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></g></svg>
+          <span class="pl-file__name" data-file-name></span>
+          <span class="pl-file__size" data-file-size></span>
+          <button type="button" class="pl-file__remove" data-file-remove aria-label="Remove attachment" title="Remove attachment">
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <div class="pl-toolbar">
+          <div class="pl-tools">
+            <button type="button" class="pl-iconbtn" data-attach aria-label="Attach a file" title="Attach a file">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 6.5l-7.4 7.4a2.5 2.5 0 0 0 3.5 3.5l7.8-7.8a4.5 4.5 0 0 0-6.4-6.4L5.2 11a6.5 6.5 0 0 0 9.2 9.2l5.1-5.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <input type="file" data-file hidden accept="image/*,.pdf,.txt,.md">
+
+            <div class="pl-model" data-model>
+              <button type="button" class="pl-model__btn" data-model-btn aria-haspopup="listbox" aria-expanded="false" aria-controls="pl-models">
+                <span class="pl-sr">Model:</span>
+                <span class="pl-model__dot" aria-hidden="true"></span>
+                <span data-model-name>Velq-3 Pro</span>
+                <svg class="pl-model__chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <ul class="pl-model__menu" id="pl-models" data-model-menu role="listbox" aria-label="Choose a model" tabindex="-1" hidden>
+                <li role="option" id="pl-model-pro" data-id="pro" data-pace="1" data-credits="3" aria-selected="true">
+                  <span class="pl-opt__top"><span class="pl-opt__name" data-name>Velq-3 Pro</span><span class="pl-opt__badge">Default</span></span>
+                  <span class="pl-opt__note">Best quality for full apps</span>
+                </li>
+                <li role="option" id="pl-model-swift" data-id="swift" data-pace="0.6" data-credits="1" aria-selected="false">
+                  <span class="pl-opt__top"><span class="pl-opt__name" data-name>Velq-3 Swift</span><span class="pl-opt__badge">Fast</span></span>
+                  <span class="pl-opt__note">Fastest, great for quick drafts</span>
+                </li>
+                <li role="option" id="pl-model-mini" data-id="mini" data-pace="1.3" data-credits="0.5" aria-selected="false">
+                  <span class="pl-opt__top"><span class="pl-opt__name" data-name>Velq-2 Mini</span><span class="pl-opt__badge">Lite</span></span>
+                  <span class="pl-opt__note">Lowest cost, simple screens</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="pl-send">
+            <span class="pl-count" data-count aria-hidden="true">0 / 500</span>
+            <button type="submit" class="pl-go" data-generate aria-disabled="true">
+              <svg class="pl-go__spark" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9zM18.5 14l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg>
+              <svg class="pl-go__stop" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2.5" fill="currentColor"/></svg>
+              <span data-generate-label>Generate</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <p class="pl-hint" id="pl-hint" data-hint><kbd>Enter</kbd> to generate · <kbd>Shift</kbd> + <kbd>Enter</kbd> for a new line</p>
+    <p class="pl-hint pl-hint--error" data-error hidden>Add a short description first, or pick a starter below.</p>
+
+    <div class="pl-chips-wrap">
+      <p class="pl-chips-label" id="pl-chips-label">Try a starter</p>
+      <div class="pl-chips" role="group" aria-labelledby="pl-chips-label">
+        <button type="button" class="pl-chip" data-chip="habit" data-accent="violet" data-prompt="A habit tracker with daily streaks, a weekly chart and gentle reminders"><i aria-hidden="true"></i>Habit tracker</button>
+        <button type="button" class="pl-chip" data-chip="cafe" data-accent="rose" data-prompt="An order-ahead app for a neighborhood coffee shop with loyalty points"><i aria-hidden="true"></i>Coffee order-ahead</button>
+        <button type="button" class="pl-chip" data-chip="standup" data-accent="sky" data-prompt="A standup board where my team posts updates and tracks the sprint"><i aria-hidden="true"></i>Team standup</button>
+        <button type="button" class="pl-chip" data-chip="travel" data-accent="violet" data-prompt="A five-day trip planner with a route map, daily plans and a budget"><i aria-hidden="true"></i>Trip planner</button>
+        <button type="button" class="pl-chip" data-chip="finance" data-accent="sky" data-prompt="A personal finance overview with budgets and monthly spending"><i aria-hidden="true"></i>Budget overview</button>
+        <button type="button" class="pl-chip pl-chip--surprise" data-chip="surprise">
+          <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/></svg>Surprise me
+        </button>
+      </div>
+    </div>
+
+    <div class="pl-workspace">
+      <section class="pl-preview" data-preview data-phase="example" aria-labelledby="pl-preview-title" aria-busy="false">
+        <div class="pl-pbar">
+          <h2 class="pl-sr" id="pl-preview-title">Live preview</h2>
+          <span class="pl-status" data-status data-tone="example"><span class="pl-status__dot" aria-hidden="true"></span><span data-status-text>Example build</span></span>
+          <span class="pl-url">
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></g></svg>
+            <span data-url>habiloom.velquin.app</span>
+          </span>
+          <div class="pl-pbar__actions">
+            <div class="pl-seg" role="group" aria-label="Preview size">
+              <button type="button" data-device-btn="web" aria-pressed="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></g></svg>
+                Web
+              </button>
+              <button type="button" data-device-btn="phone" aria-pressed="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></g></svg>
+                Phone
+              </button>
+            </div>
+            <button type="button" class="pl-reset" data-reset aria-disabled="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></g></svg>
+              Reset
+            </button>
+          </div>
+          <span class="pl-progress" aria-hidden="true"><i data-progress></i></span>
+        </div>
+
+        <div class="pl-stage" data-stage data-device="web">
+          <div class="pl-empty" data-empty hidden>
+            <svg width="96" height="80" viewBox="0 0 96 80" aria-hidden="true">
+              <defs><linearGradient id="pl-empty-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs>
+              <g fill="none" stroke="url(#pl-empty-g)" stroke-width="1.5">
+                <rect x="8" y="6" width="80" height="18" rx="6" stroke-dasharray="4 4" opacity=".55"/>
+                <rect x="8" y="30" width="38" height="44" rx="8" fill="rgba(167,139,250,.08)"/>
+                <rect x="50" y="30" width="38" height="20" rx="6" opacity=".75"/>
+                <rect x="50" y="54" width="38" height="20" rx="6" stroke-dasharray="4 4" opacity=".55"/>
+              </g>
+            </svg>
+            <p class="pl-empty__title">Nothing built yet</p>
+            <p class="pl-empty__body">Pick a starter or describe an app, then press Generate. It assembles here, block by block.</p>
+          </div>
+          <div class="pl-frame" data-frame>
+            <div class="pl-app" data-app data-accent="violet" role="group" aria-label="Generated app"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="pl-log" aria-labelledby="pl-log-title">
+        <div class="pl-log__head">
+          <h2 id="pl-log-title">Build log</h2>
+          <span class="pl-log__meta" data-log-meta>Example run</span>
+        </div>
+        <div class="pl-log__body">
+          <ol class="pl-log__list" data-log role="log" aria-live="off" aria-labelledby="pl-log-title" tabindex="0"></ol>
+        </div>
+      </aside>
+    </div>
+
+    <p class="pl-fine">© 2026 Velquin · Fictional brand created for this demo.</p>
+  </div>
+
+  <p class="pl-sr" role="status" data-announce></p>
+</section>
+</main>
+<script src="hero-ai-prompt.js"></script>
+</body>
+</html>

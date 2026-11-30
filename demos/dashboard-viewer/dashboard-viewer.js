@@ -6,7 +6,7 @@ const DASHBOARDS = {
   sales: {
     name: 'Sales',
     title: 'Sales overview',
-    subtitle: 'Alder Supply Co. · All regions',
+    subtitle: 'Tamberlow Supply Co. · All regions',
     seed: 4107,                                   // fixed seed: the example data is the same on every load
     metrics: {
       // base = value on the first day, trend = relative growth across the history, weekend = change on Saturday and Sunday, noise = random spread
@@ -36,7 +36,7 @@ const DASHBOARDS = {
   support: {
     name: 'Support',
     title: 'Support overview',
-    subtitle: 'Alder Supply Co. · Customer support',
+    subtitle: 'Tamberlow Supply Co. · Customer support',
     seed: 9281,
     metrics: {
       tickets:       { label: 'Tickets opened',      format: 'number',  agg: 'sum', base: 180,  trend: 0.15,  weekend: -0.45, noise: 0.15, decimals: 0 },

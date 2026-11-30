@@ -106,5 +106,7 @@
       "OPEN_ON_LOAD moves focus into the palette at page load.",
       "Not tested with a screen reader."
     ]
-  }
+  },
+  "fictionalContent": false,
+  "inventedNames": []
 }

@@ -111,5 +111,11 @@
       "The status line updates on every keystroke.",
       "Not run in a browser by the author: the code was checked for syntax and its selectors were read against the markup, nothing more."
     ]
-  }
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Team",
+    "Starter",
+    "Scale"
+  ]
 }

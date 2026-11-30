@@ -19,7 +19,7 @@ const LAYOUT = {
   desk: {
     //        x     y     z    s    ry    rz        (parada 0: espalhados, o texto fica embaixo à esquerda)
     solto: [[-.10, 1.30, -1.0, .80, .35, -.08],   // NF Autônoma
-            [.80, -1.25, .2, .80, .50, .06],      // Ledgra
+            [.80, -1.25, .2, .80, .50, .06],      // Balvio
             [.78, 1.05, -2.0, .85, -.40, .10],    // RH
             [.30, -.30, 1.0, .80, -.50, 0],       // BI de Vendas
             [-.62, 1.45, -3.2, .90, .30, .12]],   // Velto CRM
@@ -215,7 +215,7 @@ async function montarCena(canvas) {
     return { grupo: g, base: H / 2, heroi: [.08, -.42] };
   }
 
-  // 2. Ledgra: livro-razão de capa dura, lombada com nervuras, cadernos de páginas, divisórias, elástico e marcador.
+  // 2. Balvio: livro-razão de capa dura, lombada com nervuras, cadernos de páginas, divisórias, elástico e marcador.
   function livro() {
     const g = new THREE.Group();
     const W = 1.12, H = 1.5, D = .3, C = .045, q = .012;

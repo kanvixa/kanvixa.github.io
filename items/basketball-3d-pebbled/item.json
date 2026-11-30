@@ -1,0 +1,253 @@
+{
+  "slug": "basketball-3d-pebbled",
+  "title": "3D Basketball with Pebbled Leather",
+  "kind": "3d",
+  "category": "3D Object",
+  "description": "A three.js basketball with a procedurally pressed pebble grain, eight recessed channel seams and a drop-and-bounce simulation with squash, stretch and a live HUD. Visitors drag or use the arrow keys to spin it, press Space to bounce it, and switch between four finishes: Indoor Leather, Outdoor Rubber, Night Glow with emissive seams, and a two-tone Retro Panel. The textures are generated in the browser in 12 ms slices, with an SVG illustration shown while they load and as the fallback when WebGL is unavailable.",
+  "tags": [
+    "3d",
+    "three.js",
+    "webgl",
+    "basketball",
+    "procedural-texture",
+    "physics",
+    "product-viewer",
+    "interactive",
+    "svg-fallback"
+  ],
+  "tier": {
+    "value": "L",
+    "reason": "One WebGL scene with procedural Worley-noise textures built in time slices, a fixed-step bounce simulation with squash and stretch, inertia spin, adaptive camera framing, four finishes, a HUD and an SVG fallback."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/basketball-3d-pebbled/",
+    "files": [
+      "index.html",
+      "basketball-3d-pebbled.css",
+      "basketball-3d-pebbled.js",
+      "pt.js"
+    ],
+    "note": "basketball-3d-pebbled.js is an ES module that imports three from the import map in index.html. pt.js holds the Brazilian Portuguese strings for the shared ../i18n.js; the script only uses window.kxT when it exists and falls back to English. External requests: three.js 0.185.0 from jsDelivr and Bricolage Grotesque from Google Fonts."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/basketball-3d-pebbled.tsx",
+      "from": "index.html, basketball-3d-pebbled.js (the Wiring section)",
+      "role": "the component: stage layout, viewport with the SVG illustration, HUD, loading pill and hint, finish radios, Bounce and turn buttons, notes and status region; mounts the scene in an effect, wires the radios, buttons, arrow keys, Space and the reduced-motion query, and tears everything down on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/basketball-3d-pebbled-scene.ts",
+      "from": "basketball-3d-pebbled.js (constants, helpers and start3D)",
+      "role": "the three.js scene: renderer, lights, ball, floor, procedural texture generation, physics, camera framing, pointer drag, resize and visibility handling; returns applyVariant, turn, bounce, onMotionChange and destroy (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/basketball-3d-pebbled.css",
+      "from": "basketball-3d-pebbled.css",
+      "role": "tokens, layout, finish picker, buttons, viewport, illustration, HUD, loading pill and media queries, with the document-wide rules scoped to the component root (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "three",
+      "version": "0.185.0",
+      "license": "MIT",
+      "url": "https://github.com/mrdoob/three.js"
+    },
+    {
+      "name": "Bricolage Grotesque (Google Fonts, opsz 12..96, weights 600 and 800)",
+      "version": "Google Fonts css2 API",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+    }
+  ],
+  "props": [
+    {
+      "name": "data-variant / input[name=\"finish\"] values",
+      "where": "index.html, main.stage and the finish radios",
+      "type": "'indoor' | 'outdoor' | 'night' | 'retro'",
+      "default": "'indoor' (the checked radio)",
+      "note": "Keys of VARIANTS in the script; also used by .stage[data-variant=...] tints, .swatch--* classes and the .fallback color rules in the CSS. Change all together."
+    },
+    {
+      "name": "VARIANTS",
+      "where": "basketball-3d-pebbled.js",
+      "type": "object keyed by finish",
+      "default": "indoor: base [227,102,31], seam [26,26,26], grain 56, ridge 2.8, roughness 0.62, bumpScale 1.6, exposure 1.05; outdoor: base [168,68,24], grain 34, roughness 0.86, bumpScale 3; night: base [84,34,14], glow [255,179,71], emissive 2.2, key 1.1, rim 3.4, hemi 0.2; retro: base [227,102,31], alt [245,230,211]",
+      "note": "Per finish: panel and seam colors, print ink and label, grain density (grain), grain line sharpness (ridge), tone variation, roughness, bumpScale, exposure and light intensities. A glow color turns on the emissive seam map and the floor glow; alt gives two-tone panels."
+    },
+    {
+      "name": "TIME_SCALE",
+      "where": "basketball-3d-pebbled.js",
+      "type": "number",
+      "default": "0.55",
+      "note": "Slow-motion factor for the physics. The badge text 'Physics at 0.55× speed · size 7 ball' in index.html (and its pt.js entry) quotes it."
+    },
+    {
+      "name": "BALL_RADIUS / UNIT_METERS / GRAVITY",
+      "where": "basketball-3d-pebbled.js",
+      "type": "number",
+      "default": "1 / 0.12 / 9.81 / UNIT_METERS",
+      "note": "UNIT_METERS converts scene units to the cm shown in the HUD and sets gravity."
+    },
+    {
+      "name": "RESTITUTION / MIN_REBOUND",
+      "where": "basketball-3d-pebbled.js",
+      "type": "number",
+      "default": "0.8 / 3",
+      "note": "Rebound speed ratio and the rebound speed (units/s) below which the ball settles."
+    },
+    {
+      "name": "DROP_HEIGHT / LIFT_TIME",
+      "where": "basketball-3d-pebbled.js",
+      "type": "number (units) / seconds",
+      "default": "2.2 / 0.45",
+      "note": "FRAME_WIDE is sized so the peak stays below the HUD; raise FRAME_WIDE.height with DROP_HEIGHT."
+    },
+    {
+      "name": "SQUASH_GAIN / SQUASH_STIFFNESS / SQUASH_DAMPING / SQUASH_MAX",
+      "where": "basketball-3d-pebbled.js",
+      "type": "number",
+      "default": "0.32 / 900 / 16 / 0.26"
+    },
+    {
+      "name": "STRETCH_GAIN / STRETCH_MAX",
+      "where": "basketball-3d-pebbled.js",
+      "type": "number",
+      "default": "0.003 / 0.06"
+    },
+    {
+      "name": "IDLE_SPIN / SPIN_DAMPING / MAX_SPIN",
+      "where": "basketball-3d-pebbled.js",
+      "type": "rad/s / number / rad/s",
+      "default": "0.35 / 0.7 / 30"
+    },
+    {
+      "name": "DRAG_SPEED / KEY_IMPULSE / VARIANT_SPIN_KICK",
+      "where": "basketball-3d-pebbled.js",
+      "type": "number",
+      "default": "0.008 rad per px / 2.4 rad/s / 3 rad/s"
+    },
+    {
+      "name": "STEP_ANGLE",
+      "where": "basketball-3d-pebbled.js",
+      "type": "radians",
+      "default": "Math.PI / 12",
+      "note": "Reduced-motion turn step (15 degrees). The SVG fallback turn in the Wiring section hard-codes the same 15 degrees."
+    },
+    {
+      "name": "TEX_W / TEX_H",
+      "where": "basketball-3d-pebbled.js",
+      "type": "pixels",
+      "default": "2048 / 1024",
+      "note": "Full pebbled texture. Keep a 2:1 ratio; the print size is scaled by W / TEX_W."
+    },
+    {
+      "name": "PREVIEW_W / PREVIEW_H / PREVIEW_PEBBLE",
+      "where": "basketball-3d-pebbled.js",
+      "type": "pixels / number",
+      "default": "1024 / 512 / 0.6",
+      "note": "Quick grain-free pass shown while the full texture is pressed."
+    },
+    {
+      "name": "SLICE_MS",
+      "where": "basketball-3d-pebbled.js",
+      "type": "milliseconds",
+      "default": "12",
+      "note": "Texture generation budget per slice before yielding with setTimeout."
+    },
+    {
+      "name": "SEAM_WIDTH / CURVE_OFFSET / CURVE_BEND / CURVE_DIST_SCALE",
+      "where": "basketball-3d-pebbled.js",
+      "type": "number",
+      "default": "0.022 / 0.56 / 0.3 / 0.85",
+      "note": "Channel half-width and the shape of the two curved seams."
+    },
+    {
+      "name": "BRAND_MARK / INSCRIPTION_Y",
+      "where": "basketball-3d-pebbled.js",
+      "type": "string / number",
+      "default": "'KORVANE' / 0.55",
+      "note": "The printed mark; the fineprint '© 2026 Korvane · Fictional brand created for this demo.' and its pt.js entry name the same brand."
+    },
+    {
+      "name": "INITIAL_TILT",
+      "where": "basketball-3d-pebbled.js",
+      "type": "THREE.Euler",
+      "default": "new THREE.Euler(0.43, -0.35, 0, 'YXZ')"
+    },
+    {
+      "name": "FRAME_CLOSE / FRAME_WIDE",
+      "where": "basketball-3d-pebbled.js",
+      "type": "{ height, width, lookY }",
+      "default": "{ height: 3.1, width: 2.7, lookY: 1.1 } / { height: 5.6, width: 4, lookY: 2.3 }",
+      "note": "Camera framing at rest and while bouncing."
+    },
+    {
+      "name": "CAMERA_LIFT / FRAME_EASE / REST_ZOOM_DELAY",
+      "where": "basketball-3d-pebbled.js",
+      "type": "number / number / seconds",
+      "default": "0.14 / 3 / 0.6"
+    },
+    {
+      "name": "SHADOW_OPACITY / MAX_DPR / MAX_DT",
+      "where": "basketball-3d-pebbled.js",
+      "type": "number",
+      "default": "0.8 / 2 / 0.05"
+    },
+    {
+      "name": "HUD_INTERVAL / HUD_MAX_RPM",
+      "where": "basketball-3d-pebbled.js",
+      "type": "milliseconds / rpm",
+      "default": "120 / 240",
+      "note": "HUD refresh interval and the rpm that fills the spin meter."
+    },
+    {
+      "name": "--accent / --amber / --bg / --cream / --ink",
+      "where": "basketball-3d-pebbled.css, :root",
+      "type": "CSS color",
+      "default": "#E3661F / #FFB347 / #0D0D10 / #F5E6D3 / #1A1A1A"
+    },
+    {
+      "name": "--glow / --floor-glow",
+      "where": "basketball-3d-pebbled.css, :root and .stage[data-variant]",
+      "type": "CSS color",
+      "default": "#E3661F / rgba(227, 102, 31, .26)",
+      "note": "Overridden per finish: outdoor #B5531F, night #FFB347, retro #F5E6D3."
+    },
+    {
+      "name": "--reveal",
+      "where": "basketball-3d-pebbled.css, :root",
+      "type": "CSS time",
+      "default": ".7s",
+      "note": "Crossfade from the SVG illustration to the 3D canvas."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the ball does not spin on its own and the render loop stops: frames are drawn only after input. Bounce is disabled (the button gets disabled, Space is ignored) and a note explains it. The arrow keys and the turn buttons rotate the ball 15 degrees per press, and dragging rotates it directly with no inertia after release. The camera stays at the close framing, changing finish gives no spin kick, the Night Glow seam pulse is steady, the HUD spin reads 0 rpm, all CSS transitions are 0s (the illustration-to-3D crossfade is instant) and the loading spinner is static. A change of the setting is picked up while the page is open.",
+    "other": [
+      "The viewport is a focusable section (tabindex 0) with an aria-label describing drag, arrow keys and Space, and aria-describedby pointing at the visible hint.",
+      "Arrow keys on the focused viewport turn the ball and Space bounces it; four turn buttons with aria-labels do the same without the viewport focused.",
+      "Finishes are native radio inputs in a fieldset with a legend; the selected card shows an accent ring and keyboard focus shows an amber outline on the card.",
+      "A polite status region announces 'Dropping the ball' and 'Ball at rest after N bounces'.",
+      "The WebGL canvas and the SVG illustration are aria-hidden; the HUD is a dl with dt labels.",
+      "Every focusable element shows a 2px amber :focus-visible outline.",
+      "Body text #F5E6D3 and muted text #BDAF9F on #0D0D10 calculate above 8:1; the #1A1A1A Bounce label on its orange end (#E3661F) calculates above 5:1.",
+      "When WebGL is unavailable a static SVG illustration stays, a note explains it, Bounce is disabled, and the turn controls rotate the illustration."
+    ],
+    "gaps": [
+      "HUD values change visually but are not announced.",
+      "Outside reduced motion the idle spin never stops and there is no pause control; the loop only pauses off screen or in a hidden tab.",
+      "Texture generation runs on the main thread in 12 ms slices and can delay input on slow devices while a finish is pressed for the first time.",
+      "Full texture sets of every finish already visited stay in GPU and canvas memory until teardown.",
+      "On touch screens the viewport uses touch-action: pan-y, so only sideways drags spin the ball; vertical swipes scroll the page.",
+      "Without JavaScript the illustration is shown but the buttons do nothing and Bounce is not disabled.",
+      "The legacy MediaQueryList.addListener fallback is not removed on teardown.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Korvane"
+  ]
+}

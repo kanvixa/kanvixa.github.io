@@ -110,5 +110,7 @@
       "The source has no teardown.",
       "Not run in a browser by the author: the code was checked for syntax and its selectors were read against the markup, nothing more."
     ]
-  }
+  },
+  "fictionalContent": false,
+  "inventedNames": []
 }

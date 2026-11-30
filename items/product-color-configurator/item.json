@@ -1,0 +1,112 @@
+{
+  "slug": "product-color-configurator",
+  "title": "Product Color Configurator",
+  "kind": "section",
+  "category": "E-commerce",
+  "description": "A sneaker configurator section where each new color for the upper, sole or laces is painted across an inline SVG shoe with a brush-edged sweep from heel to toe. Curated builds, a random build, premium finishes with surcharges, a size grid with sold-out, low-stock and extended sizes, a live price with installments, a build code with copy and a simulated add-to-bag flow all stay in sync. On desktop the shoe stage stays sticky while the controls scroll past it.",
+  "tags": [
+    "configurator",
+    "e-commerce",
+    "product",
+    "color-picker",
+    "svg",
+    "sneaker",
+    "paint-sweep",
+    "tabs",
+    "sticky",
+    "pricing"
+  ],
+  "tier": {
+    "value": "L",
+    "reason": "Rich section with a layered SVG product drawing, a requestAnimationFrame paint sweep on generated clip paths, ARIA tabs, generated radio groups, presets, size stock rules, live pricing, clipboard handling and a simulated cart state."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/product-color-configurator/",
+    "files": [
+      "index.html",
+      "product-color-configurator.css",
+      "product-color-configurator.js",
+      "pt.js"
+    ],
+    "note": "index.html holds the section markup and the whole inline SVG shoe (geometry, masks, gradients, filters, hit areas). Styles are in product-color-configurator.css; the first two rules (html, body) belong to the demo page. The script generates the swatches, curated builds and size grid at start. pt.js holds the Brazilian Portuguese strings used through window.kxT by the shared ../i18n.js, which is not part of the item. The only external request is the Bricolage Grotesque stylesheet from Google Fonts."
+  },
+  "files": [
+    {
+      "path": "sections/{{brand}}/product-color-configurator.tsx",
+      "from": "index.html",
+      "role": "the section markup: stage with backdrop, top bar, rotating badge, inline SVG shoe with its defs and hit areas, callout pin, legend and specs; product header; tabs, panels, presets, sizes, CTA, build code, fine print and the status live region (extension follows the detected stack)"
+    },
+    {
+      "path": "sections/{{brand}}/use-product-color-configurator.ts",
+      "from": "product-color-configurator.js",
+      "role": "options, COLORS and PRESETS data, the paint sweep, state sync, pricing, tabs keyboard handling, add-to-bag and copy logic, off-screen pause, plus a teardown (extension follows the detected stack)"
+    },
+    {
+      "path": "sections/{{brand}}/product-color-configurator.css",
+      "from": "product-color-configurator.css",
+      "role": "every .pcc rule, the pcc-* keyframes, the reduced-motion block and the 1240, 900 and 560 px breakpoints, as global CSS without the demo html and body rules"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Bricolage Grotesque (Google Fonts)",
+      "version": "Google Fonts css2 API, axes opsz 12..96 and wght 600..800, display=swap (no version number is published)",
+      "license": "SIL Open Font License 1.1",
+      "url": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+    }
+  ],
+  "props": [
+    { "name": "--pcc-bg / --pcc-ink / --pcc-surface / --pcc-muted", "where": "product-color-configurator.css, .pcc", "type": "CSS color", "default": "#F5F5F4 / #111111 / #FFFFFF / #57534E" },
+    { "name": "--pcc-accent / --pcc-accent-hover", "where": "product-color-configurator.css, .pcc", "type": "CSS color", "default": "#FF4F1F / #FF6B42", "note": "The badge drop shadow, the CTA shadow and the fee pill use hard-coded rgba(255,79,31,…) values; change them together with --pcc-accent." },
+    { "name": "--pcc-blue / --pcc-green", "where": "product-color-configurator.css, .pcc", "type": "CSS color", "default": "#2B59C3 / #00A676", "note": "Blue is the focus outline, extras line and Copy link; green is the eyebrow dot and the added CTA state (its shadow and the eyebrow ring use hard-coded rgba values)." },
+    { "name": "--pcc-error / --pcc-warn", "where": "product-color-configurator.css, .pcc", "type": "CSS color", "default": "#B42318 / #9A2A06", "note": "Missing-size error and low-stock or fee text." },
+    { "name": "--pcc-tint", "where": "product-color-configurator.css, .pcc", "type": "CSS color", "default": "#FF4F1F", "note": "Overwritten by the script with the upper color's tint, or its fill when it has no tint; mixed 30% with white for the backdrop disc." },
+    { "name": "--pcc-radius / --pcc-pad / --pcc-stage-min", "where": "product-color-configurator.css, .pcc", "type": "CSS length", "default": "32px / clamp(16px,2.5vw,40px) / 520px", "note": "--pcc-pad also sets the sticky top offset and the stage height (100svh minus twice the pad)." },
+    { "name": "--pcc-ease / --pcc-float-ms / --pcc-badge-ms / --pcc-pin-ms", "where": "product-color-configurator.css, .pcc", "type": "easing / CSS time", "default": "cubic-bezier(.22,1,.36,1) / 6s / 24s / .7s" },
+    { "name": "--pcc-display / --pcc-sans / --pcc-mono", "where": "product-color-configurator.css, .pcc", "type": "font stack", "default": "\"Bricolage Grotesque\" then system stack / system UI stack / ui-monospace stack" },
+    { "name": "ROOT_SELECTOR", "where": "product-color-configurator.js", "type": "string", "default": "'[data-pcc]'" },
+    { "name": "BASE_PRICE", "where": "product-color-configurator.js", "type": "number (USD)", "default": "148", "note": "Coupled with the $148 price and CTA price and the $37.00 installment written in index.html." },
+    { "name": "INSTALLMENTS", "where": "product-color-configurator.js", "type": "number", "default": "4", "note": "Coupled with the \"4\" in the sentence \"or 4 interest-free payments of\" in index.html and its pt.js entry." },
+    { "name": "EXTENDED_FEE", "where": "product-color-configurator.js", "type": "number (USD)", "default": "10" },
+    { "name": "SWEEP_MS / SWEEP_STAGGER_MS / SWEEP_WAVE", "where": "product-color-configurator.js", "type": "number", "default": "950 / 140 / 22", "note": "Sweep duration, delay between parts for presets and random builds, brush-edge amplitude in SVG units." },
+    { "name": "ADDING_MS / ADDED_MS / COPIED_MS / ROLL_MS", "where": "product-color-configurator.js", "type": "number (ms)", "default": "700 / 2400 / 1600 / 650" },
+    { "name": "PIN_FLIP_AT", "where": "product-color-configurator.js", "type": "number (percent)", "default": "55", "note": "Callouts placed right of this x open to the left." },
+    { "name": "CODE_PREFIX", "where": "product-color-configurator.js", "type": "string", "default": "'KR'", "note": "Coupled with the default code KR-EMB-CHK-CRB in index.html." },
+    { "name": "SIZES / SOLD_OUT / EXTENDED / LOW_STOCK", "where": "product-color-configurator.js", "type": "string arrays / object", "default": "6 to 12.5 in half sizes plus 13 and 14 / ['6.5','12.5'] / ['13','14'] / { '8.5': 3, '11': 2 }", "note": "EXTENDED is coupled with the hint \"Runs true to size. 13 and 14 are extended sizes.\" in index.html and HINT_DEFAULT in the script. The grid has 8 columns, 4 at 560 px and below." },
+    { "name": "DEFAULT_BUILD", "where": "product-color-configurator.js", "type": "object", "default": "{ upper: 'ember', sole: 'chalk', laces: 'carbon' }", "note": "Coupled with the initial markup: base rect fills, legend and tab chip --sw values, legend names, pin label, readout, build code, and the initial .pcc__pin position in the CSS." },
+    { "name": "PIN_AT / SWEEP_RANGE", "where": "product-color-configurator.js", "type": "object", "default": "upper [32.75, 53.64], sole [70, 77], laces [43.5, 26.6] / upper [88, 760], sole [78, 770], laces [110, 535]", "note": "Derived from the SVG geometry (viewBox 800 × 440); redraw the shoe and both change." },
+    { "name": "COLORS", "where": "product-color-configurator.js", "type": "object of arrays { id, name, fill, code, tint?, fee?, material?, sw? }", "default": "upper: 8 colors (Prism +$20), sole: 7 (Ice +$12), laces: 7 (Reflect +$6)", "note": "Premium fills reference gradient ids pcc-fill-prism, pcc-fill-ice and pcc-fill-reflect in the SVG defs." },
+    { "name": "PRESETS", "where": "product-color-configurator.js", "type": "array { name, build }", "default": "Launch Day, Night Shift, Greenhouse, Afterglow" },
+    { "name": "MATERIAL / PART_LABEL", "where": "product-color-configurator.js", "type": "object", "default": "Engineered knit mesh, Three-layer foam stack, Flat recycled laces / Upper, Sole, Laces" }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the shoe float, the floor shadow breathing, the badge rotation and the pin ping are removed; a new color is applied to the part instantly instead of the paint sweep; the price and bag counter do not bump and the Surprise me icon does not spin; the add-to-bag spinner becomes a static three-quarter ring; the callout, the backdrop disc, swatches, presets, Surprise me, the CTA and the swatch tooltips change without transitions, and their hover lifts and scales are off. The script reads the media query on every change, so switching the setting applies without a reload. Outside reduced motion the CSS loops pause while the section is off screen or the tab is hidden.",
+    "other": [
+      "The part picker follows the ARIA tabs pattern: role tablist, tab and tabpanel, roving tabindex, Arrow keys (wrapping), Home and End.",
+      "Colors and sizes are native radio groups inside fieldsets with legends; each color radio has an aria-label with its name and premium surcharge; sold-out sizes are disabled and carry a visually hidden \"sold out\" note, extended sizes an \"extended size\" note.",
+      "Curated builds are buttons with aria-pressed reflecting whether the current build matches.",
+      "A visually hidden role=status live region announces color changes, applied and random builds, add-to-bag and copy results.",
+      "Adding without a size shows an error hint and moves focus to the first available size; the CTA has aria-busy while the simulated request runs.",
+      "The shoe SVG has role img and an aria-label; the backdrop, badge and callout pin are aria-hidden.",
+      "Every control shows a 2px #2B59C3 :focus-visible outline; body text is #111111 or #57534E on #F5F5F4 or white, and the CTA label is #111111 on #FF4F1F (about 5.7:1).",
+      "When the clipboard API is blocked the build code is selected and a message tells the user to copy it with the keyboard."
+    ],
+    "gaps": [
+      "The hit areas on the shoe drawing respond to pointer only; keyboard users pick parts with the tabs, which do the same thing.",
+      "The swatch name tooltips appear on hover and focus above 900 px only; below that the name is read from the readout line and the aria-label.",
+      "Add to bag is simulated with a timer and keeps no cart.",
+      "Browsers without color-mix() show a fixed peach backdrop disc; browsers without container query units size the ghost word with a clamp().",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Kavrelo",
+    "Kavrelo Runner",
+    "Launch Day",
+    "Night Shift",
+    "Greenhouse",
+    "Afterglow"
+  ]
+}

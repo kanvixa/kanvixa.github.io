@@ -118,5 +118,9 @@
       "The source has no teardown; a single-page-app install must add one.",
       "Syntax-checked with node --check and read through; not run in a browser by the author, so every mode above still needs to be seen once."
     ]
-  }
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Oriveld"
+  ]
 }

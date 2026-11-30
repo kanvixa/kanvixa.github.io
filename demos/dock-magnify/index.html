@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Magnify Dock Bar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="dock-magnify.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<main class="page">
+  <header class="intro">
+    <h1>Magnify dock bar</h1>
+    <p>Icons swell toward the pointer and pull their neighbors along, bounce once while their window opens and keep a dot while they run.</p>
+  </header>
+
+  <section class="desk" aria-label="Desktop preview" data-desktop>
+    <div class="desk__bar">
+      <span class="desk__brand"><svg class="desk__logo" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><defs><linearGradient id="os-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F472B6"/><stop offset=".5" stop-color="#FBBF24"/><stop offset="1" stop-color="#60A5FA"/></linearGradient></defs><path d="M10 2.5l7.5 13h-15z" fill="url(#os-mark)"/><path d="M10 2.5v13" stroke="#111117" stroke-opacity=".35" stroke-width="1.2"/></svg>Tessaro</span>
+      <span class="desk__app" data-desk-app>Desktop</span>
+      <span class="desk__clock">Thu 09:41</span>
+    </div>
+
+    <div class="desk__windows">
+      <!-- Scrivlet: notes -->
+      <section class="win" id="win-notes" data-x="0.03" data-y="0.14" data-open="3" style="--w:360px" aria-labelledby="win-notes-title" hidden>
+        <header class="win__bar">
+          <h2 class="win__title" id="win-notes-title"><span class="win__badge" data-icon="notes"></span>Scrivlet</h2>
+          <div class="win__ctrl">
+            <button class="win__btn" type="button" data-win="minimize" aria-label="Minimize"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+            <button class="win__btn win__btn--close" type="button" data-win="close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          </div>
+        </header>
+        <div class="win__body">
+          <div class="notes">
+            <ul class="notes__list" aria-label="Notes">
+              <li class="is-active"><strong>Offsite agenda</strong><span>Edited 4 min ago</span></li>
+              <li><strong>Hiring loop</strong><span>Yesterday</span></li>
+              <li><strong>Pricing ideas</strong><span>Mon</span></li>
+            </ul>
+            <div class="notes__doc">
+              <h3>Offsite agenda</h3>
+              <ul class="check">
+                <li class="is-done"><span class="sr-only">Done:</span> Book the Riverside Loft for 14 people</li>
+                <li class="is-done"><span class="sr-only">Done:</span> Share the Q3 roadmap draft</li>
+                <li>Collect demo clips from each squad</li>
+                <li>Order dinner for Thursday</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Driftmail: mail -->
+      <section class="win" id="win-mail" data-x="0.22" data-y="0.3" style="--w:340px" aria-labelledby="win-mail-title" hidden>
+        <header class="win__bar">
+          <h2 class="win__title" id="win-mail-title"><span class="win__badge" data-icon="mail"></span>Driftmail</h2>
+          <div class="win__ctrl">
+            <button class="win__btn" type="button" data-win="minimize" aria-label="Minimize"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+            <button class="win__btn win__btn--close" type="button" data-win="close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          </div>
+        </header>
+        <div class="win__body">
+          <div class="mail">
+            <p class="mail__head"><strong>Inbox</strong><span class="pill">3 new</span></p>
+            <ul class="mail__list">
+              <li class="is-unread"><span class="avatar" style="--a:#F472B6" aria-hidden="true">NK</span><div class="mail__text"><p class="mail__from"><span>Noor Kessler</span><time>09:12</time></p><p class="mail__subj">Revised pitch deck is ready</p></div></li>
+              <li class="is-unread"><span class="avatar" style="--a:#60A5FA" aria-hidden="true">VS</span><div class="mail__text"><p class="mail__from"><span>Venko Studio</span><time>08:40</time></p><p class="mail__subj">Invoice 2291 has been paid</p></div></li>
+              <li class="is-unread"><span class="avatar" style="--a:#FBBF24" aria-hidden="true">PO</span><div class="mail__text"><p class="mail__from"><span>Pax Okafor</span><time>Yesterday</time></p><p class="mail__subj">Lunch on Thursday?</p></div></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dayvane: calendar -->
+      <section class="win" id="win-calendar" data-x="0.8" data-y="0.34" style="--w:300px" aria-labelledby="win-calendar-title" hidden>
+        <header class="win__bar">
+          <h2 class="win__title" id="win-calendar-title"><span class="win__badge" data-icon="calendar"></span>Dayvane</h2>
+          <div class="win__ctrl">
+            <button class="win__btn" type="button" data-win="minimize" aria-label="Minimize"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+            <button class="win__btn win__btn--close" type="button" data-win="close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          </div>
+        </header>
+        <div class="win__body">
+          <div class="cal">
+            <p class="cal__date">Thursday, 18 September</p>
+            <ol class="cal__week" aria-label="This week">
+              <li><span>Mon</span><b>15</b></li>
+              <li><span>Tue</span><b>16</b></li>
+              <li><span>Wed</span><b>17</b></li>
+              <li class="is-today" aria-current="date"><span>Thu</span><b>18</b></li>
+              <li><span>Fri</span><b>19</b></li>
+            </ol>
+            <ul class="cal__events">
+              <li style="--c:#F472B6"><time>09:30</time><span>Design crit</span></li>
+              <li style="--c:#60A5FA"><time>12:00</time><span>Lunch with Pax</span></li>
+              <li style="--c:#FBBF24"><time>15:00</time><span>Roadmap review</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tonewell: music -->
+      <section class="win" id="win-music" data-x="0.98" data-y="0.04" data-open="2" style="--w:280px" aria-labelledby="win-music-title" hidden>
+        <header class="win__bar">
+          <h2 class="win__title" id="win-music-title"><span class="win__badge" data-icon="music"></span>Tonewell</h2>
+          <div class="win__ctrl">
+            <button class="win__btn" type="button" data-win="minimize" aria-label="Minimize"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+            <button class="win__btn win__btn--close" type="button" data-win="close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          </div>
+        </header>
+        <div class="win__body">
+          <div class="music">
+            <div class="music__art" aria-hidden="true"></div>
+            <div class="music__meta">
+              <p class="music__title">Night Ferry</p>
+              <p class="music__artist">Calla Brindle · Low Tide Hours</p>
+            </div>
+            <div class="music__bar" aria-hidden="true"><span style="--p:.46"></span></div>
+            <p class="music__time"><span>1:48</span><span>3:56</span></p>
+            <div class="music__ctrl">
+              <button class="ibtn" type="button" aria-label="Previous track"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5.5 5v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M15 5.2v9.6L8.2 10z" fill="currentColor"/></svg></button>
+              <button class="ibtn ibtn--play" type="button" aria-label="Play" aria-pressed="false" data-play>
+                <svg class="i-play" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 4.8v10.4l8.4-5.2z" fill="currentColor"/></svg>
+                <svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="5.5" y="5" width="3" height="10" rx="1" fill="currentColor"/><rect x="11.5" y="5" width="3" height="10" rx="1" fill="currentColor"/></svg>
+              </button>
+              <button class="ibtn" type="button" aria-label="Next track"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M14.5 5v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 5.2v9.6l6.8-4.8z" fill="currentColor"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Coinwick: finance -->
+      <section class="win" id="win-ledger" data-x="0.5" data-y="0.72" data-open="1" style="--w:330px" aria-labelledby="win-ledger-title" hidden>
+        <header class="win__bar">
+          <h2 class="win__title" id="win-ledger-title"><span class="win__badge" data-icon="ledger"></span>Coinwick</h2>
+          <div class="win__ctrl">
+            <button class="win__btn" type="button" data-win="minimize" aria-label="Minimize"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+            <button class="win__btn win__btn--close" type="button" data-win="close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          </div>
+        </header>
+        <div class="win__body">
+          <div class="ledger">
+            <p class="ledger__label">Balance</p>
+            <p class="ledger__value">$48,210.36</p>
+            <p class="ledger__delta">+4.2% this month</p>
+            <svg class="ledger__chart" viewBox="0 0 300 100" role="img" aria-label="Balance over the last 30 days, up from $46,270 to $48,210">
+              <defs><linearGradient id="ledger-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBBF24" stop-opacity=".35"/><stop offset="1" stop-color="#FBBF24" stop-opacity="0"/></linearGradient></defs>
+              <path d="M0 25h300M0 50h300M0 75h300" stroke="#F8FAFC" stroke-opacity=".07"/>
+              <path d="M0 72L25 68L50 74L75 62L100 58L125 63L150 50L175 46L200 52L225 38L250 33L275 27L296 16V100H0Z" fill="url(#ledger-fill)"/>
+              <path d="M0 72L25 68L50 74L75 62L100 58L125 63L150 50L175 46L200 52L225 38L250 33L275 27L296 16" fill="none" stroke="#FBBF24" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+              <circle cx="296" cy="16" r="4" fill="#FBBF24"/>
+            </svg>
+            <ul class="ledger__rows" aria-label="Recent transactions">
+              <li><span>Venko Studio</span><b class="is-in">+$3,400.00</b></li>
+              <li><span>Cloud hosting</span><b>−$212.40</b></li>
+              <li><span>Team lunch</span><b>−$186.90</b></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Routelle: map -->
+      <section class="win" id="win-map" data-x="0.36" data-y="0.08" style="--w:320px" aria-labelledby="win-map-title" hidden>
+        <header class="win__bar">
+          <h2 class="win__title" id="win-map-title"><span class="win__badge" data-icon="map"></span>Routelle</h2>
+          <div class="win__ctrl">
+            <button class="win__btn" type="button" data-win="minimize" aria-label="Minimize"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+            <button class="win__btn win__btn--close" type="button" data-win="close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          </div>
+        </header>
+        <div class="win__body">
+          <div class="map">
+            <svg class="map__svg" viewBox="0 0 300 150" role="img" aria-label="Route from your location to Riverside Loft">
+              <rect width="300" height="150" rx="12" fill="#151B2B"/>
+              <g fill="#1F2739">
+                <rect x="12" y="12" width="46" height="34" rx="4"/><rect x="68" y="12" width="82" height="34" rx="4"/><rect x="160" y="12" width="46" height="34" rx="4"/><rect x="216" y="12" width="72" height="34" rx="4"/>
+                <rect x="12" y="56" width="46" height="30" rx="4"/><rect x="160" y="56" width="46" height="30" rx="4"/><rect x="216" y="56" width="72" height="30" rx="4"/>
+                <rect x="12" y="126" width="46" height="24" rx="4"/><rect x="68" y="126" width="82" height="24" rx="4"/><rect x="160" y="126" width="128" height="24" rx="4"/>
+              </g>
+              <rect x="68" y="56" width="82" height="30" rx="4" fill="#6EE7B7" fill-opacity=".16"/>
+              <path d="M-10 106C60 94 110 124 180 108S270 96 310 106" fill="none" stroke="#60A5FA" stroke-opacity=".28" stroke-width="18"/>
+              <rect x="56" y="94" width="14" height="26" rx="3" fill="#2A3349"/>
+              <path d="M63 140V51h169" fill="none" stroke="#F472B6" stroke-opacity=".3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M63 140V51h169" fill="none" stroke="#F472B6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="63" cy="140" r="6" fill="#60A5FA" stroke="#F8FAFC" stroke-width="2.5"/>
+              <circle cx="232" cy="51" r="12" fill="#FBBF24" fill-opacity=".25"/>
+              <circle cx="232" cy="51" r="6.5" fill="#FBBF24" stroke="#111117" stroke-width="2"/>
+            </svg>
+            <p class="map__place">Riverside Loft</p>
+            <p class="map__meta">12 min by bike · 3.4 km</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gabblyn: chat -->
+      <section class="win" id="win-chat" data-x="0.64" data-y="0.5" style="--w:300px" aria-labelledby="win-chat-title" hidden>
+        <header class="win__bar">
+          <h2 class="win__title" id="win-chat-title"><span class="win__badge" data-icon="chat"></span>Gabblyn</h2>
+          <div class="win__ctrl">
+            <button class="win__btn" type="button" data-win="minimize" aria-label="Minimize"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+            <button class="win__btn win__btn--close" type="button" data-win="close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          </div>
+        </header>
+        <div class="win__body">
+          <div class="chat">
+            <p class="chat__channel">#offsite</p>
+            <ol class="chat__log" role="log" aria-label="Conversation">
+              <li class="msg"><span class="avatar" style="--a:#FBBF24" aria-hidden="true">PO</span><p>Is the loft confirmed for Thursday?</p></li>
+              <li class="msg msg--me"><p>Yes, 14 seats and a projector.</p></li>
+              <li class="msg"><span class="avatar" style="--a:#F472B6" aria-hidden="true">NK</span><p>Perfect. Sharing the agenda now.</p></li>
+            </ol>
+            <form class="chat__form" data-chat>
+              <label class="sr-only" for="chat-input">Message</label>
+              <input id="chat-input" type="text" placeholder="Message #offsite" autocomplete="off">
+              <button class="chat__send" type="submit" aria-label="Send" disabled><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 15V5m-4.5 4.5L10 5l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pixelloom: design canvas -->
+      <section class="win" id="win-canvas" data-x="0.12" data-y="0.62" style="--w:360px" aria-labelledby="win-canvas-title" hidden>
+        <header class="win__bar">
+          <h2 class="win__title" id="win-canvas-title"><span class="win__badge" data-icon="canvas"></span>Pixelloom</h2>
+          <div class="win__ctrl">
+            <button class="win__btn" type="button" data-win="minimize" aria-label="Minimize"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+            <button class="win__btn win__btn--close" type="button" data-win="close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          </div>
+        </header>
+        <div class="win__body">
+          <div class="canvas">
+            <ul class="canvas__layers" aria-label="Layers">
+              <li class="is-active">Hero frame</li>
+              <li>Gradient orb</li>
+              <li>Badge</li>
+            </ul>
+            <div>
+              <svg class="canvas__board" viewBox="0 0 200 130" role="img" aria-label="Artboard with a gradient orb and a badge">
+                <defs><radialGradient id="orb-fill" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#FBBF24"/><stop offset=".5" stop-color="#F472B6"/><stop offset="1" stop-color="#7C3AED"/></radialGradient></defs>
+                <rect width="200" height="130" rx="10" fill="#F8FAFC"/>
+                <circle cx="70" cy="65" r="32" fill="url(#orb-fill)"/>
+                <rect x="116" y="38" width="64" height="20" rx="10" fill="#111117"/>
+                <rect x="116" y="66" width="50" height="8" rx="4" fill="#CBD5E1"/>
+                <rect x="116" y="80" width="36" height="8" rx="4" fill="#E2E8F0"/>
+                <rect x="36" y="31" width="68" height="68" fill="none" stroke="#60A5FA" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <g fill="#F8FAFC" stroke="#60A5FA" stroke-width="1.5"><rect x="33" y="28" width="6" height="6"/><rect x="101" y="28" width="6" height="6"/><rect x="33" y="96" width="6" height="6"/><rect x="101" y="96" width="6" height="6"/></g>
+              </svg>
+              <p class="canvas__meta">Autosaved 2 min ago</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings: controls the dock below -->
+      <section class="win" id="win-settings" data-x="0.88" data-y="0.62" style="--w:300px" aria-labelledby="win-settings-title" hidden>
+        <header class="win__bar">
+          <h2 class="win__title" id="win-settings-title"><span class="win__badge" data-icon="settings"></span>Settings</h2>
+          <div class="win__ctrl">
+            <button class="win__btn" type="button" data-win="minimize" aria-label="Minimize"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+            <button class="win__btn win__btn--close" type="button" data-win="close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          </div>
+        </header>
+        <div class="win__body">
+          <div class="prefs">
+            <p class="prefs__group">Dock</p>
+            <div class="prefs__row"><span id="pref-magnify">Magnify on hover</span><button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="pref-magnify" data-setting="magnify"></button></div>
+            <div class="prefs__row"><span id="pref-dots">Running indicators</span><button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="pref-dots" data-setting="dots"></button></div>
+            <div class="prefs__row"><span id="pref-bounce">Bounce on launch</span><button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="pref-bounce" data-setting="bounce"></button></div>
+            <div class="prefs__range">
+              <div class="prefs__range-head"><label for="pref-scale">Magnification</label><output for="pref-scale">1.9×</output></div>
+              <input id="pref-scale" type="range" min="1.2" max="2.4" step="0.1" value="1.9" data-setting="scale">
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="dock-host">
+      <nav class="dock" aria-label="App dock" data-dock data-apps="notes mail calendar music ledger map chat canvas | settings" data-size="56" data-max-scale="1.9" data-range="2.6">
+        <ul class="dock__list"></ul>
+      </nav>
+    </div>
+  </section>
+
+  <ul class="keys" aria-label="Keyboard shortcuts">
+    <li><kbd>←</kbd><kbd>→</kbd><span>Move between icons</span></li>
+    <li><kbd>Enter</kbd><span>Open, raise or minimize</span></li>
+    <li><kbd>Esc</kbd><span>Minimize the focused window</span></li>
+  </ul>
+
+  <div class="variants">
+    <section class="variant variant--light" aria-labelledby="v-compact-title">
+      <div class="variant__head">
+        <h2 id="v-compact-title">Compact glass</h2>
+        <p>44 px icons, a gentler 1.6× swell and a frosted light bar for bright layouts.</p>
+      </div>
+      <div class="variant__stage">
+        <div class="variant__empty" data-empty>
+          <p class="variant__clock">09:41</p>
+          <p class="variant__date">Thursday, 18 September</p>
+          <p class="variant__hint">Click an icon to launch it. Running apps keep their dot.</p>
+        </div>
+        <div class="qcard" id="qcard-compact" role="group" aria-label="Launched app" data-qcard hidden>
+          <span class="qcard__icon" data-qcard-icon></span>
+          <div class="qcard__text"><p class="qcard__name" data-qcard-name></p><p class="qcard__status" data-qcard-status></p></div>
+          <button class="qcard__close" type="button" aria-label="Quit app" data-qcard-close><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="dock-host">
+          <nav class="dock dock--light" aria-label="Compact app dock" data-dock data-apps="notes mail calendar music map chat" data-size="44" data-max-scale="1.6" data-range="2.2" data-running="mail music">
+            <ul class="dock__list"></ul>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="variant variant--touch" aria-labelledby="v-touch-title">
+      <div class="variant__head">
+        <h2 id="v-touch-title">Touch bar</h2>
+        <p>What phones and tablets get: a swipeable strip with labels and no magnification. Arrow keys work here too.</p>
+      </div>
+      <div class="variant__stage">
+        <div class="variant__empty" data-empty>
+          <p class="variant__clock">09:41</p>
+          <p class="variant__date">Thursday, 18 September</p>
+          <p class="variant__hint">Tap an icon to launch it. Swipe or scroll the bar for more.</p>
+        </div>
+        <div class="qcard" id="qcard-touch" role="group" aria-label="Launched app" data-qcard hidden>
+          <span class="qcard__icon" data-qcard-icon></span>
+          <div class="qcard__text"><p class="qcard__name" data-qcard-name></p><p class="qcard__status" data-qcard-status></p></div>
+          <button class="qcard__close" type="button" aria-label="Quit app" data-qcard-close><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 4.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="dock-host">
+          <nav class="dock" aria-label="Touch app dock" data-dock data-touch="always" data-apps="notes mail calendar music ledger map chat canvas | settings" data-running="notes chat">
+            <ul class="dock__list"></ul>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <p class="fineprint">Tessaro and every app, person and figure shown here are fictional, created for this demo.</p>
+
+  <p class="sr-only" aria-live="polite" data-dock-live></p>
+</main>
+<script src="dock-magnify.js"></script>
+</body>
+</html>

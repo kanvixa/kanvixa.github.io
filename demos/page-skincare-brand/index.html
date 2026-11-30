@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nimbrae · Clean Skincare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap">
+<link rel="stylesheet" href="page-skincare-brand.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="announce">
+  <p><span>Free carbon-neutral shipping over $45</span><i aria-hidden="true">·</i><span>60-day happy-skin guarantee</span></p>
+</div>
+
+<header class="nav" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="#top" aria-label="Nimbrae, back to top">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="brand-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E7B8A6"/><stop offset="1" stop-color="#7FA89E"/></linearGradient></defs>
+        <path d="M16 3S6 14.5 6 20.5a10 10 0 0 0 20 0C26 14.5 16 3 16 3Z" fill="url(#brand-g)"/>
+        <path d="M11.5 21a4.5 4.5 0 0 0 4.5 4.5" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>
+      </svg>
+      <span class="brand__word">nimbrae</span>
+    </a>
+    <nav class="nav__links" id="nav-menu" aria-label="Primary">
+      <a href="#quiz">Skin quiz</a>
+      <a href="#routine">Routine</a>
+      <a href="#ingredients">Ingredients</a>
+      <a href="#results">Results</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--ghost btn--sm nav__cta" href="#bundle">Shop the trio</a>
+      <button class="bag" type="button" aria-label="Bag, 0 items" data-bag>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 8h12l-1 12H7L6 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="bag__count" data-bag-count>0</span>
+      </button>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu" data-nav-toggle>
+        <span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="pill-eyebrow"><b>New</b><span>Dew Serum with 3% polyglutamic acid</span></p>
+        <h1 class="display" id="hero-title"><span>Skin that drinks</span> <span class="hero__accent">every drop in.</span></h1>
+        <p class="lead">Short, fragrance-free routines built on humectants and skin-identical lipids. Water goes in, your barrier keeps it there, and your face still looks rested at 4 p.m.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--primary btn--lg" href="#quiz">Take the 60-second skin quiz
+            <svg class="btn__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--soft btn--lg" href="#bundle">Shop the Dew Trio</a>
+        </div>
+        <dl class="hero__stats">
+          <div><dt>More hydration after 28 days</dt><dd>+70%</dd></div>
+          <div><dt>From 12,418 reviews</dt><dd>4.8/5</dd></div>
+          <div><dt>Ingredients per formula, at most</dt><dd>14</dd></div>
+        </dl>
+      </div>
+
+      <figure class="trio">
+        <div class="trio__stage">
+          <span class="trio__ring" aria-hidden="true"></span>
+          <span class="trio__sun" aria-hidden="true"></span>
+          <span class="trio__orb" aria-hidden="true"></span>
+          <span class="trio__plinth" aria-hidden="true"></span>
+          <div class="trio__item trio__item--toner"><div class="trio__float" data-bottle="toner"></div></div>
+          <div class="trio__item trio__item--serum"><div class="trio__float" data-bottle="dew"></div></div>
+          <div class="trio__item trio__item--jar"><div class="trio__float" data-bottle="cream"></div></div>
+        </div>
+        <div class="trio__chips">
+          <p class="chip chip--a"><i style="--c:#E7B8A6"></i>3% polyglutamic acid</p>
+          <p class="chip chip--b"><i style="--c:#A3C4BC"></i>Fragrance-free, pH 5.5</p>
+          <p class="chip chip--c"><i style="--c:#F0CF95"></i>Ceramides 3:1:1</p>
+        </div>
+        <figcaption class="sr-only">The Dew Trio: Mist Toner, Dew Serum and Cloud Cream in glass bottles.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Standards strip -->
+  <section class="trust" aria-label="Our standards">
+    <ul class="wrap trust__list">
+      <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" fill="#DCEBE6"/><path d="m6 10.5 2.6 2.5L14 7.5" fill="none" stroke="#3F6B61" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Fragrance-free, always</li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" fill="#DCEBE6"/><path d="m6 10.5 2.6 2.5L14 7.5" fill="none" stroke="#3F6B61" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Tested on sensitive skin</li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" fill="#DCEBE6"/><path d="m6 10.5 2.6 2.5L14 7.5" fill="none" stroke="#3F6B61" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Vegan and cruelty-free</li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" fill="#DCEBE6"/><path d="m6 10.5 2.6 2.5L14 7.5" fill="none" stroke="#3F6B61" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Refillable glass bottles</li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" fill="#DCEBE6"/><path d="m6 10.5 2.6 2.5L14 7.5" fill="none" stroke="#3F6B61" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Made in batches of 2,000</li>
+    </ul>
+  </section>
+
+  <!-- Skin quiz -->
+  <section class="section quiz" id="quiz" aria-labelledby="quiz-title">
+    <div class="wrap">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow">Skin quiz · 4 steps</p>
+        <h2 class="h2" id="quiz-title">Find your routine in four taps.</h2>
+        <p class="section__lead">Tell us how your skin behaves. We match a morning and evening routine to it and load it straight into the builder below.</p>
+      </header>
+
+      <div class="quiz__card" data-quiz data-reveal>
+        <div class="quiz__aside">
+          <p class="quiz__aside-title">Your skin, in four answers</p>
+          <ol class="quiz__steps">
+            <li data-quiz-dot aria-current="step">Skin type</li>
+            <li data-quiz-dot>Main concern</li>
+            <li data-quiz-dot>Environment</li>
+            <li data-quiz-dot>Routine size</li>
+          </ol>
+          <p class="quiz__aside-note">No email needed. Your answers stay on this page.</p>
+        </div>
+
+        <div class="quiz__body">
+          <div class="quiz__progress" aria-hidden="true"><span data-quiz-bar></span></div>
+          <p class="quiz__count" data-quiz-count aria-live="polite">Step 1 of 4</p>
+
+          <form class="quiz__form" data-quiz-form novalidate>
+            <fieldset class="quiz__step" data-key="type">
+              <legend>How does your skin feel by midafternoon?</legend>
+              <div class="options">
+                <label class="option"><input class="option__input" type="radio" name="type" value="dry"><span class="option__box"><span class="option__mark" aria-hidden="true"></span><span class="option__text"><strong>Tight or flaky</strong><span>It asks for moisturizer by noon.</span></span><span class="option__swatch" style="--c:#F3D9A8" aria-hidden="true"></span></span></label>
+                <label class="option"><input class="option__input" type="radio" name="type" value="oily"><span class="option__box"><span class="option__mark" aria-hidden="true"></span><span class="option__text"><strong>Shiny all over</strong><span>Blotting papers live in my bag.</span></span><span class="option__swatch" style="--c:#A3C4BC" aria-hidden="true"></span></span></label>
+                <label class="option"><input class="option__input" type="radio" name="type" value="combo"><span class="option__box"><span class="option__mark" aria-hidden="true"></span><span class="option__text"><strong>Shiny T-zone, dry cheeks</strong><span>Two skin types on one face.</span></span><span class="option__swatch" style="--c:#E7B8A6" aria-hidden="true"></span></span></label>
+                <label class="option"><input class="option__input" type="radio" name="type" value="sensitive"><span class="option__box"><span class="option__mark" aria-hidden="true"></span><span class="option__text"><strong>Easily reddened</strong><span>New products often sting or flush.</span></span><span class="option__swatch" style="--c:#E9A27A" aria-hidden="true"></span></span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="quiz__step" data-key="concern" hidden>
+              <legend>What would you change first?</legend>
+              <div class="options">
+                <label class="option"><input class="option__input" type="radio" name="concern" value="dehydration"><span class="option__box"><span class="option__mark" aria-hidden="true"></span><span class="option__text"><strong>Dehydration</strong><span>Fine crinkles that vanish with water.</span></span><span class="option__swatch" style="--c:#B9D4EE" aria-hidden="true"></span></span></label>
+                <label class="option"><input class="option__input" type="radio" name="concern" value="dullness"><span class="option__box"><span class="option__mark" aria-hidden="true"></span><span class="option__text"><strong>Dullness</strong><span>Skin looks tired even after sleep.</span></span><span class="option__swatch" style="--c:#F0CF95" aria-hidden="true"></span></span></label>
+                <label class="option"><input class="option__input" type="radio" name="concern" value="breakouts"><span class="option__box"><span class="option__mark" aria-hidden="true"></span><span class="option__text"><strong>Breakouts</strong><span>Clogged pores and the odd blemish.</span></span><span class="option__swatch" style="--c:#A3C4BC" aria-hidden="true"></span></span></label>
+                <label class="option"><input class="option__input" type="radio" name="concern" value="lines"><span class="option__box"><span class="option__mark" aria-hidden="true"></span><span class="option__text"><strong>Fine lines</strong><span>Lines that stay even when skin is hydrated.</span></span><span class="option__swatch" style="--c:#E7B8A6" aria-hidden="true"></span></span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="quiz__step" data-key="climate" hidden>
+              <legend>Where does your skin spend most days?</legend>
+              <div class="options">
+                <label class="option"><input class="option__input" type="radio" name="climate" value="humid"><span class="option__box"><span class="option__mark" aria-hidden="true"></span><span class="option__text"><strong>Humid and warm</strong><span>Coastal air, summer most of the year.</span></span><span class="option__swatch" style="--c:#A3C4BC" aria-hidden="true"></span></span></label>
+                <label class="option"><input class="option__input" type="radio" name="climate" value="dry"><span class="option__box"><span class="option__mark" aria-hidden="true"></span><span class="option__text"><strong>Dry or heated air</strong><span>Offices, flights, desert winters.</span></span><span class="option__swatch" style="--c:#F0CF95" aria-hidden="true"></span></span></label>
+                <label class="option"><input class="option__input" type="radio" name="climate" value="mixed"><span class="option__box"><span class="option__mark" aria-hidden="true"></span><span class="option__text"><strong>Changes with the seasons</strong><span>Sticky summers, cold dry winters.</span></span><span class="option__swatch" style="--c:#B9D4EE" aria-hidden="true"></span></span></label>
+                <label class="option"><input class="option__input" type="radio" name="climate" value="city"><span class="option__box"><span class="option__mark" aria-hidden="true"></span><span class="option__text"><strong>Busy city</strong><span>Commutes, pollution, long days outside.</span></span><span class="option__swatch" style="--c:#E7B8A6" aria-hidden="true"></span></span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="quiz__step" data-key="size" hidden>
+              <legend>How much time do you want to spend?</legend>
+              <div class="options">
+                <label class="option"><input class="option__input" type="radio" name="size" value="minimal"><span class="option__box"><span class="option__mark" aria-hidden="true"></span><span class="option__text"><strong>Minimal</strong><span>Three steps, under two minutes.</span></span><span class="option__swatch" style="--c:#DCEBE6" aria-hidden="true"></span></span></label>
+                <label class="option"><input class="option__input" type="radio" name="size" value="balanced"><span class="option__box"><span class="option__mark" aria-hidden="true"></span><span class="option__text"><strong>Balanced</strong><span>Four steps, the daily sweet spot.</span></span><span class="option__swatch" style="--c:#A3C4BC" aria-hidden="true"></span></span></label>
+                <label class="option"><input class="option__input" type="radio" name="size" value="full"><span class="option__box"><span class="option__mark" aria-hidden="true"></span><span class="option__text"><strong>Full ritual</strong><span>Every step, morning and night.</span></span><span class="option__swatch" style="--c:#E7B8A6" aria-hidden="true"></span></span></label>
+              </div>
+            </fieldset>
+
+            <div class="quiz__nav">
+              <button class="btn btn--ghost" type="button" data-quiz-back disabled>Back</button>
+              <button class="btn btn--primary" type="submit" data-quiz-next disabled>Next</button>
+            </div>
+          </form>
+
+          <div class="quiz__result" data-quiz-result tabindex="-1" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Routine builder -->
+  <section class="section routine" id="routine" aria-labelledby="routine-title">
+    <div class="wrap">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow">Routine builder</p>
+        <h2 class="h2" id="routine-title" tabindex="-1">Morning light, evening repair.</h2>
+        <p class="section__lead">Switch steps on and off, swap the treat serum and watch the time and total update. Every Nimbrae product layers with every other one.</p>
+      </header>
+
+      <p class="routine__badge" data-routine-badge hidden>
+        <span>Loaded from your quiz:</span>
+        <strong data-routine-name></strong>
+        <button type="button" data-routine-reset>Reset to our default</button>
+      </p>
+
+      <div class="routine__grid" data-reveal>
+        <div class="routine__main">
+          <div class="tabs" role="tablist" aria-label="Time of day" data-tabs data-active="am">
+            <span class="tabs__ink" aria-hidden="true"></span>
+            <button class="tab" type="button" role="tab" id="tab-am" aria-controls="panel-am" aria-selected="true" data-time="am">
+              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.6" fill="currentColor"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              Morning
+            </button>
+            <button class="tab" type="button" role="tab" id="tab-pm" aria-controls="panel-pm" aria-selected="false" tabindex="-1" data-time="pm">
+              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1Z" fill="currentColor"/></svg>
+              Evening
+            </button>
+          </div>
+
+          <div class="panel panel--am" role="tabpanel" id="panel-am" aria-labelledby="tab-am" tabindex="0">
+            <p class="panel__hint">Light layers that sit well under SPF.</p>
+            <ol class="steps" data-steps="am"></ol>
+          </div>
+          <div class="panel panel--pm" role="tabpanel" id="panel-pm" aria-labelledby="tab-pm" tabindex="0" hidden>
+            <p class="panel__hint">Actives and repair while you sleep.</p>
+            <ol class="steps" data-steps="pm"></ol>
+          </div>
+        </div>
+
+        <aside class="summary" aria-labelledby="summary-title">
+          <h3 class="summary__title" id="summary-title">Your routine</h3>
+          <dl class="summary__rows">
+            <div class="summary__row"><dt>Morning</dt><dd><span data-sum-steps="am">—</span> · <span data-sum-time="am">—</span></dd></div>
+            <div class="summary__row"><dt>Evening</dt><dd><span data-sum-steps="pm">—</span> · <span data-sum-time="pm">—</span></dd></div>
+            <div class="summary__row"><dt>Products</dt><dd data-sum-count>—</dd></div>
+            <div class="summary__row summary__row--total"><dt>Routine total</dt><dd data-sum-total>—</dd></div>
+          </dl>
+          <p class="summary__note">Products you use morning and evening are counted once.</p>
+          <button class="btn btn--blush btn--lg summary__btn" type="button" data-routine-add>Add routine to bag</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ingredient glossary -->
+  <section class="section glossary" id="ingredients" aria-labelledby="ing-title">
+    <div class="wrap glossary__grid">
+      <div class="glossary__aside" data-reveal>
+        <p class="eyebrow">Ingredient glossary</p>
+        <h2 class="h2" id="ing-title">Fourteen ingredients, at most. Here is what they do.</h2>
+        <p class="section__lead">Every formula lists its key actives at real percentages. Filter by what you need and open any card for the details.</p>
+        <div class="filters" role="group" aria-label="Filter ingredients by benefit" data-filters>
+          <button class="fchip" type="button" aria-pressed="true" data-filter="all">All</button>
+          <button class="fchip" type="button" aria-pressed="false" data-filter="hydrating">Hydrating</button>
+          <button class="fchip" type="button" aria-pressed="false" data-filter="barrier">Barrier</button>
+          <button class="fchip" type="button" aria-pressed="false" data-filter="brightening">Brightening</button>
+          <button class="fchip" type="button" aria-pressed="false" data-filter="calming">Calming</button>
+          <button class="fchip" type="button" aria-pressed="false" data-filter="renewing">Renewing</button>
+        </div>
+        <div class="glossary__tools">
+          <p class="glossary__count" data-ing-count aria-live="polite"></p>
+          <button class="linkbtn" type="button" data-ing-expand>Expand all</button>
+        </div>
+      </div>
+
+      <ul class="ing-list" data-ing-list>
+        <li class="ing is-open" data-tags="hydrating" data-reveal style="--d:0">
+          <h3 class="ing__h"><button class="ing__btn" type="button" aria-expanded="true" aria-controls="ing-pga" id="ing-pga-btn"><span class="ing__dot" style="--c:#E7B8A6" aria-hidden="true"></span><span class="ing__title"><span class="ing__name">Polyglutamic acid</span><span class="ing__role">Humectant</span></span><span class="ing__pct">3%</span><span class="ing__icon" aria-hidden="true"></span></button></h3>
+          <div class="ing__panel" id="ing-pga" role="region" aria-labelledby="ing-pga-btn"><div class="ing__inner"><div class="ing__content">
+            <p>A plant-fermented peptide chain that holds up to four times more water than hyaluronic acid and leaves a weightless film that slows evaporation.</p>
+            <dl class="ing__facts"><div><dt>Found in</dt><dd>Dew Serum, Mist Toner</dd></div><div><dt>Pairs well with</dt><dd>Hyaluronic acid, ceramides</dd></div><div><dt>Good to know</dt><dd>Feels tacky for ten seconds, then sets to a soft finish.</dd></div></dl>
+          </div></div></div>
+        </li>
+        <li class="ing" data-tags="hydrating" data-reveal style="--d:1">
+          <h3 class="ing__h"><button class="ing__btn" type="button" aria-expanded="false" aria-controls="ing-ha" id="ing-ha-btn"><span class="ing__dot" style="--c:#B9D4EE" aria-hidden="true"></span><span class="ing__title"><span class="ing__name">Hyaluronic acid, three weights</span><span class="ing__role">Humectant</span></span><span class="ing__pct">1.5%</span><span class="ing__icon" aria-hidden="true"></span></button></h3>
+          <div class="ing__panel" id="ing-ha" role="region" aria-labelledby="ing-ha-btn"><div class="ing__inner"><div class="ing__content">
+            <p>High, medium and low molecular weights work at different depths, so the surface plumps fast while the layers below stay supplied.</p>
+            <dl class="ing__facts"><div><dt>Found in</dt><dd>Dew Serum, Cloud Cleanser</dd></div><div><dt>Pairs well with</dt><dd>Polyglutamic acid, squalane</dd></div><div><dt>Good to know</dt><dd>Apply to damp skin and seal with a cream in dry air.</dd></div></dl>
+          </div></div></div>
+        </li>
+        <li class="ing" data-tags="barrier" data-reveal style="--d:2">
+          <h3 class="ing__h"><button class="ing__btn" type="button" aria-expanded="false" aria-controls="ing-cer" id="ing-cer-btn"><span class="ing__dot" style="--c:#F0CF95" aria-hidden="true"></span><span class="ing__title"><span class="ing__name">Ceramide NP complex</span><span class="ing__role">Barrier lipid</span></span><span class="ing__pct">2%</span><span class="ing__icon" aria-hidden="true"></span></button></h3>
+          <div class="ing__panel" id="ing-cer" role="region" aria-labelledby="ing-cer-btn"><div class="ing__inner"><div class="ing__content">
+            <p>Skin-identical lipids that fill the gaps between surface cells: the mortar that keeps water in and irritants out.</p>
+            <dl class="ing__facts"><div><dt>Found in</dt><dd>Cloud Cream, Calm Serum</dd></div><div><dt>Pairs well with</dt><dd>Cholesterol, squalane</dd></div><div><dt>Good to know</dt><dd>Ratio-matched 3:1:1 with cholesterol and fatty acids.</dd></div></dl>
+          </div></div></div>
+        </li>
+        <li class="ing" data-tags="brightening barrier" data-reveal style="--d:3">
+          <h3 class="ing__h"><button class="ing__btn" type="button" aria-expanded="false" aria-controls="ing-nia" id="ing-nia-btn"><span class="ing__dot" style="--c:#A3C4BC" aria-hidden="true"></span><span class="ing__title"><span class="ing__name">Niacinamide</span><span class="ing__role">Brightener</span></span><span class="ing__pct">5%</span><span class="ing__icon" aria-hidden="true"></span></button></h3>
+          <div class="ing__panel" id="ing-nia" role="region" aria-labelledby="ing-nia-btn"><div class="ing__inner"><div class="ing__content">
+            <p>Vitamin B3 that evens tone, refines the look of pores and helps your barrier make more of its own ceramides.</p>
+            <dl class="ing__facts"><div><dt>Found in</dt><dd>Clear Serum</dd></div><div><dt>Pairs well with</dt><dd>Polyglutamic acid, zinc PCA</dd></div><div><dt>Good to know</dt><dd>Works with every product in the line, morning and night.</dd></div></dl>
+          </div></div></div>
+        </li>
+        <li class="ing" data-tags="calming" data-reveal style="--d:4">
+          <h3 class="ing__h"><button class="ing__btn" type="button" aria-expanded="false" aria-controls="ing-cen" id="ing-cen-btn"><span class="ing__dot" style="--c:#C9D9AE" aria-hidden="true"></span><span class="ing__title"><span class="ing__name">Centella asiatica</span><span class="ing__role">Soother</span></span><span class="ing__pct">1%</span><span class="ing__icon" aria-hidden="true"></span></button></h3>
+          <div class="ing__panel" id="ing-cen" role="region" aria-labelledby="ing-cen-btn"><div class="ing__inner"><div class="ing__content">
+            <p>An extract rich in madecassoside that calms visible redness and supports skin while it recovers.</p>
+            <dl class="ing__facts"><div><dt>Found in</dt><dd>Calm Serum, Mist Toner</dd></div><div><dt>Pairs well with</dt><dd>Panthenol, ceramides</dd></div><div><dt>Good to know</dt><dd>Standardized extract, so every batch has the same strength.</dd></div></dl>
+          </div></div></div>
+        </li>
+        <li class="ing" data-tags="renewing" data-reveal style="--d:5">
+          <h3 class="ing__h"><button class="ing__btn" type="button" aria-expanded="false" aria-controls="ing-ret" id="ing-ret-btn"><span class="ing__dot" style="--c:#E9A27A" aria-hidden="true"></span><span class="ing__title"><span class="ing__name">Retinal</span><span class="ing__role">Renewer</span></span><span class="ing__pct">0.05%</span><span class="ing__icon" aria-hidden="true"></span></button></h3>
+          <div class="ing__panel" id="ing-ret" role="region" aria-labelledby="ing-ret-btn"><div class="ing__inner"><div class="ing__content">
+            <p>A retinoid one step away from retinoic acid that smooths texture and fine lines faster than retinol, at a gentle dose.</p>
+            <dl class="ing__facts"><div><dt>Found in</dt><dd>Night Renew</dd></div><div><dt>Pairs well with</dt><dd>Ceramides, squalane</dd></div><div><dt>Good to know</dt><dd>Evenings only. Start three nights a week and wear SPF the next morning.</dd></div></dl>
+          </div></div></div>
+        </li>
+        <li class="ing" data-tags="barrier" data-reveal style="--d:6">
+          <h3 class="ing__h"><button class="ing__btn" type="button" aria-expanded="false" aria-controls="ing-squ" id="ing-squ-btn"><span class="ing__dot" style="--c:#F6E7C8" aria-hidden="true"></span><span class="ing__title"><span class="ing__name">Squalane</span><span class="ing__role">Emollient</span></span><span class="ing__pct">4%</span><span class="ing__icon" aria-hidden="true"></span></button></h3>
+          <div class="ing__panel" id="ing-squ" role="region" aria-labelledby="ing-squ-btn"><div class="ing__inner"><div class="ing__content">
+            <p>A plant-derived oil identical to one your skin makes, softening rough patches without clogging pores.</p>
+            <dl class="ing__facts"><div><dt>Found in</dt><dd>Cloud Cream, Night Renew</dd></div><div><dt>Pairs well with</dt><dd>Retinal, hyaluronic acid</dd></div><div><dt>Good to know</dt><dd>Made from sugarcane and stable in light and heat.</dd></div></dl>
+          </div></div></div>
+        </li>
+        <li class="ing" data-tags="calming hydrating" data-reveal style="--d:7">
+          <h3 class="ing__h"><button class="ing__btn" type="button" aria-expanded="false" aria-controls="ing-pan" id="ing-pan-btn"><span class="ing__dot" style="--c:#D7C6E8" aria-hidden="true"></span><span class="ing__title"><span class="ing__name">Panthenol</span><span class="ing__role">Soother</span></span><span class="ing__pct">2%</span><span class="ing__icon" aria-hidden="true"></span></button></h3>
+          <div class="ing__panel" id="ing-pan" role="region" aria-labelledby="ing-pan-btn"><div class="ing__inner"><div class="ing__content">
+            <p>Pro-vitamin B5 that draws in water and speeds up the look of recovery after sun, wind or a strong active.</p>
+            <dl class="ing__facts"><div><dt>Found in</dt><dd>Mist Toner, Veil SPF 50</dd></div><div><dt>Pairs well with</dt><dd>Centella asiatica, niacinamide</dd></div><div><dt>Good to know</dt><dd>Turns into vitamin B5 once it is absorbed.</dd></div></dl>
+          </div></div></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Hydration results -->
+  <section class="section results" id="results" aria-labelledby="results-title">
+    <div class="wrap">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow">Clinical results</p>
+        <h2 class="h2" id="results-title">Measurably more water in your skin.</h2>
+        <p class="section__lead">Forty-two people used the Dew Trio twice a day for four weeks. A corneometer measured hydration on four facial zones before and after.</p>
+      </header>
+
+      <div class="results__grid" data-reveal>
+        <div class="chart-card">
+          <div class="chart-card__top">
+            <div>
+              <h3 class="chart-card__title">Skin hydration by zone</h3>
+              <p class="chart-card__sub">Corneometer units, higher means more hydrated</p>
+            </div>
+            <div class="seg" role="group" aria-label="Time since first use" data-ranges>
+              <button type="button" aria-pressed="false" data-range="h1">After 1 hour</button>
+              <button type="button" aria-pressed="false" data-range="d7">After 7 days</button>
+              <button type="button" aria-pressed="true" data-range="d28">After 28 days</button>
+            </div>
+          </div>
+          <div class="chart" data-chart></div>
+          <p class="legend"><span><i class="legend__before"></i>Before first use</span><span><i class="legend__after"></i><span data-legend-after>After 28 days</span></span></p>
+          <!-- The visually hidden wrapper clips the table: a table ignores width and overflow on itself. -->
+          <div class="sr-only">
+            <table>
+              <caption>Hydration readings by zone, in corneometer units</caption>
+              <thead><tr><th scope="col">Zone</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr></thead>
+              <tbody data-chart-table></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="stats">
+          <p class="stat stat--hero"><strong data-stat="avg">+70%</strong><span>Average hydration gain across all four zones</span></p>
+          <p class="stat"><strong data-stat="tewl">−31%</strong><span>Less water lost through the skin barrier (TEWL)</span></p>
+          <p class="stat"><strong data-stat="plump">91%</strong><span>Said their skin felt plumper and more comfortable</span></p>
+        </div>
+      </div>
+      <p class="results__note">Independent study, 42 participants aged 22 to 58, all skin types, autumn 2025. Individual results vary.</p>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+    <div class="wrap">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow">Reviews</p>
+        <h2 class="h2" id="reviews-title">Twelve thousand faces, one verdict.</h2>
+      </header>
+
+      <div class="reviews__grid">
+        <div class="rating-card" data-reveal>
+          <p class="rating-card__score">4.8</p>
+          <span class="stars stars--lg" role="img" aria-label="Rated 4.8 out of 5" style="--r:4.8"><span aria-hidden="true">★★★★★</span></span>
+          <p class="rating-card__based">Based on 12,418 verified reviews</p>
+          <ul class="bars" data-reveal>
+            <li><button class="bar" type="button" aria-pressed="false" data-star="5" style="--p:.82;--d:0"><span>5 stars</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__pct">82%</span></button></li>
+            <li><button class="bar" type="button" aria-pressed="false" data-star="4" style="--p:.12;--d:1"><span>4 stars</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__pct">12%</span></button></li>
+            <li><button class="bar" type="button" aria-pressed="false" data-star="3" style="--p:.04;--d:2"><span>3 stars</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__pct">4%</span></button></li>
+            <li><button class="bar" type="button" aria-pressed="false" data-star="2" style="--p:.01;--d:3"><span>2 stars</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__pct">1%</span></button></li>
+            <li><button class="bar" type="button" aria-pressed="false" data-star="1" style="--p:.01;--d:4"><span>1 star</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__pct">1%</span></button></li>
+          </ul>
+          <p class="rating-card__hint">Select a bar to filter the reviews.</p>
+        </div>
+
+        <div class="reviews__main">
+          <p class="reviews__status" data-review-status aria-live="polite"></p>
+          <div class="review-list" data-review-list>
+            <article class="review" data-stars="5" data-reveal style="--d:0">
+              <div class="review__head"><span class="avatar" style="--a1:#F6D3C4;--a2:#E7B8A6" aria-hidden="true">MT</span><p class="review__who"><strong>Marina T.</strong><span>Combination skin</span></p><span class="review__verified">Verified buyer</span></div>
+              <span class="stars" role="img" aria-label="Rated 5 out of 5" style="--r:5"><span aria-hidden="true">★★★★★</span></span>
+              <h3>My T-zone finally calmed down</h3>
+              <p>Clear Serum in the morning, Cloud Cream at night. Three weeks in, I blot once a day instead of four times, and my cheeks are not flaky anymore.</p>
+              <div class="review__foot"><span class="tag">Clear Serum</span><button class="helpful" type="button" aria-pressed="false" data-count="48"><span>Helpful</span> <span data-helpful-n>48</span></button></div>
+            </article>
+            <article class="review" data-stars="5" data-reveal style="--d:1">
+              <div class="review__head"><span class="avatar" style="--a1:#DCEBE6;--a2:#A3C4BC" aria-hidden="true">JK</span><p class="review__who"><strong>Jonah K.</strong><span>Dry skin</span></p><span class="review__verified">Verified buyer</span></div>
+              <span class="stars" role="img" aria-label="Rated 5 out of 5" style="--r:5"><span aria-hidden="true">★★★★★</span></span>
+              <h3>Like drinking a glass of water</h3>
+              <p>I live with radiators on half the year. Dew Serum under Cloud Cream is the first combination that keeps my face comfortable until bedtime.</p>
+              <div class="review__foot"><span class="tag">Dew Serum</span><button class="helpful" type="button" aria-pressed="false" data-count="36"><span>Helpful</span> <span data-helpful-n>36</span></button></div>
+            </article>
+            <article class="review" data-stars="5" data-reveal style="--d:2">
+              <div class="review__head"><span class="avatar" style="--a1:#F3E3C2;--a2:#F0CF95" aria-hidden="true">PS</span><p class="review__who"><strong>Priya S.</strong><span>Sensitive skin</span></p><span class="review__verified">Verified buyer</span></div>
+              <span class="stars" role="img" aria-label="Rated 5 out of 5" style="--r:5"><span aria-hidden="true">★★★★★</span></span>
+              <h3>Zero sting, which never happens</h3>
+              <p>Everything I try burns for a minute. Calm Serum and the Mist Toner did not, not even once. The redness around my nose is noticeably softer.</p>
+              <div class="review__foot"><span class="tag">Calm Serum</span><button class="helpful" type="button" aria-pressed="false" data-count="29"><span>Helpful</span> <span data-helpful-n>29</span></button></div>
+            </article>
+            <article class="review" data-stars="4" data-reveal style="--d:3">
+              <div class="review__head"><span class="avatar" style="--a1:#E3E0F1;--a2:#C8C0E6" aria-hidden="true">LM</span><p class="review__who"><strong>Leo M.</strong><span>Oily skin</span></p><span class="review__verified">Verified buyer</span></div>
+              <span class="stars" role="img" aria-label="Rated 4 out of 5" style="--r:4"><span aria-hidden="true">★★★★★</span></span>
+              <h3>Great texture, the pump could be better</h3>
+              <p>Veil SPF sits like nothing, no white cast and no shine by noon. The pump sometimes gives a bit too much, so one star off.</p>
+              <div class="review__foot"><span class="tag">Veil SPF 50</span><button class="helpful" type="button" aria-pressed="false" data-count="17"><span>Helpful</span> <span data-helpful-n>17</span></button></div>
+            </article>
+            <article class="review" data-stars="5" data-reveal style="--d:4">
+              <div class="review__head"><span class="avatar" style="--a1:#FAD9CC;--a2:#E9A27A" aria-hidden="true">AR</span><p class="review__who"><strong>Aiko R.</strong><span>Normal skin</span></p><span class="review__verified">Verified buyer</span></div>
+              <span class="stars" role="img" aria-label="Rated 5 out of 5" style="--r:5"><span aria-hidden="true">★★★★★</span></span>
+              <h3>The quiz was scarily accurate</h3>
+              <p>It sent me to the Bounce Back routine. After a month of Night Renew three nights a week, the lines under my eyes look softer.</p>
+              <div class="review__foot"><span class="tag">Night Renew</span><button class="helpful" type="button" aria-pressed="false" data-count="22"><span>Helpful</span> <span data-helpful-n>22</span></button></div>
+            </article>
+            <article class="review" data-stars="3" data-reveal style="--d:5">
+              <div class="review__head"><span class="avatar" style="--a1:#E6EFE9;--a2:#C9D9AE" aria-hidden="true">SD</span><p class="review__who"><strong>Sam D.</strong><span>Combination skin</span></p><span class="review__verified">Verified buyer</span></div>
+              <span class="stars" role="img" aria-label="Rated 3 out of 5" style="--r:3"><span aria-hidden="true">★★★★★</span></span>
+              <h3>Nice, but slow to show results</h3>
+              <p>Lovely to use and nothing broke me out. I expected a faster glow; at week three it is subtle. I will keep going until the eight-week mark.</p>
+              <div class="review__foot"><span class="tag">Cloud Cleanser</span><button class="helpful" type="button" aria-pressed="false" data-count="9"><span>Helpful</span> <span data-helpful-n>9</span></button></div>
+            </article>
+          </div>
+          <div class="review-empty" data-review-empty hidden>
+            <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 6S11 21 11 29a13 13 0 0 0 26 0C37 21 24 6 24 6Z" fill="#F6DED3"/><path d="M18 30a6 6 0 0 0 6 6" stroke="#9E4F3A" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
+            <p data-review-empty-text></p>
+            <button class="btn btn--ghost btn--sm" type="button" data-review-reset>Show all reviews</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bundle offer -->
+  <section class="section bundle" id="bundle" aria-labelledby="bundle-title">
+    <div class="wrap">
+      <div class="bundle__card" data-reveal>
+        <div class="bundle__visual">
+          <p class="bundle__badge" data-bundle-badge>Save 19%</p>
+          <span class="bundle__halo" aria-hidden="true"></span>
+          <span class="bundle__plinth" aria-hidden="true"></span>
+          <div class="bundle__bottle bundle__bottle--toner" data-bottle="toner"></div>
+          <div class="bundle__bottle bundle__bottle--serum" data-bottle="dew"></div>
+          <div class="bundle__bottle bundle__bottle--jar" data-bottle="cream"></div>
+        </div>
+
+        <form class="bundle__info" data-bundle novalidate>
+          <p class="eyebrow">Bundle offer</p>
+          <h2 class="h2" id="bundle-title">The Dew Trio</h2>
+          <p class="bundle__desc">Mist Toner, Dew Serum and Cloud Cream: the three steps our customers reorder most, boxed together in refillable glass.</p>
+          <ul class="bundle__list">
+            <li><span>Mist Toner</span><span data-size="toner">120 ml</span></li>
+            <li><span>Dew Serum</span><span data-size="dew">30 ml</span></li>
+            <li><span>Cloud Cream</span><span data-size="cream">50 ml</span></li>
+          </ul>
+
+          <fieldset class="sizes">
+            <legend>Size</legend>
+            <label class="size"><input type="radio" name="bundle-size" value="full" checked><span>Full size</span></label>
+            <label class="size"><input type="radio" name="bundle-size" value="travel"><span>Travel size</span></label>
+          </fieldset>
+
+          <label class="toggle">
+            <input class="toggle__input" type="checkbox" role="switch" data-subscribe>
+            <span class="toggle__track" aria-hidden="true"><span></span></span>
+            <span class="toggle__text"><strong>Subscribe and save 10% more</strong><span>Ships every 8 weeks. Skip or cancel anytime.</span></span>
+          </label>
+
+          <div class="price" aria-live="polite">
+            <span class="price__now" data-price-now>$76</span>
+            <s class="price__was" data-price-was>$94</s>
+            <span class="price__save" data-price-save>Save 19%</span>
+          </div>
+
+          <div class="buy">
+            <div class="qty" role="group" aria-label="Quantity">
+              <button type="button" aria-label="Decrease quantity" data-qty="-1">−</button>
+              <output data-qty-value>1</output>
+              <button type="button" aria-label="Increase quantity" data-qty="1">+</button>
+            </div>
+            <button class="btn btn--primary btn--lg buy__btn" type="submit" data-bundle-add>Add trio to bag</button>
+          </div>
+          <p class="bundle__fine">Free shipping · 60-day happy-skin guarantee · Refills 30% off</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__top">
+    <div class="footer__brand">
+      <a class="brand brand--light" href="#top" aria-label="Nimbrae, back to top">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="brand-g-foot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E7B8A6"/><stop offset="1" stop-color="#A3C4BC"/></linearGradient></defs>
+          <path d="M16 3S6 14.5 6 20.5a10 10 0 0 0 20 0C26 14.5 16 3 16 3Z" fill="url(#brand-g-foot)"/>
+          <path d="M11.5 21a4.5 4.5 0 0 0 4.5 4.5" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>
+        </svg>
+        <span class="brand__word">nimbrae</span>
+      </a>
+      <p class="footer__tagline">Small-batch skincare for skin that runs on water.</p>
+      <form class="newsletter" data-newsletter novalidate>
+        <label for="nl-email">Get 15% off your first order</label>
+        <div class="newsletter__row">
+          <input id="nl-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" aria-describedby="nl-msg">
+          <button class="btn btn--blush" type="submit">Subscribe</button>
+        </div>
+        <p class="newsletter__msg" id="nl-msg" data-newsletter-msg aria-live="polite"></p>
+      </form>
+    </div>
+
+    <nav class="footer__cols" aria-label="Footer">
+      <div><h3>Shop</h3><ul><li><a href="#bundle">The Dew Trio</a></li><li><a href="#routine">Serums</a></li><li><a href="#routine">Moisturizers</a></li><li><a href="#bundle">Gift cards</a></li></ul></div>
+      <div><h3>Learn</h3><ul><li><a href="#quiz">Skin quiz</a></li><li><a href="#ingredients">Ingredient glossary</a></li><li><a href="#results">Clinical results</a></li><li><a href="#reviews">Reviews</a></li></ul></div>
+      <div><h3>Help</h3><ul><li><a href="#bundle">Shipping and returns</a></li><li><a href="#bundle">Refill program</a></li><li><a href="#top">Contact us</a></li><li><a href="#top">Accessibility</a></li></ul></div>
+    </nav>
+  </div>
+  <p class="footer__word" aria-hidden="true">nimbrae</p>
+  <div class="wrap footer__bottom">
+    <p>© 2026 Nimbrae Skin Co. A fictional brand made for this demo.</p>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+
+<script src="page-skincare-brand.js"></script>
+</body>
+</html>

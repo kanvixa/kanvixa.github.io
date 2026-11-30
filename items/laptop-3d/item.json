@@ -4,7 +4,19 @@
   "kind": "3d-element",
   "category": "3D elements / product showcase",
   "description": "A laptop modeled entirely in code that turns slowly, leans toward the pointer and opens its lid on load. The screen shows a dashboard painted on a 2D canvas, so there are no model files and no images to host.",
-  "tags": ["three.js", "3d", "laptop", "device-mockup", "hero", "product-showcase", "procedural-geometry", "canvas-texture", "drag-to-rotate", "no-build", "dark"],
+  "tags": [
+    "three.js",
+    "3d",
+    "laptop",
+    "device-mockup",
+    "hero",
+    "product-showcase",
+    "procedural-geometry",
+    "canvas-texture",
+    "drag-to-rotate",
+    "no-build",
+    "dark"
+  ],
   "tier": {
     "value": "L",
     "reason": "A complete code-modeled device (rounded slabs, hinge, keyboard and screen textures drawn in canvas, studio reflections) with drag, inertia, keyboard control and full teardown."
@@ -12,31 +24,123 @@
   "free": false,
   "source": {
     "folder": "demos/laptop-3d/",
-    "files": ["index.html", "laptop-3d.js", "laptop-3d.css"],
+    "files": [
+      "index.html",
+      "laptop-3d.js",
+      "laptop-3d.css"
+    ],
     "note": "The module exports CONFIG, mount(root, options) and dispose(). mount returns a teardown function; index.html calls it from an inline module script."
   },
   "files": [
-    { "path": "src/{{brand}}/laptop-3d/laptop-3d.js", "from": "laptop-3d.js", "role": "scene, screen drawing, input, loop, teardown" },
-    { "path": "src/{{brand}}/laptop-3d/laptop-3d.css", "from": "laptop-3d.css", "role": "stage, text overlay, fallback note, state classes" },
-    { "path": "src/{{brand}}/laptop-3d/Laptop3D.<ext>", "from": "index.html", "role": "markup (root, canvas, text, fallback note) plus mount and teardown; extension follows the detected stack (html, jsx, tsx, vue, svelte)" }
+    {
+      "path": "src/{{brand}}/laptop-3d/laptop-3d.js",
+      "from": "laptop-3d.js",
+      "role": "scene, screen drawing, input, loop, teardown"
+    },
+    {
+      "path": "src/{{brand}}/laptop-3d/laptop-3d.css",
+      "from": "laptop-3d.css",
+      "role": "stage, text overlay, fallback note, state classes"
+    },
+    {
+      "path": "src/{{brand}}/laptop-3d/Laptop3D.<ext>",
+      "from": "index.html",
+      "role": "markup (root, canvas, text, fallback note) plus mount and teardown; extension follows the detected stack (html, jsx, tsx, vue, svelte)"
+    }
   ],
   "dependencies": [
-    { "package": "three", "version": "0.185.0", "license": "MIT", "note": "Core plus three/addons/environments/RoomEnvironment.js (reflections generated in code)." },
-    { "package": "@types/three", "version": "match three 0.185.x", "license": "MIT", "note": "Only for TypeScript projects. Not referenced by the source; version not pinned there." }
+    {
+      "package": "three",
+      "version": "0.185.0",
+      "license": "MIT",
+      "note": "Core plus three/addons/environments/RoomEnvironment.js (reflections generated in code)."
+    },
+    {
+      "package": "@types/three",
+      "version": "match three 0.185.x",
+      "license": "MIT",
+      "note": "Only for TypeScript projects. Not referenced by the source; version not pinned there."
+    }
   ],
   "media": [],
   "props": [
-    { "name": "--bg / --text / --accent / --pad", "where": "laptop-3d.css, .laptop-3d", "type": "CSS custom properties", "default": "#0b0c0a / #f1f3ec / #c8f060 / clamp(20px, 5vw, 72px)", "note": "Page colors and the outer margin. The background is a radial gradient that ends in --bg." },
-    { "name": "colors", "where": "laptop-3d.js, CONFIG", "type": "object of CSS colors", "default": "body #70756d, bezel #08090a, keys #1e2023, glow #c8f060, screenBg #10120e, screenPanel #1a1d16, screenText #f1f3ec, screenMuted #8d927f, accent #c8f060", "note": "The five screen colors are handed to drawScreen. Partial overrides are merged." },
-    { "name": "spinSpeed", "where": "laptop-3d.js, CONFIG", "type": "number (rad/s)", "default": "0.22", "note": "Idle turn; 0 stands still." },
-    { "name": "startAngle / tilt", "where": "laptop-3d.js, CONFIG", "type": "number (rad)", "default": "-0.5 / 0.34", "note": "Yaw at mount (and in the still frame) and the fixed pitch toward the viewer." },
-    { "name": "lidAngle / openDuration", "where": "laptop-3d.js, CONFIG", "type": "degrees / seconds", "default": "108 / 1.8", "note": "How far the lid opens on load and how long it takes." },
-    { "name": "pointerTilt / dragSpeed", "where": "laptop-3d.js, CONFIG", "type": "number", "default": "0.12 / 0.008", "note": "Lean toward the pointer at the stage edge (rad, mouse only) and rad per dragged pixel." },
-    { "name": "scale / glowOpacity", "where": "laptop-3d.js, CONFIG", "type": "number", "default": "1.05 / 0.34", "note": "scale is an upper limit: the laptop shrinks to fit narrow stages." },
-    { "name": "drawScreen", "where": "laptop-3d.js, CONFIG", "type": "function (ctx, width, height, colors)", "default": "drawDashboard", "note": "Paints the 1280 x 800 screen canvas once at mount. The default draws a fictional dashboard in English." },
-    { "name": "Wide layout", "where": "laptop-3d.js layout() and laptop-3d.css .is-wide", "type": "coupled values", "default": "root at least 720 px wide and not taller than wide", "note": "The laptop moves right (halfW * 0.3) and the text takes 36% on the left. Change both together." },
-    { "name": "Text", "where": "index.html: .laptop-3d__eyebrow, .laptop-3d__title, .laptop-3d__hint", "type": "HTML", "default": "English placeholder copy", "note": "One eyebrow, one h1 and one instruction line. The hint is hidden in the still frame and in the fallback." },
-    { "name": "maxPixelRatio / reducedMotion / forceFallback", "where": "laptop-3d.js, CONFIG", "type": "number / null or boolean / boolean", "default": "2 / null / false", "note": "Upper limit for devicePixelRatio; null follows the OS setting (read once at mount), true or false forces it; true behaves as if WebGL 2 were missing." }
+    {
+      "name": "--bg / --text / --accent / --pad",
+      "where": "laptop-3d.css, .laptop-3d",
+      "type": "CSS custom properties",
+      "default": "#0b0c0a / #f1f3ec / #c8f060 / clamp(20px, 5vw, 72px)",
+      "note": "Page colors and the outer margin. The background is a radial gradient that ends in --bg."
+    },
+    {
+      "name": "colors",
+      "where": "laptop-3d.js, CONFIG",
+      "type": "object of CSS colors",
+      "default": "body #70756d, bezel #08090a, keys #1e2023, glow #c8f060, screenBg #10120e, screenPanel #1a1d16, screenText #f1f3ec, screenMuted #8d927f, accent #c8f060",
+      "note": "The five screen colors are handed to drawScreen. Partial overrides are merged."
+    },
+    {
+      "name": "spinSpeed",
+      "where": "laptop-3d.js, CONFIG",
+      "type": "number (rad/s)",
+      "default": "0.22",
+      "note": "Idle turn; 0 stands still."
+    },
+    {
+      "name": "startAngle / tilt",
+      "where": "laptop-3d.js, CONFIG",
+      "type": "number (rad)",
+      "default": "-0.5 / 0.34",
+      "note": "Yaw at mount (and in the still frame) and the fixed pitch toward the viewer."
+    },
+    {
+      "name": "lidAngle / openDuration",
+      "where": "laptop-3d.js, CONFIG",
+      "type": "degrees / seconds",
+      "default": "108 / 1.8",
+      "note": "How far the lid opens on load and how long it takes."
+    },
+    {
+      "name": "pointerTilt / dragSpeed",
+      "where": "laptop-3d.js, CONFIG",
+      "type": "number",
+      "default": "0.12 / 0.008",
+      "note": "Lean toward the pointer at the stage edge (rad, mouse only) and rad per dragged pixel."
+    },
+    {
+      "name": "scale / glowOpacity",
+      "where": "laptop-3d.js, CONFIG",
+      "type": "number",
+      "default": "1.05 / 0.34",
+      "note": "scale is an upper limit: the laptop shrinks to fit narrow stages."
+    },
+    {
+      "name": "drawScreen",
+      "where": "laptop-3d.js, CONFIG",
+      "type": "function (ctx, width, height, colors)",
+      "default": "drawDashboard",
+      "note": "Paints the 1280 x 800 screen canvas once at mount. The default draws a fictional dashboard in English."
+    },
+    {
+      "name": "Wide layout",
+      "where": "laptop-3d.js layout() and laptop-3d.css .is-wide",
+      "type": "coupled values",
+      "default": "root at least 720 px wide and not taller than wide",
+      "note": "The laptop moves right (halfW * 0.3) and the text takes 36% on the left. Change both together."
+    },
+    {
+      "name": "Text",
+      "where": "index.html: .laptop-3d__eyebrow, .laptop-3d__title, .laptop-3d__hint",
+      "type": "HTML",
+      "default": "English placeholder copy",
+      "note": "One eyebrow, one h1 and one instruction line. The hint is hidden in the still frame and in the fallback."
+    },
+    {
+      "name": "maxPixelRatio / reducedMotion / forceFallback",
+      "where": "laptop-3d.js, CONFIG",
+      "type": "number / null or boolean / boolean",
+      "default": "2 / null / false",
+      "note": "Upper limit for devicePixelRatio; null follows the OS setting (read once at mount), true or false forces it; true behaves as if WebGL 2 were missing."
+    }
   ],
   "a11y": {
     "reducedMotion": "With prefers-reduced-motion: reduce (or ?reduced in the demo, or reducedMotion: true): one still frame, the lid is already open, the laptop stands at startAngle; no animation loop, no input, the hint line is hidden and the root has is-still. The frame is drawn again on resize.",
@@ -54,5 +158,7 @@
       "With JavaScript off, or if the CDN fails without a bundler, the fallback note stays hidden: the stage shows only the background and the text.",
       "The screen content is a picture: its text is not exposed to assistive technology beyond the aria-label."
     ]
-  }
+  },
+  "fictionalContent": false,
+  "inventedNames": []
 }

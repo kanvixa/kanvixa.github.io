@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Features Bento Grid</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
+<link rel="stylesheet" href="bento-grid-ai.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<main>
+<section class="bento" data-bento data-model="canvas" aria-labelledby="bento-title">
+  <div class="bento__inner">
+
+    <header class="bento__head">
+      <div class="bento__title">
+        <p class="eyebrow">
+          <svg class="eyebrow__logo" viewBox="0 0 32 32" aria-hidden="true">
+            <defs>
+              <linearGradient id="plotwyn-logo-gradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" style="stop-color:var(--accent)"/>
+                <stop offset="1" stop-color="#00B8D9"/>
+              </linearGradient>
+            </defs>
+            <rect width="32" height="32" rx="9" fill="url(#plotwyn-logo-gradient)"/>
+            <path d="M16 6.5l2.3 6.6 6.7 2.4-6.7 2.4L16 24.5l-2.3-6.6L7 15.5l6.7-2.4Z" fill="#fff"/>
+          </svg>
+          <span class="eyebrow__brand">Plotwyn <span class="eyebrow__sub">Studio</span></span>
+          <span class="eyebrow__sep" aria-hidden="true"></span>
+          <span class="eyebrow__muted">What it can do</span>
+        </p>
+        <h2 id="bento-title">From one sentence to a shipped screen, <span class="hl">minus the busywork</span>.</h2>
+      </div>
+      <div class="bento__lede">
+        <p>Plotwyn drafts layouts, listens to feedback, localizes copy and keeps your colors on brand. Press play on any tile to watch it work, then switch models to restyle the grid.</p>
+        <p class="status-pill"><span class="status-pill__dot" aria-hidden="true"></span><span>Running on</span> <strong><span>Plotwyn</span> <span data-model-name>Canvas</span></strong></p>
+      </div>
+    </header>
+
+    <div class="grid">
+
+      <!-- Prompt to wireframe: the signature tile -->
+      <article class="tile tile--wire" data-demo="wire" aria-labelledby="t-wire">
+        <header class="tile__head">
+          <span class="tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 9v11"/></svg></span>
+          <div class="tile__titles">
+            <h3 id="t-wire">Prompt to wireframe</h3>
+            <p>One sentence in, an editable checkout layout out.</p>
+          </div>
+          <button class="play" type="button" data-play aria-label="Replay prompt to wireframe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5Z"/></svg></button>
+        </header>
+
+        <div class="prompt">
+          <svg class="prompt__spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/></svg>
+          <p class="prompt__text"><span data-prompt>A checkout screen for a plant shop with an order summary and express pay</span><span class="caret" aria-hidden="true"></span></p>
+          <span class="prompt__send" data-gen-pill><span class="prompt__spin" aria-hidden="true"></span>Generate</span>
+        </div>
+
+        <div class="art" data-art data-state="done">
+          <div class="art__chrome">
+            <span class="art__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="art__url" aria-hidden="true">frondelle.example.com/checkout</span>
+            <p class="art__status"><span class="art__dot" aria-hidden="true"></span><span role="status" data-art-label>Layout ready</span><span class="art__pct" data-art-pct aria-hidden="true">100%</span></p>
+          </div>
+          <p class="sr-only">Generated wireframe of a plant shop checkout: three plants in the order list, two delivery options, a gift note field and a summary card with a total of $148.00.</p>
+          <div class="art__body" aria-hidden="true">
+            <p class="art__empty">Your layout will appear here</p>
+            <div class="wf">
+              <div class="wf-nav">
+                <span class="wf-b wf-logo" style="--i:0"><i></i>Frondelle</span>
+                <span class="wf-b wf-links" style="--i:1"><i></i><i></i><i></i></span>
+                <span class="wf-b wf-cart" style="--i:2"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Zm3 0V6.5a3 3 0 0 1 6 0V8"/></svg><b>3</b></span>
+              </div>
+              <p class="wf-b wf-promo" style="--i:3">Free delivery on orders over $100</p>
+              <div class="wf-main">
+                <div class="wf-col">
+                  <p class="wf-b wf-h" style="--i:4">Your order</p>
+                  <div class="wf-b wf-item" style="--i:5">
+                    <span class="wf-thumb"><svg viewBox="0 0 24 24"><path d="M12 20v-6M12 14c-5 0-7-3.5-7-7 3.5 0 7 2 7 7Zm0 0c5 0 7-3.5 7-7-3.5 0-7 2-7 7Z"/></svg></span>
+                    <span class="wf-name">Monstera<small>Large · terracotta pot</small></span>
+                    <span class="wf-qty">Qty 1</span>
+                    <span class="wf-price">$64.00</span>
+                  </div>
+                  <div class="wf-b wf-item" style="--i:6">
+                    <span class="wf-thumb"><svg viewBox="0 0 24 24"><path d="M12 20V9M12 12c-3-1-4-4-3-7 3 1 4 4 3 7Zm0 3c3-1 4.5-3.5 3.5-6.5-3 .8-4.5 3.5-3.5 6.5Z"/></svg></span>
+                    <span class="wf-name">Fiddle leaf fig<small>Medium · linen basket</small></span>
+                    <span class="wf-qty">Qty 1</span>
+                    <span class="wf-price">$52.00</span>
+                  </div>
+                  <div class="wf-b wf-item" style="--i:7">
+                    <span class="wf-thumb"><svg viewBox="0 0 24 24"><path d="M8 20c0-6 1-11 2-15 1 4 1.5 9 1.5 15M12.5 20c0-5 1.5-9 3.5-12 .8 4 .5 8 .2 12"/></svg></span>
+                    <span class="wf-name">Snake plant<small>Small · ceramic pot</small></span>
+                    <span class="wf-qty">Qty 2</span>
+                    <span class="wf-price">$32.00</span>
+                  </div>
+                  <div class="wf-b wf-ship" style="--i:8">
+                    <span class="wf-opt is-on">Standard<small>Free · 3–5 days</small></span>
+                    <span class="wf-opt">Next day<small>$9.00 · Tomorrow</small></span>
+                  </div>
+                  <div class="wf-b wf-note" style="--i:9">
+                    <svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4"/></svg>
+                    <span>Add a gift note</span>
+                    <small>Optional</small>
+                  </div>
+                </div>
+                <div class="wf-b wf-sum" style="--i:10">
+                  <p><span>Subtotal</span><span>$148.00</span></p>
+                  <p><span>Shipping</span><span>Free</span></p>
+                  <p class="wf-total"><span>Total</span><span>$148.00</span></p>
+                  <span class="wf-pay">Pay $148.00</span>
+                  <span class="wf-express-label">Express checkout</span>
+                  <span class="wf-express"><i></i><i></i></span>
+                </div>
+              </div>
+              <p class="wf-b wf-foot" style="--i:11">Secure checkout · 30-day plant guarantee</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Voice to brief -->
+      <article class="tile tile--voice" data-demo="voice" aria-labelledby="t-voice">
+        <header class="tile__head">
+          <span class="tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+          <div class="tile__titles">
+            <h3 id="t-voice">Voice to brief</h3>
+            <p>Talk through feedback. Plotwyn turns it into tasks.</p>
+          </div>
+          <button class="play" type="button" data-play aria-label="Replay voice to brief"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5Z"/></svg></button>
+        </header>
+        <div class="voice">
+          <div class="voice__wave" role="img" aria-label="Voice note waveform, 5 seconds"><canvas data-wave></canvas></div>
+          <div class="voice__meta">
+            <span class="voice__avatar" aria-hidden="true">AT</span>
+            <span class="voice__who">Aiko Tan · Design lead</span>
+            <span class="voice__time" data-voice-time>0:05</span>
+          </div>
+          <p class="voice__transcript" data-transcript>Make the hero darker, move pricing above the fold and add a care tip under every plant.</p>
+          <p class="voice__result is-on" data-voice-result><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>3 edits queued on Checkout</p>
+        </div>
+      </article>
+
+      <!-- Model picker: restyles the grid -->
+      <article class="tile tile--model" aria-labelledby="t-model">
+        <header class="tile__head">
+          <span class="tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/><path d="M19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z"/></svg></span>
+          <div class="tile__titles">
+            <h3 id="t-model">Pick a model</h3>
+            <p>Your choice restyles this whole grid.</p>
+          </div>
+        </header>
+        <fieldset class="models" data-model-picker>
+          <legend class="sr-only">Model</legend>
+          <label class="model" style="--c:#00B8D9;--c-on:#14121F">
+            <input type="radio" name="plotwyn-model" value="brisk">
+            <span class="model__dot" aria-hidden="true"></span>
+            <span class="model__txt"><span class="model__name"><span class="model__family">Plotwyn</span> <span data-model-label>Brisk</span></span><span class="model__meta">Quick drafts · 1.2 s</span></span>
+            <span class="model__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          </label>
+          <label class="model" style="--c:#5B3DF5;--c-on:#FFFFFF">
+            <input type="radio" name="plotwyn-model" value="canvas" checked>
+            <span class="model__dot" aria-hidden="true"></span>
+            <span class="model__txt"><span class="model__name"><span class="model__family">Plotwyn</span> <span data-model-label>Canvas</span></span><span class="model__meta">Balanced · default</span></span>
+            <span class="model__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          </label>
+          <label class="model" style="--c:#FFB020;--c-on:#14121F">
+            <input type="radio" name="plotwyn-model" value="atelier">
+            <span class="model__dot" aria-hidden="true"></span>
+            <span class="model__txt"><span class="model__name"><span class="model__family">Plotwyn</span> <span data-model-label>Atelier</span></span><span class="model__meta">Detail pass · 4.8 s</span></span>
+            <span class="model__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          </label>
+        </fieldset>
+      </article>
+
+      <!-- Translation flip -->
+      <article class="tile tile--trans" data-demo="trans" aria-labelledby="t-trans">
+        <header class="tile__head">
+          <span class="tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2M6 5c.5 3 2.5 5.5 5.5 6.5M11 5c-.6 3.4-3 6.4-6.5 7.5M12.5 21l4-10 4 10M14 17.5h5"/></svg></span>
+          <div class="tile__titles">
+            <h3 id="t-trans">Instant localization</h3>
+            <p>Copy in 38 languages, checked against your layout.</p>
+          </div>
+          <button class="play" type="button" data-play aria-label="Replay instant localization"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5Z"/></svg></button>
+        </header>
+        <div class="flip">
+          <div class="flip__card" data-flip-card>
+            <div class="flip__face">
+              <span class="flip__code" data-code>EN</span>
+              <p class="flip__text" data-text>Grow your shop with plants people love.</p>
+            </div>
+            <div class="flip__face flip__face--back" aria-hidden="true">
+              <span class="flip__code" data-code></span>
+              <p class="flip__text" data-text></p>
+            </div>
+          </div>
+        </div>
+        <div class="trans__foot">
+          <ol class="langs" aria-label="Languages">
+            <li data-lang-item>EN</li>
+            <li data-lang-item>ES</li>
+            <li data-lang-item>DE</li>
+            <li data-lang-item>JA</li>
+          </ol>
+          <p class="trans__delta" data-delta>Source text</p>
+        </div>
+      </article>
+
+      <!-- Palette extractor -->
+      <article class="tile tile--pal" data-demo="pal" aria-labelledby="t-pal">
+        <header class="tile__head">
+          <span class="tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 1 9-9c0 2.2-1.8 3.5-4 3.5h-2a2 2 0 0 0-1.5 3.3c.6.8.2 2.2-1.5 2.2Z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="11" cy="7" r="1.2"/><circle cx="16" cy="8.5" r="1.2"/></svg></span>
+          <div class="tile__titles">
+            <h3 id="t-pal">Palette from any image</h3>
+            <p>Drop in a moodboard, get brand-ready swatches.</p>
+          </div>
+          <button class="play" type="button" data-play aria-label="Extract a palette from the next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5Z"/></svg></button>
+        </header>
+        <div class="pal">
+          <div class="pal__img">
+            <canvas data-scene role="img" aria-label="Sample image: Dusk coast"></canvas>
+            <span class="pal__chip" data-scene-name>Dusk coast</span>
+            <div class="pal__marks" data-marks aria-hidden="true"></div>
+            <span class="pal__scan" data-scan aria-hidden="true"></span>
+          </div>
+          <div class="pal__side">
+            <ul class="pal__swatches" data-swatches aria-label="Extracted colors">
+              <li class="swatch-li is-loading" aria-hidden="true"><span class="swatch"><span class="swatch__chip"></span><span class="swatch__bar"></span></span></li>
+              <li class="swatch-li is-loading" aria-hidden="true"><span class="swatch"><span class="swatch__chip"></span><span class="swatch__bar"></span></span></li>
+              <li class="swatch-li is-loading" aria-hidden="true"><span class="swatch"><span class="swatch__chip"></span><span class="swatch__bar"></span></span></li>
+              <li class="swatch-li is-loading" aria-hidden="true"><span class="swatch"><span class="swatch__chip"></span><span class="swatch__bar"></span></span></li>
+              <li class="swatch-li is-loading" aria-hidden="true"><span class="swatch"><span class="swatch__chip"></span><span class="swatch__bar"></span></span></li>
+            </ul>
+            <p class="pal__status" role="status" data-copy-status>Select a swatch to copy its hex code.</p>
+          </div>
+        </div>
+        <template data-swatch-tpl>
+          <li class="swatch-li"><button class="swatch" type="button"><span class="swatch__chip"></span><span class="swatch__hex"></span><span class="swatch__pct"></span><span class="swatch__icon" aria-hidden="true"><svg class="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="i-done" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button></li>
+        </template>
+      </article>
+
+      <!-- Usage meter -->
+      <article class="tile tile--use" data-demo="use" aria-labelledby="t-use">
+        <header class="tile__head">
+          <span class="tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-5"/></svg></span>
+          <div class="tile__titles">
+            <h3 id="t-use">Usage this month</h3>
+            <p>Studio plan · resets in 9 days</p>
+          </div>
+          <button class="play" type="button" data-play aria-label="Replay usage this month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5Z"/></svg></button>
+        </header>
+        <div class="usage">
+          <div class="usage__main">
+            <p class="usage__big"><span data-count data-value="12480">12,480</span> <small>of <span data-num="20000">20,000</span> credits</small></p>
+            <p class="usage__trend"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16l5-5 4 4 7-7M14 8h6v6"/></svg>18% more than last month</p>
+            <div class="meter is-filled" data-meter role="meter" aria-label="Credits used this month" aria-valuemin="0" aria-valuemax="20000" aria-valuenow="12480">
+              <span class="seg" style="--w:31.2%;--k:0"></span>
+              <span class="seg" style="--w:14.55%;--k:1"></span>
+              <span class="seg" style="--w:10.65%;--k:2"></span>
+              <span class="seg" style="--w:6%;--k:3"></span>
+            </div>
+            <ul class="legend">
+              <li><span class="legend__dot" aria-hidden="true"></span><span class="legend__name">Wireframes</span><span class="legend__val" data-count data-value="6240">6,240</span></li>
+              <li><span class="legend__dot" aria-hidden="true"></span><span class="legend__name">Voice</span><span class="legend__val" data-count data-value="2910">2,910</span></li>
+              <li><span class="legend__dot" aria-hidden="true"></span><span class="legend__name">Localization</span><span class="legend__val" data-count data-value="2130">2,130</span></li>
+              <li><span class="legend__dot" aria-hidden="true"></span><span class="legend__name">Palettes</span><span class="legend__val" data-count data-value="1200">1,200</span></li>
+            </ul>
+          </div>
+          <div class="usage__days">
+            <div class="days is-up" data-days role="img" aria-label="Daily credits over the last 14 days, peaking at 820 today">
+              <span class="day" style="--h:51%;--k:0"></span>
+              <span class="day" style="--h:62%;--k:1"></span>
+              <span class="day" style="--h:46%;--k:2"></span>
+              <span class="day" style="--h:74%;--k:3"></span>
+              <span class="day" style="--h:68%;--k:4"></span>
+              <span class="day" style="--h:59%;--k:5"></span>
+              <span class="day" style="--h:85%;--k:6"></span>
+              <span class="day" style="--h:78%;--k:7"></span>
+              <span class="day" style="--h:72%;--k:8"></span>
+              <span class="day" style="--h:63%;--k:9"></span>
+              <span class="day" style="--h:84%;--k:10"></span>
+              <span class="day" style="--h:93%;--k:11"></span>
+              <span class="day" style="--h:87%;--k:12"></span>
+              <span class="day is-today" style="--h:100%;--k:13"></span>
+            </div>
+            <p class="days__cap"><span>Last 14 days</span><span>Projected <span data-num="17800">17,800</span> by reset</span></p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <footer class="bento__foot">
+      <p>© 2026 Plotwyn · Fictional brand created for this demo.</p>
+      <p>Figures, prices and people shown are invented.</p>
+    </footer>
+  </div>
+</section>
+</main>
+<script src="bento-grid-ai.js"></script>
+</body>
+</html>

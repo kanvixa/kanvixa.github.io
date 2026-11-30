@@ -87,5 +87,7 @@
       "Tabs other than the main screen show a placeholder card; they are not implemented in this file.",
       "Not run in a browser by the author: the module was syntax-checked with node --check and everything stated here is read from the code."
     ]
-  }
+  },
+  "fictionalContent": false,
+  "inventedNames": []
 }

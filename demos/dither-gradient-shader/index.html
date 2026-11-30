@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dithered Gradient Shader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="dither-gradient-shader.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<main class="stage">
+  <header class="intro">
+    <h1>Dithered gradient shader</h1>
+    <p>Flowing WebGL gradients quantized through an ordered Bayer matrix: steer the glow with your pointer and switch the matrix size live.</p>
+  </header>
+
+  <div class="workspace">
+    <section class="hero" aria-label="Main view" data-playing="false">
+      <div class="dg-view hero__view" id="dg-hero" data-dither
+           data-colors="#0D0D0D,#4A4AFF,#FF4800,#E8E8E8" data-matrix="2" data-pixel="4" data-seed="0.15"
+           role="img" aria-label="Animated dithered gradient">
+        <canvas aria-hidden="true"></canvas>
+      </div>
+
+      <div class="hero__bar">
+        <p class="chip">
+          <span class="chip__dot" aria-hidden="true"></span>
+          <span id="dg-preset-name">Four-color</span>
+          <span class="swatches" id="dg-hero-swatches" aria-hidden="true"></span>
+        </p>
+        <div class="hero__tools">
+          <p class="chip chip--mono" id="dg-grid">Grid</p>
+          <button class="btn" type="button" id="dg-play" data-state="playing">
+            <svg class="btn__icon btn__icon--pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg>
+            <svg class="btn__icon btn__icon--play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9.5-5.5z"/></svg>
+            <span id="dg-play-label">Pause</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="fallback-note" id="dg-fallback" hidden>WebGL is unavailable, so a static CSS gradient stands in.</p>
+
+      <div class="dock" role="group" aria-label="Shader controls">
+        <div class="control control--matrix">
+          <canvas class="matrix-preview" id="dg-matrix-preview" width="4" height="4" aria-hidden="true"></canvas>
+          <div class="control__body">
+            <div class="control__head">
+              <label for="dg-matrix">Dither matrix</label>
+              <output id="dg-matrix-out" for="dg-matrix">4×4 Bayer · 16 levels</output>
+            </div>
+            <input type="range" id="dg-matrix" min="0" max="4" step="1" value="2">
+            <div class="ticks" id="dg-matrix-ticks" aria-hidden="true">
+              <span>Off</span><span>2</span><span>4</span><span>8</span><span>16</span>
+            </div>
+          </div>
+        </div>
+        <div class="control control--pixel">
+          <div class="control__body">
+            <div class="control__head">
+              <label for="dg-pixel">Pixel size</label>
+              <output id="dg-pixel-out" for="dg-pixel">4 px</output>
+            </div>
+            <input type="range" id="dg-pixel" min="1" max="12" step="1" value="4">
+            <div class="ticks ticks--ends" aria-hidden="true"><span>Fine</span><span>Chunky</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="presets" aria-labelledby="dg-presets-title">
+      <div class="presets__head">
+        <h2 id="dg-presets-title">Presets</h2>
+        <p>Click to load into the main view</p>
+      </div>
+
+      <button class="preset" type="button" aria-pressed="false">
+        <span class="dg-view preset__view" data-dither data-colors="#0D0D0D,#E8E8E8" data-matrix="3" data-pixel="2" data-seed="0.37">
+          <canvas aria-hidden="true"></canvas>
+        </span>
+        <span class="preset__meta">
+          <span class="preset__name">Two-color</span>
+          <span class="preset__spec">1-bit · 8×8 · 2 px</span>
+          <span class="swatches" aria-hidden="true"></span>
+        </span>
+        <span class="preset__badge">In view</span>
+      </button>
+
+      <button class="preset" type="button" aria-pressed="true">
+        <span class="dg-view preset__view" data-dither data-colors="#0D0D0D,#4A4AFF,#FF4800,#E8E8E8" data-matrix="2" data-pixel="4" data-seed="0.71">
+          <canvas aria-hidden="true"></canvas>
+        </span>
+        <span class="preset__meta">
+          <span class="preset__name">Four-color</span>
+          <span class="preset__spec">4 colors · 4×4 · 4 px</span>
+          <span class="swatches" aria-hidden="true"></span>
+        </span>
+        <span class="preset__badge">In view</span>
+      </button>
+
+      <button class="preset" type="button" aria-pressed="false">
+        <span class="dg-view preset__view" data-dither data-colors="#0D0D0D,#4A4AFF,#00FF85" data-matrix="1" data-pixel="8" data-seed="0.52">
+          <canvas aria-hidden="true"></canvas>
+        </span>
+        <span class="preset__meta">
+          <span class="preset__name">Chunky pixels</span>
+          <span class="preset__spec">3 colors · 2×2 · 8 px</span>
+          <span class="swatches" aria-hidden="true"></span>
+        </span>
+        <span class="preset__badge">In view</span>
+      </button>
+    </section>
+  </div>
+</main>
+<script src="dither-gradient-shader.js"></script>
+</body>
+</html>

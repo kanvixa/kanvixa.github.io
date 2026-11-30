@@ -1,0 +1,118 @@
+{
+  "slug": "smartwatch-3d",
+  "title": "3D Smartwatch Showcase",
+  "kind": "3d",
+  "category": "3D Product",
+  "description": "A three.js smartwatch built from primitives. Its face is a live canvas texture that shows the visitor's local time, and visitors can rotate it by drag or keyboard and swap between four band colors and three face styles. A CSS watch carrying the same live face is shown while three.js loads and stays as a flat preview when WebGL2 or the CDN is unavailable, when the WebGL context is lost or when ?fallback=1 is set. A static SVG poster is what remains without JavaScript.",
+  "tags": [
+    "3d",
+    "three.js",
+    "webgl",
+    "smartwatch",
+    "product-viewer",
+    "configurator",
+    "canvas-texture",
+    "drag-rotate",
+    "live-clock"
+  ],
+  "tier": {
+    "value": "L",
+    "reason": "A procedural three.js model with physical materials and a room environment, a 2D canvas face redrawn live as a texture, pointer and keyboard rotation with inertia, a band color tween, a CSS poster that doubles as the no-WebGL fallback, and a context-loss path with full teardown."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/smartwatch-3d/",
+    "files": [
+      "index.html",
+      "smartwatch-3d.css",
+      "smartwatch-3d.js",
+      "pt.js"
+    ],
+    "note": "smartwatch-3d.js is an ES module. It loads three.js 0.185.0 and two addons (RoomEnvironment, BufferGeometryUtils) with dynamic import() through the import map in index.html. Sora comes from Google Fonts. pt.js holds the Brazilian Portuguese strings for the storefront's shared ../i18n.js, which is not part of the item. The module mounts itself on [data-smartwatch]."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/smartwatch-3d.tsx",
+      "from": "index.html",
+      "role": "The component markup: viewer with the dial SVG, the WebGL canvas, the CSS poster watch with its static SVG face, live chip, hint bar, Reset button and screen-reader status, plus the band and face radio groups, the activity rows and the fine print. An effect mounts the engine on a ref and destroys it on unmount. The extension follows the detected stack."
+    },
+    {
+      "path": "components/{{brand}}/smartwatch-3d-engine.ts",
+      "from": "smartwatch-3d.js",
+      "role": "Options, face drawing, createScene, createFallback and mountSmartwatch, exported with no auto-mount at module scope. The extension follows the detected stack."
+    },
+    {
+      "path": "components/{{brand}}/smartwatch-3d.css",
+      "from": "smartwatch-3d.css",
+      "role": "Tokens scoped to the component root, the global @property --glow rule, viewer, poster watch, controls, state classes and the motion rules."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "three",
+      "version": "0.185.0",
+      "license": "MIT",
+      "url": "https://github.com/mrdoob/three.js"
+    },
+    {
+      "name": "Sora (Google Fonts)",
+      "version": "weights 600, 700, 800 requested; 600 and 700 used",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Sora"
+    }
+  ],
+  "props": [
+    { "name": "ROOT_SELECTOR", "where": "smartwatch-3d.js", "type": "string", "default": "'[data-smartwatch]'", "note": "The module auto-mounts on the first match." },
+    { "name": "FONT", "where": "smartwatch-3d.js", "type": "CSS font-family string", "default": "'\"Sora\", ui-sans-serif, system-ui, sans-serif'", "note": "Used for all canvas text. It must name the same family as --font-display in the CSS." },
+    { "name": "FACE_W / FACE_H", "where": "smartwatch-3d.js", "type": "number (px)", "default": "512 / 640", "note": "Must keep the 4:5 ratio of DISPLAY.w : DISPLAY.h and of the .fb-screen canvas (aspect-ratio 4 / 5). The face drawing coordinates assume 512 x 640." },
+    { "name": "FACE_FPS", "where": "smartwatch-3d.js", "type": "number", "default": "30", "note": "Redraw rate of the Analog sweeping second hand and the Bold seconds bar in 3D." },
+    { "name": "COLORS", "where": "smartwatch-3d.js", "type": "object of hex colors", "default": "{ accent: '#FF5E3A', teal: '#00C2A8', ink: '#F2F2F2', dim: '#8C8C93' }", "note": "Coupled with --accent, --teal and --text in the CSS and with the fills of the static SVG poster in index.html." },
+    { "name": "BANDS", "where": "smartwatch-3d.js", "type": "object id -> { name, color, glow }", "default": "ember #FF5E3A/#FF5E3A, lagoon #00C2A8/#00C2A8, graphite #4A4A50/#8A8A92, chalk #E8E5DF/#D9D2C5", "note": "Each id must match a value of an input[name=\"band\"] radio. The swatch --chip inline color should match color." },
+    { "name": "FACES", "where": "smartwatch-3d.js", "type": "object id -> label", "default": "{ arcs: 'Arcs', analog: 'Analog', bold: 'Bold' }", "note": "Ids match the input[name=\"face\"] radio values. drawFace() draws arcs for any id other than analog and bold." },
+    { "name": "DEFAULT_BAND / DEFAULT_FACE", "where": "smartwatch-3d.js", "type": "string", "default": "'ember' / 'arcs'", "note": "Used only when no radio is checked. Coupled with the checked radios, the .viewer --glow/--band defaults (#FF5E3A) and the initial #watch-status text." },
+    { "name": "HEART_RATE / STEPS / BATTERY", "where": "smartwatch-3d.js", "type": "number", "default": "72 / 8412 / 86", "note": "Heart rate and steps appear on the Bold face. Battery appears on the Arcs face, and the poster SVG battery bar is drawn to match." },
+    { "name": "ARC_START / ARC_SWEEP", "where": "smartwatch-3d.js", "type": "radians", "default": "Math.PI * 0.75 / Math.PI * 1.5", "note": "The open 270-degree gauges on the Arcs face." },
+    { "name": "START_YAW / START_PITCH", "where": "smartwatch-3d.js", "type": "radians", "default": "-0.55 / 0.1", "note": "Resting angle, also used by Home and Reset view." },
+    { "name": "ENTRANCE_YAW / ENTRANCE_LIFT", "where": "smartwatch-3d.js", "type": "radians / scene units", "default": "-0.9 / -0.25", "note": "The watch eases out of these offsets when it first appears. Skipped with reduced motion." },
+    { "name": "PITCH_LIMIT", "where": "smartwatch-3d.js", "type": "radians", "default": "0.55" },
+    { "name": "DRAG_SPEED / KEY_STEP", "where": "smartwatch-3d.js", "type": "radians per pixel / radians", "default": "0.008 / 0.26", "note": "Pitch uses 0.6 times each value." },
+    { "name": "INERTIA / FOLLOW", "where": "smartwatch-3d.js", "type": "number 0 to 1 per 60 Hz frame", "default": "0.94 / 0.12" },
+    { "name": "FLOAT_AMPLITUDE / FLOAT_SPEED / SWAY", "where": "smartwatch-3d.js", "type": "number", "default": "0.07 / 0.9 / 0.05", "note": "Idle float and yaw sway, off with reduced motion." },
+    { "name": "RING_FILL_MS", "where": "smartwatch-3d.js", "type": "number (ms)", "default": "1400", "note": "Gauge fill after a face change in 3D." },
+    { "name": "BAND_TWEEN", "where": "smartwatch-3d.js", "type": "number 0 to 1 per 60 Hz frame", "default": "0.08", "note": "Strap color, sheen and rim light lerp." },
+    { "name": "FOV / EXPOSURE / FRAME_RADIUS", "where": "smartwatch-3d.js", "type": "degrees / number / scene units", "default": "30 / 0.95 / 1.62", "note": "FRAME_RADIUS keeps the model inside the frame at any aspect ratio." },
+    { "name": "MAX_DPR", "where": "smartwatch-3d.js", "type": "number", "default": "2" },
+    { "name": "FALLBACK_PARAM", "where": "smartwatch-3d.js", "type": "string", "default": "'fallback'", "note": "?fallback=1 in the page URL forces the CSS watch." },
+    { "name": "CASE / DISPLAY / STRAP / CLASP / PUSHER / PIVOT_Z", "where": "smartwatch-3d.js", "type": "objects of scene units", "default": "CASE { w: 1.38, h: 1.7, r: 0.36, depth: 0.26, bevel: 0.1 }, DISPLAY { w: 1.18, h: 1.475, r: 0.26 }, STRAP { width: 1.22, thickness: 0.11, ry: 1.25, rz: 1.0, zc: -0.75, start: 0.8, steps: 360, sides: 32, ridgeEvery: 6, ridgeDepth: 0.012 }, CLASP { w: 1.3, h: 0.24, r: 0.08, depth: 0.06, bevel: 0.03, sink: 0.04 }, PUSHER { r: 0.055, length: 0.07, ys: [-0.1, -0.38] }, PIVOT_Z 0.55", "note": "Model dimensions. The clasp position and the contact shadow are derived from STRAP." },
+    { "name": "data-value / data-goal / data-color", "where": "index.html, [data-ring] rows", "type": "number / number / CSS color", "default": "412/560/#FF5E3A, 24/30/#00C2A8, 6/8/#F2F2F2", "note": "The first three rows drive the Arcs gauges. The first row drives the Arcs kcal readout and the Analog percentage subdial. The script sets --p and --c on each row for its bar. The static SVG poster dasharrays (55.2, 60, 56.25 of 75) are computed from these values." },
+    { "name": "--canvas-fade / --poster-fade", "where": "smartwatch-3d.css, :root", "type": "CSS time", "default": ".7s / .28s", "note": "The 3D canvas fading in over the poster watch." },
+    { "name": "--accent / --teal / --bg / --text / --muted", "where": "smartwatch-3d.css, :root", "type": "CSS color", "default": "#FF5E3A / #00C2A8 / #0E0E10 / #F2F2F2 / #A6A6AD" },
+    { "name": "--glow / --band", "where": "smartwatch-3d.css, .viewer", "type": "CSS color", "default": "#FF5E3A / #FF5E3A", "note": "applyBand() sets both from BANDS. --glow is registered with @property so it transitions over .9s." }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce, several CSS effects are removed. The entrance rise of the text and controls, the viewer scale-in, the activity bar grow and the canvas scale-in are not applied. The live dot pulse and the loading spinner stop. The transitions on the glow color, the canvas and poster fade, the swatches, the segmented control and the Reset button are removed. In 3D the watch does not float, sway or ease in from its entrance turn, and drags have no inertia: drag, the arrow keys and Home move it directly to the new angle. Band color changes switch at once, and the activity gauges are drawn full with no fill animation. Seconds are hidden on every face (no seconds digits on Arcs, no second hand on Analog, no seconds bar on Bold), so the face changes once a minute. The render loop does not run continuously: a frame is drawn only on drag or key input, resize, band or face change, the minute tick, or the viewer or tab becoming visible again. The CSS fallback face redraws once a minute instead of once a second. The preference is read from matchMedia and applied live when it changes.",
+    "other": [
+      "The 3D viewer is a <section> with tabindex=\"0\" and an aria-label explaining drag, arrow keys and Home. It points with aria-describedby to a visually hidden #watch-status paragraph that names the band, the face and the time, updated on every change and every minute.",
+      "Arrow keys rotate (left/right yaw, up/down pitch within PITCH_LIMIT), Home resets, and a native Reset view button does the same. Under 480 px the button label is visually hidden but keeps its accessible name.",
+      "Band and face are native radio groups inside fieldsets with legends. The inputs are visually hidden, and keyboard focus shows a 2px outline on the swatch chip or the segment.",
+      "The WebGL canvas, the dial SVG, the glow and the poster watch are aria-hidden.",
+      "In the fallback the viewer loses its tabindex, its aria-label becomes \"Horvane One watch preview\", the hint explains that 3D is unavailable, and the Reset button is hidden.",
+      "A global :focus-visible rule draws a 2px outline. The viewer focus outline uses the accent color with a 4px offset.",
+      "Body copy uses #A6A6AD on #0E0E10/#151518 (above 7:1, per the token comment). The selected segment uses #0E0E10 on #FF5E3A (about 6:1).",
+      "The animation loop stops while the tab is hidden or the viewer is off screen (IntersectionObserver, 80px margin). The fallback timer stops in the same cases."
+    ],
+    "gaps": [
+      "Rotation and option changes are not announced: #watch-status is referenced with aria-describedby, not exposed as a live region.",
+      "Outside reduced motion, the 3D watch floats continuously while visible and the live dot pulses forever, with no pause control.",
+      "On touch screens vertical drags scroll the page (touch-action: pan-y), so tilting works only with a mouse or pen drag or the arrow keys.",
+      "Browsers without :has() do not tint the selected swatch background (the chip ring still marks it). Without @property support the glow color changes with no transition.",
+      "Without JavaScript the static 10:09 poster shows and the radios have no effect.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Horvane",
+    "Horvane One"
+  ]
+}

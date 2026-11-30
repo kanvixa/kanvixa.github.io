@@ -1,0 +1,124 @@
+{
+  "slug": "integrations-orbit-hub",
+  "title": "Integrations Orbit Hub",
+  "kind": "section",
+  "category": "Feature Sections",
+  "description": "A dark integrations section where thirteen app icons circle a central hub on two counter-rotating rings, while cyan events and purple actions pulse along curved canvas lines in both directions. Search, suggestion chips and a detail card let visitors pick an app, read its trigger and action, and connect or disconnect it with a simulated 900 ms handshake. On phones an alphabetical list joins the orbit, and a pause button, an off-screen check and a reduced-motion mode stop the animation.",
+  "tags": [
+    "integrations",
+    "orbit",
+    "canvas",
+    "search",
+    "feature-section",
+    "saas",
+    "dark",
+    "data-flow",
+    "interactive"
+  ],
+  "tier": {
+    "value": "L",
+    "reason": "Rich section with a canvas 2D simulation (two rings, curved lines, two-way pulses, ripples), live search with keyboard shortcuts, a stateful detail card with a simulated connect flow, a responsive list view and full loop control."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/integrations-orbit-hub/",
+    "files": [
+      "index.html",
+      "integrations-orbit-hub.css",
+      "integrations-orbit-hub.js",
+      "pt.js"
+    ],
+    "note": "index.html holds the section markup and loads the Bricolage Grotesque font from Google Fonts. All styles are in integrations-orbit-hub.css (the first two rules style the demo page only). integrations-orbit-hub.js builds the orbit buttons and list rows from the APPS array, drives the canvas and returns a teardown from initOrbitHub. pt.js and the shared ../i18n.js only supply the Portuguese translation; the script falls back to English when window.kxT is missing."
+  },
+  "files": [
+    {
+      "path": "sections/{{brand}}/integrations-orbit-hub.tsx",
+      "from": "index.html",
+      "role": "the section markup (header, search, suggestion chips, detail card, orbit stage with canvas and hub logo, list, fine print) with every data-* hook, mounting the engine in an effect and calling its teardown on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "sections/{{brand}}/integrations-orbit-hub-engine.ts",
+      "from": "integrations-orbit-hub.js",
+      "role": "the option constants, the APPS data and initOrbitHub(root) exported as a function that returns destroy() (extension follows the detected stack)"
+    },
+    {
+      "path": "sections/{{brand}}/integrations-orbit-hub.css",
+      "from": "integrations-orbit-hub.css",
+      "role": "all .ioh rules, the container query, the responsive breakpoints and the ioh-spin, ioh-ping and ioh-swap keyframes, with class names left unhashed because the script creates and toggles them"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Bricolage Grotesque (Google Fonts)",
+      "version": "Google Fonts CSS2 API, variable axes opsz 12..96 and wght 500..800, display=swap",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+    }
+  ],
+  "props": [
+    { "name": "ROOT_SELECTOR", "where": "integrations-orbit-hub.js", "type": "string", "default": "'[data-orbit-hub]'", "note": "Every match gets its own instance at load." },
+    { "name": "APPS", "where": "integrations-orbit-hub.js", "type": "array of { id, name, ring, hue, cat, blurb, trigger, action, sync, teams, glyph }", "default": "13 apps: 5 on ring 0 (inner), 8 on ring 1 (outer)", "note": "glyph is a list of SVG path d strings on a 24x24 viewBox. cat, blurb, trigger and action go through kxT and need pt.js entries when translated." },
+    { "name": "DEFAULT_SELECTED", "where": "integrations-orbit-hub.js", "type": "app id", "default": "'tillwren'", "note": "An id not found in APPS starts on the empty card state. The static card markup in index.html shows Tillwren; it is overwritten at start." },
+    { "name": "DEFAULT_CONNECTED", "where": "integrations-orbit-hub.js", "type": "array of app ids", "default": "['huddlecast', 'pipewell', 'stashgrid']" },
+    { "name": "ORBIT_SPEED", "where": "integrations-orbit-hub.js", "type": "[number, number] rad/s", "default": "[0.07, -0.045]", "note": "Inner ring, outer ring; a negative value turns counter-clockwise." },
+    { "name": "RING_START", "where": "integrations-orbit-hub.js", "type": "[number, number] radians", "default": "[-Math.PI / 2, -Math.PI / 2 + Math.PI / 8]" },
+    { "name": "INNER_RATIO / RING_GAP", "where": "integrations-orbit-hub.js", "type": "number / px", "default": "0.6 / 10" },
+    { "name": "LABEL_FLIP", "where": "integrations-orbit-hub.js", "type": "number", "default": "0.45", "note": "Icons lower than this share of the outer radius get is-low and show their label above." },
+    { "name": "SPIN_EASE", "where": "integrations-orbit-hub.js", "type": "number (1/s)", "default": "4", "note": "How fast the rings brake on hover or keyboard focus and pick up again." },
+    { "name": "CURVE / SWEEP_ARC / SWEEP_STEPS", "where": "integrations-orbit-hub.js", "type": "number", "default": "0.12 / 1.1 / 10" },
+    { "name": "PULSE_SPEED / PULSE_TAIL", "where": "integrations-orbit-hub.js", "type": "px/s / px", "default": "130 / 48" },
+    { "name": "AMBIENT_RATE / CONNECTED_BOOST / SELECTED_RATE", "where": "integrations-orbit-hub.js", "type": "pulses per second / multiplier / pulses per second", "default": "0.14 / 2 / 2.4" },
+    { "name": "CONNECT_BURST / MAX_PULSES", "where": "integrations-orbit-hub.js", "type": "integer", "default": "5 / 70" },
+    { "name": "RIPPLE_LIFE / RIPPLE_GROW / MAX_RIPPLES", "where": "integrations-orbit-hub.js", "type": "s / px / integer", "default": "1.1 / 34 / 6" },
+    { "name": "DRAW_IN_MS / CONNECT_DELAY_MS", "where": "integrations-orbit-hub.js", "type": "ms", "default": "650 / 900" },
+    { "name": "MAX_DT / DPR_CAP", "where": "integrations-orbit-hub.js", "type": "s / number", "default": "0.05 / 2" },
+    { "name": "COUNTER_START", "where": "integrations-orbit-hub.js", "type": "integer", "default": "2481903", "note": "The markup shows 2,481,903 until the script formats it; change both together." },
+    { "name": "COLOR_IN / COLOR_OUT / COLOR_HUB", "where": "integrations-orbit-hub.js", "type": "hex color (#RRGGBB only, parsed by rgba())", "default": "'#22D3EE' / '#A855F7' / '#F59E0B'", "note": "Coupled with --ioh-cyan, --ioh-purple and --ioh-amber, the rgba(34,211,238,…) literals in the CSS and in drawLines(), the hub logo gradient stops and the .ioh-connect gradient." },
+    { "name": "--ioh-bg / --ioh-text / --ioh-muted / --ioh-placeholder", "where": "integrations-orbit-hub.css, .ioh", "type": "CSS color", "default": "#07090F / #E5E7EB / #9AA3B2 / #7D8697", "note": "The demo body background #07090F repeats --ioh-bg." },
+    { "name": "--ioh-cyan / --ioh-cyan-soft / --ioh-purple / --ioh-purple-soft / --ioh-amber", "where": "integrations-orbit-hub.css, .ioh", "type": "CSS color", "default": "#22D3EE / #67E8F9 / #A855F7 / #C084FC / #F59E0B" },
+    { "name": "--ioh-radius / --ioh-ease", "where": "integrations-orbit-hub.css, .ioh", "type": "CSS length / easing", "default": "20px / cubic-bezier(.22,1,.36,1)" },
+    { "name": "--ioh-display / --ioh-sans / --ioh-mono", "where": "integrations-orbit-hub.css, .ioh", "type": "font stack", "default": "\"Bricolage Grotesque\",ui-sans-serif,system-ui,sans-serif / system UI stack / system mono stack" },
+    { "name": "--ioh-stage-max / --ioh-copy-max / --ioh-pad-x", "where": "integrations-orbit-hub.css, .ioh", "type": "CSS length", "default": "600px / 460px / clamp(16px,4vw,56px)" },
+    { "name": "--hue", "where": "set by the script on each orbit slot, list row and the card from APPS[].hue", "type": "CSS color", "default": "var(--ioh-cyan) on .ioh-card before a selection" }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the requestAnimationFrame loop never starts: the rings stay at their start angles, no pulses, ripples or ring sweeps move, and the events counter stays at its start value. The canvas is drawn once per change, with the selected connection line drawn in full and two still glow dots on it (cyan at 36%, purple at 64% of the way... see note) showing two-way flow. CSS removes every animation inside .ioh (hub ring spin, live dot ping, card swap, connect spinner) and shortens transitions to .01ms, the icon hover scale is removed, the Pause motion button is hidden, and the list-row scroll back to the card jumps instead of scrolling smoothly. Selecting, searching, connecting and disconnecting all still work. The script also follows live changes of the media query.",
+    "other": [
+      "Native <section> labelled by its h2; the search input has a visually hidden <label>, the clear button has aria-label=\"Clear search\" and the suggestion chips sit in a group labelled \"Suggested searches\".",
+      "Orbit icons and list rows are native buttons with aria-pressed; orbit icons get an aria-label of name, category and \"connected\" when linked. Tab follows the rings, inner ring first.",
+      "Icons that do not match the search are dimmed, set inert and removed from the tab order; Enter in the search field selects the first match and Escape clears it.",
+      "A visually hidden role=\"status\" region announces the search result count (after 400 ms), selection by Enter, and connect or disconnect results.",
+      "The Connect button is described by the app name and sets aria-busy while connecting.",
+      "Hovering an icon or keyboard focus inside the orbit brakes the rings, and the Pause motion button stops all motion; the loop also stops when the tab is hidden or the orbit is off screen.",
+      "The canvas, the hub logo and decorative icons are aria-hidden.",
+      ":focus-visible draws a 2px outline in the text color (offset 3px; 5px around orbit tiles).",
+      "Body text #E5E7EB and muted text #9AA3B2 on the #07090F background (muted text calculated at about 7.8:1)."
+    ],
+    "gaps": [
+      "Not tested with a screen reader.",
+      "Selecting an app by click updates the card without an announcement; only Enter in the search field announces the selection.",
+      "The data flow drawn on the canvas has no text equivalent beyond the legend and the events counter.",
+      "Between 641 px and 900 px only the orbit offers selection; at 640 px and below the orbit and the list are both present, so every app is reachable twice by Tab.",
+      "In orbits narrower than 440 px the hover labels and the hub wordmark are hidden; names remain in the aria-labels and the list.",
+      "Without JavaScript, or when the canvas 2D context is unavailable, the orbit shows only the hub, the list is empty and the card shows static Tillwren content with a Connect button that does nothing.",
+      "Browsers without color-mix() lose the tinted tile glows; browsers without inert rely on tabIndex -1 alone."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Relayvane",
+    "Payloom",
+    "Huddlecast",
+    "Pipewell",
+    "Quillbox",
+    "Tallyfern",
+    "Parcelwing",
+    "Calendrop",
+    "Ticketmoss",
+    "Stashgrid",
+    "Tillwren",
+    "Chartlark",
+    "Formkite",
+    "Mergefinch"
+  ]
+}

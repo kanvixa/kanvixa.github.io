@@ -110,5 +110,7 @@
       "Every button is measured with getBoundingClientRect on each frame while the spring runs; fine for a few buttons, not for dozens.",
       "Not run in a browser by the author; not tested with a screen reader."
     ]
-  }
+  },
+  "fictionalContent": false,
+  "inventedNames": []
 }

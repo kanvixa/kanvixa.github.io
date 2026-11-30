@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Player Trading Card that Flips to Stats</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
+<link rel="stylesheet" href="player-card-flip-stats.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+
+<!-- Shared artwork: court lines, hoop, a portrait bust, a headband and a ball, reused by every card through <use>. -->
+<svg class="pc-sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="pc-court" fill="none" stroke="currentColor">
+      <path d="M-40 266Q100 186 240 266" stroke-width="1.5"/>
+      <path d="M56 266L68 224H132L144 266" stroke-width="1.5"/>
+      <ellipse cx="100" cy="224" rx="32" ry="7" stroke-width="1.5"/>
+      <path d="M26 152L48 104M18 192L36 152M60 92L74 62M150 170L166 134M168 224L182 190" stroke-width="1.2" stroke-linecap="round" stroke-opacity=".7"/>
+    </g>
+    <g id="pc-hoop">
+      <rect x="190" y="0" width="6" height="64" rx="2" fill="currentColor"/>
+      <path d="M190 46h-4" stroke="currentColor" stroke-width="3"/>
+      <ellipse cx="166" cy="46" rx="21" ry="4" fill="none" stroke="currentColor" stroke-width="3"/>
+      <path d="M146 48L155 76M156 49.5L161 77M166 50V78M176 49.5L171 77M186 48L177 76M150 61H182M154 72H178" fill="none" stroke="currentColor" stroke-width="1.1" stroke-opacity=".75"/>
+    </g>
+    <!-- Portrait bust in a tank jersey: silhouette in currentColor, jersey in --jersey, trim in --trim -->
+    <g id="pc-bust">
+      <path fill="currentColor" d="M88 128H112L115 158H85Z"/>
+      <path fill="currentColor" d="M24 262C22 222 30 193 56 181C70 175 80 167 86 155H114C120 167 130 175 144 181C170 193 178 222 176 262Z"/>
+      <path fill="currentColor" d="M100 81C114 81 124 93 124 108C124 124 115 136 100 137C85 136 76 124 76 108C76 93 86 81 100 81Z"/>
+      <ellipse fill="currentColor" cx="76.5" cy="111" rx="4" ry="7"/>
+      <ellipse fill="currentColor" cx="123.5" cy="111" rx="4" ry="7"/>
+      <path style="fill:var(--jersey)" d="M58 183C68 205 68 236 62 262H138C132 236 132 205 142 183C130 177 121 169 116 158L100 179L84 158C79 169 70 177 58 183Z"/>
+      <path style="stroke:var(--trim)" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M84 158L100 179L116 158M58 183C68 205 68 236 62 262M142 183C132 205 132 236 138 262"/>
+    </g>
+    <path id="pc-band" d="M78 101Q100 91 122 101" fill="none" style="stroke:var(--trim)" stroke-width="6" stroke-linecap="round"/>
+    <g id="pc-ball">
+      <circle r="22" style="fill:var(--ball)"/>
+      <path d="M-22 0H22M0-22V22M-15.5-15.5q15.5 15.5 0 31M15.5-15.5q-15.5 15.5 0 31" fill="none" stroke="#0B0A1A" stroke-width="1.8" stroke-opacity=".55"/>
+    </g>
+  </defs>
+</svg>
+
+<main class="stage">
+  <header class="intro">
+    <h1>Player cards that flip to stats</h1>
+    <p>Collectible basketball cards with a foil sheen that reacts to movement, in three rarities. Move the pointer to tilt a card, then click, tap or press Enter to flip between the front and the stats.</p>
+  </header>
+
+  <section class="deck" aria-label="Card rarities">
+
+    <!-- ===================== Base (starts on the stats side) ===================== -->
+    <figure class="slot" data-rarity="base">
+      <div class="pcard is-flipped" data-player-card data-team="starwicks" data-player="Tavi Rendell" style="--i:0">
+        <div class="pcard__tilt">
+          <div class="pcard__inner">
+            <div class="pcard__face pcard__face--front" aria-hidden="true">
+              <div class="pcard__art">
+                <span class="art__num" aria-hidden="true">4</span>
+                <svg class="art__fig" viewBox="0 0 200 260" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+                  <use href="#pc-court" class="art__court"/>
+                  <g class="art__far"><use href="#pc-hoop" class="art__hoop"/></g>
+                  <g class="art__near">
+                    <g class="art__rim" transform="translate(-2.5 -2)"><use href="#pc-bust"/><use href="#pc-ball" x="34" y="236"/></g>
+                    <g class="art__body"><use href="#pc-bust"/><use href="#pc-band"/><use href="#pc-ball" x="34" y="236"/><text class="art__jnum" x="100" y="234" text-anchor="middle">4</text></g>
+                  </g>
+                </svg>
+                <span class="art__rarity">Base</span>
+                <span class="art__serial"><small>No.</small>412/999</span>
+                <span class="art__series">Glintora Series '26</span>
+              </div>
+              <div class="pcard__stripe"><span>Kestrel Bay Starwicks</span></div>
+              <div class="pcard__plate">
+                <div class="pcard__who">
+                  <h2 class="pcard__name"><span class="name__first">Tavi</span> Rendell</h2>
+                  <p class="pcard__meta"><span>#4</span><span>Point guard</span></p>
+                </div>
+                <svg class="pcard__emblem" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                  <circle cx="16" cy="16" r="15" fill="#2A5CF0"/>
+                  <path d="M6 22L17 13" stroke="#5CF2FF" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M8 26L18 18" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-opacity=".7"/>
+                  <path d="M21 6.5l1.8 3.7 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z" fill="#FFFFFF"/>
+                </svg>
+              </div>
+              <span class="fx fx--foil" aria-hidden="true"></span>
+              <span class="fx fx--sparkle" aria-hidden="true"></span>
+              <span class="fx fx--glare" aria-hidden="true"></span>
+            </div>
+
+            <div class="pcard__face pcard__face--back" aria-hidden="false">
+              <div class="back__head">
+                <div>
+                  <p class="back__name"><span class="name__first">Tavi</span> Rendell</p>
+                  <p class="back__meta"><span>#4</span><span>Point guard</span><span>Kestrel Bay Starwicks</span></p>
+                </div>
+                <span class="back__serial">412/999</span>
+              </div>
+              <div class="back__season">
+                <p class="back__label"><span>2025–26 season</span><span>71 games</span></p>
+                <dl class="statline">
+                  <div><dt><abbr title="Points per game">PTS</abbr></dt><dd data-num="18.6">18.6</dd></div>
+                  <div><dt><abbr title="Assists per game">AST</abbr></dt><dd data-num="9.2">9.2</dd></div>
+                  <div><dt><abbr title="Rebounds per game">REB</abbr></dt><dd data-num="4.1">4.1</dd></div>
+                  <div><dt><abbr title="Steals per game">STL</abbr></dt><dd data-num="2.0">2.0</dd></div>
+                  <div><dt><abbr title="Three-point percentage">3P%</abbr></dt><dd data-num="39.4">39.4</dd></div>
+                </dl>
+              </div>
+              <div class="radar" data-radar data-draw data-values="78,94,81,52,84,91"></div>
+              <div class="career">
+                <p class="career__label"><span>Career PPG</span><span>5 seasons</span></p>
+                <div class="spark" data-spark data-draw data-values="9.8,12.4,15.1,17.0,18.6"></div>
+                <p class="career__now" data-num="18.6">18.6</p>
+              </div>
+              <p class="note"><strong>Scouting note</strong> Sets the pace and lives in the passing lanes. Reads the second rotation before it comes; still adding strength to finish through contact.</p>
+              <span class="fx fx--foil" aria-hidden="true"></span>
+              <span class="fx fx--glare" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+        <button class="pcard__hit" type="button" aria-label="Show front"></button>
+      </div>
+      <figcaption class="slot__cap">
+        <span class="slot__tier">Base</span>
+        <span class="slot__desc">Matte card stock with a soft gloss sheen</span>
+      </figcaption>
+    </figure>
+
+    <!-- ===================== Holo Rare ===================== -->
+    <figure class="slot" data-rarity="holo">
+      <div class="pcard" data-player-card data-team="tidecallers" data-player="Marlo Keene" style="--i:1">
+        <div class="pcard__tilt">
+          <div class="pcard__inner">
+            <div class="pcard__face pcard__face--front">
+              <div class="pcard__art">
+                <span class="art__num" aria-hidden="true">23</span>
+                <svg class="art__fig" viewBox="0 0 200 260" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+                  <use href="#pc-court" class="art__court"/>
+                  <g class="art__far"><use href="#pc-hoop" class="art__hoop"/></g>
+                  <g class="art__near">
+                    <g class="art__rim" transform="translate(-2.5 -2)"><use href="#pc-bust"/><use href="#pc-ball" x="166" y="234"/></g>
+                    <g class="art__body"><use href="#pc-bust"/><use href="#pc-ball" x="166" y="234"/><text class="art__jnum" x="100" y="234" text-anchor="middle">23</text></g>
+                  </g>
+                </svg>
+                <span class="art__rarity">Holo Rare</span>
+                <span class="art__serial"><small>No.</small>23/99</span>
+                <span class="art__series">Glintora Series '26</span>
+              </div>
+              <div class="pcard__stripe"><span>Saltmere Tidecallers</span></div>
+              <div class="pcard__plate">
+                <div class="pcard__who">
+                  <h2 class="pcard__name"><span class="name__first">Marlo</span> Keene</h2>
+                  <p class="pcard__meta"><span>#23</span><span>Wing</span></p>
+                </div>
+                <svg class="pcard__emblem" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                  <circle cx="16" cy="16" r="15" fill="#FF7AE6"/>
+                  <circle cx="16" cy="10" r="3" fill="#0B0A1A"/>
+                  <path d="M5 18c2.2-3 4.4-3 6.6 0s4.4 3 6.6 0 4.4-3 6.6 0" fill="none" stroke="#0B0A1A" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M8.4 23.6c2.2-2 4.4-2 6.6 0s4.4 2 6.6 0" fill="none" stroke="#0B0A1A" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="fx fx--foil" aria-hidden="true"></span>
+              <span class="fx fx--sparkle" aria-hidden="true"></span>
+              <span class="fx fx--glare" aria-hidden="true"></span>
+            </div>
+
+            <div class="pcard__face pcard__face--back" aria-hidden="true">
+              <div class="back__head">
+                <div>
+                  <p class="back__name"><span class="name__first">Marlo</span> Keene</p>
+                  <p class="back__meta"><span>#23</span><span>Wing</span><span>Saltmere Tidecallers</span></p>
+                </div>
+                <span class="back__serial">23/99</span>
+              </div>
+              <div class="back__season">
+                <p class="back__label"><span>2025–26 season</span><span>64 games</span></p>
+                <dl class="statline">
+                  <div><dt><abbr title="Points per game">PTS</abbr></dt><dd data-num="27.4">27.4</dd></div>
+                  <div><dt><abbr title="Rebounds per game">REB</abbr></dt><dd data-num="8.1">8.1</dd></div>
+                  <div><dt><abbr title="Assists per game">AST</abbr></dt><dd data-num="5.6">5.6</dd></div>
+                  <div><dt><abbr title="Steals per game">STL</abbr></dt><dd data-num="1.7">1.7</dd></div>
+                  <div><dt><abbr title="Field goal percentage">FG%</abbr></dt><dd data-num="51.2">51.2</dd></div>
+                </dl>
+              </div>
+              <div class="radar" data-radar data-draw data-values="90,74,77,81,96,85"></div>
+              <div class="career">
+                <p class="career__label"><span>Career PPG</span><span>6 seasons</span></p>
+                <div class="spark" data-spark data-draw data-values="12.1,16.4,19.8,22.5,25.0,27.4"></div>
+                <p class="career__now" data-num="27.4">27.4</p>
+              </div>
+              <p class="note"><strong>Scouting note</strong> Explosive finisher above the rim with a sudden first step. The left-wing pull-up has grown two seasons running; next goal is guarding the point of attack all night.</p>
+              <span class="fx fx--foil" aria-hidden="true"></span>
+              <span class="fx fx--sparkle" aria-hidden="true"></span>
+              <span class="fx fx--glare" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+        <button class="pcard__hit" type="button" aria-label="Show stats"></button>
+      </div>
+      <figcaption class="slot__cap">
+        <span class="slot__tier">Holo Rare</span>
+        <span class="slot__desc">Prismatic foil frame, numbered to 99</span>
+      </figcaption>
+    </figure>
+
+    <!-- ===================== Gold Signature ===================== -->
+    <figure class="slot" data-rarity="gold">
+      <div class="pcard" data-player-card data-team="embercats" data-player="Ines Valcourt" style="--i:2">
+        <div class="pcard__tilt">
+          <div class="pcard__inner">
+            <div class="pcard__face pcard__face--front">
+              <div class="pcard__art">
+                <span class="art__num" aria-hidden="true">11</span>
+                <svg class="art__fig" viewBox="0 0 200 260" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+                  <g transform="matrix(-1 0 0 1 200 0)">
+                    <use href="#pc-court" class="art__court"/>
+                    <g class="art__far"><use href="#pc-hoop" class="art__hoop"/></g>
+                  </g>
+                  <g class="art__near">
+                    <g class="art__rim" transform="translate(-2.5 -2)"><use href="#pc-bust"/></g>
+                    <g class="art__body"><use href="#pc-bust"/><use href="#pc-band"/><text class="art__jnum" x="100" y="234" text-anchor="middle">11</text></g>
+                  </g>
+                </svg>
+                <svg class="art__sig" viewBox="0 0 240 80" aria-hidden="true" focusable="false">
+                  <path class="sig__stroke sig__shadow" pathLength="100" d="M20 54C26 38 31 24 34 26C37 29 29 50 27 60M42 36l1.5-.5M40 47C42 54 44 57 46 51C48 45 52 41 56 43C60 46 56 56 60 56C64 56 67 47 71 45C76 43 80 46 77 50C74 54 68 53 72 48C76 44 84 50 90 52C96 54 101 46 105 44C101 50 99 57 106 56C113 55 117 46 121 40M130 24C135 38 140 50 146 58C152 46 160 31 172 20M180 54l1 0M30 66C84 72 152 68 224 50"/>
+                  <path class="sig__stroke sig__ink" pathLength="100" d="M20 54C26 38 31 24 34 26C37 29 29 50 27 60M42 36l1.5-.5M40 47C42 54 44 57 46 51C48 45 52 41 56 43C60 46 56 56 60 56C64 56 67 47 71 45C76 43 80 46 77 50C74 54 68 53 72 48C76 44 84 50 90 52C96 54 101 46 105 44C101 50 99 57 106 56C113 55 117 46 121 40M130 24C135 38 140 50 146 58C152 46 160 31 172 20M180 54l1 0M30 66C84 72 152 68 224 50"/>
+                </svg>
+                <span class="art__rarity">Gold Signature</span>
+                <span class="art__serial"><small>No.</small>07/10</span>
+                <span class="art__series">Glintora Series '26</span>
+              </div>
+              <div class="pcard__stripe"><span>Highwater Embercats</span></div>
+              <div class="pcard__plate">
+                <div class="pcard__who">
+                  <h2 class="pcard__name"><span class="name__first">Ines</span> Valcourt</h2>
+                  <p class="pcard__meta"><span>#11</span><span>Center</span></p>
+                </div>
+                <svg class="pcard__emblem" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                  <path d="M16 1.5L29 9v14L16 30.5 3 23V9z" fill="#0B0A1A" stroke="#FFD86B" stroke-width="1.6"/>
+                  <path d="M9 21V11l4 4h6l4-4v10l-7 4z" fill="#FFD86B"/>
+                  <circle cx="13.2" cy="18" r="1.2" fill="#0B0A1A"/>
+                  <circle cx="18.8" cy="18" r="1.2" fill="#0B0A1A"/>
+                </svg>
+              </div>
+              <span class="fx fx--foil" aria-hidden="true"></span>
+              <span class="fx fx--sparkle" aria-hidden="true"></span>
+              <span class="fx fx--glare" aria-hidden="true"></span>
+            </div>
+
+            <div class="pcard__face pcard__face--back" aria-hidden="true">
+              <div class="back__head">
+                <div>
+                  <p class="back__name"><span class="name__first">Ines</span> Valcourt</p>
+                  <p class="back__meta"><span>#11</span><span>Center</span><span>Highwater Embercats</span></p>
+                </div>
+                <span class="back__serial">07/10</span>
+              </div>
+              <div class="back__season">
+                <p class="back__label"><span>2025–26 season</span><span>70 games</span></p>
+                <dl class="statline">
+                  <div><dt><abbr title="Points per game">PTS</abbr></dt><dd data-num="21.8">21.8</dd></div>
+                  <div><dt><abbr title="Rebounds per game">REB</abbr></dt><dd data-num="13.4">13.4</dd></div>
+                  <div><dt><abbr title="Assists per game">AST</abbr></dt><dd data-num="3.9">3.9</dd></div>
+                  <div><dt><abbr title="Blocks per game">BLK</abbr></dt><dd data-num="2.6">2.6</dd></div>
+                  <div><dt><abbr title="Field goal percentage">FG%</abbr></dt><dd data-num="58.7">58.7</dd></div>
+                </dl>
+              </div>
+              <div class="radar" data-radar data-draw data-values="72,70,93,95,82,88"></div>
+              <div class="career">
+                <p class="career__label"><span>Career PPG</span><span>7 seasons</span></p>
+                <div class="spark" data-spark data-draw data-values="8.2,11.9,14.6,17.3,19.5,20.4,21.8"></div>
+                <p class="career__now" data-num="21.8">21.8</p>
+              </div>
+              <p class="note"><strong>Scouting note</strong> Owns the paint on both ends. Soft touch out to 15 feet and a sharp passer on the short roll; the league's most feared rim protector two seasons running.</p>
+              <span class="fx fx--foil" aria-hidden="true"></span>
+              <span class="fx fx--sparkle" aria-hidden="true"></span>
+              <span class="fx fx--glare" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+        <button class="pcard__hit" type="button" aria-label="Show stats"></button>
+      </div>
+      <figcaption class="slot__cap">
+        <span class="slot__tier">Gold Signature</span>
+        <span class="slot__desc">Gold foil with an on-card autograph</span>
+      </figcaption>
+    </figure>
+
+  </section>
+
+  <p class="fineprint">Players, teams and the Glintora card series are fictional, created for this demo.</p>
+</main>
+
+<script src="player-card-flip-stats.js"></script>
+</body>
+</html>

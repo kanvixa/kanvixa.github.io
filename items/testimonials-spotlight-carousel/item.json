@@ -1,0 +1,201 @@
+{
+  "slug": "testimonials-spotlight-carousel",
+  "title": "Spotlight Testimonial Carousel",
+  "kind": "section",
+  "category": "Social Proof",
+  "description": "A full-viewport testimonial section where a coral spotlight glides across a deep plum panel to a new spot for every story, the quote sharpens in word by word and a result card shows the headline figure with before-and-after bars. Autoplay runs on a 7-second timer drawn as a progress ring around the active avatar. It pauses on mouse hover, on keyboard focus, off screen, in a hidden tab and from a Pause button, and it supports arrows, avatar buttons, arrow keys and touch swipe.",
+  "tags": [
+    "testimonials",
+    "carousel",
+    "social-proof",
+    "spotlight",
+    "autoplay",
+    "swipe",
+    "@property",
+    "svg-avatars",
+    "google-fonts"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "One section with real carousel logic: a requestAnimationFrame autoplay timer with several pause conditions, a two-phase slide swap with a staggered word reveal, keyboard and swipe navigation, live-region switching and a destroy() teardown."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/testimonials-spotlight-carousel/",
+    "files": [
+      "index.html",
+      "testimonials-spotlight-carousel.css",
+      "testimonials-spotlight-carousel.js",
+      "pt.js"
+    ],
+    "note": "index.html holds the section markup with data-tsc-* hooks; the script fills it from the TESTIMONIALS array and draws avatars and logos as inline SVG strings. pt.js and ../i18n.js only translate the demo into Brazilian Portuguese (../i18n.js is the storefront's shared file, outside the item folder). The only external request is the Bricolage Grotesque stylesheet from Google Fonts."
+  },
+  "files": [
+    {
+      "path": "sections/{{brand}}/testimonials-spotlight-carousel.tsx",
+      "from": "index.html + testimonials-spotlight-carousel.js",
+      "role": "the section markup and an effect that runs mount() on a ref and calls destroy() on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "sections/{{brand}}/testimonials-spotlight-carousel.data.ts",
+      "from": "testimonials-spotlight-carousel.js",
+      "role": "the TESTIMONIALS array, the LOGOS marks, HAIR_BACK, HAIR_FRONT and faceSVG() (extension follows the detected stack)"
+    },
+    {
+      "path": "sections/{{brand}}/testimonials-spotlight-carousel.css",
+      "from": "testimonials-spotlight-carousel.css",
+      "role": "the two @property rules, every .tsc rule, the tsc-word, tsc-rise and tsc-fade keyframes and the reduced-motion block, as global CSS, without the demo page block"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Bricolage Grotesque (Google Fonts)",
+      "version": "variable font via the css2 API: opsz 12..96, wght 400..700, display=swap",
+      "license": "SIL Open Font License 1.1",
+      "url": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+    }
+  ],
+  "props": [
+    {
+      "name": "ROOT_SELECTOR",
+      "where": "testimonials-spotlight-carousel.js",
+      "type": "CSS selector string",
+      "default": "'[data-tsc]'",
+      "note": "Every match is mounted on load and receives its handle on root.spotlightCarousel."
+    },
+    {
+      "name": "INTERVAL_MS",
+      "where": "testimonials-spotlight-carousel.js",
+      "type": "number (ms)",
+      "default": "7000",
+      "note": "Time a story stays up while autoplay runs; it is also the time the progress ring takes to fill."
+    },
+    {
+      "name": "LEAVE_MS",
+      "where": "testimonials-spotlight-carousel.js",
+      "type": "number (ms)",
+      "default": "240",
+      "note": "Blur-out of the outgoing story. The script writes it into --tsc-leave on the root, so the CSS default of 240ms is overwritten."
+    },
+    {
+      "name": "SWIPE_PX",
+      "where": "testimonials-spotlight-carousel.js",
+      "type": "number (px)",
+      "default": "48",
+      "note": "Minimum horizontal travel of a touch or pen gesture; it must also exceed 1.2 times the vertical travel."
+    },
+    {
+      "name": "MAX_FRAME_MS",
+      "where": "testimonials-spotlight-carousel.js",
+      "type": "number (ms)",
+      "default": "100",
+      "note": "Caps the timer step after a stalled frame."
+    },
+    {
+      "name": "TESTIMONIALS",
+      "where": "testimonials-spotlight-carousel.js",
+      "type": "array of { name, role, company, industry, logo, quote, metric: { value, label, before: { text, n }, after: { text, n }, period }, face: { bg, skin, hair, hairColor, shirt, glasses? }, spot: [x, y] }",
+      "default": "6 fictional customers (Amara Okafor, Diego Varela, Hana Sato, Tomás Lindqvist, Priya Raman, Léa Fontaine)",
+      "note": "Passed to mount(root, items). The array length sets the number of avatar buttons and the total in the counter. Bar widths are before.n and after.n divided by the larger of the two. spot is the spotlight position in percent. hair is one of curly, short, long, side, bun, buzz. logo is a key of LOGOS."
+    },
+    {
+      "name": "LOGOS",
+      "where": "testimonials-spotlight-carousel.js",
+      "type": "object of inline SVG strings",
+      "default": "trevalo, veyrin, strummly, obrena, raddovi, plimsk",
+      "note": "An unknown key renders an empty logo tile."
+    },
+    {
+      "name": "--tsc-spot-x / --tsc-spot-y",
+      "where": "testimonials-spotlight-carousel.css, @property and .tsc__panel",
+      "type": "percentage",
+      "default": "18% / 22%",
+      "note": "Initial spotlight position; keep it equal to the first item's spot so nothing jumps on load. The script sets it from spot on every change."
+    },
+    {
+      "name": "--tsc-cream / --tsc-plum / --tsc-plum-hi / --tsc-plum-lo / --tsc-coral / --tsc-ink / --tsc-peach / --tsc-muted / --tsc-on-plum / --tsc-on-plum-muted / --tsc-surface",
+      "where": "testimonials-spotlight-carousel.css, .tsc",
+      "type": "CSS color",
+      "default": "#FFF8F1 / #2D1B69 / #3A2484 / #1D1048 / #FF7A59 / #1F1F1F / #FFD6C9 / #5A4F6E / #FFF8F1 / #CBBFEA / #FFFFFF",
+      "note": "The spotlight, ambient light and after-bar gradient use rgba and hex copies of coral, peach and lavender (rgba(255,122,89,…), rgba(255,214,201,…), rgba(201,190,242,…), #FFA083); change those together with the palette. The demo page block also hard-codes #FFF8F1 on body."
+    },
+    {
+      "name": "--tsc-font-display / --tsc-font-body",
+      "where": "testimonials-spotlight-carousel.css, .tsc",
+      "type": "font-family list",
+      "default": "\"Bricolage Grotesque\", ui-sans-serif, system-ui, … / ui-sans-serif, system-ui, … (system stack)"
+    },
+    {
+      "name": "--tsc-radius",
+      "where": "testimonials-spotlight-carousel.css, .tsc",
+      "type": "CSS length",
+      "default": "32px (24px at max-width 600px)"
+    },
+    {
+      "name": "--tsc-avatar",
+      "where": "testimonials-spotlight-carousel.css, .tsc",
+      "type": "CSS length",
+      "default": "clamp(40px, 11vw, 56px)",
+      "note": "Size of each avatar button; six of them must fit the row at 320 px."
+    },
+    {
+      "name": "--tsc-ease",
+      "where": "testimonials-spotlight-carousel.css, .tsc",
+      "type": "easing",
+      "default": "cubic-bezier(.22, .8, .24, 1)"
+    },
+    {
+      "name": "--tsc-word-dur / --tsc-word-stagger",
+      "where": "testimonials-spotlight-carousel.css, .tsc",
+      "type": "CSS time",
+      "default": "720ms / 30ms",
+      "note": "The full reveal takes about word count × stagger + duration; the longest demo quote has 35 words."
+    },
+    {
+      "name": "--tsc-spot-dur / --tsc-bar-dur",
+      "where": "testimonials-spotlight-carousel.css, .tsc",
+      "type": "CSS time",
+      "default": "1400ms / 900ms",
+      "note": "Spotlight travel between stories and bar width transition (the bars also wait 120ms)."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "When prefers-reduced-motion: reduce matches at load, autoplay starts paused: the toggle reads Play and the panel's aria-live is polite. Arrows, avatars, arrow keys and swipe still change the story, but at once: the 240 ms blur-out is skipped, the word-by-word and rise animations are removed and the whole slide fades in over 200 ms. Transitions on the spotlight, the bar widths, the avatar faces, the ring and the buttons are switched off, so they jump to their new state. Turning reduce on while the page is open pauses the rotation; the visitor can still press Play to start it.",
+    "other": [
+      "A <section> labelled by its h2; the carousel is a region labelled \"Customer testimonials\" with aria-roledescription \"carousel\", and the slide is a group with aria-roledescription \"slide\" and an aria-label such as \"1 of 6\".",
+      "The word-split quote is aria-hidden; the full sentence is repeated in a visually hidden paragraph inside the blockquote. Avatars, logos, quote mark, ring and counter are aria-hidden; the stars are role=\"img\" with \"Rated 4.9 out of 5\".",
+      "aria-live on the panel is off while autoplay runs and polite while it is paused, so manual changes are announced without autoplay chatter.",
+      "Each avatar is a native button labelled \"Show story from {name}\" with aria-current=\"true\" on the active one. Inside the avatar group ArrowLeft, ArrowRight (both wrap), Home and End change the story and move focus.",
+      "A visible Pause/Play button with a matching aria-label (\"Pause story rotation\" / \"Play story rotation\"); previous, next and toggle buttons are 48 px tall.",
+      "Autoplay holds while a mouse is over the panel, while keyboard focus is inside the carousel (except on the toggle button), while the tab is hidden and while less than 25% of the carousel is on screen.",
+      ":focus-visible shows a 3px plum outline: offset 10px on avatars, 3px on buttons.",
+      "Calculated against flat colors: #5A4F6E on #FFF8F1 is about 7.2:1, #CBBFEA on #2D1B69 about 8.3:1, #FFF8F1 on #2D1B69 about 13.6:1."
+    ],
+    "gaps": [
+      "Without JavaScript the quote, byline, result card and avatar row stay empty; there is no static fallback.",
+      "Browsers without @property support move the spotlight in a jump instead of a glide.",
+      "Without IntersectionObserver the rotation keeps running while off screen; it still pauses in a hidden tab.",
+      "Every avatar is its own tab stop; there is no roving tabindex.",
+      "The 4.9 score and the 2,140 review count are static text in the markup.",
+      "destroy() removes listeners, the observer, the animation frame and the swap timer, but leaves the generated ghost quotes and avatar buttons in the DOM.",
+      "Contrast over the moving coral glow was not measured, only against the flat panel color.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Calvessa",
+    "Trevalo Freight",
+    "Veyrin Health",
+    "Strummly",
+    "Obrena Bank",
+    "Raddovi Mobility",
+    "Plimsk Studio",
+    "Amara Okafor",
+    "Diego Varela",
+    "Hana Sato",
+    "Tomás Lindqvist",
+    "Priya Raman",
+    "Léa Fontaine"
+  ]
+}

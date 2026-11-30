@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interactive Playoff Bracket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="playoff-bracket-interactive.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<section class="mb" data-bracket data-mode="results" aria-labelledby="mb-title">
+  <svg class="mb-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="mb-sheen" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity=".5"/>
+        <stop offset=".6" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="mb-inner">
+    <div class="mb-top">
+      <header class="mb-head">
+        <div class="mb-brand">
+          <svg class="mb-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <circle cx="16" cy="16" r="15" fill="#F97316"/>
+            <path d="M16 1v30M1 16h30M6 5.5c5 5 5 16 0 21M26 5.5c-5 5-5 16 0 21" fill="none" stroke="#0A0F1E" stroke-width="1.8"/>
+          </svg>
+          <p class="mb-eyebrow">Strovane Basketball League · 2026 Playoffs</p>
+        </div>
+        <h2 class="mb-title" id="mb-title">Road to the <span>Strovane Cup</span></h2>
+        <p class="mb-lede">Sixteen teams, four best-of-seven rounds, one trophy. Hover or focus any team to trace its road, open a series for every box score, or switch to picks and build your own bracket.</p>
+      </header>
+
+      <div class="mb-toolbar">
+        <div class="mb-mode" role="group" aria-label="Bracket mode">
+          <button type="button" class="mb-mode__btn" data-set-mode="results" aria-pressed="true">Results</button>
+          <button type="button" class="mb-mode__btn" data-set-mode="picks" aria-pressed="false">Make your picks</button>
+        </div>
+        <p class="mb-updated mb-results-only"><span class="mb-live-dot" aria-hidden="true"></span>Updated after Finals Game 5</p>
+        <div class="mb-progress mb-picks-only">
+          <span class="mb-progress__track" aria-hidden="true"><span data-progress-bar></span></span>
+          <span data-progress-text></span>
+        </div>
+        <button type="button" class="mb-btn mb-picks-only" data-reset disabled>Reset picks</button>
+      </div>
+    </div>
+
+    <div class="mb-stage" data-stage>
+      <!-- Wide screens: West and East halves converge on the Finals column -->
+      <div class="mb-board" data-board>
+        <svg class="mb-wires" data-wires aria-hidden="true" focusable="false">
+          <defs>
+            <filter id="mb-glow" filterUnits="userSpaceOnUse" x="-5%" y="-5%" width="110%" height="110%">
+              <feGaussianBlur stdDeviation="3.5" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <g></g>
+        </svg>
+        <span class="mb-watermark mb-watermark--w" aria-hidden="true">West</span>
+        <span class="mb-watermark mb-watermark--e" aria-hidden="true">East</span>
+
+        <p class="mb-ctitle mb-ctitle--w"><span>West</span>First Round</p>
+        <p class="mb-ctitle mb-ctitle--w"><span>West</span>Conf. Semis</p>
+        <p class="mb-ctitle mb-ctitle--w"><span>West</span>Conf. Finals</p>
+        <p class="mb-ctitle mb-ctitle--f"><span>Best of seven</span>Finals</p>
+        <p class="mb-ctitle mb-ctitle--e"><span>East</span>Conf. Finals</p>
+        <p class="mb-ctitle mb-ctitle--e"><span>East</span>Conf. Semis</p>
+        <p class="mb-ctitle mb-ctitle--e"><span>East</span>First Round</p>
+
+        <div class="mb-slots" data-zone="d-W-1"></div>
+        <div class="mb-slots" data-zone="d-W-2"></div>
+        <div class="mb-slots" data-zone="d-W-3"></div>
+        <div class="mb-center" data-zone="d-F">
+          <div class="mb-centerblock" data-centerblock>
+            <div class="mb-cup">
+              <svg class="mb-trophy" viewBox="0 0 120 128" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="mb-cup-g" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#FFE7CC"/>
+                    <stop offset=".42" stop-color="#FB923C"/>
+                    <stop offset="1" stop-color="#C2410C"/>
+                  </linearGradient>
+                  <linearGradient id="mb-cup-glint" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+                    <stop offset=".5" stop-color="#fff" stop-opacity=".6"/>
+                    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                  </linearGradient>
+                  <clipPath id="mb-cup-clip"><path d="M28 10h64v24c0 23-14 38-32 40-18-2-32-17-32-40z"/></clipPath>
+                </defs>
+                <ellipse cx="60" cy="120" rx="42" ry="5" fill="#F97316" opacity=".22"/>
+                <path d="M29 18h-8c-10 0-12 13-7 21 4 6 10 9 18 9" fill="none" stroke="url(#mb-cup-g)" stroke-width="5" stroke-linecap="round"/>
+                <path d="M91 18h8c10 0 12 13 7 21-4 6-10 9-18 9" fill="none" stroke="url(#mb-cup-g)" stroke-width="5" stroke-linecap="round"/>
+                <path d="M28 10h64v24c0 23-14 38-32 40-18-2-32-17-32-40z" fill="url(#mb-cup-g)"/>
+                <g clip-path="url(#mb-cup-clip)">
+                  <path d="M60 10v66M28 34c12 7 52 7 64 0" fill="none" stroke="#0A0F1E" stroke-opacity=".22" stroke-width="2"/>
+                  <g transform="skewX(-18)"><rect class="mb-glint" x="-36" y="0" width="26" height="80" fill="url(#mb-cup-glint)"/></g>
+                </g>
+                <rect x="26" y="7" width="68" height="6" rx="3" fill="#FFE7CC"/>
+                <path d="M53 74h14l-3 16h-8z" fill="#EA580C"/>
+                <rect x="45" y="89" width="30" height="6" rx="3" fill="url(#mb-cup-g)"/>
+                <path d="M38 98h44l5 18H33z" fill="#1C2550"/>
+                <path d="M38 98h44l.8 3H37.2z" fill="#F97316"/>
+                <path d="M60 104l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#FDBA74"/>
+              </svg>
+              <p class="mb-cup__label">Strovane Cup</p>
+            </div>
+            <div class="mb-final-slot" data-final-slot></div>
+            <div class="mb-summary" data-summary></div>
+          </div>
+        </div>
+        <div class="mb-slots" data-zone="d-E-3"></div>
+        <div class="mb-slots" data-zone="d-E-2"></div>
+        <div class="mb-slots" data-zone="d-E-1"></div>
+      </div>
+
+      <!-- Narrow screens: round tabs, a mini map and one snap-scrolling column per round -->
+      <div class="mb-mobile">
+        <div class="mb-mnav">
+          <nav class="mb-tabs" aria-label="Playoff rounds">
+            <button type="button" class="mb-tab" data-round="1" aria-current="true"><span>Round 1</span><span class="mb-tab__count mb-picks-only" data-count></span></button>
+            <button type="button" class="mb-tab" data-round="2"><span>Semis</span><span class="mb-tab__count mb-picks-only" data-count></span></button>
+            <button type="button" class="mb-tab" data-round="3"><span>Conf. Finals</span><span class="mb-tab__count mb-picks-only" data-count></span></button>
+            <button type="button" class="mb-tab" data-round="4"><span>Finals</span><span class="mb-tab__count mb-picks-only" data-count></span></button>
+          </nav>
+          <svg class="mb-minimap" data-minimap role="img" aria-label="Mini map of the full bracket"></svg>
+        </div>
+        <div class="mb-scroller" data-scroller>
+          <section class="mb-round" data-round-col aria-labelledby="mb-round-1">
+            <header class="mb-round__head"><h3 id="mb-round-1">First Round</h3><p>Best of seven</p></header>
+            <h4 class="mb-group mb-group--w">West</h4>
+            <div class="mb-mslots" data-zone="m-W-1"></div>
+            <h4 class="mb-group mb-group--e">East</h4>
+            <div class="mb-mslots" data-zone="m-E-1"></div>
+          </section>
+          <section class="mb-round" data-round-col aria-labelledby="mb-round-2">
+            <header class="mb-round__head"><h3 id="mb-round-2">Conference Semifinals</h3><p>Best of seven</p></header>
+            <h4 class="mb-group mb-group--w">West</h4>
+            <div class="mb-mslots" data-zone="m-W-2"></div>
+            <h4 class="mb-group mb-group--e">East</h4>
+            <div class="mb-mslots" data-zone="m-E-2"></div>
+          </section>
+          <section class="mb-round" data-round-col aria-labelledby="mb-round-3">
+            <header class="mb-round__head"><h3 id="mb-round-3">Conference Finals</h3><p>Best of seven</p></header>
+            <h4 class="mb-group mb-group--w">West</h4>
+            <div class="mb-mslots" data-zone="m-W-3"></div>
+            <h4 class="mb-group mb-group--e">East</h4>
+            <div class="mb-mslots" data-zone="m-E-3"></div>
+          </section>
+          <section class="mb-round" data-round-col aria-labelledby="mb-round-4">
+            <header class="mb-round__head"><h3 id="mb-round-4">Finals</h3><p>Best of seven</p></header>
+            <div class="mb-mslots" data-zone="m-F"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <p class="mb-fine">© 2026 Strovane Basketball League · Fictional league, teams and results created for this demo.</p>
+  </div>
+
+  <p class="mb-sr" aria-live="polite" data-live></p>
+
+  <div class="mb-pop" id="mb-pop" data-pop role="dialog" aria-labelledby="mb-pop-title" tabindex="-1" hidden>
+    <div class="mb-pop__head">
+      <div>
+        <p class="mb-pop__kicker" data-pop-kicker></p>
+        <h3 class="mb-pop__title" id="mb-pop-title" data-pop-title></h3>
+      </div>
+      <button type="button" class="mb-pop__close" data-pop-close aria-label="Close">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9m0-9l-9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="mb-pop__body" data-pop-body></div>
+  </div>
+</section>
+<script src="playoff-bracket-interactive.js"></script>
+</body>
+</html>

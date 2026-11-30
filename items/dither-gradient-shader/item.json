@@ -1,0 +1,212 @@
+{
+  "slug": "dither-gradient-shader",
+  "title": "Dithered Gradient Shader",
+  "kind": "background",
+  "category": "Shader Backgrounds",
+  "description": "A flowing WebGL gradient quantized to two, three or four colors through an ordered Bayer matrix, with a glow you steer with the pointer and live controls for matrix size (off, 2×2 to 16×16) and pixel size (1 to 12 px). One WebGL context renders every view and copies each frame into a small 2D canvas that CSS scales up with pixelated rendering, so one dither cell is exactly one buffer pixel at any device pixel ratio. The demo shows a main view with a control dock and three clickable presets, and falls back to a static CSS gradient with a checker overlay when WebGL is missing.",
+  "tags": [
+    "shader",
+    "webgl",
+    "dither",
+    "bayer-matrix",
+    "gradient",
+    "pixel-art",
+    "interactive",
+    "background",
+    "canvas"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "A raw WebGL 1 renderer shared by several views, with pointer steering, an animated matrix wipe, visibility-aware render loop, context-loss handling and a CSS fallback; no 3D scene."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/dither-gradient-shader/",
+    "files": [
+      "index.html",
+      "dither-gradient-shader.css",
+      "dither-gradient-shader.js",
+      "pt.js"
+    ],
+    "note": "index.html holds the markup and loads Space Grotesk from Google Fonts. The JS file contains the engine (createEngine, shaders, helpers) and, below the 'Demo wiring' comment, the code that binds the dock, play button and presets. pt.js holds the Brazilian Portuguese strings read by the shared ../i18n.js loader, which belongs to the storefront and is not part of the item. Adding ?nogl to the URL forces the CSS fallback."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/dither-gradient-engine.ts",
+      "from": "dither-gradient-shader.js",
+      "role": "framework-free module: the options constants, VERT and FRAG shaders, UNIFORMS, parseColors, hexToRgb, bayerThreshold, clampLevel, clampPixel and createEngine with its mount, setColors, setLevel, setPixel, setPlaying, destroy, isPlaying, isFallback and info API (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/dither-gradient-shader.tsx",
+      "from": "index.html + dither-gradient-shader.js",
+      "role": "the component: hero view, chip bar, play button, fallback note, control dock and preset buttons, with the 'Demo wiring' logic rewritten against refs and an effect that creates the engine on mount and calls destroy() on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/dither-gradient-shader.css",
+      "from": "dither-gradient-shader.css",
+      "role": "tokens, .dg-view and its CSS fallback, hero, chips, button, dock, range inputs, presets, responsive and reduced-motion rules, scoped to the component root"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Space Grotesk (Google Fonts, weights 500, 600, 700)",
+      "version": "Google Fonts css2 API, no version pinned",
+      "license": "SIL Open Font License 1.1",
+      "url": "https://fonts.google.com/specimen/Space+Grotesk"
+    }
+  ],
+  "props": [
+    {
+      "name": "data-colors",
+      "where": "index.html, each [data-dither] element",
+      "type": "comma-separated hex list (#rgb or #rrggbb), 2 to 4 entries",
+      "default": "hero: #0D0D0D,#4A4AFF,#FF4800,#E8E8E8",
+      "note": "Read by parseColors(). Fewer than two valid entries fall back to DEFAULT_COLORS; more than four are cut. With fewer than four, the last color fills the remaining shader slots and the --c0..--c3 variables."
+    },
+    {
+      "name": "data-matrix",
+      "where": "index.html, each [data-dither] element",
+      "type": "integer 0 to 4",
+      "default": "hero: 2",
+      "note": "0 = no dither, 1..4 = 2×2, 4×4, 8×8, 16×16 Bayer. Clamped by clampLevel(); missing or invalid uses DEFAULT_LEVEL."
+    },
+    {
+      "name": "data-pixel",
+      "where": "index.html, each [data-dither] element",
+      "type": "integer CSS px per dither cell",
+      "default": "hero: 4",
+      "note": "Clamped by clampPixel() to MIN_PIXEL..MAX_PIXEL; missing or invalid uses DEFAULT_PIXEL."
+    },
+    {
+      "name": "data-seed",
+      "where": "index.html, each [data-dither] element",
+      "type": "number",
+      "default": "hero: 0.15 (presets 0.37, 0.71, 0.52); 0 when missing",
+      "note": "Offsets the noise field and the idle drift path so views sharing a palette do not look identical."
+    },
+    {
+      "name": "SELECTOR",
+      "where": "dither-gradient-shader.js",
+      "type": "string",
+      "default": "'[data-dither]'"
+    },
+    {
+      "name": "MAX_DPR",
+      "where": "dither-gradient-shader.js",
+      "type": "number",
+      "default": "2",
+      "note": "Cap on devicePixelRatio used to size each view's buffer."
+    },
+    {
+      "name": "MAX_LEVEL / DEFAULT_LEVEL",
+      "where": "dither-gradient-shader.js",
+      "type": "integer",
+      "default": "4 / 2",
+      "note": "Coupled with max=\"4\" on #dg-matrix, the five tick labels, the five entries of MATRIX_CAPTIONS and MATRIX_VALUE_TEXT, and the shader's threshold() loop, which stops after 4 iterations."
+    },
+    {
+      "name": "DEFAULT_PIXEL / MIN_PIXEL / MAX_PIXEL",
+      "where": "dither-gradient-shader.js",
+      "type": "integer CSS px",
+      "default": "4 / 1 / 12",
+      "note": "Coupled with min=\"1\" max=\"12\" value=\"4\" on #dg-pixel."
+    },
+    {
+      "name": "DEFAULT_COLORS",
+      "where": "dither-gradient-shader.js",
+      "type": "array of hex strings",
+      "default": "['#0D0D0D', '#4A4AFF', '#FF4800', '#E8E8E8']",
+      "note": "Matches the --c0..--c3 defaults on .dg-view in the CSS."
+    },
+    {
+      "name": "TIME_SCALE",
+      "where": "dither-gradient-shader.js",
+      "type": "number",
+      "default": "1",
+      "note": "Shader seconds per real second; also speeds up the idle drift of the glow."
+    },
+    {
+      "name": "FOCUS_RESPONSE",
+      "where": "dither-gradient-shader.js",
+      "type": "number per second",
+      "default": "3.2",
+      "note": "How quickly the glow eases toward the pointer or drift target."
+    },
+    {
+      "name": "DRIFT_X / DRIFT_Y / DRIFT_SPEED_X / DRIFT_SPEED_Y",
+      "where": "dither-gradient-shader.js",
+      "type": "number",
+      "default": "0.34 / 0.22 / 0.21 / 0.16",
+      "note": "Idle path of the glow in view heights and its speed when no pointer is over the view."
+    },
+    {
+      "name": "WIPE_MS",
+      "where": "dither-gradient-shader.js",
+      "type": "number (ms)",
+      "default": "520",
+      "note": "Duration of the left-to-right scan line that swaps the old matrix for the new one."
+    },
+    {
+      "name": "FORCE_FALLBACK",
+      "where": "dither-gradient-shader.js",
+      "type": "boolean",
+      "default": "true only when the URL has ?nogl"
+    },
+    {
+      "name": "MATRIX_CAPTIONS / MATRIX_VALUE_TEXT",
+      "where": "dither-gradient-shader.js",
+      "type": "array of 5 strings",
+      "default": "'No dither · hard bands' … '16×16 Bayer · 256 levels' / 'Off, no dithering' … '16 by 16 matrix, 256 levels'",
+      "note": "Shown in #dg-matrix-out and set as aria-valuetext on #dg-matrix."
+    },
+    {
+      "name": "PREVIEW_DARK / PREVIEW_LIGHT / PREVIEW_FLASH_MS",
+      "where": "dither-gradient-shader.js",
+      "type": "RGB arrays / number (ms)",
+      "default": "[22, 22, 22] / [255, 72, 0] / 480",
+      "note": "Colors and flash duration of the matrix preview canvas; PREVIEW_LIGHT equals --ember."
+    },
+    {
+      "name": "--ember / --signal / --violet / --ink / --paper / --muted",
+      "where": "dither-gradient-shader.css, :root",
+      "type": "CSS color",
+      "default": "#FF4800 / #00FF85 / #4A4AFF / #0D0D0D / #E8E8E8 / #A3A3A3",
+      "note": "--ember is the slider fill, thumbs and active preset ring; --signal is the focus ring and live dot."
+    },
+    {
+      "name": "--c0 / --c1 / --c2 / --c3 / --dg-cell",
+      "where": "dither-gradient-shader.css, .dg-view",
+      "type": "CSS color / CSS length",
+      "default": "#0D0D0D / #4A4AFF / #FF4800 / #E8E8E8 / 4px",
+      "note": "Drive the static fallback gradient and checker overlay; the script overwrites them from data-colors and the pixel size."
+    },
+    {
+      "name": "--thumb / --dock-col",
+      "where": "dither-gradient-shader.css, :root",
+      "type": "CSS length",
+      "default": "18px / 240px",
+      "note": "Slider thumb size (also the width of each tick label) and minimum dock column width."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the engine starts paused: shader time does not advance, the button reads Play, hero data-playing is false and the live dot does not blink, so every view shows a still frame. The glow still follows the pointer but jumps straight to it instead of easing, and jumps back to its resting spot on pointer leave. A matrix change applies at once with no scan-line wipe, the matrix preview does not flash, and the transitions on canvases, presets, the button and tick labels plus the preset hover lift are removed. Pressing Play still starts the animation on request. If the setting turns on while the page is open, playback pauses.",
+    "other": [
+      "The main view is role=\"img\" with the label \"Animated dithered gradient\"; every canvas is aria-hidden.",
+      "Both sliders are native range inputs with a <label>, a linked <output> and an aria-valuetext that names the matrix or the pixel size.",
+      "Presets are native buttons with aria-pressed; the play button is a native button whose visible text switches between Pause and Play.",
+      "The control dock is a group labelled \"Shader controls\"; the hero is a section labelled \"Main view\".",
+      ":focus-visible draws a 2px #00FF85 outline; range thumbs get a #00FF85 ring instead.",
+      "Muted text #A3A3A3 on #0D0D0D is above 7:1; chips and the dock sit on rgba(13,13,13,.84) glass over the gradient.",
+      "When WebGL is missing or the context is lost, a visible note explains the static CSS fallback and the play button is disabled.",
+      "The render loop stops when the tab is hidden, when no view is on screen (IntersectionObserver) and when paused with nothing moving."
+    ],
+    "gaps": [
+      "The glow can only be steered with a pointer; there is no keyboard equivalent.",
+      "Outside reduced motion the gradient animates until the user presses Pause.",
+      "engine.destroy() removes the engine's own listeners but not the demo wiring listeners on the sliders, the play button and the presets.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": false,
+  "inventedNames": []
+}

@@ -1,0 +1,239 @@
+{
+  "slug": "bento-grid-product",
+  "title": "Animated Product Bento Grid",
+  "kind": "section",
+  "category": "Bento Grids",
+  "description": "A dark, full-viewport product bento section for a fictional writing app, with seven tiles that each run their own small animation: a self-typing editor, live shared cursors, a sync status orb, a rotating template stack, a ticking word counter, a filling heat-map calendar and a scrubbable version history. A comet border travels from tile to tile, every loop pauses off screen or when the tab is hidden, and a Pause motion button or prefers-reduced-motion turns the grid into a complete still picture.",
+  "tags": [
+    "bento",
+    "bento-grid",
+    "feature-grid",
+    "product",
+    "saas",
+    "collaboration",
+    "animated",
+    "dark",
+    "intersection-observer",
+    "google-fonts"
+  ],
+  "tier": {
+    "value": "L",
+    "reason": "Rich section with seven independent tile animations (timeout chains and requestAnimationFrame), a travelling border orchestrated across tiles, IntersectionObserver and visibility pausing, a motion toggle and three responsive grid layouts."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/bento-grid-product/",
+    "files": [
+      "index.html",
+      "bento-grid-product.css",
+      "bento-grid-product.js",
+      "pt.js"
+    ],
+    "note": "Markup in index.html, all styles in bento-grid-product.css (the top block marked 'Demo page' styles only the demo page), behaviour in bento-grid-product.js, Brazilian Portuguese strings in pt.js read through the shared ../i18n.js. The only external request is the Bricolage Grotesque stylesheet from fonts.googleapis.com."
+  },
+  "files": [
+    {
+      "path": "sections/{{brand}}/bento-grid-product.tsx",
+      "from": "index.html",
+      "role": "the <section class=\"bento\"> markup: header, motion toggle, seven tile articles and fine print, with refs for the behaviour module (extension follows the detected stack)"
+    },
+    {
+      "path": "sections/{{brand}}/bento-grid-product.motion.ts",
+      "from": "bento-grid-product.js",
+      "role": "the tile factories, the travelling border and the orchestration, wrapped in an init(root) function that returns a destroy() teardown (extension follows the detected stack)"
+    },
+    {
+      "path": "sections/{{brand}}/bento-grid-product.css",
+      "from": "bento-grid-product.css",
+      "role": "the @property --bento-sweep rule, every .bento rule, the keyframes and the motion-state rules, as global CSS without the demo page block"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Bricolage Grotesque",
+      "version": "Google Fonts css2, variable axes opsz 12..96 and wght 500..800, display=swap (Google Fonts does not pin versions)",
+      "license": "SIL Open Font License 1.1",
+      "url": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+    }
+  ],
+  "props": [
+    {
+      "name": "--accent / --accent-soft / --pink / --pink-soft / --green / --green-soft",
+      "where": "bento-grid-product.css, .bento",
+      "type": "CSS color",
+      "default": "#8B5CF6 / #C4B5FD / #F472B6 / #F9A8D4 / #22C55E / #86EFAC",
+      "note": "Many tints are also written as literal rgba(139, 92, 246, …), rgba(244, 114, 182, …) and rgba(34, 197, 94, …), and the orb cores and the logo use literal hex stops; change those together with the variables."
+    },
+    {
+      "name": "--bg / --surface-top / --surface-bottom / --inset",
+      "where": "bento-grid-product.css, .bento",
+      "type": "CSS color",
+      "default": "#0B0C10 / #161724 / #0F1017 / #0C0D13",
+      "note": "The demo page block repeats #0B0C10 on html and body."
+    },
+    {
+      "name": "--text / --muted / --faint",
+      "where": "bento-grid-product.css, .bento",
+      "type": "CSS color",
+      "default": "#E5E7EB / #A3A7BA / #8E92A8"
+    },
+    {
+      "name": "--radius / --radius-inner / --gap / --pad",
+      "where": "bento-grid-product.css, .bento",
+      "type": "CSS length",
+      "default": "20px / 14px / 16px / 20px"
+    },
+    {
+      "name": "--lift",
+      "where": "bento-grid-product.css, .bento",
+      "type": "CSS length",
+      "default": "-4px",
+      "note": "translateY of a tile on hover (hover-capable pointers only) and on focus-within."
+    },
+    {
+      "name": "--ease-out / --ease-in-out",
+      "where": "bento-grid-product.css, .bento",
+      "type": "CSS easing",
+      "default": "cubic-bezier(.22, 1, .36, 1) / cubic-bezier(.65, 0, .35, 1)"
+    },
+    {
+      "name": "--trace-width",
+      "where": "bento-grid-product.css, .bento",
+      "type": "CSS length",
+      "default": "2px",
+      "note": "Thickness of the travelling comet border."
+    },
+    {
+      "name": "--glow",
+      "where": "index.html, inline style on each .tile",
+      "type": "CSS color",
+      "default": "var(--accent) in CSS; inline per tile: editor #8B5CF6, cursors #F472B6, sync #22C55E, templates #A78BFA, stats #22C55E, calendar #F472B6, history #8B5CF6",
+      "note": "Tints the tile corner light, the hover wash, the hover shadow and the kicker dot."
+    },
+    {
+      "name": "--font-display / --font-body / --font-serif / --font-mono",
+      "where": "bento-grid-product.css, .bento",
+      "type": "CSS font stack",
+      "default": "\"Bricolage Grotesque\", ui-sans-serif, system-ui, sans-serif / ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif / \"Iowan Old Style\", Charter, Georgia, ui-serif, serif / ui-monospace, \"SF Mono\", \"Cascadia Mono\", Menlo, Consolas, monospace"
+    },
+    {
+      "name": "RESUME_DELAY_MS / VISIBLE_THRESHOLD",
+      "where": "bento-grid-product.js",
+      "type": "number",
+      "default": "350 / 0.2",
+      "note": "Delay before a tile resumes, and the share of a tile that must be visible for it to animate."
+    },
+    {
+      "name": "TRACE_MS / TRACE_OVERLAP / TRACE_LOOP_REST_MS",
+      "where": "bento-grid-product.js",
+      "type": "number",
+      "default": "1600 / 0.72 / 900",
+      "note": "One lap of the comet, how far a lap runs before the next tile starts, and the rest after a full round. The script writes TRACE_MS into --trace-ms, whose CSS fallback is 1600ms."
+    },
+    {
+      "name": "EDITOR_BLOCKS",
+      "where": "bento-grid-product.js",
+      "type": "array of { kind: 'p' | 'h' | 'todo', text, done? }",
+      "default": "5 blocks: a paragraph, the 'Decisions' heading, two to-dos (done: true, done: false) and a closing paragraph",
+      "note": "Every text needs a pt.js entry when the project is localized."
+    },
+    {
+      "name": "EDITOR_BASE_WORDS / EDITOR_START_BLOCK / EDITOR_KEEP_BLOCKS",
+      "where": "bento-grid-product.js",
+      "type": "number",
+      "default": "184 / 4 / 2",
+      "note": "Word count above the visible text, blocks complete on load, and blocks that stay while the rest fades and retypes."
+    },
+    {
+      "name": "TYPE_MIN_MS / TYPE_MAX_MS / TYPE_PUNCT_MS",
+      "where": "bento-grid-product.js",
+      "type": "number",
+      "default": "26 / 64 / 200",
+      "note": "Random delay per character, plus an extra pause after . , :"
+    },
+    {
+      "name": "EDITOR_BLOCK_GAP_MS / EDITOR_CHECK_MS / EDITOR_HOLD_MS / EDITOR_CLEAR_MS",
+      "where": "bento-grid-product.js",
+      "type": "number",
+      "default": "420 / 360 / 2600 / 480",
+      "note": "EDITOR_CLEAR_MS must cover the .45s opacity transition of .ed-block."
+    },
+    {
+      "name": "CURSOR_SPEED / CURSOR_FLIP_SPACE / CURSOR_TAG_SPACE",
+      "where": "bento-grid-product.js",
+      "type": "number",
+      "default": "5.5 / 76 / 36",
+      "note": "Exponential follow rate per second; px from the right edge where the name tag flips; px kept free below the pointer for the tag."
+    },
+    {
+      "name": "CURSOR_PHASES",
+      "where": "bento-grid-product.js",
+      "type": "object of [min, max] ms",
+      "default": "{ wander: [1400, 2400], approach: [1000, 1000], select: [1300, 1300], linger: [1400, 1900] }",
+      "note": "Each [data-cursor] is paired by index with a [data-mark] in the same box."
+    },
+    {
+      "name": "SYNC_FIRST_MS / SYNC_STEPS",
+      "where": "bento-grid-product.js",
+      "type": "number / array of { state, label, detail, ms }",
+      "default": "2400 / 5 steps: syncing 2200, synced 3400, offline 2800, syncing 2000, synced 3600",
+      "note": "state must be 'synced', 'syncing' or 'offline' (styled by [data-state]); a syncing step's ms also sets --sync-ms for the progress bar. The last step is the still picture and should match the markup."
+    },
+    {
+      "name": "STACK_INTERVAL_MS / STACK_OUT_MS",
+      "where": "bento-grid-product.js",
+      "type": "number",
+      "default": "3200 / 420",
+      "note": "STACK_OUT_MS matches the .42s transform duration of .tcard.is-out; change both."
+    },
+    {
+      "name": "STATS_INTERVAL_MS / STATS_BASE / STATS_TODAY_START / STATS_TODAY_MAX / STATS_WORDS_PER_BAR",
+      "where": "bento-grid-product.js",
+      "type": "number",
+      "default": "2800 / 12480 / 0.6 / 0.94 / 1600",
+      "note": "STATS_BASE matches the '12,480' text in the markup and STATS_TODAY_START the inline --h:.6 on [data-stats-today]; change them together."
+    },
+    {
+      "name": "CAL_DAYS / CAL_CELLS / CAL_TODAY / CAL_PUBLISH / CAL_DUE / CAL_LEVELS / CAL_WEEK",
+      "where": "bento-grid-product.js",
+      "type": "number / number[] / string[]",
+      "default": "30 / 35 / 18 / 24 / 26 / 18 levels from 1 to 4 (one per day up to today) / ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']",
+      "note": "Coupled with the markup: 'June 2026', the '18-day streak' chip and the 'Jun 24' and 'Jun 26' events. The grid has no leading blank cells (June 2026 starts on a Monday); another month needs that offset added."
+    },
+    {
+      "name": "HISTORY_INTERVAL_MS / HISTORY_VERSIONS",
+      "where": "bento-grid-product.js",
+      "type": "number / array of { del, add }",
+      "default": "3000 / 4 versions",
+      "note": "One entry per [data-ver] button (the script uses the smaller count). The button with aria-pressed=\"true\" starts selected, and the markup diff text equals its entry."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the section gets the is-still class and the Pause motion button stays hidden. All CSS animations inside the tiles are removed (caret blink, save pulse, live dot, orb spin and rings, sync bar fill, today pulse, counter bump and pop, diff fade, the comet border) and no timer or animation frame runs. Each tile shows a finished still: the editor with all five blocks typed and the first to-do checked, the three cursors resting at the end of their highlighted selections, the sync orb on 'Up to date', the first template card on top, the counter at 12,480, the calendar heat map already filled, and the history on 'Now'. Tiles do not lift on hover or focus (only the shadow changes, over .3s), and a template leaving the stack fades without flying out. The Next template button and the version buttons still work, with their short state transitions. Clicking Pause motion produces the same still state, except that the hover lift remains; Play motion resumes, and the editor restarts its retyping loop after 1.2 s.",
+    "other": [
+      "The section is labelled by its h2 and every tile is an <article> labelled by its h3.",
+      "Purely illustrative tile content (editor, cursors, sync orb, template stack, stats, calendar) is aria-hidden=\"true\"; the tile title and text carry the meaning.",
+      "Pause motion / Play motion is a native button with a visible text label that stops every loop, including the history auto-scrub; below 380 px the label is visually hidden but stays in the accessibility tree.",
+      "Version history: native buttons in a role=\"group\" labelled 'Versions', each with aria-pressed and an aria-label; Left and Right arrows move the selection and the focus, wrapping around. Clicking, pressing a key or a pointerdown in the tile stops its auto-scrub for good. The diff lines carry visually hidden 'Removed:' and 'Added:' prefixes.",
+      "The Next template button has an aria-label and announces 'Now showing: <name>' in a polite live region on each click (not on automatic rotation).",
+      "Animations run only while a tile is at least 20% visible (IntersectionObserver) and the tab is visible; off-screen tiles get is-idle, which pauses their CSS animations.",
+      "Every focusable element inside .bento shows a 2px #C4B5FD outline with a 3px offset, and a tile containing focus lifts like on hover.",
+      "Calculated contrast: --muted #A3A7BA on the tile surfaces above 7:1, --faint #8E92A8 on the tiles and on the page background above 5.5:1."
+    ],
+    "gaps": [
+      "Without JavaScript the section keeps its initial is-still class (no CSS loops), but the editor body, the calendar grid and its weekday row stay empty, the cursors sit at the top-left of their box and the motion toggle stays hidden.",
+      "The diff text changes during auto-scrub and on click without a live region, so the change is not announced.",
+      "The source has no teardown: the window resize listener, the visibilitychange and media-query listeners, the IntersectionObserver and pending timeouts are never removed; a port must add it.",
+      "Browsers without @property show the comet border fading in place instead of travelling.",
+      "When the tab is hidden the scripted loops stop, but CSS animations are only paused by the off-screen is-idle class.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Lettrova",
+    "Ines",
+    "Kofi",
+    "Mara"
+  ]
+}

@@ -1,4 +1,4 @@
-/* Nortiq Hub de demonstração · núcleo 3.3.0
+/* Quorvik Hub de demonstração · núcleo 3.3.0
    Casca (login, painel, administração, menu, cabeçalho), roteador por hash, idioma, três temas (Rack, Crachá, Plaqueta), o alto contraste de acessibilidade,
    a moldura que envolve cada sistema e o kit de UI para os módulos.
    JavaScript puro, sem framework e sem build. Componentes com as classes do daisyUI 5 (prefixo "dy-"). Todos os dados são fictícios.
@@ -123,7 +123,7 @@
     painelInicial: P('Painel inicial', 'Home dashboard'),
     vocEsta: P('Você está em', 'You are here'),
     voltar: P('Voltar', 'Back'),
-    tituloSufixo: P('Nortiq Hub (demonstração)', 'Nortiq Hub (demo)'),
+    tituloSufixo: P('Quorvik Hub (demonstração)', 'Quorvik Hub (demo)'),
     empresa: 'DEMO CO.',
     motorOnline: P('Motor central · online', 'Core engine · online'),
     buscarHub: P('Buscar sistemas e páginas', 'Search systems and pages'),
@@ -159,7 +159,7 @@
     tecnologias: P('Tecnologias', 'Technologies'),
     informacoes: P('Informações', 'Details'),
     tipo: P('Tipo', 'Type'),
-    tipoValor: P('Sistema web interno do Nortiq Hub', 'Internal web system in Nortiq Hub'),
+    tipoValor: P('Sistema web interno do Quorvik Hub', 'Internal web system in Quorvik Hub'),
     grupo: P('Departamento', 'Department'),
     dadosRotulo: P('Dados desta demonstração', 'Data in this demo'),
     dadosValor: P('Fictícios, criados para a demonstração', 'Fictitious, created for this demo'),
@@ -224,7 +224,7 @@
     fecharAviso: P('Fechar aviso', 'Close notice'),
     acessoRestrito: P('Acesso restrito', 'Restricted access'),
     acessoRestritoTexto: P('Esta área é do Gestor do departamento e do Super admin. Entre com outro perfil para ver.', 'This area belongs to the Department manager and the Super admin. Sign in with another profile to see it.'),
-    bemVindoToast: P(p => 'Bem-vindo ao Nortiq Hub. Você entrou como ' + p + '.', p => 'Welcome to Nortiq Hub. You are signed in as ' + p + '.'),
+    bemVindoToast: P(p => 'Bem-vindo ao Quorvik Hub. Você entrou como ' + p + '.', p => 'Welcome to Quorvik Hub. You are signed in as ' + p + '.'),
     sessaoEncerrada: P('Sessão encerrada. Escolha um perfil para entrar de novo.', 'Signed out. Choose a profile to sign in again.'),
     temaAplicado: P(n => 'Tema ' + n + ' aplicado.', n => n + ' theme applied.'),
     avisos: P('Avisos', 'Notices'),
@@ -495,7 +495,7 @@
     return h('span', { class: cls('ph-barras-cod', classe), 'aria-hidden': 'true', html: '<svg viewBox="0 0 ' + (x + 10) + ' 1" preserveAspectRatio="none" shape-rendering="crispEdges" focusable="false"><path d="' + d + '"/></svg>' });
   }
 
-  /* Marca do Nortiq Hub (nós em volta de um losango), colorida pelos tokens do tema. */
+  /* Marca do Quorvik Hub (nós em volta de um losango), colorida pelos tokens do tema. */
   let seqMarca = 0;
   function marca(grande) {
     const id = 'phm' + (++seqMarca);
@@ -2020,7 +2020,7 @@
     const segLang = h('div', { class: 'ph-seg dy-join', role: 'group', 'aria-label': TX.idioma },
       ['pt', 'en'].map(l => h('button', { type: 'button', class: 'dy-join-item dy-btn dy-btn-sm', 'data-lang': l, 'aria-pressed': String(l === lang), onclick: () => trocarLang(l) }, l.toUpperCase())));
     const linhasTerm = [
-      ['$', 'nortiqhub start --company "DEMO CO."', ''],
+      ['$', 'quorvikhub start --company "DEMO CO."', ''],
       ['>', P('conectando ao motor central ....... ', 'connecting to the core engine ..... '), 'ok'],
       ['>', P(CATALOGO.length + ' sistemas em 5 departamentos .... ', CATALOGO.length + ' systems in 5 departments ....... '), 'ok'],
       ['>', P('robô de notas fiscais ............. ', 'invoice robot ..................... '), P('em execução', 'running')],
@@ -2031,20 +2031,20 @@
     const nums = [[CATALOGO.length, P('sistemas', 'systems')], [5, P('departamentos', 'departments')], [42, P('lançamentos hoje', 'postings today')]];
     const el = h('div', { class: 'ph-login' },
       h('div', { class: 'ph-login-topo' },
-        h('span', { class: 'ph-marca-txt' }, marca(false), h('span', null, 'Nortiq Hub')),
+        h('span', { class: 'ph-marca-txt' }, marca(false), h('span', null, 'Quorvik Hub')),
         h('div', { class: 'ph-linha' }, segLang)),
       h('div', { class: 'ph-login-meio' },
         h('section', { class: 'ph-heroi', 'aria-labelledby': 'ph-h1' },
           h('div', { class: 'ph-heroi-marca' }, marca(true),
             h('div', null,
-              h('h1', { id: 'ph-h1', class: 'ph-heroi-titulo', tabindex: '-1', 'data-foco': '' }, 'Nortiq', h('b', null, 'Hub')),
+              h('h1', { id: 'ph-h1', class: 'ph-heroi-titulo', tabindex: '-1', 'data-foco': '' }, 'Quorvik', h('b', null, 'Hub')),
               h('p', { class: 'ph-empresa-g' }, TX.empresa))),
           h('p', { class: 'ph-lema' }, P('Os sistemas da empresa em um só lugar: notas fiscais, comercial, pessoas, operação e conhecimento, com robôs trabalhando por trás de cada tela.', 'The company systems in one place: invoices, sales, people, operations and knowledge, with robots working behind every screen.')),
           term,
           h('div', { class: 'ph-heroi-nums' }, nums.map(([n, r]) => h('div', null, h('strong', { class: 'ph-num', 'data-contador': String(n) }, String(n)), h('span', null, r))))),
         h('section', { class: 'ph-login-cartao dy-card', 'aria-labelledby': 'ph-login-t' },
           h('div', { class: 'dy-card-body' },
-            h('h2', { id: 'ph-login-t', class: 'ph-login-titulo' }, P('Acesse o Nortiq Hub', 'Sign in to Nortiq Hub')),
+            h('h2', { id: 'ph-login-t', class: 'ph-login-titulo' }, P('Acesse o Quorvik Hub', 'Sign in to Quorvik Hub')),
             h('p', { class: 'ph-texto-mudo' }, TX.empresa, P(' · ambiente de demonstração', ' · demo environment')),
             formEl,
             h('div', { class: 'dy-divider ph-ou' }, P('ou explore sem senha', 'or explore without a password')),
@@ -2052,7 +2052,7 @@
             temas,
             h('button', { type: 'button', class: 'ph-btn dy-btn dy-btn-outline dy-btn-primary dy-btn-block', 'data-acao': 'entrar-visitante', onclick: entrarJa }, icone('log-in'), h('span', null, P('Entrar como visitante', 'Enter as visitor'))),
             aviso(h('span', null, h('strong', null, TX.faixa), h('br'), P('Nenhuma tela acessa sistemas reais e nenhuma senha é guardada.', 'No screen reaches real systems and no password is stored.')), 'info')))),
-      h('p', { class: 'ph-login-rodape' }, 'Nortiq Hub ' + new Date().getFullYear() + ' · ' + TX.empresa));
+      h('p', { class: 'ph-login-rodape' }, 'Quorvik Hub ' + new Date().getFullYear() + ' · ' + TX.empresa));
     return {
       el, titulo: P('Entrar', 'Sign in'), migalhas: [], semCasca: true,
       depois() {
@@ -2235,7 +2235,7 @@
       cabecalho({
         kicker: [TX.painelInicial, ' · ', TX.empresa],
         titulo: t(saud) + ', ' + primeiroNome,
-        sub: [TX.bemVindo, ' Nortiq Hub. ', P('O que está rodando agora, o que precisa de atenção e onde estão os seus sistemas.', 'What is running now, what needs attention and where your systems are.')],
+        sub: [TX.bemVindo, ' Quorvik Hub. ', P('O que está rodando agora, o que precisa de atenção e onde estão os seus sistemas.', 'What is running now, what needs attention and where your systems are.')],
         lado: [chipVivo(P('4 robôs em execução', '4 robots running')), h('span', { class: 'ph-chip-vivo' }, icone('clock'), h('span', null, dataHoje))],
         rodape: h('p', { class: 'ph-cab-meta' }, h('span', { class: 'ph-hero-ponto', 'aria-hidden': 'true' }), h('span', null, tx('heroContagem', prontos, lista.length))),
       }),

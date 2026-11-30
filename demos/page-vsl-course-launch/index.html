@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tarivell · Price your design work with confidence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
+<link rel="stylesheet" href="page-vsl-course-launch.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-star" viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.8l6-.8z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="promo">
+  <p class="promo__text"><span class="promo__pulse" aria-hidden="true"></span><span>Launch price ends in</span> <strong class="promo__clock" data-countdown>23:47:12</strong> <a class="promo__link" href="#offer">See the offer</a></p>
+</div>
+
+<header class="nav">
+  <div class="nav__inner wrap">
+    <a class="brand" href="#top">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FFD23F"/><path d="M8 8.5h9l7 7-8.5 8.5-7.5-7.5z" fill="#0B0B12"/><circle cx="12.6" cy="12.8" r="1.9" fill="#FFD23F"/></svg>
+      <span class="brand__name" translate="no">Tarivell</span>
+    </a>
+    <nav class="nav__menu" id="nav-menu" aria-label="Primary">
+      <ul>
+        <li><a href="#method">Method</a></li>
+        <li><a href="#modules">Modules</a></li>
+        <li><a href="#instructor">Instructor</a></li>
+        <li><a href="#offer">Bonuses</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--sun btn--sm nav__cta" href="#offer">Enroll now</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle>
+      <span class="nav__bars" aria-hidden="true"></span><span>Menu</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO + VSL ================= -->
+<section class="hero" id="top" aria-labelledby="hero-title" data-sticky-watch="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__head">
+      <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Free class · 2 minutes · Turn your sound on</p>
+      <h1 id="hero-title" class="hero__title">Watch this before you send <span class="hl">your next quote.</span></h1>
+    </div>
+
+    <div class="vsl" data-vsl data-state="paused" data-muted="true">
+      <div class="vsl__screen" data-vsl-screen>
+        <canvas class="vsl__canvas" data-vsl-canvas aria-hidden="true"></canvas>
+        <button class="vsl__big" type="button" data-vsl-big aria-label="Play the class">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+        </button>
+        <button class="vsl__sound" type="button" data-vsl-sound hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h3.5L12 5v14l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="vsl__sound-text"><strong>Your class has started</strong><span>Tap to turn on sound</span></span>
+        </button>
+      </div>
+      <div class="vsl__bar">
+        <button class="vsl__ctrl" type="button" data-vsl-play aria-label="Play">
+          <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+        </button>
+        <input class="vsl__scrub" type="range" min="0" max="1000" step="1" value="0" aria-label="Video position" aria-valuetext="0:00" data-vsl-scrub>
+        <span class="vsl__time" data-vsl-time aria-hidden="true">0:00</span>
+        <button class="vsl__ctrl" type="button" data-vsl-mute aria-label="Turn sound on">
+          <svg class="ico-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h3.5L12 5v14l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="ico-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h3.5L12 5v14l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <aside class="hero__side" aria-label="Class chapters and offer">
+      <div class="chapters">
+        <h2 class="chapters__title">In this class</h2>
+        <ol class="chapters__list">
+          <li><button class="chapter" type="button" data-seek="0"><span class="chapter__time">0:00</span><span class="chapter__name">The underpricing trap</span></button></li>
+          <li><button class="chapter" type="button" data-seek="24"><span class="chapter__time">0:24</span><span class="chapter__name">Why hourly rates cap you</span></button></li>
+          <li><button class="chapter" type="button" data-seek="48"><span class="chapter__time">0:48</span><span class="chapter__name">The value ladder</span></button></li>
+          <li><button class="chapter" type="button" data-seek="72"><span class="chapter__time">1:12</span><span class="chapter__name">Pricing on a call</span></button></li>
+          <li><button class="chapter" type="button" data-seek="96"><span class="chapter__time">1:36</span><span class="chapter__name">What's inside the course</span></button></li>
+        </ol>
+      </div>
+      <div class="unlock" data-unlock>
+        <p class="unlock__note" id="unlock-note" data-unlock-note>The offer unlocks at 0:45 of the class.</p>
+        <button class="btn unlock__btn" type="button" data-unlock-btn aria-disabled="true" aria-describedby="unlock-note">
+          <svg class="ico-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <svg class="ico-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          <span>Show me the offer</span>
+        </button>
+        <button class="unlock__skip" type="button" data-unlock-skip>Skip the video, I'm ready</button>
+      </div>
+    </aside>
+
+    <div class="hero__proof">
+      <div class="avatars" aria-hidden="true">
+        <span style="--a:#FFD23F;--b:#FF4D6D">RP</span><span style="--a:#3A86FF;--b:#9fc2ff">TI</span><span style="--a:#FF4D6D;--b:#ffb3c1">AB</span><span style="--a:#F4F4F8;--b:#FFD23F">KM</span>
+      </div>
+      <p><strong>2,814 designers</strong> enrolled since March</p>
+      <p class="rating"><svg class="stars stars--sm" viewBox="0 0 100 20" aria-hidden="true"><use href="#i-star" width="20" height="20"/><use href="#i-star" x="20" width="20" height="20"/><use href="#i-star" x="40" width="20" height="20"/><use href="#i-star" x="60" width="20" height="20"/><use href="#i-star" x="80" width="20" height="20"/></svg> <strong>4.9</strong> from 1,206 reviews</p>
+      <details class="transcript">
+        <summary>Read the transcript</summary>
+        <ol class="transcript__list" data-transcript></ol>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROMISE ================= -->
+<section class="promise" id="method" aria-labelledby="promise-title">
+  <div class="wrap">
+    <div class="promise__copy" data-reveal>
+      <p class="eyebrow eyebrow--plain">The Tarivell method</p>
+      <h2 id="promise-title" class="display">Stop selling hours. <span class="hl">Price the outcome</span> and double your average project in 90 days.</h2>
+      <p class="lead">A six-module course that gives freelance designers a repeatable way to scope, anchor and present prices that clients say yes to. No discounting, no awkward silence on calls, no guessing.</p>
+    </div>
+    <div class="promise__grid">
+      <ul class="stats" data-reveal>
+        <li class="stat"><span class="stat__num">+68%</span><span class="stat__label">average increase on the next three quotes</span></li>
+        <li class="stat stat--sky"><span class="stat__num">11 days</span><span class="stat__label">median time to the first raised quote</span></li>
+        <li class="stat stat--coral"><span class="stat__num">41</span><span class="stat__label">countries with Tarivell students</span></li>
+      </ul>
+      <figure class="quotecmp" data-reveal>
+        <div class="quotecmp__card quotecmp__card--old">
+          <p class="quotecmp__tag">Before</p>
+          <p class="quotecmp__line">Logo refresh</p>
+          <p class="quotecmp__calc">20 h × $45 per hour</p>
+          <p class="quotecmp__total"><s>$900</s></p>
+        </div>
+        <svg class="quotecmp__arrow" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#FFD23F"/><path d="M15 24h17M26 17l7 7-7 7" fill="none" stroke="#0B0B12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="quotecmp__card quotecmp__card--new">
+          <p class="quotecmp__tag">After module 3</p>
+          <p class="quotecmp__line">Brand system <span class="quotecmp__tier">Tier 2 of 3</span></p>
+          <p class="quotecmp__calc">Scoped to launch outcomes</p>
+          <p class="quotecmp__total">$3,400</p>
+        </div>
+        <figcaption>Same client, same deliverables, three weeks apart. From a student proposal, shared with permission.</figcaption>
+      </figure>
+    </div>
+    <p class="footnote">Survey of 412 students from the 2025 cohorts. Individual results vary.</p>
+  </div>
+</section>
+
+<!-- ================= MODULES ================= -->
+<section class="modules" id="modules" aria-labelledby="modules-title">
+  <div class="wrap modules__grid">
+    <div class="modules__intro" data-reveal>
+      <p class="eyebrow eyebrow--plain">The curriculum</p>
+      <h2 id="modules-title" class="display">Six modules, from your first audit to your first retainer.</h2>
+      <ul class="chips">
+        <li>33 lessons</li>
+        <li>6 h of video</li>
+        <li>14 templates</li>
+        <li>Lifetime access</li>
+      </ul>
+      <button class="btn btn--ghost" type="button" data-acc-all="modules-acc" aria-controls="modules-acc" aria-expanded="false">Expand all</button>
+    </div>
+
+    <div class="acc" id="modules-acc" data-accordion>
+      <div class="acc__item is-open">
+        <h3 class="acc__heading">
+          <button class="acc__trigger" type="button" id="mod-1-btn" aria-expanded="true" aria-controls="mod-1" data-acc-trigger>
+            <span class="acc__num">01</span>
+            <span class="acc__title">The Underpricing Audit<span class="acc__meta">5 lessons · 48 min</span></span>
+            <span class="acc__icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="acc__panel" id="mod-1" role="region" aria-labelledby="mod-1-btn">
+          <div class="acc__inner"><div class="acc__content">
+            <ul class="lessons">
+              <li>Your real effective hourly rate</li>
+              <li>The five leaks that eat your margin</li>
+              <li>Reading a brief for budget signals</li>
+              <li>Your pricing floor, in numbers</li>
+              <li>Audit worksheet walkthrough</li>
+            </ul>
+            <p class="acc__outcome"><strong>You leave with:</strong> a one-page audit of your last ten projects and your true effective rate.</p>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="acc__item">
+        <h3 class="acc__heading">
+          <button class="acc__trigger" type="button" id="mod-2-btn" aria-expanded="false" aria-controls="mod-2" data-acc-trigger>
+            <span class="acc__num">02</span>
+            <span class="acc__title">Value Mapping<span class="acc__meta">6 lessons · 1 h 05 min</span></span>
+            <span class="acc__icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="acc__panel" id="mod-2" role="region" aria-labelledby="mod-2-btn">
+          <div class="acc__inner"><div class="acc__content">
+            <ul class="lessons">
+              <li>What the client is really buying</li>
+              <li>Mapping deliverables to business outcomes</li>
+              <li>The discovery questionnaire</li>
+              <li>Estimating value without asking for revenue</li>
+              <li>Positioning against cheaper options</li>
+              <li>Case study: a $1,200 logo becomes a $5,800 brand</li>
+            </ul>
+            <p class="acc__outcome"><strong>You leave with:</strong> a value map filled in for one live lead.</p>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="acc__item">
+        <h3 class="acc__heading">
+          <button class="acc__trigger" type="button" id="mod-3-btn" aria-expanded="false" aria-controls="mod-3" data-acc-trigger>
+            <span class="acc__num">03</span>
+            <span class="acc__title">Three-Tier Proposals<span class="acc__meta">7 lessons · 1 h 22 min</span></span>
+            <span class="acc__icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="acc__panel" id="mod-3" role="region" aria-labelledby="mod-3-btn">
+          <div class="acc__inner"><div class="acc__content">
+            <ul class="lessons">
+              <li>Why three options beat one</li>
+              <li>Building the anchor tier</li>
+              <li>The middle tier most clients choose</li>
+              <li>Naming tiers that sell</li>
+              <li>A proposal layout that reads in two minutes</li>
+              <li>Payment terms and deposits</li>
+              <li>Live teardown of six student proposals</li>
+            </ul>
+            <p class="acc__outcome"><strong>You leave with:</strong> a proposal you can send this week.</p>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="acc__item">
+        <h3 class="acc__heading">
+          <button class="acc__trigger" type="button" id="mod-4-btn" aria-expanded="false" aria-controls="mod-4" data-acc-trigger>
+            <span class="acc__num">04</span>
+            <span class="acc__title">The Pricing Call<span class="acc__meta">5 lessons · 54 min</span></span>
+            <span class="acc__icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="acc__panel" id="mod-4" role="region" aria-labelledby="mod-4-btn">
+          <div class="acc__inner"><div class="acc__content">
+            <ul class="lessons">
+              <li>The 25-minute call structure</li>
+              <li>Saying the number out loud</li>
+              <li>What to do with the silence</li>
+              <li>Recording and reviewing your calls</li>
+              <li>Role-play library</li>
+            </ul>
+            <p class="acc__outcome"><strong>You leave with:</strong> a call script and a recorded practice run.</p>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="acc__item">
+        <h3 class="acc__heading">
+          <button class="acc__trigger" type="button" id="mod-5-btn" aria-expanded="false" aria-controls="mod-5" data-acc-trigger>
+            <span class="acc__num">05</span>
+            <span class="acc__title">Objections and Negotiation<span class="acc__meta">6 lessons · 1 h 10 min</span></span>
+            <span class="acc__icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="acc__panel" id="mod-5" role="region" aria-labelledby="mod-5-btn">
+          <div class="acc__inner"><div class="acc__content">
+            <ul class="lessons">
+              <li>"That's over our budget"</li>
+              <li>Trading scope, never rate</li>
+              <li>When to walk away</li>
+              <li>Declining discount requests gracefully</li>
+              <li>Email replies for the 12 most common objections</li>
+              <li>Negotiating with procurement teams</li>
+            </ul>
+            <p class="acc__outcome"><strong>You leave with:</strong> a reply bank for every objection you hear.</p>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="acc__item">
+        <h3 class="acc__heading">
+          <button class="acc__trigger" type="button" id="mod-6-btn" aria-expanded="false" aria-controls="mod-6" data-acc-trigger>
+            <span class="acc__num">06</span>
+            <span class="acc__title">Retainers and Raising Rates<span class="acc__meta">4 lessons · 41 min</span></span>
+            <span class="acc__icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="acc__panel" id="mod-6" role="region" aria-labelledby="mod-6-btn">
+          <div class="acc__inner"><div class="acc__content">
+            <ul class="lessons">
+              <li>Turning one-off projects into retainers</li>
+              <li>Raising rates with current clients</li>
+              <li>Your annual pricing review</li>
+              <li>The 90-day pricing plan</li>
+            </ul>
+            <p class="acc__outcome"><strong>You leave with:</strong> a 90-day plan with three dated price raises.</p>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INSTRUCTOR ================= -->
+<section class="instructor" id="instructor" aria-labelledby="instructor-title">
+  <div class="wrap">
+    <article class="teacher" data-reveal>
+      <div class="teacher__portrait">
+        <svg class="teacher__art" viewBox="0 0 320 360" role="img" aria-label="Illustrated portrait of Lia Navarro">
+          <defs>
+            <linearGradient id="pc-portrait-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f3a7a"/><stop offset="1" stop-color="#12121d"/></linearGradient>
+          </defs>
+          <rect width="320" height="360" rx="24" fill="url(#pc-portrait-bg)"/>
+          <circle cx="214" cy="118" r="92" fill="#FFD23F"/>
+          <circle cx="214" cy="118" r="120" fill="none" stroke="#FFD23F" stroke-opacity=".25" stroke-width="2" stroke-dasharray="4 8"/>
+          <path d="M40 360c8-80 60-118 120-118s112 38 120 118z" fill="#3A86FF"/>
+          <path d="M126 246l34 40 34-40" fill="none" stroke="#0B0B12" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M96 150c-4-62 34-80 66-80 38 2 70 28 64 90-2 40 6 66 10 90h-40c4-30 2-50 0-60h-68c-2 20-4 40 0 60H88c6-28 10-52 8-100z" fill="#1a1022"/>
+          <rect x="142" y="198" width="36" height="52" rx="14" fill="#c4865c"/>
+          <ellipse cx="160" cy="160" rx="54" ry="62" fill="#d99a6c"/>
+          <path d="M104 152c6-44 36-56 62-54 30 2 48 20 52 50-22-20-58-28-88-16-12 6-20 12-26 20z" fill="#1a1022"/>
+          <g fill="none" stroke="#0B0B12" stroke-width="4"><rect x="122" y="150" width="32" height="24" rx="10"/><rect x="166" y="150" width="32" height="24" rx="10"/><path d="M154 160h12"/></g>
+          <path d="M146 196c8 7 20 7 28 0" fill="none" stroke="#7a3b2a" stroke-width="4" stroke-linecap="round"/>
+          <path d="M50 64l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#FF4D6D"/>
+          <path d="M276 260l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#F4F4F8"/>
+        </svg>
+        <p class="teacher__badge">12 years freelancing</p>
+      </div>
+      <div class="teacher__body">
+        <p class="eyebrow eyebrow--plain">Your instructor</p>
+        <h2 id="instructor-title" class="display" translate="no">Lia Navarro</h2>
+        <p class="teacher__role">Brand designer and founder of Tarivell</p>
+        <p class="teacher__bio">In 2016 Lia charged $35 an hour and worked most weekends. After rebuilding how she scoped and presented prices, her studio now closes brand projects between $12k and $28k. She has reviewed more than 2,000 student proposals line by line, and every template in the course comes from that work.</p>
+        <blockquote class="teacher__quote"><p>"Your price is the first design decision the client sees. Make it on purpose."</p></blockquote>
+        <dl class="teacher__stats">
+          <div><dt>Proposals sent</dt><dd>340+</dd></div>
+          <div><dt>Billed as a solo designer</dt><dd>$1.2M</dd></div>
+          <div><dt>Student proposals reviewed</dt><dd>2,000+</dd></div>
+        </dl>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= OFFER / BONUS STACK ================= -->
+<section class="offer" id="offer" aria-labelledby="offer-title" data-offer>
+  <div class="wrap">
+    <header class="offer__head">
+      <p class="eyebrow eyebrow--plain">Everything you get today</p>
+      <h2 id="offer-title" class="display" tabindex="-1">The full course, plus five bonuses <span class="hl">worth $1,940</span> on their own.</h2>
+    </header>
+    <div class="offer__grid">
+      <div class="stack">
+        <div class="stack__core">
+          <span class="bonus__icon" style="--c:#3A86FF" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg></span>
+          <div class="bonus__body">
+            <p class="bonus__tag bonus__tag--sky">The course</p>
+            <h3 class="bonus__title">Tarivell, complete</h3>
+            <p class="bonus__desc">6 modules, 33 lessons, lifetime access and every future update.</p>
+          </div>
+          <p class="bonus__value"><span class="bonus__included">Included</span></p>
+        </div>
+        <ol class="stack__list" data-stack-list>
+          <li class="bonus" data-bonus data-value="497">
+            <span class="bonus__icon" style="--c:#FFD23F" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="12" height="16" rx="2"/><path d="M8 7h6M8 11h6M8 15h4M19 7v12a2 2 0 0 1-2 2H8"/></svg></span>
+            <div class="bonus__body">
+              <p class="bonus__tag">Bonus 1</p>
+              <h3 class="bonus__title">Proposal Template Vault</h3>
+              <p class="bonus__desc">14 editable three-tier proposals, the exact files from Lia's studio.</p>
+            </div>
+            <p class="bonus__value"><span class="strike">$497</span><span class="bonus__free">Free today</span></p>
+          </li>
+          <li class="bonus" data-bonus data-value="397">
+            <span class="bonus__icon" style="--c:#3A86FF" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><rect x="8" y="5" width="8" height="4" rx="1"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 17h.01M12 17h.01M15.5 17h.01"/></svg></span>
+            <div class="bonus__body">
+              <p class="bonus__tag">Bonus 2</p>
+              <h3 class="bonus__title">Project Pricing Calculator</h3>
+              <p class="bonus__desc">A spreadsheet that turns scope, value and your floor into three prices in four minutes.</p>
+            </div>
+            <p class="bonus__value"><span class="strike">$397</span><span class="bonus__free">Free today</span></p>
+          </li>
+          <li class="bonus" data-bonus data-value="347">
+            <span class="bonus__icon" style="--c:#FF4D6D" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span>
+            <div class="bonus__body">
+              <p class="bonus__tag">Bonus 3</p>
+              <h3 class="bonus__title">Client Call Scripts</h3>
+              <p class="bonus__desc">Word-for-word scripts for discovery, pricing and follow-up calls, with 40 objection replies.</p>
+            </div>
+            <p class="bonus__value"><span class="strike">$347</span><span class="bonus__free">Free today</span></p>
+          </li>
+          <li class="bonus" data-bonus data-value="447">
+            <span class="bonus__icon" style="--c:#FFD23F" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 2 6 5.5"/></svg></span>
+            <div class="bonus__body">
+              <p class="bonus__tag">Bonus 4</p>
+              <h3 class="bonus__title">Private Critique Circle</h3>
+              <p class="bonus__desc">Three months of live proposal reviews with Lia, every other Thursday.</p>
+            </div>
+            <p class="bonus__value"><span class="strike">$447</span><span class="bonus__free">Free today</span></p>
+          </li>
+          <li class="bonus" data-bonus data-value="252">
+            <span class="bonus__icon" style="--c:#3A86FF" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M8.5 11h5"/></svg></span>
+            <div class="bonus__body">
+              <p class="bonus__tag">Bonus 5</p>
+              <h3 class="bonus__title">Portfolio Teardown</h3>
+              <p class="bonus__desc">A recorded 30-minute review of your portfolio, focused on what attracts bigger budgets.</p>
+            </div>
+            <p class="bonus__value"><span class="strike">$252</span><span class="bonus__free">Free today</span></p>
+          </li>
+        </ol>
+      </div>
+
+      <aside class="summary" data-summary data-sticky-watch="summary" aria-labelledby="summary-title">
+        <h3 id="summary-title" class="summary__title">Your launch order</h3>
+        <p class="sr-only">Total value $1,940. Launch price $297, or 12 installments of $29.70.</p>
+        <div class="summary__total" aria-hidden="true">
+          <span class="summary__label">Total value</span>
+          <span class="summary__anchor"><span data-total>$1,940</span></span>
+        </div>
+        <div class="summary__price" aria-hidden="true">
+          <span class="summary__label">Launch price today</span>
+          <span class="summary__now"><span class="summary__curr">$</span>297</span>
+          <span class="summary__split">or 12 x $29.70</span>
+        </div>
+        <button class="btn btn--sun btn--lg summary__cta" type="button" data-checkout>Get instant access</button>
+        <ul class="summary__trust">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Secure checkout, instant access by email</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>7-day unconditional refund</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Lifetime access and updates</li>
+        </ul>
+        <p class="summary__timer"><span>Launch price ends in</span> <strong data-countdown>23:47:12</strong></p>
+        <ul class="pay" aria-label="Accepted payment methods">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>Card</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10l9-5 9 5M5 10v8M19 10v8M9.5 10v8M14.5 10v8M3 20h18"/></svg>Bank transfer</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 7l11-3v3"/><circle cx="16" cy="13.5" r="1.4" fill="currentColor"/></svg>Digital wallet</li>
+        </ul>
+        <button class="summary__replay" type="button" data-stack-replay>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>
+          <span>Replay the stack</span>
+        </button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GUARANTEE ================= -->
+<section class="guarantee" aria-labelledby="guarantee-title">
+  <div class="wrap">
+    <div class="guarantee__grid" data-reveal>
+      <svg class="seal" data-seal viewBox="0 0 240 240" role="img" aria-label="Seal: 7-day unconditional money-back guarantee">
+        <defs><path id="pc-seal-path" d="M120 120m-86 0a86 86 0 1 1 172 0a86 86 0 1 1-172 0"/></defs>
+        <g class="seal__ring">
+          <circle cx="120" cy="120" r="112" fill="none" stroke="#FFD23F" stroke-width="10" stroke-dasharray="5.2 3.6"/>
+          <circle cx="120" cy="120" r="106" fill="#FFD23F"/>
+          <circle cx="120" cy="120" r="101" fill="none" stroke="#0B0B12" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="2 4"/>
+          <text class="seal__text"><textPath href="#pc-seal-path" textLength="532" lengthAdjust="spacingAndGlyphs">UNCONDITIONAL GUARANTEE • FULL REFUND •</textPath></text>
+        </g>
+        <circle cx="120" cy="120" r="66" fill="#0B0B12"/>
+        <circle cx="120" cy="120" r="58" fill="none" stroke="#FFD23F" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="3 5"/>
+        <text class="seal__big" x="120" y="138" text-anchor="middle">7</text>
+        <text class="seal__small" x="120" y="162" text-anchor="middle">DAYS</text>
+      </svg>
+      <div class="guarantee__copy">
+        <p class="eyebrow eyebrow--plain">Zero risk</p>
+        <h2 id="guarantee-title" class="display">Seven days. Unconditional. Your money back with one email.</h2>
+        <p class="lead">Watch every module, download every template, join a live critique. If within seven days you decide Tarivell is not for you, write to support and you get a full refund. No forms, no questions, no hard feelings.</p>
+        <ul class="checks">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Refund within 5 business days</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>You keep the audit worksheet</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>No questions asked</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="reviews" id="reviews" aria-labelledby="reviews-title">
+  <div class="wrap">
+    <div class="reviews__head">
+      <div>
+        <p class="eyebrow eyebrow--plain">Student results</p>
+        <h2 id="reviews-title" class="display">Real quotes, raised.</h2>
+      </div>
+      <div class="reviews__nav">
+        <button class="icon-btn" type="button" data-car-prev aria-label="Previous reviews"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="icon-btn" type="button" data-car-next aria-label="Next reviews"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <ul class="reviews__track" data-car-track tabindex="0" aria-label="Student reviews">
+      <li class="review">
+        <div class="review__top"><svg class="stars" viewBox="0 0 100 20" role="img" aria-label="Rated 5 out of 5"><use href="#i-star" width="20" height="20"/><use href="#i-star" x="20" width="20" height="20"/><use href="#i-star" x="40" width="20" height="20"/><use href="#i-star" x="60" width="20" height="20"/><use href="#i-star" x="80" width="20" height="20"/></svg><span class="review__verified">Verified student</span></div>
+        <p class="review__result">$900 → $4,200</p>
+        <p class="review__label">per brand identity project</p>
+        <blockquote><p>"I sent the three-tier proposal on a Tuesday. The client picked the middle tier without a single question. That one project paid for the course fourteen times."</p></blockquote>
+        <div class="review__who"><span class="avatar" style="--a:#FFD23F;--b:#FF4D6D" aria-hidden="true">RP</span><span><strong translate="no">Renata Paiva</strong><span>Brand designer · Porto Alegre</span></span></div>
+      </li>
+      <li class="review">
+        <div class="review__top"><svg class="stars" viewBox="0 0 100 20" role="img" aria-label="Rated 5 out of 5"><use href="#i-star" width="20" height="20"/><use href="#i-star" x="20" width="20" height="20"/><use href="#i-star" x="40" width="20" height="20"/><use href="#i-star" x="60" width="20" height="20"/><use href="#i-star" x="80" width="20" height="20"/></svg><span class="review__verified">Verified student</span></div>
+        <p class="review__result">+140%</p>
+        <p class="review__label">average project fee in four months</p>
+        <blockquote><p>"I used to open every call apologizing for my rate. Module 4 gave me a script and the nerve to stay quiet after saying the number."</p></blockquote>
+        <div class="review__who"><span class="avatar" style="--a:#3A86FF;--b:#9fc2ff" aria-hidden="true">TI</span><span><strong translate="no">Tomás Ilha</strong><span>Product designer · Lisbon</span></span></div>
+      </li>
+      <li class="review">
+        <div class="review__top"><svg class="stars" viewBox="0 0 100 20" role="img" aria-label="Rated 5 out of 5"><use href="#i-star" width="20" height="20"/><use href="#i-star" x="20" width="20" height="20"/><use href="#i-star" x="40" width="20" height="20"/><use href="#i-star" x="60" width="20" height="20"/><use href="#i-star" x="80" width="20" height="20"/></svg><span class="review__verified">Verified student</span></div>
+        <p class="review__result">3 retainers</p>
+        <p class="review__label">signed in the first 60 days</p>
+        <blockquote><p>"I never thought illustrators could sell retainers. Now three clients pay me every month before I draw a single line."</p></blockquote>
+        <div class="review__who"><span class="avatar" style="--a:#FF4D6D;--b:#ffb3c1" aria-hidden="true">AB</span><span><strong translate="no">Aiyana Brooks</strong><span>Illustrator · Denver</span></span></div>
+      </li>
+      <li class="review">
+        <div class="review__top"><svg class="stars" viewBox="0 0 100 20" role="img" aria-label="Rated 5 out of 5"><use href="#i-star" width="20" height="20"/><use href="#i-star" x="20" width="20" height="20"/><use href="#i-star" x="40" width="20" height="20"/><use href="#i-star" x="60" width="20" height="20"/><use href="#i-star" x="80" width="20" height="20"/></svg><span class="review__verified">Verified student</span></div>
+        <p class="review__result">$27k → $62k</p>
+        <p class="review__label">billed in one year</p>
+        <blockquote><p>"The calculator alone changed how I scope. I stopped guessing and started showing clients exactly what each tier delivers."</p></blockquote>
+        <div class="review__who"><span class="avatar" style="--a:#F4F4F8;--b:#FFD23F" aria-hidden="true">KM</span><span><strong translate="no">Kenji Mori-Alves</strong><span>Web designer · Curitiba</span></span></div>
+      </li>
+      <li class="review">
+        <div class="review__top"><svg class="stars" viewBox="0 0 100 20" role="img" aria-label="Rated 5 out of 5"><use href="#i-star" width="20" height="20"/><use href="#i-star" x="20" width="20" height="20"/><use href="#i-star" x="40" width="20" height="20"/><use href="#i-star" x="60" width="20" height="20"/><use href="#i-star" x="80" width="20" height="20"/></svg><span class="review__verified">Verified student</span></div>
+        <p class="review__result">11 days</p>
+        <p class="review__label">to her first raised quote</p>
+        <blockquote><p>"I raised my day rate with a returning client and braced for pushback. They replied 'sounds fair' and booked two more weeks."</p></blockquote>
+        <div class="review__who"><span class="avatar" style="--a:#FFD23F;--b:#3A86FF" aria-hidden="true">DF</span><span><strong translate="no">Dalia Ferraz</strong><span>Motion designer · Recife</span></span></div>
+      </li>
+      <li class="review">
+        <div class="review__top"><svg class="stars" viewBox="0 0 100 20" role="img" aria-label="Rated 4 out of 5"><use href="#i-star" width="20" height="20"/><use href="#i-star" x="20" width="20" height="20"/><use href="#i-star" x="40" width="20" height="20"/><use href="#i-star" x="60" width="20" height="20"/><use class="off" href="#i-star" x="80" width="20" height="20"/></svg><span class="review__verified">Verified student</span></div>
+        <p class="review__result">−70%</p>
+        <p class="review__label">time spent writing proposals</p>
+        <blockquote><p>"The template vault is worth the price by itself. A proposal used to take me a whole afternoon; now it takes forty minutes."</p></blockquote>
+        <div class="review__who"><span class="avatar" style="--a:#3A86FF;--b:#FF4D6D" aria-hidden="true">OC</span><span><strong translate="no">Owen Castell</strong><span>UX consultant · Toronto</span></span></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= COUNTDOWN ================= -->
+<section class="deadline" aria-labelledby="deadline-title">
+  <div class="wrap deadline__inner">
+    <div class="deadline__copy" data-reveal>
+      <p class="eyebrow eyebrow--plain">Launch window</p>
+      <h2 id="deadline-title" class="display">The $297 launch price closes when this timer hits zero.</h2>
+      <p class="lead">After that the course goes back to $397 and the Private Critique Circle bonus is removed.</p>
+      <a class="btn btn--sun btn--lg" href="#offer">Lock in $297</a>
+    </div>
+    <div class="clock" role="timer" aria-label="Time left at the launch price">
+      <div class="clock__unit"><span class="clock__num" data-cd="h">23</span><span class="clock__label">hours</span></div>
+      <span class="clock__sep" aria-hidden="true">:</span>
+      <div class="clock__unit"><span class="clock__num" data-cd="m">47</span><span class="clock__label">minutes</span></div>
+      <span class="clock__sep" aria-hidden="true">:</span>
+      <div class="clock__unit"><span class="clock__num clock__num--s" data-cd="s">12</span><span class="clock__label">seconds</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq__grid">
+    <div class="faq__intro" data-reveal>
+      <p class="eyebrow eyebrow--plain">Questions</p>
+      <h2 id="faq-title" class="display">Before you enroll.</h2>
+      <p class="lead">Still unsure? Write to support@example.com and a real person answers within one business day.</p>
+    </div>
+    <div class="acc acc--faq" data-accordion data-single>
+      <div class="acc__item is-open">
+        <h3 class="acc__heading"><button class="acc__trigger" type="button" id="faq-1-btn" aria-expanded="true" aria-controls="faq-1" data-acc-trigger><span class="acc__title">I have only a few clients. Is this for me?</span><span class="acc__icon" aria-hidden="true"></span></button></h3>
+        <div class="acc__panel" id="faq-1" role="region" aria-labelledby="faq-1-btn"><div class="acc__inner"><div class="acc__content"><p>Yes. Module 1 works with whatever history you have, even three projects. Most students in the 2025 cohorts had fewer than ten clients when they joined.</p></div></div></div>
+      </div>
+      <div class="acc__item">
+        <h3 class="acc__heading"><button class="acc__trigger" type="button" id="faq-2-btn" aria-expanded="false" aria-controls="faq-2" data-acc-trigger><span class="acc__title">How long do I have access?</span><span class="acc__icon" aria-hidden="true"></span></button></h3>
+        <div class="acc__panel" id="faq-2" role="region" aria-labelledby="faq-2-btn"><div class="acc__inner"><div class="acc__content"><p>For life, including every update. The 2026 edition added the retainers module at no extra cost for existing students.</p></div></div></div>
+      </div>
+      <div class="acc__item">
+        <h3 class="acc__heading"><button class="acc__trigger" type="button" id="faq-3-btn" aria-expanded="false" aria-controls="faq-3" data-acc-trigger><span class="acc__title">What format are the templates in?</span><span class="acc__icon" aria-hidden="true"></span></button></h3>
+        <div class="acc__panel" id="faq-3" role="region" aria-labelledby="faq-3-btn"><div class="acc__inner"><div class="acc__content"><p>Editable documents, slide decks and a spreadsheet that open in any modern office or design tool. No paid plugin needed.</p></div></div></div>
+      </div>
+      <div class="acc__item">
+        <h3 class="acc__heading"><button class="acc__trigger" type="button" id="faq-4-btn" aria-expanded="false" aria-controls="faq-4" data-acc-trigger><span class="acc__title">How does the 7-day guarantee work?</span><span class="acc__icon" aria-hidden="true"></span></button></h3>
+        <div class="acc__panel" id="faq-4" role="region" aria-labelledby="faq-4-btn"><div class="acc__inner"><div class="acc__content"><p>Email support within seven days of purchase and you get a full refund within five business days. No form and no questions.</p></div></div></div>
+      </div>
+      <div class="acc__item">
+        <h3 class="acc__heading"><button class="acc__trigger" type="button" id="faq-5-btn" aria-expanded="false" aria-controls="faq-5" data-acc-trigger><span class="acc__title">Can I pay in installments?</span><span class="acc__icon" aria-hidden="true"></span></button></h3>
+        <div class="acc__panel" id="faq-5" role="region" aria-labelledby="faq-5-btn"><div class="acc__inner"><div class="acc__content"><p>Yes. Pay $297 at once or 12 x $29.70 on a credit card. Installments include card fees, and you get instant access either way.</p></div></div></div>
+      </div>
+      <div class="acc__item">
+        <h3 class="acc__heading"><button class="acc__trigger" type="button" id="faq-6-btn" aria-expanded="false" aria-controls="faq-6" data-acc-trigger><span class="acc__title">When does the launch price end?</span><span class="acc__icon" aria-hidden="true"></span></button></h3>
+        <div class="acc__panel" id="faq-6" role="region" aria-labelledby="faq-6-btn"><div class="acc__inner"><div class="acc__content"><p>When the timer on this page reaches zero. After that the price returns to $397 and the Private Critique Circle bonus is no longer included.</p></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="final" aria-labelledby="final-title" data-sticky-watch="final">
+  <div class="wrap final__inner" data-reveal>
+    <h2 id="final-title" class="display display--xl">Your next quote can be <span class="hl">the first one priced right.</span></h2>
+    <p class="lead">Get the full course and all five bonuses for $297, or 12 x $29.70, with seven days to change your mind.</p>
+    <div class="final__actions">
+      <button class="btn btn--sun btn--lg" type="button" data-checkout>Get instant access</button>
+      <p class="final__note">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#FFD23F"/><circle cx="20" cy="20" r="13" fill="#0B0B12"/><text x="20" y="25.5" text-anchor="middle" font-size="15" font-weight="800" fill="#FFD23F">7</text></svg>
+        <span>7-day unconditional guarantee</span>
+      </p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__top">
+      <a class="brand" href="#top">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FFD23F"/><path d="M8 8.5h9l7 7-8.5 8.5-7.5-7.5z" fill="#0B0B12"/><circle cx="12.6" cy="12.8" r="1.9" fill="#FFD23F"/></svg>
+        <span class="brand__name" translate="no">Tarivell</span>
+      </a>
+      <nav aria-label="Footer">
+        <ul class="footer__links">
+          <li><a href="#top">Terms of use</a></li>
+          <li><a href="#top">Privacy</a></li>
+          <li><a href="#faq">Refund policy</a></li>
+          <li><a href="#faq">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="footer__legal">Results shown are from individual students and are not typical or guaranteed. Your results depend on your market, skills and effort.</p>
+    <p class="footer__legal">© 2026 Tarivell Studio · Fictional brand created for this demo.</p>
+  </div>
+</footer>
+
+<div class="sticky-buy" data-sticky>
+  <div class="sticky-buy__text">
+    <span class="sticky-buy__price">12 x $29.70</span>
+    <span class="sticky-buy__sub">or $297 once</span>
+  </div>
+  <button class="btn btn--sun sticky-buy__btn" type="button" data-checkout>Get instant access</button>
+</div>
+
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+
+<script src="page-vsl-course-launch.js"></script>
+</body>
+</html>

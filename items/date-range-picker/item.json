@@ -1,0 +1,248 @@
+{
+  "slug": "date-range-picker",
+  "title": "Date Range Picker",
+  "kind": "component",
+  "category": "Forms",
+  "description": "A date range picker with presets, a dashed hover-preview band, and a counter badge that follows the end date and turns red when a rule is broken. It runs as an inline two-month report picker or as a popover that becomes a bottom sheet with one swipeable month on phones, with min and max length, booked dates, disabled past or future days and a full keyboard ARIA grid. Every change and every apply is dispatched as a bubbling drp:change or drp:apply event with ISO dates, count, unit and the matched preset.",
+  "tags": [
+    "date-range-picker",
+    "calendar",
+    "forms",
+    "popover",
+    "bottom-sheet",
+    "presets",
+    "keyboard-navigation",
+    "aria-grid",
+    "booking",
+    "custom-events"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "One component with real logic: range rules and validation, presets, roving-focus ARIA grid, responsive one or two months, touch swipe, popover positioning and a bottom-sheet mode."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/date-range-picker/",
+    "files": [
+      "index.html",
+      "date-range-picker.css",
+      "date-range-picker.js",
+      "pt.js"
+    ],
+    "note": "index.html holds the markup of the three picker variants plus the demo cards. date-range-picker.css has a 'Demo page' section and a 'Date range picker' section; only the second belongs to the component. date-range-picker.js has the DateRangePicker class followed by a 'Demo wiring' block (revenue chart, stay total, event log) that is demo-only. pt.js holds the Brazilian Portuguese strings, including the {placeholder} templates. The only external request is the Plus Jakarta Sans stylesheet from fonts.googleapis.com."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/date-range-picker-core.ts",
+      "from": "date-range-picker.js",
+      "role": "the date helpers, PRESETS, the text helpers and the DateRangePicker class, without the demo wiring, plus a destroy() method that removes every listener, observer and timer (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/date-range-picker.tsx",
+      "from": "index.html",
+      "role": "a component that renders the inline or popover markup with the data-drp hooks, creates the picker in an effect, forwards drp:change and drp:apply to callback props and destroys it on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/date-range-picker.css",
+      "from": "date-range-picker.css",
+      "role": "the 'Date range picker' section: .drp tokens, inline and popover layouts, grid, band, badge, sheet, keyframes and the reduced-motion blocks, plus the global html.drp-locked rule and a focus ring scoped to .drp"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Plus Jakarta Sans",
+      "version": "Google Fonts css2, weights 400, 500, 600, 700, 800",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Plus+Jakarta+Sans"
+    }
+  ],
+  "props": [
+    {
+      "name": "data-mode",
+      "where": "index.html, [data-drp] root",
+      "type": "'days' | 'nights'",
+      "default": "days (any value other than 'nights')",
+      "note": "days counts both ends (end - start + 1); nights counts end - start, and clicking the start date again cancels the pending selection."
+    },
+    {
+      "name": "data-min / data-max",
+      "where": "index.html, [data-drp] root",
+      "type": "number of days or nights",
+      "default": "1 / Infinity when absent (stay demo: 2 / 14; export demo: max 92)",
+      "note": "A range outside the limits is refused with a red badge reading 'Min …' or 'Max …'."
+    },
+    {
+      "name": "data-disable-past / data-disable-future",
+      "where": "index.html, [data-drp] root",
+      "type": "boolean attribute",
+      "default": "absent (report and export demos: data-disable-future; stay demo: data-disable-past)",
+      "note": "Bounds days at today; presets are clipped to the bound and month navigation stops at it."
+    },
+    {
+      "name": "data-blocked",
+      "where": "index.html, [data-drp] root",
+      "type": "comma-separated day offsets from today",
+      "default": "empty (stay demo: '3,4,12,13,14,27')",
+      "note": "Blocked days are struck through, cannot be picked and cannot sit inside a range ('Includes booked dates')."
+    },
+    {
+      "name": "data-default",
+      "where": "index.html, [data-drp] root",
+      "type": "preset key",
+      "default": "none (report demo: 'last-30'; export demo: 'last-quarter')",
+      "note": "Wins over data-default-start/end."
+    },
+    {
+      "name": "data-default-start / data-default-end",
+      "where": "index.html, [data-drp] root",
+      "type": "day offsets from today",
+      "default": "none (stay demo: 6 / 10)",
+      "note": "Used only when both are set, the end is not before the start, neither day is disabled and the range passes validation."
+    },
+    {
+      "name": "data-preset",
+      "where": "index.html, preset buttons",
+      "type": "'today' | 'yesterday' | 'last-7' | 'last-30' | 'last-90' | 'this-month' | 'last-month' | 'last-quarter' | 'year-to-date'",
+      "default": "report demo: eight presets in a sidebar; export demo: four chips (.drp--chips)",
+      "note": "Keys are defined in PRESETS in date-range-picker.js; buttons with unknown keys are ignored."
+    },
+    {
+      "name": "data-drp-out",
+      "where": "index.html, output elements inside the root",
+      "type": "'start' | 'end' | 'start-short' | 'end-short' | 'range' | 'count'",
+      "default": "the element's initial text is shown while empty ('—', 'Add date', 'Pick a range')",
+      "note": "Inline pickers show the draft; popover triggers show the applied range."
+    },
+    {
+      "name": "data-applied-label",
+      "where": "index.html, [data-drp-apply] button",
+      "type": "string",
+      "default": "'Applied' on the report picker",
+      "note": "Inline only: replaces the [data-drp-apply-label] text and shows the check icon while the draft equals the applied range."
+    },
+    {
+      "name": "SELECTOR",
+      "where": "date-range-picker.js",
+      "type": "CSS selector",
+      "default": "'[data-drp]'"
+    },
+    {
+      "name": "WEEK_START",
+      "where": "date-range-picker.js",
+      "type": "0 | 1",
+      "default": "0",
+      "note": "0 starts weeks on Sunday, 1 on Monday; also drives Home and End."
+    },
+    {
+      "name": "TWO_MONTHS_MIN",
+      "where": "date-range-picker.js",
+      "type": "number (px)",
+      "default": "600",
+      "note": "Body width at which two months show. Coupled: 14 × --drp-cell (40px) + --drp-month-gap (40px)."
+    },
+    {
+      "name": "SHEET_QUERY",
+      "where": "date-range-picker.js",
+      "type": "media query",
+      "default": "'(max-width: 639px)'",
+      "note": "Coupled with the @media (max-width:639px) bottom-sheet rules in date-range-picker.css."
+    },
+    {
+      "name": "VIEWPORT_EDGE / BADGE_GAP / PRESET_EDGE",
+      "where": "date-range-picker.js",
+      "type": "number (px)",
+      "default": "16 / 6 / 48",
+      "note": "PRESET_EDGE must stay larger than --drp-preset-fade (40px)."
+    },
+    {
+      "name": "SWIPE_START / SWIPE_THRESHOLD / SWIPE_DAMPING",
+      "where": "date-range-picker.js",
+      "type": "number (px / px / ratio)",
+      "default": "10 / 48 / 0.55"
+    },
+    {
+      "name": "SWEEP_MS / SWEEP_STEPS / SLIDE_MS",
+      "where": "date-range-picker.js",
+      "type": "number (ms / count / ms)",
+      "default": "800 / 24 / 450",
+      "note": "SLIDE_MS is the fallback end of the 0.4s month slide; SWEEP_MS covers the 0.42s sweep plus its 14ms-per-day stagger."
+    },
+    {
+      "name": "CURRENCY / NIGHTLY_RATE / REVENUE_BASE / REVENUE_SHAPE / TREND_MAX_BARS",
+      "where": "date-range-picker.js",
+      "type": "demo constants",
+      "default": "'USD' / 184 / 4200 / [0.58, 1.02, 1.08, 1.12, 1.06, 1.16, 0.72] / 46",
+      "note": "Used only by the demo cards around the pickers; not part of the component."
+    },
+    {
+      "name": "--drp-cell / --drp-month-gap",
+      "where": "date-range-picker.css, .drp",
+      "type": "CSS length",
+      "default": "40px / 40px (under 640px: --drp-cell clamp(36px,calc((100vw - 64px) / 7),46px) on .drp and clamp(38px,calc((100vw - 40px) / 7),50px) in the sheet)",
+      "note": "Coupled with TWO_MONTHS_MIN."
+    },
+    {
+      "name": "--drp-presets-width / --drp-preset-fade",
+      "where": "date-range-picker.css, .drp",
+      "type": "CSS length",
+      "default": "184px / 40px",
+      "note": "--drp-preset-fade is coupled with PRESET_EDGE."
+    },
+    {
+      "name": "--drp-accent / --drp-accent-hover / --drp-band / --drp-band-preview / --drp-band-ink",
+      "where": "date-range-picker.css, .drp",
+      "type": "CSS color",
+      "default": "#14B8A6 / #2DD4BF / rgba(20,184,166,.18) / rgba(20,184,166,.08) / #115E59",
+      "note": "Endpoint shadows, the trigger ring, the in-band hover and the primary-button shadow repeat rgba(20,184,166,…) literally; change them with the accent."
+    },
+    {
+      "name": "--drp-alert / --drp-alert-band",
+      "where": "date-range-picker.css, .drp",
+      "type": "CSS color",
+      "default": "#F43F5E / rgba(244,63,94,.08)",
+      "note": "The booked-day stripes and the legend swatch repeat rgba(244,63,94,…) literally."
+    },
+    {
+      "name": "--drp-ink / --drp-muted / --drp-faint / --drp-disabled / --drp-hover / --drp-surface",
+      "where": "date-range-picker.css, .drp",
+      "type": "CSS color",
+      "default": "#0F172A / #475569 / #64748B / #94A3B8 / #F1F5F9 / #FFFFFF"
+    },
+    {
+      "name": "--drp-ease / --drp-spring",
+      "where": "date-range-picker.css, .drp",
+      "type": "CSS easing",
+      "default": "cubic-bezier(.22,1,.36,1) / cubic-bezier(.34,1.56,.64,1)"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the months do not slide on navigation and do not follow the finger during a swipe (a swipe past 48px still changes the month), the band does not sweep and the endpoints do not pop, the counter badge jumps to its day and only fades its opacity over .15s with no tick or shake, days and buttons do not scale when pressed, the preset dot and chevron do not transition, the preset strip scrolls instantly, and the popover fades in place over .15s; on screens up to 639px the bottom sheet fades instead of sliding up. In the demo the revenue bars do not grow and the event tag does not flash.",
+    "other": [
+      "Each month is a table with role=grid labelled by its month heading; day cells are gridcells with aria-selected, and each day button has a full-date aria-label, with ', unavailable' added for booked days and aria-current=date on today.",
+      "Roving tabindex: one day is in the tab order. Arrow keys move by day and week, Home and End go to the start and end of the week row, PageUp and PageDown change month, Shift+PageUp and Shift+PageDown change year; Enter or Space picks.",
+      "Escape cancels a half-made selection first; a second Escape closes an open popover. Previous and next month buttons have aria-labels and aria-disabled at the date bounds.",
+      "Each picker has a polite live region that announces the start date, the selected range and count, refused ranges, unavailable dates, clear, reset and apply.",
+      "Preset buttons sit in a role=group labelled 'Quick ranges' and expose the matching preset with aria-pressed.",
+      "Popover triggers have aria-haspopup=dialog, aria-expanded and aria-controls; the panel is role=dialog with aria-modal=true and a heading label. Opening moves focus to a day, Tab and Shift+Tab are trapped inside the panel, and closing with a button or Escape returns focus to the trigger.",
+      "Under 640px the popover is a bottom sheet with a backdrop and the page scroll is locked through the html.drp-locked class while it is open.",
+      "Day buttons show a 2px ink outline on :focus-visible; the demo page adds the same outline to every other focusable element.",
+      "Calculated contrast on white: ink #0F172A above 17:1, muted #475569 about 7.5:1, faint #64748B about 4.8:1; ink text on the #14B8A6 accent about 7:1; ink on the #F43F5E error badge about 4.9:1."
+    ],
+    "gaps": [
+      "Not tested with a screen reader.",
+      "The counter badge is aria-hidden: the live count during hover or keyboard preview is visual only, and it is announced only once the second date is picked.",
+      "The popover panel has aria-modal=true but the page behind it is not made inert; closing by pointer-down outside the panel does not return focus to the trigger.",
+      "Disabled days and the disabled Apply, Reset and Clear buttons use aria-disabled and stay focusable.",
+      "There is no hidden form input: the value is only available through the drp:change and drp:apply events and the picker's value() method.",
+      "Today is computed once when the picker is created and does not roll over at midnight. Month and weekday names come from English arrays passed through the translation function, not from Intl.DateTimeFormat, and WEEK_START is one global constant.",
+      "Without JavaScript the calendar body stays empty and the popover triggers do nothing.",
+      "Browsers without transition-behavior: allow-discrete or @starting-style open and close the popover without the fade.",
+      "The script has no destroy method; listeners, the ResizeObserver and timers stay alive for the lifetime of the page."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Corvalyn",
+    "Quillmere Loft"
+  ]
+}

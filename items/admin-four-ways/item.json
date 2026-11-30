@@ -4,7 +4,23 @@
   "kind": "system-screen",
   "category": "System screens / admin panel",
   "description": "The same administrative screen (header, side navigation, four KPIs, an orders table with status and a New order dialog) built four times with the idiomatic markup of four open-source component libraries: IBM Carbon, daisyUI, Tabler and Shoelace. All four read one shared data file, load their library from a CDN at a pinned version, and sit in a frame with tabs to compare them and a light or dark switch.",
-  "tags": ["admin", "dashboard", "orders", "kpi", "table", "dialog", "carbon", "daisyui", "tabler", "shoelace", "comparison", "light-dark", "cdn", "vanilla-js", "no-build"],
+  "tags": [
+    "admin",
+    "dashboard",
+    "orders",
+    "kpi",
+    "table",
+    "dialog",
+    "carbon",
+    "daisyui",
+    "tabler",
+    "shoelace",
+    "comparison",
+    "light-dark",
+    "cdn",
+    "vanilla-js",
+    "no-build"
+  ],
   "tier": {
     "value": "XL",
     "reason": "Four complete implementations of one screen, each with its library's own markup, responsive navigation, light and dark modes and a validated dialog, plus the comparison frame and a shared data layer."
@@ -12,22 +28,91 @@
   "free": false,
   "source": {
     "folder": "demos/admin-four-ways/",
-    "files": ["index.html", "frame.js", "data.js", "carbon.html", "daisyui.html", "tabler.html", "shoelace.html"],
+    "files": [
+      "index.html",
+      "frame.js",
+      "data.js",
+      "carbon.html",
+      "daisyui.html",
+      "tabler.html",
+      "shoelace.html"
+    ],
     "note": "No library file is copied into the item: each variant loads its library from jsDelivr at the exact version below. The first variant shown is Tabler. Every variant shows a plain notice when its style sheet fails to load. Orders live in memory only; nothing is sent or stored."
   },
   "files": [
-    { "path": "src/{{brand}}/admin-four-ways/AdminPanel.<ext>", "from": "carbon.html | daisyui.html | tabler.html | shoelace.html", "role": "the screen in ONE library, the one the project already uses: markup, local layout rules and the script that renders KPIs and rows and handles the dialog; extension follows the detected stack" },
-    { "path": "src/{{brand}}/admin-four-ways/data.<ext>", "from": "data.js", "role": "sample data (ADMIN.data) and helpers: money, date, kpis, addOrder with validation, theme, el" },
-    { "path": "src/{{brand}}/admin-four-ways/compare/index.html", "from": "index.html, frame.js", "role": "optional: the comparison frame with tabs and the light or dark switch, when all four variants are kept as static pages" }
+    {
+      "path": "src/{{brand}}/admin-four-ways/AdminPanel.<ext>",
+      "from": "carbon.html | daisyui.html | tabler.html | shoelace.html",
+      "role": "the screen in ONE library, the one the project already uses: markup, local layout rules and the script that renders KPIs and rows and handles the dialog; extension follows the detected stack"
+    },
+    {
+      "path": "src/{{brand}}/admin-four-ways/data.<ext>",
+      "from": "data.js",
+      "role": "sample data (ADMIN.data) and helpers: money, date, kpis, addOrder with validation, theme, el"
+    },
+    {
+      "path": "src/{{brand}}/admin-four-ways/compare/index.html",
+      "from": "index.html, frame.js",
+      "role": "optional: the comparison frame with tabs and the light or dark switch, when all four variants are kept as static pages"
+    }
   ],
   "dependencies": [
-    { "package": "@carbon/styles", "version": "1.50.0", "license": "Apache-2.0", "usedBy": "carbon.html", "url": "https://cdn.jsdelivr.net/npm/@carbon/styles@1.50.0/css/styles.min.css", "note": "Compiled style sheet, about 650 KB. Its @font-face rules load IBM Plex from IBM's font host (1.www.s81c.com). No Carbon script is used." },
-    { "package": "daisyui", "version": "4.12.10", "license": "MIT", "usedBy": "daisyui.html", "url": "https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css", "note": "Full style sheet for use without a Tailwind build, about 2.9 MB. It has the components and color utilities but no layout utilities." },
-    { "package": "@tabler/core", "version": "1.0.0-beta20", "license": "MIT", "usedBy": "tabler.html", "url": "https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/css/tabler.min.css", "note": "Style sheet, about 550 KB." },
-    { "package": "@tabler/core", "version": "1.0.0-beta20", "license": "MIT", "usedBy": "tabler.html", "url": "https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/js/tabler.min.js", "note": "Script that bundles Bootstrap 5 (MIT): sidebar collapse and the modal." },
-    { "package": "@shoelace-style/shoelace", "version": "2.20.1", "license": "MIT", "usedBy": "shoelace.html", "url": "https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/themes/light.css", "note": "Light theme tokens." },
-    { "package": "@shoelace-style/shoelace", "version": "2.20.1", "license": "MIT", "usedBy": "shoelace.html", "url": "https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/themes/dark.css", "note": "Dark theme tokens, scoped to .sl-theme-dark." },
-    { "package": "@shoelace-style/shoelace", "version": "2.20.1", "license": "MIT", "usedBy": "shoelace.html", "url": "https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/shoelace-autoloader.js", "note": "ES module that fetches each component from the same CDN folder the first time it appears (button, avatar, card, dialog, input, select, option, badge and the parts they use)." }
+    {
+      "package": "@carbon/styles",
+      "version": "1.50.0",
+      "license": "Apache-2.0",
+      "usedBy": "carbon.html",
+      "url": "https://cdn.jsdelivr.net/npm/@carbon/styles@1.50.0/css/styles.min.css",
+      "note": "Compiled style sheet, about 650 KB. Its @font-face rules load IBM Plex from IBM's font host (1.www.s81c.com). No Carbon script is used."
+    },
+    {
+      "package": "daisyui",
+      "version": "4.12.10",
+      "license": "MIT",
+      "usedBy": "daisyui.html",
+      "url": "https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css",
+      "note": "Full style sheet for use without a Tailwind build, about 2.9 MB. It has the components and color utilities but no layout utilities."
+    },
+    {
+      "package": "@tabler/core",
+      "version": "1.0.0-beta20",
+      "license": "MIT",
+      "usedBy": "tabler.html",
+      "url": "https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/css/tabler.min.css",
+      "note": "Style sheet, about 550 KB."
+    },
+    {
+      "package": "@tabler/core",
+      "version": "1.0.0-beta20",
+      "license": "MIT",
+      "usedBy": "tabler.html",
+      "url": "https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/js/tabler.min.js",
+      "note": "Script that bundles Bootstrap 5 (MIT): sidebar collapse and the modal."
+    },
+    {
+      "package": "@shoelace-style/shoelace",
+      "version": "2.20.1",
+      "license": "MIT",
+      "usedBy": "shoelace.html",
+      "url": "https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/themes/light.css",
+      "note": "Light theme tokens."
+    },
+    {
+      "package": "@shoelace-style/shoelace",
+      "version": "2.20.1",
+      "license": "MIT",
+      "usedBy": "shoelace.html",
+      "url": "https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/themes/dark.css",
+      "note": "Dark theme tokens, scoped to .sl-theme-dark."
+    },
+    {
+      "package": "@shoelace-style/shoelace",
+      "version": "2.20.1",
+      "license": "MIT",
+      "usedBy": "shoelace.html",
+      "url": "https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/shoelace-autoloader.js",
+      "note": "ES module that fetches each component from the same CDN folder the first time it appears (button, avatar, card, dialog, input, select, option, badge and the parts they use)."
+    }
   ],
   "cdnCheck": {
     "date": "2026-11-26",
@@ -35,15 +120,68 @@
     "notVerified": "Whether each variant renders and behaves correctly: none was opened in a browser."
   },
   "props": [
-    { "name": "ADMIN.data", "where": "data.js", "type": "{ brand, user: { name, initials }, today, nav: { id, label, current? }[], statuses: string[], orders: { id, customer, date, amount, status }[] }", "default": "'Pinegate Admin', 6 navigation items (Orders is current), 4 statuses, 12 orders", "note": "All four variants read this object. today is the date given to a new order." },
-    { "name": "ADMIN.kpis()", "where": "data.js", "type": "() => { label, value, note }[]", "default": "Revenue, Orders, Average order value, Awaiting payment", "note": "Computed from ADMIN.data.orders on every call, so a new order updates the four figures." },
-    { "name": "ADMIN.addOrder(input)", "where": "data.js", "type": "({ customer, amount, status }) => { order } | { errors: { customer?, amount? } }", "default": "MAX_NAME 60, MAX_AMOUNT 1000000", "note": "The only validation of the form; the four variants show its messages in their library's own way. Replace it with the call to your API." },
-    { "name": "ADMIN.money / ADMIN.date / ADMIN.theme / ADMIN.el / ADMIN.inertLinks", "where": "data.js", "type": "helpers", "default": "US dollars, 'Nov 25, 2026', 'light' unless ?theme=dark", "note": "el() writes text with textContent, so customer names cannot inject markup." },
-    { "name": "Status colors", "where": "each variant's script", "type": "map from status to a library class or variant", "default": "Carbon TAG (green, purple, blue, red tags); daisyUI BADGE (success, warning, info, error); Tabler BADGE (bg-green-lt, bg-yellow-lt, bg-azure-lt, bg-red-lt); Shoelace VARIANT (success, warning, primary, danger)", "note": "Coupled with ADMIN.data.statuses." },
-    { "name": "Color mode", "where": "each variant's first script", "type": "?theme=light|dark", "default": "light", "note": "Carbon: class cds--white or cds--g100 on <html>. daisyUI: data-theme. Tabler: data-bs-theme (and theme-dark on body). Shoelace: class sl-theme-dark." },
-    { "name": "Local layout variables", "where": "the <style> block of each variant", "type": "CSS length", "default": "--afw-table-max-h 420px in all four; --afw-side-w 240px (daisyUI, Shoelace) or 16rem (Carbon); --afw-gap", "note": "The small-screen breakpoints are 860px (daisyUI, Shoelace), 1055px (Carbon, also NARROW in its script) and Tabler's own lg breakpoint." },
-    { "name": "VARIANTS / DEFAULT_VARIANT / DEFAULT_THEME", "where": "frame.js", "type": "array / string / string", "default": "4 entries / 'tabler' / 'light'", "note": "The frame also accepts ?v=carbon|daisyui|tabler|shoelace and ?theme=dark in its own URL." },
-    { "name": "Frame colors", "where": "index.html, :root", "type": "CSS color", "default": "--bg #0b0c0a, --card #151713, --line #262a22, --text #f1f3ec, --muted #9aa191, --accent #c8f060" }
+    {
+      "name": "ADMIN.data",
+      "where": "data.js",
+      "type": "{ brand, user: { name, initials }, today, nav: { id, label, current? }[], statuses: string[], orders: { id, customer, date, amount, status }[] }",
+      "default": "'Pinegate Admin', 6 navigation items (Orders is current), 4 statuses, 12 orders",
+      "note": "All four variants read this object. today is the date given to a new order."
+    },
+    {
+      "name": "ADMIN.kpis()",
+      "where": "data.js",
+      "type": "() => { label, value, note }[]",
+      "default": "Revenue, Orders, Average order value, Awaiting payment",
+      "note": "Computed from ADMIN.data.orders on every call, so a new order updates the four figures."
+    },
+    {
+      "name": "ADMIN.addOrder(input)",
+      "where": "data.js",
+      "type": "({ customer, amount, status }) => { order } | { errors: { customer?, amount? } }",
+      "default": "MAX_NAME 60, MAX_AMOUNT 1000000",
+      "note": "The only validation of the form; the four variants show its messages in their library's own way. Replace it with the call to your API."
+    },
+    {
+      "name": "ADMIN.money / ADMIN.date / ADMIN.theme / ADMIN.el / ADMIN.inertLinks",
+      "where": "data.js",
+      "type": "helpers",
+      "default": "US dollars, 'Nov 25, 2026', 'light' unless ?theme=dark",
+      "note": "el() writes text with textContent, so customer names cannot inject markup."
+    },
+    {
+      "name": "Status colors",
+      "where": "each variant's script",
+      "type": "map from status to a library class or variant",
+      "default": "Carbon TAG (green, purple, blue, red tags); daisyUI BADGE (success, warning, info, error); Tabler BADGE (bg-green-lt, bg-yellow-lt, bg-azure-lt, bg-red-lt); Shoelace VARIANT (success, warning, primary, danger)",
+      "note": "Coupled with ADMIN.data.statuses."
+    },
+    {
+      "name": "Color mode",
+      "where": "each variant's first script",
+      "type": "?theme=light|dark",
+      "default": "light",
+      "note": "Carbon: class cds--white or cds--g100 on <html>. daisyUI: data-theme. Tabler: data-bs-theme (and theme-dark on body). Shoelace: class sl-theme-dark."
+    },
+    {
+      "name": "Local layout variables",
+      "where": "the <style> block of each variant",
+      "type": "CSS length",
+      "default": "--afw-table-max-h 420px in all four; --afw-side-w 240px (daisyUI, Shoelace) or 16rem (Carbon); --afw-gap",
+      "note": "The small-screen breakpoints are 860px (daisyUI, Shoelace), 1055px (Carbon, also NARROW in its script) and Tabler's own lg breakpoint."
+    },
+    {
+      "name": "VARIANTS / DEFAULT_VARIANT / DEFAULT_THEME",
+      "where": "frame.js",
+      "type": "array / string / string",
+      "default": "4 entries / 'tabler' / 'light'",
+      "note": "The frame also accepts ?v=carbon|daisyui|tabler|shoelace and ?theme=dark in its own URL."
+    },
+    {
+      "name": "Frame colors",
+      "where": "index.html, :root",
+      "type": "CSS color",
+      "default": "--bg #0b0c0a, --card #151713, --line #262a22, --text #f1f3ec, --muted #9aa191, --accent #c8f060"
+    }
   ],
   "a11y": {
     "reducedMotion": "The frame has no motion. Carbon and daisyUI variants disable every transition and animation under prefers-reduced-motion: reduce with a local rule; Tabler relies on Bootstrap's own reduced-motion rules for the modal and the collapse; Shoelace relies on the library's handling of its dialog animation.",
@@ -66,5 +204,7 @@
       "Carbon: the small-screen navigation is not focus-trapped, and the body font depends on IBM's font host.",
       "Navigation links other than Orders do nothing; there is one page. Orders are kept in memory and are lost when the variant reloads, including when the color mode changes."
     ]
-  }
+  },
+  "fictionalContent": false,
+  "inventedNames": []
 }

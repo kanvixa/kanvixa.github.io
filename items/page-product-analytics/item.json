@@ -1,0 +1,260 @@
+{
+  "slug": "page-product-analytics",
+  "title": "Product Analytics SaaS Page",
+  "kind": "page",
+  "category": "Landing Pages",
+  "description": "A complete landing page for a fictional product analytics SaaS, with a live hero dashboard: a canvas line chart that streams new points, an animated trial-to-paid funnel and a keyboard-navigable retention cohort grid that fills in a diagonal wave. Below it are mega-menu navigation with a mobile drawer, a tabbed feature tour with animated SVG charts, a searchable live event stream with filters and an empty state, filterable integration tiles, a pricing grid with a monthly and annual toggle, a customer quote, a closing call to action and a footer with a validated newsletter form. Plain HTML, CSS and JavaScript; the only external request is the Bricolage Grotesque font.",
+  "tags": [
+    "landing-page",
+    "saas",
+    "product-analytics",
+    "dashboard",
+    "canvas-chart",
+    "cohort-heatmap",
+    "mega-menu",
+    "live-search",
+    "pricing-toggle",
+    "tabs"
+  ],
+  "tier": {
+    "value": "XL",
+    "reason": "Full landing page with ten sections and ten scripted behaviors: mega menus and a focus-trapped drawer, a devicePixelRatio-aware streaming canvas chart, a cohort grid with roving focus and arrow keys, ARIA tabs, a searchable live event stream with highlighting and announcements, integration filters, a billing toggle and form validation."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/page-product-analytics/",
+    "files": [
+      "index.html",
+      "page-product-analytics.css",
+      "page-product-analytics.js",
+      "pt.js"
+    ],
+    "note": "index.html holds the markup and an inline SVG sprite (symbols i-chev, i-arrow, i-check, i-search, i-replay, i-brand). Styles are in page-product-analytics.css, behavior in page-product-analytics.js (one IIFE with ten init functions). pt.js holds the Brazilian Portuguese strings and is applied by the shared ../i18n.js, which lives outside the item folder. The only external request is Bricolage Grotesque from fonts.googleapis.com."
+  },
+  "files": [
+    {
+      "path": "pages/{{brand}}/page-product-analytics.tsx",
+      "from": "index.html",
+      "role": "the page markup: header and navigation, hero with dashboard, logos, feature tour, event explorer, integrations, pricing, quote, closing call to action, footer, plus the SVG sprite (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-product-analytics.css",
+      "from": "page-product-analytics.css",
+      "role": "design tokens, section styles, keyframes and the reduced-motion block, with document-wide rules scoped to the page root (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-product-analytics.behaviors.ts",
+      "from": "page-product-analytics.js",
+      "role": "the option constants, the data arrays and the ten init functions, each returning a cleanup function, started from one mount effect on the page root (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-product-analytics.pt.ts",
+      "from": "pt.js",
+      "role": "optional Brazilian Portuguese strings, only when the project is bilingual; plug them into the project's i18n instead of window.KX_PT"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Bricolage Grotesque",
+      "version": "Google Fonts CSS2 variable font, axes opsz 12..96 and wght 500..800, display=swap",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+    }
+  ],
+  "props": [
+    {
+      "name": "--indigo / --indigo-d / --indigo-soft",
+      "where": "page-product-analytics.css, :root",
+      "type": "CSS color",
+      "default": "#4F46E5 / #4338CA / #EEEDFD",
+      "note": "Dominant accent. The line chart reads --indigo through getComputedStyle(document.documentElement) and hexA() expects a 6-digit hex. #4F46E5 is also written literally in the lg-brand and lg-act SVG gradients, the .mega__promo and .avatar gradients and several inline --c styles; change them together."
+    },
+    {
+      "name": "--teal / --teal-d / --amber / --amber-d / --rose",
+      "where": "page-product-analytics.css, :root",
+      "type": "CSS color",
+      "default": "#0EA5A4 / #0F766E / #F59E0B / #B45309 / #E11D48",
+      "note": "The chart's previous-period line reads --teal (6-digit hex). #0EA5A4 and #F59E0B are also literal in the brand mark and gradients."
+    },
+    {
+      "name": "--bg / --surface / --ink / --ink-2 / --muted",
+      "where": "page-product-analytics.css, :root",
+      "type": "CSS color",
+      "default": "#FAFAFC / #FFFFFF / #111827 / #374151 / #5B6170",
+      "note": "The chart reads --ink (tooltip) and --muted (axis labels)."
+    },
+    {
+      "name": "--font-display / --font-body / --font-mono",
+      "where": "page-product-analytics.css, :root",
+      "type": "font stack",
+      "default": "\"Bricolage Grotesque\",ui-sans-serif,system-ui,sans-serif / system UI stack / ui-monospace stack",
+      "note": "The canvas chart draws with the computed font-family of body."
+    },
+    {
+      "name": "--wrap / --hdr-h",
+      "where": "page-product-analytics.css, :root",
+      "type": "CSS length",
+      "default": "1200px / 68px",
+      "note": "--hdr-h sets the header height, the mobile drawer top, scroll-padding-top and the sticky offset of the explorer copy. --wrap also feeds the overhang formula of .dash__insight."
+    },
+    {
+      "name": "--wave-step / --wave-dur",
+      "where": "page-product-analytics.css, :root",
+      "type": "CSS time",
+      "default": "85ms / 560ms",
+      "note": "Delay between cohort diagonals and the length of each cell's cell-in keyframes."
+    },
+    {
+      "name": "--insight-bottom / --insight-width",
+      "where": "page-product-analytics.css, :root",
+      "type": "CSS length",
+      "default": "60px / 290px",
+      "note": "Places the floating insight card over the hatched empty triangle of the cohort grid; coupled to the size of COHORT_DATA."
+    },
+    {
+      "name": "--tile-step",
+      "where": "page-product-analytics.css, :root",
+      "type": "CSS time",
+      "default": "35ms",
+      "note": "Stagger between integration tiles; the index --i is set by the filter script."
+    },
+    {
+      "name": "--art-text-phone",
+      "where": "page-product-analytics.css, :root",
+      "type": "SVG user units",
+      "default": "16px",
+      "note": "Feature-tour chart label size at 520px and below."
+    },
+    {
+      "name": "NAV_DESKTOP_MIN",
+      "where": "page-product-analytics.js",
+      "type": "number (px)",
+      "default": "961",
+      "note": "Must stay one above the 960px drawer breakpoint (@media (max-width:960px)) in the stylesheet."
+    },
+    {
+      "name": "MENU_CLOSE_DELAY / HOVER_CLICK_GRACE",
+      "where": "page-product-analytics.js",
+      "type": "number (ms)",
+      "default": "180 / 450"
+    },
+    {
+      "name": "CHART_POINTS / CHART_TICK_MS",
+      "where": "page-product-analytics.js",
+      "type": "number",
+      "default": "36 / 1800",
+      "note": "Points visible in the hero chart and the time for one new point to slide in."
+    },
+    {
+      "name": "CHART_BASE / CHART_LIFT / CHART_LIFT_EASE",
+      "where": "page-product-analytics.js",
+      "type": "number",
+      "default": "38000 / 12000 / 44",
+      "note": "Shape of the weekly-active-users series. The canvas aria-label states about 12 percent above the previous period; update it if the series changes."
+    },
+    {
+      "name": "STREAM_TICK_MS / STREAM_BUFFER / STREAM_SEED / STREAM_USERS",
+      "where": "page-product-analytics.js",
+      "type": "number",
+      "default": "1300 / 90 / 54 / 28"
+    },
+    {
+      "name": "STREAM_VISIBLE",
+      "where": "page-product-analytics.js",
+      "type": "number",
+      "default": "8",
+      "note": "Coupled to .ex__list and .ex__empty min-height: calc(8 * 44px), and calc(8 * 62px) at 640px and below."
+    },
+    {
+      "name": "ANNOUNCE_DELAY",
+      "where": "page-product-analytics.js",
+      "type": "number (ms)",
+      "default": "450",
+      "note": "Typing pause before the match count is written to the role=status element."
+    },
+    {
+      "name": "DARK_CELL_FROM",
+      "where": "page-product-analytics.js",
+      "type": "number (percent)",
+      "default": "75",
+      "note": "Cohort cells at or above this value get white text; coupled to the cell background formula rgb(79 70 229 / calc(.07 + var(--v) * .0093))."
+    },
+    {
+      "name": "FUNNEL_STEPS",
+      "where": "page-product-analytics.js",
+      "type": "array of [label, count]",
+      "default": "5 steps, from ['Visited pricing', 18420] to ['Upgraded to paid', 1695]",
+      "note": "Bar widths and the overall badge are computed from the first and last counts."
+    },
+    {
+      "name": "COHORT_START / COHORT_SIZE / COHORT_DATA",
+      "where": "page-product-analytics.js",
+      "type": "arrays",
+      "default": "8 weekly cohorts starting Feb 2, sizes 1284 to 1602, rows of 8 down to 1 percentages",
+      "note": "All three arrays must have the same length; COHORT_DATA[0].length sets the number of week columns."
+    },
+    {
+      "name": "EVENT_DEFS / EVENT_TYPE_LABEL / PLATFORMS",
+      "where": "page-product-analytics.js",
+      "type": "arrays and object",
+      "default": "11 event definitions (types engagement, conversion, error, with weights and props) / labels Engagement, Conversion, Errors / ['Web', 'App', 'API']",
+      "note": "Event types must match the data-ex-type buttons in the markup."
+    },
+    {
+      "name": "data-monthly / data-annual",
+      "where": "index.html, Growth plan .plan__amt[data-price]",
+      "type": "number",
+      "default": "149 / 119",
+      "note": "The Annual button label says Save 20%; change it with the prices."
+    },
+    {
+      "name": "data-cat",
+      "where": "index.html, integration list items",
+      "type": "string",
+      "default": "warehouse, sdk, messaging, experiments",
+      "note": "Must match the data-integ-filter buttons. The static count text '12 integrations' is rewritten by the script from the number of tiles."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the stylesheet makes every animation and transition finish instantly (0.01ms, one iteration, no delay), turns off smooth scrolling and hides the live-dot ping. The script draws the hero line chart once as a still image (hover tooltip still works) instead of streaming points, shows the funnel bars and cohort cells at full value without the fill or wave, hides the cohort replay button, starts the event explorer paused (button reads Resume, state reads Paused; pressing Resume streams new rows without the slide-in) and skips the price swap animation. Switching the setting on while the page is open stops the chart and pauses the stream; switching it off restarts the chart and replays the cohort wave, while the stream stays paused until Resume is pressed.",
+    "other": [
+      "Skip link to #main, landmarks for header, main navigation, main and footer, labelled footer navs, one h1 and an h2 for every section (the quote section's h2 is visually hidden).",
+      "Menu triggers are buttons with aria-expanded and aria-controls; Escape closes an open menu or the mobile drawer and returns focus to its trigger; Tab is kept inside the open drawer; the burger's aria-label switches between Open menu and Close menu.",
+      "Feature tour uses role tablist, tab and tabpanel with roving tabindex; Arrow Left and Right, Home and End move between tabs.",
+      "The cohort grid is a table with a caption and scoped headers; cells use a roving tabindex, arrow keys, Home and End move between cells, and a polite live region reads out the cohort, week, percentage and user count.",
+      "The explorer search has a visually hidden label; the match count is announced through role=status after a 450 ms typing pause; type filters, integration filters and billing buttons expose aria-pressed; the integrations count is a polite live region; Escape clears the search; / focuses the search from anywhere outside a text field.",
+      "The hero canvas and the three feature-tour SVG charts have role=img with descriptive aria-labels; decorative icons are aria-hidden.",
+      "The newsletter form validates the email on submit, sets aria-invalid, moves focus back to the field on error and writes the result to a role=status element.",
+      ":focus-visible draws a 2px indigo outline (white inside the dark closing call to action); body text uses #374151 and muted text #5B6170, about 6.2:1 on white."
+    ],
+    "gaps": [
+      "Not tested with a screen reader.",
+      "The line chart tooltip is pointer-only; keyboard users get the KPI and the aria-label but not per-point values.",
+      "Outside reduced motion the hero chart streams continuously while it is on screen and has no pause control; it only stops when scrolled out of view or when the tab is hidden.",
+      "The cohort table uses focusable cells without a grid role.",
+      "Without JavaScript the KPI, funnel, cohort rows and event list stay empty and the menus and mobile drawer cannot open.",
+      "Browsers without color-mix() show the menu and integration icons without their tinted background.",
+      "The script has no teardown: listeners, observers, the animation frame and the stream interval stay alive for the life of the document."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Ondalyt",
+    "Ondalyt Labs",
+    "Tidevane",
+    "Glintmere",
+    "Kestrova",
+    "Skarnvik",
+    "Halvarc",
+    "Cindrapay",
+    "Stratabin",
+    "Rivelane",
+    "Frostcask",
+    "Pingrove",
+    "Postquill",
+    "Dealhaven",
+    "Flagwisp",
+    "Forkletta",
+    "Inês Calloway"
+  ]
+}

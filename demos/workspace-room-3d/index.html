@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Isometric Workspace Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
+<link rel="stylesheet" href="workspace-room-3d.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.js"}}</script>
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body data-mode="day">
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="#main" aria-label="Tavi Morrow Studio, back to the room">
+      <svg class="brand__mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3 32 11 18 19 4 11Z" fill="#F4A261"/><path d="M4 11 18 19v14L4 25Z" fill="#C1121F"/><path class="brand__side" d="M32 11 18 19v14l14-8Z"/></svg>
+      <span class="brand__name">Tavi Morrow Studio</span>
+    </a>
+    <nav class="nav" aria-label="Portfolio sections">
+      <button class="nav__link" type="button" data-open="projects" aria-controls="panel" aria-expanded="false">Projects</button>
+      <button class="nav__link" type="button" data-open="about" aria-controls="panel" aria-expanded="false">About</button>
+      <button class="nav__link" type="button" data-open="now" aria-controls="panel" aria-expanded="false">Now</button>
+      <button class="nav__link" type="button" data-open="contact" aria-controls="panel" aria-expanded="false">Contact</button>
+    </nav>
+    <button class="mode" id="mode-switch" type="button" role="switch" aria-checked="false">
+      <span class="mode__track" aria-hidden="true">
+        <span class="mode__thumb">
+          <svg class="mode__sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+          <svg class="mode__moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        </span>
+      </span>
+      <span class="mode__label">Night shift</span>
+    </button>
+  </header>
+
+  <main class="hero" id="main">
+    <div class="intro">
+      <p class="kicker"><span class="kicker__dot" aria-hidden="true"></span>Booking projects from March 2027</p>
+      <h1>A small room where <em>big interfaces</em> get made.</h1>
+      <p class="lede">Click anything in the room, from the monitor to the window, to open a part of the portfolio. Flip the lamp for the late shift.</p>
+      <div class="cta">
+        <button class="btn btn--primary" type="button" data-open="projects" aria-controls="panel" aria-expanded="false">See selected work</button>
+        <button class="btn btn--ghost" type="button" data-open="contact" aria-controls="panel" aria-expanded="false">Start a project</button>
+      </div>
+      <dl class="facts">
+        <div><dt>Shipped</dt><dd>46 products</dd></div>
+        <div><dt>Independent</dt><dd>since 2017</dd></div>
+        <div><dt>Clients in</dt><dd>11 countries</dd></div>
+      </dl>
+    </div>
+
+    <section class="scene" id="scene" data-state="loading" aria-label="Isometric workspace">
+      <div class="scene__canvas" id="scene-canvas" role="group" aria-label="Interactive 3D workspace. Drag or use the arrow keys to turn it."></div>
+
+      <div class="scene__fallback">
+        <svg viewBox="60 20 480 450" role="img" aria-label="Drawing of the workspace: a desk with a monitor, a shelf of books, a plant, a desk lamp and a window">
+          <defs>
+            <radialGradient id="fb-glow-grad"><stop offset="0" stop-color="#FFC27A" stop-opacity=".75"/><stop offset="1" stop-color="#FFC27A" stop-opacity="0"/></radialGradient>
+          </defs>
+          <polygon class="fb-navy" points="92,300 300,420 300,452 92,332"/>
+          <polygon class="fb-navy-deep" points="300,420 508,300 508,332 300,452"/>
+          <polyline class="fb-trim" points="92,309 300,429 508,309"/>
+          <g transform="matrix(34.64 20 0 -40 300 180)">
+            <rect class="fb-wall-back" width="6" height="3.6"/>
+            <rect class="fb-blue" width="6" height="1"/>
+            <rect class="fb-paper" y="1" width="6" height=".05"/>
+            <rect class="fb-wood" x=".4" y="1.68" width="1.8" height=".07"/>
+            <rect class="fb-wood" x=".4" y="2.48" width="1.8" height=".07"/>
+            <rect class="fb-red" x=".5" y="1.75" width=".12" height=".42"/>
+            <rect class="fb-navy" x=".64" y="1.75" width=".1" height=".36"/>
+            <rect class="fb-blue" x=".76" y="1.75" width=".13" height=".46"/>
+            <rect class="fb-amber" x=".91" y="1.75" width=".09" height=".32"/>
+            <rect class="fb-navy" x="1.02" y="1.75" width=".12" height=".4"/>
+            <circle class="fb-blue" cx="1.75" cy="1.95" r=".18"/>
+            <rect class="fb-amber" x=".9" y="2.55" width=".1" height=".34"/>
+            <rect class="fb-red" x="1.02" y="2.55" width=".14" height=".42"/>
+            <rect class="fb-paper" x="1.18" y="2.55" width=".09" height=".3"/>
+            <rect class="fb-navy" x="1.29" y="2.55" width=".12" height=".44"/>
+            <rect class="fb-blue" x="1.43" y="2.55" width=".1" height=".36"/>
+            <circle class="fb-navy" cx="5.55" cy="2.95" r=".29"/>
+            <circle class="fb-paper" cx="5.55" cy="2.95" r=".24"/>
+            <path class="fb-hand" d="M5.55 2.95V3.13M5.55 2.95H5.68"/>
+          </g>
+          <g transform="matrix(-34.64 20 0 -40 300 180)">
+            <rect class="fb-wall-left" width="6.2" height="3.6"/>
+            <rect class="fb-blue" width="6.2" height="1"/>
+            <rect class="fb-paper" y="1" width="6.2" height=".05"/>
+            <rect class="fb-sky" x="2.8" y="1.35" width="1.6" height="1.3"/>
+            <circle class="fb-sun" cx="3.35" cy="2.3" r=".16"/>
+            <rect class="fb-frame" x="2.8" y="1.35" width="1.6" height="1.3"/>
+            <path class="fb-frame" d="M3.6 1.35V2.65M2.8 2H4.4"/>
+            <rect class="fb-red" x="2.7" y="1.28" width="1.8" height=".07"/>
+            <rect class="fb-navy" x=".75" y="1.85" width=".7" height=".9"/>
+            <rect class="fb-amber" x=".8" y="1.9" width=".6" height=".8"/>
+            <circle class="fb-red" cx="1.1" cy="2.4" r=".18"/>
+          </g>
+          <polyline class="fb-cap" points="92,156 300,36 508,156"/>
+          <g transform="matrix(34.64 20 -34.64 20 300 300)">
+            <rect class="fb-floor" x="-3" y="-3" width="6" height="6"/>
+            <path class="fb-seam" d="M-2.2-3V3M-1.4-3V3M-.6-3V3M.2-3V3M1-3V3M1.8-3V3M2.6-3V3"/>
+            <polygon class="fb-sunpatch" points="-2.9,-.2 -1.2,-.6 -1.2,1 -2.9,1.4"/>
+            <circle class="fb-navy" cx=".4" cy=".5" r="1.6"/>
+            <circle class="fb-paper" cx=".4" cy=".5" r="1.45"/>
+            <circle class="fb-blue" cx=".4" cy=".5" r="1.38"/>
+          </g>
+          <g transform="matrix(34.64 20 0 -40 359.75 265.5)">
+            <rect class="fb-paper" x="-.15" width=".7" height=".72"/>
+            <rect class="fb-red" x=".1" y=".5" width=".2" height=".04"/>
+            <rect class="fb-red" x=".1" y=".2" width=".2" height=".04"/>
+            <rect class="fb-navy" x="2.35" width=".08" height="1"/>
+          </g>
+          <g transform="matrix(34.64 20 -34.64 20 300 256)">
+            <rect class="fb-wood" x="-.2" y="-2.875" width="2.7" height="1.15"/>
+            <rect class="fb-paper" x=".6" y="-2.2" width=".9" height=".3"/>
+            <circle class="fb-red" cx=".1" cy="-2" r=".1"/>
+          </g>
+          <g transform="matrix(34.64 20 0 -40 359.75 265.5)">
+            <rect class="fb-wood-dark" x="-.2" y="1" width="2.7" height=".1"/>
+          </g>
+          <g transform="matrix(34.64 20 0 -40 388.33 249)">
+            <rect class="fb-navy" x=".72" y="1.1" width=".08" height=".45"/>
+            <rect class="fb-ink" x=".35" y="1.46" width="1.62" height=".98"/>
+            <rect class="fb-screen" x=".41" y="1.52" width="1.5" height=".86"/>
+            <rect class="fb-amber" x=".5" y="2.24" width=".45" height=".04"/>
+            <rect class="fb-paper" x="1" y="2.24" width=".5" height=".04"/>
+            <rect class="fb-blue" x=".6" y="2.14" width=".7" height=".04"/>
+            <rect class="fb-code-red" x=".6" y="2.04" width=".35" height=".04"/>
+            <rect class="fb-paper" x="1" y="2.04" width=".4" height=".04"/>
+            <rect class="fb-amber" x=".5" y="1.94" width=".3" height=".04"/>
+            <rect class="fb-blue" x=".85" y="1.94" width=".55" height=".04"/>
+            <rect class="fb-paper" x=".6" y="1.84" width=".9" height=".04"/>
+            <rect class="fb-amber" x=".5" y="1.74" width=".08" height=".07"/>
+            <rect class="fb-code-red" x=".41" y="1.52" width="1.5" height=".06"/>
+          </g>
+          <g transform="matrix(34.64 20 0 -40 383.14 252)">
+            <rect class="fb-navy" x="2.08" y="1.1" width=".26" height=".05"/>
+            <polyline class="fb-arm" points="2.2,1.12 2.3,1.75 2,1.95"/>
+            <polygon class="fb-red" points="1.82,1.78 2.18,1.78 2.08,2.02 1.92,2.02"/>
+          </g>
+          <g transform="matrix(34.64 20 0 -40 345.03 274)"><rect class="fb-navy" x="1.11" width=".07" height=".7"/></g>
+          <g transform="matrix(34.64 20 -34.64 20 300 272)"><rect class="fb-blue" x=".8" y="-1.65" width=".7" height=".65"/></g>
+          <g transform="matrix(34.64 20 0 -40 334.64 280)"><rect class="fb-chair-back" x=".82" y=".75" width=".66" height=".75"/></g>
+          <g transform="matrix(34.64 20 0 -40 329.44 283)">
+            <polygon class="fb-leaf" points="2.45,.55 2.1,1.45 2.36,.95"/>
+            <polygon class="fb-leaf-dark" points="2.45,.55 2.5,1.7 2.58,1"/>
+            <polygon class="fb-leaf" points="2.45,.55 2.9,1.35 2.62,.85"/>
+            <polygon class="fb-leaf-dark" points="2.45,.55 2.25,1.2 2.42,.9"/>
+            <polygon class="fb-terracotta" points="2.2,.55 2.7,.55 2.62,0 2.28,0"/>
+          </g>
+          <polygon class="fb-night" points="92,156 300,36 508,156 508,332 300,452 92,332"/>
+          <circle class="fb-glow" cx="452" cy="200" r="70" fill="url(#fb-glow-grad)"/>
+        </svg>
+      </div>
+
+      <div class="pins" id="pins" hidden>
+        <button class="pin" type="button" data-hotspot="projects" aria-controls="panel"><span class="pin__dot" aria-hidden="true"></span><span class="pin__label">Projects</span></button>
+        <button class="pin" type="button" data-hotspot="about" aria-controls="panel"><span class="pin__dot" aria-hidden="true"></span><span class="pin__label">About</span></button>
+        <button class="pin" type="button" data-hotspot="now" aria-controls="panel"><span class="pin__dot" aria-hidden="true"></span><span class="pin__label">Now</span></button>
+        <button class="pin" type="button" data-hotspot="contact" aria-controls="panel"><span class="pin__dot" aria-hidden="true"></span><span class="pin__label">Contact</span></button>
+        <button class="pin pin--lamp" type="button" data-hotspot="lamp" aria-pressed="false"><span class="pin__dot" aria-hidden="true"></span><span class="pin__label">Lamp</span></button>
+      </div>
+
+      <p class="scene__note" id="scene-note" role="status">Building the room…</p>
+
+      <div class="hud">
+        <p class="hud__credit">© 2026 Tavi Morrow Studio · Fictional studio created for this demo. Every object is drawn in code.</p>
+        <p class="hud__hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10M7 12l3-3M7 12l3 3M17 12l-3-3M17 12l-3 3"/></svg><span>Drag to turn the room, or use the arrow keys</span></p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<aside class="panel" id="panel" data-open="false" aria-labelledby="panel-kicker">
+  <div class="panel__head">
+    <p class="panel__kicker" id="panel-kicker">From the monitor</p>
+    <span class="panel__count" id="panel-count">1 / 4</span>
+    <button class="icon-btn" type="button" id="panel-close" aria-label="Close panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+
+  <div class="panel__body" id="panel-body">
+    <section class="psec" data-section="projects" data-kicker="From the monitor" aria-labelledby="h-projects" hidden>
+      <h2 id="h-projects" tabindex="-1">Selected work</h2>
+      <p class="psec__lede">Three products from the last three years, each still in daily use.</p>
+
+      <article class="work">
+        <div class="work__thumb" aria-hidden="true">
+          <svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><rect width="120" height="120" fill="#003049"/><circle cx="88" cy="30" r="14" fill="#F4A261"/><path d="M0 70q15-10 30 0t30 0 30 0 30 0v50H0Z" fill="#669BBC"/><path d="M0 86q15-10 30 0t30 0 30 0 30 0v34H0Z" fill="#FDF0D5" opacity=".9"/><path d="M40 70l12-26v26Z" fill="#C1121F"/><path d="M32 70h26l-5 7H37Z" fill="#FDF0D5"/></svg>
+        </div>
+        <div class="work__body">
+          <p class="work__meta">2025 · Lead product designer</p>
+          <h3>Skerrybank</h3>
+          <p class="work__desc">Mobile banking for fishing co-ops.</p>
+          <p class="work__result">Loan approvals cut from 9 days to 36 hours.</p>
+          <details class="work__more">
+            <summary>Case notes</summary>
+            <p>Skippers apply from the dock with a photo of the catch log, and the co-op office signs off on one screen. I ran research on six boats, then built the design system and the approval flow.</p>
+          </details>
+        </div>
+      </article>
+
+      <article class="work">
+        <div class="work__thumb" aria-hidden="true">
+          <svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><rect width="120" height="120" fill="#F4A261"/><path d="M0 20h120M0 40h120M0 60h120M0 80h120M0 100h120" stroke="#003049" stroke-width="5" opacity=".85"/><path d="M20 0v120M50 0v120M80 0v120M110 0v120" stroke="#C1121F" stroke-width="7"/><rect x="34" y="44" width="52" height="34" rx="8" fill="#FDF0D5"/><rect x="42" y="52" width="26" height="5" rx="2.5" fill="#003049"/><rect x="42" y="63" width="36" height="5" rx="2.5" fill="#669BBC"/></svg>
+        </div>
+        <div class="work__body">
+          <p class="work__meta">2024 · Design and front-end</p>
+          <h3>Warpwick</h3>
+          <p class="work__desc">A production planner for textile studios.</p>
+          <p class="work__result">Adopted by 140 studios in its first year.</p>
+          <details class="work__more">
+            <summary>Case notes</summary>
+            <p>Every loom became a lane and every order a drag-and-drop card. I designed the board, wrote the front-end, and tuned it until a full week loaded in under a second.</p>
+          </details>
+        </div>
+      </article>
+
+      <article class="work">
+        <div class="work__thumb" aria-hidden="true">
+          <svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><rect width="120" height="120" fill="#669BBC"/><rect x="22" y="26" width="76" height="70" rx="12" fill="#FDF0D5"/><rect x="22" y="26" width="76" height="18" rx="9" fill="#C1121F"/><circle cx="60" cy="74" r="10" fill="#003049"/><circle cx="46" cy="60" r="5" fill="#003049"/><circle cx="56" cy="55" r="5" fill="#003049"/><circle cx="66" cy="55" r="5" fill="#003049"/><circle cx="75" cy="60" r="5" fill="#003049"/></svg>
+        </div>
+        <div class="work__body">
+          <p class="work__meta">2023 · Product designer</p>
+          <h3>Pawtrell</h3>
+          <p class="work__desc">Booking and triage for vet clinics.</p>
+          <p class="work__result">No-shows down 27% across 18 clinics.</p>
+          <details class="work__more">
+            <summary>Case notes</summary>
+            <p>Owners describe symptoms in plain words and the clinic gets a sorted queue. Reminder timing was the quiet hero: one text the evening before did more than three in the morning.</p>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <section class="psec" data-section="about" data-kicker="From the shelf" aria-labelledby="h-about" hidden>
+      <h2 id="h-about" tabindex="-1">About Tavi</h2>
+      <div class="about">
+        <svg class="about__avatar" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#F4A261"/><path d="M14 80c2-16 12-24 26-24s24 8 26 24Z" fill="#C1121F"/><circle cx="40" cy="36" r="15" fill="#FDF0D5"/><path d="M24 34c0-12 8-18 17-18 10 0 16 7 16 16-6-1-12-5-15-10-3 7-10 11-18 12Z" fill="#003049"/><circle cx="35" cy="38" r="1.8" fill="#003049"/><circle cx="46" cy="38" r="1.8" fill="#003049"/></svg>
+        <p>I design and build product interfaces for small teams with big operational problems. Nine years independent, usually embedded for a quarter at a time, from the first sketch to the release notes.</p>
+      </div>
+      <ul class="stats">
+        <li><strong>46</strong><span>products shipped</span></li>
+        <li><strong>12</strong><span>teams on retainer</span></li>
+        <li><strong>9</strong><span>years independent</span></li>
+      </ul>
+      <h3 class="psec__sub">What I bring</h3>
+      <ul class="chips">
+        <li>Product strategy</li>
+        <li>Interface design</li>
+        <li>Design systems</li>
+        <li>Front-end in code</li>
+        <li>Motion and WebGL</li>
+        <li>Workshop facilitation</li>
+      </ul>
+    </section>
+
+    <section class="psec" data-section="now" data-kicker="From the plant" aria-labelledby="h-now" hidden>
+      <h2 id="h-now" tabindex="-1">Now</h2>
+      <p class="psec__lede">What is growing on the desk this month. Updated May 2026.</p>
+      <ol class="now">
+        <li>
+          <span class="now__tag">Building</span>
+          <strong>A type specimen site for Kerrowind Type Co.</strong>
+          <span class="now__text">A variable-font playground with live kerning and a print view.</span>
+          <span class="meter" role="img" aria-label="62 percent done"><span style="--fill:62%"></span></span>
+        </li>
+        <li>
+          <span class="now__tag">Learning</span>
+          <strong>Lighting low-poly scenes by hand</strong>
+          <span class="now__text">This room is the homework. The lamp took three evenings.</span>
+        </li>
+        <li>
+          <span class="now__tag">Reading</span>
+          <strong>The Quiet Interface</strong>
+          <span class="now__text">Notes on calm software for busy crews, one chapter per morning coffee.</span>
+        </li>
+      </ol>
+    </section>
+
+    <section class="psec" data-section="contact" data-kicker="From the window" aria-labelledby="h-contact" hidden>
+      <h2 id="h-contact" tabindex="-1">Say hello</h2>
+      <p class="psec__lede">Two project slots open from March 2027. I reply within two working days.</p>
+      <div class="mail">
+        <span class="mail__addr" id="mail-addr">tavi@example.com</span>
+        <button class="btn btn--small btn--ghost" type="button" id="copy-mail">Copy email</button>
+      </div>
+      <form class="form" id="contact-form" novalidate>
+        <fieldset class="seg">
+          <legend>What are you planning?</legend>
+          <label><input type="radio" name="kind" value="new" checked><span>New product</span></label>
+          <label><input type="radio" name="kind" value="redesign"><span>Redesign</span></label>
+          <label><input type="radio" name="kind" value="prototype"><span>Prototype</span></label>
+        </fieldset>
+        <label class="field">
+          <span>Your email</span>
+          <input type="email" name="email" id="f-email" required autocomplete="email" placeholder="you@example.com">
+        </label>
+        <label class="field">
+          <span>A few lines about it</span>
+          <textarea name="message" id="f-message" rows="4" required placeholder="What you are building, who it is for, and when you would like to start."></textarea>
+        </label>
+        <button class="btn btn--primary" type="submit" id="form-submit">Send message</button>
+        <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </div>
+
+  <div class="panel__foot">
+    <button class="btn btn--small btn--ghost" type="button" id="panel-prev"><span aria-hidden="true">←</span> <span class="vh">Previous section:</span> <span id="prev-label">Contact</span></button>
+    <button class="btn btn--small btn--ghost" type="button" id="panel-next"><span class="vh">Next section:</span> <span id="next-label">About</span> <span aria-hidden="true">→</span></button>
+  </div>
+</aside>
+
+<script type="module" src="workspace-room-3d.js"></script>
+</body>
+</html>

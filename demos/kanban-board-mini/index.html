@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini Kanban Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="kanban-board-mini.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<main class="stage">
+  <header class="intro">
+    <h1>Mini kanban board</h1>
+    <p>Drag a task or pick it up with Space and the arrow keys: a slot opens where it will land, and column counts and WIP limits update as it moves.</p>
+  </header>
+
+  <!-- Variant 1: light, comfortable density -->
+  <section class="variant" aria-labelledby="kb-a-title">
+    <div class="variant__head">
+      <p class="variant__label"><span class="variant__num" aria-hidden="true">01</span> Light · comfortable density</p>
+    </div>
+
+    <div class="kb" data-kanban>
+      <header class="kb-head">
+        <div class="kb-brand">
+          <span class="kb-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="4" width="5" height="16" rx="2" fill="currentColor"/><rect x="9.5" y="4" width="5" height="11" rx="2" fill="currentColor" opacity=".78"/><rect x="16" y="4" width="5" height="7" rx="2" fill="currentColor" opacity=".55"/></svg>
+          </span>
+          <div>
+            <h2 class="kb-title" id="kb-a-title">Vellicor Mobile · Sprint 14</h2>
+            <p class="kb-sub">Jun 2 – Jun 13 · 9 days left</p>
+          </div>
+        </div>
+        <div class="kb-tools">
+          <span class="kb-alert" data-kb-alert hidden>
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2 15 14H1z" fill="currentColor" opacity=".2"/><path d="M8 2 15 14H1zM8 6.5v3.2M8 11.8h.01" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-kb-alert-text></span>
+          </span>
+          <div class="kb-progress">
+            <span class="kb-progress__text" data-kb-summary>3 of 11 done</span>
+            <span class="kb-progress__track" aria-hidden="true"><span class="kb-progress__fill" data-kb-bar></span></span>
+          </div>
+          <span class="kb-team" aria-hidden="true">
+            <span class="kb-avatar av-1">MO</span><span class="kb-avatar av-2">DK</span><span class="kb-avatar av-3">RT</span><span class="kb-avatar av-4">SP</span>
+          </span>
+          <button class="kb-btn" type="button" data-kb-reset aria-disabled="true">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v2.8h2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Reset
+          </button>
+        </div>
+      </header>
+
+      <p class="kb-hint">
+        <span class="kb-hint__fine">
+          <span><kbd>Space</kbd> pick up</span>
+          <span><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> move</span>
+          <span><kbd>Esc</kbd> cancel</span>
+        </span>
+        <span class="kb-hint__coarse">Press and hold a card to drag it</span>
+      </p>
+
+      <div class="kb-scroll">
+        <section class="kb-col" data-wip="5" aria-labelledby="kb-a-c1" style="--col-dot:#8E8CA8">
+          <header class="kb-col__head">
+            <span class="kb-col__dot" aria-hidden="true"></span>
+            <h3 class="kb-col__title" id="kb-a-c1">To do</h3>
+            <span class="kb-count"><span data-kb-count>3</span><span class="kb-count__limit">/5</span></span>
+          </header>
+          <div class="kb-meter" aria-hidden="true"></div>
+          <p class="kb-warn" data-kb-warn hidden></p>
+          <p class="kb-empty">Nothing queued. Drag a task here.</p>
+          <ol class="kb-list" aria-labelledby="kb-a-c1">
+            <li class="kb-card" tabindex="0">
+              <div class="kb-card__top"><span class="kb-chip kb-chip--due">Due Thu</span></div>
+              <p class="kb-card__title">Empty state for saved searches</p>
+              <div class="kb-card__meta">
+                <span class="kb-tag t-rose">Design</span>
+                <span class="kb-id">VLC-231</span>
+                <span class="kb-pts"><span class="sr-only">Story points:</span>2</span>
+                <span class="kb-avatar av-3" aria-hidden="true">RT</span><span class="sr-only">Assignee: Rhea Tan</span>
+              </div>
+            </li>
+            <li class="kb-card" tabindex="0">
+              <p class="kb-card__title">Rate-limit headers on /v2/sync</p>
+              <div class="kb-card__meta">
+                <span class="kb-tag t-sky">API</span>
+                <span class="kb-id">VLC-227</span>
+                <span class="kb-pts"><span class="sr-only">Story points:</span>3</span>
+                <span class="kb-avatar av-2" aria-hidden="true">DK</span><span class="sr-only">Assignee: Dario Kim</span>
+              </div>
+            </li>
+            <li class="kb-card" tabindex="0">
+              <p class="kb-card__title">Badge count drifts after logout</p>
+              <div class="kb-card__meta">
+                <span class="kb-tag t-amber">Bug</span>
+                <span class="kb-id">VLC-219</span>
+                <span class="kb-pts"><span class="sr-only">Story points:</span>2</span>
+                <span class="kb-avatar av-4" aria-hidden="true">SP</span><span class="sr-only">Assignee: Sami Petrov</span>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="kb-col" data-wip="3" aria-labelledby="kb-a-c2" style="--col-dot:#6E56CF">
+          <header class="kb-col__head">
+            <span class="kb-col__dot" aria-hidden="true"></span>
+            <h3 class="kb-col__title" id="kb-a-c2">In progress</h3>
+            <span class="kb-count"><span data-kb-count>3</span><span class="kb-count__limit">/3</span></span>
+          </header>
+          <div class="kb-meter" aria-hidden="true"></div>
+          <p class="kb-warn" data-kb-warn hidden></p>
+          <p class="kb-empty">Nothing queued. Drag a task here.</p>
+          <ol class="kb-list" aria-labelledby="kb-a-c2">
+            <li class="kb-card" tabindex="0">
+              <p class="kb-card__title">Offline queue for photo uploads</p>
+              <div class="kb-card__meta">
+                <span class="kb-tag t-violet">App</span>
+                <span class="kb-id">VLC-218</span>
+                <span class="kb-pts"><span class="sr-only">Story points:</span>5</span>
+                <span class="kb-avatar av-1" aria-hidden="true">MO</span><span class="sr-only">Assignee: Mira Okafor</span>
+              </div>
+            </li>
+            <li class="kb-card" tabindex="0">
+              <div class="kb-card__top"><span class="kb-chip kb-chip--blocked">Blocked</span></div>
+              <p class="kb-card__title">Wire up OAuth refresh callback</p>
+              <div class="kb-card__meta">
+                <span class="kb-tag t-sky">API</span>
+                <span class="kb-id">VLC-224</span>
+                <span class="kb-pts"><span class="sr-only">Story points:</span>3</span>
+                <span class="kb-avatar av-2" aria-hidden="true">DK</span><span class="sr-only">Assignee: Dario Kim</span>
+              </div>
+            </li>
+            <li class="kb-card" tabindex="0">
+              <p class="kb-card__title">Onboarding illustration set</p>
+              <div class="kb-card__meta">
+                <span class="kb-tag t-rose">Design</span>
+                <span class="kb-id">VLC-209</span>
+                <span class="kb-pts"><span class="sr-only">Story points:</span>3</span>
+                <span class="kb-avatar av-3" aria-hidden="true">RT</span><span class="sr-only">Assignee: Rhea Tan</span>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="kb-col" data-wip="2" aria-labelledby="kb-a-c3" style="--col-dot:#F5A524">
+          <header class="kb-col__head">
+            <span class="kb-col__dot" aria-hidden="true"></span>
+            <h3 class="kb-col__title" id="kb-a-c3">In review</h3>
+            <span class="kb-count"><span data-kb-count>2</span><span class="kb-count__limit">/2</span></span>
+          </header>
+          <div class="kb-meter" aria-hidden="true"></div>
+          <p class="kb-warn" data-kb-warn hidden></p>
+          <p class="kb-empty">Nothing queued. Drag a task here.</p>
+          <ol class="kb-list" aria-labelledby="kb-a-c3">
+            <li class="kb-card" tabindex="0">
+              <div class="kb-card__top"><span class="kb-chip kb-chip--due">Due today</span></div>
+              <p class="kb-card__title">Regression pass on the release build</p>
+              <div class="kb-card__meta">
+                <span class="kb-tag t-green">QA</span>
+                <span class="kb-id">VLC-201</span>
+                <span class="kb-pts"><span class="sr-only">Story points:</span>2</span>
+                <span class="kb-avatar av-4" aria-hidden="true">SP</span><span class="sr-only">Assignee: Sami Petrov</span>
+              </div>
+            </li>
+            <li class="kb-card" tabindex="0">
+              <p class="kb-card__title">Dark mode contrast fixes</p>
+              <div class="kb-card__meta">
+                <span class="kb-tag t-violet">App</span>
+                <span class="kb-id">VLC-212</span>
+                <span class="kb-pts"><span class="sr-only">Story points:</span>2</span>
+                <span class="kb-avatar av-1" aria-hidden="true">MO</span><span class="sr-only">Assignee: Mira Okafor</span>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="kb-col" data-wip="0" data-kb-done aria-labelledby="kb-a-c4" style="--col-dot:#22A06B">
+          <header class="kb-col__head">
+            <span class="kb-col__dot" aria-hidden="true"></span>
+            <h3 class="kb-col__title" id="kb-a-c4">Done</h3>
+            <span class="kb-count"><span data-kb-count>3</span></span>
+          </header>
+          <div class="kb-meter kb-meter--none" aria-hidden="true"></div>
+          <p class="kb-empty">Nothing queued. Drag a task here.</p>
+          <ol class="kb-list" aria-labelledby="kb-a-c4">
+            <li class="kb-card" tabindex="0">
+              <p class="kb-card__title">Paginate the activity feed</p>
+              <div class="kb-card__meta">
+                <span class="kb-tag t-sky">API</span>
+                <span class="kb-id">VLC-198</span>
+                <span class="kb-pts"><span class="sr-only">Story points:</span>3</span>
+                <span class="kb-avatar av-2" aria-hidden="true">DK</span><span class="sr-only">Assignee: Dario Kim</span>
+              </div>
+            </li>
+            <li class="kb-card" tabindex="0">
+              <p class="kb-card__title">Spacing tokens for Settings</p>
+              <div class="kb-card__meta">
+                <span class="kb-tag t-rose">Design</span>
+                <span class="kb-id">VLC-205</span>
+                <span class="kb-pts"><span class="sr-only">Story points:</span>1</span>
+                <span class="kb-avatar av-3" aria-hidden="true">RT</span><span class="sr-only">Assignee: Rhea Tan</span>
+              </div>
+            </li>
+            <li class="kb-card" tabindex="0">
+              <p class="kb-card__title">Crash-free sessions dashboard</p>
+              <div class="kb-card__meta">
+                <span class="kb-tag t-green">QA</span>
+                <span class="kb-id">VLC-193</span>
+                <span class="kb-pts"><span class="sr-only">Story points:</span>2</span>
+                <span class="kb-avatar av-4" aria-hidden="true">SP</span><span class="sr-only">Assignee: Sami Petrov</span>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </div>
+
+      <p class="sr-only" id="kb-a-help" data-kb-help>Press Space or Enter to pick up this task. Use the arrow keys to move it, Space or Enter to drop it, and Escape to cancel.</p>
+      <p class="sr-only" aria-live="polite" data-kb-live></p>
+      <ol class="kb-layer" aria-hidden="true"></ol>
+    </div>
+  </section>
+
+  <!-- Variant 2: dark, compact density, starts with an empty column and an over-limit column -->
+  <section class="variant" aria-labelledby="kb-b-title">
+    <div class="variant__head">
+      <p class="variant__label"><span class="variant__num" aria-hidden="true">02</span> Dark · compact density</p>
+      <p class="variant__note">Opens with an empty column and one column over its WIP limit.</p>
+    </div>
+
+    <div class="kb kb--dark kb--compact" data-kanban>
+      <header class="kb-head">
+        <div class="kb-brand">
+          <span class="kb-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="4" width="5" height="16" rx="2" fill="currentColor"/><rect x="9.5" y="4" width="5" height="11" rx="2" fill="currentColor" opacity=".78"/><rect x="16" y="4" width="5" height="7" rx="2" fill="currentColor" opacity=".55"/></svg>
+          </span>
+          <div>
+            <h2 class="kb-title" id="kb-b-title">Drovanta Platform · On-call week 23</h2>
+            <p class="kb-sub">Rotation lead Noor Haddad · synced just now</p>
+          </div>
+        </div>
+        <div class="kb-tools">
+          <span class="kb-alert" data-kb-alert>
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2 15 14H1z" fill="currentColor" opacity=".2"/><path d="M8 2 15 14H1zM8 6.5v3.2M8 11.8h.01" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-kb-alert-text>1 column over limit</span>
+          </span>
+          <div class="kb-progress">
+            <span class="kb-progress__text" data-kb-summary>2 of 7 done</span>
+            <span class="kb-progress__track" aria-hidden="true"><span class="kb-progress__fill" data-kb-bar></span></span>
+          </div>
+          <span class="kb-team" aria-hidden="true">
+            <span class="kb-avatar av-5">NH</span><span class="kb-avatar av-6">IL</span><span class="kb-avatar av-7">CM</span>
+          </span>
+          <button class="kb-btn" type="button" data-kb-reset aria-disabled="true">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v2.8h2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Reset
+          </button>
+        </div>
+      </header>
+
+      <div class="kb-scroll">
+        <section class="kb-col" data-wip="4" aria-labelledby="kb-b-c1" style="--col-dot:#ABAAC6">
+          <header class="kb-col__head">
+            <span class="kb-col__dot" aria-hidden="true"></span>
+            <h3 class="kb-col__title" id="kb-b-c1">Triage</h3>
+            <span class="kb-count"><span data-kb-count>0</span><span class="kb-count__limit">/4</span></span>
+          </header>
+          <div class="kb-meter" aria-hidden="true"></div>
+          <p class="kb-warn" data-kb-warn hidden></p>
+          <p class="kb-empty">Inbox zero. New alerts land here.</p>
+          <ol class="kb-list" aria-labelledby="kb-b-c1"></ol>
+        </section>
+
+        <section class="kb-col" data-wip="2" aria-labelledby="kb-b-c2" style="--col-dot:#9C88FF">
+          <header class="kb-col__head">
+            <span class="kb-col__dot" aria-hidden="true"></span>
+            <h3 class="kb-col__title" id="kb-b-c2">Investigating</h3>
+            <span class="kb-count"><span data-kb-count>2</span><span class="kb-count__limit">/2</span></span>
+          </header>
+          <div class="kb-meter" aria-hidden="true"></div>
+          <p class="kb-warn" data-kb-warn hidden></p>
+          <p class="kb-empty">Nothing queued. Drag a task here.</p>
+          <ol class="kb-list" aria-labelledby="kb-b-c2">
+            <li class="kb-card" tabindex="0">
+              <p class="kb-card__title">Spike in 502s on edge-eu-2</p>
+              <div class="kb-card__meta">
+                <span class="kb-tag t-rose">Sev 2</span>
+                <span class="kb-id">OPS-412</span>
+                <span class="kb-avatar av-5" aria-hidden="true">NH</span><span class="sr-only">Assignee: Noor Haddad</span>
+              </div>
+            </li>
+            <li class="kb-card" tabindex="0">
+              <p class="kb-card__title">Replica lag above 30 s</p>
+              <div class="kb-card__meta">
+                <span class="kb-tag t-sky">DB</span>
+                <span class="kb-id">OPS-409</span>
+                <span class="kb-avatar av-6" aria-hidden="true">IL</span><span class="sr-only">Assignee: Ivo Lind</span>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="kb-col" data-wip="2" aria-labelledby="kb-b-c3" style="--col-dot:#F5A524">
+          <header class="kb-col__head">
+            <span class="kb-col__dot" aria-hidden="true"></span>
+            <h3 class="kb-col__title" id="kb-b-c3">Fixing</h3>
+            <span class="kb-count"><span data-kb-count>3</span><span class="kb-count__limit">/2</span></span>
+          </header>
+          <div class="kb-meter" aria-hidden="true"></div>
+          <p class="kb-warn" data-kb-warn>Over limit by 1</p>
+          <p class="kb-empty">Nothing queued. Drag a task here.</p>
+          <ol class="kb-list" aria-labelledby="kb-b-c3">
+            <li class="kb-card" tabindex="0">
+              <p class="kb-card__title">Rotate expiring TLS certificates</p>
+              <div class="kb-card__meta">
+                <span class="kb-tag t-violet">Infra</span>
+                <span class="kb-id">OPS-398</span>
+                <span class="kb-avatar av-7" aria-hidden="true">CM</span><span class="sr-only">Assignee: Cass Mbeki</span>
+              </div>
+            </li>
+            <li class="kb-card" tabindex="0">
+              <p class="kb-card__title">Webhook retries fire twice</p>
+              <div class="kb-card__meta">
+                <span class="kb-tag t-amber">Sev 3</span>
+                <span class="kb-id">OPS-405</span>
+                <span class="kb-avatar av-5" aria-hidden="true">NH</span><span class="sr-only">Assignee: Noor Haddad</span>
+              </div>
+            </li>
+            <li class="kb-card" tabindex="0">
+              <p class="kb-card__title">Vacuum stalled on events table</p>
+              <div class="kb-card__meta">
+                <span class="kb-tag t-sky">DB</span>
+                <span class="kb-id">OPS-401</span>
+                <span class="kb-avatar av-6" aria-hidden="true">IL</span><span class="sr-only">Assignee: Ivo Lind</span>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="kb-col" data-wip="0" data-kb-done aria-labelledby="kb-b-c4" style="--col-dot:#4ADE9B">
+          <header class="kb-col__head">
+            <span class="kb-col__dot" aria-hidden="true"></span>
+            <h3 class="kb-col__title" id="kb-b-c4">Resolved</h3>
+            <span class="kb-count"><span data-kb-count>2</span></span>
+          </header>
+          <div class="kb-meter kb-meter--none" aria-hidden="true"></div>
+          <p class="kb-empty">Nothing queued. Drag a task here.</p>
+          <ol class="kb-list" aria-labelledby="kb-b-c4">
+            <li class="kb-card" tabindex="0">
+              <p class="kb-card__title">Disk alert on build runner 7</p>
+              <div class="kb-card__meta">
+                <span class="kb-tag t-violet">Infra</span>
+                <span class="kb-id">OPS-390</span>
+                <span class="kb-avatar av-7" aria-hidden="true">CM</span><span class="sr-only">Assignee: Cass Mbeki</span>
+              </div>
+            </li>
+            <li class="kb-card" tabindex="0">
+              <p class="kb-card__title">Stale DNS after failover</p>
+              <div class="kb-card__meta">
+                <span class="kb-tag t-amber">Sev 3</span>
+                <span class="kb-id">OPS-386</span>
+                <span class="kb-avatar av-6" aria-hidden="true">IL</span><span class="sr-only">Assignee: Ivo Lind</span>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </div>
+
+      <p class="sr-only" id="kb-b-help" data-kb-help>Press Space or Enter to pick up this task. Use the arrow keys to move it, Space or Enter to drop it, and Escape to cancel.</p>
+      <p class="sr-only" aria-live="polite" data-kb-live></p>
+      <ol class="kb-layer" aria-hidden="true"></ol>
+    </div>
+  </section>
+
+  <p class="fineprint">© 2026 Vellicor and Drovanta · Fictional brands, people and tickets created for this demo.</p>
+</main>
+<script src="kanban-board-mini.js"></script>
+</body>
+</html>

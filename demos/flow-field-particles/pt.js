@@ -1,0 +1,38 @@
+// Brazilian Portuguese for this demo. Each key is the exact English text of a text node or attribute; see ../i18n.js.
+window.KX_PT = {
+  'Flow Field Particles': 'Partículas em campo de fluxo',
+  'Generative background': 'Fundo generativo',
+  'Particles ride a drifting noise field, and their fading trails slowly weave into a silk-like texture.':
+    'As partículas deslizam por um campo de ruído em movimento, e os rastros que vão sumindo tecem, aos poucos, uma textura de seda.',
+  'Reduced motion is on, so the field starts as one still frame of woven trails. Press Play to animate it.':
+    'O movimento reduzido está ativado, então o campo abre como um quadro fixo de rastros tecidos. Use o botão Reproduzir para animar.',
+  'Canvas is unavailable here, so a static gradient stands in for the field.':
+    'O canvas não está disponível neste navegador, então um gradiente estático ocupa o lugar do campo.',
+  'Click or tap the field to reseed': 'Clique ou toque no campo para gerar outra trama',
+  'Background controls': 'Controles do fundo',
+  'Preset': 'Estilo',
+  'Ember': 'Brasa',
+  'Medium density': 'Densidade média',
+  'Gentle flow': 'Fluxo suave',
+  'Coral Bloom': 'Coral em flor',
+  'High density': 'Alta densidade',
+  'Rippling': 'Ondulado',
+  'Tidewater': 'Maré',
+  'Low density': 'Baixa densidade',
+  'Turbulent': 'Turbulento',
+  'Moonthread': 'Fio de lua',
+  'Sparse field': 'Campo esparso',
+  'Still air': 'Ar parado',
+  'Seed': 'Semente',
+  'Particles': 'Partículas',
+  'Weave': 'Trama',
+  'Live': 'Ao vivo',
+  'Paused': 'Pausado',
+  'Still frame': 'Quadro fixo',
+  'Weaving…': 'Tecendo…',
+  'Pause': 'Pausar',
+  'Play': 'Reproduzir',
+  'Reseed': 'Nova semente',
+  'Field reseeded': 'Campo renovado',
+  'Preset applied:': 'Estilo aplicado:',
+};

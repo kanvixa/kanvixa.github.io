@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Date Range Picker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="date-range-picker.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<main class="stage">
+  <header class="intro">
+    <span class="intro__mark" aria-hidden="true"><i></i><i></i></span>
+    <h1>Date range picker</h1>
+    <p>Hover previews the band, two clicks commit it and a counter badge rides along with the end date, with presets and a full keyboard grid built in.</p>
+  </header>
+
+  <div class="demo">
+    <!-- Variant 1: inline report picker, days counter, presets sidebar, future dates disabled -->
+    <section class="card card--main" aria-labelledby="report-title">
+      <div class="drp drp--inline" id="report" data-drp data-mode="days" data-disable-future data-default="last-30">
+        <header class="drp__head">
+          <div>
+            <p class="drp__eyebrow">Corvalyn · Revenue report</p>
+            <h2 class="drp__heading" id="report-title">Report range</h2>
+          </div>
+          <div class="drp__fields">
+            <div class="drp__field"><span class="drp__label">From</span><span class="drp__value" data-drp-out="start">—</span></div>
+            <svg class="drp__arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div class="drp__field"><span class="drp__label">To</span><span class="drp__value" data-drp-out="end">—</span></div>
+            <span class="drp__chip" data-drp-out="count"></span>
+          </div>
+        </header>
+        <div class="drp__layout">
+          <div class="drp__presets" role="group" aria-label="Quick ranges">
+            <button type="button" class="drp__preset" data-preset="today" aria-pressed="false">Today</button>
+            <button type="button" class="drp__preset" data-preset="yesterday" aria-pressed="false">Yesterday</button>
+            <button type="button" class="drp__preset" data-preset="last-7" aria-pressed="false">Last 7 days</button>
+            <button type="button" class="drp__preset" data-preset="last-30" aria-pressed="false">Last 30 days</button>
+            <button type="button" class="drp__preset" data-preset="this-month" aria-pressed="false">This month</button>
+            <button type="button" class="drp__preset" data-preset="last-month" aria-pressed="false">Last month</button>
+            <button type="button" class="drp__preset" data-preset="last-quarter" aria-pressed="false">Last quarter</button>
+            <button type="button" class="drp__preset" data-preset="year-to-date" aria-pressed="false">Year to date</button>
+          </div>
+          <div class="drp__body" data-drp-body></div>
+        </div>
+        <footer class="drp__foot">
+          <p class="drp__summary" data-drp-summary></p>
+          <div class="drp__actions">
+            <button type="button" class="drp__btn drp__btn--ghost" data-drp-cancel>Reset</button>
+            <button type="button" class="drp__btn drp__btn--primary" data-drp-apply data-applied-label="Applied">
+              <svg class="drp__btn-check" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-drp-apply-label>Apply range</span>
+            </button>
+          </div>
+        </footer>
+        <p class="drp__sr" aria-live="polite" data-drp-live></p>
+      </div>
+    </section>
+
+    <!-- Consumer of the report picker: redraws its bars on every drp:apply -->
+    <section class="card card--trend" aria-labelledby="trend-title" data-trend>
+      <div class="trend__head">
+        <div>
+          <h2 class="card__title" id="trend-title">Revenue in range</h2>
+          <p class="trend__range" data-trend-range>Apply a range to see revenue</p>
+        </div>
+        <p class="trend__figures">
+          <span class="trend__delta" data-trend-delta></span>
+          <span class="trend__vs">vs previous period</span>
+          <strong class="trend__total" data-trend-total>—</strong>
+        </p>
+      </div>
+      <div class="trend__plot" role="img" aria-label="Daily revenue chart" data-trend-plot><div class="trend__bars" data-trend-bars></div></div>
+      <div class="trend__axis" aria-hidden="true"><span data-trend-from></span><span data-trend-step></span><span data-trend-to></span></div>
+    </section>
+
+    <div class="demo__side">
+      <!-- Variant 2: popover booking picker, nights counter, min and max stay, booked dates, bottom sheet on phones -->
+      <section class="card card--side" aria-labelledby="stay-title">
+        <div class="card__top">
+          <h2 class="card__title" id="stay-title">Stay dates</h2>
+          <span class="card__tag">Nights</span>
+        </div>
+        <p class="card__note">Quillmere Loft, 2 guests. Minimum 2 nights, up to 14.</p>
+        <div class="drp drp--popover" id="stay" data-drp data-mode="nights" data-min="2" data-max="14" data-disable-past data-blocked="3,4,12,13,14,27" data-default-start="6" data-default-end="10">
+          <button type="button" class="drp__trigger drp__trigger--split" aria-haspopup="dialog" aria-expanded="false" aria-controls="stay-panel" data-drp-trigger>
+            <span class="drp__stack"><span class="drp__label">Check-in</span><span class="drp__value" data-drp-out="start-short">Add date</span></span>
+            <span class="drp__stack"><span class="drp__label">Check-out</span><span class="drp__value" data-drp-out="end-short">Add date</span></span>
+          </button>
+          <div class="drp__panel" id="stay-panel" role="dialog" aria-modal="true" aria-labelledby="stay-panel-title" data-drp-panel>
+            <div class="drp__grab" aria-hidden="true"></div>
+            <div class="drp__bar">
+              <p class="drp__title" id="stay-panel-title">Choose your stay</p>
+              <button type="button" class="drp__close" aria-label="Close" data-drp-close>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+            <div class="drp__body" data-drp-body></div>
+            <ul class="drp__legend">
+              <li><span class="drp__swatch drp__swatch--booked" aria-hidden="true"></span>Booked</li>
+              <li><span class="drp__swatch drp__swatch--today" aria-hidden="true"></span>Today</li>
+            </ul>
+            <footer class="drp__foot">
+              <p class="drp__summary" data-drp-summary></p>
+              <div class="drp__actions">
+                <button type="button" class="drp__btn drp__btn--ghost" data-drp-clear>Clear</button>
+                <button type="button" class="drp__btn drp__btn--primary" data-drp-apply><span data-drp-apply-label>Save dates</span></button>
+              </div>
+            </footer>
+          </div>
+          <p class="drp__sr" aria-live="polite" data-drp-live></p>
+        </div>
+        <p class="card__meta"><strong data-meta-count="stay"></strong><span data-meta-total></span></p>
+      </section>
+
+      <!-- Variant 3: popover export picker, preset chips, 92-day cap -->
+      <section class="card card--side" aria-labelledby="export-title">
+        <div class="card__top">
+          <h2 class="card__title" id="export-title">Export window</h2>
+          <span class="card__tag">Max 92 days</span>
+        </div>
+        <p class="card__note">Ledger lines as CSV, one file per range.</p>
+        <div class="drp drp--popover drp--chips" id="export" data-drp data-mode="days" data-max="92" data-disable-future data-default="last-quarter">
+          <button type="button" class="drp__trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="export-panel" data-drp-trigger>
+            <svg class="drp__trigger-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4m8-4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="7" y="13" width="10" height="3.5" rx="1.75" fill="currentColor" opacity=".35"/></svg>
+            <span class="drp__stack"><span class="drp__label">Period</span><span class="drp__value" data-drp-out="range">Pick a range</span></span>
+            <svg class="drp__chevron" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="drp__panel" id="export-panel" role="dialog" aria-modal="true" aria-labelledby="export-panel-title" data-drp-panel>
+            <div class="drp__grab" aria-hidden="true"></div>
+            <div class="drp__bar">
+              <p class="drp__title" id="export-panel-title">Choose an export window</p>
+              <button type="button" class="drp__close" aria-label="Close" data-drp-close>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+            <div class="drp__presets" role="group" aria-label="Quick ranges">
+              <button type="button" class="drp__preset" data-preset="this-month" aria-pressed="false">This month</button>
+              <button type="button" class="drp__preset" data-preset="last-month" aria-pressed="false">Last month</button>
+              <button type="button" class="drp__preset" data-preset="last-quarter" aria-pressed="false">Last quarter</button>
+              <button type="button" class="drp__preset" data-preset="last-90" aria-pressed="false">Last 90 days</button>
+            </div>
+            <div class="drp__body" data-drp-body></div>
+            <footer class="drp__foot">
+              <p class="drp__summary" data-drp-summary></p>
+              <div class="drp__actions">
+                <button type="button" class="drp__btn drp__btn--ghost" data-drp-cancel>Cancel</button>
+                <button type="button" class="drp__btn drp__btn--primary" data-drp-apply><span data-drp-apply-label>Apply</span></button>
+              </div>
+            </footer>
+          </div>
+          <p class="drp__sr" aria-live="polite" data-drp-live></p>
+        </div>
+        <p class="card__meta"><strong data-meta-count="export"></strong><span>CSV, UTF-8</span></p>
+      </section>
+
+      <!-- Live readout of the events the report picker dispatches -->
+      <section class="card card--side" aria-labelledby="log-title">
+        <div class="card__top">
+          <h2 class="card__title" id="log-title">Event payload</h2>
+          <span class="card__tag card__tag--code" data-log-type>drp:apply</span>
+        </div>
+        <p class="card__note">Live output of the report range picker.</p>
+        <pre class="log"><code data-log></code></pre>
+      </section>
+    </div>
+  </div>
+
+  <p class="fineprint">© 2026 Corvalyn · Quillmere Loft. Fictional brands created for this demo; every figure is invented.</p>
+</main>
+<script src="date-range-picker.js"></script>
+</body>
+</html>

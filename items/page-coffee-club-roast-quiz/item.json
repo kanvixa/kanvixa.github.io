@@ -1,0 +1,139 @@
+{
+  "slug": "page-coffee-club-roast-quiz",
+  "title": "Coffee Subscription Club with Roast Quiz",
+  "kind": "page",
+  "category": "Sales Page",
+  "description": "A complete coffee subscription landing page whose centerpiece is a five-question roast quiz that sweeps a needle across a light-to-dark meter, tints a coffee bag to the result and recommends a plan. Around it: an animated SVG hero box, a how-it-works strip, a scrollable 12-month roast calendar, plan cards with a monthly, quarterly or annual billing switch that recalculates every price, reviews, a guarantee panel with a spinning seal, an exclusive FAQ accordion, a newsletter form and a phone-only sticky plan bar. Everything is drawn with CSS and inline SVG; the only external request is the Bricolage Grotesque font.",
+  "tags": [
+    "landing-page",
+    "subscription",
+    "quiz",
+    "pricing-toggle",
+    "svg-illustration",
+    "carousel",
+    "accordion",
+    "coffee",
+    "vivid"
+  ],
+  "tier": {
+    "value": "XL",
+    "reason": "Full landing page with nine sections and footer, a stateful quiz with weighted scoring and an animated SVG meter, live price recalculation across three plans and three billing periods, a calendar scroller, sticky plan bar, toast and form validation."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/page-coffee-club-roast-quiz/",
+    "files": [
+      "index.html",
+      "page-coffee-club-roast-quiz.css",
+      "page-coffee-club-roast-quiz.js",
+      "pt.js"
+    ],
+    "note": "Markup and the shared SVG sprite live in index.html, all styles in page-coffee-club-roast-quiz.css, all behavior in page-coffee-club-roast-quiz.js (a classic script wrapped in one IIFE, no teardown). pt.js holds the Brazilian Portuguese strings; index.html also loads the storefront's shared ../i18n.js, which is not part of this item. The only external request is the Bricolage Grotesque stylesheet from fonts.googleapis.com."
+  },
+  "files": [
+    {
+      "path": "pages/{{brand}}/page-coffee-club-roast-quiz.tsx",
+      "from": "index.html + page-coffee-club-roast-quiz.js",
+      "role": "the page component: markup, SVG sprite, quiz, pricing, calendar, menu, FAQ, newsletter, sticky bar and toast logic, with cleanup on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-coffee-club-roast-quiz.data.ts",
+      "from": "page-coffee-club-roast-quiz.js",
+      "role": "the data and tuning constants: PLANS, BILLING, CURRENCY, ROASTS, QUESTIONS, ICONS, CALENDAR, MONTHS, ROAST_STOPS and the timing values (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-coffee-club-roast-quiz.css",
+      "from": "page-coffee-club-roast-quiz.css",
+      "role": "all styles, with the global rules (:root tokens, element resets, html and body rules, reduced-motion block) scoped under the page root"
+    },
+    {
+      "path": "pages/{{brand}}/page-coffee-club-roast-quiz.pt.ts",
+      "from": "pt.js",
+      "role": "Brazilian Portuguese strings, only when the project is bilingual; otherwise omit"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Bricolage Grotesque",
+      "version": "Google Fonts CSS2 API, variable axes opsz 12..96 and wght 500..800, display=swap",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+    }
+  ],
+  "props": [
+    { "name": "ADVANCE_DELAY", "where": "page-coffee-club-roast-quiz.js", "type": "number (ms)", "default": "380", "note": "Pause between picking an answer and the next question; 0 under reduced motion." },
+    { "name": "SWEEP_MS / SWEEP_OVERSHOOT", "where": "page-coffee-club-roast-quiz.js", "type": "number (ms) / number", "default": "1700 / 1.25", "note": "Needle sweep duration and easeOutBack overshoot on the result meter." },
+    { "name": "OPTION_STAGGER", "where": "page-coffee-club-roast-quiz.js", "type": "number (ms)", "default": "60", "note": "Delay between option cards entering (Web Animations API, 420 ms each)." },
+    { "name": "TOAST_MS", "where": "page-coffee-club-roast-quiz.js", "type": "number (ms)", "default": "3600" },
+    { "name": "SCROLLED_AT", "where": "page-coffee-club-roast-quiz.js", "type": "number (px)", "default": "8", "note": "Scroll distance before the header gets the is-scrolled shadow." },
+    { "name": "REVEAL_MARGIN", "where": "page-coffee-club-roast-quiz.js", "type": "IntersectionObserver rootMargin", "default": "'0px 0px 12% 0px'" },
+    { "name": "NOW_MONTH", "where": "page-coffee-club-roast-quiz.js", "type": "number 0 to 11", "default": "2 (March, 'Harvest Arrivals')", "note": "Coupled with the hero eyebrow 'Now roasting: the Harvest Arrivals box', the hero bag labels 'Huila, Colombia' and 'Minas, Brazil', and the postcard 'Hello from Huila!' in index.html." },
+    { "name": "LIGHT_MAX / DARK_MIN", "where": "page-coffee-club-roast-quiz.js", "type": "number 0 to 100", "default": "40 / 65", "note": "Zone thresholds. Coupled with the two meter tick marks in index.html, rotate(-18 130 140) and rotate(27 130 140), because the needle angle is -90 + level * 1.8." },
+    { "name": "ROAST_STOPS", "where": "page-coffee-club-roast-quiz.js", "type": "array of [offset, hex]", "default": "[[0,'#F6D9A9'],[0.35,'#E3A15C'],[0.65,'#A9552A'],[1,'#3B1E15']]", "note": "Written into #roast-grad at start and sampled for the result bag color. --roast-light, --roast-balanced and --roast-dark in the CSS are swatches picked from this ramp." },
+    { "name": "DEFAULT_PLAN", "where": "page-coffee-club-roast-quiz.js", "type": "'solo' | 'duo' | 'crew'", "default": "'duo'", "note": "Also the plan used by computeResult when no plan answer exists. The static markup marks Duo as selected (aria-pressed and 'Selected')." },
+    { "name": "DEFAULT_BILLING", "where": "page-coffee-club-roast-quiz.js", "type": "'monthly' | 'quarterly' | 'annual'", "default": "'quarterly'", "note": "The checked billing radio in index.html overrides it on start; change both together." },
+    { "name": "CURRENCY", "where": "page-coffee-club-roast-quiz.js", "type": "object", "default": "en: prefix '$', locale 'en-US'; pt: prefix 'US$\\u00a0', locale 'pt-BR'", "note": "The pt entry is used only when window.KX_LANG is 'pt'." },
+    { "name": "PLANS", "where": "page-coffee-club-roast-quiz.js", "type": "object", "default": "solo base 1600 cents, 1 bag; duo base 2900, 2 bags; crew base 5200, 4 bags", "note": "Coupled with the static hero button 'See plans from $12.80' (Solo base with the annual discount) and the static prices in the plan cards and pt.js, which the script overwrites on start." },
+    { "name": "BILLING", "where": "page-coffee-club-roast-quiz.js", "type": "object", "default": "monthly discount 0, 1 month; quarterly 0.1, 3 months; annual 0.2, 12 months", "note": "Coupled with the '−10%' and '−20%' badges on the billing switch." },
+    { "name": "QUESTIONS", "where": "page-coffee-club-roast-quiz.js", "type": "array", "default": "5 questions, weights 1.2, 1.2, 1, 0.5, 1; each option has a roast score 0 to 100; the 'Kick' question carries the plan", "note": "The count is coupled with 'Question 1 of 5' and aria-valuemax='5' in index.html." },
+    { "name": "ROASTS", "where": "page-coffee-club-roast-quiz.js", "type": "object", "default": "light 'Light Bright' accent #FFC94D; balanced 'Balanced Classic' #3DD6B5; dark 'Dark Velvet' #9B7BFF", "note": "The hero chips name Light Bright and Dark Velvet in static markup." },
+    { "name": "CALENDAR / MONTHS", "where": "page-coffee-club-roast-quiz.js", "type": "arrays of 12", "default": "theme and two [lot, level] pairs per month", "note": "Rendered starting at NOW_MONTH." },
+    { "name": "OPTION_TONES", "where": "page-coffee-club-roast-quiz.js", "type": "array of colors", "default": "['#FF7A59','#9B7BFF','#3DD6B5','#FFC94D']" },
+    { "name": "--coral / --plum / --cream / --violet / --mint", "where": "page-coffee-club-roast-quiz.css, :root", "type": "CSS color", "default": "#FF7A59 / #2B1B3D / #FFF6EC / #9B7BFF / #3DD6B5", "note": "Many SVG fills in index.html and colors in the script repeat these hex values literally." },
+    { "name": "--font-display", "where": "page-coffee-club-roast-quiz.css, :root", "type": "font stack", "default": "\"Bricolage Grotesque\",ui-sans-serif,system-ui,sans-serif" },
+    { "name": "--header-h", "where": "page-coffee-club-roast-quiz.css, :root", "type": "CSS length", "default": "72px", "note": "Also drives html scroll-padding-top and the quiz scroll-margin-top." },
+    { "name": "--wrap / --gutter / --section-y", "where": "page-coffee-club-roast-quiz.css, :root", "type": "CSS length", "default": "1200px / clamp(16px,4vw,40px) / clamp(64px,8.5vw,112px)" },
+    { "name": "--reveal-shift / --reveal-ms", "where": "page-coffee-club-roast-quiz.css, :root", "type": "CSS length / time", "default": "20px / 600ms", "note": "Reveal stagger is --i * 80ms." }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the CSS removes every animation and makes transitions instant (.01ms, no delay) and turns off smooth scrolling, so the hero box is shown fully assembled and still, the chips, sparks and seal do not move and the result skeleton does not shimmer. The script skips the option card stagger, advances to the next question immediately after a pick, shows the meter result at once without the needle sweep, scrolls with behavior 'auto', and does not add the can-reveal class, so every block is visible from the start (this last check runs once at load).",
+    "other": [
+      "Skip link to #main, header, nav (Main and Footer), main, footer and an aside for the sticky plan bar.",
+      "Quiz options are buttons with aria-pressed inside a group labelled by the question title; on each step focus moves to the title (tabindex -1) and a polite live region announces 'Question n of 5' and the result.",
+      "The progress bar exposes role=progressbar with aria-valuenow equal to the number of answered questions; the result panel is a focusable region that receives focus.",
+      "The mobile menu toggle updates aria-expanded and its label ('Open menu' / 'Close menu'); Escape closes it and returns focus to the toggle.",
+      "Billing period is a fieldset of native radios with a visually hidden legend; plan buttons use aria-pressed.",
+      "The calendar scroller is a focusable labelled region with previous and next buttons that disable at each end.",
+      "The newsletter input has a visually hidden label, aria-invalid on error and aria-describedby pointing at a polite message.",
+      "Every interactive element shows a 3px :focus-visible outline, plum on light surfaces and mint on dark ones.",
+      "Muted text #5E4B70 on the cream background is about 7.2:1; plum labels on the coral buttons are about 6.2:1."
+    ],
+    "gaps": [
+      "Without JavaScript the quiz shows only a noscript message, the calendar is empty and the menu cannot be opened below 960px.",
+      "The open mobile menu does not trap focus.",
+      "Toasts disappear after 3.6 seconds and cannot be paused.",
+      "Outside reduced motion the hero bob, chip float, sparks and seal rotation loop with no pause control; they pause only when off screen or when the tab is hidden.",
+      "Browsers without color-mix() lose the darker crimp tint on the result bag.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Tostavi",
+    "Tostavi Coffee Club",
+    "Solo",
+    "Duo",
+    "Crew",
+    "Light Bright",
+    "Balanced Classic",
+    "Dark Velvet",
+    "Harvest Arrivals",
+    "New Year Brights",
+    "Cocoa Season",
+    "Spring Florals",
+    "Stone Fruit Month",
+    "Cold Brew Club",
+    "Winter Comfort",
+    "Wild Naturals",
+    "Rare Lot Drop",
+    "Espresso Edition",
+    "Spice and Smoke",
+    "Holiday Velvet",
+    "Lia Fontes",
+    "Dev Ramanathan",
+    "Ana Beatriz Rocha",
+    "Teo Barros",
+    "Ines Calloway",
+    "Ruth Adeyemi"
+  ]
+}

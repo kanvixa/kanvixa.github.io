@@ -1,0 +1,155 @@
+// Brazilian Portuguese for this demo. Each key is the exact English text of a text node or attribute; see ../i18n.js.
+// Team, player and network names are proper nouns and stay as they are (marked translate="no" in the markup where they stand alone).
+window.KX_PT = {
+  // Page and header
+  'Live Game Scoreboard with Play-by-Play': 'Placar ao vivo com lance a lance',
+  'Courtwire': 'Courtwire',
+  'Regular season · Game 41': 'Temporada regular · Jogo 41',
+  'Pier 9 Arena': 'Arena Pier 9',
+  'Comets vs Foxes': 'Comets x Foxes',
+
+  // Status pill
+  'Live': 'Ao vivo',
+  'Paused': 'Pausado',
+  'Timeout': 'Pedido de tempo',
+  'Quarter break': 'Fim do quarto',
+  'Halftime': 'Intervalo',
+  'Final': 'Encerrado',
+  'Step mode': 'Passo a passo',
+
+  // Controls
+  'Simulation controls': 'Controles da simulação',
+  'Pause': 'Pausar',
+  'Resume': 'Retomar',
+  'Restart': 'Recomeçar',
+  'Next play': 'Próximo lance',
+  'Simulation speed': 'Velocidade da simulação',
+  '1x': '1x',
+  '4x': '4x',
+  'Reduced motion is on, so the game opens on the final box score. Use Next play to step through it from tip-off.':
+    'Com a redução de movimento ativada, o jogo abre no placar final. Use Próximo lance para acompanhar tudo desde a bola ao alto.',
+  'Paused. Next play moves the game forward one play at a time.':
+    'Jogo pausado. Próximo lance avança uma jogada por vez.',
+
+  // Scorebug
+  'Scoreboard': 'Placar',
+  'Harbor': 'Harbor',
+  'Ridgeline': 'Ridgeline',
+  'Comets': 'Comets',
+  'Foxes': 'Foxes',
+  'Harbor Comets': 'Harbor Comets',
+  'Ridgeline Foxes': 'Ridgeline Foxes',
+  'HAR': 'HAR',
+  'RDG': 'RDG',
+  'Timeouts': 'Tempos',
+  'Fouls': 'Faltas',
+  'Bonus': 'Bônus',
+  'Harbor Comets score': 'Pontos do Harbor Comets',
+  'Ridgeline Foxes score': 'Pontos do Ridgeline Foxes',
+  'Period': 'Período',
+  'Game clock': 'Cronômetro do jogo',
+  'Shot': 'Posse',
+  'Shot clock': 'Cronômetro de posse',
+  'Q1': '1ºQ',
+  'Q2': '2ºQ',
+  'Q3': '3ºQ',
+  'Q4': '4ºQ',
+  'OT': 'PR',
+  '{n} timeouts left': '{n} pedidos de tempo restantes',
+  '{team} have the ball': 'Posse de bola: {team}',
+
+  // Tabs
+  'Game details': 'Detalhes do jogo',
+  'Stats': 'Estatísticas',
+  'Play-by-play': 'Lance a lance',
+  'new plays': 'lances novos',
+
+  // Team stats
+  'Team stats': 'Estatísticas das equipes',
+  'Field goals': 'Arremessos de quadra',
+  'Three-pointers': 'Bolas de três',
+  'Rebounds': 'Rebotes',
+  'Assists': 'Assistências',
+  'Turnovers': 'Desperdícios de bola',
+
+  // Top performers
+  'Top performers': 'Destaques da partida',
+  'Leaders across both teams': 'Líderes entre as duas equipes',
+  'Points': 'Pontos',
+  'Waiting for tip-off': 'Aguardando a bola ao alto',
+  'Point guard': 'Armador',
+  'Shooting guard': 'Ala-armador',
+  'Small forward': 'Ala',
+  'Power forward': 'Ala-pivô',
+  'Center': 'Pivô',
+  '{p} PTS · {r} REB · {a} AST': '{p} pts · {r} reb · {a} ast',
+
+  // Player first names and surnames, shown as separate parts in the leader cards (proper nouns, unchanged)
+  'Rafe': 'Rafe', 'Calloway': 'Calloway',
+  'Dorian': 'Dorian', 'Achebe': 'Achebe',
+  'Milo': 'Milo', 'Strand': 'Strand',
+  'Ezra': 'Ezra', 'Okonjo': 'Okonjo',
+  'Bastian': 'Bastian', 'Rook': 'Rook',
+  'Quinn': 'Quinn', 'Harlowe': 'Harlowe',
+  'Tobias': 'Tobias', 'Venn': 'Venn',
+  'Cass': 'Cass', 'Delmont': 'Delmont',
+  'Jalen': 'Jalen', 'Voss': 'Voss',
+  'Nico': 'Nico', 'Barretto': 'Barretto',
+  'Idris': 'Idris', 'Kalu': 'Kalu',
+  'Hugo': 'Hugo', 'Marchetti': 'Marchetti',
+  'Sol': 'Sol', 'Amari': 'Amari',
+  'Wes': 'Wes', 'Tamsin': 'Tamsin',
+
+  // Feed
+  'Filter plays': 'Filtrar lances',
+  'All': 'Todos',
+  'Scoring': 'Cestas',
+  'Plays, newest first': 'Lances, do mais recente ao mais antigo',
+  'No plays yet. Tip-off is coming up.': 'Nenhum lance ainda. A bola já vai subir.',
+  'No scoring plays yet.': 'Nenhuma cesta ainda.',
+  'No fouls yet.': 'Nenhuma falta ainda.',
+  'No timeouts yet.': 'Nenhum pedido de tempo ainda.',
+
+  // Play texts
+  'Tip-off · {team} win the jump': 'Bola ao alto · {team} vencem a disputa',
+  'Start of the 2nd quarter': 'Começa o 2º quarto',
+  'Start of the 3rd quarter': 'Começa o 3º quarto',
+  'Start of the 4th quarter': 'Começa o 4º quarto',
+  'Start of overtime': 'Começa a prorrogação',
+  'End of the 1st quarter': 'Fim do 1º quarto',
+  'End of the 3rd quarter': 'Fim do 3º quarto',
+  'End of regulation': 'Fim do tempo regulamentar',
+  'End of overtime': 'Fim da prorrogação',
+  'Final · {team} win': 'Fim de jogo · vitória do {team}',
+  'Full timeout · {team}': 'Pedido de tempo · {team}',
+  '{name} scores on a driving layup': '{name} infiltra e converte a bandeja',
+  '{name} hits a pull-up jumper': '{name} para no drible e acerta o arremesso',
+  '{name} throws down a dunk': '{name} manda uma enterrada',
+  '{name} sinks a floater': '{name} converte um floater',
+  '{name} drains a 3-pointer': '{name} acerta de três',
+  '{name} hits a corner three': '{name} acerta de três da zona morta',
+  '{name} misses a layup': '{name} erra a bandeja',
+  '{name} misses a jumper': '{name} erra o arremesso de média',
+  '{name} misses a 3-pointer': '{name} erra de três',
+  '(assist: {who})': '(assistência de {who})',
+  'offensive rebound by {who}': 'rebote ofensivo de {who}',
+  'defensive rebound by {who}': 'rebote defensivo de {who}',
+  '{name} steps out of bounds': '{name} pisa fora da quadra',
+  '{name} is called for traveling': 'Andada marcada para {name}',
+  '{name} throws a bad pass': '{name} erra o passe',
+  '{name} loses the handle': '{name} perde o controle da bola',
+  '{thief} steals the ball from {name}': '{thief} rouba a bola de {name}',
+  'Personal foul on {name}': 'Falta pessoal de {name}',
+  'Loose-ball foul on {name}': 'Falta de {name} na disputa pela bola',
+  'Shooting foul on {name}': 'Falta de {name} no arremesso',
+  '{name} makes free throw {n} of {m}': '{name} converte o lance livre {n} de {m}',
+  '{name} misses free throw {n} of {m}': '{name} erra o lance livre {n} de {m}',
+
+  // Announcements
+  'Score: Comets {h}, Foxes {a}': 'Placar: Comets {h}, Foxes {a}',
+  'Final score: Comets {h}, Foxes {a}': 'Placar final: Comets {h}, Foxes {a}',
+
+  // Fine print
+  '© 2026 Courtwire · Teams, players and network are fictional, created for this demo.':
+    '© 2026 Courtwire · Times, jogadores e emissora são fictícios, criados para esta demonstração.',
+};

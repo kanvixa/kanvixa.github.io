@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stitchcourt · Custom Basketball Jerseys</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
+<link rel="stylesheet" href="page-custom-jersey-builder.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<a class="skip" href="#builder">Skip to the jersey builder</a>
+
+<header class="nav" id="top">
+  <div class="nav__inner">
+    <a class="brand" href="#top" aria-label="Stitchcourt home">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="16" r="15" fill="#E11D48"/>
+        <path d="M2.5 11.5c8.5 4 18.5 4 27 0M2.5 20.5c8.5-4 18.5-4 27 0" fill="none" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="3 2.4" stroke-linecap="round"/>
+        <path d="M16 1v30" stroke="#0E1726" stroke-width="2"/>
+      </svg>
+      <span class="brand__name">Stitchcourt</span>
+    </a>
+    <nav class="nav__menu" id="nav-menu" aria-label="Main">
+      <ul>
+        <li><a href="#builder">Builder</a></li>
+        <li><a href="#fabric">Fabric</a></li>
+        <li><a href="#teams">Teams</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--primary btn--sm nav__cta" href="#builder">Design yours</a>
+    <div class="cart-wrap" id="cart-wrap">
+      <button class="cart" id="cart-btn" type="button" aria-expanded="false" aria-controls="cart-panel" aria-label="Cart, 0 items">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 10V7a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="cart__count" id="cart-count" aria-hidden="true">0</span>
+      </button>
+      <div class="cart-panel" id="cart-panel" role="region" aria-labelledby="cart-title" hidden>
+        <h2 class="cart-panel__title" id="cart-title">Your cart</h2>
+        <div id="cart-body"></div>
+      </div>
+    </div>
+    <button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- ========== Builder ========== -->
+  <section class="band band--builder" aria-labelledby="builder-title">
+    <div class="builder" id="builder">
+      <div class="builder__intro">
+        <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> Live jersey builder</p>
+        <h1 class="display" id="builder-title">Your name. Your number. <span class="hl">Stitched for the court.</span></h1>
+        <p class="lede">Design a sublimated game jersey in real time, then order one or a full roster. Team pricing starts at five jerseys.</p>
+        <ul class="trust">
+          <li><svg class="trust__star" aria-hidden="true" focusable="false"><use href="#i-star"/></svg> <strong>4.9</strong> <span>from 2,310 teams</span></li>
+          <li><svg class="trust__icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg> <span>Ships in 7 days</span></li>
+          <li><svg class="trust__icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg> <span>Fits or we remake it</span></li>
+        </ul>
+      </div>
+
+      <div class="builder__preview" role="region" aria-label="Jersey preview">
+        <div class="stage" id="stage" data-loop>
+          <span class="stage__echo" id="stage-echo" aria-hidden="true">24</span>
+          <svg class="stage__court" viewBox="0 0 600 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+            <path d="M40 400V290a260 260 0 0 1 520 0v110M220 400V180h160v220M240 180a60 60 0 0 1 120 0M0 399h600" fill="none"/>
+          </svg>
+          <div class="stage__hud">
+            <span class="chip" id="view-chip">Back view</span>
+            <span class="chip chip--arc"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 17a10 10 0 0 1 18 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> <span id="arc-readout"></span></span>
+          </div>
+          <div class="stage__tilt" id="stage-tilt">
+            <div class="stage__float">
+              <div class="flipper is-back" id="flipper">
+                <div class="face face--front" id="face-front" role="img" aria-label="Front of the jersey" aria-hidden="true"></div>
+                <div class="face face--back" id="face-back" role="img" aria-label="Back of the jersey"></div>
+              </div>
+            </div>
+          </div>
+          <div class="stage__floor" aria-hidden="true"></div>
+          <button class="flip" id="flip-btn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 3v4h-4M6 21v-4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="flip-label">Show front</span>
+          </button>
+        </div>
+      </div>
+
+      <form class="builder__panel" id="jersey-form" novalidate>
+        <fieldset class="group">
+          <legend class="group__title"><span class="group__n" aria-hidden="true">01</span> Lettering</legend>
+          <div class="field">
+            <label class="field__label" for="f-name">Name on the back</label>
+            <div class="field__control">
+              <input class="input" id="f-name" name="name" type="text" maxlength="12" autocomplete="off" spellcheck="false" value="Valente" aria-describedby="name-msg">
+              <span class="field__count" id="name-count" aria-hidden="true">7/12</span>
+            </div>
+            <p class="msg" id="name-msg" aria-live="polite">Keep it clean: every name is checked before printing.</p>
+          </div>
+          <div class="field-row">
+            <div class="field field--num">
+              <label class="field__label" for="f-number">Number</label>
+              <input class="input input--num" id="f-number" name="number" type="text" inputmode="numeric" maxlength="2" autocomplete="off" value="24" aria-describedby="number-msg">
+              <p class="msg" id="number-msg" aria-live="polite">0 to 99. Double zero works too.</p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-team">Team name on the front <span class="opt-tag">optional</span></label>
+              <input class="input" id="f-team" name="team" type="text" maxlength="14" autocomplete="off" spellcheck="false" value="Northside" aria-describedby="team-msg">
+              <p class="msg" id="team-msg" aria-live="polite">Up to 14 characters, arched across the chest.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend class="group__title"><span class="group__n" aria-hidden="true">02</span> Colors</legend>
+          <fieldset class="swatch-set">
+            <legend class="sub-legend">Primary <span class="sw-name" id="sw-primary-name"></span></legend>
+            <div class="swatches" id="sw-primary"></div>
+          </fieldset>
+          <fieldset class="swatch-set">
+            <legend class="sub-legend">Secondary <span class="sw-name" id="sw-secondary-name"></span></legend>
+            <div class="swatches" id="sw-secondary"></div>
+          </fieldset>
+          <fieldset class="swatch-set">
+            <legend class="sub-legend">Trim <span class="sw-name" id="sw-trim-name"></span></legend>
+            <div class="swatches" id="sw-trim"></div>
+          </fieldset>
+          <p class="msg msg--solo" id="color-msg" aria-live="polite"></p>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend class="group__title"><span class="group__n" aria-hidden="true">03</span> Style</legend>
+          <fieldset class="seg-set">
+            <legend class="sub-legend">Lettering font</legend>
+            <div class="seg">
+              <label class="opt"><input type="radio" name="font" value="block" checked><span class="opt__box"><span class="opt__sample f-block" aria-hidden="true">07</span><span class="opt__label">Block</span></span></label>
+              <label class="opt"><input type="radio" name="font" value="script"><span class="opt__box"><span class="opt__sample f-script" aria-hidden="true">07</span><span class="opt__label">Script</span></span></label>
+              <label class="opt"><input type="radio" name="font" value="varsity"><span class="opt__box"><span class="opt__sample f-varsity" aria-hidden="true">07</span><span class="opt__label">Varsity</span></span></label>
+            </div>
+          </fieldset>
+          <fieldset class="seg-set">
+            <legend class="sub-legend">Neck cut</legend>
+            <div class="seg">
+              <label class="opt"><input type="radio" name="neck" value="crew"><span class="opt__box"><svg class="opt__icon" viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path d="M4 4c9 15 23 15 32 0"/></svg><span class="opt__label">Crew</span></span></label>
+              <label class="opt"><input type="radio" name="neck" value="vneck" checked><span class="opt__box"><svg class="opt__icon" viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path d="M4 4l16 17L36 4"/></svg><span class="opt__label">V-neck</span></span></label>
+              <label class="opt"><input type="radio" name="neck" value="scoop"><span class="opt__box"><svg class="opt__icon" viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path d="M4 4c3 22 29 22 32 0"/></svg><span class="opt__label">Scoop</span></span></label>
+            </div>
+          </fieldset>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend class="group__title"><span class="group__n" aria-hidden="true">04</span> Size and quantity</legend>
+          <fieldset class="size-set">
+            <legend class="sub-legend">Size</legend>
+            <div class="sizes__row">
+              <span class="sizes__label">Youth</span>
+              <div class="sizes">
+                <label class="size"><input type="radio" name="size" value="YS"><span>YS</span></label>
+                <label class="size"><input type="radio" name="size" value="YM"><span>YM</span></label>
+                <label class="size"><input type="radio" name="size" value="YL"><span>YL</span></label>
+              </div>
+            </div>
+            <div class="sizes__row">
+              <span class="sizes__label">Adult</span>
+              <div class="sizes">
+                <label class="size"><input type="radio" name="size" value="S"><span>S</span></label>
+                <label class="size"><input type="radio" name="size" value="M"><span>M</span></label>
+                <label class="size"><input type="radio" name="size" value="L" checked><span>L</span></label>
+                <label class="size"><input type="radio" name="size" value="XL"><span>XL</span></label>
+                <label class="size"><input type="radio" name="size" value="2XL"><span>2XL</span></label>
+                <label class="size"><input type="radio" name="size" value="3XL"><span>3XL</span></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <details class="chart">
+            <summary>Size chart</summary>
+            <div class="chart__body">
+              <div class="chart__units" role="group" aria-label="Measurement units">
+                <button type="button" data-unit="cm" aria-pressed="true">cm</button>
+                <button type="button" data-unit="in" aria-pressed="false">in</button>
+              </div>
+              <table>
+                <thead><tr><th scope="col">Size</th><th scope="col">Chest <span class="u">cm</span></th><th scope="col">Length <span class="u">cm</span></th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">YS</th><td data-cm="76">76</td><td data-cm="56">56</td></tr>
+                  <tr><th scope="row">YM</th><td data-cm="82">82</td><td data-cm="60">60</td></tr>
+                  <tr><th scope="row">YL</th><td data-cm="88">88</td><td data-cm="64">64</td></tr>
+                  <tr><th scope="row">S</th><td data-cm="96">96</td><td data-cm="70">70</td></tr>
+                  <tr><th scope="row">M</th><td data-cm="102">102</td><td data-cm="72">72</td></tr>
+                  <tr><th scope="row">L</th><td data-cm="108">108</td><td data-cm="74">74</td></tr>
+                  <tr><th scope="row">XL</th><td data-cm="116">116</td><td data-cm="76">76</td></tr>
+                  <tr><th scope="row">2XL</th><td data-cm="124">124</td><td data-cm="78">78</td></tr>
+                  <tr><th scope="row">3XL</th><td data-cm="132">132</td><td data-cm="80">80</td></tr>
+                </tbody>
+              </table>
+              <p class="chart__note">Garment measured flat. Between sizes? Size up: the cut is athletic.</p>
+            </div>
+          </details>
+
+          <div class="qty">
+            <label class="field__label" for="f-qty">Quantity</label>
+            <div class="stepper">
+              <button type="button" class="stepper__btn" data-step="-1" aria-label="Decrease quantity">&minus;</button>
+              <input class="stepper__input" id="f-qty" name="qty" type="number" min="1" max="200" step="1" value="1" inputmode="numeric">
+              <button type="button" class="stepper__btn" data-step="1" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+
+          <ol class="tiers" id="tiers" aria-label="Team pricing">
+            <li class="tier" data-tier="0"><span class="tier__name">Single</span><span class="tier__range">1–4 jerseys</span><strong class="tier__price"></strong><span class="tier__note">List price</span></li>
+            <li class="tier" data-tier="1"><span class="tier__name">Squad</span><span class="tier__range">5–9 jerseys</span><strong class="tier__price"></strong><span class="tier__note">Save 16%</span></li>
+            <li class="tier" data-tier="2"><span class="tier__name">Team</span><span class="tier__range">10+ jerseys</span><strong class="tier__price"></strong><span class="tier__note">Save 28%</span></li>
+          </ol>
+          <p class="nudge" id="tier-nudge"></p>
+          <p class="fine">Youth sizes are $6 less per jersey.</p>
+        </fieldset>
+
+        <div class="buybar" id="buybar">
+          <div class="buybar__sum">
+            <span class="buybar__label">Total</span>
+            <output class="buybar__total" id="total" for="f-qty"></output>
+            <span class="buybar__detail"><span id="total-line1"></span> <span class="buybar__sub" id="total-line2"></span></span>
+          </div>
+          <button class="btn btn--primary btn--lg buybar__btn" id="add-btn" type="submit">
+            <span class="btn__spinner" aria-hidden="true"></span>
+            <span id="add-label">Add to cart</span>
+          </button>
+        </div>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ========== Fabric ========== -->
+  <section class="section section--light" id="fabric" aria-labelledby="fabric-title">
+    <div class="wrap fabric">
+      <div class="fabric__copy">
+        <header class="head" data-reveal>
+          <p class="eyebrow eyebrow--dark">The fabric</p>
+          <h2 class="display h2" id="fabric-title">Built for the fourth quarter</h2>
+          <p class="head__lede">Every Stitchcourt jersey is cut from our Courtline micro-mesh and dyed all the way through, so it looks the same in the season final as it did at tip-off.</p>
+        </header>
+        <ul class="benefits">
+          <li class="benefit" data-reveal style="--i:0"><p class="benefit__stat"><strong>140</strong> <span>gsm micro-mesh</span></p><p>Light enough to forget, dense enough that numbers stay crisp from the stands.</p></li>
+          <li class="benefit" data-reveal style="--i:1"><p class="benefit__stat"><strong>0</strong> <span>cracks, ever</span></p><p>Sublimation dyes the fiber itself. There is no ink layer on top to peel or split.</p></li>
+          <li class="benefit" data-reveal style="--i:2"><p class="benefit__stat"><strong>18</strong> <span>min to dry</span></p><p>Open-knit panels under the arms vent heat and dry fast between games.</p></li>
+          <li class="benefit" data-reveal style="--i:3"><p class="benefit__stat"><strong>4-way</strong> <span>stretch</span></p><p>Moves with every crossover and snaps back after the wash.</p></li>
+        </ul>
+      </div>
+      <div class="fabric__visual" data-reveal>
+        <div class="mesh">
+          <span class="mesh__chip mesh__chip--a">Courtline micro-mesh</span>
+          <span class="mesh__chip mesh__chip--b">Dye inside the fiber</span>
+        </div>
+        <div class="wash">
+          <p class="wash__title">Color kept after 60 washes</p>
+          <div class="bar">
+            <div class="bar__top"><span>Stitchcourt sublimation</span><strong>100%</strong></div>
+            <div class="bar__track"><span class="bar__fill bar__fill--good" style="--v:1"></span></div>
+          </div>
+          <div class="bar">
+            <div class="bar__top"><span>Typical screen print</span><strong>64%</strong></div>
+            <div class="bar__track"><span class="bar__fill bar__fill--bad" style="--v:.64"></span></div>
+          </div>
+          <p class="wash__note">In-house test at 40 °C, tumble dried on low.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Team gallery ========== -->
+  <section class="section section--dark" id="teams" aria-labelledby="teams-title">
+    <div class="wrap">
+      <header class="head head--center" data-reveal>
+        <p class="eyebrow">Team gallery</p>
+        <h2 class="display h2" id="teams-title">Worn by clubs that play every weekend</h2>
+        <p class="head__lede">Six recent orders from rec leagues and school clubs. Load any look into the builder and make it yours.</p>
+      </header>
+      <ul class="gallery" id="gallery-list"></ul>
+    </div>
+  </section>
+
+  <!-- ========== Reviews ========== -->
+  <section class="section section--light" id="reviews" aria-labelledby="reviews-title">
+    <div class="wrap reviews">
+      <div class="reviews__summary" data-reveal>
+        <p class="eyebrow">Reviews</p>
+        <h2 class="display h2" id="reviews-title">Coaches reorder. That says enough.</h2>
+        <div class="score">
+          <p class="score__big">4.9</p>
+          <div>
+            <span class="rating rating--lg" role="img" aria-label="Rated 5 out of 5"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span>
+            <p class="score__count">2,310 team reviews</p>
+          </div>
+        </div>
+        <ul class="dist">
+          <li><span>5 stars</span><span class="dist__track"><span style="--v:.92"></span></span><strong>92%</strong></li>
+          <li><span>4 stars</span><span class="dist__track"><span style="--v:.06"></span></span><strong>6%</strong></li>
+          <li><span>3 stars or less</span><span class="dist__track"><span style="--v:.02"></span></span><strong>2%</strong></li>
+        </ul>
+      </div>
+      <div class="carousel">
+        <ul class="rv-track" id="rv-track" tabindex="0" aria-label="Customer reviews">
+          <li class="review">
+            <span class="rating" role="img" aria-label="Rated 5 out of 5"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span>
+            <blockquote>Ordered 14 for our U16 girls. Every name arched perfectly, even Castellanos, and the fit matched the chart exactly.</blockquote>
+            <footer class="review__who"><span class="avatar" style="--a:#0E1726;--b:#FACC15" aria-hidden="true"></span><span><strong>Marisol T.</strong><span>Coach, Harbor Owls</span></span></footer>
+          </li>
+          <li class="review">
+            <span class="rating" role="img" aria-label="Rated 5 out of 5"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span>
+            <blockquote>The proof arrived the next morning, and they spotted that I had two number 7s on the roster before I did.</blockquote>
+            <footer class="review__who"><span class="avatar" style="--a:#F97316;--b:#0E1726" aria-hidden="true"></span><span><strong>Devin A.</strong><span>Team manager, Ember Valley Rec</span></span></footer>
+          </li>
+          <li class="review">
+            <span class="rating" role="img" aria-label="Rated 5 out of 5"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span>
+            <blockquote>A full season and about fifty washes later, the colors still look new. Our old printed set had cracked by November.</blockquote>
+            <footer class="review__who"><span class="avatar" style="--a:#7C3AED;--b:#FACC15" aria-hidden="true"></span><span><strong>Priya N.</strong><span>Athletic director, Granite Hill</span></span></footer>
+          </li>
+          <li class="review">
+            <span class="rating" role="img" aria-label="Rated 5 out of 5"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span>
+            <blockquote>My son's jersey came out a size small. They remade it for free and it arrived before the next game.</blockquote>
+            <footer class="review__who"><span class="avatar" style="--a:#F8FAFC;--b:#E11D48" aria-hidden="true"></span><span><strong>Luis R.</strong><span>Parent, Southwyn Sparks</span></span></footer>
+          </li>
+          <li class="review">
+            <span class="rating" role="img" aria-label="Rated 4 out of 5"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg class="off" aria-hidden="true"><use href="#i-star"/></svg></span>
+            <blockquote>The script font looks great on teal. I would love more neck options, but the scoop is really comfortable.</blockquote>
+            <footer class="review__who"><span class="avatar" style="--a:#14B8A6;--b:#F8FAFC" aria-hidden="true"></span><span><strong>Hannah K.</strong><span>Captain, Tidewater Mavens</span></span></footer>
+          </li>
+          <li class="review">
+            <span class="rating" role="img" aria-label="Rated 5 out of 5"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span>
+            <blockquote>I ordered one jersey for my dad's 60th with his old college number. He has worn it to every pickup game since.</blockquote>
+            <footer class="review__who"><span class="avatar" style="--a:#166534;--b:#94A3B8" aria-hidden="true"></span><span><strong>Jaden P.</strong><span>Gift order</span></span></footer>
+          </li>
+        </ul>
+        <div class="carousel__nav">
+          <button class="round-btn" id="rv-prev" type="button" aria-label="Previous reviews"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="round-btn" id="rv-next" type="button" aria-label="Next reviews"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Guarantee ========== -->
+  <section class="section guarantee" id="guarantee" aria-labelledby="guarantee-title">
+    <div class="wrap guarantee__grid">
+      <div class="guarantee__badge" data-loop>
+        <svg class="badge" viewBox="0 0 240 240" role="img" aria-label="Fits or we remake it: 100% fit promise">
+          <defs><path id="badge-ring" d="M120 120m-90 0a90 90 0 1 1 180 0a90 90 0 1 1-180 0"/></defs>
+          <circle cx="120" cy="120" r="117" class="badge__disc"/>
+          <g class="badge__spin"><text class="badge__ring"><textPath href="#badge-ring" textLength="560" lengthAdjust="spacing">FITS OR WE REMAKE IT · FITS OR WE REMAKE IT ·</textPath></text></g>
+          <circle cx="120" cy="120" r="68" class="badge__core"/>
+          <text x="120" y="127" text-anchor="middle" class="badge__big">100%</text>
+          <text x="120" y="150" text-anchor="middle" class="badge__small">fit promise</text>
+        </svg>
+      </div>
+      <div class="guarantee__copy" data-reveal>
+        <p class="eyebrow eyebrow--onred">The Stitchcourt guarantee</p>
+        <h2 class="display h2" id="guarantee-title">Fits or we remake it</h2>
+        <p class="head__lede">If a jersey does not fit the way the chart promised, send us a photo within 30 days. We remake it free, in the size you need.</p>
+        <ul class="promises">
+          <li><strong>No return shipping</strong><span>Keep the first jersey or pass it to a teammate.</span></li>
+          <li><strong>Remade in 48 hours</strong><span>Remakes jump the queue and ship with tracking.</span></li>
+          <li><strong>Typos are on us</strong><span>If we print a name differently from your proof, we reprint the whole line.</span></li>
+        </ul>
+        <a class="btn btn--light btn--lg" href="#builder">Start your design</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Timeline ========== -->
+  <section class="section section--dark" id="production" aria-labelledby="production-title">
+    <div class="wrap">
+      <header class="head head--center" data-reveal>
+        <p class="eyebrow">Production</p>
+        <h2 class="display h2" id="production-title">From design to doorstep in seven days</h2>
+      </header>
+      <ol class="steps" data-reveal>
+        <li class="step" style="--i:0"><span class="step__dot" aria-hidden="true">1</span><p class="step__day">Day 0</p><h3>Lock your design</h3><p>Build it here or upload a roster sheet with every name and number.</p></li>
+        <li class="step" style="--i:1"><span class="step__dot" aria-hidden="true">2</span><p class="step__day">Day 1</p><h3>Approve the proof</h3><p>A flat proof of every jersey lands in your inbox by 10 a.m.</p></li>
+        <li class="step" style="--i:2"><span class="step__dot" aria-hidden="true">3</span><p class="step__day">Days 2–3</p><h3>Dye sublimation</h3><p>Your art is printed on transfer paper and pressed into the fabric at 200 °C.</p></li>
+        <li class="step" style="--i:3"><span class="step__dot" aria-hidden="true">4</span><p class="step__day">Day 4</p><h3>Cut and stitch</h3><p>Panels are laser cut, then sewn with flatlock seams that never chafe.</p></li>
+        <li class="step" style="--i:4"><span class="step__dot" aria-hidden="true">5</span><p class="step__day">Days 5–7</p><h3>On its way</h3><p>Packed by player name, shipped with tracking, ready for tip-off.</p></li>
+      </ol>
+      <p class="rush"><span class="rush__tag">Rush</span> Tournament this weekend? Rush production ships in 4 days for $6 more per jersey.</p>
+    </div>
+  </section>
+
+  <!-- ========== FAQ ========== -->
+  <section class="section section--light" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq">
+      <header class="head" data-reveal>
+        <p class="eyebrow eyebrow--dark">FAQ</p>
+        <h2 class="display h2" id="faq-title">Questions before tip-off</h2>
+        <p class="head__lede">Still unsure? Our team desk answers within one business day.</p>
+      </header>
+      <div class="faq__list">
+        <div class="faq__item is-open">
+          <h3 class="faq__h"><button class="faq__q" id="faq-q1" type="button" aria-expanded="true" aria-controls="faq-a1"><span>Can every player have a different name and number?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
+          <div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div class="faq__inner"><p>Yes. Build one jersey here, then add each player at checkout or upload a roster sheet. Team pricing counts every jersey in the order, whatever the size.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <h3 class="faq__h"><button class="faq__q" id="faq-q2" type="button" aria-expanded="false" aria-controls="faq-a2"><span>How do the team pricing tiers work?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
+          <div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div class="faq__inner"><p>One to four jerseys cost $64 each, five to nine cost $54 each and ten or more cost $46 each. Youth sizes are $6 less in every tier.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <h3 class="faq__h"><button class="faq__q" id="faq-q3" type="button" aria-expanded="false" aria-controls="faq-a3"><span>Which names can't be printed?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
+          <div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div class="faq__inner"><p>Names use letters, spaces, hyphens or apostrophes, up to 12 characters. Every name is screened against a blocked-word list, and we email you if one needs changing.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <h3 class="faq__h"><button class="faq__q" id="faq-q4" type="button" aria-expanded="false" aria-controls="faq-a4"><span>Will the colors crack or fade?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
+          <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div class="faq__inner"><p>No. Sublimation dyes the polyester fibers themselves, so there is no surface layer to crack. Wash cold, inside out, and tumble dry on low.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <h3 class="faq__h"><button class="faq__q" id="faq-q5" type="button" aria-expanded="false" aria-controls="faq-a5"><span>What if the size is wrong?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
+          <div class="faq__a" id="faq-a5" role="region" aria-labelledby="faq-q5"><div class="faq__inner"><p>Send a photo within 30 days and we remake the jersey free in the right size. You do not need to send the first one back.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <h3 class="faq__h"><button class="faq__q" id="faq-q6" type="button" aria-expanded="false" aria-controls="faq-a6"><span>Do you ship internationally?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
+          <div class="faq__a" id="faq-a6" role="region" aria-labelledby="faq-q6"><div class="faq__inner"><p>We ship to 38 countries. International orders add two to four days in transit, and duties are shown at checkout.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Final CTA ========== -->
+  <section class="section cta" aria-labelledby="cta-title">
+    <div class="wrap cta__grid">
+      <div class="cta__copy" data-reveal>
+        <p class="eyebrow">Ready when you are</p>
+        <h2 class="display cta__title" id="cta-title">Your name on the court by next week</h2>
+        <p class="head__lede">Finish your design in under three minutes. Team pricing applies automatically.</p>
+        <div class="cta__actions">
+          <a class="btn btn--primary btn--lg" href="#builder">Back to the builder</a>
+          <button class="btn btn--ghost btn--lg" id="team-10" type="button">Price a team of 10</button>
+        </div>
+      </div>
+      <figure class="cta__art" data-reveal>
+        <div class="cta__jersey" id="cta-art" aria-hidden="true"></div>
+        <figcaption>Your current design</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <a class="brand" href="#top" aria-label="Stitchcourt home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15" fill="#E11D48"/><path d="M2.5 11.5c8.5 4 18.5 4 27 0M2.5 20.5c8.5-4 18.5-4 27 0" fill="none" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="3 2.4" stroke-linecap="round"/><path d="M16 1v30" stroke="#0E1726" stroke-width="2"/></svg>
+        <span class="brand__name">Stitchcourt</span>
+      </a>
+      <p>Custom sublimated basketball jerseys, made to order for teams of one to one hundred.</p>
+    </div>
+    <nav class="footer__col" aria-label="Shop">
+      <h2>Shop</h2>
+      <ul><li><a href="#builder">Jersey builder</a></li><li><a href="#tiers">Team pricing</a></li><li><a href="#teams">Team gallery</a></li></ul>
+    </nav>
+    <nav class="footer__col" aria-label="Help">
+      <h2>Help</h2>
+      <ul><li><a href="#production">Production timeline</a></li><li><a href="#faq">FAQ</a></li><li><a href="#reviews">Reviews</a></li></ul>
+    </nav>
+    <nav class="footer__col" aria-label="Company">
+      <h2>Company</h2>
+      <ul><li><a href="#fabric">Fabric</a></li><li><a href="#guarantee">Fit guarantee</a></li><li><a href="#top">Back to top</a></li></ul>
+    </nav>
+  </div>
+  <p class="wrap footer__legal">© 2026 Stitchcourt Athletic Co. A fictional brand made for this demo.</p>
+</footer>
+
+<script src="page-custom-jersey-builder.js"></script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product Color Configurator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap">
+<link rel="stylesheet" href="product-color-configurator.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<main>
+<section class="pcc" aria-labelledby="pcc-title" data-pcc>
+
+  <!-- ---------- Stage: the shoe ---------- -->
+  <div class="pcc__stage">
+    <div class="pcc__backdrop" aria-hidden="true">
+      <span class="pcc__disc"></span>
+      <span class="pcc__word">Runner</span>
+    </div>
+
+    <div class="pcc__topbar">
+      <p class="pcc__brand">
+        <svg class="pcc__logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.8" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.4 12a5.6 5.6 0 0 0 11.2 0Z"/></svg>
+        <span class="pcc__brand-name">Kavrelo</span>
+        <span class="pcc__brand-sub">Build lab</span>
+      </p>
+      <p class="pcc__bag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>
+        <span>Bag</span>
+        <span class="pcc__bag-count" data-pcc-bag>0</span>
+      </p>
+    </div>
+
+    <svg class="pcc__badge" viewBox="0 0 120 120" aria-hidden="true">
+      <defs><path id="pcc-badge-path" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs>
+      <circle class="pcc__badge-disc" cx="60" cy="60" r="58"/>
+      <g class="pcc__badge-ring"><text class="pcc__badge-text"><textPath href="#pcc-badge-path" textLength="276" lengthAdjust="spacing">Made to order · Ships in 9 days ·</textPath></text></g>
+      <g class="pcc__badge-mark"><circle cx="60" cy="60" r="16" fill="none" stroke-width="5"/><path stroke="none" d="M50 60a10 10 0 0 0 20 0Z"/></g>
+    </svg>
+
+    <figure class="pcc__figure">
+      <div class="pcc__shoe-wrap">
+        <span class="pcc__shadow" aria-hidden="true"></span>
+        <div class="pcc__float">
+          <svg class="pcc__shoe" viewBox="0 0 800 440" role="img" aria-label="Kavrelo Runner, side view" data-pcc-svg>
+            <defs>
+              <!-- Geometry, shared by the masks, the hit areas and the preset thumbnails -->
+              <path id="pcc-geo-lining" d="M152 134C176 122 222 138 254 148C270 152 284 150 294 144L290 158C282 164 278 166 272 168C250 178 224 174 206 160C188 146 172 132 152 134Z"/>
+              <path id="pcc-geo-tongue" d="M290 160C284 128 290 98 310 84C330 72 358 76 370 92C380 106 378 130 372 150L330 170Z"/>
+              <path id="pcc-geo-body" d="M110 300C92 262 88 214 104 176C114 152 130 136 152 134C172 132 188 146 206 160C224 174 250 178 272 168C290 160 300 146 308 132L336 124C400 146 470 180 530 214C590 246 660 262 712 272C742 278 754 296 744 312L560 320L110 312Z"/>
+              <g id="pcc-geo-upper"><use href="#pcc-geo-lining"/><use href="#pcc-geo-tongue"/><use href="#pcc-geo-body"/></g>
+              <path id="pcc-geo-sole" d="M92 266C140 268 200 278 260 288C340 300 440 306 540 306C620 306 680 298 724 288C748 284 760 300 752 318C744 336 720 350 690 356C600 368 400 370 220 368C150 367 112 362 98 350C84 338 80 300 92 266Z"/>
+              <g id="pcc-geo-laces" stroke-linecap="round" stroke-linejoin="round">
+                <path fill="none" stroke-width="9" d="M360 144L345 123M400 160L385 139M440 178L424 157M479 197L464 176M517 217L502 196"/>
+                <path fill="none" stroke-width="7" d="M348 116C326 92 306 104 318 118C326 128 340 124 348 116ZM348 116C362 86 388 90 382 108C378 120 360 122 348 116Z"/>
+                <path fill="none" stroke-width="6" d="M345 120C336 144 324 168 317 192M351 120C356 146 358 172 353 196"/>
+                <circle stroke="none" cx="348" cy="117" r="7.5"/>
+                <path stroke="none" d="M124 150C116 130 118 106 132 102C146 98 154 116 152 138L142 140C142 122 138 112 134 113C128 116 128 132 134 146Z"/>
+                <!-- Heel mark: the Kavrelo horizon (a ring around a half disc) -->
+                <circle fill="none" stroke-width="5" cx="152" cy="250" r="17"/>
+                <path stroke="none" d="M141 250a11 11 0 0 0 22 0Z"/>
+              </g>
+
+              <mask id="pcc-m-upper" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="440"><use href="#pcc-geo-upper" fill="#fff"/></mask>
+              <mask id="pcc-m-sole" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="440"><use href="#pcc-geo-sole" fill="#fff"/></mask>
+              <mask id="pcc-m-laces" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="440"><use href="#pcc-geo-laces" fill="#fff" stroke="#fff"/></mask>
+
+              <pattern id="pcc-mesh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="2" cy="2" r="1.25" fill="#000" fill-opacity=".12"/><circle cx="5.5" cy="5.5" r=".9" fill="#fff" fill-opacity=".14"/></pattern>
+              <linearGradient id="pcc-shade-upper" x1="0" y1="80" x2="0" y2="320" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".26"/></linearGradient>
+              <radialGradient id="pcc-sheen-upper" cx="560" cy="214" r="210" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".24"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+              <linearGradient id="pcc-shade-sole" x1="0" y1="266" x2="0" y2="370" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+              <linearGradient id="pcc-shade-laces" x1="0" y1="90" x2="0" y2="230" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+
+              <!-- Premium finishes are gradient fills in the shoe's own coordinates -->
+              <linearGradient id="pcc-fill-prism" x1="120" y1="90" x2="720" y2="320" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF4F1F"/><stop offset=".3" stop-color="#FF7AB6"/><stop offset=".55" stop-color="#8B7BFF"/><stop offset=".8" stop-color="#2B59C3"/><stop offset="1" stop-color="#00A676"/></linearGradient>
+              <linearGradient id="pcc-fill-ice" x1="90" y1="270" x2="760" y2="360" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E6F3FF"/><stop offset=".5" stop-color="#A9D4F7"/><stop offset="1" stop-color="#EAF6FF"/></linearGradient>
+              <linearGradient id="pcc-fill-reflect" x1="110" y1="90" x2="530" y2="230" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F4F6F8"/><stop offset=".35" stop-color="#8F99A4"/><stop offset=".6" stop-color="#F8FAFC"/><stop offset="1" stop-color="#7B8590"/></linearGradient>
+
+              <filter id="pcc-lace-shadow" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="2.5" stdDeviation="1.8" flood-color="#000" flood-opacity=".32"/></filter>
+              <filter id="pcc-soft" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+            </defs>
+
+            <!-- Upper: base color, paint layers, then shading and stitching -->
+            <g data-pcc-part="upper" mask="url(#pcc-m-upper)"><rect data-pcc-base width="800" height="440" fill="#FF4F1F"/><g data-pcc-stack></g></g>
+            <g mask="url(#pcc-m-upper)">
+              <rect width="800" height="440" fill="url(#pcc-mesh)"/>
+              <use href="#pcc-geo-lining" fill="#000" fill-opacity=".5"/>
+              <path d="M100 196C92 234 96 270 110 300L226 300C214 270 206 236 210 200C180 206 132 204 100 196Z" fill="#000" fill-opacity=".13"/>
+              <path d="M604 250C640 262 680 268 712 272C742 278 754 296 744 312L604 318C590 296 592 270 604 250Z" fill="#000" fill-opacity=".1"/>
+              <path d="M372 150C394 200 402 252 396 304L486 306C478 262 486 222 512 204C470 184 420 162 372 150Z" fill="#000" fill-opacity=".07"/>
+              <path d="M336 124C400 146 470 180 530 214L522 238C464 206 396 172 326 150Z" fill="#000" fill-opacity=".14"/>
+              <path d="M152 134C172 132 188 146 206 160C224 174 250 178 272 168C290 160 300 146 308 132L312 146C304 160 294 174 276 182C252 192 222 188 202 172C184 158 168 146 150 148Z" fill="#fff" fill-opacity=".18"/>
+              <rect width="800" height="440" fill="url(#pcc-shade-upper)"/>
+              <rect width="800" height="440" fill="url(#pcc-sheen-upper)"/>
+              <path d="M92 266C140 268 200 278 260 288C340 300 440 306 540 306C620 306 680 298 724 288" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="12" filter="url(#pcc-soft)"/>
+              <g fill="none" stroke-width="1.4" stroke-dasharray="5 4" stroke-linecap="round">
+                <path stroke="#000" stroke-opacity=".3" d="M104 205C134 211 178 213 203 207C199 240 205 271 217 300M612 256C600 274 600 296 610 316M330 146C396 168 462 200 520 232M380 158C400 206 408 256 403 304M478 304C472 262 480 226 503 208"/>
+                <path stroke="#fff" stroke-opacity=".35" d="M104 207C134 213 178 215 205 209C201 242 207 273 219 302M614 258C602 276 602 298 612 318M330 148C396 170 462 202 520 234"/>
+              </g>
+              <g fill="none" stroke="#000" stroke-width="2">
+                <path stroke-opacity=".3" d="M308 132L336 124C400 146 470 180 530 214"/>
+                <path stroke-opacity=".25" d="M292 150C286 124 292 98 310 84C330 72 358 76 370 92C378 104 378 120 374 136"/>
+                <path stroke-opacity=".22" d="M104 176C114 152 130 136 152 134C172 132 188 146 206 160C224 174 250 178 272 168C290 160 300 146 308 132"/>
+              </g>
+              <g fill="#000" fill-opacity=".45" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"><circle cx="360" cy="144" r="4.5"/><circle cx="400" cy="160" r="4.5"/><circle cx="440" cy="178" r="4.5"/><circle cx="479" cy="197" r="4.5"/><circle cx="517" cy="217" r="4.5"/></g>
+            </g>
+
+            <!-- Laces, heel tab and heel logo -->
+            <g filter="url(#pcc-lace-shadow)">
+              <g data-pcc-part="laces" mask="url(#pcc-m-laces)"><rect data-pcc-base width="800" height="440" fill="#161616"/><g data-pcc-stack></g></g>
+              <g mask="url(#pcc-m-laces)"><rect width="800" height="440" fill="url(#pcc-shade-laces)"/></g>
+            </g>
+            <path d="M319.5 183L317 193M354 186L353 196" fill="none" stroke="#111" stroke-opacity=".75" stroke-width="6.4" stroke-linecap="round"/>
+
+            <!-- Sole: three foam layers, heel window and outsole -->
+            <g data-pcc-part="sole" mask="url(#pcc-m-sole)"><rect data-pcc-base width="800" height="440" fill="#F5F5F4"/><g data-pcc-stack></g></g>
+            <g mask="url(#pcc-m-sole)">
+              <rect width="800" height="440" fill="url(#pcc-shade-sole)"/>
+              <path d="M90 300C200 306 330 324 460 330C560 334 660 326 756 304L752 322C680 342 600 350 500 350C360 348 220 336 94 328Z" fill="#000" fill-opacity=".07"/>
+              <g fill="none" stroke-width="1.6">
+                <path stroke="#000" stroke-opacity=".2" d="M90 300C200 306 330 324 460 330C560 334 660 326 756 304M94 328C220 336 360 348 500 350C600 350 680 342 752 322"/>
+                <path stroke="#fff" stroke-opacity=".5" stroke-width="1.2" d="M90 302C200 308 330 326 460 332C560 336 660 328 756 306M94 330C220 338 360 350 500 352C600 352 680 344 752 324"/>
+                <path stroke="#000" stroke-opacity=".22" stroke-width="2.5" d="M92 266C140 268 200 278 260 288C340 300 440 306 540 306C620 306 680 298 724 288"/>
+                <path stroke="#fff" stroke-opacity=".5" stroke-width="2" d="M96 272C140 274 200 284 260 294C340 306 440 312 540 312C620 312 680 304 726 294"/>
+              </g>
+              <ellipse cx="176" cy="316" rx="36" ry="9" fill="#000" fill-opacity=".22"/>
+              <path d="M146 312C162 307 190 307 206 312" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M96 342C120 356 160 360 220 360C400 362 600 360 690 348C716 344 738 332 750 318L770 318L770 390L70 390L70 342Z" fill="#111" fill-opacity=".62"/>
+              <path d="M128 357v6M160 357v6M192 357v6M224 357v6M256 357v6M288 357v6M320 357v6M352 357v6M384 357v6M416 357v6M448 357v6M480 357v6M512 357v6M544 357v6M576 357v6M608 356v6M640 355v6M672 353v6" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="2" stroke-linecap="round"/>
+            </g>
+
+            <!-- Pointer targets: hover moves the callout, click picks the part -->
+            <g class="pcc__hits">
+              <use href="#pcc-geo-upper" data-pcc-hit="upper" fill="transparent"/>
+              <use href="#pcc-geo-sole" data-pcc-hit="sole" fill="transparent"/>
+              <use href="#pcc-geo-laces" data-pcc-hit="laces" fill="transparent" stroke="transparent"/>
+              <circle cx="350" cy="136" r="34" data-pcc-hit="laces" fill="transparent"/>
+            </g>
+          </svg>
+
+          <div class="pcc__pin" data-pcc-pin aria-hidden="true">
+            <span class="pcc__pin-dot"></span>
+            <span class="pcc__pin-label"><span class="pcc__pin-swatch"></span><span class="pcc__pin-part" data-pcc-pin-part>Upper</span><span data-pcc-pin-name>Ember</span></span>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <div class="pcc__stage-foot">
+      <ul class="pcc__legend" aria-label="Your build">
+        <li><span class="pcc__legend-dot" data-pcc-legend-dot="upper" style="--sw:#FF4F1F"></span><span class="pcc__legend-text"><span class="pcc__legend-part">Upper</span><span class="pcc__legend-name" data-pcc-legend-name="upper">Ember</span></span></li>
+        <li><span class="pcc__legend-dot" data-pcc-legend-dot="sole" style="--sw:#F5F5F4"></span><span class="pcc__legend-text"><span class="pcc__legend-part">Sole</span><span class="pcc__legend-name" data-pcc-legend-name="sole">Chalk</span></span></li>
+        <li><span class="pcc__legend-dot" data-pcc-legend-dot="laces" style="--sw:#161616"></span><span class="pcc__legend-text"><span class="pcc__legend-part">Laces</span><span class="pcc__legend-name" data-pcc-legend-name="laces">Carbon</span></span></li>
+      </ul>
+      <ul class="pcc__specs">
+        <li><strong>248 g</strong><span>Weight, US 9</span></li>
+        <li><strong>8 mm</strong><span>Heel drop</span></li>
+        <li><strong>38 mm</strong><span>Heel stack</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ---------- Product header ---------- -->
+  <header class="pcc__head">
+    <p class="pcc__eyebrow"><span class="pcc__eyebrow-dot" aria-hidden="true"></span>Custom build · Ships in 9 days</p>
+    <!-- Brand and model are separate words so the product name stays untranslated -->
+    <h2 class="pcc__title" id="pcc-title"><span>Kavrelo</span> <span>Runner</span></h2>
+    <p class="pcc__lede">A daily trainer on a three-layer foam stack. Paint the upper, sole and laces, then pick your size.</p>
+    <div class="pcc__price-row">
+      <p class="pcc__price"><span class="pcc__sr">Price</span> <span class="pcc__price-value" data-pcc-price>$148</span></p>
+      <div class="pcc__price-meta">
+        <!-- The "4" in this sentence is coupled with INSTALLMENTS in the script -->
+        <p><span>or 4 interest-free payments of</span> <span class="pcc__installment" data-pcc-installment>$37.00</span></p>
+        <p class="pcc__extras" data-pcc-extras>Custom colors at no extra cost</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ---------- Controls ---------- -->
+  <div class="pcc__controls">
+    <div class="pcc__block">
+      <div class="pcc__tabs" role="tablist" aria-label="Part to color" data-pcc-tabs>
+        <button class="pcc__tab" type="button" role="tab" id="pcc-tab-upper" aria-controls="pcc-panel-upper" aria-selected="true" tabindex="0" data-pcc-tab="upper"><span class="pcc__tab-chip" data-pcc-chip="upper" style="--sw:#FF4F1F"></span>Upper</button>
+        <button class="pcc__tab" type="button" role="tab" id="pcc-tab-sole" aria-controls="pcc-panel-sole" aria-selected="false" tabindex="-1" data-pcc-tab="sole"><span class="pcc__tab-chip" data-pcc-chip="sole" style="--sw:#F5F5F4"></span>Sole</button>
+        <button class="pcc__tab" type="button" role="tab" id="pcc-tab-laces" aria-controls="pcc-panel-laces" aria-selected="false" tabindex="-1" data-pcc-tab="laces"><span class="pcc__tab-chip" data-pcc-chip="laces" style="--sw:#161616"></span>Laces</button>
+      </div>
+      <div class="pcc__panel" role="tabpanel" id="pcc-panel-upper" aria-labelledby="pcc-tab-upper" data-pcc-panel="upper">
+        <fieldset class="pcc__swatches"><legend class="pcc__sr">Upper color</legend><div class="pcc__swatch-row" data-pcc-swatches="upper"></div></fieldset>
+      </div>
+      <div class="pcc__panel" role="tabpanel" id="pcc-panel-sole" aria-labelledby="pcc-tab-sole" data-pcc-panel="sole" hidden>
+        <fieldset class="pcc__swatches"><legend class="pcc__sr">Sole color</legend><div class="pcc__swatch-row" data-pcc-swatches="sole"></div></fieldset>
+      </div>
+      <div class="pcc__panel" role="tabpanel" id="pcc-panel-laces" aria-labelledby="pcc-tab-laces" data-pcc-panel="laces" hidden>
+        <fieldset class="pcc__swatches"><legend class="pcc__sr">Laces color</legend><div class="pcc__swatch-row" data-pcc-swatches="laces"></div></fieldset>
+      </div>
+      <p class="pcc__readout"><strong data-pcc-readout-name>Ember</strong><span data-pcc-readout-material>Engineered knit mesh</span><span class="pcc__fee" data-pcc-readout-fee hidden></span></p>
+    </div>
+
+    <div class="pcc__block">
+      <div class="pcc__block-head">
+        <h3 class="pcc__label" id="pcc-presets-label">Curated builds</h3>
+        <button class="pcc__random" type="button" data-pcc-random>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="8.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.6" fill="currentColor"/></svg>
+          Surprise me
+        </button>
+      </div>
+      <div class="pcc__presets" role="group" aria-labelledby="pcc-presets-label" data-pcc-presets></div>
+    </div>
+
+    <fieldset class="pcc__block pcc__sizes">
+      <legend class="pcc__label">Size <span class="pcc__label-note">US men's</span></legend>
+      <div class="pcc__size-grid" data-pcc-sizes></div>
+      <p class="pcc__hint" data-pcc-size-hint>Runs true to size. 13 and 14 are extended sizes.</p>
+    </fieldset>
+
+    <div class="pcc__buy">
+      <button class="pcc__cta" type="button" data-pcc-add><span class="pcc__cta-label" data-pcc-cta-label>Add to bag</span><span class="pcc__cta-price" data-pcc-cta-price>$148</span></button>
+      <div class="pcc__code"><span>Build code</span><code data-pcc-code>KR-EMB-CHK-CRB</code><button class="pcc__copy" type="button" data-pcc-copy>Copy</button></div>
+    </div>
+    <p class="pcc__fine">© 2026 Kavrelo · Fictional brand created for this demo.</p>
+    <p class="pcc__sr" role="status" aria-live="polite" data-pcc-status></p>
+  </div>
+</section>
+</main>
+<script src="product-color-configurator.js"></script>
+</body>
+</html>

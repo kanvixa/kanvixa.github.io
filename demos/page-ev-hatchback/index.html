@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arvesk Ixen · Electric Hatchback</title>
+<link rel="stylesheet" href="page-ev-hatchback.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="wrap nav__inner">
+    <a class="brand" href="#top" aria-label="Arvesk, back to top">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M16 4 29 28h-7l-6-12-6 12H3z" fill="currentColor"/>
+        <path d="M13 22h6l1.5 3h-9z" fill="#00C2FF"/>
+      </svg>
+      <span class="brand__word" aria-hidden="true">ARVESK</span>
+    </a>
+    <nav class="nav__menu" id="nav-menu" aria-label="Primary">
+      <a href="#design">Design</a>
+      <a href="#range">Range</a>
+      <a href="#interior">Interior</a>
+      <a href="#charging">Charging</a>
+      <a href="#trims">Trims</a>
+      <a class="nav__menu-reserve" href="#reserve">Reserve</a>
+    </nav>
+    <a class="btn btn--accent btn--sm nav__cta" href="#reserve">Reserve</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>New for 2026 · Reservations open</p>
+        <h1 class="hero__title" id="hero-title">Arvesk <span>Ixen</span></h1>
+        <p class="hero__lede">A compact electric hatch that adds 300 km during a coffee stop and parks in the space a sedan leaves behind.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--accent" href="#reserve">Reserve for €250</a>
+          <a class="btn btn--ghost" href="#design">Build yours</a>
+        </div>
+        <p class="hero__fine">From €34,900 · Fully refundable deposit</p>
+      </div>
+      <div class="hero__stage">
+        <div class="car-mount" data-car="hero" data-entrance></div>
+      </div>
+      <ul class="specs" aria-label="Key specifications">
+        <li class="spec">
+          <span class="spec__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19c4-1 3-6 8-7s5-6 8-7"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="5" r="2"/></svg></span>
+          <span class="spec__value">512 km</span>
+          <span class="spec__label">WLTP range</span>
+        </li>
+        <li class="spec">
+          <span class="spec__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 5 13h6l-1 9 8-11h-6z"/></svg></span>
+          <span class="spec__value">18 min</span>
+          <span class="spec__label">10–80% fast charge</span>
+        </li>
+        <li class="spec">
+          <span class="spec__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0"/><path d="m12 16 4-5"/></svg></span>
+          <span class="spec__value">5.9 s</span>
+          <span class="spec__label">0–100 km/h</span>
+        </li>
+        <li class="spec">
+          <span class="spec__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v5M12 15v5M4 12h5M15 12h5"/></svg></span>
+          <span class="spec__value">204 kW</span>
+          <span class="spec__label">Rear motor output</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== DESIGN / CONFIGURATOR ===================== -->
+  <section class="section" id="design" aria-labelledby="design-title">
+    <div class="wrap">
+      <header class="sec-head sec-head--split" data-reveal>
+        <p class="kicker">01 / Design</p>
+        <h2 id="design-title">Paint it. Pick the wheels. Watch it change.</h2>
+        <p>Five finishes and three wheel designs. Every choice repaints the car, updates the price and feeds the range estimate below.</p>
+      </header>
+
+      <div class="config">
+        <div class="config__stage" data-reveal>
+          <p class="config__tag"><span class="config__live" aria-hidden="true"></span>Live preview</p>
+          <div class="config__car">
+            <div class="car-mount" data-car="config" data-entrance></div>
+            <p class="config__caption"><span data-paint-name></span><span aria-hidden="true"> · </span><span data-wheel-name></span></p>
+          </div>
+          <dl class="config__meta">
+            <div><dt>WLTP range</dt><dd data-sum="wltp"></dd></div>
+            <div><dt>0–100 km/h</dt><dd data-sum="accel"></dd></div>
+            <div><dt>Monthly from</dt><dd data-sum="monthly"></dd></div>
+          </dl>
+        </div>
+
+        <div class="config__panel" data-reveal style="--d:1">
+          <fieldset class="opt">
+            <legend class="opt__legend"><span>Paint</span><span class="opt__value" data-paint-price></span></legend>
+            <div class="swatches">
+              <label class="swatch" title="Spark Cyan"><input type="radio" name="paint" value="cyan" checked><span class="swatch__chip" style="--c:#00C2FF"></span><span class="sr-only">Spark Cyan</span></label>
+              <label class="swatch" title="Arctic Frost"><input type="radio" name="paint" value="frost"><span class="swatch__chip" style="--c:#E6EAF0"></span><span class="sr-only">Arctic Frost</span></label>
+              <label class="swatch" title="Signal Rose"><input type="radio" name="paint" value="rose"><span class="swatch__chip" style="--c:#E11D48"></span><span class="sr-only">Signal Rose</span></label>
+              <label class="swatch" title="Midnight Navy"><input type="radio" name="paint" value="navy"><span class="swatch__chip" style="--c:#1E2A44"></span><span class="sr-only">Midnight Navy</span></label>
+              <label class="swatch" title="Lunar Grey"><input type="radio" name="paint" value="lunar"><span class="swatch__chip" style="--c:#94A3B8"></span><span class="sr-only">Lunar Grey</span></label>
+            </div>
+            <p class="opt__name" data-paint-name></p>
+            <p class="opt__note" data-paint-note></p>
+          </fieldset>
+
+          <fieldset class="opt">
+            <legend class="opt__legend"><span>Wheels</span><span class="opt__value" data-wheel-price></span></legend>
+            <div class="wheels">
+              <label class="wheel-opt"><input type="radio" name="wheels" value="aero" checked>
+                <span class="wheel-opt__body"><span class="wheel-opt__rim" data-rim="aero" aria-hidden="true"></span><span class="wheel-opt__name">Aero 18″</span><span class="wheel-opt__delta" data-wheel-delta="aero"></span></span>
+              </label>
+              <label class="wheel-opt"><input type="radio" name="wheels" value="turbine">
+                <span class="wheel-opt__body"><span class="wheel-opt__rim" data-rim="turbine" aria-hidden="true"></span><span class="wheel-opt__name">Turbine 19″</span><span class="wheel-opt__delta" data-wheel-delta="turbine"></span></span>
+              </label>
+              <label class="wheel-opt"><input type="radio" name="wheels" value="split">
+                <span class="wheel-opt__body"><span class="wheel-opt__rim" data-rim="split" aria-hidden="true"></span><span class="wheel-opt__name">Split 20″</span><span class="wheel-opt__delta" data-wheel-delta="split"></span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="summary">
+            <dl class="summary__list">
+              <div><dt>Trim</dt><dd><span data-sum="trim"></span> <span class="summary__price" data-sum="trim-price"></span></dd></div>
+              <div><dt>Paint</dt><dd><span data-paint-name></span> <span class="summary__price" data-sum="paint-price"></span></dd></div>
+              <div><dt>Wheels</dt><dd><span data-wheel-name></span> <span class="summary__price" data-sum="wheel-price"></span></dd></div>
+              <div class="summary__total"><dt>Total</dt><dd data-sum="total"></dd></div>
+            </dl>
+            <a class="btn btn--dark btn--block" href="#reserve">Reserve this build</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== RANGE ESTIMATOR ===================== -->
+  <section class="section section--dark range" id="range" aria-labelledby="range-title">
+    <div class="wrap range__grid">
+      <div class="range__controls" data-reveal>
+        <p class="kicker">02 / Range</p>
+        <h2 id="range-title">Real range, for the drive you actually take.</h2>
+        <p class="range__intro">Set the weather and your cruising speed. The estimate uses the same efficiency model as the Arvesk app, including your wheel choice.</p>
+
+        <fieldset class="seg-field">
+          <legend class="control__label">Trim</legend>
+          <div class="seg">
+            <label><input type="radio" name="range-trim" value="standard"><span>Standard</span></label>
+            <label><input type="radio" name="range-trim" value="long" checked><span>Long Range</span></label>
+            <label><input type="radio" name="range-trim" value="dual"><span>Dual Motor</span></label>
+          </div>
+        </fieldset>
+
+        <div class="slider">
+          <div class="slider__head"><label class="control__label" for="temp">Outside temperature</label><output class="slider__out" id="temp-out" for="temp"></output></div>
+          <input type="range" id="temp" min="-20" max="40" step="1" value="12">
+          <div class="slider__scale" aria-hidden="true"><span>−20 °C</span><span>40 °C</span></div>
+        </div>
+
+        <div class="slider">
+          <div class="slider__head"><label class="control__label" for="speed">Cruising speed</label><output class="slider__out" id="speed-out" for="speed"></output></div>
+          <input type="range" id="speed" min="50" max="150" step="5" value="110">
+          <div class="slider__scale" aria-hidden="true"><span>50 km/h</span><span>150 km/h</span></div>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" id="climate" checked>
+          <span class="switch__track" aria-hidden="true"></span>
+          <span class="switch__text">Climate control</span>
+        </label>
+
+        <p class="range__wheels">Wheels from your build: <strong data-wheel-name></strong> <a href="#design">Change</a></p>
+      </div>
+
+      <div class="readout" data-reveal style="--d:1">
+        <p class="readout__label">Estimated range</p>
+        <p class="readout__value"><span id="range-km">0</span><span class="readout__unit">km</span></p>
+        <p class="readout__share" id="range-share"></p>
+        <div class="battery" id="battery" aria-hidden="true">
+          <div class="battery__track"><div class="battery__fill" id="battery-fill"></div></div>
+          <span class="battery__mark"><span>WLTP</span></span>
+        </div>
+        <dl class="stats">
+          <div><dt>Time at this speed</dt><dd id="range-time"></dd></div>
+          <div><dt>Energy use</dt><dd id="range-use"></dd></div>
+          <div><dt>Stops on a 1,000 km trip</dt><dd id="range-stops"></dd></div>
+        </dl>
+        <p class="readout__note">Estimate with one adult on board on a level road. Real range varies with load, terrain and battery age.</p>
+        <p class="sr-only" id="range-live" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== INTERIOR ===================== -->
+  <section class="section" id="interior" aria-labelledby="interior-title">
+    <div class="wrap">
+      <header class="sec-head sec-head--split" data-reveal>
+        <p class="kicker">03 / Interior</p>
+        <h2 id="interior-title">Small outside. Generous where you sit.</h2>
+        <p>A flat floor, one floating screen and materials that started life as something else.</p>
+      </header>
+      <div class="bento">
+        <article class="card card--feature" data-reveal>
+          <div class="card__copy">
+            <p class="card__stat">15.6″ <span>floating display</span></p>
+            <h3>One screen, zero clutter</h3>
+            <p>Maps, media and climate live on one display. Rollers on the wheel handle the rest, so your eyes stay on the road.</p>
+          </div>
+          <svg class="cockpit" viewBox="0 0 480 230" role="img" aria-label="Interior cockpit with a floating display" focusable="false">
+            <defs>
+              <linearGradient id="ck-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A2236"/><stop offset=".8" stop-color="#145673"/><stop offset="1" stop-color="#1A6C8C"/></linearGradient>
+              <radialGradient id="ck-sun"><stop offset="0" stop-color="#8BE9FF" stop-opacity=".5"/><stop offset="1" stop-color="#8BE9FF" stop-opacity="0"/></radialGradient>
+              <linearGradient id="ck-dash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2740"/><stop offset="1" stop-color="#070C18"/></linearGradient>
+              <pattern id="ck-grid" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r=".9" fill="#94A3B8" fill-opacity=".28"/></pattern>
+            </defs>
+            <!-- windscreen: sky, horizon glow, hills and road -->
+            <rect width="480" height="124" fill="url(#ck-sky)"/>
+            <ellipse cx="240" cy="102" rx="190" ry="44" fill="url(#ck-sun)"/>
+            <path d="M0 100C50 88 96 92 140 99S224 86 272 94 372 84 420 92 470 96 480 94V124H0Z" fill="#0C2236" fill-opacity=".9"/>
+            <path d="M234 98H246L304 124H176Z" fill="#081625"/>
+            <path d="M240 100V124" stroke="#E2E8F0" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <rect width="480" height="10" fill="#060A14"/>
+            <path d="M0 0H56L14 124H0Z" fill="#060A14"/>
+            <path d="M480 0H424L466 124H480Z" fill="#060A14"/>
+            <!-- dashboard with ambient strip and air vent -->
+            <path d="M0 118C100 96 380 96 480 118V230H0Z" fill="url(#ck-dash)"/>
+            <path d="M24 128C130 108 350 108 456 128" fill="none" stroke="#00C2FF" stroke-width="2" stroke-opacity=".8"/>
+            <rect x="300" y="164" width="130" height="6" rx="3" fill="#060A14"/>
+            <!-- floating display: map with route, side cards -->
+            <rect x="160" y="48" width="200" height="98" rx="14" fill="#0B1424" stroke="#00C2FF" stroke-opacity=".35"/>
+            <rect x="168" y="56" width="122" height="82" rx="8" fill="url(#ck-grid)"/>
+            <path d="M180 128C198 116 206 98 226 94S260 80 280 66" fill="none" stroke="#00C2FF" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="180" cy="128" r="3.5" fill="#F8FAFC"/>
+            <circle cx="280" cy="66" r="4.5" fill="#E11D48"/>
+            <rect x="298" y="56" width="54" height="24" rx="6" fill="#13213A"/>
+            <rect x="304" y="62" width="24" height="4" rx="2" fill="#00C2FF"/>
+            <rect x="304" y="70" width="38" height="3" rx="1.5" fill="#94A3B8" fill-opacity=".4"/>
+            <rect x="298" y="85" width="54" height="24" rx="6" fill="#13213A"/>
+            <rect x="304" y="91" width="30" height="4" rx="2" fill="#94A3B8" fill-opacity=".55"/>
+            <rect x="304" y="99" width="20" height="3" rx="1.5" fill="#94A3B8" fill-opacity=".3"/>
+            <rect x="298" y="114" width="54" height="24" rx="6" fill="#00C2FF" fill-opacity=".9"/>
+            <rect x="312" y="124" width="26" height="4" rx="2" fill="#0B1424"/>
+            <!-- steering wheel with the two rollers -->
+            <circle cx="120" cy="250" r="64" fill="none" stroke="#1E293B" stroke-width="12"/>
+            <path d="M68 214 104 220M172 214 136 220" stroke="#1E293B" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="86" cy="217" r="4" fill="#00C2FF" fill-opacity=".85"/>
+            <circle cx="154" cy="217" r="4" fill="#00C2FF" fill-opacity=".85"/>
+            <circle cx="120" cy="222" r="16" fill="#111B2E" stroke="#273449" stroke-width="3"/>
+            <circle cx="120" cy="222" r="4" fill="#00C2FF"/>
+          </svg>
+        </article>
+        <article class="card" data-reveal style="--d:1">
+          <div class="card__top">
+            <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h6a3 3 0 0 1 3 3v8H7z"/><path d="M5 14h13v4H5zM8 18v3M16 18v3"/></svg></span>
+            <p class="card__figure">38<span>bottles per seat</span></p>
+          </div>
+          <h3>Recycled-knit seats</h3>
+          <p>Each front seat is woven from 38 recycled bottles. Heated as standard, ventilated on Dual Motor.</p>
+        </article>
+        <article class="card" data-reveal style="--d:2">
+          <div class="card__top">
+            <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 16 7 8h10l4 8z"/><path d="M12 8v8M3 16h18"/></svg></span>
+            <p class="card__figure">99%<span>UV blocked</span></p>
+          </div>
+          <h3>Panoramic glass roof</h3>
+          <p>1.4 m² of glass with a silver-oxide layer that blocks 99% of UV and most of the summer heat.</p>
+        </article>
+        <article class="card" data-reveal style="--d:1">
+          <div class="card__top">
+            <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>
+            <p class="card__figure">32 L<span>front trunk</span></p>
+          </div>
+          <h3>420 to 1,370 litres</h3>
+          <p>Fold the rear bench flat for a bike, or use the 32-litre front trunk for cables and bags.</p>
+        </article>
+        <article class="card" data-reveal style="--d:2">
+          <div class="card__top">
+            <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14V4a2 2 0 1 1 4 0v10a4 4 0 1 1-4 0z"/><path d="M12 9v7"/></svg></span>
+            <p class="card__figure">+20%<span>winter range</span></p>
+          </div>
+          <h3>Heat pump as standard</h3>
+          <p>It reuses drivetrain heat to keep up to 20% more range in winter.</p>
+        </article>
+        <article class="card" data-reveal style="--d:3">
+          <div class="card__top">
+            <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
+            <p class="card__figure">2 taps<span>to share access</span></p>
+          </div>
+          <h3>Your phone is the key</h3>
+          <p>Walk up and it unlocks, walk away and it locks. Share access with family in two taps.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CHARGING ===================== -->
+  <section class="section section--dark charging" id="charging" aria-labelledby="charging-title">
+    <div class="wrap">
+      <header class="sec-head sec-head--split" data-reveal>
+        <p class="kicker">04 / Charging</p>
+        <h2 id="charging-title">A coffee stop is a charging stop.</h2>
+        <p>An 800-volt platform and the Arvesk Grid: 11,400 fast chargers that start the moment you plug in.</p>
+      </header>
+
+      <div class="charging__grid">
+        <div class="tabs" data-reveal>
+          <div class="tabs__list" role="tablist" aria-label="Charging options">
+            <button class="tab" type="button" role="tab" id="tab-dc" aria-selected="true" aria-controls="panel-dc">Highway fast charge</button>
+            <button class="tab" type="button" role="tab" id="tab-ac" aria-selected="false" aria-controls="panel-ac" tabindex="-1">Destination</button>
+            <button class="tab" type="button" role="tab" id="tab-home" aria-selected="false" aria-controls="panel-home" tabindex="-1">Home wallbox</button>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-dc" aria-labelledby="tab-dc" tabindex="0">
+            <p class="panel__time">18 min</p>
+            <p class="panel__sub">10–80% at up to 250 kW</p>
+            <div class="power" style="--p:1"><span class="power__label">Peak power</span><span class="power__value">250 kW</span><span class="power__bar"><span class="power__fill"></span></span></div>
+            <ul class="checks">
+              <li>Adds 300 km in about 15 minutes</li>
+              <li>Battery pre-conditions on the way to the charger</li>
+              <li>Plug in and go: no card, no app, no fiddling with screens</li>
+            </ul>
+          </div>
+          <div class="panel" role="tabpanel" id="panel-ac" aria-labelledby="tab-ac" tabindex="0" hidden>
+            <p class="panel__time">3 h 20 min</p>
+            <p class="panel__sub">10–100% on a 22 kW AC post</p>
+            <div class="power" style="--p:.088"><span class="power__label">Peak power</span><span class="power__value">22 kW</span><span class="power__bar"><span class="power__fill"></span></span></div>
+            <ul class="checks">
+              <li>Ideal for hotels, offices and car parks</li>
+              <li>Charging stops at the limit you set</li>
+              <li>Release the cable from your phone</li>
+            </ul>
+          </div>
+          <div class="panel" role="tabpanel" id="panel-home" aria-labelledby="tab-home" tabindex="0" hidden>
+            <p class="panel__time">6 h 50 min</p>
+            <p class="panel__sub">10–100% on an 11 kW wallbox</p>
+            <div class="power" style="--p:.044"><span class="power__label">Peak power</span><span class="power__value">11 kW</span><span class="power__bar"><span class="power__fill"></span></span></div>
+            <ul class="checks">
+              <li>Schedules itself for off-peak hours</li>
+              <li>Powers your home for up to three days in an outage</li>
+              <li>Wallbox installation from €690</li>
+            </ul>
+          </div>
+        </div>
+
+        <figure class="map" id="charge-map" data-reveal style="--d:1">
+          <svg class="map__svg" viewBox="0 0 520 400" role="img" aria-label="Map of Arvesk Grid fast chargers along a sample route" focusable="false">
+            <defs>
+              <pattern id="map-dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1.6" fill="#94A3B8" fill-opacity=".4"/></pattern>
+              <clipPath id="map-land"><path d="M70 120C50 62 150 24 236 44C310 14 424 34 472 104C512 172 484 252 432 302C372 368 252 382 170 344C92 322 34 262 54 204C64 172 78 150 70 120Z"/></clipPath>
+              <radialGradient id="map-glow"><stop offset="0" stop-color="#00C2FF" stop-opacity=".22"/><stop offset="1" stop-color="#00C2FF" stop-opacity="0"/></radialGradient>
+            </defs>
+            <ellipse cx="270" cy="200" rx="250" ry="190" fill="url(#map-glow)"/>
+            <rect width="520" height="400" fill="url(#map-dots)" clip-path="url(#map-land)"/>
+            <path d="M40 250C140 240 220 280 320 250S460 230 500 250M150 40C170 130 120 220 160 380M360 30C340 130 400 220 380 390" fill="none" stroke="#94A3B8" stroke-opacity=".22" stroke-width="1.5"/>
+            <path class="map__route" pathLength="100" d="M110 296C168 254 186 196 258 176S386 132 432 82" fill="none" stroke="#00C2FF" stroke-width="3.5" stroke-linecap="round"/>
+            <g fill="#94A3B8">
+              <circle cx="150" cy="140" r="4"/><circle cx="360" cy="262" r="4"/><circle cx="252" cy="310" r="4"/><circle cx="420" cy="200" r="4"/><circle cx="96" cy="214" r="4"/><circle cx="300" cy="80" r="4"/>
+            </g>
+            <g class="pin" transform="translate(110 296)"><circle class="pin__pulse" r="14" fill="#E11D48" style="--delay:0s"/><circle r="7" fill="#0F172A" stroke="#E11D48" stroke-width="3"/></g>
+            <g class="pin" transform="translate(205 198)"><circle class="pin__pulse" r="14" fill="#00C2FF" style="--delay:.5s"/><circle r="6" fill="#0F172A" stroke="#00C2FF" stroke-width="3"/></g>
+            <g class="pin" transform="translate(318 158)"><circle class="pin__pulse" r="14" fill="#00C2FF" style="--delay:1s"/><circle r="6" fill="#0F172A" stroke="#00C2FF" stroke-width="3"/></g>
+            <g class="pin" transform="translate(432 82)"><circle class="pin__pulse" r="14" fill="#00C2FF" style="--delay:1.5s"/><circle r="7" fill="#00C2FF"/></g>
+          </svg>
+          <figcaption class="map__legend">
+            <span><i class="lg lg--start" aria-hidden="true"></i>Start</span>
+            <span><i class="lg lg--fast" aria-hidden="true"></i>Fast charger on route</span>
+            <span><i class="lg lg--other" aria-hidden="true"></i>Other chargers</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <ul class="netstats">
+        <li data-reveal><strong>11,400</strong><span>fast chargers in the Arvesk Grid</span></li>
+        <li data-reveal style="--d:1"><strong>97.6%</strong><span>uptime last quarter</span></li>
+        <li data-reveal style="--d:2"><strong>1 tap</strong><span>to start a session and pay</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== TRIMS ===================== -->
+  <section class="section" id="trims" aria-labelledby="trims-title">
+    <div class="wrap">
+      <div class="trims__head">
+        <header class="sec-head" data-reveal>
+          <p class="kicker">05 / Trims</p>
+          <h2 id="trims-title">Three ways to drive an Ixen.</h2>
+        </header>
+        <fieldset class="seg-field billing" data-reveal>
+          <legend class="control__label">Show prices as</legend>
+          <div class="seg seg--light">
+            <label><input type="radio" name="billing" value="cash" checked><span>Cash</span></label>
+            <label><input type="radio" name="billing" value="monthly"><span>Monthly</span></label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="trims">
+        <article class="trim" data-trim-card="standard" data-reveal>
+          <h3>Standard</h3>
+          <p class="trim__tag">For the city and the odd weekend away.</p>
+          <p class="trim__price"><span data-trim-price="standard"></span><span class="trim__per" data-trim-per></span></p>
+          <dl class="trim__specs">
+            <div><dt>WLTP range</dt><dd>410 km</dd></div>
+            <div><dt>0–100 km/h</dt><dd>7.4 s</dd></div>
+            <div><dt>Battery</dt><dd>58 kWh</dd></div>
+            <div><dt>Fast charge</dt><dd>170 kW</dd></div>
+            <div><dt>Drive</dt><dd>Rear-wheel</dd></div>
+          </dl>
+          <ul class="checks checks--ink">
+            <li>Heat pump</li><li>15.6-inch display</li><li>Phone-as-key</li><li>Adaptive cruise control</li>
+          </ul>
+          <a class="btn btn--outline btn--block" href="#reserve" data-pick-trim="standard">Reserve Standard</a>
+        </article>
+
+        <article class="trim trim--featured" data-trim-card="long" data-reveal style="--d:1">
+          <p class="trim__badge">Most chosen</p>
+          <h3>Long Range</h3>
+          <p class="trim__tag">The one that does everything, further.</p>
+          <p class="trim__price"><span data-trim-price="long"></span><span class="trim__per" data-trim-per></span></p>
+          <dl class="trim__specs">
+            <div><dt>WLTP range</dt><dd>512 km</dd></div>
+            <div><dt>0–100 km/h</dt><dd>5.9 s</dd></div>
+            <div><dt>Battery</dt><dd>77 kWh</dd></div>
+            <div><dt>Fast charge</dt><dd>250 kW</dd></div>
+            <div><dt>Drive</dt><dd>Rear-wheel</dd></div>
+          </dl>
+          <ul class="checks">
+            <li>Everything in Standard</li><li>Panoramic glass roof</li><li>12-speaker audio</li><li>Heated steering wheel</li>
+          </ul>
+          <a class="btn btn--accent btn--block" href="#reserve" data-pick-trim="long">Reserve Long Range</a>
+        </article>
+
+        <article class="trim" data-trim-card="dual" data-reveal style="--d:2">
+          <h3>Dual Motor</h3>
+          <p class="trim__tag">Two motors, all-weather grip, 4.4 seconds.</p>
+          <p class="trim__price"><span data-trim-price="dual"></span><span class="trim__per" data-trim-per></span></p>
+          <dl class="trim__specs">
+            <div><dt>WLTP range</dt><dd>478 km</dd></div>
+            <div><dt>0–100 km/h</dt><dd>4.4 s</dd></div>
+            <div><dt>Battery</dt><dd>77 kWh</dd></div>
+            <div><dt>Fast charge</dt><dd>250 kW</dd></div>
+            <div><dt>Drive</dt><dd>All-wheel</dd></div>
+          </dl>
+          <ul class="checks checks--ink">
+            <li>Everything in Long Range</li><li>Dual-motor all-wheel drive</li><li>Adaptive dampers</li><li>Ventilated front seats</li>
+          </ul>
+          <a class="btn btn--outline btn--block" href="#reserve" data-pick-trim="dual">Reserve Dual Motor</a>
+        </article>
+      </div>
+      <p class="trims__note" data-billing-note="cash">Prices before incentives, delivery included.</p>
+      <p class="trims__note" data-billing-note="monthly" hidden>Representative example: 48 months, €4,000 down, 3.9% APR.</p>
+    </div>
+  </section>
+
+  <!-- ===================== RESERVE ===================== -->
+  <section class="section section--dark reserve" id="reserve" aria-labelledby="reserve-title">
+    <div class="wrap">
+      <header class="sec-head sec-head--split" data-reveal>
+        <p class="kicker">06 / Reserve</p>
+        <h2 id="reserve-title">Hold your Ixen for €250.</h2>
+        <p>Fully refundable until you confirm the final build. First deliveries start in spring.</p>
+      </header>
+
+      <div class="reserve__grid">
+        <aside class="build" aria-labelledby="build-title" data-reveal>
+          <div class="build__car car-mount" data-car="summary"></div>
+          <h3 id="build-title">Your build</h3>
+          <dl class="build__list">
+            <div><dt>Trim</dt><dd data-sum="trim"></dd></div>
+            <div><dt>Paint</dt><dd data-paint-name></dd></div>
+            <div><dt>Wheels</dt><dd data-wheel-name></dd></div>
+            <div><dt>Vehicle price</dt><dd data-sum="total"></dd></div>
+            <div class="build__due"><dt>Due today</dt><dd>€250</dd></div>
+          </dl>
+        </aside>
+
+        <div class="form-card" data-reveal style="--d:1">
+          <form class="res-form" id="res-form" novalidate>
+            <h3>Reservation details</h3>
+            <div class="form-row">
+              <div class="field">
+                <label for="res-name">Full name</label>
+                <input id="res-name" name="name" type="text" autocomplete="name" placeholder="Rowan Tessier" aria-describedby="res-name-error" required>
+                <p class="field__error" id="res-name-error"></p>
+              </div>
+              <div class="field">
+                <label for="res-email">Email</label>
+                <input id="res-email" name="email" type="email" autocomplete="email" placeholder="rowan@example.com" aria-describedby="res-email-error" required>
+                <p class="field__error" id="res-email-error"></p>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="res-trim">Trim</label>
+                <select id="res-trim" name="trim">
+                  <option value="standard">Standard</option>
+                  <option value="long" selected>Long Range</option>
+                  <option value="dual">Dual Motor</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="res-studio">Delivery</label>
+                <select id="res-studio" name="studio">
+                  <option value="harbor">Arvesk Studio Harbor</option>
+                  <option value="northgate">Arvesk Studio Northgate</option>
+                  <option value="home">Home delivery (+€390)</option>
+                </select>
+              </div>
+            </div>
+            <label class="check"><input type="checkbox" name="updates" checked><span>Send me build slot updates by email</span></label>
+            <div class="field">
+              <label class="check"><input type="checkbox" id="res-terms" name="terms" aria-describedby="res-terms-error"><span>I agree to the reservation terms and the €250 refundable deposit.</span></label>
+              <p class="field__error" id="res-terms-error"></p>
+            </div>
+            <button class="btn btn--accent btn--block btn--submit" type="submit" id="res-submit">
+              <span class="btn__label">Reserve for €250</span>
+              <span class="btn__loading" aria-hidden="true"><span class="spinner"></span>Holding your build…</span>
+            </button>
+            <p class="form__fine">No payment is taken in this demo.</p>
+          </form>
+
+          <div class="success" id="res-success" tabindex="-1" hidden>
+            <span class="success__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span>
+            <h3>You're on the list.</h3>
+            <p>Your reservation reference is</p>
+            <p class="success__ref" data-ref></p>
+            <p class="success__text">We've sent the details to your inbox. Build slots open in order of reservation.</p>
+            <button class="btn btn--outline" type="button" id="res-again">Make another reservation</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq" data-reveal>
+        <h3 class="faq__title">Before you reserve</h3>
+        <details class="faq__item">
+          <summary>Can I get my deposit back?</summary>
+          <p>Yes. Cancel any time before you confirm the final build and the full €250 goes back to your card within five working days.</p>
+        </details>
+        <details class="faq__item">
+          <summary>When do I pick the final options?</summary>
+          <p>About eight weeks before your build slot. You can change trim, paint and wheels until then.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Does the Ixen qualify for incentives?</summary>
+          <p>Every trim is priced under most regional thresholds. Your studio will confirm what applies where you live.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <a class="brand" href="#top" aria-label="Arvesk, back to top">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 4 29 28h-7l-6-12-6 12H3z" fill="currentColor"/><path d="M13 22h6l1.5 3h-9z" fill="#00C2FF"/></svg>
+        <span class="brand__word" aria-hidden="true">ARVESK</span>
+      </a>
+      <p>Compact electric cars, drawn around the people who drive them.</p>
+    </div>
+    <nav class="footer__cols" aria-label="Footer">
+      <div>
+        <h3>Models</h3>
+        <ul><li><a href="#top">Ixen hatchback</a></li><li><a href="#trims">Ixen Dual Motor</a></li><li><a href="#trims">Compare trims</a></li></ul>
+      </div>
+      <div>
+        <h3>Ownership</h3>
+        <ul><li><a href="#charging">Arvesk Grid</a></li><li><a href="#range">Range planner</a></li><li><a href="#reserve">Reservations</a></li></ul>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <ul><li><a href="#top">Studios</a></li><li><a href="#top">Careers</a></li><li><a href="#top">Press room</a></li></ul>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap footer__base">
+    <p>© 2026 Arvesk Mobility · Fictional brand created for this demo.</p>
+    <p>Range and charging figures are illustrative estimates.</p>
+  </div>
+</footer>
+
+<script src="page-ev-hatchback.js"></script>
+</body>
+</html>

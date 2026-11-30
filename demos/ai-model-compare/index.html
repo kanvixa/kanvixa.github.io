@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Model Comparison Section</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap">
+<link rel="stylesheet" href="ai-model-compare.css">
+<style>
+/* Demo page only: the section itself is styled in ai-model-compare.css */
+html,body{margin:0;background:#0B0B10}
+body{overflow-x:clip}
+</style>
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<main>
+<section class="bx" data-evalseam data-diff-mode="on" aria-labelledby="bx-title">
+  <div class="bx__backdrop" aria-hidden="true"></div>
+
+  <div class="bx__inner">
+    <header class="bx__head">
+      <div class="bx__headline">
+        <p class="bx__eyebrow">
+          <svg class="bx__brand" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="9" width="4" height="9" rx="1.5"/><rect x="8" y="3" width="4" height="15" rx="1.5"/><rect x="14" y="11" width="4" height="7" rx="1.5"/></svg>
+          <strong>Evalseam</strong>
+          <span>Side-by-side evals</span>
+        </p>
+        <h2 class="bx__title" id="bx-title">One prompt. Three models. <em>Every point where they split.</em></h2>
+      </div>
+      <p class="bx__lede">Stream three answers in parallel, watch latency and token counts tick live, then let a blind judge score each one on four criteria.</p>
+    </header>
+
+    <div class="bx-console">
+      <div class="bx-console__bar">
+        <fieldset class="bx-presets">
+          <legend class="bx-sr">Prompt preset</legend>
+          <div class="bx-presets__list" data-presets></div>
+        </fieldset>
+        <div class="bx-actions">
+          <button class="bx-switch" type="button" role="switch" aria-checked="true" data-diff-toggle>
+            <span class="bx-switch__track" aria-hidden="true"><span class="bx-switch__thumb"></span></span>
+            Diff highlight
+          </button>
+          <button class="bx-run" type="button" data-run>
+            <svg data-icon="replay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>
+            <svg data-icon="skip" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5.5v13l9-6.5z"/><rect x="16" y="5" width="3" height="14" rx="1.2"/></svg>
+            <span data-run-label>Run again</span>
+          </button>
+        </div>
+      </div>
+      <div class="bx-prompt" data-prompt>
+        <span class="bx-prompt__who" aria-hidden="true">You</span>
+        <p class="bx-prompt__text"><span class="bx-sr">Prompt: </span><span data-prompt-text></span></p>
+        <ul class="bx-prompt__meta" data-prompt-meta aria-label="Run settings"></ul>
+      </div>
+    </div>
+
+    <div class="bx-tabs" role="tablist" aria-label="Model responses" data-tabs></div>
+    <div class="bx-grid" data-grid></div>
+
+    <section class="bx-splits" aria-labelledby="bx-splits-title">
+      <div class="bx-splits__head">
+        <div>
+          <h3 class="bx-splits__title" id="bx-splits-title">Where they split</h3>
+          <p class="bx-splits__note" data-splits-note></p>
+        </div>
+        <ul class="bx-legend" aria-label="Highlight key">
+          <li><i class="bx-legend__swatch bx-legend__swatch--majority" aria-hidden="true"></i>Majority</li>
+          <li><i class="bx-legend__swatch bx-legend__swatch--outlier" aria-hidden="true"></i>Odd one out</li>
+        </ul>
+      </div>
+      <ul class="bx-splits__list" data-splits></ul>
+    </section>
+
+    <section class="bx-judge" data-judge data-state="waiting" aria-labelledby="bx-judge-title">
+      <header class="bx-judge__head">
+        <span class="bx-judge__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><path d="M8.6 12.2l2.3 2.3 4.5-5"/></svg>
+        </span>
+        <div>
+          <h3 class="bx-judge__title" id="bx-judge-title">Judge</h3>
+          <p class="bx-judge__sub">Evalseam Grader 2 · rubric v4 · blind, shuffled order</p>
+        </div>
+        <span class="bx-judge__state" data-judge-state>Waiting for answers</span>
+      </header>
+      <div class="bx-judge__body">
+        <div>
+          <h4 class="bx-judge__label">Overall</h4>
+          <ol class="bx-ranks" data-ranks></ol>
+        </div>
+        <div>
+          <h4 class="bx-judge__label">Criteria</h4>
+          <div class="bx-crits" data-crits></div>
+        </div>
+      </div>
+      <p class="bx-verdict" data-verdict></p>
+    </section>
+
+    <p class="bx-foot">© 2026 Evalseam · Fictional brand, models and vendors created for this demo. Answers, latency and prices are simulated.</p>
+    <p class="bx-sr" role="status" data-live></p>
+  </div>
+</section>
+</main>
+<script src="ai-model-compare.js"></script>
+</body>
+</html>

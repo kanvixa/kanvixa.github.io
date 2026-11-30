@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en" data-colorway="afterhours" data-state="open">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nightshift 01 Raffle · Kinrove</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;display=swap">
+<link rel="stylesheet" href="page-sneaker-limited-drop.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Shoe artwork: one symbol, every panel filled from the colorway custom properties on <html>. -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="ns-rip" width="9" height="9" patternUnits="userSpaceOnUse">
+      <path d="M0 .5H9M.5 0V9" style="fill:none;stroke:var(--sh-line);stroke-width:1;opacity:.35"/>
+    </pattern>
+    <filter id="ns-glow" x="-50%" y="-150%" width="200%" height="400%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+  <symbol id="ns-shoe" viewBox="0 0 640 300">
+    <path style="fill:var(--sh-tongue);stroke:var(--sh-line);stroke-width:2;stroke-linejoin:round" d="M204 98C206 70 220 50 240 46C256 43 266 54 263 72L254 112Z"/>
+    <path style="fill:none;stroke:var(--sh-tab);stroke-width:5;stroke-linecap:round" d="M238 50C233 36 250 29 256 43"/>
+    <path style="fill:var(--sh-upper);stroke:var(--sh-line);stroke-width:2;stroke-linejoin:round" d="M46 214V122C46 100 54 86 70 82C96 78 128 92 158 100C182 106 200 102 214 90L242 98C300 118 380 138 452 150C520 160 582 170 602 192C610 200 612 208 608 214Z"/>
+    <path style="fill:url(#ns-rip)" d="M46 214V122C46 100 54 86 70 82C96 78 128 92 158 100C182 106 200 102 214 90L242 98C300 118 380 138 452 150C520 160 582 170 602 192C610 200 612 208 608 214Z"/>
+    <path style="fill:var(--sh-overlay);stroke:var(--sh-line);stroke-width:2;stroke-linejoin:round" d="M46 214V124C46 106 52 96 62 92C92 104 116 132 124 172C127 186 126 200 122 214Z"/>
+    <path style="fill:none;stroke:var(--sh-stitch);stroke-width:1.5;stroke-dasharray:4 4" d="M55 206V128C55 115 59 106 66 102C90 114 110 138 117 172C119 184 119 196 117 206"/>
+    <!-- Single stepped "night flash" on the quarter panel. -->
+    <path style="fill:var(--sh-stripe);stroke:var(--sh-line);stroke-width:1.5;stroke-linejoin:round" d="M146 196L252 118H300L236 166H282L240 196Z"/>
+    <path style="fill:var(--sh-overlay);stroke:var(--sh-line);stroke-width:2;stroke-linejoin:round" d="M372 214C388 178 432 158 484 156C540 158 586 170 604 192C611 200 612 208 608 214Z"/>
+    <path style="fill:none;stroke:var(--sh-stitch);stroke-width:1.5;stroke-dasharray:4 4" d="M384 208C400 178 438 164 484 163C536 165 576 176 594 194"/>
+    <path style="fill:var(--sh-eyestay);stroke:var(--sh-line);stroke-width:2;stroke-linejoin:round" d="M210 86L246 96C304 116 380 136 454 148L446 170C374 158 298 138 226 114Z"/>
+    <g style="fill:var(--sh-collar);stroke:var(--sh-stitch);stroke-width:1.5">
+      <circle cx="238" cy="105" r="4.5"/><circle cx="274" cy="114" r="4.5"/><circle cx="310" cy="123" r="4.5"/>
+      <circle cx="346" cy="132" r="4.5"/><circle cx="382" cy="141" r="4.5"/><circle cx="418" cy="150" r="4.5"/>
+    </g>
+    <path style="fill:none;stroke:var(--sh-lace);stroke-width:5;stroke-linecap:round" d="M240 103L258 91M276 112L294 100M312 121L330 109M348 130L366 118M384 139L402 128M420 148L436 138"/>
+    <path style="fill:none;stroke:var(--sh-lace);stroke-width:4;stroke-linecap:round;stroke-linejoin:round" d="M232 90C214 78 212 62 228 66C236 69 235 81 232 90ZM232 90C244 72 262 68 260 82C258 91 244 92 232 90ZM232 90C229 108 223 122 214 132M232 90C234 106 232 120 226 130"/>
+    <path style="fill:none;stroke:var(--sh-collar);stroke-width:12;stroke-linecap:round" d="M58 96C72 84 100 88 158 104C182 110 198 104 210 92"/>
+    <path style="fill:var(--sh-tab);stroke:var(--sh-line);stroke-width:2;stroke-linejoin:round" d="M38 104V68C38 63 41 60 46 60H62C66 60 68 63 68 66V104Z"/>
+    <path style="fill:none;stroke:var(--sh-line);stroke-width:2;stroke-dasharray:2 4" d="M45 72V98"/>
+    <path style="fill:var(--sh-mid);stroke:var(--sh-line);stroke-width:2;stroke-linejoin:round" d="M40 226V208C40 199 48 194 60 194L380 196C470 198 560 202 602 212C618 216 622 230 614 238C610 242 604 244 596 244H56C46 244 40 236 40 226Z"/>
+    <path style="fill:none;stroke:var(--sh-line);stroke-width:1.5;opacity:.6" d="M70 232C160 224 260 236 360 228C450 222 530 232 598 226"/>
+    <rect x="74" y="203" width="104" height="22" rx="11" style="fill:var(--sh-window);opacity:.6" filter="url(#ns-glow)"/>
+    <rect x="74" y="203" width="104" height="22" rx="11" style="fill:var(--sh-window);stroke:var(--sh-line);stroke-width:1.5"/>
+    <path style="fill:none;stroke:var(--sh-mid);stroke-width:2;opacity:.55" d="M94 208V220M110 208V220M126 208V220M142 208V220M158 208V220"/>
+    <path style="fill:var(--sh-sole);stroke:var(--sh-line);stroke-width:2;stroke-linejoin:round" d="M42 250C42 246 46 244 50 244H598C610 244 616 250 612 256L604 264H58C48 264 42 258 42 250Z"/>
+    <path style="fill:none;stroke:var(--sh-line);stroke-width:5;stroke-dasharray:10 7;opacity:.55" d="M62 259H598"/>
+  </symbol>
+</svg>
+
+<div class="demo-bar" role="region" aria-label="Demo controls">
+  <span class="demo-bar__label">Demo</span>
+  <button class="switch" id="drawToggle" type="button" role="switch" aria-checked="false">
+    <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+    <span>Preview draw state</span>
+  </button>
+  <button class="demo-bar__btn" id="skipBtn" type="button">Skip to final 10 s</button>
+</div>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="#top" aria-label="Kinrove home">
+      <svg class="brand__mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#D7FF3A"/><path d="M11 8v16M11 17l9-9M14.5 14.5 22 24" fill="none" stroke="#0A0A0A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Kinrove</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#sizes">Sizes</a></li>
+        <li><a href="#raffle">Raffle</a></li>
+        <li><a href="#materials">Materials</a></li>
+        <li><a href="#timeline">Timeline</a></li>
+        <li><a href="#fit">Fit</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--volt nav__cta" href="#raffle"><span data-when="open">Enter raffle</span><span data-when="draw">Check my entry</span></a>
+    <button class="nav__menu" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top" aria-labelledby="heroTitle" data-pause-offscreen>
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow eyebrow--live">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span data-when="open">Raffle open · worldwide</span>
+          <span data-when="draw">Raffle closed · draw in progress</span>
+        </p>
+        <h1 class="hero__title" id="heroTitle">
+          <span class="hero__brand">Kinrove</span>
+          <span class="hero__name" translate="no">Nightshift <em>01</em></span>
+        </h1>
+        <p class="hero__lede">A night-run sneaker with a midsole window that glows after dark. 1,200 numbered pairs, released by raffle only.</p>
+
+        <div class="countdown" role="timer" data-when="open">
+          <div class="cd-unit"><span class="cd-digits" data-unit="d" aria-hidden="true">02</span><span class="cd-label">Days</span></div>
+          <span class="cd-sep" aria-hidden="true">:</span>
+          <div class="cd-unit"><span class="cd-digits" data-unit="h" aria-hidden="true">14</span><span class="cd-label">Hours</span></div>
+          <span class="cd-sep" aria-hidden="true">:</span>
+          <div class="cd-unit"><span class="cd-digits" data-unit="m" aria-hidden="true">37</span><span class="cd-label">Minutes</span></div>
+          <span class="cd-sep" aria-hidden="true">:</span>
+          <div class="cd-unit cd-unit--s"><span class="cd-digits" data-unit="s" aria-hidden="true">12</span><span class="cd-label">Seconds</span></div>
+          <p class="sr-only" id="cdText">Raffle closes in 2 days, 14 hours, 37 minutes.</p>
+        </div>
+
+        <div class="draw-panel" data-when="draw">
+          <p class="draw-panel__title"><span class="live-dot live-dot--flare" aria-hidden="true"></span>Draw in progress</p>
+          <div class="draw-reel" aria-hidden="true">
+            <span class="draw-reel__label">Pair No.</span>
+            <span class="draw-reel__num" id="reelNum">0417</span>
+            <span class="draw-reel__arrow">→</span>
+            <span class="draw-reel__entry" id="reelEntry">NS01-031877</span>
+          </div>
+          <div class="draw-bar" aria-hidden="true"><span></span></div>
+          <p class="draw-panel__note">Matching 1,200 numbered pairs to verified entries. Winners hear back by email within 2 hours.</p>
+        </div>
+
+        <div class="stock">
+          <div class="stock__row">
+            <span class="stock__label" id="stockLabel">Pairs open for entry</span>
+            <span class="stock__value" id="stockValue">900 / 1,200</span>
+          </div>
+          <div class="meter" id="stockMeter" role="meter" aria-labelledby="stockLabel" aria-valuemin="0" aria-valuemax="1200" aria-valuenow="900" aria-valuetext="900 of 1,200 pairs open for entry">
+            <span class="meter__fill" id="stockFill"></span>
+          </div>
+          <p class="stock__entries" id="entryLine">48,213 entries so far · odds about 1 in 40</p>
+        </div>
+
+        <div class="hero__ctas">
+          <a class="btn btn--volt" href="#raffle"><span data-when="open">Enter raffle</span><span data-when="draw">Check my entry</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn--ghost" href="#sizes">Find your size</a>
+        </div>
+      </div>
+
+      <div class="hero__stage">
+        <div class="stage__glow" aria-hidden="true"></div>
+        <div class="stage__ring" aria-hidden="true"></div>
+        <span class="stage__type" aria-hidden="true">NS01</span>
+        <div class="hang-tag" aria-hidden="true">
+          <span class="hang-tag__k">Pair No.</span>
+          <span class="hang-tag__v">0001–1200</span>
+        </div>
+        <figure class="stage__shoe">
+          <svg class="shoe" viewBox="0 0 640 300" role="img" aria-labelledby="heroShoeTitle"><title id="heroShoeTitle">Side profile of the Nightshift 01 in the selected colorway</title><use href="#ns-shoe"/></svg>
+          <span class="stage__shadow" aria-hidden="true"></span>
+        </figure>
+
+        <div class="cw-picker">
+          <div class="cw-picker__meta">
+            <span class="cw-picker__label" id="cwLabel">Colorway</span>
+            <span class="cw-picker__name"><span data-cw-name>Afterhours</span> <span class="cw-picker__code" data-cw-code>NS01-AH</span></span>
+          </div>
+          <div class="cw-list" id="cwList" role="radiogroup" aria-labelledby="cwLabel">
+            <button class="cw" type="button" role="radio" aria-checked="true" tabindex="0" data-colorway="afterhours" style="--a:#1C1C1F;--b:#D7FF3A"><span class="cw__swatch" aria-hidden="true"></span><span class="cw__name">Afterhours</span></button>
+            <button class="cw" type="button" role="radio" aria-checked="false" tabindex="-1" data-colorway="neon" style="--a:#FF3D7F;--b:#0A0A0A"><span class="cw__swatch" aria-hidden="true"></span><span class="cw__name">Neon Static</span></button>
+            <button class="cw" type="button" role="radio" aria-checked="false" tabindex="-1" data-colorway="bone" style="--a:#F5F3EE;--b:#FF3D7F"><span class="cw__swatch" aria-hidden="true"></span><span class="cw__name">Bone Run</span></button>
+          </div>
+          <p class="cw-picker__price"><strong>$210</strong> <span>Charged to winners only</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIZES -->
+  <section class="section sizes" id="sizes" aria-labelledby="sizesTitle">
+    <div class="wrap">
+      <div class="section-head section-head--split reveal">
+        <div>
+          <p class="eyebrow">Size run</p>
+          <h2 class="h2" id="sizesTitle">Pick your size</h2>
+        </div>
+        <p class="lead">US men's sizing, 6 to 14. Every size has a fixed run of numbered pairs, and a size sells out when it hits its entry cap.</p>
+      </div>
+      <div class="sizes__layout">
+        <div class="reveal" style="--i:1">
+          <p class="fit-flag">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 10l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="rotate(180 12 12)"/></svg>
+            <span><strong>Runs half size big.</strong> Most wear-testers went down half a size.</span>
+            <a href="#fit">See fit ratings</a>
+          </p>
+          <div class="size-grid" id="sizeGrid" role="radiogroup" aria-label="US size"></div>
+          <ul class="legend" aria-label="Size status">
+            <li><span class="legend__dot legend__dot--open" aria-hidden="true"></span>Open</li>
+            <li><span class="legend__dot legend__dot--low" aria-hidden="true"></span>High demand</li>
+            <li><span class="legend__dot legend__dot--sold" aria-hidden="true"></span>Sold out</li>
+          </ul>
+        </div>
+
+        <aside class="size-panel reveal" style="--i:2" aria-live="polite" aria-label="Selected size details">
+          <div data-panel="empty" class="panel-empty">
+            <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="20" width="52" height="24" rx="6" fill="none" stroke="#D7FF3A" stroke-width="2"/><path d="M16 20v8M24 20v12M32 20v8M40 20v12M48 20v8" stroke="#D7FF3A" stroke-width="2" stroke-linecap="round"/></svg>
+            <p class="panel-empty__title">No size selected</p>
+            <p>Choose a size to see its pair numbers and demand.</p>
+            <div class="panel-chart" aria-hidden="true">
+              <p class="panel-chart__k">Pairs per size</p>
+              <div class="panel-chart__bars" id="sizeChart"></div>
+              <div class="panel-chart__axis"><span>US 6</span><span>US 14</span></div>
+            </div>
+            <dl class="panel-stats">
+              <div><dt>Sizes</dt><dd id="statSizes">17</dd></div>
+              <div><dt>Sold out</dt><dd id="statSold">3</dd></div>
+              <div><dt>Open pairs</dt><dd id="statOpen">900</dd></div>
+            </dl>
+          </div>
+          <div data-panel="open" hidden>
+            <p class="panel__eyebrow">Selected size</p>
+            <p class="panel__size">US <span data-f="size">8.5</span></p>
+            <dl class="panel__facts">
+              <div><dt>Numbered pairs</dt><dd data-f="pairs">88</dd></div>
+              <div><dt>Pair numbers</dt><dd data-f="range">0345–0432</dd></div>
+              <div><dt>Demand</dt><dd data-f="demand">Steady</dd></div>
+            </dl>
+            <p class="panel__hint">Between sizes? Go down half. The toe box is roomy.</p>
+            <a class="btn btn--volt btn--block" href="#raffle" data-enter-size>Enter raffle in this size</a>
+          </div>
+          <div data-panel="sold" hidden>
+            <p class="panel__eyebrow panel__eyebrow--flare">Sold out</p>
+            <p class="panel__size">US <span data-f="size">10</span></p>
+            <p class="panel__text" data-f="soldText">All 108 pairs in this size hit their entry cap. If a winner skips checkout, the pair goes to the restock list.</p>
+            <form class="notify" id="notifyForm" novalidate>
+              <div class="field">
+                <label for="notifyEmail">Email for a restock alert</label>
+                <div class="notify__row">
+                  <input class="input" id="notifyEmail" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="notifyEmailError">
+                  <button class="btn btn--ghost" type="submit">Notify me</button>
+                </div>
+                <p class="field__error" id="notifyEmailError" hidden></p>
+              </div>
+            </form>
+            <p class="notify-done" id="notifyDone" role="status" tabindex="-1" hidden>
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span id="notifyDoneText">You're on the list.</span>
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- RAFFLE -->
+  <section class="section raffle" id="raffle" aria-labelledby="raffleTitle">
+    <div class="wrap raffle__grid">
+      <div class="raffle__info reveal">
+        <p class="eyebrow">One entry each</p>
+        <h2 class="h2" id="raffleTitle">Enter the raffle</h2>
+        <p class="lead">Winners are drawn at random when the clock hits zero and get 24 hours to check out. Nothing is charged until you win.</p>
+        <ol class="rules">
+          <li><strong>Verify your email.</strong> Unverified entries are removed before the draw.</li>
+          <li><strong>One entry per person.</strong> Same card or shipping address twice means both entries are void.</li>
+          <li><strong>Win, then pay $210.</strong> Ship it, or pick it up free at a Night Store.</li>
+          <li><strong>Not drawn?</strong> You move to the restock list for unclaimed pairs.</li>
+        </ol>
+        <p class="rules__draw">The draw starts <time id="rulesDraw">when the clock hits zero</time></p>
+      </div>
+
+      <div class="raffle__card reveal" style="--i:1">
+        <div class="entry-card" id="entryCard">
+          <div class="entry-card__head">
+            <p class="entry-card__title">Your entry</p>
+            <p class="entry-card__cw"><span class="cw-dot" aria-hidden="true"></span><span>Colorway:</span> <strong data-cw-name>Afterhours</strong></p>
+          </div>
+          <form id="raffleForm" novalidate>
+            <fieldset id="raffleFields">
+              <legend class="sr-only">Raffle entry</legend>
+              <div class="field">
+                <label for="rEmail">Email</label>
+                <input class="input" id="rEmail" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="rEmailHint rEmailError">
+                <p class="field__hint" id="rEmailHint">We send the result here, win or lose.</p>
+                <p class="field__error" id="rEmailError" hidden></p>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="rSize">US size</label>
+                  <select class="input" id="rSize" aria-describedby="rSizeError">
+                    <option value="">Choose a size</option>
+                  </select>
+                  <p class="field__error" id="rSizeError" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="rRegion">Region</label>
+                  <select class="input" id="rRegion" aria-describedby="rRegionError">
+                    <option value="">Choose your region</option>
+                    <option value="na">North America</option>
+                    <option value="eu">Europe</option>
+                    <option value="uk">United Kingdom</option>
+                    <option value="apac">Asia Pacific</option>
+                    <option value="latam">Latin America</option>
+                  </select>
+                  <p class="field__error" id="rRegionError" hidden></p>
+                </div>
+              </div>
+              <div class="check">
+                <input id="rConsent" type="checkbox" aria-describedby="rConsentError">
+                <label for="rConsent">I agree to the raffle terms and to Kinrove emailing me about this draw.</label>
+                <p class="field__error" id="rConsentError" hidden></p>
+              </div>
+              <button class="btn btn--volt btn--block btn--submit" id="submitBtn" type="submit">
+                <span class="spinner" aria-hidden="true"></span>
+                <span id="submitLabel">Submit entry</span>
+              </button>
+              <p class="entry-card__note" data-when="open">No payment now. You're only charged if you win.</p>
+            </fieldset>
+          </form>
+          <p class="closed-note" data-when="draw" role="status">Entries are closed. The draw is running, so check your inbox in about 2 hours.</p>
+        </div>
+
+        <div class="ticket" id="ticket" tabindex="-1" hidden aria-labelledby="ticketTitle">
+          <p class="ticket__eyebrow">Entry confirmed</p>
+          <p class="ticket__title" id="ticketTitle">You're in the draw.</p>
+          <p class="ticket__num" id="ticketNum">NS01-048214</p>
+          <div class="ticket__perf" aria-hidden="true"></div>
+          <dl class="ticket__facts">
+            <div><dt>Email</dt><dd id="tEmail">a••••@mail.com</dd></div>
+            <div><dt>Size</dt><dd id="tSize">US 9</dd></div>
+            <div><dt>Region</dt><dd id="tRegion">Europe</dd></div>
+            <div><dt>Colorway</dt><dd id="tColorway">Afterhours</dd></div>
+            <div class="ticket__wide"><dt>Draw</dt><dd id="tDraw">—</dd></div>
+          </dl>
+          <svg class="ticket__code" id="ticketCode" viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="ticket__actions">
+            <button class="btn btn--ink" id="copyBtn" type="button">Copy entry number</button>
+            <button class="btn btn--line-ink" id="editBtn" type="button">Edit entry</button>
+          </div>
+          <p class="ticket__status" id="ticketStatus" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATERIALS -->
+  <section class="section materials" id="materials" aria-labelledby="matTitle">
+    <div class="wrap">
+      <div class="section-head section-head--split reveal">
+        <div>
+          <p class="eyebrow eyebrow--ink">Materials</p>
+          <h2 class="h2" id="matTitle">Built for the late shift</h2>
+        </div>
+        <p class="lead">Six details, each tuned for city miles after dark. Pick one to zoom in.</p>
+      </div>
+      <div class="mat">
+        <div class="zoom reveal" id="zoom" style="--i:1">
+          <div class="zoom__inner" id="zoomInner">
+            <svg viewBox="0 0 640 300" role="img" aria-label="Nightshift 01 detail view"><use href="#ns-shoe"/></svg>
+            <button class="hotspot" type="button" tabindex="-1" aria-hidden="true" data-hotspot="tab" style="--x:8.4;--y:27">1</button>
+            <button class="hotspot" type="button" tabindex="-1" aria-hidden="true" data-hotspot="ripstop" style="--x:45.3;--y:58.3">2</button>
+            <button class="hotspot" type="button" tabindex="-1" aria-hidden="true" data-hotspot="laces" style="--x:56.3;--y:45">3</button>
+            <button class="hotspot" type="button" tabindex="-1" aria-hidden="true" data-hotspot="mudguard" style="--x:81.3;--y:60.7">4</button>
+            <button class="hotspot" type="button" tabindex="-1" aria-hidden="true" data-hotspot="window" style="--x:19.7;--y:71.7">5</button>
+            <button class="hotspot" type="button" tabindex="-1" aria-hidden="true" data-hotspot="outsole" style="--x:59.4;--y:85.3">6</button>
+          </div>
+          <div class="zoom__bar">
+            <span class="zoom__level" id="zoomLevel">1×</span>
+            <button class="zoom__reset" id="zoomReset" type="button" aria-disabled="true">Reset view</button>
+          </div>
+        </div>
+
+        <div class="mat__side reveal" style="--i:2">
+          <ul class="callouts" aria-label="Material details">
+            <li><button class="callout" type="button" aria-pressed="false" data-callout="tab" data-x="8.4" data-y="27"><span class="callout__n">01</span><span>Reflective heel tab</span></button></li>
+            <li><button class="callout" type="button" aria-pressed="false" data-callout="ripstop" data-x="45.3" data-y="58.3"><span class="callout__n">02</span><span>Ripstop quarter panel</span></button></li>
+            <li><button class="callout" type="button" aria-pressed="false" data-callout="laces" data-x="56.3" data-y="45"><span class="callout__n">03</span><span>Waxed laces and eyestay</span></button></li>
+            <li><button class="callout" type="button" aria-pressed="false" data-callout="mudguard" data-x="81.3" data-y="60.7"><span class="callout__n">04</span><span>Brushed suede mudguard</span></button></li>
+            <li><button class="callout" type="button" aria-pressed="false" data-callout="window" data-x="19.7" data-y="71.7"><span class="callout__n">05</span><span>Glow window midsole</span></button></li>
+            <li><button class="callout" type="button" aria-pressed="false" data-callout="outsole" data-x="59.4" data-y="85.3"><span class="callout__n">06</span><span>Herringbone outsole</span></button></li>
+          </ul>
+          <div class="detail" aria-live="polite">
+            <div data-detail="none">
+              <p class="detail__empty">Tap a numbered point on the shoe or pick a detail from the list. Press Escape to zoom back out.</p>
+            </div>
+            <div data-detail="tab" hidden>
+              <h3>Reflective heel tab</h3>
+              <p>Retroreflective webbing that throws headlights back from up to 150 m away.</p>
+              <ul class="chips"><li>150 m visibility</li><li>Pull loop</li></ul>
+            </div>
+            <div data-detail="ripstop" hidden>
+              <h3>Ripstop quarter panel</h3>
+              <p>210D nylon ripstop bonded to an open mesh backer, so it stops tears and still breathes.</p>
+              <ul class="chips"><li>210D nylon</li><li>Breathable backer</li></ul>
+            </div>
+            <div data-detail="laces" hidden>
+              <h3>Waxed laces and eyestay</h3>
+              <p>Waxed cotton laces that stay tied, threaded through a bonded eyestay with six metal eyelets.</p>
+              <ul class="chips"><li>120 cm laces</li><li>Spare pair in volt</li></ul>
+            </div>
+            <div data-detail="mudguard" hidden>
+              <h3>Brushed suede mudguard</h3>
+              <p>Water-repellent suede wraps the toe to shrug off scuffs, curbs and wet streets.</p>
+              <ul class="chips"><li>Water repellent</li><li>Scuff guard</li></ul>
+            </div>
+            <div data-detail="window" hidden>
+              <h3>Glow window midsole</h3>
+              <p>Dual-density foam with a photoluminescent window. Ten minutes of light charges hours of glow.</p>
+              <ul class="chips"><li>Up to 6 h glow</li><li>Dual-density foam</li></ul>
+            </div>
+            <div data-detail="outsole" hidden>
+              <h3>Herringbone outsole</h3>
+              <p>Grippy rubber with 4 mm herringbone lugs that bite on wet paint and painted crossings.</p>
+              <ul class="chips"><li>4 mm lugs</li><li>Wet-grip rubber</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <dl class="specs reveal">
+        <div><dt>Weight</dt><dd>368 g</dd><dd class="specs__note">US 9, single shoe</dd></div>
+        <div><dt>Heel-to-toe drop</dt><dd>8 mm</dd><dd class="specs__note">Stable for long walks</dd></div>
+        <div><dt>Stack height</dt><dd>32 / 24 mm</dd><dd class="specs__note">Heel / forefoot</dd></div>
+        <div><dt>Glow time</dt><dd>6 h</dd><dd class="specs__note">After 10 min of light</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="section timeline" id="timeline" aria-labelledby="timelineTitle" data-pause-offscreen>
+    <div class="wrap">
+      <div class="section-head section-head--split reveal">
+        <div>
+          <p class="eyebrow">Drop timeline</p>
+          <h2 class="h2" id="timelineTitle">How the drop works</h2>
+        </div>
+        <p class="lead">Five steps from your entry to your doorstep. Times are shown in your local time zone.</p>
+      </div>
+      <ol class="steps reveal" style="--i:1">
+        <li class="step" data-step="open">
+          <span class="step__dot" aria-hidden="true"></span>
+          <span class="step__status">Done</span>
+          <time class="step__time">—</time>
+          <h3>Raffle opens</h3>
+          <p>Entries open worldwide, here and in the Kinrove app.</p>
+        </li>
+        <li class="step" data-step="close">
+          <span class="step__dot" aria-hidden="true"></span>
+          <span class="step__status">Now</span>
+          <time class="step__time">—</time>
+          <h3>Raffle closes</h3>
+          <p>The clock hits zero and every entry locks.</p>
+        </li>
+        <li class="step" data-step="draw">
+          <span class="step__dot" aria-hidden="true"></span>
+          <span class="step__status">Next</span>
+          <time class="step__time">—</time>
+          <h3>The draw</h3>
+          <p>1,200 pairs are matched to verified entries at random, live on stream.</p>
+        </li>
+        <li class="step" data-step="notify">
+          <span class="step__dot" aria-hidden="true"></span>
+          <span class="step__status">Next</span>
+          <time class="step__time">—</time>
+          <h3>Winners notified</h3>
+          <p>Check your inbox. Your checkout link holds the pair for 24 hours.</p>
+        </li>
+        <li class="step" data-step="pickup">
+          <span class="step__dot" aria-hidden="true"></span>
+          <span class="step__status">Next</span>
+          <time class="step__time">—</time>
+          <h3>Pickup and shipping</h3>
+          <p>Collect at a Night Store with your pair number, or get it shipped in 3 to 5 days.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FIT -->
+  <section class="section fit" id="fit" aria-labelledby="fitTitle">
+    <div class="wrap">
+      <div class="fit__grid">
+        <div class="reveal">
+          <p class="eyebrow eyebrow--ink">Community fit</p>
+          <h2 class="h2" id="fitTitle">Runs half size big</h2>
+          <p class="lead">From 2,184 wear-tester ratings collected over six weeks of testing.</p>
+
+          <div class="scale" aria-hidden="true">
+            <div class="scale__track"><span class="scale__marker"></span></div>
+            <div class="scale__labels"><span>One size small</span><span>Half size small</span><span>True to size</span><span>Half size big</span><span>One size big</span></div>
+          </div>
+
+          <ul class="dist" aria-label="How wear-testers rated the fit">
+            <li><span class="dist__label">One size small</span><span class="dist__bar" aria-hidden="true"><span style="--v:2%"></span></span><span class="dist__pct">2%</span></li>
+            <li><span class="dist__label">Half size small</span><span class="dist__bar" aria-hidden="true"><span style="--v:4%"></span></span><span class="dist__pct">4%</span></li>
+            <li><span class="dist__label">True to size</span><span class="dist__bar" aria-hidden="true"><span style="--v:31%"></span></span><span class="dist__pct">31%</span></li>
+            <li class="is-top"><span class="dist__label">Half size big</span><span class="dist__bar" aria-hidden="true"><span style="--v:54%"></span></span><span class="dist__pct">54%</span></li>
+            <li><span class="dist__label">One size big</span><span class="dist__bar" aria-hidden="true"><span style="--v:9%"></span></span><span class="dist__pct">9%</span></li>
+          </ul>
+
+          <dl class="fit__stats">
+            <div><dt>Comfort</dt><dd>4.6 / 5</dd></div>
+            <div><dt>Width</dt><dd>Standard, roomy toe</dd></div>
+            <div><dt>Break-in</dt><dd>Under 2 days</dd></div>
+          </dl>
+        </div>
+
+        <div class="advisor reveal" style="--i:1">
+          <h3 class="advisor__title">Find your raffle size</h3>
+          <div class="field">
+            <label for="fitUsual">Your usual US size</label>
+            <select class="input" id="fitUsual"></select>
+          </div>
+          <p class="advisor__k">Enter the raffle in</p>
+          <output class="advisor__rec" id="fitRec" for="fitUsual">US 8.5</output>
+          <p class="advisor__note" id="fitNote">US 8.5 is in high demand, but every entry has the same odds.</p>
+          <button class="btn btn--volt btn--block" id="fitSelect" type="button">Select US 8.5</button>
+        </div>
+      </div>
+
+      <ul class="reviews">
+        <li class="review reveal">
+          <span class="review__tag">Half size big</span>
+          <blockquote>Went down from 10 to 9.5 and it's perfect. The toe box has room without feeling sloppy.</blockquote>
+          <div class="review__who"><span class="avatar" style="--g1:#D7FF3A;--g2:#2DD4A7" aria-hidden="true">TO</span><span><strong>Tamsin O.</strong><span class="review__meta">Usual US 10 · wore US 9.5</span></span></div>
+        </li>
+        <li class="review reveal" style="--i:1">
+          <span class="review__tag">Half size big</span>
+          <blockquote>The glow window is the real deal. Charged it under my desk lamp and it lit the whole walk home.</blockquote>
+          <div class="review__who"><span class="avatar" style="--g1:#FF3D7F;--g2:#FF9F1C" aria-hidden="true">DM</span><span><strong>Dario M.</strong><span class="review__meta">Usual US 9 · wore US 8.5</span></span></div>
+        </li>
+        <li class="review reveal" style="--i:2">
+          <span class="review__tag review__tag--alt">True to size</span>
+          <blockquote>Kept my usual size with thick socks and it's spot on. The suede survived two wet weeks.</blockquote>
+          <div class="review__who"><span class="avatar" style="--g1:#7C5CFF;--g2:#22D3EE" aria-hidden="true">PK</span><span><strong>Priya K.</strong><span class="review__meta">Usual US 7.5 · wore US 7.5</span></span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- AUTHENTICITY -->
+  <section class="section auth" id="authenticity" aria-labelledby="authTitle" data-pause-offscreen>
+    <div class="wrap auth__grid">
+      <div class="reveal">
+        <p class="eyebrow eyebrow--ink">Authenticity guarantee</p>
+        <h2 class="h2" id="authTitle">Every pair, on the record</h2>
+        <p class="lead">Nightshift 01 ships with a lifetime record you can check in seconds. If a pair doesn't verify, we refund it in full.</p>
+        <ul class="feats">
+          <li class="feat">
+            <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="7" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 14h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <h3>Numbered insole plate</h3>
+            <p>A laser-etched pair number that matches the box and the record.</p>
+          </li>
+          <li class="feat">
+            <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M8 9a8 8 0 0 1 0 10M12 6a12 12 0 0 1 0 16M16 3.5a15 15 0 0 1 0 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <h3>NFC chip in the tongue</h3>
+            <p>Tap your phone to open the pair's full history.</p>
+          </li>
+          <li class="feat">
+            <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="9" width="20" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 13h20M11 9V5h6v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            <h3>Tamper-seal box</h3>
+            <p>A void pattern appears if the seal is ever lifted.</p>
+          </li>
+          <li class="feat">
+            <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 10h15l-4-4M23 18H8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3>Transfer on resale</h3>
+            <p>Hand the record to the next owner and the pair stays verified.</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="auth__side reveal" style="--i:1">
+        <svg class="seal" viewBox="0 0 240 240" aria-hidden="true">
+          <defs><path id="sealPath" d="M120 120m-92 0a92 92 0 1 1 184 0a92 92 0 1 1-184 0"/></defs>
+          <circle cx="120" cy="120" r="118" fill="#0A0A0A"/>
+          <circle cx="120" cy="120" r="72" fill="none" stroke="#D7FF3A" stroke-width="1.5" stroke-dasharray="3 5"/>
+          <g class="seal__ring"><text font-size="15" font-weight="700" letter-spacing="3.2" fill="#D7FF3A"><textPath href="#sealPath">KINROVE VERIFIED · NIGHTSHIFT 01 · 1,200 PAIRS ·</textPath></text></g>
+          <path d="M98 118l15 15 30-32" fill="none" stroke="#D7FF3A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="120" y="162" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="2.5" fill="#F5F3EE">VERIFIED</text>
+        </svg>
+
+        <form class="verify" id="verifyForm" novalidate>
+          <h3 class="verify__title">Check a pair number</h3>
+          <div class="field">
+            <label for="verifyInput">Pair number, 1 to 1,200</label>
+            <div class="notify__row">
+              <input class="input" id="verifyInput" type="text" inputmode="numeric" autocomplete="off" placeholder="417" aria-describedby="verifyInputError">
+              <button class="btn btn--volt" type="submit">Check</button>
+            </div>
+            <p class="field__error" id="verifyInputError" hidden></p>
+          </div>
+          <div class="verify__out" id="verifyOut" role="status">
+            <p class="verify__empty" id="verifyEmpty">Try 417, or any number up to 1,200.</p>
+            <div class="verify__result" id="verifyResult" hidden>
+              <p class="verify__num" id="verifyNum">Pair No. 0417</p>
+              <dl>
+                <div><dt>Size</dt><dd id="verifySize">US 8.5</dd></div>
+                <div><dt>Status</dt><dd id="verifyStatus">Reserved for the raffle</dd></div>
+              </dl>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq" id="faq" aria-labelledby="faqTitle" data-pause-offscreen>
+    <div class="wrap faq__grid">
+      <div class="reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="h2" id="faqTitle">Questions, answered</h2>
+        <div class="desk">
+          <span class="live-dot" aria-hidden="true"></span>
+          <div>
+            <p class="desk__title">The Night Desk is online</p>
+            <p class="desk__text">Drop questions answered from 6 pm to 2 am, every day of the raffle. Average reply in 4 minutes.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq__list reveal" style="--i:1">
+        <details>
+          <summary>How does the raffle work?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <p>Enter once before the clock hits zero. When entries lock, we match all 1,200 numbered pairs to verified entries at random. Winners get a checkout link by email, and everyone else hears back too.</p>
+        </details>
+        <details>
+          <summary>Can I enter more than once?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <p>No. One entry per person, payment card and shipping address. Duplicates are removed before the draw, along with any entry whose email isn't verified.</p>
+        </details>
+        <details>
+          <summary>What happens if I win?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <p>Your pair is held for 24 hours. Pay $210 plus shipping, or choose free pickup at a Night Store. Unpaid pairs go to the restock list.</p>
+        </details>
+        <details>
+          <summary>Which size should I enter?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <p>Nightshift 01 runs half a size big, and most wear-testers went down half a size. The fit tool above does the math for you.</p>
+        </details>
+        <details>
+          <summary>Can I change my size after entering?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <p>Yes, until the raffle closes. Open your confirmation and choose Edit entry. Your entry number stays the same.</p>
+        </details>
+        <details>
+          <summary>Will there be a restock?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <p>No. The midsole mold is retired after 1,200 pairs. Unclaimed pairs from the draw go to the restock list in order of sign-up.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="cta" aria-labelledby="ctaTitle">
+    <span class="cta__bg" aria-hidden="true">0001–1200</span>
+    <div class="wrap cta__inner reveal">
+      <h2 class="cta__title" id="ctaTitle"><span data-when="open">1,200 pairs. One entry each.</span><span data-when="draw">The draw is live.</span></h2>
+      <p class="cta__text" data-when="open"><span>Raffle closes in</span> <span class="cta__time" id="ctaTime">02d 14h 37m 12s</span></p>
+      <p class="cta__text" data-when="draw">Winners hear back within 2 hours. Good luck.</p>
+      <a class="btn btn--ink btn--lg" href="#raffle"><span data-when="open">Enter raffle</span><span data-when="draw">Check my entry</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <a class="brand" href="#top" aria-label="Kinrove home">
+        <svg class="brand__mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#D7FF3A"/><path d="M11 8v16M11 17l9-9M14.5 14.5 22 24" fill="none" stroke="#0A0A0A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Kinrove</span>
+      </a>
+      <p>Footwear for the hours after dark. Small runs, numbered pairs, no restocks.</p>
+    </div>
+    <nav class="footer__cols" aria-label="Footer">
+      <div>
+        <p class="footer__h">Drop</p>
+        <ul><li><a href="#top">Nightshift 01</a></li><li><a href="#sizes">Size guide</a></li><li><a href="#raffle">Raffle rules</a></li></ul>
+      </div>
+      <div>
+        <p class="footer__h">Help</p>
+        <ul><li><a href="#timeline">Shipping and pickup</a></li><li><a href="#faq">Returns</a></li><li><a href="#faq">Contact the Night Desk</a></li></ul>
+      </div>
+      <div>
+        <p class="footer__h">Kinrove</p>
+        <ul><li><a href="#authenticity">Authenticity</a></li><li><a href="#timeline">Night Stores</a></li><li><a href="#top">About us</a></li></ul>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap footer__bottom">
+    <p>© 2026 Kinrove. A fictional brand made for this demo.</p>
+    <p>All prices in USD.</p>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar" role="region" aria-label="Raffle countdown">
+  <div class="mbar__info">
+    <span class="mbar__label" data-when="open">Closes in</span>
+    <span class="mbar__label mbar__label--flare" data-when="draw">Draw in progress</span>
+    <span class="mbar__time" id="mbarTime" data-when="open">02:14:37:12</span>
+  </div>
+  <a class="btn btn--volt" href="#raffle"><span data-when="open">Enter raffle</span><span data-when="draw">Check entry</span></a>
+</div>
+
+<p class="sr-only" id="announcer" aria-live="polite"></p>
+
+<script src="page-sneaker-limited-drop.js"></script>
+</body>
+</html>

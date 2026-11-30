@@ -137,5 +137,7 @@
       "The empty-state button sits inside the focusable group.",
       "Not run in a browser by the author; not tested with a screen reader."
     ]
-  }
+  },
+  "fictionalContent": false,
+  "inventedNames": []
 }

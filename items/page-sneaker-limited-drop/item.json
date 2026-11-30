@@ -1,0 +1,216 @@
+{
+  "slug": "page-sneaker-limited-drop",
+  "title": "Limited Sneaker Drop with Raffle",
+  "kind": "page",
+  "category": "Sales Page",
+  "description": "A full landing page for a numbered sneaker release sold only by raffle. It has a split-flap countdown, a colorway picker that recolors every panel of an inline SVG shoe, a size grid with sold-out states and restock alerts, and a validated entry form that turns into a ticket with a generated barcode. A materials zoom, a five-step timeline, a fit advisor, a pair-number checker, an FAQ and an open/draw state switch that rewrites the whole page complete it, with no dependency beyond the Archivo font.",
+  "tags": [
+    "landing-page",
+    "sneaker",
+    "raffle",
+    "limited-drop",
+    "countdown",
+    "split-flap",
+    "colorway-picker",
+    "inline-svg",
+    "form-validation",
+    "ecommerce"
+  ],
+  "tier": {
+    "value": "XL",
+    "reason": "Complete landing page with nine sections, footer, sticky nav and mobile bar, plus real logic: a split-flap countdown with an open and a draw state, a colorway system tweened through registered custom properties, a keyboard size grid, two validated forms, an entry ticket with barcode, an SVG zoom viewer, a fit advisor and a pair-number lookup."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/page-sneaker-limited-drop/",
+    "files": [
+      "index.html",
+      "page-sneaker-limited-drop.css",
+      "page-sneaker-limited-drop.js",
+      "pt.js"
+    ],
+    "note": "index.html also loads the shared ../i18n.js, which is not part of the item; the script falls back to the English text when window.kxT is missing. The only external request is the Archivo stylesheet from fonts.googleapis.com. Forms are simulated in the browser: nothing is sent anywhere."
+  },
+  "files": [
+    {
+      "path": "pages/{{brand}}/page-sneaker-limited-drop.tsx",
+      "from": "index.html",
+      "role": "the page markup: SVG shoe sprite, demo bar, nav, hero, sizes, raffle, materials, timeline, fit, authenticity, FAQ, final CTA, footer and mobile bar (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-sneaker-limited-drop.behavior.ts",
+      "from": "page-sneaker-limited-drop.js",
+      "role": "the options constants, SIZES and COLORWAYS data and every behavior (countdown, state switch, colorway, sizes, forms, ticket, zoom, advisor, verify, nav, observers) as an init function scoped to the page root that returns a cleanup function (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-sneaker-limited-drop.css",
+      "from": "page-sneaker-limited-drop.css",
+      "role": "the @property colorway tokens, design tokens, all section styles, keyframes and the reduced-motion block, scoped to the page root"
+    },
+    {
+      "path": "pages/{{brand}}/page-sneaker-limited-drop.pt.ts",
+      "from": "pt.js",
+      "role": "Brazilian Portuguese strings keyed by the exact English text, including the {placeholder} templates used by the script; only when the project is localized"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Archivo (Google Fonts, variable axes wdth 62..125 and wght 400..900)",
+      "version": "Google Fonts css2 API, no version pinned",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Archivo"
+    }
+  ],
+  "props": [
+    {
+      "name": "CLOSE_IN_MS",
+      "where": "page-sneaker-limited-drop.js",
+      "type": "number (ms)",
+      "default": "(((2 * 24 + 14) * 60 + 37) * 60 + 12) * 1000 (2d 14h 37m 12s after page load)",
+      "note": "The deadline is relative to page load. The static digits 02 14 37 12, #cdText, #ctaTime and #mbarTime in index.html show the same value before the script runs."
+    },
+    {
+      "name": "SKIP_TO_MS",
+      "where": "page-sneaker-limited-drop.js",
+      "type": "number (ms)",
+      "default": "10 * 1000",
+      "note": "Used by the demo button 'Skip to final 10 s'."
+    },
+    {
+      "name": "OPENED_AGO_MS / NOTIFY_AFTER_MS / PICKUP_AFTER_MS",
+      "where": "page-sneaker-limited-drop.js",
+      "type": "number (ms)",
+      "default": "26 * 3600 * 1000 / 2 * 3600 * 1000 / 3 * 24 * 3600 * 1000",
+      "note": "Timeline dates: opening before load, winners notified and pickup after the deadline."
+    },
+    {
+      "name": "TOTAL_PAIRS",
+      "where": "page-sneaker-limited-drop.js",
+      "type": "number",
+      "default": "1200",
+      "note": "Must equal the sum of SIZES[].pairs. Also hard-coded in index.html (aria-valuemax, '1,200' in copy, the hang tag and CTA background '0001–1200', the seal text, the verify label and error) and in pt.js."
+    },
+    {
+      "name": "SIZES",
+      "where": "page-sneaker-limited-drop.js",
+      "type": "array of { us, pairs, status: 'open' | 'low' | 'sold' }",
+      "default": "17 sizes, US 6 to 14; 9.5, 10 and 10.5 sold; 8.5, 9 and 11 low; pairs sum to 1200 (900 open)",
+      "note": "Pair number ranges (from/to) and OPEN_PAIRS are derived. The markup defaults '900 / 1,200', aria-valuenow 900, statOpen 900 and statSold 3 mirror this data."
+    },
+    {
+      "name": "START_ENTRIES",
+      "where": "page-sneaker-limited-drop.js",
+      "type": "number",
+      "default": "48213",
+      "note": "Matches the static #entryLine text '48,213 entries so far · odds about 1 in 40'."
+    },
+    {
+      "name": "ENTRY_GROWTH_CHANCE / ENTRY_GROWTH_MAX",
+      "where": "page-sneaker-limited-drop.js",
+      "type": "number",
+      "default": "0.35 / 3",
+      "note": "Each second while open, entries grow by 1 to ENTRY_GROWTH_MAX with this chance."
+    },
+    {
+      "name": "COLORWAYS",
+      "where": "page-sneaker-limited-drop.js",
+      "type": "object keyed by colorway",
+      "default": "afterhours: Afterhours / NS01-AH, neon: Neon Static / NS01-NS, bone: Bone Run / NS01-BR",
+      "note": "Keys must match the data-colorway buttons in index.html and the html[data-colorway] blocks in the CSS."
+    },
+    {
+      "name": "--sh-upper, --sh-overlay, --sh-eyestay, --sh-tongue, --sh-collar, --sh-stripe, --sh-mid, --sh-window, --sh-sole, --sh-lace, --sh-stitch, --sh-tab, --sh-line, --cw-accent",
+      "where": "page-sneaker-limited-drop.css, @property rules, :root and html[data-colorway]",
+      "type": "CSS color",
+      "default": "Afterhours: #1C1C1F, #2C2C31, #0E0E10, #26262A, #121214, #D7FF3A, #F5F3EE, #D7FF3A, #2A2A2E, #F5F3EE, #8A8A90, #D7FF3A, #46464C, #D7FF3A",
+      "note": "Each @property initial-value equals the Afterhours value. --cw-accent tints the hero glow and the outlined '01'."
+    },
+    {
+      "name": "--volt / --flare / --ink / --paper",
+      "where": "page-sneaker-limited-drop.css, :root",
+      "type": "CSS color",
+      "default": "#D7FF3A / #FF3D7F / #0A0A0A / #F5F3EE",
+      "note": "Several rgba() shadows and tints repeat volt (215,255,58) and flare (255,61,127) literally; change them together. The empty-panel icon and seal SVG in index.html also use #D7FF3A."
+    },
+    {
+      "name": "--colorway-tween / --zoom-tween / --flip-half / --bar-stagger",
+      "where": "page-sneaker-limited-drop.css, :root",
+      "type": "CSS time",
+      "default": ".7s / .8s / 240ms / 28ms"
+    },
+    {
+      "name": "--nav-h / --wrap / --size-min",
+      "where": "page-sneaker-limited-drop.css, :root",
+      "type": "CSS length",
+      "default": "64px / 1240px / 96px",
+      "note": "--nav-h also sets scroll-padding-top and the sticky offset of the size panel and the advisor."
+    },
+    {
+      "name": "ZOOM_SCALE",
+      "where": "page-sneaker-limited-drop.js",
+      "type": "number",
+      "default": "2.4",
+      "note": "Zoom targets come from each .callout data-x/data-y, which must match the --x/--y of the hotspot with the same key."
+    },
+    {
+      "name": "REEL_INTERVAL_MS / SUBMIT_DELAY_MS / SWEEP_MS",
+      "where": "page-sneaker-limited-drop.js",
+      "type": "number (ms)",
+      "default": "90 / 900 / 900",
+      "note": "SWEEP_MS matches the .9s sweep animation in the CSS."
+    },
+    {
+      "name": "DEFAULT_USUAL_SIZE / FIT_OFFSET",
+      "where": "page-sneaker-limited-drop.js",
+      "type": "number",
+      "default": "9 / 0.5",
+      "note": "Default recommendation US 8.5, matching the static #fitRec, #fitNote and #fitSelect text. FIT_OFFSET is coupled with the 'Runs half size big' copy and the .scale__marker at left:75%."
+    },
+    {
+      "name": "REVEAL_THRESHOLD / REVEAL_ROOT_MARGIN",
+      "where": "page-sneaker-limited-drop.js",
+      "type": "number / string",
+      "default": "0.06 / '0px 0px -4% 0px'"
+    },
+    {
+      "name": "STATUS_LABEL / DEMAND_LABEL / EMAIL_RE",
+      "where": "page-sneaker-limited-drop.js",
+      "type": "object / object / RegExp",
+      "default": "{ open: 'Open', low: 'High demand', sold: 'Sold out' } / { open: 'Steady', low: 'High demand' } / /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce, smooth scrolling and the colorway color tween are off (colors switch instantly); the live-dot ping, the dashed ring spin, the floating shoe, the rotating seal text, the current-step beacon, the ticket entrance, the hero sweep and the submit spinner animation are removed, and the indeterminate draw bar is hidden. Countdown digits change without the flip, the draw reel stays still on its last numbers, and the hero sweep class is never added. Zoom, hotspot, stock meter, switch, menu icon, FAQ icon, mobile bar and chart transitions are instant; the pairs-per-size bars show at full height; .reveal blocks are visible from the start; hover lifts on buttons and size tiles are removed; the fit advisor scrolls to the size grid without smooth scrolling. The countdown text and the entry count still update every second.",
+    "other": [
+      "Skip link to #main, landmarks (header, nav with labels 'Primary' and 'Footer', main, footer) and one h1 with h2 per section.",
+      "Colorway picker and size grid are role=radiogroup with roving tabindex: arrow keys move and select (colorways wrap; sizes also take Home and End and move by the current column count).",
+      "Countdown is role=timer; the flap digits are aria-hidden and a visually hidden sentence is updated once per minute. State changes are announced in a polite live region.",
+      "Stock meter uses role=meter with aria-valuenow and aria-valuetext kept in sync; the size panel and the material detail are polite live regions.",
+      "Form errors set aria-invalid, are linked with aria-describedby, and focus moves to the first invalid field; after submit focus moves to the ticket, after a restock sign-up to the confirmation.",
+      "Material hotspots are aria-hidden and out of the tab order; the callout list (aria-pressed buttons) is the keyboard path, and Escape resets the zoom.",
+      "Mobile menu toggle exposes aria-expanded and its label; Escape closes it and returns focus to the toggle.",
+      "FAQ uses native details and summary. :focus-visible shows a 3px volt outline, switched to ink on light sections."
+    ],
+    "gaps": [
+      "Not tested with a screen reader.",
+      "Outside reduced motion, the shoe float, ring spin, seal rotation and live dots loop with no pause control (they pause only when their section is off screen).",
+      "The draw reel numbers are aria-hidden, so the draw panel is conveyed only by its title and note.",
+      "The ticket is a focusable div with aria-labelledby but no role.",
+      "Without JavaScript the size grid, size and fit selects are empty, the timeline shows '—' and the forms do not work.",
+      "Browsers without @property switch colorways without the tween; browsers without container queries size the countdown and hero title from fallbacks."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Kinrove",
+    "Nightshift 01",
+    "Afterhours",
+    "Neon Static",
+    "Bone Run",
+    "Night Store",
+    "Night Desk",
+    "Tamsin O.",
+    "Dario M.",
+    "Priya K."
+  ]
+}

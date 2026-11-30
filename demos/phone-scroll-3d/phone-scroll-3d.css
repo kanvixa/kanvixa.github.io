@@ -1,0 +1,258 @@
+/* 3D Phone Scroll Showcase */
+
+:root{
+  --bg:#0A0A0F;
+  --text:#F5F5F7;
+  --muted:#A9A9BC;
+  --violet:#7B61FF;
+  --violet-text:#A390FF;   /* violet lifted for small text on the dark background */
+  --violet-deep:#6A4DF5;   /* violet for white-label buttons (5.2:1) */
+  --cyan:#00D1FF;
+  --pink:#FF4D8D;
+  --font-display:"Sora",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --radius-lg:28px;
+  --radius-md:20px;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --card-shift:24px;       /* how far an inactive caption sits below its resting place */
+  --card-dim:.55;          /* opacity of inactive captions */
+  --stage-h:100vh;
+}
+@supports (height:100svh){:root{--stage-h:100svh}}
+
+/* Caption opacity from the active class; registered so it can transition while the scroll fade (--step-vis) stays instant */
+@property --card-a{syntax:'<number>';inherits:false;initial-value:1}
+
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);color-scheme:dark;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--font-body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2{margin:0;font-family:var(--font-display);font-weight:600;letter-spacing:-.03em}
+p{margin:0}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+[data-tone="violet"]{--tone:var(--violet-text);--tone-rgb:123 97 255}
+[data-tone="cyan"]{--tone:var(--cyan);--tone-rgb:0 209 255}
+[data-tone="pink"]{--tone:var(--pink);--tone-rgb:255 77 141}
+
+/* ---------- Showcase ---------- */
+.ps{
+  position:relative;
+  --glow-a:123 97 255;
+  --glow-b:0 209 255;
+  --glow-x:72%;
+  --glow-y:50%;
+  --pool-y:86%;
+  --ps-progress:0;
+  --finish-frame:#8a83b8;
+  --finish-back:#251c45;
+  --end-dwell:calc(var(--stage-h) * .3); /* extra scroll on the last step: the flipped phone holds before the stage releases */
+}
+
+/* HUD and stage share one sticky range, so both release together when the showcase ends */
+.ps-hud{position:sticky;top:0;z-index:3;height:var(--stage-h);pointer-events:none}
+.ps-hud::before{content:"";position:absolute;inset:0 0 auto;height:88px;background:linear-gradient(rgb(10 10 15 / .85),transparent)}
+.ps-hud a,.ps-hud button{pointer-events:auto}
+
+.ps-stage{position:sticky;top:0;z-index:0;height:var(--stage-h);margin-top:calc(-1 * var(--stage-h));overflow:hidden}
+.ps-stage__bg{position:absolute;inset:0;background:
+  radial-gradient(34% 44% at var(--glow-x) var(--glow-y),rgb(var(--glow-a) / .36),transparent 72%),
+  radial-gradient(26% 32% at calc(var(--glow-x) + 8%) calc(var(--glow-y) + 16%),rgb(var(--glow-b) / .24),transparent 70%),
+  radial-gradient(16% 4% at var(--glow-x) var(--pool-y),rgb(var(--glow-a) / .5),transparent 72%),
+  radial-gradient(90% 60% at 10% 0%,#15132b,transparent 60%),
+  var(--bg)}
+.ps-stage__bg::after{content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgb(255 255 255 / .09) 1px,transparent 1.5px);background-size:24px 24px;
+  -webkit-mask-image:radial-gradient(42% 60% at var(--glow-x) 50%,#000,transparent 80%);
+  mask-image:radial-gradient(42% 60% at var(--glow-x) 50%,#000,transparent 80%)}
+
+.ps-visual{position:absolute;inset:0}
+.ps-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .45s var(--ease-out)}
+.ps[data-mode="3d"] .ps-canvas{opacity:1}
+
+.ps-fallback{position:absolute;top:50%;left:50%;height:min(76%,680px);width:auto;max-width:46%;
+  transform:translate(calc(-50% + 23vw),-50%);
+  filter:drop-shadow(0 40px 60px rgb(0 0 0 / .55));
+  transition:transform 1s var(--ease-out)}
+.ps[data-active="2"] .ps-fallback{transform:translate(calc(-50% - 23vw),-50%)}
+/* The placeholder leaves at once so it never doubles the 3D phone while the canvas fades in */
+.ps[data-mode="3d"] .ps-fallback{opacity:0;visibility:hidden;transition:none}
+.psfb-date{font-family:var(--font-display);font-size:11px;font-weight:500;fill:#fff;fill-opacity:.88}
+.psfb-time{font-family:var(--font-display);font-size:58px;font-weight:600;fill:#fff;letter-spacing:-1px}
+.psfb-title{font-family:var(--font-display);font-size:11px;font-weight:600;fill:#fff}
+.psfb-body{font-family:var(--font-body);font-size:10px;fill:#fff;fill-opacity:.82}
+
+/* ---------- Bar ---------- */
+.ps-bar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px clamp(16px,4vw,48px)}
+.ps-brand{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font:600 19px/1 var(--font-display);letter-spacing:-.02em;border-radius:12px}
+.ps-brand__mark{width:28px;height:28px}
+
+/* ---------- Buttons ---------- */
+.ps-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:0;border-radius:999px;
+  background:var(--violet-deep);color:#fff;font:600 15px/1 var(--font-display);letter-spacing:-.01em;text-decoration:none;cursor:pointer;
+  box-shadow:0 12px 32px -12px rgb(123 97 255 / .85),inset 0 1px 0 rgb(255 255 255 / .25);
+  transition:transform .2s var(--ease-out),background-color .2s,box-shadow .2s}
+.ps-btn:hover{background:#5A3DE8;box-shadow:0 16px 40px -12px rgb(123 97 255 / .95),inset 0 1px 0 rgb(255 255 255 / .3)}
+.ps-btn:active{transform:translateY(1px) scale(.98)}
+.ps-btn--small{min-height:40px;padding:0 18px;font-size:14px}
+.ps-btn--ghost{background:rgb(255 255 255 / .07);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .16)}
+.ps-btn--ghost:hover{background:rgb(255 255 255 / .12);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .28)}
+.ps-btn[data-state="loading"]{cursor:progress;background:#5A3DE8}
+.ps-btn[data-state="loading"]::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid rgb(255 255 255 / .3);border-top-color:#fff;animation:ps-spin .8s linear infinite}
+.ps-btn[data-state="reserved"]{background:#0b7f99;box-shadow:0 12px 32px -12px rgb(0 209 255 / .7),inset 0 1px 0 rgb(255 255 255 / .25)}
+.ps-btn[data-state="reserved"]::before{content:"";width:14px;height:8px;margin-top:-4px;border:solid #fff;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+@keyframes ps-spin{to{transform:rotate(360deg)}}
+
+/* ---------- Rail ---------- */
+/* Lives in the bar row (vertically centered on the 40px CTA), so captions crossing the bottom of the stage never pass under it */
+.ps-rail{position:absolute;left:50%;top:16px;transform:translateX(-50%)}
+.ps-rail ol{position:relative;display:flex;gap:4px;margin:0;padding:6px;list-style:none;border-radius:999px;overflow:hidden;
+  background:rgb(16 16 26 / .62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:inset 0 0 0 1px rgb(255 255 255 / .08),0 20px 40px -20px rgb(0 0 0 / .8)}
+.ps-rail ol::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
+  background:linear-gradient(90deg,var(--violet),var(--cyan),var(--pink));transform-origin:left;transform:scaleX(var(--ps-progress))}
+.ps-rail button{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;
+  color:var(--muted);font:500 13px/1 var(--font-display);cursor:pointer;transition:background-color .3s,color .3s}
+.ps-rail button:hover{color:var(--text);background:rgb(255 255 255 / .05)}
+.ps-rail button:focus-visible{outline-offset:-2px}
+.ps-rail button[aria-current]{background:rgb(255 255 255 / .1);color:var(--text)}
+.ps-rail__dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.55;transition:background-color .3s,box-shadow .3s,opacity .3s}
+.ps-rail button[aria-current] .ps-rail__dot{background:var(--tone);opacity:1;box-shadow:0 0 10px rgb(var(--tone-rgb) / .9)}
+
+/* ---------- Steps ---------- */
+.ps-steps{position:relative;z-index:1;margin-top:calc(-1 * var(--stage-h));pointer-events:none}
+.ps-step{display:flex;align-items:center;min-height:var(--stage-h);padding:112px clamp(24px,7vw,120px)}
+/* The dwell is bottom padding, so the last caption rests in the first screen of its step like the others */
+.ps-step:last-child{min-height:calc(var(--stage-h) + var(--end-dwell));padding-bottom:calc(var(--end-dwell) + 112px)}
+.ps-step--end{justify-content:flex-end}
+
+.ps-card{position:relative;width:min(480px,40vw);padding:clamp(24px,3vw,40px);border-radius:var(--radius-lg);pointer-events:auto;
+  background:linear-gradient(180deg,rgb(255 255 255 / .065),rgb(255 255 255 / .02));
+  -webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .08),0 40px 80px -40px rgb(0 0 0 / .7)}
+.ps-card::before{content:"";position:absolute;inset:0;padding:1px;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(160deg,rgb(var(--tone-rgb) / .6),transparent 45%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* --step-vis is written by the script: captions fade out once they scroll past their resting place */
+.ps[data-js] .ps-card{--card-a:var(--card-dim);opacity:calc(var(--card-a) * var(--step-vis,1));transform:translateY(var(--card-shift)) scale(.98);
+  transition:--card-a .6s var(--ease-out),transform .9s var(--ease-out)}
+.ps[data-js] .is-active .ps-card{--card-a:1;transform:none}
+.ps[data-js] .ps-step:focus-within .ps-card{--card-a:1;--step-vis:1;transform:none}
+
+.ps-step--intro .ps-card{width:min(620px,48vw);padding:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.ps-step--intro .ps-card::before{content:none}
+
+.ps-eyebrow{display:flex;align-items:center;gap:12px;color:var(--muted);font:500 14px/1.4 var(--font-display)}
+.ps-eyebrow--center{justify-content:center}
+.ps-badge{display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border-radius:999px;color:var(--text);font:600 12px/1 var(--font-display);letter-spacing:.06em;text-transform:uppercase;
+  background:linear-gradient(90deg,rgb(123 97 255 / .32),rgb(0 209 255 / .2));box-shadow:inset 0 0 0 1px rgb(255 255 255 / .14)}
+.ps-title{margin-top:24px;font-size:clamp(40px,6.4vw,88px);line-height:1;letter-spacing:-.045em}
+.ps-grad,.ps-buy__title{background:linear-gradient(100deg,#F5F5F7 0%,#C4B8FF 38%,#6FE3FF 68%,#FF8DB5 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ps-grad{display:inline-block}
+.ps-lead{margin-top:24px;max-width:44ch;color:var(--muted);font-size:clamp(17px,1.5vw,20px);line-height:1.6;text-wrap:pretty}
+.ps-chips{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 0;padding:0;list-style:none}
+.ps-chips li{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border-radius:999px;background:rgb(255 255 255 / .06);
+  box-shadow:inset 0 0 0 1px rgb(255 255 255 / .1);font:500 14px/1 var(--font-display);color:var(--text)}
+.ps-hint{display:flex;align-items:center;gap:12px;margin-top:40px;color:var(--muted);font:500 12px/1 var(--font-display);letter-spacing:.12em;text-transform:uppercase}
+.ps-hint__line{position:relative;width:48px;height:2px;border-radius:2px;background:rgb(255 255 255 / .14);overflow:hidden}
+.ps-hint__line::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--cyan),transparent);transform:translateX(-100%);animation:ps-hint 2.2s var(--ease-out) infinite}
+@keyframes ps-hint{to{transform:translateX(100%)}}
+
+.ps-kicker{display:flex;align-items:center;gap:12px;color:var(--tone);font:600 13px/1 var(--font-display);letter-spacing:.14em;text-transform:uppercase}
+.ps-kicker__num{display:inline-grid;place-items:center;min-width:36px;height:28px;padding:0 8px;border-radius:999px;background:rgb(var(--tone-rgb) / .16);letter-spacing:.04em}
+.ps-card h2{margin-top:16px;font-size:clamp(28px,3.4vw,46px);line-height:1.08;letter-spacing:-.035em;text-wrap:balance}
+.ps-copy{margin-top:16px;color:var(--muted);font-size:17px;line-height:1.65;text-wrap:pretty}
+.ps-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 0}
+.ps-stats div{display:flex;flex-direction:column-reverse;gap:4px;padding-top:16px;border-top:1px solid rgb(255 255 255 / .1)}
+.ps-stats dt{color:var(--muted);font-size:13px;line-height:1.4}
+.ps-stats dd{margin:0;font:600 clamp(24px,2.4vw,32px)/1.1 var(--font-display);letter-spacing:-.03em}
+
+.ps-finish{min-width:0;margin:24px 0 0;padding:0;border:0}
+.ps-finish legend{margin-bottom:12px;padding:0;color:var(--muted);font:600 12px/1 var(--font-display);letter-spacing:.14em;text-transform:uppercase}
+.ps-finish__opts{display:flex;flex-wrap:wrap;gap:8px}
+.ps-swatch{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 8px;border-radius:999px;
+  background:rgb(255 255 255 / .06);color:var(--text);font:500 14px/1 var(--font-body);cursor:pointer;transition:background-color .2s,box-shadow .2s}
+.ps-swatch:hover{background:rgb(255 255 255 / .1)}
+.ps-swatch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.ps-swatch__chip{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--sw-frame) 0 30%,var(--sw-back) 62%);box-shadow:inset 0 0 0 2px rgb(255 255 255 / .22)}
+.ps-swatch input:checked + .ps-swatch__chip{box-shadow:0 0 0 2px var(--bg),0 0 0 4px #fff}
+.ps-swatch:has(input:checked){background:rgb(255 255 255 / .14)}
+.ps-swatch input:focus-visible + .ps-swatch__chip{outline:2px solid #fff;outline-offset:5px}
+
+/* ---------- Buy ---------- */
+.ps-buy{position:relative;padding:clamp(96px,14vw,160px) clamp(16px,6vw,112px);overflow:hidden;
+  background:radial-gradient(60% 50% at 50% 0%,rgb(123 97 255 / .2),transparent 70%),radial-gradient(40% 40% at 85% 100%,rgb(255 77 141 / .12),transparent 70%),var(--bg)}
+.ps-buy__inner{max-width:1080px;margin:0 auto;text-align:center}
+.ps-buy__title{margin-top:24px;font-size:clamp(44px,9vw,136px);line-height:.98;letter-spacing:-.05em;overflow-wrap:anywhere}
+.ps-buy__lead{max-width:48ch;margin:24px auto 0;color:var(--muted);font-size:clamp(17px,1.6vw,20px);text-wrap:balance}
+.ps-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:40px}
+.ps-actions .ps-btn{min-width:176px}
+.ps-status{min-height:24px;margin-top:16px;color:#8FEBFF;font-size:15px}
+.ps-specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin:56px 0 0;padding:0;list-style:none;text-align:left}
+.ps-specs li{display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:var(--radius-md);
+  background:linear-gradient(180deg,rgb(255 255 255 / .06),rgb(255 255 255 / .02));box-shadow:inset 0 1px 0 rgb(255 255 255 / .08),0 30px 60px -40px rgb(0 0 0 / .8)}
+.ps-specs strong{font:600 32px/1 var(--font-display);letter-spacing:-.03em}
+.ps-specs span{color:var(--muted);font-size:14px}
+
+.ps-foot{padding:32px 16px;border-top:1px solid rgb(255 255 255 / .06);color:var(--muted);font-size:13px;text-align:center}
+
+/* ---------- Short wide screens: tighter captions so the tallest card fits between the bar and the fold ---------- */
+@media (min-width:760px) and (min-aspect-ratio:19/20) and (max-height:760px){
+  .ps-card{padding:28px}
+  .ps-title{font-size:clamp(40px,5.6vw,72px)}
+  .ps-card h2{margin-top:12px;font-size:clamp(26px,3vw,38px)}
+  .ps-copy{margin-top:12px;font-size:16px;line-height:1.55}
+  .ps-stats,.ps-finish{margin-top:16px}
+  .ps-stats div{padding-top:12px}
+  .ps-chips{margin-top:24px}
+  .ps-hint{margin-top:28px}
+}
+
+/* ---------- Narrow layouts: phone on top, captions below
+   (keep in sync with NARROW_QUERY, NARROW_TOP_PX, HEIGHT_NARROW and NARROW_CARD_GAP) ---------- */
+@media (max-width:759px),(max-aspect-ratio:19/20){
+  .ps{--glow-y:calc(76px + 18%);--pool-y:calc(88px + 36%)}
+  .ps-fallback,.ps[data-active="2"] .ps-fallback{top:76px;height:36%;max-width:86%;transform:translateX(-50%)}
+  .ps-rail{top:18px}
+  .ps-rail button{justify-content:center;min-width:32px;min-height:32px;padding:0}
+  .ps-rail__label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  .ps-step,.ps-step--end{align-items:flex-end;justify-content:stretch;padding:96px 16px 24px}
+  .ps-step:last-child{padding-bottom:calc(var(--end-dwell) + 24px)}
+  .ps-card,.ps-step--intro .ps-card{width:100%;padding:24px;background:rgb(12 12 20 / .78);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+    box-shadow:inset 0 1px 0 rgb(255 255 255 / .08),0 30px 60px -30px rgb(0 0 0 / .8)}
+  .ps-step--intro .ps-card::before{content:""}
+  .ps-title{margin-top:16px;font-size:clamp(34px,10vw,48px)}
+  .ps-lead{margin-top:12px;font-size:15px}
+  .ps-chips,.ps-hint{display:none}
+  .ps-card h2{margin-top:12px;font-size:clamp(24px,7vw,32px)}
+  .ps-copy{margin-top:12px;font-size:15px;line-height:1.55}
+  .ps-stats{margin-top:16px;gap:12px}
+  .ps-stats div{padding-top:12px}
+  .ps-finish{margin-top:16px}
+}
+/* Short phones: the stats repeat the copy, so they give way and the caption stays clear of the phone */
+@media (max-width:759px) and (max-height:740px),(max-aspect-ratio:19/20) and (max-height:740px){
+  .ps-stats{display:none}
+  .ps-card,.ps-step--intro .ps-card{padding:20px}
+  .ps-title{font-size:clamp(30px,9vw,40px)}
+  .ps-card h2{font-size:clamp(22px,6.4vw,26px)}
+  .ps-copy,.ps-lead{font-size:14.5px;line-height:1.5}
+  .ps-finish legend{margin-bottom:8px}
+}
+@media (max-width:479px){
+  .ps-bar__cta{display:none}
+  .ps-rail{left:auto;right:16px;transform:none}
+  .ps-swatch{padding:0 8px}
+  .ps-swatch__name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  .ps-hint__line::after{animation:none;transform:none;opacity:.6}
+  .ps-btn[data-state="loading"]::before{animation:none;border-color:rgb(255 255 255 / .7)}
+  .ps[data-js] .ps-card{transform:none;transition:--card-a .2s linear}
+  .ps-canvas,.ps-fallback{transition:none}
+  .ps-btn,.ps-rail button,.ps-rail__dot,.ps-swatch{transition:none}
+}

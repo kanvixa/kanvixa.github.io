@@ -109,5 +109,7 @@
       "Outside reduced motion the rotation never stops and there is no pause control.",
       "Not run in a browser by the author; not tested with a screen reader."
     ]
-  }
+  },
+  "fictionalContent": false,
+  "inventedNames": []
 }

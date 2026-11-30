@@ -1,0 +1,257 @@
+{
+  "slug": "feature-sticky-scroll",
+  "title": "Sticky Scroll Feature Story",
+  "kind": "section",
+  "category": "Feature Sections",
+  "description": "A four-step feature story for a fictional CRM: as the copy scrolls, a pinned product mockup changes state while the same contact card and deal value glide from the inbox to an enriched profile, a pipeline board and a quarterly forecast. Numbered step tabs fill with scroll progress and jump to any step. On screens up to 860 px wide the mockup pins above the copy, and the section ends with a validated trial sign-up form that has loading, error and success states.",
+  "tags": [
+    "sticky-scroll",
+    "scrollytelling",
+    "feature-section",
+    "shared-element-transition",
+    "scroll-progress",
+    "saas",
+    "crm",
+    "product-mockup",
+    "signup-form",
+    "responsive"
+  ],
+  "tier": {
+    "value": "L",
+    "reason": "Rich section with a scroll-driven state machine, shared elements interpolated through per-state custom properties, a scaled 560 x 440 artboard, jump navigation with arrow-key focus, a separate stacked layout under 860 px and a form with three states."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/feature-sticky-scroll/",
+    "files": [
+      "index.html",
+      "feature-sticky-scroll.css",
+      "feature-sticky-scroll.js",
+      "pt.js"
+    ],
+    "note": "Markup in index.html, all styles in feature-sticky-scroll.css, behavior in feature-sticky-scroll.js. The only external request is the Google Fonts stylesheet for Bricolage Grotesque. pt.js and ../i18n.js provide the storefront's Brazilian Portuguese view; the script calls window.kxT only when it exists."
+  },
+  "files": [
+    {
+      "path": "sections/{{brand}}/feature-sticky-scroll.tsx",
+      "from": "index.html, feature-sticky-scroll.js",
+      "role": "the section markup (header, step tabs, device artboard with all four states, step articles, trial form, fine print) and an effect that runs the sticky story and the form logic on the component's root and returns their cleanup (extension follows the detected stack)"
+    },
+    {
+      "path": "sections/{{brand}}/feature-sticky-scroll.css",
+      "from": "feature-sticky-scroll.css",
+      "role": "the .fs tokens, layout, artboard, per-state rules, keyframes, the 860 px and 520 px breakpoints and the reduced-motion overrides, as global CSS without the demo's html and body rules (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Bricolage Grotesque (Google Fonts)",
+      "version": "Google Fonts css2, axes opsz 12..96 and wght 600..800, display=swap",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+    }
+  ],
+  "props": [
+    {
+      "name": "ROOT_SELECTOR / FORM_SELECTOR",
+      "where": "feature-sticky-scroll.js",
+      "type": "string",
+      "default": "'[data-sticky-story]' / '[data-trial-form]'"
+    },
+    {
+      "name": "ART_WIDTH",
+      "where": "feature-sticky-scroll.js",
+      "type": "number (px)",
+      "default": "560",
+      "note": "Coupled with .fs-art width 560px and height 440px, .fs-viewport height calc(440px * var(--k,1)) and --fs-art-ratio 1.2727 in the CSS."
+    },
+    {
+      "name": "STACK_QUERY",
+      "where": "feature-sticky-scroll.js",
+      "type": "media query string",
+      "default": "'(max-width: 860px)'",
+      "note": "Must match the @media (max-width:860px) block in the CSS."
+    },
+    {
+      "name": "ACTIVE_LINE / STACKED_LINE",
+      "where": "feature-sticky-scroll.js",
+      "type": "number 0 to 1",
+      "default": "0.5 / 0.4",
+      "note": "Fraction of the viewport (wide) or of the space below the pinned visual (stacked) a step's top must pass to become active."
+    },
+    {
+      "name": "JUMP_LEAD / STACKED_GAP",
+      "where": "feature-sticky-scroll.js",
+      "type": "number (px)",
+      "default": "24 / 16",
+      "note": "Where a step lands after a tab jump: above the active line on wide screens, below the pinned visual on phones."
+    },
+    {
+      "name": "JUMP_RELEASE_MS",
+      "where": "feature-sticky-scroll.js",
+      "type": "number (ms)",
+      "default": "1600",
+      "note": "Longest time scroll-driven state changes are ignored during a tab jump."
+    },
+    {
+      "name": "GLIDE_MS",
+      "where": "feature-sticky-scroll.js",
+      "type": "number (ms)",
+      "default": "800",
+      "note": "How long .is-gliding (the lifted contact-card shadow) stays on; pairs with --fs-glide 720ms plus --fs-glide-delay 60ms."
+    },
+    {
+      "name": "LOADING_MS",
+      "where": "feature-sticky-scroll.js",
+      "type": "number (ms)",
+      "default": "900",
+      "note": "Duration of the simulated trial sign-up; no request is sent."
+    },
+    {
+      "name": "EMAIL_PATTERN",
+      "where": "feature-sticky-scroll.js",
+      "type": "RegExp",
+      "default": "/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/"
+    },
+    {
+      "name": "STATE_LABELS",
+      "where": "feature-sticky-scroll.js",
+      "type": "string[4]",
+      "default": "'Brellow inbox showing a new lead from Lena Marsh at Kestrova Logistics', \"Lena Marsh's profile, filled in automatically with company details and recent activity\", \"Pipeline board where Lena Marsh's $48,000 deal has moved to Proposal\", \"Q3 forecast of $412,600, 18% above plan, with Lena Marsh's deal at the top\"",
+      "note": "aria-label of .fs-device per state. The first entry is also the initial aria-label in index.html; the Portuguese versions are in pt.js."
+    },
+    {
+      "name": "data-state",
+      "where": "index.html, .fs-visual",
+      "type": "\"1\" to \"4\"",
+      "default": "\"1\"",
+      "note": "Set by the script; every per-state rule in the CSS keys off .fs-visual[data-state]. Four steps, four tabs, four STATE_LABELS and the four data-state rule sets are coupled."
+    },
+    {
+      "name": "--fs-paper / --fs-ink / --fs-muted / --fs-faint / --fs-surface / --fs-sunk",
+      "where": "feature-sticky-scroll.css, .fs",
+      "type": "CSS color",
+      "default": "#F6F5F2 / #1C1917 / #57534E / #6E6863 / #FFFFFF / #F7F6F3",
+      "note": "The stacked-layout fade under the pinned visual repeats --fs-paper as rgba(246,245,242,0)."
+    },
+    {
+      "name": "--fs-accent / --fs-accent-ink / --fs-accent-soft",
+      "where": "feature-sticky-scroll.css, .fs",
+      "type": "CSS color",
+      "default": "#EA580C / #C2410C / #FFF1E6",
+      "note": "The same orange is also written as literals: #FB923C and #C2410C in gradients, rgba(234,88,12,...) and rgba(194,65,12,...) in shadows, #FED7AA selection and deal dot, #9A3412 button hover, and #EA580C in the logo SVG and the #fs-chart-fill gradient stops in index.html."
+    },
+    {
+      "name": "--fs-cyan / --fs-cyan-ink / --fs-cyan-soft",
+      "where": "feature-sticky-scroll.css, .fs",
+      "type": "CSS color",
+      "default": "#0891B2 / #0E7490 / #E3F4F8",
+      "note": "Also written as rgba(8,145,178,...) in the plinth glow, legend and forecast band."
+    },
+    {
+      "name": "--fs-font / --fs-display",
+      "where": "feature-sticky-scroll.css, .fs",
+      "type": "font-family list",
+      "default": "system stack / \"Bricolage Grotesque\", var(--fs-font)"
+    },
+    {
+      "name": "--fs-max / --fs-pad / --fs-device-max",
+      "where": "feature-sticky-scroll.css, .fs",
+      "type": "CSS length",
+      "default": "1240px / clamp(16px,4vw,48px) / 620px"
+    },
+    {
+      "name": "--fs-device-w",
+      "where": "feature-sticky-scroll.css, .fs",
+      "type": "CSS length",
+      "default": "max(min(240px,100%),min(100%,var(--fs-device-max),calc((100vh - 220px) * var(--fs-art-ratio)))); at 860px and below max(min(200px,100%),min(100%,560px,calc((56vh - 104px) * var(--fs-art-ratio))))"
+    },
+    {
+      "name": "--fs-tilt",
+      "where": "feature-sticky-scroll.css, .fs",
+      "type": "number",
+      "default": "1 (0.5 at 860px and below)",
+      "note": "Multiplies the plinth rotation and drift (--pr, --px, --py per data-state)."
+    },
+    {
+      "name": "--fs-ease / --fs-ease-in",
+      "where": "feature-sticky-scroll.css, .fs",
+      "type": "CSS easing",
+      "default": "cubic-bezier(.22,1,.36,1) / cubic-bezier(.4,0,1,1)"
+    },
+    {
+      "name": "--fs-glide / --fs-glide-delay",
+      "where": "feature-sticky-scroll.css, .fs",
+      "type": "CSS time",
+      "default": "720ms / 60ms",
+      "note": "Shared elements (contact card, deal pill, nav pill) and the plinth. The deal pill starts at --fs-glide-delay * 2.2."
+    },
+    {
+      "name": "--fs-fade-out / --fs-fade-in / --fs-in-delay / --fs-stagger / --fs-rise",
+      "where": "feature-sticky-scroll.css, .fs",
+      "type": "CSS time / length",
+      "default": "180ms / 420ms / 200ms / 45ms / 8px",
+      "note": "State content uses --d on each element times --fs-stagger."
+    },
+    {
+      "name": "--fs-resolve / --fs-draw",
+      "where": "feature-sticky-scroll.css, .fs",
+      "type": "CSS time",
+      "default": "380ms / 1000ms",
+      "note": "Skeleton-to-value delay in the enrichment fields; forecast line draw time."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the CSS sets --fs-glide, --fs-glide-delay, --fs-in-delay, --fs-stagger, --fs-resolve and --fs-draw to 0ms, --fs-rise to 0px and --fs-fade-out and --fs-fade-in to 200ms. The contact card, deal pill, nav pill and plinth jump straight to each state's position, state content crossfades in 200 ms without rising or staggering, the enrichment values replace their skeletons with short fades, and the forecast line and range band appear at once while the fill, midline and end dot fade in (0.3 to 0.6 s). The New lead pulse and the button spinner do not animate, the tab width transition is removed, the script does not add the is-gliding shadow, and tab clicks scroll instantly (scrollTo behavior 'auto'). Step text colors still fade over 0.4 s, and the step and tab progress bars still follow the scroll position.",
+    "other": [
+      "The section is labelled by its h2; each step is an article labelled by its h3.",
+      "The step indicator is a nav labelled 'Feature steps' with an ordered list of native buttons; the active one has aria-current=\"step\". Enter or Space jumps to the step; ArrowLeft and ArrowRight (wrapping), Home and End move focus between the tab buttons.",
+      "The product mockup is one role=\"img\" element whose aria-label is replaced from STATE_LABELS on every state change; decorative SVGs, the plinth and the tab bars are aria-hidden.",
+      "The email input has a visually hidden label and aria-describedby pointing to a role=\"status\" aria-live=\"polite\" message. An invalid address sets aria-invalid=\"true\", shows an error message and returns focus to the input; while loading the button gets aria-disabled=\"true\".",
+      ":focus-visible shows a 2px outline in --fs-accent-ink with a 3px offset; tabs use --fs-accent with a 4px offset and the submit button uses --fs-ink.",
+      "Body text #57534E on #F6F5F2 is about 7:1; white on the #C2410C button is about 5.2:1.",
+      "The New lead pulse is paused while the section is off screen (IntersectionObserver) or the tab is hidden; there is no continuous animation loop, the script only schedules one frame per scroll, resize or observer callback."
+    ],
+    "gaps": [
+      "Not tested with a screen reader.",
+      "All four step buttons stay in the Tab order; arrow keys move focus but there is no roving tabindex.",
+      "Names and figures inside the mockup are only exposed through the per-state aria-label summary.",
+      "The artboard is scaled with a transform; at 375 px wide it renders at about 0.6 of its size, so its 11 to 14 px text appears smaller.",
+      "Without JavaScript the mockup stays on state 1 at its unscaled 560 px width, clipped by the device frame; the tabs do nothing and the form, which has no action, submits to the current URL.",
+      "Without IntersectionObserver the scroll handler always runs and the pulse is paused only when the tab is hidden.",
+      "The wide-screen sticky panel is 100vh tall, which can shift with mobile browser toolbars.",
+      "At 520 px and below the active tab widens through :has(); browsers without :has() keep equal widths.",
+      "The trial form is simulated: no request is sent and it always succeeds after LOADING_MS."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Brellow",
+    "Brellow CRM",
+    "Lena Marsh",
+    "Kestrova Logistics",
+    "Tomas Brandt",
+    "Quarnby & Co",
+    "Ines Vale",
+    "Salvenn Studio",
+    "Arjun Mehta",
+    "Tidewyn Health",
+    "Priya Nand",
+    "Glimmet Dental",
+    "Mara Quist",
+    "Paylorn",
+    "Shipvoro",
+    "Ledgrin",
+    "Lia Moraes",
+    "Kestrova Logística",
+    "Tomás Barros",
+    "Quarnby & Cia",
+    "Inês Vale",
+    "Estúdio Salvenn",
+    "André Mota",
+    "Clínica Tidewyn",
+    "Paula Nery",
+    "Glimmet Odonto",
+    "Mara Quintas"
+  ]
+}

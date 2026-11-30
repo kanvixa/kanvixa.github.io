@@ -1,0 +1,256 @@
+{
+  "slug": "player-card-flip-stats",
+  "title": "Player Trading Card that Flips to Stats",
+  "kind": "component",
+  "category": "Cards",
+  "description": "Collectible basketball cards with a foil sheen, glare and sparkle that follow the pointer while the card tilts in 3D, then flip on click, tap, Enter or Space to a stats back with a season stat line, a hexagon attribute radar and a career sparkline. The demo shows three rarities (Base, Holo Rare, Gold Signature with a drawn-in autograph), and all the artwork is inline SVG. On touch screens an idle sheen drifts across the cards, and each flip to the back redraws the radar and the sparkline.",
+  "tags": [
+    "card",
+    "trading-card",
+    "flip",
+    "3d-tilt",
+    "foil",
+    "holographic",
+    "stats",
+    "radar-chart",
+    "sparkline",
+    "sports"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "One component with real logic: an eased requestAnimationFrame tilt and sheen loop driven by CSS custom properties, a touch idle mode, an accessible flip button, and SVG radar and sparkline charts built from data attributes, with a destroy function."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/player-card-flip-stats/",
+    "files": [
+      "index.html",
+      "player-card-flip-stats.css",
+      "player-card-flip-stats.js",
+      "pt.js"
+    ],
+    "note": "index.html holds the shared SVG sprite (#pc-court, #pc-hoop, #pc-bust, #pc-band, #pc-ball) and the markup of the three cards. Styles are in player-card-flip-stats.css. The script builds the radar and sparkline SVGs and exports nothing; it calls initPlayerCards(document) at the end, which returns a destroy function. pt.js and the shared ../i18n.js provide the Brazilian Portuguese version. The Anton font from Google Fonts is the only external request."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/player-card-flip-stats.tsx",
+      "from": "player-card-flip-stats.js",
+      "role": "the card component: front and back markup from index.html, plus an effect that runs initPlayerCards on the component root and calls the returned destroy on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/player-card-sprite.tsx",
+      "from": "index.html",
+      "role": "the hidden <svg class=\"pc-sprite\"> with the five <defs> symbols the cards reference through <use>, rendered once per page"
+    },
+    {
+      "path": "components/{{brand}}/player-cards.data.ts",
+      "from": "index.html",
+      "role": "the three demo players: name, number, position, team key and name, rarity, serial, five season stats with abbreviation and title, games, six radar values, career PPG values, seasons and scouting note"
+    },
+    {
+      "path": "components/{{brand}}/player-card-flip-stats.css",
+      "from": "player-card-flip-stats.css",
+      "role": "card shell, faces, foil and glare layers, rarity and team themes, radar and sparkline styles, the three keyframes and the reduced-motion block, as global CSS (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Anton (Google Fonts)",
+      "version": "weight 400, served by the Google Fonts css2 API with display=swap; Google Fonts publishes no version number",
+      "license": "SIL Open Font License 1.1",
+      "url": "https://fonts.google.com/specimen/Anton"
+    }
+  ],
+  "props": [
+    {
+      "name": "--card-w",
+      "where": "player-card-flip-stats.css, :root (applied to .slot)",
+      "type": "CSS length",
+      "default": "clamp(260px, min(24vw, 42vh), 340px)",
+      "note": "Below 640px the slot becomes min(340px, 100%). The card is aspect-ratio 5 / 7 and everything inside scales with its width (1em = 5.3334cqi, 16px at 300px wide)."
+    },
+    {
+      "name": "--card-gap",
+      "where": "player-card-flip-stats.css, :root",
+      "type": "CSS length",
+      "default": "clamp(32px, 4vw, 56px)"
+    },
+    {
+      "name": "--card-radius",
+      "where": "player-card-flip-stats.css, :root",
+      "type": "CSS length",
+      "default": "1em"
+    },
+    {
+      "name": "--tilt-lift",
+      "where": "player-card-flip-stats.css, :root",
+      "type": "CSS length",
+      "default": "14px",
+      "note": "How far the card rises toward the viewer, multiplied by --active."
+    },
+    {
+      "name": "--flip-ms / --ease-flip",
+      "where": "player-card-flip-stats.css, :root",
+      "type": "CSS time / easing",
+      "default": "820ms / cubic-bezier(.34, 1.28, .5, 1)",
+      "note": "The radar and sparkline transition delays (260ms to 1200ms) are timed against this flip; change them together."
+    },
+    {
+      "name": "--stagger",
+      "where": "player-card-flip-stats.css, :root",
+      "type": "CSS time",
+      "default": "160ms",
+      "note": "Multiplied by the inline --i of each card (0, 1, 2) for the entry rise, the shine sweep (+320ms) and the autograph (+700ms)."
+    },
+    {
+      "name": "--ease-out / --ease-pop",
+      "where": "player-card-flip-stats.css, :root",
+      "type": "CSS easing",
+      "default": "cubic-bezier(.16, 1, .3, 1) / cubic-bezier(.34, 1.56, .64, 1)"
+    },
+    {
+      "name": "--ink / --text / --muted / --pink / --cyan / --gold / --focus",
+      "where": "player-card-flip-stats.css, :root",
+      "type": "CSS color",
+      "default": "#0B0A1A / #E8E6FF / #ABA7D4 / #FF7AE6 / #5CF2FF / #FFD86B / #5CF2FF"
+    },
+    {
+      "name": "--font-display / --font-ui",
+      "where": "player-card-flip-stats.css, :root",
+      "type": "font-family list",
+      "default": "\"Anton\", Impact, \"Arial Narrow Bold\", sans-serif / system UI stack"
+    },
+    {
+      "name": "data-rarity",
+      "where": "index.html, on the .slot figure that wraps each card",
+      "type": "\"base\" | \"holo\" | \"gold\"",
+      "default": "base, holo, gold (one per demo card)",
+      "note": "Each rarity sets --frame, --frame-size, --serial-bg, --plate-bg, --plate-name, --plate-meta, --foil-grad, --foil-blend, --foil-amt, --sparkle-amt, --glare-amt, --spark-a, --spark-b (holo and gold), --back-bg, --back-text, --back-muted, --back-chip, --back-accent, --glow, --chip, --dot and --dot-glow."
+    },
+    {
+      "name": "data-team",
+      "where": "index.html, on .pcard",
+      "type": "\"starwicks\" | \"tidecallers\" | \"embercats\"",
+      "default": "starwicks (Base), tidecallers (Holo Rare), embercats (Gold Signature)",
+      "note": "Each team sets --art, --team-a, --team-b, --team-c, --stripe-ink, --fig, --rim, --jersey, --trim, --ball, --hoop and --court."
+    },
+    {
+      "name": "data-player",
+      "where": "index.html, on .pcard",
+      "type": "string",
+      "default": "\"Tavi Rendell\", \"Marlo Keene\", \"Ines Valcourt\"",
+      "note": "Appended to the flip button label, for example \"Show stats: Marlo Keene\"."
+    },
+    {
+      "name": "data-values (radar)",
+      "where": "index.html, on [data-radar]",
+      "type": "six comma-separated numbers, clamped to 0-100",
+      "default": "\"78,94,81,52,84,91\", \"90,74,77,81,96,85\", \"72,70,93,95,82,88\"",
+      "note": "Order follows RADAR_AXES."
+    },
+    {
+      "name": "data-values (sparkline)",
+      "where": "index.html, on [data-spark]",
+      "type": "comma-separated numbers, one per season",
+      "default": "\"9.8,12.4,15.1,17.0,18.6\" (5), \"12.1,16.4,19.8,22.5,25.0,27.4\" (6), \"8.2,11.9,14.6,17.3,19.5,20.4,21.8\" (7)",
+      "note": "The last value should match the .career__now data-num and the season count in .career__label."
+    },
+    {
+      "name": "data-num",
+      "where": "index.html, on stat values and .career__now",
+      "type": "decimal string",
+      "default": "for example \"18.6\"",
+      "note": "Rewritten with toLocaleString, keeping the decimals of the markup (decimal comma in Portuguese)."
+    },
+    {
+      "name": "CARD_SELECTOR / FLIPPED_CLASS / DRAWN_CLASS",
+      "where": "player-card-flip-stats.js",
+      "type": "string",
+      "default": "'[data-player-card]' / 'is-flipped' / 'is-drawn'",
+      "note": "Both classes are also styled in the CSS. Put is-flipped on a card in the markup to start on the stats side (the Base card does)."
+    },
+    {
+      "name": "MAX_TILT_DEG",
+      "where": "player-card-flip-stats.js",
+      "type": "number (degrees)",
+      "default": "12"
+    },
+    {
+      "name": "FOCUS_POINT / FOCUS_ACTIVE",
+      "where": "player-card-flip-stats.js",
+      "type": "[x%, y%] / number 0-1",
+      "default": "[30, 22] / 0.8",
+      "note": "Sheen position and strength while the flip button has keyboard focus."
+    },
+    {
+      "name": "EASE / SETTLE",
+      "where": "player-card-flip-stats.js",
+      "type": "number",
+      "default": "0.14 / 0.02"
+    },
+    {
+      "name": "IDLE_PERIOD_MS / IDLE_TILT_DEG / IDLE_ACTIVE / IDLE_PHASE_STEP",
+      "where": "player-card-flip-stats.js",
+      "type": "number",
+      "default": "7200 / 3.5 / 0.45 / 2.2",
+      "note": "The idle sheen loop runs only when (hover: hover) and (pointer: fine) does not match and reduced motion is off."
+    },
+    {
+      "name": "REST",
+      "where": "player-card-flip-stats.js",
+      "type": "object",
+      "default": "{ px: 38, py: 26, rx: 0, ry: 0, active: 0 }",
+      "note": "Must match the initial --px: 38 and --py: 26 on .pcard in the CSS."
+    },
+    {
+      "name": "RADAR_AXES / RADAR_LABELS",
+      "where": "player-card-flip-stats.js",
+      "type": "string[] / placement objects",
+      "default": "['Shooting', 'Passing', 'Defense', 'Rebounding', 'Athleticism', 'IQ'] / six entries",
+      "note": "vertex() places axes at 60-degree steps, so the radar is fixed at six axes; both arrays and every radar data-values list must keep six entries."
+    },
+    {
+      "name": "RADAR_RADIUS / RADAR_RINGS / RADAR_VIEWBOX",
+      "where": "player-card-flip-stats.js",
+      "type": "number / number / string",
+      "default": "56 / 4 / '-122 -80 244 160'"
+    },
+    {
+      "name": "SPARK_W / SPARK_H / SPARK_PAD",
+      "where": "player-card-flip-stats.js",
+      "type": "number",
+      "default": "120 / 34 / 4"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the entry rise, the shine sweep and the autograph draw-in are removed (the autograph shows complete), the card does not tilt or lift, the number and artwork parallax and the sparkle drift are removed, the flip is instant, and the radar and sparkline appear fully drawn. The script skips easing and the idle sheen loop on touch screens; foil, glare and the halo still jump to follow the pointer position without animation.",
+    "other": [
+      "Each card is flipped by a native <button class=\"pcard__hit\"> covering the card, so click, Enter and Space work; its aria-label is set by the script to \"Show stats: <player>\" or \"Show front: <player>\".",
+      "The hidden face gets aria-hidden=\"true\" and the visible face aria-hidden=\"false\" on every flip.",
+      "The radar and the sparkline hosts get role=\"img\" and an aria-label that lists every value; the drawn SVGs are aria-hidden.",
+      "Stat abbreviations are <abbr> elements with a title (for example \"Points per game\").",
+      "All artwork is inline SVG marked aria-hidden with focusable=\"false\".",
+      ":focus-visible on the flip button shows a 3px solid #5CF2FF outline with a 6px offset; keyboard focus also places the sheen at a fixed point.",
+      "Page text #E8E6FF and #ABA7D4 on #0B0A1A (calculated contrast above 15:1 and about 8.6:1).",
+      "The animation loop pauses when the tab is hidden and skips cards outside the viewport (IntersectionObserver, 64px margin)."
+    ],
+    "gaps": [
+      "On touch screens the idle sheen loops for as long as a card is visible, with no pause control outside reduced motion.",
+      "Keyboard users get a fixed sheen on focus but cannot tilt the card.",
+      "Browsers without container query units keep the card internals at 16px per em, so the card does not scale its contents.",
+      "Browsers without :has() show no press-down scale.",
+      "Without IntersectionObserver every card counts as visible and the idle loop keeps running for all of them.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Tavi Rendell",
+    "Marlo Keene",
+    "Ines Valcourt",
+    "Kestrel Bay Starwicks",
+    "Saltmere Tidecallers",
+    "Highwater Embercats",
+    "Glintora Series '26"
+  ]
+}

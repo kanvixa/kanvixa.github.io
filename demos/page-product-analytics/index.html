@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ondalyt · Product analytics that shows why users stay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
+<link rel="stylesheet" href="page-product-analytics.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-chev" viewBox="0 0 12 12"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 20 20"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m14 14 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.6-3.7M13 2.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-brand" viewBox="0 0 32 32">
+    <defs><linearGradient id="lg-brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F46E5"/><stop offset="1" stop-color="#0EA5A4"/></linearGradient></defs>
+    <rect width="32" height="32" rx="9" fill="url(#lg-brand)"/>
+    <path d="M9 23v-4M14.5 23v-8.5M20 23v-12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="24.5" cy="9" r="2.6" fill="#F59E0B"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr" data-header>
+  <div class="wrap hdr__in">
+    <a class="brand" href="#top" aria-label="Ondalyt home">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-brand"/></svg>
+      <span>Ondalyt</span>
+    </a>
+
+    <button class="hdr__burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" data-nav-toggle>
+      <span class="hdr__burger-lines" aria-hidden="true"></span>
+    </button>
+
+    <nav class="nav" id="site-nav" aria-label="Main" data-nav>
+      <ul class="nav__list">
+        <li class="nav__item">
+          <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="menu-product" data-menu-trigger>Product<svg class="nav__chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+          <div class="mega" id="menu-product">
+            <div class="mega__grid">
+              <div class="mega__col">
+                <p class="mega__label">Analyze</p>
+                <ul class="mega__links">
+                  <li><a class="mega__link" href="#tour"><span class="mega__ico" style="--c:#4F46E5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V18l-4 2v-7.5z"/></svg></span><span class="mega__txt"><strong>Funnels</strong><small>Find the step where trials stall</small></span></a></li>
+                  <li><a class="mega__link" href="#tour"><span class="mega__ico" style="--c:#0EA5A4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></span><span class="mega__txt"><strong>Retention</strong><small>Cohorts that refresh every hour</small></span></a></li>
+                  <li><a class="mega__link" href="#tour"><span class="mega__ico" style="--c:#B45309"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h5a4 4 0 0 1 4 4v2a4 4 0 0 0 4 4h1M5 7a1.5 1.5 0 1 0 0 .01M19 17a1.5 1.5 0 1 0 0 .01"/></svg></span><span class="mega__txt"><strong>Journeys</strong><small>Paths users take after sign-up</small></span></a></li>
+                </ul>
+              </div>
+              <div class="mega__col">
+                <p class="mega__label">Collect and govern</p>
+                <ul class="mega__links">
+                  <li><a class="mega__link" href="#explorer"><span class="mega__ico" style="--c:#7C3AED"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20.5 20.5 16 16"/></svg></span><span class="mega__txt"><strong>Event explorer</strong><small>Search the live stream as you type</small></span></a></li>
+                  <li><a class="mega__link" href="#integrations"><span class="mega__ico" style="--c:#0284C7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0zM12 16v5"/></svg></span><span class="mega__txt"><strong>Integrations</strong><small>12 sources and destinations</small></span></a></li>
+                  <li><a class="mega__link" href="#pricing"><span class="mega__ico" style="--c:#111827"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><span class="mega__txt"><strong>Data governance</strong><small>PII masking and schema checks</small></span></a></li>
+                </ul>
+              </div>
+              <a class="mega__promo" href="#explorer">
+                <span class="mega__tag">New in 4.2</span>
+                <strong class="mega__promo-title">Ask your events a question</strong>
+                <span class="mega__promo-text">Type a question in plain English and get a chart back in under a second.</span>
+                <svg class="mega__spark" viewBox="0 0 200 60" aria-hidden="true"><path d="M0 52 C30 48 40 32 70 35 S118 14 148 20 S184 8 200 5"/></svg>
+                <span class="mega__more">Open the explorer<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              </a>
+            </div>
+          </div>
+        </li>
+        <li class="nav__item nav__item--rel">
+          <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="menu-solutions" data-menu-trigger>Solutions<svg class="nav__chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+          <div class="mega mega--sm" id="menu-solutions">
+            <ul class="mega__links">
+              <li><a class="mega__link" href="#tour"><span class="mega__ico" style="--c:#4F46E5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg></span><span class="mega__txt"><strong>Product managers</strong><small>Prove which release moved the metric</small></span></a></li>
+              <li><a class="mega__link" href="#explorer"><span class="mega__ico" style="--c:#0EA5A4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 10 12l4 4 6-8M15 8h5v5"/></svg></span><span class="mega__txt"><strong>Growth teams</strong><small>Find and fix leaks in activation</small></span></a></li>
+              <li><a class="mega__link" href="#integrations"><span class="mega__ico" style="--c:#B45309"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zm0 0v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span class="mega__txt"><strong>Data engineers</strong><small>Govern events without a ticket queue</small></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a class="nav__link" href="#pricing">Pricing</a></li>
+        <li><a class="nav__link" href="#customers">Customers</a></li>
+      </ul>
+      <div class="nav__cta">
+        <a class="btn btn--ghost" href="#pricing">Sign in</a>
+        <a class="btn btn--primary" href="#pricing">Start free</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ---------- Hero ---------- -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="wrap hero__in">
+      <div class="hero__copy">
+        <a class="pill" href="#explorer"><span class="pill__tag">New</span><span>Plain-English event search is live</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <h1 id="hero-title" class="display"><span class="h1__a">See exactly why</span> <span class="h1__b">your users stay.</span></h1>
+        <p class="lede">Ondalyt turns raw product events into funnels, cohorts and journeys your whole team can read. Ship on Monday, know by Friday whether retention moved.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--primary btn--lg" href="#pricing">Start free<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--soft btn--lg" href="#tour">Take the tour</a>
+        </div>
+        <p class="hero__note">Free up to 1M events a month. No credit card.</p>
+        <ul class="hero__proof">
+          <li><strong>2.1B</strong><span>events a day</span></li>
+          <li><strong>290 ms</strong><span>median query time</span></li>
+          <li><strong>SOC 2</strong><span>Type II audited</span></li>
+        </ul>
+      </div>
+
+      <div class="dash" role="group" aria-label="Live dashboard preview">
+        <div class="dash__bar">
+          <span class="dash__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="dash__ws">Tidevane · Mobile app</span>
+          <span class="dash__chips">
+            <span class="chip">Last 30 days</span>
+            <span class="chip chip--live"><i class="live-dot" aria-hidden="true"></i>Live</span>
+          </span>
+        </div>
+
+        <div class="dash__grid">
+          <div class="panel panel--chart">
+            <div class="panel__hd">
+              <div>
+                <p class="panel__kicker">Weekly active users</p>
+                <p class="kpi"><span class="kpi__num" data-kpi></span><span class="kpi__delta" data-kpi-delta></span></p>
+              </div>
+              <ul class="legend">
+                <li><i class="sw sw--indigo" aria-hidden="true"></i>This period</li>
+                <li><i class="sw sw--teal" aria-hidden="true"></i>Previous period</li>
+              </ul>
+            </div>
+            <div class="chart"><canvas data-line-chart role="img" aria-label="Line chart of weekly active users over the last 30 days, running about 12 percent above the previous period"></canvas></div>
+          </div>
+
+          <div class="panel panel--funnel">
+            <div class="panel__hd">
+              <p class="panel__kicker">Trial to paid</p>
+              <p class="panel__badge" data-funnel-total></p>
+            </div>
+            <ol class="funnel" data-funnel></ol>
+          </div>
+
+          <div class="panel panel--cohort">
+            <div class="panel__hd">
+              <div>
+                <p class="panel__kicker">Retention by signup week</p>
+                <p class="panel__sub">Share of each cohort still active</p>
+              </div>
+              <div class="cohort-tools">
+                <span class="scale" aria-hidden="true"><span>0%</span><i></i><span>100%</span></span>
+                <button class="icon-btn" type="button" aria-label="Replay the fill animation" data-cohort-replay><svg aria-hidden="true"><use href="#i-replay"/></svg></button>
+              </div>
+            </div>
+            <table class="cohort" data-cohort>
+              <caption class="sr-only">Share of each weekly signup cohort still active, by week since signup</caption>
+              <thead><tr><th scope="col" class="cohort__corner">Cohort</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <p class="cohort__readout" data-cohort-readout aria-live="polite">Hover a cell or use the arrow keys to compare cohorts.</p>
+          </div>
+        </div>
+
+        <p class="dash__insight"><span class="dash__insight-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 11 7 7l2.5 2.5L13 5M10 5h3v3"/></svg></span><strong>+11 pts</strong><span>week 2 retention since onboarding v3</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- Customer logos ---------- -->
+  <section class="logos" aria-labelledby="logos-title">
+    <div class="wrap">
+      <h2 id="logos-title" class="logos__title">Trusted by product teams at more than 2,400 companies</h2>
+      <ul class="logos__row">
+        <li class="logo"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 17c4 0 4-6 8-6s4 6 8 6 4-6 8-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span>Tidevane</span></li>
+        <li class="logo"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="5.5" fill="currentColor"/><path d="M14 2v4M14 22v4M2 14h4M22 14h4M5.5 5.5l2.8 2.8M19.7 19.7l2.8 2.8M5.5 22.5l2.8-2.8M19.7 8.3l2.8-2.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Glintmere</span></li>
+        <li class="logo"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2 26 14 14 26 2 14z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M14 2v24" stroke="currentColor" stroke-width="2.2"/></svg><span>Kestrova</span></li>
+        <li class="logo"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M1 24 9.5 9l5.5 8 4-5L27 24z" fill="currentColor"/></svg><span>Skarnvik</span></li>
+        <li class="logo"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 22a10 10 0 0 1 20 0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="22" r="2.6" fill="currentColor"/></svg><span>Halvarc</span></li>
+        <li class="logo"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2.5 24.5 8.5v11L14 25.5 3.5 19.5v-11z" fill="currentColor"/><path d="M17.6 11a4.3 4.3 0 1 0 0 6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><span>Cindrapay</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ---------- Feature tour ---------- -->
+  <section class="tour section" id="tour" aria-labelledby="tour-title">
+    <div class="wrap">
+      <header class="sec-hd sec-hd--split">
+        <p class="eyebrow">Feature tour</p>
+        <h2 id="tour-title" class="h2">Three questions, answered before stand-up</h2>
+        <p class="sec-lede">Funnels, retention and journeys share one event model, so a drop in one view links straight to the users and paths behind it.</p>
+      </header>
+
+      <div class="tabs" data-tabs>
+        <div class="tabs__list" role="tablist" aria-label="Ondalyt features">
+          <span class="tabs__ind" data-tabs-ind aria-hidden="true"></span>
+          <button class="tab" type="button" role="tab" id="tab-funnels" aria-controls="panel-funnels" aria-selected="true" tabindex="0"><span class="tab__num">01</span><span class="tab__txt"><strong>Funnels</strong><small>Where do people drop?</small></span></button>
+          <button class="tab" type="button" role="tab" id="tab-retention" aria-controls="panel-retention" aria-selected="false" tabindex="-1"><span class="tab__num">02</span><span class="tab__txt"><strong>Retention</strong><small>Who keeps coming back?</small></span></button>
+          <button class="tab" type="button" role="tab" id="tab-journeys" aria-controls="panel-journeys" aria-selected="false" tabindex="-1"><span class="tab__num">03</span><span class="tab__txt"><strong>Journeys</strong><small>Which paths lead to value?</small></span></button>
+        </div>
+
+        <div class="tabs__panel" role="tabpanel" id="panel-funnels" aria-labelledby="tab-funnels" tabindex="0">
+          <div class="tabs__copy">
+            <h3 class="h3">See the exact step where trials stall</h3>
+            <p>Build a funnel from any events in seconds, then split it by platform, plan or campaign. Ondalyt flags the step with the biggest drop and shows who fell out.</p>
+            <ul class="checks">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Conversion windows from 10 minutes to 90 days</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Breakdowns by any event property</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>One click from a drop-off to the users behind it</li>
+            </ul>
+            <p class="stat"><strong>4.6×</strong><span>faster than writing the query by hand</span></p>
+          </div>
+          <div class="tabs__art">
+            <svg class="art art--funnel" viewBox="0 0 520 340" role="img" aria-label="Funnel comparison of app and web users across four steps">
+              <path class="art__grid" d="M40 70H500M40 125H500M40 180H500M40 235H500M40 290H500"/>
+              <rect x="40" y="22" width="12" height="12" rx="3" class="f-app"/><text x="58" y="32">App</text>
+              <rect x="106" y="22" width="12" height="12" rx="3" class="f-web"/><text x="124" y="32">Web</text>
+              <rect class="bar f-app" style="--i:0" x="56" y="70" width="34" height="220" rx="6"/>
+              <rect class="bar f-web" style="--i:1" x="98" y="70" width="34" height="220" rx="6"/>
+              <rect class="bar f-app" style="--i:2" x="171" y="154" width="34" height="136" rx="6"/>
+              <rect class="bar f-web" style="--i:3" x="213" y="169" width="34" height="121" rx="6"/>
+              <rect class="bar f-app" style="--i:4" x="286" y="193" width="34" height="97" rx="6"/>
+              <rect class="bar f-web" style="--i:5" x="328" y="231" width="34" height="59" rx="6"/>
+              <rect class="bar f-app" style="--i:6" x="401" y="244" width="34" height="46" rx="6"/>
+              <rect class="bar f-web" style="--i:7" x="443" y="264" width="34" height="26" rx="6"/>
+              <g class="art__vals" text-anchor="middle">
+                <text x="73" y="62">100%</text><text x="115" y="62">100%</text>
+                <text x="188" y="146">62%</text><text x="230" y="161">55%</text>
+                <text x="303" y="185">44%</text><text x="345" y="223">27%</text>
+                <text x="418" y="236">21%</text><text x="460" y="256">12%</text>
+              </g>
+              <g text-anchor="middle" class="art__axis">
+                <text x="94" y="316">Visited</text><text x="209" y="316">Trial</text><text x="324" y="316">Activated</text><text x="439" y="316">Paid</text>
+              </g>
+              <path class="art__callout-line" d="M345 132V214"/>
+              <rect class="art__callout" x="280" y="98" width="236" height="34" rx="10"/>
+              <text class="art__callout-text" x="398" y="120" text-anchor="middle">Web drops 51% at activation</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="tabs__panel" role="tabpanel" id="panel-retention" aria-labelledby="tab-retention" tabindex="0" hidden>
+          <div class="tabs__copy">
+            <h3 class="h3">Know if this week's cohort will still be here in week 8</h3>
+            <p>Cohorts refresh every hour and are compared with the release they signed up under, so a better onboarding shows up as a lifted curve, not a hunch.</p>
+            <ul class="checks">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Unbounded, bracketed and rolling retention</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Release notes pinned right on the curve</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Alerts when a cohort dips below its baseline</li>
+            </ul>
+            <p class="stat"><strong>+13 pts</strong><span>week 8 retention at Tidevane after onboarding v3</span></p>
+          </div>
+          <div class="tabs__art">
+            <svg class="art art--retention" viewBox="0 0 520 340" role="img" aria-label="Retention curves for three onboarding versions over eight weeks">
+              <path class="art__grid" d="M50 50H490M50 110H490M50 170H490M50 230H490M50 290H490"/>
+              <circle cx="46" cy="27" r="5" class="dot-v3"/><text x="58" y="31">Onboarding v3</text>
+              <circle cx="186" cy="27" r="5" class="dot-v2"/><text x="198" y="31">Onboarding v2</text>
+              <circle cx="326" cy="27" r="5" class="dot-none"/><text x="338" y="31">No onboarding</text>
+              <path class="curve curve--none" pathLength="1" d="M50 50 L105 184.4 L160 218 L215 234.8 L270 244.4 L325 249.2 L380 251.6 L435 254 L490 254"/>
+              <path class="curve curve--v2" pathLength="1" d="M50 50 L105 158 L160 191.6 L215 206 L270 215.6 L325 220.4 L380 222.8 L435 225.2 L490 225.2"/>
+              <path class="curve curve--v3" pathLength="1" d="M50 50 L105 136.4 L160 165.2 L215 177.2 L270 184.4 L325 189.2 L380 191.6 L435 194 L490 194"/>
+              <circle cx="490" cy="194" r="5.5" class="dot-v3 end"/><circle cx="490" cy="225.2" r="5" class="dot-v2 end"/><circle cx="490" cy="254" r="5" class="dot-none end"/>
+              <g text-anchor="end" class="art__vals"><text x="478" y="184">40%</text><text x="478" y="216">27%</text><text x="478" y="246">15%</text></g>
+              <g class="art__axis" text-anchor="middle"><text x="50" y="318">W0</text><text x="270" y="318">W4</text><text x="490" y="318">W8</text></g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="tabs__panel" role="tabpanel" id="panel-journeys" aria-labelledby="tab-journeys" tabindex="0" hidden>
+          <div class="tabs__copy">
+            <h3 class="h3">Follow the paths users actually take</h3>
+            <p>Journeys maps every route from sign-up to activation or churn, weighted by how many people took it. Spot the detour that quietly loses a third of new accounts.</p>
+            <ul class="checks">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Start or end a journey at any event</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Collapse noisy steps into one node</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Save a path as a cohort in one click</li>
+            </ul>
+            <p class="stat"><strong>55%</strong><span>of new accounts reach activation in week 1</span></p>
+          </div>
+          <div class="tabs__art">
+            <svg class="art art--journeys" viewBox="0 0 520 320" role="img" aria-label="Flow of new accounts from sign-up to activation or churn">
+              <defs>
+                <linearGradient id="lg-act" gradientUnits="userSpaceOnUse" x1="32" y1="0" x2="500" y2="0"><stop offset="0" stop-color="#4F46E5"/><stop offset="1" stop-color="#0EA5A4"/></linearGradient>
+              </defs>
+              <g class="flows" fill="none">
+                <path class="flow flow--in" pathLength="1" stroke-width="110" d="M32 115 C141 115 141 95 250 95"/>
+                <path class="flow flow--in" pathLength="1" stroke-width="70" d="M32 205 C141 205 141 205 250 205"/>
+                <path class="flow flow--lost" pathLength="1" stroke-width="40" d="M32 260 C141 260 141 280 250 280"/>
+                <path class="flow flow--act" pathLength="1" stroke-width="90" d="M262 85 C375 85 375 95 488 95"/>
+                <path class="flow flow--lost" pathLength="1" stroke-width="20" d="M262 140 C375 140 375 210 488 210"/>
+                <path class="flow flow--act" pathLength="1" stroke-width="30" d="M262 185 C375 185 375 155 488 155"/>
+                <path class="flow flow--lost" pathLength="1" stroke-width="40" d="M262 220 C375 220 375 240 488 240"/>
+                <path class="flow flow--lost" pathLength="1" stroke-width="40" d="M262 280 C375 280 375 280 488 280"/>
+              </g>
+              <g class="nodes">
+                <rect x="20" y="60" width="12" height="220" rx="4"/>
+                <rect x="250" y="40" width="12" height="110" rx="4"/>
+                <rect x="250" y="170" width="12" height="70" rx="4"/>
+                <rect x="250" y="260" width="12" height="40" rx="4"/>
+                <rect x="488" y="50" width="12" height="120" rx="4" class="node--act"/>
+                <rect x="488" y="200" width="12" height="100" rx="4" class="node--lost"/>
+              </g>
+              <g class="art__labels">
+                <text x="20" y="50">Signed up</text>
+                <text x="272" y="99">Connected data</text>
+                <text x="272" y="209">Explored a template</text>
+                <text x="272" y="284">Left in session 1</text>
+                <text x="480" y="108" text-anchor="end" class="t-strong">Activated</text>
+                <text x="480" y="126" text-anchor="end">55%</text>
+                <text x="480" y="246" text-anchor="end" class="t-strong">Churned by day 7</text>
+                <text x="480" y="264" text-anchor="end">45%</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- Event explorer ---------- -->
+  <section class="explorer section section--tint" id="explorer" aria-labelledby="explorer-title">
+    <div class="wrap explorer__in">
+      <div class="explorer__copy">
+        <p class="eyebrow">Event explorer</p>
+        <h2 id="explorer-title" class="h2">Search the live stream as fast as you type</h2>
+        <p class="sec-lede">Every event lands in the explorer within two seconds. Filter by name, user, property or source, and the list narrows on each keystroke.</p>
+        <ul class="facts">
+          <li><strong>2 s</strong><span>from SDK call to search result</span></li>
+          <li><strong>12 months</strong><span>of raw events on Growth</span></li>
+          <li><strong>Keyboard first</strong><span>press / to search from anywhere</span></li>
+        </ul>
+      </div>
+
+      <div class="ex" data-explorer data-live="true">
+        <div class="ex__top">
+          <label class="ex__search">
+            <svg class="ex__search-ico" aria-hidden="true"><use href="#i-search"/></svg>
+            <span class="sr-only">Search events</span>
+            <input type="search" data-ex-input placeholder="Search events, users or properties" autocomplete="off" spellcheck="false">
+            <kbd class="ex__kbd" aria-hidden="true">/</kbd>
+          </label>
+          <button class="ex__live" type="button" data-ex-live>
+            <svg class="ex__live-ico ex__live-ico--pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg>
+            <svg class="ex__live-ico ex__live-ico--play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5 12 8l-7 4.5z"/></svg>
+            <span data-ex-live-label>Pause</span>
+          </button>
+        </div>
+
+        <div class="ex__filters">
+          <div class="seg" role="group" aria-label="Event type">
+            <button type="button" class="seg__btn" data-ex-type="all" aria-pressed="true">All</button>
+            <button type="button" class="seg__btn" data-ex-type="engagement" aria-pressed="false"><i class="dot dot--engagement" aria-hidden="true"></i>Engagement</button>
+            <button type="button" class="seg__btn" data-ex-type="conversion" aria-pressed="false"><i class="dot dot--conversion" aria-hidden="true"></i>Conversion</button>
+            <button type="button" class="seg__btn" data-ex-type="error" aria-pressed="false"><i class="dot dot--error" aria-hidden="true"></i>Errors</button>
+          </div>
+          <div class="ex__try">
+            <span>Try</span>
+            <button type="button" class="ex__chip" data-ex-suggest>checkout</button>
+            <button type="button" class="ex__chip" data-ex-suggest>app</button>
+            <button type="button" class="ex__chip" data-ex-suggest>failed</button>
+          </div>
+        </div>
+
+        <div class="ex__stats">
+          <p class="ex__state"><i class="live-dot" aria-hidden="true"></i><span data-ex-state-label>Live</span></p>
+          <dl class="ex__nums">
+            <div><dt>Matching</dt><dd data-ex-stat="match">0</dd></div>
+            <div><dt>Users</dt><dd data-ex-stat="users">0</dd></div>
+            <div><dt>Errors</dt><dd data-ex-stat="errors">0</dd></div>
+          </dl>
+        </div>
+
+        <div class="ex__head" aria-hidden="true"><span>Time</span><span>Event</span><span>User</span><span>Property</span><span>Source</span></div>
+        <ol class="ex__list" data-ex-list aria-label="Event stream"></ol>
+        <div class="ex__empty" data-ex-empty hidden>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="21" r="12"/><path d="m30 30 10 10M16 21h10"/></svg>
+          <p class="ex__empty-title">No events match your search</p>
+          <p class="ex__empty-text">Try a shorter term or switch the event type filter.</p>
+          <button type="button" class="btn btn--soft" data-ex-clear>Clear search</button>
+        </div>
+        <p class="ex__meta" data-ex-meta></p>
+        <p class="sr-only" role="status" data-ex-status></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- Integrations ---------- -->
+  <section class="integ section" id="integrations" aria-labelledby="integ-title" data-integ>
+    <div class="wrap">
+      <header class="sec-hd sec-hd--center">
+        <p class="eyebrow">Integrations</p>
+        <h2 id="integ-title" class="h2">Plugs into the stack you already run</h2>
+        <p class="sec-lede">Stream events in from any SDK, sync cohorts out to your messaging tools, and keep your warehouse as the source of truth.</p>
+      </header>
+
+      <div class="integ__bar">
+        <div class="seg" role="group" aria-label="Filter integrations">
+          <button type="button" class="seg__btn" data-integ-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="seg__btn" data-integ-filter="warehouse" aria-pressed="false">Warehouses</button>
+          <button type="button" class="seg__btn" data-integ-filter="sdk" aria-pressed="false">SDKs</button>
+          <button type="button" class="seg__btn" data-integ-filter="messaging" aria-pressed="false">Messaging</button>
+          <button type="button" class="seg__btn" data-integ-filter="experiments" aria-pressed="false">Experiments</button>
+        </div>
+        <p class="integ__count" data-integ-count aria-live="polite">12 integrations</p>
+      </div>
+
+      <ul class="integ__grid">
+        <li data-cat="warehouse"><article class="tile"><span class="tile__ico" style="--c:#4F46E5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9zM12 3v18M4.2 7.5 19.8 16.5"/></svg></span><h3 class="tile__name">Stratabin</h3><p class="tile__desc">Two-way sync with your warehouse tables</p><span class="tile__cat">Warehouse</span></article></li>
+        <li data-cat="warehouse"><article class="tile"><span class="tile__ico" style="--c:#0284C7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3 0 3-2 6-2s3 2 6 2 3-2 6-2M3 15c3 0 3-2 6-2s3 2 6 2 3-2 6-2M3 21c3 0 3-2 6-2s3 2 6 2 3-2 6-2"/></svg></span><h3 class="tile__name">Rivelane</h3><p class="tile__desc">Load events into partitioned lake storage</p><span class="tile__cat">Warehouse</span></article></li>
+        <li data-cat="warehouse"><article class="tile"><span class="tile__ico" style="--c:#0F766E"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM9 9h6v6H9z"/></svg></span><h3 class="tile__name">Frostcask</h3><p class="tile__desc">Query Ondalyt data from your BI layer</p><span class="tile__cat">Warehouse</span></article></li>
+        <li data-cat="sdk"><article class="tile"><span class="tile__ico" style="--c:#7C3AED"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><h3 class="tile__name">Web SDK</h3><p class="tile__desc">Autocapture plus typed custom events in 9 kB</p><span class="tile__cat">SDK</span></article></li>
+        <li data-cat="sdk"><article class="tile"><span class="tile__ico" style="--c:#4F46E5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5h8a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 20V4A1.5 1.5 0 0 1 8 2.5zM11 18h2"/></svg></span><h3 class="tile__name">Mobile SDK</h3><p class="tile__desc">Offline queue that flushes when the signal returns</p><span class="tile__cat">SDK</span></article></li>
+        <li data-cat="sdk"><article class="tile"><span class="tile__ico" style="--c:#111827"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01"/></svg></span><h3 class="tile__name">Server SDK</h3><p class="tile__desc">Batch events from any backend job or queue</p><span class="tile__cat">SDK</span></article></li>
+        <li data-cat="sdk"><article class="tile"><span class="tile__ico" style="--c:#B45309"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13H11l-1 9 8.5-11H12z"/></svg></span><h3 class="tile__name">Webhooks</h3><p class="tile__desc">Post any event to your own endpoint</p><span class="tile__cat">SDK</span></article></li>
+        <li data-cat="messaging"><article class="tile"><span class="tile__ico" style="--c:#0EA5A4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8z"/></svg></span><h3 class="tile__name">Pingrove</h3><p class="tile__desc">Send cohorts as audiences every 15 minutes</p><span class="tile__cat">Messaging</span></article></li>
+        <li data-cat="messaging"><article class="tile"><span class="tile__ico" style="--c:#E11D48"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></span><h3 class="tile__name">Postquill</h3><p class="tile__desc">Trigger lifecycle email from any funnel step</p><span class="tile__cat">Messaging</span></article></li>
+        <li data-cat="messaging"><article class="tile"><span class="tile__ico" style="--c:#0284C7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.5v4M8.5 14.5 6.5 16M15.5 14.5l2 1.5M12 3a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM5 15.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM19 15.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM12 11a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></span><h3 class="tile__name">Dealhaven</h3><p class="tile__desc">Push account health scores to your CRM</p><span class="tile__cat">Messaging</span></article></li>
+        <li data-cat="experiments"><article class="tile"><span class="tile__ico" style="--c:#F59E0B"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3.5M5 4h12l-2.5 4.5L17 13H5"/></svg></span><h3 class="tile__name">Flagwisp</h3><p class="tile__desc">Read flag exposure as an event property</p><span class="tile__cat">Experiments</span></article></li>
+        <li data-cat="experiments"><article class="tile"><span class="tile__ico" style="--c:#7C3AED"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8L6 6M12 13l6-7M3 6h6M15 6h6"/></svg></span><h3 class="tile__name">Forkletta</h3><p class="tile__desc">Score experiments on retention, not clicks</p><span class="tile__cat">Experiments</span></article></li>
+      </ul>
+
+      <p class="integ__more">Missing one? The REST API and webhooks cover the rest. <a class="link" href="#pricing">Read the API docs<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    </div>
+  </section>
+
+  <!-- ---------- Pricing ---------- -->
+  <section class="pricing section" id="pricing" aria-labelledby="pricing-title" data-pricing>
+    <div class="wrap">
+      <header class="sec-hd sec-hd--center">
+        <p class="eyebrow">Pricing</p>
+        <h2 id="pricing-title" class="h2">Priced on events, not on seats</h2>
+        <p class="sec-lede">Everyone on your team gets access. You pay for the volume you track, and the meter is visible at any time.</p>
+      </header>
+
+      <div class="billing" role="group" aria-label="Billing period">
+        <span class="billing__thumb" data-billing-thumb aria-hidden="true"></span>
+        <button type="button" class="billing__btn" data-billing="monthly" aria-pressed="true">Monthly</button>
+        <button type="button" class="billing__btn" data-billing="annual" aria-pressed="false">Annual <span class="billing__save">Save 20%</span></button>
+      </div>
+
+      <div class="plans">
+        <article class="plan">
+          <h3 class="plan__name">Starter</h3>
+          <p class="plan__desc">For a first product and a small team.</p>
+          <p class="plan__price"><span class="plan__cur">$</span><span class="plan__amt">0</span></p>
+          <p class="plan__note">free forever, no card needed</p>
+          <a class="btn btn--soft plan__cta" href="#top">Start free</a>
+          <ul class="plan__list">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Up to 1M events a month</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Funnels, retention and event explorer</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>30 days of data history</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Community support</li>
+          </ul>
+        </article>
+
+        <article class="plan plan--featured">
+          <p class="plan__badge">Most popular</p>
+          <h3 class="plan__name">Growth</h3>
+          <p class="plan__desc">For teams running weekly product reviews.</p>
+          <p class="plan__price"><span class="plan__cur">$</span><span class="plan__amt" data-price data-monthly="149" data-annual="119">149</span></p>
+          <p class="plan__note" data-price-note>per month, billed monthly</p>
+          <a class="btn btn--primary plan__cta" href="#top">Start a 14-day trial</a>
+          <ul class="plan__list">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Up to 25M events a month</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Journeys and saved cohorts</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Warehouse sync every 15 minutes</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>12 months of raw events</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Email support within one business day</li>
+          </ul>
+        </article>
+
+        <article class="plan">
+          <h3 class="plan__name">Scale</h3>
+          <p class="plan__desc">For companies with strict data rules.</p>
+          <p class="plan__price"><span class="plan__amt plan__amt--word">Custom</span></p>
+          <p class="plan__note">volume pricing above 500M events</p>
+          <a class="btn btn--soft plan__cta" href="#top">Talk to sales</a>
+          <ul class="plan__list">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Unlimited events and history</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>SSO, SCIM and audit log</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Data residency in the EU or the US</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>A dedicated analytics engineer</li>
+          </ul>
+        </article>
+      </div>
+      <p class="pricing__fine">Every plan includes unlimited dashboards and unlimited viewers. Prices in USD, taxes not included.</p>
+    </div>
+  </section>
+
+  <!-- ---------- Customer quote ---------- -->
+  <section class="quote section" id="customers" aria-labelledby="quote-title">
+    <div class="wrap">
+      <h2 id="quote-title" class="sr-only">What customers say</h2>
+      <figure class="quote__card">
+        <svg class="quote__mark" viewBox="0 0 48 40" aria-hidden="true"><path d="M0 40V24C0 10 7 2 20 0l2 6c-7 2-10 7-10 12h8v22zm26 0V24C26 10 33 2 46 0l2 6c-7 2-10 7-10 12h8v22z"/></svg>
+        <blockquote class="quote__text">
+          <p>We stopped arguing about which release helped. The cohort grid answers it before stand-up, and our week 8 retention is up 13 points since we started reviewing it every Monday.</p>
+        </blockquote>
+        <figcaption class="quote__who">
+          <span class="avatar" aria-hidden="true">IC</span>
+          <span><strong class="quote__name">Inês Calloway</strong><span class="quote__role">Head of Product, Tidevane</span></span>
+        </figcaption>
+      </figure>
+      <ul class="quote__stats">
+        <li><strong>+13 pts</strong><span>week 8 retention</span></li>
+        <li><strong>3 h → 12 min</strong><span>weekly metrics review</span></li>
+        <li><strong>0</strong><span>SQL tickets last quarter</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ---------- Closing call to action ---------- -->
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta__card">
+        <div class="cta__glow" aria-hidden="true"></div>
+        <h2 id="cta-title" class="h2 cta__title">Your next retention win is already in your events</h2>
+        <p class="cta__text">Connect a source in ten minutes and get your first cohort grid before lunch.</p>
+        <div class="cta__actions">
+          <a class="btn btn--light btn--lg" href="#pricing">Start free<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--outline-light btn--lg" href="#customers">Book a demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap ftr__grid">
+    <div class="ftr__brand">
+      <a class="brand" href="#top" aria-label="Ondalyt home"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-brand"/></svg><span>Ondalyt</span></a>
+      <p>Product analytics that explains why users stay.</p>
+    </div>
+    <nav class="ftr__col" aria-label="Product">
+      <p class="ftr__title">Product</p>
+      <ul><li><a href="#tour">Funnels</a></li><li><a href="#tour">Retention</a></li><li><a href="#tour">Journeys</a></li><li><a href="#explorer">Event explorer</a></li><li><a href="#pricing">Pricing</a></li></ul>
+    </nav>
+    <nav class="ftr__col" aria-label="Company">
+      <p class="ftr__title">Company</p>
+      <ul><li><a href="#top">About</a></li><li><a href="#top">Careers</a></li><li><a href="#customers">Customers</a></li><li><a href="#top">Press kit</a></li></ul>
+    </nav>
+    <nav class="ftr__col" aria-label="Resources">
+      <p class="ftr__title">Resources</p>
+      <ul><li><a href="#top">Docs</a></li><li><a href="#integrations">API reference</a></li><li><a href="#top">Changelog</a></li><li><a href="#top">Status</a></li></ul>
+    </nav>
+    <form class="news" data-newsletter novalidate>
+      <label class="ftr__title news__label" for="news-email">Product notes, once a month</label>
+      <div class="news__row">
+        <input id="news-email" type="email" name="email" required placeholder="you@example.com" autocomplete="email">
+        <button class="btn btn--primary" type="submit">Subscribe</button>
+      </div>
+      <p class="news__status" data-newsletter-status role="status"></p>
+    </form>
+  </div>
+  <div class="wrap ftr__bottom">
+    <p>© 2026 Ondalyt Labs · Fictional brand created for this demo.</p>
+    <ul class="ftr__legal"><li><a href="#top">Privacy</a></li><li><a href="#top">Terms</a></li><li><a href="#top">Security</a></li></ul>
+    <p class="ftr__status"><i class="live-dot live-dot--teal" aria-hidden="true"></i>All systems normal</p>
+  </div>
+</footer>
+
+<script src="page-product-analytics.js"></script>
+</body>
+</html>

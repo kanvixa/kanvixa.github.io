@@ -110,5 +110,11 @@
       "The featured demo card orbits on load until the pointer enters any card.",
       "Not run in a browser by the author; not tested with a screen reader."
     ]
-  }
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Tide",
+    "Nova",
+    "Solar"
+  ]
 }

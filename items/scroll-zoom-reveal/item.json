@@ -1,0 +1,237 @@
+{
+  "slug": "scroll-zoom-reveal",
+  "title": "Scroll Zoom Reveal",
+  "kind": "animation",
+  "category": "Scroll Effects",
+  "description": "A pinned scroll effect where a small window set inside a headline grows with scroll until its live generative canvas scene fills the screen. It comes with three masks: a circle, a rounded rectangle and the letter O, which the whole headline zooms through. One 0–100% progress value per section drives the clip-path, the headline scale and fade, the canvas pan, a caption that lands at the end and a small progress HUD.",
+  "tags": [
+    "scroll",
+    "zoom",
+    "reveal",
+    "clip-path",
+    "mask",
+    "sticky",
+    "canvas",
+    "generative",
+    "scroll-progress"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "One script with real logic: per-section scroll progress, slot measurement in pin coordinates, three clip-path builders (circle, inset round, evenodd path), three canvas 2D scene painters and a visibility-gated animation loop with full teardown."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/scroll-zoom-reveal/",
+    "files": [
+      "index.html",
+      "scroll-zoom-reveal.css",
+      "scroll-zoom-reveal.js"
+    ],
+    "note": "index.html holds the three variant sections, the intro with variant links and the outro. pt.js and ../i18n.js only translate the demo; the script calls window.kxT through its say() helper when it exists. Outfit is loaded from fonts.googleapis.com; no other external request, no images."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/scroll-zoom-reveal.tsx",
+      "from": "index.html + scroll-zoom-reveal.js",
+      "role": "the section markup for one variant (pin, copy with slot, scene canvas, caption, HUD) and an effect that runs initScrollZoomReveal on a wrapper element and returns its destroy function (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/scroll-zoom-reveal-scenes.ts",
+      "from": "scroll-zoom-reveal.js",
+      "role": "the scene palette C, DUNE_COLORS, BLOOM_LAYERS, the seeded mulberry32 generator, EMBERS and the painters paintDunes, paintRibbons and paintBloom keyed in PAINTERS (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/scroll-zoom-reveal.css",
+      "from": "scroll-zoom-reveal.css",
+      "role": "the --szr-* tokens scoped to the component, the .szr, .szr__pin, .szr__copy, .szr__slot, .szr__scene, .scene--*, .szr__caption and .szr__hud rules, the szr-drip keyframes and the short-screen, phone and reduced-motion media queries"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Outfit (Google Fonts)",
+      "version": "weights 400, 500, 700, 800 (css2 API, display=swap)",
+      "license": "SIL Open Font License 1.1",
+      "url": "https://fonts.google.com/specimen/Outfit"
+    }
+  ],
+  "props": [
+    {
+      "name": "data-szr",
+      "where": "index.html, section.szr",
+      "type": "'circle' | 'rect' | 'letter'",
+      "default": "circle, rect and letter on the three demo sections",
+      "note": "Picks the mask. Any value other than 'letter' or 'circle' uses the rounded-rectangle inset() path. Must match the slot class .szr__slot--circle, --rect or --letter."
+    },
+    {
+      "name": "data-scene",
+      "where": "index.html, section.szr",
+      "type": "'dunes' | 'ribbons' | 'bloom'",
+      "default": "dunes, ribbons and bloom on the three demo sections",
+      "note": "Key into PAINTERS; unknown values fall back to paintDunes. Pair it with the matching .scene--dunes, .scene--ribbons or .scene--bloom class, which is the CSS fallback when no 2D context exists."
+    },
+    {
+      "name": "TRACK_SELECTOR",
+      "where": "scroll-zoom-reveal.js",
+      "type": "CSS selector",
+      "default": "'[data-szr]'",
+      "note": "Queried with root.querySelectorAll, so the element passed to initScrollZoomReveal must contain the sections, not be one."
+    },
+    {
+      "name": "GROW_START / GROW_END",
+      "where": "scroll-zoom-reveal.js",
+      "type": "number 0 to 1",
+      "default": "0.06 / 0.78",
+      "note": "Scroll progress where the window starts to open and where the scene fills the pin. Also the thresholds of the HUD states idle, opening and open. Keep GROW_END below REVEAL_START."
+    },
+    {
+      "name": "TEXT_END / TEXT_SCALE",
+      "where": "scroll-zoom-reveal.js",
+      "type": "number",
+      "default": "0.5 / 2.4",
+      "note": "Circle and rectangle only: progress where the headline has faded out, and the extra scale it reaches there (scale = 1 + TEXT_SCALE × fade²)."
+    },
+    {
+      "name": "LETTER_COVER / LETTER_FADE_SCALE",
+      "where": "scroll-zoom-reveal.js",
+      "type": "number",
+      "default": "2.6 / 8",
+      "note": "Letter only: final stroke width of the O in longest viewport sides, and the headline zoom factor at which the type is fully faded."
+    },
+    {
+      "name": "PAN_END",
+      "where": "scroll-zoom-reveal.js",
+      "type": "number 0 to 1",
+      "default": "0.4",
+      "note": "Eased grow value at which the canvas has slid from being centered on the slot back to the pin center."
+    },
+    {
+      "name": "REVEAL_START / REVEAL_END",
+      "where": "scroll-zoom-reveal.js",
+      "type": "number 0 to 1",
+      "default": "0.8 / 0.94",
+      "note": "Caption fade-in window; the caption also moves up from translateY(16px). The 16px start offset matches transform: translateY(16px) on .szr__caption."
+    },
+    {
+      "name": "MAX_DPR",
+      "where": "scroll-zoom-reveal.js",
+      "type": "number",
+      "default": "2"
+    },
+    {
+      "name": "STATIC_TIME",
+      "where": "scroll-zoom-reveal.js",
+      "type": "number (seconds of scene clock)",
+      "default": "7.5",
+      "note": "Clock used for the first frame and for the single frame painted under reduced motion."
+    },
+    {
+      "name": "LIVE_CLASS",
+      "where": "scroll-zoom-reveal.js",
+      "type": "string",
+      "default": "'is-live'",
+      "note": "Added to the section after the slot is measured; .szr.is-live .szr__slot in the stylesheet removes the slot fill and keeps only --szr-slot-rim."
+    },
+    {
+      "name": "STATE_LABELS",
+      "where": "scroll-zoom-reveal.js",
+      "type": "object",
+      "default": "{ idle: 'Scroll to open', opening: 'Opening', open: 'Revealed' }",
+      "note": "Written into [data-szr-state] through say(). The idle text is also the initial markup text of the HUD."
+    },
+    {
+      "name": "C / DUNE_COLORS",
+      "where": "scroll-zoom-reveal.js",
+      "type": "hex colors",
+      "default": "C = { ink: '#0C0C0C', paper: '#F2F2F2', orange: '#FF6B00', teal: '#2EC4B6', gold: '#FFC857', pink: '#FF3D6E' }; DUNE_COLORS = ['#C94A12', '#7A2A10', '#2EC4B6', '#127A72', '#082624']",
+      "note": "Canvas palette; hexA() expects six-digit hex. C.ink, C.orange, C.teal and C.gold mirror --szr-ink, --szr-accent, --szr-teal and --szr-gold in the CSS."
+    },
+    {
+      "name": "EMBER_COUNT / RIBBON_COUNT / RIBBON_PINCH",
+      "where": "scroll-zoom-reveal.js",
+      "type": "number",
+      "default": "48 / 26 / 0.24",
+      "note": "Embers over the dunes, ribbon lines, and the waist width where ribbons converge as a share of the scene width."
+    },
+    {
+      "name": "BLOOM_LAYERS",
+      "where": "scroll-zoom-reveal.js",
+      "type": "array of { count, length, width, color, spin, alpha }",
+      "default": "4 layers: 14 teal, 11 orange, 9 gold, 7 pink petals"
+    },
+    {
+      "name": "--szr-length",
+      "where": "scroll-zoom-reveal.css, :root",
+      "type": "CSS length",
+      "default": "320vh (220vh at max-width 640px)",
+      "note": "Scroll distance of one pinned section; longer means a slower reveal."
+    },
+    {
+      "name": "--szr-display / --szr-display-letter",
+      "where": "scroll-zoom-reveal.css, :root",
+      "type": "CSS length",
+      "default": "clamp(44px,min(8.4vw,14vh),148px) / clamp(52px,min(12vw,22vh),208px)",
+      "note": "Headline sizes; the slot is sized in em, so the starting window scales with them."
+    },
+    {
+      "name": "--szr-ring",
+      "where": "scroll-zoom-reveal.css, :root",
+      "type": "number",
+      "default": ".21",
+      "note": "Stroke of the letter O as a share of its width. Used by the CSS border of .szr__slot--letter and read by the script from the slot's computed style (fallback 0.21); both stay in sync through the one property."
+    },
+    {
+      "name": "--szr-accent / --szr-teal / --szr-gold / --szr-ink / --szr-paper / --szr-muted",
+      "where": "scroll-zoom-reveal.css, :root",
+      "type": "CSS color",
+      "default": "#FF6B00 / #2EC4B6 / #FFC857 / #0C0C0C / #F2F2F2 / #A8A8A8"
+    },
+    {
+      "name": "--szr-glow / --szr-glow-y",
+      "where": "scroll-zoom-reveal.css, :root",
+      "type": "CSS color / percentage",
+      "default": "rgba(255,107,0,.18) (.szr--rect: rgba(46,196,182,.18)) / 54%",
+      "note": "Radial glow and dot grid behind the headline."
+    },
+    {
+      "name": "--szr-slot-rim",
+      "where": "scroll-zoom-reveal.css, :root",
+      "type": "box-shadow",
+      "default": "0 0 0 .025em rgba(255,200,87,.34),0 .06em .5em rgba(255,107,0,.5)",
+      "note": "Light kept on the slot once the scene is clipped into it."
+    },
+    {
+      "name": "--szr-lead-top",
+      "where": "scroll-zoom-reveal.css, :root",
+      "type": "CSS length",
+      "default": "208px (288px at max-width 1199px)",
+      "note": "Demo only: room above the first headline while the intro overlays the first pin."
+    },
+    {
+      "name": "--szr-radius-ui / --szr-ease",
+      "where": "scroll-zoom-reveal.css, :root",
+      "type": "CSS length / easing",
+      "default": "20px / cubic-bezier(.2,.8,.2,1)"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce every section shows its revealed state: the section height becomes auto and the pin is a plain 100svh block instead of sticky, the scene is unclipped and painted once at STATIC_TIME (7.5) with no animation loop, the headline layer is hidden with opacity 0, the caption is shown in place, the progress HUD is hidden, the scroll-hint drip stops at a fixed position, chip transitions are removed, smooth anchor scrolling is off and the intro no longer overlays the first pin. The script listens for changes of the preference and switches modes live, clearing its inline styles when reduce turns on.",
+    "other": [
+      "Each variant is a <section> labelled by its h2 headline; captions use an h3. The letter headline, split around the slot, carries aria-label=\"Let it grow\".",
+      "The scene canvas, the slot and the progress HUD are aria-hidden, so the changing percentage is not announced.",
+      "Variant links sit in a <nav aria-label=\"Variants\"> and the chips show a 2px accent outline on :focus-visible.",
+      "Text is #F2F2F2 or #A8A8A8 on #0C0C0C (calculated about 18:1 and 8:1); caption body text is #D4D4D4 on a 76% opaque near-black panel.",
+      "The scene animation loop only runs for sections that IntersectionObserver reports as visible and stops while the tab is hidden; canvas resolution follows devicePixelRatio capped at MAX_DPR (2).",
+      "When no 2D canvas context is available, each scene shows its CSS gradient background (.scene--dunes, .scene--ribbons, .scene--bloom) through the same mask."
+    ],
+    "gaps": [
+      "Under reduced motion the headlines are hidden visually with opacity 0 but stay in the accessibility tree.",
+      "Without JavaScript the scenes stay clipped away by inset(50%), the captions stay transparent and the HUD reads 'Scroll to open 0%'; only the headlines with their gradient-filled slots are visible.",
+      "Where clip-path: path() is unsupported, the letter variant's inline clip value is rejected, so its scene stays hidden by the stylesheet's inset(50%) until progress reaches GROW_END.",
+      "The script listens to window scroll only; inside a custom scroll container the effect does not update.",
+      "Outside reduced motion the scroll-hint drip is an infinite CSS animation and the canvas scenes have no pause control while visible.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": false,
+  "inventedNames": []
+}

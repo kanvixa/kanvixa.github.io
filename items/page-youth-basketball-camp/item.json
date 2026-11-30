@@ -1,0 +1,236 @@
+{
+  "slug": "page-youth-basketball-camp",
+  "title": "Youth Basketball Summer Camp Enrollment",
+  "kind": "page",
+  "category": "Sales Page",
+  "description": "A complete enrollment landing page for a fictional youth basketball summer camp. It opens on an animated SVG court where a ball arcs into the hoop, then covers week picking with net-shaped capacity meters and live spots counters, a full-day or half-day schedule toggle, skill-level tabs, coaches, safety, reviews, pricing with a family calculator, a validated four-step enrollment form, an FAQ and a sticky mobile bar. The week, the plan and the sibling discount stay in sync across the cards, the calculator, the form and the sticky bar.",
+  "tags": [
+    "page",
+    "landing-page",
+    "enrollment",
+    "multi-step-form",
+    "pricing-calculator",
+    "svg-animation",
+    "tabs",
+    "waitlist",
+    "sports",
+    "summer-camp"
+  ],
+  "tier": {
+    "value": "XL",
+    "reason": "Full landing page with eleven sections plus nav and footer, a requestAnimationFrame SVG ball loop, generated SVG net meters, shared selection state across five surfaces, a validated multi-step form with a simulated submit, tabs, a calculator and IntersectionObserver-driven reveal and sticky bar."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/page-youth-basketball-camp/",
+    "files": [
+      "index.html",
+      "page-youth-basketball-camp.css",
+      "page-youth-basketball-camp.js",
+      "pt.js"
+    ],
+    "note": "Markup and the inline SVG sprite live in index.html, all styles in page-youth-basketball-camp.css, all behavior in page-youth-basketball-camp.js (a classic script at the end of <body>, wrapped in an IIFE). pt.js and the shared ../i18n.js only provide the Brazilian Portuguese translation; the script falls back to English when window.kxT is missing. The only external request is the Bricolage Grotesque stylesheet from fonts.googleapis.com. The enrollment submit is simulated with a timeout and sends nothing."
+  },
+  "files": [
+    {
+      "path": "pages/{{brand}}/youth-basketball-camp/page-youth-basketball-camp.tsx",
+      "from": "index.html",
+      "role": "the page markup: SVG sprite, nav, hero court SVG, weeks, schedule, skills tabs, coaches, safety, reviews, pricing, calculator, enrollment form, FAQ, final CTA, footer and sticky bar (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/youth-basketball-camp/camp-data.ts",
+      "from": "page-youth-basketball-camp.js",
+      "role": "the option constants and data tables: TICK_DELAY, TICK_EVERY, TICK_STAGGER, SIBLING_DISCOUNT, MAX_PLAYERS, SUBMIT_DELAY, SPOT_PREFIX, SHOT, NET, WEEKS, PLANS, DAY_HOURS"
+    },
+    {
+      "path": "pages/{{brand}}/youth-basketball-camp/use-camp-page.ts",
+      "from": "page-youth-basketball-camp.js",
+      "role": "the behaviors scoped to the page root with full teardown: nav menu, price rendering, net meters and counters, waitlist, schedule toggle, tabs, shared selection and calculator, multi-step form, sticky bar, scroll reveal, hero ball loop"
+    },
+    {
+      "path": "pages/{{brand}}/youth-basketball-camp/page-youth-basketball-camp.css",
+      "from": "page-youth-basketball-camp.css",
+      "role": "tokens, section styles, keyframes and the reduced-motion block, scoped to the page root"
+    },
+    {
+      "path": "pages/{{brand}}/youth-basketball-camp/pt.ts",
+      "from": "pt.js",
+      "role": "optional Brazilian Portuguese strings, merged into the project's i18n system only when it has one"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Bricolage Grotesque",
+      "version": "Google Fonts css2, variable axes opsz 12..96 and wght 500..800, display=swap",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+    }
+  ],
+  "props": [
+    {
+      "name": "TICK_DELAY / TICK_EVERY / TICK_STAGGER",
+      "where": "page-youth-basketball-camp.js, Options",
+      "type": "number (ms)",
+      "default": "600 / 460 / 180",
+      "note": "The spots counters count down from tickFrom to left on load. Each week i also adds a hard-coded i * 70 ms to TICK_EVERY."
+    },
+    {
+      "name": "SIBLING_DISCOUNT",
+      "where": "page-youth-basketball-camp.js, Options",
+      "type": "number 0 to 1",
+      "default": "0.1",
+      "note": "Coupled with the literal '10%' in the pricing lede, the sibling checkbox label, the calculator notes and the review summary text."
+    },
+    {
+      "name": "MAX_PLAYERS",
+      "where": "page-youth-basketball-camp.js, Options",
+      "type": "number",
+      "default": "4",
+      "note": "Upper bound of the family calculator stepper; the lower bound is 1."
+    },
+    {
+      "name": "SUBMIT_DELAY",
+      "where": "page-youth-basketball-camp.js, Options",
+      "type": "number (ms)",
+      "default": "1100",
+      "note": "Simulated request time of the enrollment form; no network request is made."
+    },
+    {
+      "name": "SPOT_PREFIX",
+      "where": "page-youth-basketball-camp.js, Options",
+      "type": "string",
+      "default": "'SHC'",
+      "note": "The confirmation code is SPOT_PREFIX + '-' + a random number from 2600 to 9599."
+    },
+    {
+      "name": "SHOT",
+      "where": "page-youth-basketball-camp.js, Options",
+      "type": "object (SVG user units and ms)",
+      "default": "{ period: 3800, flight: 1050, drop: 480, fadeIn: 150, from: [112, 418], control: [190, -80], to: [280, 178], rest: [372, 430], groundFrom: 446, groundTo: 300, scaleFrom: 1.15, scaleTo: .78, spin: 420 }",
+      "note": "Coupled with the hero court SVG (viewBox 0 0 560 500): to sits above the rim drawn from x 256 to 304 at y 188, and rest matches the initial #heroBall transform translate(372 430) scale(1.15) and the #heroBallShadow at y 446."
+    },
+    {
+      "name": "NET",
+      "where": "page-youth-basketball-camp.js, Options",
+      "type": "object (SVG user units)",
+      "default": "{ top: 16, bottom: 124, topLeft: 14, topRight: 106, bottomLeft: 34, bottomRight: 86, rows: 6, cols: 7 }",
+      "note": "Shape of the generated capacity-meter net. Coupled with the meter viewBox 0 0 120 134, the rim ellipse at cx 60 cy 14 and the CSS transform-origin 60px 14px of .net."
+    },
+    {
+      "name": "WEEKS",
+      "where": "page-youth-basketball-camp.js",
+      "type": "object keyed w1 to w4",
+      "default": "w1 { capacity: 48, left: 9, tickFrom: 14 }, w2 { capacity: 48, left: 0, tickFrom: 0, soldOut: true, waitlist: 14 }, w3 { capacity: 48, left: 21, tickFrom: 25 }, w4 { capacity: 48, left: 5, tickFrom: 9 }; plus label, dates and short strings",
+      "note": "Coupled with the HTML: the data-spots initial numbers, each meter's aria-valuenow (capacity minus left) and aria-valuemax 48, the 'of 48' text, data-waitcount 14, the week badges, and the sold-out week being an <article> with a disabled form radio."
+    },
+    {
+      "name": "PLANS",
+      "where": "page-youth-basketball-camp.js",
+      "type": "object keyed half, full, pass",
+      "default": "half { regular: 249, early: 219 }, full { regular: 389, early: 339 }, pass { regular: 1167, early: 899 }; plus label, unit and unitShort",
+      "note": "Coupled with the data-amount attributes on the plan cards and form choices and with data-save (30 / 50 / 268), which must equal regular minus early."
+    },
+    {
+      "name": "DAY_HOURS",
+      "where": "page-youth-basketball-camp.js",
+      "type": "object of strings",
+      "default": "full: 'Full day runs 9:00 to 3:30, with drop-off from 8:30.', half: 'Half day runs 9:00 to 12:30, with drop-off from 8:30.'",
+      "note": "Coupled with the timeline items marked data-part=\"pm\", which half day dims to opacity .32."
+    },
+    {
+      "name": "state",
+      "where": "page-youth-basketball-camp.js",
+      "type": "object",
+      "default": "{ week: 'w1', plan: 'full', sibling: false, players: 1 }",
+      "note": "Initial selection. Coupled with the checked radios and the is-selected and aria-pressed markup in index.html."
+    },
+    {
+      "name": "--cream / --navy / --orange / --teal / --sun",
+      "where": "page-youth-basketball-camp.css, :root",
+      "type": "CSS color",
+      "default": "#FFF8EE / #14213D / #FF7F11 / #2EC4B6 / #FFBF69",
+      "note": "The hero SVG gradients, the #i-ball symbol, the safety ratio art, the coach --a1/--a2 and tab --lvl inline styles repeat these as literal hex values and must change with them."
+    },
+    {
+      "name": "--ink-2 / --orange-ink / --teal-ink / --teal-deep / --error",
+      "where": "page-youth-basketball-camp.css, :root",
+      "type": "CSS color",
+      "default": "#4A5570 / #B04F00 / #0E7C72 / #0B6A61 / #B42318",
+      "note": "Text-safe darker variants of the brand colors."
+    },
+    {
+      "name": "--container / --gutter / --section-y / --nav-h",
+      "where": "page-youth-basketball-camp.css, :root",
+      "type": "CSS length",
+      "default": "1200px / clamp(16px, 4vw, 40px) / clamp(64px, 7.5vw, 112px) / 72px",
+      "note": "--nav-h also sets html scroll-padding-top, the sticky schedule intro offset and the enroll card scroll-margin-top."
+    },
+    {
+      "name": "--tl-axis",
+      "where": "page-youth-basketball-camp.css, :root (63px on .timeline at max-width 560px)",
+      "type": "CSS length",
+      "default": "87px",
+      "note": "x of the timeline line. Coupled with the .tl-item grid (64px time column and 48px gap; 48px and 32px under 560px) and the .tl-marker left margin."
+    },
+    {
+      "name": "--reveal-dur / --reveal-step",
+      "where": "page-youth-basketball-camp.css, :root",
+      "type": "CSS time",
+      "default": ".7s / 80ms",
+      "note": "Reveal stagger multiplies --reveal-step by the inline --i index."
+    },
+    {
+      "name": "--featured-lift / --review-offset",
+      "where": "page-youth-basketball-camp.css, :root",
+      "type": "CSS length",
+      "default": "-12px / 24px",
+      "note": "Applied with the translate property so the reveal keyframes do not reset them."
+    },
+    {
+      "name": "--ease-out / --ease-spring",
+      "where": "page-youth-basketball-camp.css, :root",
+      "type": "CSS easing",
+      "default": "cubic-bezier(.22, 1, .36, 1) / cubic-bezier(.34, 1.56, .64, 1)"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the stylesheet sets html scroll-behavior to auto, removes every CSS animation (animation: none !important on all elements and pseudo-elements) and shortens every transition to .01ms, and shows all [data-reveal] items and timeline rows at full opacity. The script reads the preference at load: the spots counters start on their final values without ticking, every reveal item is marked visible at once, and the form scrolls back to the card without smooth scrolling. The hero ball loop never starts and the ball rests on the court; the hero also re-checks the preference on change and stops if it turns on later. The sun rays, clouds, live dot, net swish, counter bump, tab and step fades and success pop do not move; the loading spinner shows as a still ring; the capacity meters still fill when scrolled into view, without the stretch.",
+    "other": [
+      "Skip link to #main, a header, a labelled main nav, labelled sections, a footer with two labelled navs and an address, and a labelled sticky bar region.",
+      "Skill tabs follow the tabs pattern: role tablist, tab and tabpanel, roving tabindex, and ArrowLeft, ArrowRight, Home and End move the selection.",
+      "The mobile menu button reports aria-expanded, switches its label between Open menu and Close menu, closes on Escape and returns focus to the button.",
+      "Week picking uses native radios inside labels; the schedule toggle, plan buttons and waitlist button use aria-pressed.",
+      "Capacity meters have role meter with aria-valuenow and an aria-valuetext such as '39 of 48 spots taken'; star ratings and skill pips are role img with a text label.",
+      "Polite live regions announce the day hours, the waitlist note, the calculator result and the form status ('Please fix 5 fields to continue.').",
+      "The form validates per step, links errors with aria-describedby, sets aria-invalid on fields and radio groups, focuses the first invalid control, moves focus to each step title, sets aria-busy while submitting and focuses the success title.",
+      "Every interactive element has a :focus-visible outline (navy, or sun on dark sections).",
+      "Calculated contrast: --ink-2 #4A5570 on the cream background is about 7:1, --orange-ink #B04F00 on cream about 5:1, navy text on the orange buttons about 6.3:1."
+    ],
+    "gaps": [
+      "Without JavaScript all content is visible, but only the Rookie tab panel and the first form step show, the menu button does nothing so the nav links are unreachable below 1080 px, the capacity meters are empty and the form submit reloads the page.",
+      "The week-card focus ring and the checked style of form choices use :has(); browsers without :has() lose both.",
+      "Outside reduced motion the sun rays, clouds, live dot and ball loop run while the hero is on screen, with no pause control.",
+      "Changing the reduced-motion preference mid-session only affects the hero loop; the counters and the reveal keep what was decided at load.",
+      "Waitlist and enrollment are simulated in the page and nothing is persisted or sent.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Sundrel Hoops Camp",
+    "Sundrel",
+    "Sundrel Fieldhouse",
+    "Sundrel Community Fieldhouse",
+    "Coach Marisol",
+    "Coach Theo",
+    "Coach Kiana",
+    "Coach Owen",
+    "Priya S.",
+    "Daniel R.",
+    "Hannah K.",
+    "Marcus T.",
+    "Maya",
+    "Leo",
+    "Elias"
+  ]
+}

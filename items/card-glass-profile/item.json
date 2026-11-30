@@ -126,5 +126,7 @@
       "The Message button does nothing in the demo.",
       "Not run in a browser by the author; not tested with a screen reader."
     ]
-  }
+  },
+  "fictionalContent": true,
+  "inventedNames": []
 }

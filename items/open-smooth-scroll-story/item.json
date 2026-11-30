@@ -115,5 +115,7 @@
       "The velocity number changes on every frame and is not announced.",
       "Not run in a browser by the author: the code was syntax-checked (node --check) and read against the vendored library source only."
     ]
-  }
+  },
+  "fictionalContent": false,
+  "inventedNames": []
 }

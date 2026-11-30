@@ -1,0 +1,106 @@
+{
+  "slug": "shot-chart-heatmap-court",
+  "title": "Shot Chart Heatmap on a Half Court",
+  "kind": "component",
+  "category": "Sports Data",
+  "description": "An interactive basketball shot chart on an SVG half court that shades fourteen zones by field-goal percentage against the league average, or plots every make and miss as dots that pop in from the rim outward. Filters for player, zone group, quarter and result update the zone labels, a summary row (FGA, FG%, eFG%, points per shot) with counting numbers, and a tooltip that can be pinned by click, tap or keyboard. All shot data is invented and seeded, so the chart is identical on every visit.",
+  "tags": [
+    "basketball",
+    "shot-chart",
+    "heatmap",
+    "svg",
+    "data-visualization",
+    "sports-analytics",
+    "filters",
+    "tooltip",
+    "dashboard"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "Single component with real logic: court geometry built in SVG, seeded shot generation and zone classification, filter state, weighted league comparisons, tweened stats, a positioned and pinnable tooltip, and keyboard-operable zones."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/shot-chart-heatmap-court/",
+    "files": [
+      "index.html",
+      "shot-chart-heatmap-court.css",
+      "shot-chart-heatmap-court.js",
+      "pt.js"
+    ],
+    "note": "index.html holds the component markup (player switcher, empty SVG layers, tooltip, empty state, filters, stats, legend). The script draws the court lines, zones and labels into the SVG, generates the invented shots and mounts every [data-shot-chart] root. pt.js is the Brazilian Portuguese dictionary read through ../i18n.js. The only external request is the Barlow Condensed stylesheet from fonts.googleapis.com."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/shot-chart-heatmap-court.tsx",
+      "from": "index.html, shot-chart-heatmap-court.js",
+      "role": "the component markup and an effect that runs mount(root) and calls its destroy function on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/shot-chart-data.ts",
+      "from": "shot-chart-heatmap-court.js",
+      "role": "court geometry C, ZONES, GROUP_NAMES, PLAYERS, HEAT_STOPS and the seeded shot generator (mulberry32, classify, samplePoint, buildShots) (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/shot-chart-heatmap-court.css",
+      "from": "shot-chart-heatmap-court.css",
+      "role": "tokens scoped to the component root and all .sc and .sc-* rules, including the responsive and reduced-motion blocks; the html, body, .stage and .intro rules stay behind"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Barlow Condensed (Google Fonts)",
+      "version": "weights 500, 600, 700 via the CSS2 API with display=swap",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Barlow+Condensed"
+    }
+  ],
+  "props": [
+    { "name": "ROOT_SELECTOR", "where": "shot-chart-heatmap-court.js", "type": "string", "default": "'[data-shot-chart]'" },
+    { "name": "MIN_ATTEMPTS", "where": "shot-chart-heatmap-court.js", "type": "number", "default": "4", "note": "Zones with fewer attempts get LOW_FILL, the hatch and the Low volume flag. The script rewrites the legend note from it; the markup text 'Fewer than 4 attempts' is only the initial value." },
+    { "name": "HEAT_STOPS", "where": "shot-chart-heatmap-court.js", "type": "array of [delta in percentage points, hex color]", "default": "[[-10,'#3B82F6'],[-5,'#8DB3EE'],[0,'#E9E1D2'],[5,'#FACC15'],[10,'#FF4D2E']]", "note": "Colors must be 6-digit hex. The script repaints the legend bar and the −10 / +10 ticks from it; the .sc-legend__bar gradient in the CSS is the pre-script fallback and should match." },
+    { "name": "LOW_FILL", "where": "shot-chart-heatmap-court.js", "type": "CSS color", "default": "'#28313C'", "note": "Coupled with the .sc-zone__fill fill and the .sc-legend__hatch background in the CSS (both #28313C)." },
+    { "name": "ZONE_STAGGER_MS", "where": "shot-chart-heatmap-court.js", "type": "number (ms)", "default": "28", "note": "Written to --zd on each zone; delays the fill cross-fade." },
+    { "name": "DOT_STAGGER_MS / DOT_REACH / DOT_DURATION_MS", "where": "shot-chart-heatmap-court.js", "type": "number", "default": "900 / 360 / 420", "note": "Each dot's delay is min(1, distance / DOT_REACH) × DOT_STAGGER_MS, so the pop-in travels from the rim outward." },
+    { "name": "DOT_RADIUS_MAKE / DOT_RADIUS_MISS", "where": "shot-chart-heatmap-court.js", "type": "number (court units)", "default": "4.6 / 3.9" },
+    { "name": "DOTS_CLEAR_MS", "where": "shot-chart-heatmap-court.js", "type": "number (ms)", "default": "450", "note": "Coupled with the .45s opacity transition on .sc.is-ready .sc-dots." },
+    { "name": "TWEEN_MS", "where": "shot-chart-heatmap-court.js", "type": "number (ms)", "default": "520", "note": "Summary numbers count to their new value with a cubic ease-out." },
+    { "name": "IDENTITY_MS / IDENTITY_STAGGER_MS", "where": "shot-chart-heatmap-court.js", "type": "number (ms)", "default": "460 / 70" },
+    { "name": "TIP_GAP / TIP_EDGE", "where": "shot-chart-heatmap-court.js", "type": "number (px)", "default": "16 / 4", "note": "TIP_GAP is written to --tip-gap on the tooltip (CSS default 16px)." },
+    { "name": "QUARTER_WEIGHTS", "where": "shot-chart-heatmap-court.js", "type": "array of 4 numbers", "default": "[0.27, 0.25, 0.25, 0.23]", "note": "Share of invented shots per quarter." },
+    { "name": "EASE_OUT / EASE_POP", "where": "shot-chart-heatmap-court.js", "type": "CSS easing", "default": "'cubic-bezier(.22,1,.36,1)' / 'cubic-bezier(.34,1.56,.64,1)'", "note": "EASE_OUT equals --ease in the CSS." },
+    { "name": "PLAYERS", "where": "shot-chart-heatmap-court.js", "type": "object keyed by player id", "default": "dario, kofi, ilan with first, last, number, role, games, seed, attempts[14], pct[14]", "note": "Keys must equal the value of the sc-player radios. attempts and pct follow the order of ZONES. The initial '412 shots charted' in the markup is Dario's total and is replaced on first render." },
+    { "name": "ZONES", "where": "shot-chart-heatmap-court.js", "type": "array of 14 zone objects", "default": "id, name, group (paint | mid | three), league FG rate, label anchor, sampling box, optional pull, compact, vertical", "note": "Zone ids must match the keys of PATHS; groups must match the values of the sc-group radios." },
+    { "name": "--accent / --gold / --miss / --hot-text", "where": "shot-chart-heatmap-court.css, :root", "type": "CSS color", "default": "#FF4D2E / #FACC15 / #7AA7F7 / #FF7457", "note": "Accent fills makes and the active view; gold is the focus outline and the zone ring." },
+    { "name": "--bg / --ink / --muted", "where": "shot-chart-heatmap-court.css, :root", "type": "CSS color", "default": "#0F1419 / #F3EDE2 / #A3ACB8" },
+    { "name": "--sc-max / --panel-w / --court-max", "where": "shot-chart-heatmap-court.css, :root", "type": "CSS length", "default": "1100px / 392px / 640px" },
+    { "name": "--court-fit", "where": "shot-chart-heatmap-court.css, :root", "type": "CSS length", "default": "calc((100vh - 252px) * 1.0607)", "note": "1.0607 is the viewBox ratio 524 / 494; 252px is the chrome around the court in the demo. Recalculate or replace when the component sits in a page with other content." }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce every CSS transition and animation inside .sc is removed (zone color cross-fades, layer fades, tooltip fade and glide, button press scales). The script also checks the query at the moment of each change: summary numbers jump to their new value instead of counting, shot dots appear at once without the pop-in wave, and the player name and meta do not slide in. All filters, views, the tooltip and pinning work the same. The component has no infinite motion in either mode.",
+    "other": [
+      "Player, view, zone group, quarter and result are native radio groups in fieldsets with legends (visually hidden for player and view); the result group is a disabled fieldset in zone view.",
+      "Each zone is an SVG path with role=\"button\", tabindex=\"0\", aria-pressed reflecting the pinned state and an aria-label with zone name, makes, attempts, FG% and the difference to league (or 'low volume' / 'no attempts'). Zones outside the selected group get tabindex=\"-1\".",
+      "Enter or Space pins a zone's tooltip, Escape hides the tooltip, and a pointer press outside the zones unpins it.",
+      "Keyboard focus on a zone draws a gold ring around it; radios and the Reset filters button show a 2px gold :focus-visible outline.",
+      "The shot count line is an aria-live=\"polite\" region and updates on every filter change.",
+      "Court lines, zone labels and shot dots are aria-hidden; the decorative logo and avatars are aria-hidden.",
+      "Optional APIs are guarded: matchMedia, Element.animate and ResizeObserver."
+    ],
+    "gaps": [
+      "The tooltip has role=\"tooltip\" but is not referenced by aria-describedby; the same numbers are in the zone aria-label.",
+      "Individual shots in shot view are aria-hidden; screen-reader users get zone totals only.",
+      "Changes to the summary row (FGA, FG%, eFG%, Pts / shot) are not announced.",
+      ".sc-zone__fill has outline: none; the focus indicator is the shared gold ring, which follows the hovered zone while a pointer is over another zone.",
+      "There is no fallback without JavaScript: the court renders as an empty dark rectangle and the stats show dashes.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Harbor Comets",
+    "Dario Vance",
+    "Kofi Wendling",
+    "Ilan Corbeau"
+  ]
+}

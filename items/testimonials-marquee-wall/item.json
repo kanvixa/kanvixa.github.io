@@ -112,5 +112,18 @@
       "The wall is focusable only so that focus can pause it; it does not scroll.",
       "Not run in a browser by the author: the code was checked for syntax and its selectors were read against the markup, nothing more."
     ]
-  }
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Yondrel",
+    "Northwind Labs",
+    "Harbor & Pine",
+    "Mirevo Studio",
+    "Quill Robotics",
+    "Brightfold",
+    "Ledgerline",
+    "Cedar Works",
+    "Pinecrest",
+    "Corvid Media"
+  ]
 }

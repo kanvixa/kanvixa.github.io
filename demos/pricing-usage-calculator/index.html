@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Usage-Based Pricing Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="pricing-usage-calculator.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<main>
+  <section class="tw" data-usage-calculator aria-labelledby="tw-title">
+    <div class="tw-inner">
+
+      <header class="tw-head">
+        <div>
+          <p class="tw-eyebrow">
+            <svg class="tw-logo" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="tw-logo-gradient" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#7DD3FC"/>
+                  <stop offset="1" stop-color="#C084FC"/>
+                </linearGradient>
+              </defs>
+              <rect width="28" height="28" rx="8" fill="url(#tw-logo-gradient)"/>
+              <path d="M8 9.5h12M10 14h8M12 18.5h4" stroke="#0D0B1A" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+            <span>Tokenwell</span>
+            <span class="tw-eyebrow-sep" aria-hidden="true"></span>
+            <span class="tw-eyebrow-accent">Pricing</span>
+          </p>
+          <h2 class="tw-title" id="tw-title">Pay for the work your models actually do.</h2>
+        </div>
+        <div class="tw-head-side">
+          <p class="tw-lede">Set your monthly requests, seats and storage. We price every plan against that usage and point you to the cheapest one.</p>
+          <fieldset class="tw-billing">
+            <legend class="tw-sr">Billing period</legend>
+            <div class="tw-billing-track" data-billing="monthly">
+              <label class="tw-billing-opt"><input type="radio" name="tw-billing" value="monthly" checked><span>Monthly</span></label>
+              <label class="tw-billing-opt"><input type="radio" name="tw-billing" value="yearly"><span>Yearly <em class="tw-save" data-save>−20%</em></span></label>
+            </div>
+          </fieldset>
+        </div>
+      </header>
+
+      <div class="tw-calc">
+        <div class="tw-panel tw-controls" role="group" aria-label="Your usage">
+          <div class="tw-presets">
+            <span class="tw-presets-label" id="tw-presets-label">Start from a profile</span>
+            <div class="tw-chips" role="group" aria-labelledby="tw-presets-label">
+              <button class="tw-chip" type="button" data-preset="side" aria-pressed="false">Side project</button>
+              <button class="tw-chip" type="button" data-preset="startup" aria-pressed="false">Growing startup</button>
+              <button class="tw-chip" type="button" data-preset="scale" aria-pressed="false">Production at scale</button>
+            </div>
+          </div>
+
+          <div class="tw-metric" data-metric="requests">
+            <div class="tw-metric-head">
+              <label class="tw-metric-label" for="tw-requests"><span class="tw-dot" aria-hidden="true"></span>Monthly API requests</label>
+              <output class="tw-metric-value" for="tw-requests" data-readout></output>
+            </div>
+            <div class="tw-range-wrap" data-range-wrap>
+              <span class="tw-quota" aria-hidden="true"></span>
+              <input class="tw-range" id="tw-requests" type="range" min="0" max="200" step="1" value="112" aria-describedby="tw-requests-foot">
+              <div class="tw-ticks" data-ticks aria-hidden="true"></div>
+            </div>
+            <p class="tw-metric-foot" id="tw-requests-foot"><span data-incl></span><span class="tw-cost" data-cost></span></p>
+          </div>
+
+          <div class="tw-metric" data-metric="seats">
+            <div class="tw-metric-head">
+              <label class="tw-metric-label" for="tw-seats"><span class="tw-dot" aria-hidden="true"></span>Team seats</label>
+              <output class="tw-metric-value" for="tw-seats" data-readout></output>
+            </div>
+            <div class="tw-range-wrap" data-range-wrap>
+              <span class="tw-quota" aria-hidden="true"></span>
+              <input class="tw-range" id="tw-seats" type="range" min="1" max="60" step="1" value="6" aria-describedby="tw-seats-foot">
+              <div class="tw-ticks" data-ticks aria-hidden="true"></div>
+            </div>
+            <p class="tw-metric-foot" id="tw-seats-foot"><span data-incl></span><span class="tw-cost" data-cost></span></p>
+          </div>
+
+          <div class="tw-metric" data-metric="storage">
+            <div class="tw-metric-head">
+              <label class="tw-metric-label" for="tw-storage"><span class="tw-dot" aria-hidden="true"></span>Storage</label>
+              <output class="tw-metric-value" for="tw-storage" data-readout></output>
+            </div>
+            <div class="tw-range-wrap" data-range-wrap>
+              <span class="tw-quota" aria-hidden="true"></span>
+              <input class="tw-range" id="tw-storage" type="range" min="0" max="200" step="1" value="115" aria-describedby="tw-storage-foot">
+              <div class="tw-ticks" data-ticks aria-hidden="true"></div>
+            </div>
+            <p class="tw-metric-foot" id="tw-storage-foot"><span data-incl></span><span class="tw-cost" data-cost></span></p>
+          </div>
+        </div>
+
+        <aside class="tw-panel tw-summary" data-summary aria-labelledby="tw-sum-title">
+          <div class="tw-sum-head">
+            <h3 class="tw-sum-title" id="tw-sum-title" tabindex="-1" data-sum-title><span data-sum-mode>Best fit</span> <strong data-sum-plan></strong></h3>
+            <button class="tw-link" type="button" data-unpin hidden>Back to best fit</button>
+          </div>
+          <p class="tw-total"><span class="tw-total-value" data-total></span><span class="tw-total-per">/mo</span></p>
+          <p class="tw-total-note" data-total-note></p>
+          <div class="tw-bar" aria-hidden="true">
+            <span class="tw-seg" data-seg="platform"><span class="tw-seg-label"></span></span>
+            <span class="tw-seg" data-seg="requests"><span class="tw-seg-label"></span></span>
+            <span class="tw-seg" data-seg="seats"><span class="tw-seg-label"></span></span>
+            <span class="tw-seg" data-seg="storage"><span class="tw-seg-label"></span></span>
+            <span class="tw-bar-sheen" data-sheen></span>
+          </div>
+          <button class="tw-details-toggle" type="button" data-details-toggle aria-expanded="false" aria-controls="tw-breakdown">Breakdown<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 9l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="tw-breakdown" id="tw-breakdown" aria-label="Cost breakdown">
+            <li class="tw-row" data-row="platform"><span class="tw-dot" aria-hidden="true"></span><span class="tw-row-label">Platform fee</span><span class="tw-row-amount" data-amount></span><span class="tw-row-detail" data-detail></span></li>
+            <li class="tw-row" data-row="requests"><span class="tw-dot" aria-hidden="true"></span><span class="tw-row-label">Requests</span><span class="tw-row-amount" data-amount></span><span class="tw-row-detail" data-detail></span></li>
+            <li class="tw-row" data-row="seats"><span class="tw-dot" aria-hidden="true"></span><span class="tw-row-label">Seats</span><span class="tw-row-amount" data-amount></span><span class="tw-row-detail" data-detail></span></li>
+            <li class="tw-row" data-row="storage"><span class="tw-dot" aria-hidden="true"></span><span class="tw-row-label">Storage</span><span class="tw-row-amount" data-amount></span><span class="tw-row-detail" data-detail></span></li>
+          </ul>
+          <p class="tw-compare" data-compare></p>
+          <div class="tw-cta-row">
+            <button class="tw-cta" type="button" data-cta aria-disabled="false">Get started</button>
+            <p class="tw-cta-note">14-day trial · no card required</p>
+          </div>
+        </aside>
+      </div>
+
+      <h3 class="tw-sr">Plans compared for your usage</h3>
+      <div class="tw-plans" data-plans>
+        <span class="tw-badge" data-badge aria-hidden="true">
+          <span class="tw-badge-inner" data-badge-inner>
+            <svg width="12" height="12" viewBox="0 0 12 12" focusable="false"><path d="M6 0l1.6 4.4L12 6 7.6 7.6 6 12 4.4 7.6 0 6l4.4-1.6z" fill="currentColor"/></svg>
+            Best fit
+          </span>
+        </span>
+      </div>
+
+      <footer class="tw-foot">
+        <p class="tw-foot-note">Prices in USD before tax. A request is one API call of up to 8k tokens; longer calls count once per 8k block. Need more than 50M requests a month? Ask us about committed-use discounts.</p>
+        <p class="tw-foot-brand">© 2026 Tokenwell · Fictional brand created for this demo.</p>
+      </footer>
+      <p class="tw-sr" role="status" data-status></p>
+    </div>
+  </section>
+</main>
+<script src="pricing-usage-calculator.js"></script>
+</body>
+</html>

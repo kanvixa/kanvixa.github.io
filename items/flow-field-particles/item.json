@@ -1,0 +1,258 @@
+{
+  "slug": "flow-field-particles",
+  "title": "Flow Field Particles",
+  "kind": "background",
+  "category": "Generative Backgrounds",
+  "description": "A full-viewport canvas background where thousands of particles ride a drifting, seeded noise field and their fading trails weave into a silk-like texture. Four presets (Ember, Coral Bloom, Tidewater, Moonthread) change density, flow and palette with a crossfade, and clicking the field or the Reseed button grows a new composition from a fresh seed. A glass control dock shows the seed, the particle count and a live weave meter, with Pause and Play.",
+  "tags": [
+    "background",
+    "generative",
+    "flow-field",
+    "particles",
+    "canvas",
+    "perlin-noise",
+    "seeded",
+    "presets",
+    "interactive"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "A single 2D canvas with three offscreen layers, a seeded noise field, a fixed-step simulation loop, preset crossfades, a chunked still-frame renderer for reduced motion, and observers for resize, visibility and viewport."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/flow-field-particles/",
+    "files": [
+      "index.html",
+      "flow-field-particles.css",
+      "flow-field-particles.js",
+      "pt.js"
+    ],
+    "note": "Markup in index.html, styles in flow-field-particles.css, the engine (createFlowField, PRESETS, noise) and the demo wiring (mountDemo) in flow-field-particles.js. pt.js holds the Brazilian Portuguese strings used by the shared ../i18n.js. The only external requests load the Instrument Serif font from fonts.googleapis.com and fonts.gstatic.com."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/flow-field-engine.ts",
+      "from": "flow-field-particles.js",
+      "role": "the framework-free engine: the option constants, PRESETS, mulberry32, createNoise and createFlowField, which returns { seed, setPreset, reseed, setPlaying, destroy } or null (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/flow-field-particles.tsx",
+      "from": "index.html and the mountDemo part of flow-field-particles.js",
+      "role": "the stage markup (canvas, scrim, intro, hint, preset radios, stats, Pause/Play and Reseed buttons, live region) and the wiring: stats readout, click-to-reseed with ripple, preset change, reduced-motion handling and full teardown on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/flow-field-particles.css",
+      "from": "flow-field-particles.css",
+      "role": "the @property --ff-accent registration, tokens, stage, dock, preset cards, buttons, the ff-ripple, ff-beat and ff-blink keyframes, the reduced-motion and responsive rules (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Instrument Serif (Google Fonts)",
+      "version": "unversioned Google Fonts css2 API, family=Instrument+Serif, regular 400, display=swap",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Instrument+Serif"
+    }
+  ],
+  "props": [
+    {
+      "name": "createFlowField(canvas, options)",
+      "where": "flow-field-particles.js",
+      "type": "function",
+      "default": "options = {}: preset falls back to DEFAULT_PRESET, seed to a random 5-digit seed, playing to true (only false disables it), onStats to a no-op",
+      "note": "Returns null when a 2D context or Path2D is unavailable. onStats receives { seed, count, weave (0 to 1), running, weaving, playing }."
+    },
+    {
+      "name": "DEFAULT_PRESET",
+      "where": "flow-field-particles.js",
+      "type": "string",
+      "default": "'ember'"
+    },
+    {
+      "name": "PRESETS",
+      "where": "flow-field-particles.js",
+      "type": "object of preset configs",
+      "default": "ember: accent #F5A623, density 0.0011, scale 0.0015, octaves 2, twist 1.5, drift 0.0006, speed 1.5, width 1.2, silkWidth 0.7, trailAlpha 0.6, silkAlpha 0.045; coral: accent #F76C6C, 0.0017, 0.0022, 2, 2.0, 0.0008, 1.4, 1.1, 0.6, 0.55, 0.035; tide: accent #A0E7E5, 0.0009, 0.0013, 3, 2.6, 0.0012, 1.8, 1.2, 0.7, 0.6, 0.05; moon: accent #F8F8F2, 0.0006, 0.0009, 1, 1.1, 0.0004, 1.1, 1.3, 0.8, 0.65, 0.06",
+      "note": "colors and weights must have the same length; weights are normalized into a cdf at load. Each key must match a card's data-preset and its radio value. Card swatches (--pc, --sw) and the stage accent are set from PRESETS by the script."
+    },
+    {
+      "name": "BG_COLOR",
+      "where": "flow-field-particles.js",
+      "type": "CSS color",
+      "default": "'#0B0C10'",
+      "note": "Coupled with --ff-bg (#0B0C10) and the rgba(11, 12, 16, …) values in .ff-scrim and other surfaces."
+    },
+    {
+      "name": "DPR_CAP",
+      "where": "flow-field-particles.js",
+      "type": "number",
+      "default": "2"
+    },
+    {
+      "name": "STEP_MS / MAX_STEPS_PER_FRAME / MAX_FRAME_GAP",
+      "where": "flow-field-particles.js",
+      "type": "number (ms) / number / number (ms)",
+      "default": "1000 / 60 / 2 / 100",
+      "note": "Fixed 60 Hz simulation step at any refresh rate; gaps longer than MAX_FRAME_GAP do not trigger catch-up."
+    },
+    {
+      "name": "MIN_PARTICLES / MAX_PARTICLES",
+      "where": "flow-field-particles.js",
+      "type": "number",
+      "default": "220 / 2400",
+      "note": "Particle count is the canvas area in CSS px times the preset density, clamped to this range."
+    },
+    {
+      "name": "LIFE_MIN / LIFE_MAX",
+      "where": "flow-field-particles.js",
+      "type": "number (steps)",
+      "default": "90 / 300"
+    },
+    {
+      "name": "SPEED_SPREAD_MIN / SPEED_SPREAD_MAX",
+      "where": "flow-field-particles.js",
+      "type": "number",
+      "default": "0.6 / 1.4"
+    },
+    {
+      "name": "INERTIA",
+      "where": "flow-field-particles.js",
+      "type": "number 0 to 1",
+      "default": "0.8"
+    },
+    {
+      "name": "EDGE",
+      "where": "flow-field-particles.js",
+      "type": "number (px)",
+      "default": "24"
+    },
+    {
+      "name": "TRAIL_FADE",
+      "where": "flow-field-particles.js",
+      "type": "number (alpha per step)",
+      "default": "0.07"
+    },
+    {
+      "name": "WEAVE_TARGET / SILK_FADE / SILK_FADE_EVERY",
+      "where": "flow-field-particles.js",
+      "type": "number / number / number (steps)",
+      "default": "60 / 0.05 / 20",
+      "note": "Once the accumulated silk alpha reaches WEAVE_TARGET (weave meter at 100%), SILK_FADE is erased from the silk layer every SILK_FADE_EVERY steps."
+    },
+    {
+      "name": "PREWARM_STEPS / SWAP_PREWARM_STEPS / CROSSFADE_STEPS",
+      "where": "flow-field-particles.js",
+      "type": "number (steps)",
+      "default": "140 / 36 / 48"
+    },
+    {
+      "name": "STILL_STEPS / STILL_CHUNK / STILL_SILK_BOOST",
+      "where": "flow-field-particles.js",
+      "type": "number / number / number",
+      "default": "420 / 60 / 3.2",
+      "note": "Used for the still frame drawn when the field is not playing (reduced motion)."
+    },
+    {
+      "name": "RESIZE_DEBOUNCE / REPORT_EVERY",
+      "where": "flow-field-particles.js",
+      "type": "number (ms) / number (steps)",
+      "default": "140 / 10"
+    },
+    {
+      "name": "INITIAL_SEED",
+      "where": "flow-field-particles.js, demo wiring",
+      "type": "number",
+      "default": "48213",
+      "note": "Fixed so the first view is always the same composition. Later seeds are random between 10000 and 99999."
+    },
+    {
+      "name": "RIPPLE_MS",
+      "where": "flow-field-particles.js, demo wiring",
+      "type": "number (ms)",
+      "default": "900",
+      "note": "Must match the .9s duration of the ff-ripple animation in the CSS."
+    },
+    {
+      "name": "ANNOUNCE_DELAY",
+      "where": "flow-field-particles.js, demo wiring",
+      "type": "number (ms)",
+      "default": "60"
+    },
+    {
+      "name": "IGNORE_CLICKS",
+      "where": "flow-field-particles.js, demo wiring",
+      "type": "CSS selector",
+      "default": "'.ff-dock, a, button, input, label'",
+      "note": "Clicks on these do not reseed the field."
+    },
+    {
+      "name": "--ff-accent",
+      "where": "flow-field-particles.css, @property and .ff-stage",
+      "type": "CSS color",
+      "default": "#F5A623 (set inline on the stage from PRESETS[name].accent)",
+      "note": "Registered with @property so it crossfades over --ff-accent-speed."
+    },
+    {
+      "name": "--ff-accent-speed",
+      "where": "flow-field-particles.css, :root",
+      "type": "CSS time",
+      "default": ".7s"
+    },
+    {
+      "name": "--ff-bg / --ff-ink / --ff-soft / --ff-muted",
+      "where": "flow-field-particles.css, :root",
+      "type": "CSS color",
+      "default": "#0B0C10 / #F8F8F2 / #DCDBD2 / #B4B3AA"
+    },
+    {
+      "name": "--ff-glass / --ff-hair",
+      "where": "flow-field-particles.css, :root",
+      "type": "CSS color",
+      "default": "rgba(13, 14, 19, .76) / rgba(248, 248, 242, .09)"
+    },
+    {
+      "name": "--ff-radius-lg / --ff-radius / --ff-pad",
+      "where": "flow-field-particles.css, :root",
+      "type": "CSS length",
+      "default": "24px / 16px / clamp(16px, 4vw, 48px)"
+    },
+    {
+      "name": "--ff-ease",
+      "where": "flow-field-particles.css, :root",
+      "type": "CSS easing",
+      "default": "cubic-bezier(.22, 1, .36, 1)"
+    },
+    {
+      "name": "--ff-display / --ff-sans / --ff-mono",
+      "where": "flow-field-particles.css, :root",
+      "type": "font stack",
+      "default": "\"Instrument Serif\", ui-serif, Georgia, \"Times New Roman\", serif / system sans stack / system monospace stack"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the field starts paused: the script simulates 420 steps off screen in chunks of 60 (one setTimeout per chunk, silk opacity multiplied by 3.2) and paints a single still frame of woven trails, and the state reads \"Still frame\". A note invites the visitor to press Play and disappears once they do. A reseed or preset change while stopped weaves a new still frame instead of crossfading, no click ripple is created, all CSS transitions inside the stage are removed (the accent color swaps instantly) and the pulsing status dots do not animate. Play remains available as an explicit choice. If the system setting changes while the page is open, the field pauses or resumes to match it.",
+    "other": [
+      "The canvas and the scrim are aria-hidden; all information they convey is repeated in the dock as text.",
+      "Presets are native radio inputs in a fieldset with the legend \"Preset\"; each radio covers its card and keyboard focus draws a 2px #F8F8F2 outline with a 3px offset on the card.",
+      "Pause/Play and Reseed are native buttons with visible text, a minimum height of 44px and the same focus-visible outline. Reseed is the keyboard equivalent of clicking the field.",
+      "A visually hidden polite live region announces \"Field reseeded. Seed N\" and \"Preset applied: name\".",
+      "The control dock is a section labelled \"Background controls\"; the readouts are a definition list (Seed, Particles, Weave).",
+      "The animation loop stops when the tab is hidden, when the canvas leaves the viewport (IntersectionObserver) and when paused; devicePixelRatio is capped at 2.",
+      "Hover lifts apply only under (hover: hover), so they do not stick after a tap.",
+      "Without canvas 2D or Path2D the stage shows its static radial-gradient background, a note explains it, the hint is hidden and the dock controls are disabled."
+    ],
+    "gaps": [
+      "Not tested with a screen reader.",
+      "The Pause/Play button exposes its state only through its changing label; it has no aria-pressed.",
+      "Clicking the field to reseed is pointer-only; keyboard users rely on the Reseed button.",
+      "Outside reduced motion the eyebrow dot pulses indefinitely, also while the field is paused.",
+      "Contrast of the intro text and the translucent dock over the brightest moving trails was not measured; the scrim and the glass background reduce but do not fix it.",
+      "Without @property the accent color changes instantly; without color-mix the selected card uses a neutral tint; without backdrop-filter the dock and hint are not blurred.",
+      "Without ResizeObserver only window resize triggers a rebuild; without IntersectionObserver the loop does not pause off screen.",
+      "Without JavaScript only the static gradient shows, the readouts show an em dash and the controls do nothing."
+    ]
+  },
+  "fictionalContent": false,
+  "inventedNames": []
+}

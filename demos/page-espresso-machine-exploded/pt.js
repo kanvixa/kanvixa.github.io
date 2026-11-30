@@ -1,0 +1,371 @@
+// Brazilian Portuguese for this demo. Each key is the exact English text of a text node or attribute; see ../i18n.js.
+window.KX_PT = {
+  // Page and navigation
+  'Caldrin Duo · Dual-boiler home espresso machine': 'Caldrin Duo · Máquina de espresso doméstica com caldeira dupla',
+  'Skip to content': 'Pular para o conteúdo',
+  'Caldrin Home Coffee, back to top': 'Caldrin Home Coffee, voltar ao topo',
+  'Primary': 'Principal',
+  'Inside': 'Por dentro',
+  'Specs': 'Ficha técnica',
+  'Shot timer': 'Timer de extração',
+  'Compare': 'Comparar',
+  'Reviews': 'Avaliações',
+  'FAQ': 'Dúvidas',
+  'Cart, 0 items': 'Carrinho, 0 itens',
+  'Cart, 1 item': 'Carrinho, 1 item',
+  'Cart, {n} items': 'Carrinho, {n} itens',
+  'Buy now': 'Comprar',
+  'Open menu': 'Abrir menu',
+  'Close menu': 'Fechar menu',
+
+  // Hero
+  'New': 'Novo',
+  'Dual boiler · PID · 58 mm': 'Caldeira dupla · PID · 58 mm',
+  'Café-grade espresso.': 'Espresso de cafeteria.',
+  'Kitchen-sized.': 'Do tamanho da sua cozinha.',
+  'Caldrin Duo pulls a shot and steams milk at the same time, holds brew water within half a degree and is ready four minutes after you switch it on.':
+    'A Caldrin Duo extrai o espresso e vaporiza o leite ao mesmo tempo, mantém a água de extração com variação de meio grau e fica pronta quatro minutos depois de ligada.',
+  'Regular price': 'Preço normal',
+  'Launch price · save $161': 'Preço de lançamento · economize $161',
+  'or 12 × $74 a month at 0% APR': 'ou 12 × $74 por mês, sem juros',
+  'Free Caldrin Mill Mini grinder': 'Moedor Caldrin Mill Mini de brinde',
+  'A $179 value, in the box with every launch order.': 'Vale $179 e vai na caixa de todo pedido de lançamento.',
+  'Finish:': 'Acabamento:',
+  'Finish': 'Acabamento',
+  'Graphite': 'Grafite',
+  'Chalk': 'Giz',
+  'Ember': 'Brasa',
+  'Add to cart · $888': 'Adicionar ao carrinho · $888',
+  'See inside': 'Ver por dentro',
+  'Ships in 2 days': 'Envio em 2 dias',
+  '60-day home trial': '60 dias para testar em casa',
+  '2-year warranty': 'Garantia de 2 anos',
+  'Caldrin Duo espresso machine, side view': 'Máquina de espresso Caldrin Duo, vista lateral',
+  '93.5 °C': '93,5 °C',
+  'Brew temp, held to ±0.5°': 'Temperatura de extração, estável em ±0,5°',
+  'Graphed live on the display': 'Em gráfico ao vivo no display',
+  'Cold to first shot': 'Da máquina fria ao primeiro café',
+
+  // Benefits ("Brew and steam at once" is shared with the comparison table, see below)
+  'Why Duo': 'Por que a Duo',
+  'Everything a café bar does, minus the café.': 'Tudo o que o balcão de uma cafeteria faz, sem sair de casa.',
+  'Six things you notice in the first week, and keep noticing.': 'Seis coisas que você percebe na primeira semana e continua percebendo depois.',
+  'Two boilers, two jobs. A flat white takes under a minute because the milk never waits for the steam to recover.':
+    'Duas caldeiras, duas funções. Um flat white sai em menos de um minuto, porque o leite nunca espera o vapor se recuperar.',
+  'per flat white': 'por flat white',
+  'Half-degree precision': 'Precisão de meio grau',
+  'The PID holds brew water within ±0.5 °C, so the tenth light-roast shot of the morning tastes like the first.':
+    'O PID mantém a água de extração em ±0,5 °C, então o décimo café de torra clara da manhã fica igual ao primeiro.',
+  '±0.5 °C': '±0,5 °C',
+  'brew stability': 'de estabilidade',
+  'Ready in four minutes': 'Pronta em quatro minutos',
+  'A 1,600 W element and an insulated brew boiler go from cold to first shot before the toast pops.':
+    'Uma resistência de 1.600 W e a caldeira de extração isolada levam a máquina do frio ao primeiro café antes de a torrada ficar pronta.',
+  'cold to first shot': 'do frio ao primeiro café',
+  'The café-standard 58 mm': 'O padrão de 58 mm das cafeterias',
+  'Every tamper, basket and puck screen you already own fits. No proprietary pods or accessories, ever.':
+    'Todo tamper, cesto e tela de dispersão que você já tem serve. Nada de cápsulas ou acessórios proprietários.',
+  'commercial portafilter': 'porta-filtro comercial',
+  'Quieter than your kettle': 'Mais silenciosa que a chaleira',
+  'A damped pump on rubber mounts keeps a full extraction under 52 dB, so early shots stay between you and the beans.':
+    'A bomba amortecida sobre coxins de borracha mantém a extração abaixo de 52 dB, e o café da madrugada fica só entre você e os grãos.',
+  'during extraction': 'durante a extração',
+  'Built to be opened': 'Feita para ser aberta',
+  'Two bolts lift the casing. Every gasket and valve is a standard part we promise to stock for ten years.':
+    'Dois parafusos liberam a carcaça. Toda vedação e válvula é peça padrão, e garantimos estoque por dez anos.',
+  '10 yrs': '10 anos',
+  'of spare parts': 'de peças de reposição',
+
+  // Exploded view
+  'Exploded view': 'Vista explodida',
+  'Six parts. No mystery.': 'Seis peças. Nenhum mistério.',
+  'Scroll to take Caldrin Duo apart. Select a numbered hotspot or a part in the list to read what it does.':
+    'Role a página para desmontar a Caldrin Duo. Escolha um ponto numerado ou uma peça da lista para ver o que ela faz.',
+  'Drag the slider to take Caldrin Duo apart one part at a time. Tap a numbered hotspot or a part in the list to read what it does.':
+    'Arraste o controle para desmontar a Caldrin Duo peça por peça. Toque em um ponto numerado ou em uma peça da lista para ver o que ela faz.',
+  'Every part of Caldrin Duo, laid out and labeled. Select a numbered hotspot or a part in the list to read what it does.':
+    'Cada peça da Caldrin Duo, separada e identificada. Escolha um ponto numerado ou uma peça da lista para ver o que ela faz.',
+  'Take it apart': 'Desmontar',
+  'Fully assembled': 'Totalmente montada',
+  'All six parts apart': 'As seis peças separadas',
+  '{n} of 6 parts out: {part}': '{n} de 6 peças fora: {part}',
+  'Part {n} of 6': 'Peça {n} de 6',
+  'Brushed steel casing': 'Carcaça de aço escovado',
+  '1.2 mm 304 stainless · 3 finishes': 'Inox 304 de 1,2 mm · 3 acabamentos',
+  '2.5 L water tank': 'Reservatório de 2,5 L',
+  'BPA-free copolyester · top fill': 'Copoliéster livre de BPA · abastecimento por cima',
+  'PID controller': 'Controlador PID',
+  '±0.5 °C · 88–96 °C range': '±0,5 °C · faixa de 88 a 96 °C',
+  'Cool-touch steam wand': 'Bico de vapor que não esquenta',
+  '2-hole tip · 360° swivel': 'Ponta com 2 furos · giro de 360°',
+  '58 mm group head': 'Grupo de 58 mm',
+  'Commercial standard · thermosiphon': 'Padrão comercial · termossifão',
+  'Twin boilers': 'Caldeiras gêmeas',
+  '0.45 L brew · 1.2 L steam': '0,45 L de extração · 1,2 L de vapor',
+  'Caldrin Duo exploded side view: casing, water tank, PID board, steam wand, group head and boilers':
+    'Vista lateral explodida da Caldrin Duo: carcaça, reservatório de água, placa PID, bico de vapor, grupo e caldeiras',
+  'Part details': 'Detalhes da peça',
+  'Close details': 'Fechar detalhes',
+  'Folded from a single sheet of 1.2 mm stainless steel with a bead-blasted finish that hides fingerprints. Two bolts at the back release it for servicing.':
+    'Dobrada a partir de uma única chapa de inox de 1,2 mm, com acabamento jateado que disfarça marcas de dedo. Dois parafusos na traseira liberam a carcaça para manutenção.',
+  'Lifts straight out of the top for filling, with a level window on the side you can read from across the kitchen. Holds about 40 doubles.':
+    'Sai pela parte de cima para encher e tem um visor lateral de nível que dá para ler do outro lado da cozinha. Rende uns 40 espressos duplos.',
+  'Reads the brew boiler ten times a second and trims the element to keep water within half a degree. Set the target from the front display.':
+    'Lê a caldeira de extração dez vezes por segundo e ajusta a resistência para manter a água com variação de meio grau. A temperatura é definida pelo display frontal.',
+  'Double-walled so the outside stays cool enough to touch. The two-hole tip textures 200 ml of milk in about 25 seconds.':
+    'Tem parede dupla, então a parte de fora não esquenta. A ponta de dois furos texturiza 200 ml de leite em uns 25 segundos.',
+  'Commercial 58 mm standard, heated by a thermosiphon loop from the steam boiler so the metal is as hot as the water passing through it.':
+    'Padrão comercial de 58 mm, aquecido por um circuito de termossifão vindo da caldeira de vapor, para o metal ficar tão quente quanto a água que passa por ele.',
+  'A 0.45 L brew boiler and a 1.2 L steam boiler, each with its own element. Pull a shot and steam milk at the same time with no waiting.':
+    'Uma caldeira de extração de 0,45 L e uma de vapor de 1,2 L, cada uma com sua resistência. Extraia o café e vaporize o leite ao mesmo tempo, sem esperar.',
+
+  // Spec sheet
+  'Spec sheet': 'Ficha técnica',
+  'Every number, nothing rounded up.': 'Todos os números, sem arredondar para cima.',
+  'Side elevation with overall dimensions': 'Vista lateral com as dimensões totais',
+  '40 cm deep': '40 cm de profundidade',
+  '38 cm tall': '38 cm de altura',
+  'Side elevation. Depth is measured without the portafilter.': 'Vista lateral. A profundidade é medida sem o porta-filtro.',
+  'Brewing': 'Extração',
+  'Brew boiler': 'Caldeira de extração',
+  '0.45 L stainless steel': 'Aço inox, 0,45 L',
+  'Group head': 'Grupo',
+  '58 mm, thermosiphon': '58 mm, termossifão',
+  'Pump pressure': 'Pressão da bomba',
+  '9 bar, adjustable 6–12 bar': '9 bar, ajustável de 6 a 12 bar',
+  'Brew temperature': 'Temperatura de extração',
+  '88–96 °C in 0.5 °C steps': '88 a 96 °C, em passos de 0,5 °C',
+  'Pre-infusion': 'Pré-infusão',
+  '0–15 s, adjustable': '0 a 15 s, ajustável',
+  'Steam': 'Vapor',
+  'Steam boiler': 'Caldeira de vapor',
+  '1.2 L stainless steel': 'Aço inox, 1,2 L',
+  'Steam pressure': 'Pressão do vapor',
+  '1.5 bar': '1,5 bar',
+  'Steam wand': 'Bico de vapor',
+  'Cool-touch, 2-hole tip, 360°': 'Não esquenta, ponta com 2 furos, 360°',
+  'Ready to steam': 'Vapor pronto',
+  '5 min from cold': '5 min com a máquina fria',
+  'Machine': 'Máquina',
+  'Power': 'Potência',
+  '1,600 W · 120 V / 60 Hz': '1.600 W · 120 V / 60 Hz',
+  'Water tank': 'Reservatório de água',
+  '2.5 L, top fill': '2,5 L, abastecimento por cima',
+  'Size (W × D × H)': 'Tamanho (L × P × A)',
+  'Weight': 'Peso',
+  'Finishes': 'Acabamentos',
+  'Graphite, Chalk, Ember': 'Grafite, Giz, Brasa',
+  'In the box': 'Na caixa',
+  'Portafilter with single and double baskets': 'Porta-filtro com cestos simples e duplo',
+  '58 mm stainless tamper': 'Tamper de inox de 58 mm',
+  '350 ml milk jug': 'Pitcher de leite de 350 ml',
+  'Descaling kit for the first two cycles': 'Kit de descalcificação para os dois primeiros ciclos',
+  'Caldrin Mill Mini grinder, launch bonus': 'Moedor Caldrin Mill Mini, brinde de lançamento',
+
+  // Shot timer
+  'Watch nine bars happen.': 'Veja os 9 bar em ação.',
+  'The front display graphs pressure live while you pull. Pick a profile and try it here, played at 4× speed.':
+    'O display frontal mostra a pressão em gráfico enquanto o café sai. Escolha um perfil e teste aqui, em velocidade 4×.',
+  'Pressure profile': 'Perfil de pressão',
+  'Classic 9 bar': 'Clássico 9 bar',
+  'Long pre-infusion': 'Pré-infusão longa',
+  'Turbo shot': 'Extração turbo',
+  '7 s of pre-infusion at 3 bar, then a steady 9 bar extraction. The everyday espresso: 18 g in, 36 g out.':
+    '7 s de pré-infusão a 3 bar e depois extração constante a 9 bar. O espresso de todo dia: 18 g de pó, 36 g na xícara.',
+  'A 15 s bloom at 2.5 bar, then 9 bar easing down to 6. Sweeter, clearer light roasts: 18 g in, 45 g out.':
+    '15 s de bloom a 2,5 bar e depois 9 bar caindo até 6. Torras claras mais doces e limpas: 18 g de pó, 45 g na xícara.',
+  'No pre-infusion, a coarser grind and a flat 6 bar for 15 s. Bright and fast: 18 g in, 54 g out.':
+    'Sem pré-infusão, moagem mais grossa e 6 bar constantes por 15 s. Vivo e rápido: 18 g de pó, 54 g na xícara.',
+  'Pull a shot': 'Extrair um café',
+  'Stop shot': 'Parar extração',
+  'Pull again': 'Extrair de novo',
+  'Caldrin Duo · shot graph': 'Caldrin Duo · gráfico da extração',
+  'Ready. Lock in the portafilter and pull.': 'Pronta. Encaixe o porta-filtro e extraia.',
+  'Pre-infusing at low pressure…': 'Pré-infusão em baixa pressão…',
+  'Extracting…': 'Extraindo…',
+  'Shot done: {y} g in {t} s.': 'Café pronto: {y} g em {t} s.',
+  'Stopped at {t} s.': 'Parado em {t} s.',
+  'Brew pressure over time for the selected profile': 'Pressão de extração ao longo do tempo no perfil escolhido',
+  'Time': 'Tempo',
+  'Pressure': 'Pressão',
+  'Yield': 'Rendimento',
+  'Brew temp': 'Temp. de extração',
+  '0.0 s': '0,0 s',
+  '0.0 bar': '0,0 bar',
+  '0.0 g': '0,0 g',
+
+  // Comparison
+  'Compare models': 'Comparar modelos',
+  'Three machines. One of them is yours.': 'Três máquinas. Uma delas é a sua.',
+  'Solo for straight espresso, Duo for milk drinks without the wait, Duo Pro for people who want to steer every shot.':
+    'A Solo é para quem toma espresso puro, a Duo para bebidas com leite sem espera e a Duo Pro para quem quer comandar cada extração.',
+  'Highlight differences': 'Destacar diferenças',
+  'Hide identical rows': 'Ocultar linhas iguais',
+  'Caldrin Solo, Caldrin Duo and Caldrin Duo Pro compared': 'Comparativo entre Caldrin Solo, Caldrin Duo e Caldrin Duo Pro',
+  'Feature': 'Recurso',
+  'Best value': 'Melhor custo-benefício',
+  'Boilers': 'Caldeiras',
+  'Single, 0.6 L': 'Simples, 0,6 L',
+  'Dual, 0.45 L + 1.2 L': 'Dupla, 0,45 L + 1,2 L',
+  'Dual, 0.6 L + 1.5 L': 'Dupla, 0,6 L + 1,5 L',
+  'Brew and steam at once': 'Extração e vapor ao mesmo tempo',
+  'No': 'Não',
+  'Yes': 'Sim',
+  'Temperature control': 'Controle de temperatura',
+  'PID, ±1 °C': 'PID, ±1 °C',
+  'PID, ±0.5 °C': 'PID, ±0,5 °C',
+  'PID, ±0.3 °C': 'PID, ±0,3 °C',
+  'Fixed, 4 s': 'Fixa, 4 s',
+  'Adjustable, 0–15 s': 'Ajustável, 0 a 15 s',
+  'Manual flow paddle': 'Alavanca manual de fluxo',
+  'Pump': 'Bomba',
+  'Vibration': 'Vibratória',
+  'Damped vibration': 'Vibratória amortecida',
+  'Rotary': 'Rotativa',
+  'Warm-up': 'Aquecimento',
+  'Water': 'Água',
+  '2 L tank': 'Reservatório de 2 L',
+  '2.5 L tank': 'Reservatório de 2,5 L',
+  '2.5 L tank or plumbed in': 'Reservatório de 2,5 L ou ligação direta na rede',
+  'Shot timer with graph': 'Timer de extração com gráfico',
+  'Warranty': 'Garantia',
+  '2 years': '2 anos',
+  '3 years': '3 anos',
+  'Home trial': 'Teste em casa',
+  '60 days': '60 dias',
+  'Rows marked with a dot differ between models.': 'As linhas marcadas com um ponto mudam de um modelo para outro.',
+
+  // Reviews
+  '1,284 kitchens, one verdict.': '1.284 cozinhas, um só veredito.',
+  'Rating summary': 'Resumo das avaliações',
+  '4.9': '4,9',
+  'Average rating 4.9 out of 5': 'Nota média 4,9 de 5',
+  'From 1,284 verified buyers': 'De 1.284 compradores verificados',
+  'Filter by rating': 'Filtrar por nota',
+  '5 stars': '5 estrelas',
+  '4 stars': '4 estrelas',
+  '3 stars': '3 estrelas',
+  '2 stars': '2 estrelas',
+  '1 star': '1 estrela',
+  'Show all reviews': 'Ver todas as avaliações',
+  'Showing all reviews.': 'Mostrando todas as avaliações.',
+  '{label}: {count}.': '{label}: {count}.',
+  '1 review shown': '1 avaliação exibida',
+  '{n} reviews shown': '{n} avaliações exibidas',
+  'Rated 5 out of 5': 'Nota 5 de 5',
+  'Rated 4 out of 5': 'Nota 4 de 5',
+  'Rated 3 out of 5': 'Nota 3 de 5',
+  'Finally stopped buying lattes': 'Finalmente parei de comprar latte na rua',
+  'I timed it: 52 seconds from grinding to a finished flat white. The wand had enough power for real microfoam on my first try.':
+    'Cronometrei: 52 segundos da moagem ao flat white pronto. O bico teve força para fazer microespuma de verdade logo na primeira tentativa.',
+  'Verified buyer · Graphite · 4 months in': 'Compradora verificada · Grafite · 4 meses de uso',
+  'The PID actually matters': 'O PID faz diferença de verdade',
+  'Light roasts used to be a lottery on my old single boiler. Now the third shot of the morning tastes exactly like the first one.':
+    'Na minha antiga máquina de caldeira simples, torra clara era loteria. Agora o terceiro café da manhã sai igualzinho ao primeiro.',
+  'Verified buyer · Chalk · 7 months in': 'Comprador verificado · Giz · 7 meses de uso',
+  'Great machine, measure your counter': 'Ótima máquina, meça sua bancada',
+  'The tank lifts out of the top, so I needed 10 cm of clearance under my cabinets. Shots are superb once it is in place.':
+    'O reservatório sai por cima, então precisei de 10 cm livres embaixo do armário. Depois de instalada, os cafés são excelentes.',
+  'Verified buyer · Graphite · 2 months in': 'Compradora verificada · Grafite · 2 meses de uso',
+  'Quiet enough for 6 a.m.': 'Silenciosa o bastante para as 6 da manhã',
+  'My partner sleeps ten meters away and has not noticed it once. The pressure graph on the display is properly addictive.':
+    'Meu parceiro dorme a dez metros e nunca percebeu nada. O gráfico de pressão no display vicia de verdade.',
+  'Verified buyer · Ember · 5 months in': 'Comprador verificado · Brasa · 5 meses de uso',
+  'A real learning curve': 'Tem curva de aprendizado',
+  'It took me two weeks and a lot of beans to dial in. Support set up a video call the same day, which is why it stays.':
+    'Levei duas semanas e muito café para acertar a regulagem. O suporte marcou uma videochamada no mesmo dia, e é por isso que ela ficou.',
+  'Verified buyer · Chalk · 1 month in': 'Compradora verificada · Giz · 1 mês de uso',
+  'Standard parts, no lock-in': 'Peças padrão, sem amarras',
+  'My existing 58 mm tamper and puck screen fit perfectly. That alone made me choose it over the closed systems.':
+    'O tamper e a tela de dispersão de 58 mm que eu já tinha encaixaram perfeitamente. Só isso já me fez escolher esta em vez dos sistemas fechados.',
+  'Verified buyer · Graphite · 1 year in': 'Comprador verificado · Grafite · 1 ano de uso',
+  'No reviews with this rating on this page yet. Fewer than 1% of buyers chose it.':
+    'Ainda não há avaliações com essa nota nesta página. Menos de 1% dos compradores escolheu essa nota.',
+
+  // Guarantee
+  'Guarantee': 'Garantia',
+  'Try it for 60 days. Keep it for years.': 'Teste por 60 dias. Fique com ela por anos.',
+  'days': 'dias',
+  'years': 'anos',
+  'Home trial, no fine print': 'Teste em casa, sem letras miúdas',
+  'Pull shots for two months. If it is not your machine, we send a prepaid label and refund every cent, shipping both ways included.':
+    'Tire cafés por dois meses. Se não for a máquina para você, mandamos uma etiqueta de devolução paga e devolvemos cada centavo, com o frete de ida e volta incluído.',
+  'Full warranty, boilers included': 'Garantia total, caldeiras incluídas',
+  'Parts and labor on everything inside the casing. Register within 30 days to extend it to five years for $59.':
+    'Peças e mão de obra para tudo o que fica dentro da carcaça. Cadastre a máquina em até 30 dias e estenda para cinco anos por $59.',
+  'Free insured shipping': 'Frete grátis com seguro',
+  'Prepaid return label': 'Etiqueta de devolução paga',
+  'Human support, 7 days a week': 'Atendimento humano, 7 dias por semana',
+  'Spare parts stocked for 10 years': 'Peças de reposição em estoque por 10 anos',
+
+  // Financing
+  'Financing': 'Parcelamento',
+  '12 × $74. Zero interest.': '12 × $74. Sem juros.',
+  'Split the launch price into equal monthly payments. No fees when you pay on time, and checking your rate does not affect your credit score.':
+    'Divida o preço de lançamento em parcelas mensais iguais. Sem tarifas para quem paga em dia, e consultar sua taxa não afeta seu score de crédito.',
+  'Financing by Tranchio Pay, a fictional lender in this demo. Subject to credit approval.':
+    'Financiamento pela Tranchio Pay, uma financeira fictícia criada para esta demo. Sujeito a análise de crédito.',
+  'Choose how to pay': 'Escolha como pagar',
+  'Pay in full': 'À vista',
+  '6 months': '6 meses',
+  '12 months': '12 meses',
+  'Due today': 'Hoje',
+  'Monthly': 'Por mês',
+  'APR': 'Juros',
+  'Total': 'Total',
+  '12 payments of $74, the first one 30 days after delivery.': '12 parcelas de $74, a primeira 30 dias após a entrega.',
+  '{n} payments of {amount}, the first one 30 days after delivery.': '{n} parcelas de {amount}, a primeira 30 dias após a entrega.',
+  'One payment of {amount} at checkout. Same free shipping and 60-day trial.': 'Pagamento único de {amount} na finalização da compra. Mesmo frete grátis e os mesmos 60 dias de teste.',
+  'Check my rate': 'Consultar minha taxa',
+  'This demo runs no credit check. Real buyers get a decision in about 30 seconds.':
+    'Esta demo não faz consulta de crédito. Na loja de verdade, a resposta sai em uns 30 segundos.',
+
+  // FAQ
+  'Questions we hear before the first shot.': 'Perguntas que ouvimos antes do primeiro café.',
+  'How fast does it ship?': 'Em quanto tempo ela é enviada?',
+  'Orders placed before 2 p.m. Eastern ship the next business day and usually arrive in 2 to 4 days. Shipping and insurance are free.':
+    'Pedidos feitos até as 14h (horário da Costa Leste) saem no dia útil seguinte e costumam chegar em 2 a 4 dias. Frete e seguro são grátis.',
+  'Do I need a separate grinder?': 'Preciso de um moedor à parte?',
+  'For great espresso, yes. Launch orders include the Caldrin Mill Mini, a stepless burr grinder tuned for espresso, at no extra cost.':
+    'Para um espresso excelente, sim. Os pedidos de lançamento incluem o Caldrin Mill Mini, um moedor de mós com regulagem contínua pensado para espresso, sem custo extra.',
+  'Will my 58 mm accessories fit?': 'Meus acessórios de 58 mm servem?',
+  'They will. The group head, baskets and portafilter follow the commercial 58 mm standard, so tampers, puck screens and bottomless portafilters all work.':
+    'Servem. Grupo, cestos e porta-filtro seguem o padrão comercial de 58 mm, então tampers, telas de dispersão e porta-filtros sem fundo funcionam.',
+  'How does the 60-day home trial work?': 'Como funcionam os 60 dias de teste em casa?',
+  'Use the machine for up to 60 days. If you decide it is not for you, request a prepaid label from your account and we refund the full price, shipping included.':
+    'Use a máquina por até 60 dias. Se decidir que não é para você, peça uma etiqueta de devolução paga pela sua conta e devolvemos o valor integral, com frete incluído.',
+  'How often does it need descaling?': 'De quanto em quanto tempo preciso descalcificar?',
+  'Every three months with hard water, every six with filtered water. The display reminds you, and the kit for the first two cycles is in the box.':
+    'A cada três meses com água dura e a cada seis com água filtrada. O display avisa, e o kit para os dois primeiros ciclos vem na caixa.',
+  'Can I use it outside North America?': 'Posso usar fora da América do Norte?',
+  'This model runs on 120 V / 60 Hz. A 230 V version for Europe, Brazil and Australia is planned for later this year.':
+    'Este modelo funciona em 120 V / 60 Hz. Uma versão de 230 V para Europa, Brasil e Austrália está prevista para o fim do ano.',
+  'What does financing cost?': 'Quanto custa parcelar?',
+  'Nothing extra at 0% APR over 6 or 12 months for approved buyers. There are no fees when you pay on time.':
+    'Nada a mais: são 6 ou 12 parcelas sem juros para quem for aprovado. Não há tarifas para quem paga em dia.',
+
+  // Final call to action
+  'Launch offer': 'Oferta de lançamento',
+  'Your best shot is four minutes away.': 'Seu melhor café está a quatro minutos daqui.',
+  'Caldrin Duo for $888 with a free Caldrin Mill Mini grinder. Ships in 2 days, with 60 days to change your mind.':
+    'Caldrin Duo por $888 com um moedor Caldrin Mill Mini de brinde. Envio em 2 dias e 60 dias para mudar de ideia.',
+  'or 12 × $74 at 0% APR': 'ou 12 × $74 sem juros',
+  'Caldrin Duo in the selected finish': 'Caldrin Duo no acabamento escolhido',
+
+  // Footer
+  'Espresso equipment designed and serviced by a small team that drinks too much coffee.':
+    'Equipamentos de espresso projetados e mantidos por uma equipe pequena que toma café demais.',
+  'Shop': 'Loja',
+  'Caldrin Duo overview': 'Conheça a Caldrin Duo',
+  'Support': 'Suporte',
+  'Specifications': 'Especificações',
+  'Warranty and trial': 'Garantia e teste',
+  '© 2026 Caldrin Home Coffee Co. A fictional brand created for this demo.': '© 2026 Caldrin Home Coffee Co. Uma marca fictícia criada para esta demo.',
+  'Prices in US dollars. Financing subject to approval.': 'Preços em dólares americanos. Parcelamento sujeito a aprovação.',
+
+  // Buy bar and toast
+  'Quick buy': 'Compra rápida',
+  'or 12 × $74': 'ou 12 × $74',
+  'Add to cart': 'Comprar',
+  'Caldrin Duo in {finish} is in your cart, free grinder included.': 'Caldrin Duo {finish} no carrinho, com o moedor de brinde.',
+};

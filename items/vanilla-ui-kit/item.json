@@ -4,7 +4,23 @@
   "kind": "component",
   "category": "Components / UI kit",
   "description": "Twenty interface components written as plain JavaScript functions that return DOM elements: buttons, badges, stats, alerts, charts, tabs, a sortable table, validated form fields, toasts, a drawer and stacking dialogs. One script and one style sheet with CSS variables, no build step and no dependency, shown on a showcase page with one section per component.",
-  "tags": ["ui-kit", "components", "vanilla-js", "no-build", "no-dependencies", "design-tokens", "modal", "drawer", "toast", "tabs", "table", "form-validation", "tooltip", "svg-chart", "dark"],
+  "tags": [
+    "ui-kit",
+    "components",
+    "vanilla-js",
+    "no-build",
+    "no-dependencies",
+    "design-tokens",
+    "modal",
+    "drawer",
+    "toast",
+    "tabs",
+    "table",
+    "form-validation",
+    "tooltip",
+    "svg-chart",
+    "dark"
+  ],
   "tier": {
     "value": "L",
     "reason": "Twenty components with keyboard and screen-reader behavior, one token set and a showcase page, but no framework bindings, no theming beyond the variables and no automated tests."
@@ -12,30 +28,128 @@
   "free": false,
   "source": {
     "folder": "demos/vanilla-ui-kit/",
-    "files": ["index.html", "kit.css", "kit.js", "showcase.js"],
+    "files": [
+      "index.html",
+      "kit.css",
+      "kit.js",
+      "showcase.js"
+    ],
     "note": "Self-contained: no images, no fonts to download, no network requests. The form and the buttons of the showcase send nothing."
   },
   "files": [
-    { "path": "src/{{brand}}/vanilla-ui-kit/kit.js", "from": "kit.js", "role": "the twenty components; exposes the global ui (or module.exports in CommonJS); every function returns a DOM element" },
-    { "path": "src/{{brand}}/vanilla-ui-kit/kit.css", "from": "kit.css", "role": "tokens in :root and the styles of every component; all classes start with ui- and no bare element is styled" },
-    { "path": "src/{{brand}}/vanilla-ui-kit/showcase.<ext>", "from": "showcase.js", "role": "optional: the showcase page logic (sample data in DATA, one entry per component in SECTIONS); extension follows the detected stack" },
-    { "path": "src/{{brand}}/vanilla-ui-kit/showcase.html", "from": "index.html", "role": "optional: the showcase page markup and its page-only styles (classes starting with vk-)" }
+    {
+      "path": "src/{{brand}}/vanilla-ui-kit/kit.js",
+      "from": "kit.js",
+      "role": "the twenty components; exposes the global ui (or module.exports in CommonJS); every function returns a DOM element"
+    },
+    {
+      "path": "src/{{brand}}/vanilla-ui-kit/kit.css",
+      "from": "kit.css",
+      "role": "tokens in :root and the styles of every component; all classes start with ui- and no bare element is styled"
+    },
+    {
+      "path": "src/{{brand}}/vanilla-ui-kit/showcase.<ext>",
+      "from": "showcase.js",
+      "role": "optional: the showcase page logic (sample data in DATA, one entry per component in SECTIONS); extension follows the detected stack"
+    },
+    {
+      "path": "src/{{brand}}/vanilla-ui-kit/showcase.html",
+      "from": "index.html",
+      "role": "optional: the showcase page markup and its page-only styles (classes starting with vk-)"
+    }
   ],
   "dependencies": [],
   "props": [
-    { "name": "ui.button(o)", "where": "kit.js", "type": "{ label, variant, size, type, disabled, loading, onClick }", "default": "variant 'secondary' (also primary, ghost, danger), size 'md' (also 'sm'), type 'button'", "note": "The element has setLoading(boolean). A loading button keeps focus, sets aria-busy and aria-disabled and swallows clicks." },
-    { "name": "ui.badge(o) / ui.stat(o) / ui.alert(o)", "where": "kit.js", "type": "{ label, tone, dot } / { label, value, delta, note, trend, spark } / { tone, title, text, dismissible, onDismiss }", "default": "badge tone 'neutral' (also accent, success, warning, danger, info); stat trend 'up'; alert tone 'info'", "note": "Tones map to --ui-ok, --ui-warn, --ui-danger, --ui-info, --ui-accent and --ui-muted through the --tone variable." },
-    { "name": "ui.empty(o) / ui.skeleton(o) / ui.card(o)", "where": "kit.js", "type": "{ title, text, action } / { lines, avatar, label } / { title, subtitle, body, footer }", "default": "skeleton lines 3, label 'Loading'", "note": "action, body and footer take a node, a string or an array of both." },
-    { "name": "ui.search(o) / ui.chips(o)", "where": "kit.js", "type": "{ label, placeholder, onInput } / { label, options: { value, label }[], value, multiple, onChange }", "default": "placeholder 'Search'; chips single choice, first option pressed", "note": "chips has getValue(): an array when multiple is true, otherwise one value." },
-    { "name": "ui.progress(o) / ui.barChart(o) / ui.sparkline(o)", "where": "kit.js", "type": "{ label, value, max } / { label, data: { label, value }[], height, format } / { values, width, height, label }", "default": "max 100; chart height 180, 44 units per bar; sparkline 96 x 28", "note": "progress has setValue(number). The chart's accessible name lists every value. A sparkline without label is decorative." },
-    { "name": "ui.timeline(o) / ui.tabs(o)", "where": "kit.js", "type": "{ items: { title, time, text, tone }[] } / { label, tabs: { id, label, content }[], value, onChange }", "default": "first tab selected", "note": "tabs has select(index)." },
-    { "name": "ui.table(o)", "where": "kit.js", "type": "{ caption, columns: { key, label, numeric, sortable, render(row) }[], rows, maxHeight, emptyText }", "default": "every column sortable; max-height 320px from kit.css", "note": "The element has setRows(rows). Sorting compares numbers numerically and everything else with localeCompare." },
-    { "name": "ui.field(o) / ui.form(o)", "where": "kit.js", "type": "{ name, label, type, required, hint, value, options, validate(value), placeholder, autocomplete, rows } / { label, fields, submitLabel, actions, onSubmit(values, form) }", "default": "type 'text' (also email, number, textarea, select); submitLabel 'Submit'", "note": "field has input, getValue() and check(). form has fields and clear(). Error texts are written in field(): required, email format, number, then validate()." },
-    { "name": "ui.modal(o) / ui.drawer(o)", "where": "kit.js", "type": "{ title, content, actions, onClose, backdropClose, side }", "default": "backdropClose true; drawer side 'right' (also 'left')", "note": "The element is a native <dialog> with present() and dismiss(). It is appended to document.body on present() and removed on close." },
-    { "name": "ui.toast(o) / ui.tooltip(target, text)", "where": "kit.js", "type": "string | { message, tone, duration } / (Element, string)", "default": "TOAST_DURATION 5000 ms (0 keeps the toast), TOAST_LIMIT 4", "note": "tooltip wraps the target in a span and returns the wrapper; append the wrapper, not the target." },
-    { "name": "Colors", "where": "kit.css, :root", "type": "CSS color", "default": "--ui-bg #0b0c0a, --ui-card #151713, --ui-raised #1d201a, --ui-line #262a22, --ui-control-line #6b7360, --ui-text #f1f3ec, --ui-muted #9aa191, --ui-accent #c8f060, --ui-on-accent #0b0c0a, --ui-ok #7ddc9a, --ui-warn #f0c060, --ui-danger #ff8a7a, --ui-info #8ab8ff", "note": "--ui-on-accent is the text color on --ui-accent; change both together." },
-    { "name": "Measures", "where": "kit.css, :root", "type": "CSS length / time / font", "default": "--ui-radius 10px, --ui-radius-sm 6px, --ui-gap 12px, --ui-control 40px, --ui-control-sm 32px, --ui-dialog-w 480px, --ui-drawer-w 420px, --ui-ease .16s ease, --ui-font, --ui-mono" },
-    { "name": "Sample data and sections", "where": "showcase.js", "type": "DATA object, SECTIONS array, LOADING_MS", "default": "20 sections; LOADING_MS 1800", "note": "Only the showcase uses them. Each SECTIONS entry has id, title, call, span (2, 3 or 6 of 6 columns) and build()." }
+    {
+      "name": "ui.button(o)",
+      "where": "kit.js",
+      "type": "{ label, variant, size, type, disabled, loading, onClick }",
+      "default": "variant 'secondary' (also primary, ghost, danger), size 'md' (also 'sm'), type 'button'",
+      "note": "The element has setLoading(boolean). A loading button keeps focus, sets aria-busy and aria-disabled and swallows clicks."
+    },
+    {
+      "name": "ui.badge(o) / ui.stat(o) / ui.alert(o)",
+      "where": "kit.js",
+      "type": "{ label, tone, dot } / { label, value, delta, note, trend, spark } / { tone, title, text, dismissible, onDismiss }",
+      "default": "badge tone 'neutral' (also accent, success, warning, danger, info); stat trend 'up'; alert tone 'info'",
+      "note": "Tones map to --ui-ok, --ui-warn, --ui-danger, --ui-info, --ui-accent and --ui-muted through the --tone variable."
+    },
+    {
+      "name": "ui.empty(o) / ui.skeleton(o) / ui.card(o)",
+      "where": "kit.js",
+      "type": "{ title, text, action } / { lines, avatar, label } / { title, subtitle, body, footer }",
+      "default": "skeleton lines 3, label 'Loading'",
+      "note": "action, body and footer take a node, a string or an array of both."
+    },
+    {
+      "name": "ui.search(o) / ui.chips(o)",
+      "where": "kit.js",
+      "type": "{ label, placeholder, onInput } / { label, options: { value, label }[], value, multiple, onChange }",
+      "default": "placeholder 'Search'; chips single choice, first option pressed",
+      "note": "chips has getValue(): an array when multiple is true, otherwise one value."
+    },
+    {
+      "name": "ui.progress(o) / ui.barChart(o) / ui.sparkline(o)",
+      "where": "kit.js",
+      "type": "{ label, value, max } / { label, data: { label, value }[], height, format } / { values, width, height, label }",
+      "default": "max 100; chart height 180, 44 units per bar; sparkline 96 x 28",
+      "note": "progress has setValue(number). The chart's accessible name lists every value. A sparkline without label is decorative."
+    },
+    {
+      "name": "ui.timeline(o) / ui.tabs(o)",
+      "where": "kit.js",
+      "type": "{ items: { title, time, text, tone }[] } / { label, tabs: { id, label, content }[], value, onChange }",
+      "default": "first tab selected",
+      "note": "tabs has select(index)."
+    },
+    {
+      "name": "ui.table(o)",
+      "where": "kit.js",
+      "type": "{ caption, columns: { key, label, numeric, sortable, render(row) }[], rows, maxHeight, emptyText }",
+      "default": "every column sortable; max-height 320px from kit.css",
+      "note": "The element has setRows(rows). Sorting compares numbers numerically and everything else with localeCompare."
+    },
+    {
+      "name": "ui.field(o) / ui.form(o)",
+      "where": "kit.js",
+      "type": "{ name, label, type, required, hint, value, options, validate(value), placeholder, autocomplete, rows } / { label, fields, submitLabel, actions, onSubmit(values, form) }",
+      "default": "type 'text' (also email, number, textarea, select); submitLabel 'Submit'",
+      "note": "field has input, getValue() and check(). form has fields and clear(). Error texts are written in field(): required, email format, number, then validate()."
+    },
+    {
+      "name": "ui.modal(o) / ui.drawer(o)",
+      "where": "kit.js",
+      "type": "{ title, content, actions, onClose, backdropClose, side }",
+      "default": "backdropClose true; drawer side 'right' (also 'left')",
+      "note": "The element is a native <dialog> with present() and dismiss(). It is appended to document.body on present() and removed on close."
+    },
+    {
+      "name": "ui.toast(o) / ui.tooltip(target, text)",
+      "where": "kit.js",
+      "type": "string | { message, tone, duration } / (Element, string)",
+      "default": "TOAST_DURATION 5000 ms (0 keeps the toast), TOAST_LIMIT 4",
+      "note": "tooltip wraps the target in a span and returns the wrapper; append the wrapper, not the target."
+    },
+    {
+      "name": "Colors",
+      "where": "kit.css, :root",
+      "type": "CSS color",
+      "default": "--ui-bg #0b0c0a, --ui-card #151713, --ui-raised #1d201a, --ui-line #262a22, --ui-control-line #6b7360, --ui-text #f1f3ec, --ui-muted #9aa191, --ui-accent #c8f060, --ui-on-accent #0b0c0a, --ui-ok #7ddc9a, --ui-warn #f0c060, --ui-danger #ff8a7a, --ui-info #8ab8ff",
+      "note": "--ui-on-accent is the text color on --ui-accent; change both together."
+    },
+    {
+      "name": "Measures",
+      "where": "kit.css, :root",
+      "type": "CSS length / time / font",
+      "default": "--ui-radius 10px, --ui-radius-sm 6px, --ui-gap 12px, --ui-control 40px, --ui-control-sm 32px, --ui-dialog-w 480px, --ui-drawer-w 420px, --ui-ease .16s ease, --ui-font, --ui-mono"
+    },
+    {
+      "name": "Sample data and sections",
+      "where": "showcase.js",
+      "type": "DATA object, SECTIONS array, LOADING_MS",
+      "default": "20 sections; LOADING_MS 1800",
+      "note": "Only the showcase uses them. Each SECTIONS entry has id, title, call, span (2, 3 or 6 of 6 columns) and build()."
+    }
   ],
   "a11y": {
     "reducedMotion": "With prefers-reduced-motion: reduce every transition of the kit is disabled, dialogs, drawers and toasts appear without animation, the skeleton stops shimmering and the loading spinner turns slowly instead of stopping, because it is the only loading cue. The showcase then jumps to a section instead of scrolling smoothly.",
@@ -61,5 +175,9 @@
       "The kit has no light theme; only the dark palette was checked for contrast.",
       "Requires a browser with <dialog>, color-mix() and :where() (current Chrome, Edge, Firefox and Safari)."
     ]
-  }
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Atlas"
+  ]
 }

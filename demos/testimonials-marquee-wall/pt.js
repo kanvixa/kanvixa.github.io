@@ -12,7 +12,7 @@ window.KX_PT = {
   'Onboarding took one afternoon. By Friday the whole team had moved over without a single meeting.': 'O onboarding levou uma tarde. Na sexta, o time inteiro já tinha migrado, sem uma única reunião.',
   'Engineering Lead, Harbor & Pine': 'Líder de Engenharia, Harbor & Pine',
   'The review links alone saved us a week on the last launch.': 'Só os links de revisão já nos pouparam uma semana no último lançamento.',
-  'Design Director, Vela Studio': 'Diretora de Design, Vela Studio',
+  'Design Director, Mirevo Studio': 'Diretora de Design, Mirevo Studio',
   'Support answered in twenty minutes and the fix shipped the same day. That is rare.': 'O suporte respondeu em vinte minutos e a correção saiu no mesmo dia. Isso é raro.',
   'Founder, Quill Robotics': 'Fundador, Quill Robotics',
   'Our designers and engineers finally look at the same screen. Handoff stopped being a phase.': 'Design e engenharia finalmente olham para a mesma tela. O handoff deixou de ser uma etapa.',

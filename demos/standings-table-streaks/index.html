@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sortable Conference Standings with Streaks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap">
+<link rel="stylesheet" href="standings-table-streaks.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<main class="stage">
+  <header class="intro">
+    <div class="intro__copy">
+      <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Tables · Component</p>
+      <h1>Conference standings, sorted live</h1>
+      <p class="intro__lede">Fifteen teams a side with home and away splits, last-ten form and streak pills. Sort any column and the rows glide to their new places while the playoff and play-in lines follow the seeds.</p>
+    </div>
+    <ul class="facts">
+      <li><span class="facts__dot" aria-hidden="true"></span>15 teams per conference</li>
+      <li><span class="facts__dot facts__dot--win" aria-hidden="true"></span>10 sortable columns</li>
+      <li><span class="facts__dot facts__dot--loss" aria-hidden="true"></span>Sticky team column on phones</li>
+    </ul>
+  </header>
+
+  <section class="variant" aria-labelledby="variant-default">
+    <div class="variant__head">
+      <span class="variant__tag" aria-hidden="true">01</span>
+      <h2 id="variant-default">Default</h2>
+      <p>Full density, East selected. Sort a column, switch conference or keep clinched teams only.</p>
+    </div>
+    <div class="standings" data-standings data-conference="east"></div>
+  </section>
+
+  <section class="variant" aria-labelledby="variant-compact">
+    <div class="variant__head">
+      <span class="variant__tag" aria-hidden="true">02</span>
+      <h2 id="variant-compact">Compact</h2>
+      <p>Tighter rows and mascot-only names for sidebars and dashboards. Opens on the West.</p>
+    </div>
+    <div class="standings" data-standings data-conference="west" data-density="compact"></div>
+  </section>
+
+  <section class="variant" aria-labelledby="variant-loading">
+    <div class="variant__head">
+      <span class="variant__tag" aria-hidden="true">03</span>
+      <h2 id="variant-loading">Loading state</h2>
+      <p>A shimmering skeleton holds the layout while standings load. Press Refresh to run it again.</p>
+    </div>
+    <div class="standings" data-standings data-conference="east" data-loading></div>
+  </section>
+</main>
+
+<template id="standings-template">
+  <article class="st-card">
+    <header class="st-head">
+      <div class="st-brand">
+        <span class="st-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <circle cx="23" cy="7.5" r="3.2" fill="#FDE047" stroke="none"/>
+            <path d="M3 15c3-3 5.5-3 8.5 0s5.5 3 8.5 0 5.5-3 8.5 0"/>
+            <path d="M3 21.5c3-3 5.5-3 8.5 0s5.5 3 8.5 0 5.5-3 8.5 0" opacity=".72"/>
+            <path d="M3 28c3-3 5.5-3 8.5 0s5.5 3 8.5 0 5.5-3 8.5 0" opacity=".45"/>
+          </svg>
+        </span>
+        <div class="st-titles">
+          <p class="st-eyebrow">Saltreach Conference</p>
+          <h3 class="st-title">Standings</h3>
+          <p class="st-meta" data-meta>Regular season · Week 22 · Updated 2 min ago</p>
+        </div>
+      </div>
+      <div class="st-controls">
+        <div class="st-tabs" role="tablist" aria-label="Conference">
+          <span class="st-tabs__pill" aria-hidden="true"></span>
+          <button type="button" class="st-tab" role="tab" data-conf="east">East</button>
+          <button type="button" class="st-tab" role="tab" data-conf="west">West</button>
+        </div>
+        <button type="button" class="st-btn st-filter" aria-pressed="false" data-filter>
+          <svg class="st-filter__icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6.4 10.4l2.4 2.4 4.8-5.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Clinched</span>
+          <span class="st-filter__count" data-count>0</span>
+        </button>
+        <button type="button" class="st-btn st-refresh" data-refresh hidden>
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 10a6.5 6.5 0 1 1-1.9-4.6"/><path d="M16.5 3.2v3.6h-3.6"/></svg>
+          <span>Refresh</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="st-scroll-wrap">
+      <div class="st-scroll" role="tabpanel" tabindex="0" data-panel>
+        <table class="st-table" data-table>
+          <caption class="sr-only" data-caption></caption>
+          <thead>
+            <tr>
+              <th scope="col" class="st-c st-c--seed" data-col="seed"><button type="button" class="st-sort" data-sort-key="seed" data-label="Seed"><span aria-hidden="true">#</span><span class="sr-only">Seed</span></button></th>
+              <th scope="col" class="st-c st-c--team" data-col="team"><button type="button" class="st-sort" data-sort-key="team" data-label="Team"><span>Team</span></button></th>
+              <th scope="col" class="st-c st-c--num" data-col="w"><button type="button" class="st-sort" data-sort-key="w" data-label="Wins"><span aria-hidden="true">W</span><span class="sr-only">Wins</span></button></th>
+              <th scope="col" class="st-c st-c--num" data-col="l"><button type="button" class="st-sort" data-sort-key="l" data-label="Losses"><span aria-hidden="true">L</span><span class="sr-only">Losses</span></button></th>
+              <th scope="col" class="st-c st-c--num" data-col="pct"><button type="button" class="st-sort" data-sort-key="pct" data-label="Win percentage"><span aria-hidden="true">PCT</span><span class="sr-only">Win percentage</span></button></th>
+              <th scope="col" class="st-c st-c--num" data-col="gb"><button type="button" class="st-sort" data-sort-key="gb" data-label="Games behind"><span aria-hidden="true">GB</span><span class="sr-only">Games behind</span></button></th>
+              <th scope="col" class="st-c st-c--num" data-col="home"><button type="button" class="st-sort" data-sort-key="home" data-label="Home record"><span>Home</span></button></th>
+              <th scope="col" class="st-c st-c--num" data-col="away"><button type="button" class="st-sort" data-sort-key="away" data-label="Away record"><span>Away</span></button></th>
+              <th scope="col" class="st-c st-c--l10" data-col="last10"><button type="button" class="st-sort" data-sort-key="last10" data-label="Last 10 games"><span>Last 10</span></button></th>
+              <th scope="col" class="st-c st-c--streak" data-col="streak"><button type="button" class="st-sort" data-sort-key="streak" data-label="Streak"><span>Streak</span></button></th>
+            </tr>
+          </thead>
+          <tbody data-body></tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer class="st-foot">
+      <ul class="st-legend" aria-label="Legend">
+        <li><span class="lg-bar" aria-hidden="true"></span>Playoffs · seeds 1–6</li>
+        <li><span class="lg-bar lg-bar--playin" aria-hidden="true"></span>Play-in · seeds 7–10</li>
+        <li><span class="st-clinch" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Clinched playoff berth</li>
+        <li class="st-legend__pair"><span class="st-dot is-w" aria-hidden="true"></span>Win<span class="st-dot is-l" aria-hidden="true"></span>Loss</li>
+        <li class="st-legend__note">Last 10 runs oldest to newest</li>
+      </ul>
+      <p class="st-hint" data-hint hidden>Cutoff lines appear when sorted by seed.</p>
+      <p class="sr-only" aria-live="polite" data-live></p>
+    </footer>
+  </article>
+</template>
+
+<script src="standings-table-streaks.js"></script>
+</body>
+</html>

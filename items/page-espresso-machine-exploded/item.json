@@ -1,0 +1,226 @@
+{
+  "slug": "page-espresso-machine-exploded",
+  "title": "Home Espresso Machine Sales Page with Exploded View",
+  "kind": "page",
+  "category": "Sales Page",
+  "description": "A complete sales page for a fictional dual-boiler home espresso machine, built around an SVG exploded view that takes the machine apart part by part as you scroll, with numbered hotspots and a details panel. It also has a finish picker that recolors every drawing of the machine, a live pressure-graph shot timer with three profiles, a comparison table with highlight and hide-identical switches, a rating filter for reviews, a financing calculator, a FAQ and a sticky buy bar on phones. Everything is drawn in inline SVG and CSS, with no images and no libraries.",
+  "tags": [
+    "sales-page",
+    "product-page",
+    "exploded-view",
+    "scroll-driven",
+    "svg",
+    "comparison-table",
+    "pricing",
+    "sticky-buy-bar",
+    "dark"
+  ],
+  "tier": {
+    "value": "XL",
+    "reason": "Full landing page with thirteen regions and a pinned, scroll-driven SVG exploded view that has three modes (scroll, step slider, static). It also includes a simulated shot timer with interpolated pressure profiles, a financing calculator, a review filter, comparison switches and a phone buy bar."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/page-espresso-machine-exploded/",
+    "files": [
+      "index.html",
+      "page-espresso-machine-exploded.css",
+      "page-espresso-machine-exploded.js",
+      "pt.js"
+    ],
+    "note": "index.html loads the stylesheet, pt.js, the shared ../i18n.js and the script. The only external request is the Bricolage Grotesque stylesheet from fonts.googleapis.com. Every machine drawing lives once in a hidden SVG sprite and is reused with <use>. Strings created in the script go through window.kxT, which the script treats as optional."
+  },
+  "files": [
+    {
+      "path": "pages/{{brand}}/page-espresso-machine-exploded.tsx",
+      "from": "index.html",
+      "role": "page component with all section markup, the data-* hooks the behavior module needs, and an effect that calls the behavior module's init on mount and its destroy on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/espresso-machine-sprite.tsx",
+      "from": "index.html",
+      "role": "the hidden <svg class=\"sprite\"> with every gradient, #star and the part groups #p-base, #p-boilers, #p-pid, #p-tank, #p-casing, #p-group, #p-wand and #machine, rendered once by the page"
+    },
+    {
+      "path": "pages/{{brand}}/page-espresso-machine-exploded.behavior.ts",
+      "from": "page-espresso-machine-exploded.js",
+      "role": "all options constants and the logic for nav, finish, cart, toast, exploded view, shot timer, switches, review filter, financing and buy bar, scoped to a root element and returning a destroy function"
+    },
+    {
+      "path": "pages/{{brand}}/page-espresso-machine-exploded.css",
+      "from": "page-espresso-machine-exploded.css",
+      "role": "tokens, finish variables, section styles, keyframes and the reduced-motion block, scoped under the page root instead of :root, html and body"
+    },
+    {
+      "path": "pages/{{brand}}/page-espresso-machine-exploded.pt.ts",
+      "from": "pt.js",
+      "role": "Brazilian Portuguese strings for the project's own i18n system; only created when the project is localized"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Bricolage Grotesque (Google Fonts, variable: opsz 12..96, wght 500..800)",
+      "version": "Google Fonts css2 API, no version pinned",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+    }
+  ],
+  "props": [
+    {
+      "name": "PRICE",
+      "where": "page-espresso-machine-exploded.js",
+      "type": "number (US dollars)",
+      "default": "888",
+      "note": "Only drives the financing calculator. The markup also hard-codes $888, $1,049, 'save $161', '12 × $74' and the buy-button labels in the hero, final section and buy bar; change those texts and their pt.js keys together."
+    },
+    {
+      "name": "FINISHES",
+      "where": "page-espresso-machine-exploded.js",
+      "type": "object, finish key → display name",
+      "default": "{ graphite: 'Graphite', chalk: 'Chalk', ember: 'Ember' }",
+      "note": "Keys must match the swatch input values (finish-hero and finish-bar), the html[data-finish=\"…\"] blocks in the CSS and the initial data-finish=\"graphite\" on <html>. Swatch colors are inline --sw: #2B3039, #DCD9D2, #E8542F."
+    },
+    {
+      "name": "--casing / --casing-edge / --casing-ink",
+      "where": "page-espresso-machine-exploded.css, :root and html[data-finish]",
+      "type": "CSS color",
+      "default": "graphite #2B3039 / rgba(255,255,255,.18) / #C8A27A; chalk #DCD9D2 / rgba(15,17,21,.22) / #2B3039; ember #E8542F / rgba(15,17,21,.26) / #FFF1E8",
+      "note": "Read by the casing drawing inside #p-casing through <use>, so they must be set on an ancestor of every <use>."
+    },
+    {
+      "name": "TOAST_MS",
+      "where": "page-espresso-machine-exploded.js",
+      "type": "number (ms)",
+      "default": "3600"
+    },
+    {
+      "name": "XP_SCROLL_QUERY",
+      "where": "page-espresso-machine-exploded.js",
+      "type": "media query string",
+      "default": "'(min-width: 900px) and (min-height: 600px)'",
+      "note": "Selects scroll mode; otherwise step mode. Coupled with the CSS @media (max-width: 899px) layout block."
+    },
+    {
+      "name": "PHONE_QUERY",
+      "where": "page-espresso-machine-exploded.js",
+      "type": "media query string",
+      "default": "'(max-width: 760px)'",
+      "note": "Must match the CSS @media (max-width: 760px) that displays .buybar and moves the toast."
+    },
+    {
+      "name": "XP_RANGE",
+      "where": "page-espresso-machine-exploded.js",
+      "type": "[number, number]",
+      "default": "[0.06, 0.9]",
+      "note": "Share of the pinned scroll mapped to step 0 and step 6. Coupled with .xp--scroll { height: 380vh }."
+    },
+    {
+      "name": "XP_LERP / XP_HOTSPOT_AT / XP_CASING_FADE / XP_FLIP_X",
+      "where": "page-espresso-machine-exploded.js",
+      "type": "number",
+      "default": "0.14 / 0.85 / 0.72 / 560",
+      "note": "Smoothing per frame; how far out a part must be before its hotspot shows; how much the casing fades; SVG x beyond which a hotspot label flips to the left."
+    },
+    {
+      "name": "XP_VIEWBOX",
+      "where": "page-espresso-machine-exploded.js",
+      "type": "object",
+      "default": "{ x: 60, y: -40, w: 900, h: 700 }",
+      "note": "Must equal the viewBox \"60 -40 900 700\" of .xp__svg; hotspots are positioned in percent of it."
+    },
+    {
+      "name": "PARTS",
+      "where": "page-espresso-machine-exploded.js",
+      "type": "array of { key, name, spec, dx, dy, ax, ay, text }",
+      "default": "casing (0,-170), tank (-190,60), pid (150,-100), wand (170,-70), group (110,130), boilers (-50,30)",
+      "note": "key matches data-part in the SVG; the index matches data-part-btn and data-hs. Names and specs are repeated in the list and hotspot markup. The count 6 is also in the range max=\"6\" and in the strings 'All six parts apart', '{n} of 6 parts out: {part}' and 'Part {n} of 6'."
+    },
+    {
+      "name": "XP_LEADS",
+      "where": "page-espresso-machine-exploded.js",
+      "type": "object, mode → lead sentence",
+      "default": "scroll, step and static sentences",
+      "note": "The scroll sentence is also the initial text of [data-xp-lead] in the markup."
+    },
+    {
+      "name": "SHOT_SPEED / SHOT_T_MAX / SHOT_P_MAX / SHOT_DT",
+      "where": "page-espresso-machine-exploded.js",
+      "type": "number",
+      "default": "4 / 40 / 12 / 0.1",
+      "note": "Playback speed, x-axis seconds, y-axis bar, and the yield table step. Grid labels are drawn for 0,3,6,9,12 bar and 0–40 s."
+    },
+    {
+      "name": "SHOT_PLOT",
+      "where": "page-espresso-machine-exploded.js",
+      "type": "object",
+      "default": "{ x0: 48, x1: 620, y0: 20, y1: 296 }",
+      "note": "Coupled with the chart viewBox \"0 0 640 330\", the [data-shot-pre] rect (x 48, y 20, height 276) and the dot's initial cx 48 / cy 296."
+    },
+    {
+      "name": "SHOT_PROFILES",
+      "where": "page-espresso-machine-exploded.js",
+      "type": "object of { points, pre, target, yield, temp, note }",
+      "default": "classic (pre 7, target 9, yield 36, temp 93.5), bloom (pre 15, target 9, yield 45, temp 94), turbo (pre 0, target 6, yield 54, temp 93)",
+      "note": "Keys match the profile radio values; the classic note is also the initial text of [data-shot-note]."
+    },
+    {
+      "name": "FIN_PLANS",
+      "where": "page-espresso-machine-exploded.js",
+      "type": "object keyed by month count",
+      "default": "0, 6, 12 (12 checked in the markup)",
+      "note": "Keys match the plan radio values. Notes use {n} and {amount}."
+    },
+    {
+      "name": "--accent / --accent-deep / --brass / --paper",
+      "where": "page-espresso-machine-exploded.css, :root",
+      "type": "CSS color",
+      "default": "#FF5A36 / #C2411F / #C8A27A / #F3EFE8",
+      "note": "The accent is also hard-coded in the brand mark, the star fills and several rgba(255, 90, 54, …) shadows and tints."
+    },
+    {
+      "name": "--nav-h / --wrap / --section-pad / --buybar-space",
+      "where": "page-espresso-machine-exploded.css, :root",
+      "type": "CSS length",
+      "default": "64px / 1200px / clamp(72px, 10vw, 128px) / 96px",
+      "note": "--nav-h feeds scroll-padding-top, the sticky table header, the sticky spec figure and rating card, and the exploded canvas size."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce, smooth scrolling is off and every CSS animation and transition is shortened to .01ms and runs once. The hero coffee stream has no animation and no dashes, and benefit cards do not lift on hover. The exploded view switches to static mode: the section is no longer 380vh tall or pinned, the progress bar and slider are hidden, all six parts are shown apart with guides and hotspots, and the lead text explains that layout. Pull a shot draws the finished graph and readings at once instead of playing it. The script reapplies the mode when the preference changes.",
+    "other": [
+      "Skip link to #main, a sticky header with labeled primary nav, a main landmark with one labeled section per region, and a footer with two labeled nav columns.",
+      "Mobile menu button has aria-expanded, aria-controls and a label that switches between Open menu and Close menu. Escape closes it and returns focus to the button.",
+      "Exploded view: hotspots and list items are buttons with aria-expanded and aria-controls pointing at the labeled details region. Escape or the close button closes it and returns focus to the opener, or to the list item when the hotspot is hidden. The step slider has a visible label, an <output> and an aria-valuetext that names the current part.",
+      "Comparison switches are buttons with role=switch and aria-checked; the table has a caption, scoped headers and a legend sentence.",
+      "Rating filter rows are toggle buttons with aria-pressed; a visually hidden role=status line announces how many reviews are shown, and an empty state appears when none match.",
+      "Shot timer status, the toast and the reviews status use role=status. The cart button label is updated with the item count.",
+      "The phone buy bar is inert while it is off screen. Star ratings are role=img with an aria-label.",
+      ":focus-visible shows a 2px accent outline (deep accent on cream sections, dark on the orange final section); swatches and segmented controls outline the visible dot or pill.",
+      "Body text: #A3ABB8 on #0F1115 and #565B64 on #F3EFE8, both above 4.5:1 by calculation."
+    ],
+    "gaps": [
+      "Without JavaScript, the exploded view stays assembled inside a tall pinned section and the hotspots, slider, shot timer, financing, filters and buy bar do nothing.",
+      "Opening a part does not move focus into the details panel.",
+      "Hotspot labels appear only on hover, focus or when the part is open; the numbered list carries the names otherwise.",
+      "Below 720 px the comparison table is restyled with display: block and grid, which can remove table semantics in some browsers.",
+      "Price texts in the markup are hard-coded and not derived from PRICE.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Caldrin",
+    "Caldrin Home Coffee Co.",
+    "Caldrin Duo",
+    "Caldrin Solo",
+    "Caldrin Duo Pro",
+    "Caldrin Mill Mini",
+    "Tranchio Pay",
+    "Marisol K.",
+    "Theo A.",
+    "Priya N.",
+    "Jonas W.",
+    "Adaeze O.",
+    "Lukas R."
+  ]
+}

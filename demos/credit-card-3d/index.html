@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Metal Credit Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="credit-card-3d.css">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.js" } }
+</script>
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<main class="stage" data-card-stage data-variant="steel">
+  <header class="intro">
+    <h1>3D metal credit card</h1>
+    <p>A three.js card in brushed steel, gold or colored glass that leans toward your pointer, flips to show its back and throws a highlight across the finish.</p>
+  </header>
+
+  <div class="showcase">
+    <section class="viewport" aria-label="Card preview">
+      <button class="card-hit" type="button" data-card-hit aria-label="Kessaro Noir card, front side. Activate to flip.">
+        <span class="card-gl-host" data-gl-host></span>
+        <span class="fallback" aria-hidden="true">
+          <span class="fb-card" data-fb-card>
+            <span class="fb-face fb-front">
+              <span class="fb-brand"><b>KESSARO</b> <span>NOIR</span></span>
+              <span class="fb-emblem"></span>
+              <span class="fb-chip"></span>
+              <span class="fb-num">5190 2417 0083 7716</span>
+              <span class="fb-exp"><small>VALID THRU</small><span>09/31</span></span>
+              <span class="fb-name">ISADORA VALE</span>
+              <span class="fb-net">ORVIQ</span>
+              <span class="fb-sheen"></span>
+            </span>
+            <span class="fb-face fb-back">
+              <span class="fb-stripe"></span>
+              <span class="fb-sig-label">AUTHORIZED SIGNATURE</span>
+              <span class="fb-sig"></span>
+              <span class="fb-cvv">418</span>
+              <span class="fb-holo"></span>
+              <span class="fb-print">This card is issued by Kessaro Private Bank and remains its property.</span>
+              <span class="fb-sheen"></span>
+            </span>
+          </span>
+        </span>
+      </button>
+      <p class="gl-note">3D is not available in this browser, so a flat preview is shown.</p>
+    </section>
+    <p class="hint"><span class="hint-fine">Click the card or press <kbd>Enter</kbd> to flip it</span><span class="hint-touch">Tap the card to flip it</span></p>
+  </div>
+
+  <div class="panel">
+    <div class="controls">
+      <fieldset class="finish">
+        <legend>Finish</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="finish" value="steel" checked><span class="opt-face"><span class="sw sw--steel" aria-hidden="true"></span>Brushed steel</span></label>
+          <label class="opt"><input type="radio" name="finish" value="gold"><span class="opt-face"><span class="sw sw--gold" aria-hidden="true"></span>Gold</span></label>
+          <label class="opt"><input type="radio" name="finish" value="glass"><span class="opt-face"><span class="sw sw--glass" aria-hidden="true"></span>Colored glass</span></label>
+        </div>
+      </fieldset>
+      <button class="flip-btn" type="button" data-flip>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-flip-label>Show back</span>
+      </button>
+    </div>
+
+    <div class="specs">
+      <dl class="spec" data-for="steel">
+        <div><dt>Material</dt><dd>Brushed stainless steel</dd></div>
+        <div><dt>Weight</dt><dd>18 g</dd></div>
+        <div><dt>Highlight</dt><dd>Long brushed streak</dd></div>
+      </dl>
+      <dl class="spec" data-for="gold">
+        <div><dt>Material</dt><dd>Gold-plated steel</dd></div>
+        <div><dt>Weight</dt><dd>22 g</dd></div>
+        <div><dt>Highlight</dt><dd>Warm mirror sweep</dd></div>
+      </dl>
+      <dl class="spec" data-for="glass">
+        <div><dt>Material</dt><dd>Tinted mineral glass</dd></div>
+        <div><dt>Weight</dt><dd>14 g</dd></div>
+        <div><dt>Highlight</dt><dd>Clear lacquer glint</dd></div>
+      </dl>
+    </div>
+
+    <p class="fine">© 2026 Kessaro · Fictional bank and card network created for this demo.</p>
+  </div>
+
+  <p class="sr-only" aria-live="polite" data-status></p>
+</main>
+<script type="module" src="credit-card-3d.js"></script>
+</body>
+</html>

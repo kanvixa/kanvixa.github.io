@@ -4,7 +4,21 @@
   "kind": "component",
   "category": "Components / theming",
   "description": "A theme switcher driven by CSS variables: three themes with clearly different characters (Slate, Paper and Signal) plus a high-contrast mode, applied with one attribute on the root element. It remembers the choice, follows the operating system on the first visit, and ships a WCAG contrast checker with a Tokens panel that shows every variable and the ratio of each color pair.",
-  "tags": ["theming", "css-variables", "design-tokens", "dark-mode", "high-contrast", "contrast-checker", "wcag", "localstorage", "prefers-color-scheme", "prefers-contrast", "vanilla-js", "no-build", "no-dependencies"],
+  "tags": [
+    "theming",
+    "css-variables",
+    "design-tokens",
+    "dark-mode",
+    "high-contrast",
+    "contrast-checker",
+    "wcag",
+    "localstorage",
+    "prefers-color-scheme",
+    "prefers-contrast",
+    "vanilla-js",
+    "no-build",
+    "no-dependencies"
+  ],
   "tier": {
     "value": "M",
     "reason": "A complete theming layer with four token sets, persistence, system preferences and a contrast checker, shown on one example screen; it styles only that screen's components and has no build-time tooling."
@@ -12,39 +26,188 @@
   "free": false,
   "source": {
     "folder": "demos/theme-engine/",
-    "files": ["index.html", "themes.css", "theme-engine.js", "demo.css", "demo.js"],
+    "files": [
+      "index.html",
+      "themes.css",
+      "theme-engine.js",
+      "demo.css",
+      "demo.js"
+    ],
     "note": "Self-contained: no images, no fonts to download, no network requests. The form of the example screen sends nothing. The only stored value is the theme name in localStorage."
   },
   "files": [
-    { "path": "src/{{brand}}/theme-engine/themes.css", "from": "themes.css", "role": "one block of --te-* variables per theme ([data-theme=\"...\"]) and the color transition used during a switch" },
-    { "path": "src/{{brand}}/theme-engine/theme-engine.js", "from": "theme-engine.js", "role": "setTheme, getTheme, followSystem, the themechange event, storage with try/catch, system preferences, and the contrast checker" },
-    { "path": "src/{{brand}}/theme-engine/ThemeSwitcher.<ext>", "from": "index.html (#td-switch, #td-system), demo.js, demo.css", "role": "the radio group that picks a theme and the Match system button; extension follows the detected stack" },
-    { "path": "src/{{brand}}/theme-engine/TokensPanel.<ext>", "from": "index.html (.td-panel), demo.js, demo.css", "role": "optional: the panel with contrast ratios, variable list and Copy CSS block" },
-    { "path": "src/{{brand}}/theme-engine/demo.css", "from": "demo.css", "role": "optional: styles of the example screen, written only with the --te-* variables" }
+    {
+      "path": "src/{{brand}}/theme-engine/themes.css",
+      "from": "themes.css",
+      "role": "one block of --te-* variables per theme ([data-theme=\"...\"]) and the color transition used during a switch"
+    },
+    {
+      "path": "src/{{brand}}/theme-engine/theme-engine.js",
+      "from": "theme-engine.js",
+      "role": "setTheme, getTheme, followSystem, the themechange event, storage with try/catch, system preferences, and the contrast checker"
+    },
+    {
+      "path": "src/{{brand}}/theme-engine/ThemeSwitcher.<ext>",
+      "from": "index.html (#td-switch, #td-system), demo.js, demo.css",
+      "role": "the radio group that picks a theme and the Match system button; extension follows the detected stack"
+    },
+    {
+      "path": "src/{{brand}}/theme-engine/TokensPanel.<ext>",
+      "from": "index.html (.td-panel), demo.js, demo.css",
+      "role": "optional: the panel with contrast ratios, variable list and Copy CSS block"
+    },
+    {
+      "path": "src/{{brand}}/theme-engine/demo.css",
+      "from": "demo.css",
+      "role": "optional: styles of the example screen, written only with the --te-* variables"
+    }
   ],
   "dependencies": [],
   "props": [
-    { "name": "THEMES", "where": "theme-engine.js", "type": "{ id, label, scheme }[]", "default": "slate (dark), paper (light), signal (light), contrast (dark)", "note": "Coupled with themes.css: each id needs a [data-theme=\"<id>\"] block. scheme sets color-scheme on the root element." },
-    { "name": "SYSTEM", "where": "theme-engine.js", "type": "{ dark, light, moreContrast }", "default": "{ dark: 'slate', light: 'paper', moreContrast: 'contrast' }", "note": "Theme used on the first visit for prefers-color-scheme and prefers-contrast: more. Contrast wins over color scheme." },
-    { "name": "STORAGE_KEY / ATTRIBUTE", "where": "theme-engine.js", "type": "string", "default": "'theme-engine:theme' / 'data-theme'", "note": "ATTRIBUTE is coupled with every selector in themes.css." },
-    { "name": "SWITCH_CLASS / SWITCH_MS", "where": "theme-engine.js", "type": "string / milliseconds", "default": "'te-switching' / 260", "note": "Coupled with the .te-switching rule and its .25s transition in themes.css. Change the three together." },
-    { "name": "ThemeEngine.setTheme(name, options)", "where": "theme-engine.js", "type": "(string, { persist?: boolean }) => boolean", "default": "persist true", "note": "Returns false and changes nothing for an unknown name. Also available as window.setTheme." },
-    { "name": "ThemeEngine.getTheme() / followSystem() / isFollowingSystem() / systemTheme()", "where": "theme-engine.js", "type": "functions", "default": "n/a", "note": "followSystem() removes the saved choice; the theme then tracks the operating system live." },
-    { "name": "themechange", "where": "theme-engine.js, dispatched on document", "type": "CustomEvent, detail { theme, previous, source }", "default": "source is 'init', 'user' or 'system'", "note": "Fired once at load with source 'init'." },
-    { "name": "ThemeEngine.contrast(a, b) / luminance(color) / parseColor(value)", "where": "theme-engine.js", "type": "(color, color) => number", "default": "n/a", "note": "Accepts #rgb, #rrggbb and rgb(). Returns NaN for anything else, including named colors, hsl() and oklch()." },
-    { "name": "Color variables per theme", "where": "themes.css", "type": "CSS color", "default": "--te-bg, --te-surface, --te-surface-2, --te-line, --te-control-line, --te-text, --te-muted, --te-accent, --te-on-accent, --te-link, --te-ok, --te-warn, --te-danger, --te-focus", "note": "Slate: #0f1318 / #171d25 / text #e8edf3 / accent #6cb6ff. Paper: #f6f1e7 / #fffdf8 / text #26221b / accent #9a3412. Signal: #f2f2ee / #ffffff / text #111111 / accent #ff5a1f. High contrast: #000000 / text #ffffff / accent #ffe600." },
-    { "name": "Shape and type variables per theme", "where": "themes.css", "type": "CSS length / shadow / font", "default": "--te-radius (10px, 3px, 0px, 4px), --te-border-w (1px, 1px, 2px, 2px), --te-shadow, --te-font, --te-font-head, --te-head-weight, --te-head-tracking, --te-head-case" },
-    { "name": "TOKENS / PAIRS / TEXT_MIN / TEXT_MIN_HIGH / GRAPHIC_MIN", "where": "demo.js", "type": "arrays / numbers", "default": "22 variables, 12 pairs, 4.5, 7, 3", "note": "TOKENS must list the variables of themes.css; PAIRS decides which ratios the panel shows." },
-    { "name": "DATA", "where": "demo.js", "type": "object", "default": "brand 'Harbor Desk', 3 key figures, 7 requests, preview colors of the switcher dots", "note": "DATA.preview repeats two colors of each theme and must be updated with themes.css." }
+    {
+      "name": "THEMES",
+      "where": "theme-engine.js",
+      "type": "{ id, label, scheme }[]",
+      "default": "slate (dark), paper (light), signal (light), contrast (dark)",
+      "note": "Coupled with themes.css: each id needs a [data-theme=\"<id>\"] block. scheme sets color-scheme on the root element."
+    },
+    {
+      "name": "SYSTEM",
+      "where": "theme-engine.js",
+      "type": "{ dark, light, moreContrast }",
+      "default": "{ dark: 'slate', light: 'paper', moreContrast: 'contrast' }",
+      "note": "Theme used on the first visit for prefers-color-scheme and prefers-contrast: more. Contrast wins over color scheme."
+    },
+    {
+      "name": "STORAGE_KEY / ATTRIBUTE",
+      "where": "theme-engine.js",
+      "type": "string",
+      "default": "'theme-engine:theme' / 'data-theme'",
+      "note": "ATTRIBUTE is coupled with every selector in themes.css."
+    },
+    {
+      "name": "SWITCH_CLASS / SWITCH_MS",
+      "where": "theme-engine.js",
+      "type": "string / milliseconds",
+      "default": "'te-switching' / 260",
+      "note": "Coupled with the .te-switching rule and its .25s transition in themes.css. Change the three together."
+    },
+    {
+      "name": "ThemeEngine.setTheme(name, options)",
+      "where": "theme-engine.js",
+      "type": "(string, { persist?: boolean }) => boolean",
+      "default": "persist true",
+      "note": "Returns false and changes nothing for an unknown name. Also available as window.setTheme."
+    },
+    {
+      "name": "ThemeEngine.getTheme() / followSystem() / isFollowingSystem() / systemTheme()",
+      "where": "theme-engine.js",
+      "type": "functions",
+      "default": "n/a",
+      "note": "followSystem() removes the saved choice; the theme then tracks the operating system live."
+    },
+    {
+      "name": "themechange",
+      "where": "theme-engine.js, dispatched on document",
+      "type": "CustomEvent, detail { theme, previous, source }",
+      "default": "source is 'init', 'user' or 'system'",
+      "note": "Fired once at load with source 'init'."
+    },
+    {
+      "name": "ThemeEngine.contrast(a, b) / luminance(color) / parseColor(value)",
+      "where": "theme-engine.js",
+      "type": "(color, color) => number",
+      "default": "n/a",
+      "note": "Accepts #rgb, #rrggbb and rgb(). Returns NaN for anything else, including named colors, hsl() and oklch()."
+    },
+    {
+      "name": "Color variables per theme",
+      "where": "themes.css",
+      "type": "CSS color",
+      "default": "--te-bg, --te-surface, --te-surface-2, --te-line, --te-control-line, --te-text, --te-muted, --te-accent, --te-on-accent, --te-link, --te-ok, --te-warn, --te-danger, --te-focus",
+      "note": "Slate: #0f1318 / #171d25 / text #e8edf3 / accent #6cb6ff. Paper: #f6f1e7 / #fffdf8 / text #26221b / accent #9a3412. Signal: #f2f2ee / #ffffff / text #111111 / accent #ff5a1f. High contrast: #000000 / text #ffffff / accent #ffe600."
+    },
+    {
+      "name": "Shape and type variables per theme",
+      "where": "themes.css",
+      "type": "CSS length / shadow / font",
+      "default": "--te-radius (10px, 3px, 0px, 4px), --te-border-w (1px, 1px, 2px, 2px), --te-shadow, --te-font, --te-font-head, --te-head-weight, --te-head-tracking, --te-head-case"
+    },
+    {
+      "name": "TOKENS / PAIRS / TEXT_MIN / TEXT_MIN_HIGH / GRAPHIC_MIN",
+      "where": "demo.js",
+      "type": "arrays / numbers",
+      "default": "22 variables, 12 pairs, 4.5, 7, 3",
+      "note": "TOKENS must list the variables of themes.css; PAIRS decides which ratios the panel shows."
+    },
+    {
+      "name": "DATA",
+      "where": "demo.js",
+      "type": "object",
+      "default": "brand 'Harbor Desk', 3 key figures, 7 requests, preview colors of the switcher dots",
+      "note": "DATA.preview repeats two colors of each theme and must be updated with themes.css."
+    }
   ],
   "contrast": {
     "method": "WCAG 2.x relative luminance, computed with ThemeEngine.contrast in Node from the hex values in themes.css. Ratios are truncated to two decimals.",
     "checkerSelfTest": "black on white = 21.00; #777777 on #ffffff = 4.48; rgb(0, 0, 255) on white = 8.59; rgb(255 0 0) on white = 4.00",
     "pairs": {
-      "slate": { "text/bg": 15.83, "text/surface": 14.39, "text/surface-2": 12.32, "muted/bg": 8.54, "muted/surface": 7.76, "on-accent/accent": 8.77, "link/surface": 8.55, "ok/surface": 9.25, "warn/surface": 10.10, "danger/surface": 8.29, "control-line/surface": 4.13, "focus/bg": 8.67 },
-      "paper": { "text/bg": 14.05, "text/surface": 15.56, "text/surface-2": 12.97, "muted/bg": 6.32, "muted/surface": 7.00, "on-accent/accent": 7.18, "link/surface": 7.18, "ok/surface": 6.41, "warn/surface": 6.70, "danger/surface": 6.98, "control-line/surface": 4.15, "focus/bg": 6.49 },
-      "signal": { "text/bg": 16.82, "text/surface": 18.88, "text/surface-2": 14.84, "muted/bg": 7.89, "muted/surface": 8.86, "on-accent/accent": 6.05, "link/surface": 6.24, "ok/surface": 6.65, "warn/surface": 6.92, "danger/surface": 7.32, "control-line/surface": 18.88, "focus/bg": 6.79 },
-      "contrast": { "text/bg": 21.00, "text/surface": 21.00, "text/surface-2": 17.40, "muted/bg": 15.90, "muted/surface": 15.90, "on-accent/accent": 16.57, "link/surface": 16.57, "ok/surface": 16.74, "warn/surface": 14.56, "danger/surface": 11.11, "control-line/surface": 21.00, "focus/bg": 13.65 }
+      "slate": {
+        "text/bg": 15.83,
+        "text/surface": 14.39,
+        "text/surface-2": 12.32,
+        "muted/bg": 8.54,
+        "muted/surface": 7.76,
+        "on-accent/accent": 8.77,
+        "link/surface": 8.55,
+        "ok/surface": 9.25,
+        "warn/surface": 10.1,
+        "danger/surface": 8.29,
+        "control-line/surface": 4.13,
+        "focus/bg": 8.67
+      },
+      "paper": {
+        "text/bg": 14.05,
+        "text/surface": 15.56,
+        "text/surface-2": 12.97,
+        "muted/bg": 6.32,
+        "muted/surface": 7,
+        "on-accent/accent": 7.18,
+        "link/surface": 7.18,
+        "ok/surface": 6.41,
+        "warn/surface": 6.7,
+        "danger/surface": 6.98,
+        "control-line/surface": 4.15,
+        "focus/bg": 6.49
+      },
+      "signal": {
+        "text/bg": 16.82,
+        "text/surface": 18.88,
+        "text/surface-2": 14.84,
+        "muted/bg": 7.89,
+        "muted/surface": 8.86,
+        "on-accent/accent": 6.05,
+        "link/surface": 6.24,
+        "ok/surface": 6.65,
+        "warn/surface": 6.92,
+        "danger/surface": 7.32,
+        "control-line/surface": 18.88,
+        "focus/bg": 6.79
+      },
+      "contrast": {
+        "text/bg": 21,
+        "text/surface": 21,
+        "text/surface-2": 17.4,
+        "muted/bg": 15.9,
+        "muted/surface": 15.9,
+        "on-accent/accent": 16.57,
+        "link/surface": 16.57,
+        "ok/surface": 16.74,
+        "warn/surface": 14.56,
+        "danger/surface": 11.11,
+        "control-line/surface": 21,
+        "focus/bg": 13.65
+      }
     }
   },
   "a11y": {
@@ -67,5 +230,7 @@
       "When storage is unavailable the choice lasts only for the current page view.",
       "The example form validates nothing and sends nothing."
     ]
-  }
+  },
+  "fictionalContent": false,
+  "inventedNames": []
 }

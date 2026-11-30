@@ -1,0 +1,215 @@
+{
+  "slug": "credit-card-3d",
+  "title": "3D Metal Credit Card",
+  "kind": "3d",
+  "category": "3D Product",
+  "description": "A three.js payment card in brushed steel, gold or colored glass that leans toward the pointer, flips on a spring and sweeps a screen-blended highlight across its finish. Both faces are painted on 2D canvases with embossed digits, an engraved wordmark, a chip, a hologram and a signature panel, and are lit by a baked studio environment. Without WebGL2, with a blocked three.js import or after a lost context, a matching CSS card takes over with the same flip, pointer tilt and a sweeping sheen.",
+  "tags": [
+    "3d",
+    "three.js",
+    "webgl",
+    "credit-card",
+    "fintech",
+    "metal",
+    "flip",
+    "tilt",
+    "shader",
+    "css-fallback"
+  ],
+  "tier": {
+    "value": "L",
+    "reason": "A complete three.js product scene: canvas-painted color and bump textures, a PMREM studio environment, a custom screen-blend sheen shader, spring flip and pointer tilt, three material variants, visibility-aware render loop with full teardown, plus a CSS 3D fallback card sized to the same framing."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/credit-card-3d/",
+    "files": [
+      "index.html",
+      "credit-card-3d.css",
+      "credit-card-3d.js",
+      "pt.js"
+    ],
+    "note": "index.html holds the markup, the import map for three and the Google Fonts link. credit-card-3d.js is an ES module that exports createCardScene() and wires the page in setup(). pt.js holds the Brazilian Portuguese strings for the demo's shared i18n.js. External requests: three 0.185.0 from jsDelivr and the Sora and Space Mono fonts from Google Fonts."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/credit-card-3d-scene.ts",
+      "from": "credit-card-3d.js",
+      "role": "the framework-free scene module: OPTIONS, CARD, TEX, CHIP, VARIANTS, the canvas texture painters, the sheen shaders and the exported createCardScene() with its setVariant, setFlipped, setPointer, sweep and destroy handle (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/credit-card-3d.tsx",
+      "from": "index.html + credit-card-3d.js",
+      "role": "the component: stage markup, CSS fallback card, finish radios, flip button, spec strips, live region, and the setup() wiring (webglAvailable, fontsReady, dynamic import of three, pointer, flip and variant handlers) with a complete cleanup (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/credit-card-3d.css",
+      "from": "credit-card-3d.css",
+      "role": "stage, controls, spec strip, fallback card and reduced-motion rules, with the @property --glow registration kept global and the rest scoped to the component"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "three",
+      "version": "0.185.0",
+      "license": "MIT",
+      "url": "https://github.com/mrdoob/three.js"
+    },
+    {
+      "name": "Sora (Google Fonts, weights 400, 600, 700)",
+      "version": "Google Fonts css2 API",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Sora"
+    },
+    {
+      "name": "Space Mono (Google Fonts, weights 400, 700)",
+      "version": "Google Fonts css2 API",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Space+Mono"
+    }
+  ],
+  "props": [
+    {
+      "name": "OPTIONS.variant",
+      "where": "credit-card-3d.js, OPTIONS",
+      "type": "'steel' | 'gold' | 'glass'",
+      "default": "'steel'",
+      "note": "Used when no finish radio is checked and as the fallback for an unknown variant name."
+    },
+    {
+      "name": "OPTIONS.tiltX / OPTIONS.tiltY",
+      "where": "credit-card-3d.js, OPTIONS",
+      "type": "number (radians)",
+      "default": "0.3 / 0.42",
+      "note": "Maximum pitch and yaw toward the pointer. update() reads them from OPTIONS directly, so opts.content does not override them."
+    },
+    {
+      "name": "OPTIONS.sweepEvery / OPTIONS.sweepDuration",
+      "where": "credit-card-3d.js, OPTIONS",
+      "type": "number (seconds)",
+      "default": "5.2 / 1.6",
+      "note": "Automatic highlight sweep. sweepEvery is coupled with the 5.2s duration of the fb-sweep animation on .fb-sheen in credit-card-3d.css."
+    },
+    {
+      "name": "OPTIONS.idleFloat",
+      "where": "credit-card-3d.js, OPTIONS",
+      "type": "boolean",
+      "default": "true",
+      "note": "Slow drift and bob while the pointer is away."
+    },
+    {
+      "name": "OPTIONS.brand / OPTIONS.tier / OPTIONS.network",
+      "where": "credit-card-3d.js, OPTIONS",
+      "type": "string",
+      "default": "'KESSARO' / 'NOIR' / 'ORVIQ'",
+      "note": "Painted on the textures. Coupled with the .fb-brand and .fb-net spans in index.html, the two hard-coded back sentences in paintBack() that name Kessaro, the card aria-labels in index.html and setFlipped(), and the pt.js keys."
+    },
+    {
+      "name": "OPTIONS.holder / OPTIONS.number / OPTIONS.expiry / OPTIONS.cvv",
+      "where": "credit-card-3d.js, OPTIONS",
+      "type": "string",
+      "default": "'ISADORA VALE' / '5190 2417 0083 7716' / '09/31' / '418'",
+      "note": "The back shows the last four digits of number. Coupled with .fb-name, .fb-num, .fb-exp and .fb-cvv in index.html."
+    },
+    {
+      "name": "OPTIONS.servicePhone",
+      "where": "credit-card-3d.js, OPTIONS",
+      "type": "string",
+      "default": "'+1 555-0148'",
+      "note": "Printed on the back of the 3D card only."
+    },
+    {
+      "name": "createCardScene(THREE, host, opts)",
+      "where": "credit-card-3d.js, export",
+      "type": "function",
+      "default": "opts: { variant, flipped, reducedMotion, content, onContextLost }, all optional",
+      "note": "content is spread over OPTIONS for the painted text. Returns { setVariant(name), setFlipped(bool), setPointer(nx, ny, active), sweep(), destroy() }."
+    },
+    {
+      "name": "VARIANTS",
+      "where": "credit-card-3d.js",
+      "type": "object keyed by finish name",
+      "default": "steel, gold, glass; sheenStrength 0.75 / 0.7 / 0.65; edge #b7bbc0 / #d4af37 / #00e5a0; roughness 0.34 / 0.27 / 0.06",
+      "note": "Each finish also sets base gradient stops, brush, guilloche, ink, emboss colors, metalness, anisotropy, clearcoat, sheen tint and the glass flag. A new key needs a radio value, a STATUS message, a CSS --glow rule, an .sw swatch, a .fb-card --fb-* rule and a spec dl with the same data-for."
+    },
+    {
+      "name": "STATUS",
+      "where": "credit-card-3d.js",
+      "type": "object of strings",
+      "default": "steel: 'Brushed steel finish selected.', gold: 'Gold finish selected.', glass: 'Colored glass finish selected.'",
+      "note": "Announced in the live region when a finish radio changes."
+    },
+    {
+      "name": "CARD",
+      "where": "credit-card-3d.js",
+      "type": "object (scene units)",
+      "default": "{ w: 3.37, h: 2.125, radius: 0.15, depth: 0.034 }",
+      "note": "ID-1 proportions. The w/h ratio must match TEX and the .fb-card aspect-ratio 1.586."
+    },
+    {
+      "name": "TEX / CHIP",
+      "where": "credit-card-3d.js",
+      "type": "object (texture pixels)",
+      "default": "{ w: 1600, h: 1009 } / { x: 150, y: 318, w: 212, h: 164 }",
+      "note": "All painter coordinates are absolute pixels in the 1600 x 1009 canvas; CHIP also places the chip mesh."
+    },
+    {
+      "name": "camera framing factors",
+      "where": "credit-card-3d.js, resize()",
+      "type": "number",
+      "default": "1.55 (height) and 1.3 (width), camera fov 28",
+      "note": "Coupled with .fb-card width min(76.9cqw, 102.3cqh) in credit-card-3d.css so the fallback card has the same size as the 3D card."
+    },
+    {
+      "name": "SANS / MONO",
+      "where": "credit-card-3d.js",
+      "type": "CSS font-family string",
+      "default": "'\"Sora\", ui-sans-serif, system-ui, sans-serif' / '\"Space Mono\", ui-monospace, Menlo, Consolas, monospace'",
+      "note": "Used on the canvases and by fontsReady(). Coupled with --sans and --mono in credit-card-3d.css."
+    },
+    {
+      "name": "--glow / --glow-at",
+      "where": "credit-card-3d.css, .stage",
+      "type": "CSS color / CSS position",
+      "default": "#8fa6bf (gold #d4af37, glass #00e5a0) / 50% 44% (66% 50% at 1080px and wider)",
+      "note": "Colored light pool behind the card; --glow is registered with @property so it transitions over .8s."
+    },
+    {
+      "name": "--bg / --ink / --muted / --line / --mint",
+      "where": "credit-card-3d.css, :root",
+      "type": "CSS color",
+      "default": "#111111 / #f4f4f1 / #a9a9a4 / #2b2b2b / #00e5a0",
+      "note": "--mint is the focus ring color."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the render loop does not run; the scene renders single frames only when something changes. The card is held at a fixed pose (pitch -0.06, yaw 0.16 rad) with no idle float, no pointer tilt and no environment rotation; flips and finish changes apply instantly; the highlight is a still band at 55% of its usual strength, and sweep() does nothing. In the CSS fallback the sheen animation is removed and fixed at background-position 62% 0, the pointer tilt is skipped and the flip has no transition. The stage glow, radio, flip-button and arrow-icon transitions are removed. Switching the setting while the page is open is picked up through a matchMedia change listener.",
+    "other": [
+      "The card is a native <button> whose aria-label states the visible side (\"Kessaro Noir card, front side. Activate to flip.\" or \"… back side …\"); Enter, Space and click flip it.",
+      "A separate flip button with a visible label that switches between \"Show back\" and \"Show front\".",
+      "Finishes are native radio inputs in a fieldset with the legend \"Finish\".",
+      "A polite live region announces the flipped side and the selected finish.",
+      "The WebGL canvas and the CSS fallback card are aria-hidden.",
+      ":focus-visible shows a 2px #00e5a0 outline on the card button, the flip button and the radio pills; keyboard focus on the card also triggers a highlight sweep.",
+      "Muted text #a9a9a4 on #111111 calculates to about 7.9:1.",
+      "The card button uses touch-action: pan-y so vertical page scrolling still works on touch screens, and touch screens get the hint \"Tap the card to flip it\".",
+      "When 3D is unavailable a visible note says a flat preview is shown."
+    ],
+    "gaps": [
+      "Not tested with a screen reader.",
+      "The card details (number, holder, expiry, CVV) are only drawn visually and are not exposed as text to assistive technology.",
+      "Outside reduced motion the idle float and the automatic highlight sweep repeat while the card is on screen, with no pause control.",
+      "Without JavaScript the CSS card shows the steel front only; the card button, flip button and finish radios do nothing.",
+      "The 3D path requires WebGL2; browsers with only WebGL1 get the CSS fallback.",
+      "The fallback card's back shows one line of fine print, while the 3D back shows two sentences, the service phone and the masked number."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Kessaro",
+    "Kessaro Noir",
+    "Kessaro Private Bank",
+    "Orviq",
+    "Isadora Vale"
+  ]
+}

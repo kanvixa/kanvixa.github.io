@@ -112,5 +112,9 @@
       "The laptop is a flat front view; the keyboard deck is not drawn.",
       "Not run in a browser by the author: the code was checked for syntax and its selectors were read against the markup, nothing more."
     ]
-  }
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Yondrel"
+  ]
 }

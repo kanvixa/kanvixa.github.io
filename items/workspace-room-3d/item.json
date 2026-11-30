@@ -1,0 +1,257 @@
+{
+  "slug": "workspace-room-3d",
+  "title": "Isometric Workspace Room",
+  "kind": "3d",
+  "category": "3D Scenes",
+  "description": "A low-poly isometric studio built from three.js primitives that works as a portfolio hero: click the monitor, shelf, plant or window to open a side panel with projects, a bio, a now-list and a contact form, or click the desk lamp to fade the room into a night shift. The monitor runs a live code editor drawn on a canvas texture, the room turns with drag or the arrow keys, HTML pins track every hotspot, and a matching SVG drawing of the room replaces the scene when WebGL is unavailable.",
+  "tags": [
+    "three.js",
+    "webgl",
+    "isometric",
+    "low-poly",
+    "portfolio",
+    "hero",
+    "day-night",
+    "hotspots",
+    "canvas-texture",
+    "interactive"
+  ],
+  "tier": {
+    "value": "XL",
+    "reason": "Full-viewport three.js scene with shadowed lighting, raycast hotspots, drag and keyboard camera control, animated framing, a day/night lighting blend, a canvas-texture code editor, projected HTML pins with collision handling, an SVG fallback, a four-section side panel and a validated contact form."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/workspace-room-3d/",
+    "files": [
+      "index.html",
+      "workspace-room-3d.css",
+      "workspace-room-3d.js",
+      "pt.js"
+    ],
+    "note": "three 0.185.0 is loaded from jsDelivr through the import map in index.html and imported dynamically by workspace-room-3d.js. Bricolage Grotesque comes from Google Fonts. pt.js and the shared ../i18n.js provide the Portuguese version; script and canvas strings go through window.kxT. No other external requests."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/workspace-room-3d.tsx",
+      "from": "index.html, workspace-room-3d.js",
+      "role": "the markup (top bar, intro, scene host, SVG fallback, pins, HUD, side panel with its four sections) plus the UI logic from the Panel and Contact parts of the script: openSection, closePanel, stepSection, setNight, the form and the copy button; mounts the scene in an effect and calls destroy() on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/workspace-room-3d-scene.ts",
+      "from": "workspace-room-3d.js",
+      "role": "framework-free module with CONFIG, PALETTE, LIGHTING, EDITOR, SNIPPETS, HOTSPOT_ANCHORS, the helpers, hasWebGL, createEditor, skyTexture and createRoom, which receives its elements and hooks as arguments and returns focus, setNight, highlight, relayout and destroy"
+    },
+    {
+      "path": "components/{{brand}}/workspace-room-3d.css",
+      "from": "workspace-room-3d.css",
+      "role": "tokens, day and night themes, layout, pins, panel, form and the fallback drawing colors, scoped under the component root"
+    },
+    {
+      "path": "components/{{brand}}/workspace-room-3d.pt.ts",
+      "from": "pt.js",
+      "role": "optional Brazilian Portuguese strings, including the canvas strings and snippet comments, wired into the project's own i18n"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "three",
+      "version": "0.185.0",
+      "license": "MIT",
+      "url": "https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.js"
+    },
+    {
+      "name": "Bricolage Grotesque (Google Fonts, variable: opsz 12..96, wght 500..800)",
+      "version": "Google Fonts css2, display=swap",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+    }
+  ],
+  "props": [
+    {
+      "name": "CONFIG.VIEW_HEIGHT / CONFIG.MIN_VIEW_WIDTH / CONFIG.MIN_VIEW_WIDTH_WIDE",
+      "where": "workspace-room-3d.js",
+      "type": "number (world units)",
+      "default": "10.6 / 10.8 / 14",
+      "note": "Orthographic frustum: visible height at zoom 1, and the minimum width on narrow and wide screens."
+    },
+    {
+      "name": "CONFIG.WIDE_MIN_PX",
+      "where": "workspace-room-3d.js",
+      "type": "number (px)",
+      "default": "900",
+      "note": "Coupled with the @media (max-width:900px) breakpoint in the stylesheet, where the room stacks under the intro."
+    },
+    {
+      "name": "CONFIG.FRAME_FRAC / CONFIG.FRAME_FRAC_PANEL",
+      "where": "workspace-room-3d.js",
+      "type": "number 0 to 1",
+      "default": "0.64 / 0.36",
+      "note": "Horizontal position of the room center on wide screens, with the panel closed and open. Narrow screens use 0.5."
+    },
+    {
+      "name": "CONFIG.CAMERA_AZIMUTH / CONFIG.CAMERA_ELEVATION / CONFIG.CAMERA_DISTANCE / CONFIG.BASE_FOCUS",
+      "where": "workspace-room-3d.js",
+      "type": "radians / radians / number / [x, y, z]",
+      "default": "Math.PI / 4 / 0.6 / 30 / [0, 1.0, 0]"
+    },
+    {
+      "name": "CONFIG.FOCUS_ZOOM / CONFIG.FOCUS_PULL",
+      "where": "workspace-room-3d.js",
+      "type": "number",
+      "default": "1.3 / 0.45",
+      "note": "Zoom and how far the focus slides toward the clicked hotspot's anchor while its section is open."
+    },
+    {
+      "name": "CONFIG.YAW_LIMIT / CONFIG.PITCH_LIMIT",
+      "where": "workspace-room-3d.js",
+      "type": "number (radians)",
+      "default": "0.42 / 0.12"
+    },
+    {
+      "name": "CONFIG.DRAG_YAW_PER_PX / CONFIG.DRAG_PITCH_PER_PX / CONFIG.KEY_YAW_STEP / CONFIG.KEY_PITCH_STEP",
+      "where": "workspace-room-3d.js",
+      "type": "number (radians)",
+      "default": "0.0045 / 0.0018 / 0.1 / 0.04"
+    },
+    {
+      "name": "CONFIG.DAMPING / CONFIG.CLICK_SLOP_PX",
+      "where": "workspace-room-3d.js",
+      "type": "number",
+      "default": "7 / 6",
+      "note": "Exponential easing rate of the camera; pointer travel in px under which a press counts as a click."
+    },
+    {
+      "name": "CONFIG.NIGHT_MS",
+      "where": "workspace-room-3d.js",
+      "type": "number (ms)",
+      "default": "900",
+      "note": "Lighting blend duration. Coupled with --mode-ms (900ms) in the stylesheet, which times the page color change."
+    },
+    {
+      "name": "CONFIG.TYPE_CPS / CONFIG.HOLD_SECONDS / CONFIG.BLINK_MS",
+      "where": "workspace-room-3d.js",
+      "type": "number",
+      "default": "24 / 3.2 / 530",
+      "note": "Monitor typing speed in characters per second, pause on a finished file, cursor blink period."
+    },
+    {
+      "name": "CONFIG.DPR_CAP / CONFIG.SHADOW_MAP",
+      "where": "workspace-room-3d.js",
+      "type": "number",
+      "default": "2 / 1024"
+    },
+    {
+      "name": "CONFIG.HIGHLIGHT_INTENSITY",
+      "where": "workspace-room-3d.js",
+      "type": "number",
+      "default": "0.22",
+      "note": "Red emissive strength on the hovered hotspot's meshes."
+    },
+    {
+      "name": "CONFIG.PIN_GAP_PX / CONFIG.PIN_EDGE_PX",
+      "where": "workspace-room-3d.js",
+      "type": "number (px)",
+      "default": "4 / 8",
+      "note": "Minimum gap between pin labels (lower ones are nudged down) and the right-edge distance that flips a label to the left of its dot."
+    },
+    {
+      "name": "PALETTE",
+      "where": "workspace-room-3d.js",
+      "type": "object of hex colors",
+      "default": "cream #FDF0D5, red #C1121F, navy #003049, blue #669BBC, amber #F4A261, wallBack #FBE9C9, wallLeft #F1D9AF, floor #EDB985, seam #DDA26C, wood #D98C52, terracotta #E07A3F, leaf #2F7D5E, leafDark #245F49, soil #4A2F22, paper #FFF6E4, bezel #0A2433",
+      "note": "Coupled with the :root tokens, the --fb-* variables and .fb-* classes of the fallback drawing in the stylesheet, and the inline fills of the work thumbnails and avatar in index.html."
+    },
+    {
+      "name": "LIGHTING.day / LIGHTING.night",
+      "where": "workspace-room-3d.js",
+      "type": "object",
+      "default": "day: hemiSky #FFF4E0, hemiGround #B4C4D0, hemi 1.3, sunColor #FFE2B8, sun 2.1, fill 0.85, lamp 0, bulb 0, screen 0.25; night: hemiSky #3A5A80, hemiGround #0A1A26, hemi 0.28, sunColor #9DB8FF, sun 0.4, fill 0.08, lamp 3.6, bulb 3, screen 0.8"
+    },
+    {
+      "name": "EDITOR",
+      "where": "workspace-room-3d.js",
+      "type": "object of colors",
+      "default": "bg #062A3E, chrome #031D2B, keyword #F4A261, string #9CCBE6, comment #7C9DB3, number #FFB4A2, fn #FF6B76, cursor #F4A261, status #C1121F (and gutter, prop, punct, statusText values)",
+      "note": "Colors of the monitor's code editor."
+    },
+    {
+      "name": "SNIPPETS",
+      "where": "workspace-room-3d.js",
+      "type": "array of { name, lines[] }",
+      "default": "room.js (13 lines) and lamp.js (10 lines)",
+      "note": "Typed in turn on the monitor. Text after '// ' is passed through the translation function, so comment lines need matching i18n keys."
+    },
+    {
+      "name": "SECTIONS / SECTION_NAMES",
+      "where": "workspace-room-3d.js",
+      "type": "string[] / object",
+      "default": "['projects', 'about', 'now', 'contact'] / Projects, About, Now, Contact",
+      "note": "Order of the panel's previous and next buttons. Each id must match a data-section in the panel, the data-open of the openers and a data-hotspot pin."
+    },
+    {
+      "name": "HOTSPOT_ANCHORS",
+      "where": "workspace-room-3d.js",
+      "type": "object of [x, y, z]",
+      "default": "projects [1.15, 2.62, -2.55], about [-1.7, 3.1, -2.8], now [2.45, 1.85, -0.85], contact [-3.0, 2.95, 0.6], lamp [2.05, 2.3, -2.2]",
+      "note": "Room-space points where each pin's dot sits and toward which the camera pulls. Keys match the hotspotGroup ids in createRoom."
+    },
+    {
+      "name": "SEND_DELAY_MS",
+      "where": "workspace-room-3d.js",
+      "type": "number (ms)",
+      "default": "900",
+      "note": "Simulated send time of the contact form; nothing is sent over the network."
+    },
+    {
+      "name": "--mode-ms / --panel-w / --hud-room / --stage-h / --gutter",
+      "where": "workspace-room-3d.css, :root",
+      "type": "CSS time / length",
+      "default": "900ms / 440px / 88px / clamp(360px,104vw,620px) / clamp(16px,4vw,48px)",
+      "note": "--stage-h is the room height below 900px, where it stacks under the intro."
+    },
+    {
+      "name": "--cream / --red / --red-press / --navy / --blue / --amber",
+      "where": "workspace-room-3d.css, :root",
+      "type": "CSS color",
+      "default": "#FDF0D5 / #C1121F / #A30F1A / #003049 / #669BBC / #F4A261"
+    },
+    {
+      "name": "body / body[data-mode=\"night\"] theme tokens",
+      "where": "workspace-room-3d.css",
+      "type": "CSS custom properties",
+      "default": "day --bg #FDF0D5, --ink #003049, --muted #3E5A6C, --accent-ink #C1121F; night --bg #06141F, --ink #FDF0D5, --muted #A9BFCF, --accent-ink #F4A261",
+      "note": "setNight() switches them by writing data-mode on <body>."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the camera yaw, pitch, zoom and framing jump to their targets instead of easing, the night switch applies the lighting at once, the monitor shows room.js fully typed with the cursor off and does not cycle files, the plant leaves stop swaying, and frames are rendered only after input, so no continuous animation loop runs. The stylesheet removes the ping pulses on the kicker dot and the pins and shortens every transition to 0.01ms, so the side panel, the day/night colors and the canvas fade-in change instantly. The media query is watched, so switching the setting applies without a reload.",
+    "other": [
+      "Every hotspot also exists as a real <button> pin over the scene, and the top navigation and the two hero buttons open the same panel sections, so nothing requires clicking the 3D objects.",
+      "The WebGL canvas is aria-hidden; its host is a role=\"group\" with an aria-label, becomes focusable (tabindex 0) once the scene loads, turns with the arrow keys and resets with Home.",
+      "Openers carry aria-controls and aria-expanded; the night switch is role=\"switch\" with aria-checked, and the lamp pin mirrors it with aria-pressed.",
+      "Opening a section moves focus to its heading (tabindex -1); Escape or the close button closes the panel and returns focus to the element that opened it.",
+      "The contact form has visible labels, a fieldset with a legend, aria-invalid on the failing field, focus moved to it, and a polite role=\"status\" message; the loading note and the copy-email result are also announced through text.",
+      "The fallback SVG is role=\"img\" with a descriptive aria-label and follows the night mode through CSS variables.",
+      "Body text is #003049 on #FDF0D5 by day and #FDF0D5 on #06141F at night; the muted #3E5A6C on #FDF0D5 calculates above 4.5:1. All focusable elements show a 3px :focus-visible outline."
+    ],
+    "gaps": [
+      "The side panel is not a modal: there is no focus trap and the page behind it stays interactive.",
+      "Hover highlighting of 3D objects works with a mouse only; touch users rely on tapping objects or the pins.",
+      "Outside reduced motion the monitor typing and the leaf sway run continuously while the scene is visible and the tab is active; there is no pause control.",
+      "Without JavaScript the drawing stays at reduced opacity with the 'Building the room…' note, and the navigation buttons do nothing.",
+      "The wall clock is set to the local time once at load and does not advance.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Tavi Morrow Studio",
+    "Tavi Morrow",
+    "Skerrybank",
+    "Warpwick",
+    "Pawtrell",
+    "Kerrowind Type Co.",
+    "The Quiet Interface"
+  ]
+}

@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ostavio · AI agents for support and ops teams</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="page-ai-agent-platform.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="#top" aria-label="Ostavio home">
+      <svg class="brand__mark" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="rl-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C5CFF"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#rl-grad)"/><path d="M10.5 23V9h6.2a4.5 4.5 0 0 1 0 9h-6.2M16.5 18l5.5 5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Ostavio</span>
+    </a>
+    <nav class="nav__primary" aria-label="Primary">
+      <ul class="nav__links">
+        <li><a href="#features">Platform</a></li>
+        <li><a href="#workflow">Builder</a></li>
+        <li><a href="#proof">Customers</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__signin" href="#pricing">Sign in</a>
+      <a class="btn btn--primary btn--sm" href="#pricing">Start free</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+  <nav class="nav__menu" id="nav-menu" aria-label="Mobile" hidden>
+    <ul class="wrap">
+      <li><a href="#features">Platform</a></li>
+      <li><a href="#workflow">Builder</a></li>
+      <li><a href="#proof">Customers</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#pricing">Sign in</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- ============ Hero ============ -->
+  <section class="hero" id="top" aria-labelledby="hero-title" data-hero>
+    <div class="hero__bg" aria-hidden="true">
+      <span class="hero__glow hero__glow--a"></span>
+      <span class="hero__glow hero__glow--b"></span>
+      <span class="hero__grid"></span>
+    </div>
+    <div class="wrap hero__inner">
+      <div class="hero__copy">
+        <a class="pill" href="#workflow"><span class="pill__new">New</span> Agents now verify their own work <span aria-hidden="true">→</span></a>
+        <h1 id="hero-title" class="hero__title"><span>Agents that close the ticket,</span> <span class="grad">not just answer it.</span></h1>
+        <p class="hero__lead">Ostavio runs autonomous AI agents for support and ops teams. They plan, call your tools inside the guardrails you set and check their own work before anything reaches a customer.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--primary btn--lg" href="#pricing">Start free for 14 days</a>
+          <a class="btn btn--ghost btn--lg" href="#workflow">Watch a live run</a>
+        </div>
+        <ul class="hero__trust">
+          <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>SOC 2 Type II</li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Runs in your VPC</li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>99.95% uptime SLA</li>
+        </ul>
+      </div>
+
+      <div class="runlog" data-runlog>
+        <div class="runlog__head">
+          <div class="runlog__title">
+            <span class="live-dot" aria-hidden="true"></span>
+            <div>
+              <p class="runlog__name">Refund triage</p>
+              <p class="runlog__meta">Run #4821 · ticket from Crateloom</p>
+            </div>
+          </div>
+          <div class="runlog__controls">
+            <button class="icon-btn" type="button" data-log-pause aria-pressed="false" aria-label="Pause run" title="Pause run">
+              <svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8.5 5.5v13M15.5 5.5v13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+              <svg class="i-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+            </button>
+            <button class="icon-btn" type="button" data-log-replay aria-label="Replay run" title="Replay run">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <ol class="runlog__list" data-log-list role="log" aria-live="off" aria-label="Agent run log" tabindex="0"></ol>
+        <div class="runlog__foot">
+          <div class="runlog__bar"><span data-log-bar></span></div>
+          <p class="runlog__stats"><span data-log-step></span><span data-log-tokens></span><span class="runlog__status" data-log-status></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Logo strip ============ -->
+  <section class="logos" aria-labelledby="logos-title">
+    <div class="wrap">
+      <p id="logos-title" class="logos__title">Trusted by 1,400 support and ops teams</p>
+      <ul class="logos__row">
+        <li><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 4h10l7 8-7 8H3l7-8z" fill="currentColor"/></svg>Crateloom</li>
+        <li><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 8.5l4 2.25v4.5L12 17.5" fill="currentColor"/></svg>Quorvane</li>
+        <li><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 15c3.5-7 6.5-7 10 0s6.5 7 10 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Tidewell</li>
+        <li><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3l10 18H2z" fill="currentColor"/></svg>Kestrava</li>
+        <li><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor"/><rect x="13" y="13" width="8" height="8" rx="2" fill="currentColor"/><rect x="13" y="3" width="8" height="8" rx="2" fill="currentColor" opacity=".45"/></svg>Brindlo</li>
+        <li><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 4l8 16 8-16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Veyra</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ Bento features ============ -->
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <header class="section-head section-head--split reveal">
+        <p class="eyebrow">Platform</p>
+        <h2 id="features-title">Everything an agent needs to work a real shift</h2>
+        <p>Planning, tools, memory and review live in one runtime, so you can see why an agent did something and stop it before it does the wrong thing.</p>
+      </header>
+
+      <div class="bento">
+        <article class="bento-card b-guard reveal">
+          <h3>Guardrails on every tool</h3>
+          <p>Set limits per tool and per amount. Inside them the agent acts on its own; outside them it asks a person first.</p>
+          <div class="bento-viz guard-stack">
+            <div class="approval">
+              <span class="approval__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div class="approval__body">
+                <p class="approval__top"><span class="approval__title">Approval requested</span><span class="approval__time">Waiting 2 min</span></p>
+                <p class="approval__text">The billing agent wants to move Quorvane to the Enterprise plan. The change waits for a person.</p>
+              </div>
+            </div>
+            <div class="guard">
+              <div class="guard__head"><span>Policy for Refund triage</span><span class="guard__live">Enforced</span></div>
+              <ul class="guard__list">
+                <li><code>payments.refund</code><span class="rule rule--auto">Auto under $100</span><span class="tog is-on" aria-hidden="true"></span></li>
+                <li><code>billing.change_plan</code><span class="rule rule--ask">Needs approval</span><span class="tog is-on" aria-hidden="true"></span></li>
+                <li><code>helpdesk.reply</code><span class="rule rule--auto">Always allowed</span><span class="tog is-on" aria-hidden="true"></span></li>
+                <li><code>crm.delete_contact</code><span class="rule rule--block">Blocked</span><span class="tog" aria-hidden="true"></span></li>
+              </ul>
+              <div class="spend">
+                <p class="spend__top"><span>Auto-refunds today</span><strong>$1,846 <span>of $5,000 daily cap</span></strong></p>
+                <span class="spend__bar" style="--w:37%" aria-hidden="true"></span>
+              </div>
+              <p class="guard__foot">Last 24 h: 1,284 actions allowed · 37 sent for approval · 2 blocked</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card b-handoff reveal" style="--d:80ms">
+          <h3>Handoff with the whole story</h3>
+          <p>When an agent is unsure, it escalates with a summary, the evidence and a drafted reply, so nobody starts from zero.</p>
+          <div class="bento-viz handoff">
+            <div class="handoff__row">
+              <span class="av av--agent" aria-hidden="true">R</span>
+              <div class="bubble">
+                <p class="bubble__who">Ostavio agent</p>
+                <p>Customer disputes a $240 refund on order 7781. Chargeback risk is high. Evidence and a draft reply are attached.</p>
+              </div>
+            </div>
+            <div class="handoff__row handoff__row--human">
+              <div class="bubble bubble--human">
+                <p class="bubble__who">Mara Reyes · Finance</p>
+                <p>Picked up in 12 s</p>
+              </div>
+              <span class="av av--human" aria-hidden="true">MR</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card b-verify reveal" style="--d:120ms">
+          <h3>Runs that check themselves</h3>
+          <div class="bento-viz verify">
+            <p class="verify__num grad">98.7%</p>
+            <p>of runs pass their own verify step on the first try. The rest retry or escalate, never ship.</p>
+            <span class="verify__ticks" aria-hidden="true"></span>
+          </div>
+        </article>
+
+        <article class="bento-card b-memory reveal" style="--d:160ms">
+          <h3>Memory with an expiry date</h3>
+          <p>Retention is set per field, not per agent.</p>
+          <ul class="bento-viz memory">
+            <li><span>Account history</span><span class="memory__bar" style="--w:100%"></span><strong>90 days</strong></li>
+            <li><span>Order IDs</span><span class="memory__bar" style="--w:36%"></span><strong>30 days</strong></li>
+            <li><span>Card numbers</span><span class="memory__bar memory__bar--none" style="--w:4%"></span><strong>Never stored</strong></li>
+          </ul>
+        </article>
+
+        <article class="bento-card b-connect reveal" style="--d:80ms">
+          <h3>180+ connectors</h3>
+          <p>Helpdesks, billing, on-call, identity, data warehouses and your own REST APIs.</p>
+          <div class="bento-viz connect" aria-hidden="true">
+            <span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span>
+            <span><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
+            <span><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20.5a2 2 0 0 0 4 0"/></svg></span>
+            <span><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg></span>
+            <span><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></span>
+            <span><svg viewBox="0 0 24 24"><path d="M8 4c-2 0-3 1-3 3v2c0 1.5-1 3-2 3 1 0 2 1.5 2 3v2c0 2 1 3 3 3M16 4c2 0 3 1 3 3v2c0 1.5 1 3 2 3-1 0-2 1.5-2 3v2c0 2-1 3-3 3"/></svg></span>
+            <span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+            <span><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>
+            <span><svg viewBox="0 0 24 24"><path d="M5 20v-8M10 20V6M15 20v-9M20 20V9"/></svg></span>
+            <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+            <span><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg></span>
+            <span class="connect__more">+168</span>
+          </div>
+        </article>
+
+        <article class="bento-card b-evals reveal" style="--d:140ms">
+          <h3>Evals before every deploy</h3>
+          <p>Replay the last 7 days of tickets against a new prompt and compare scores before anything goes live.</p>
+          <div class="bento-viz evals">
+            <div class="evals__legend"><span class="evals__key evals__key--new">v13 candidate</span><span class="evals__key evals__key--live">v12 live</span></div>
+            <svg class="evals__chart" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true">
+              <polyline points="0,66 30,64 60,66 90,58 120,60 150,54 180,52 210,54 240,46 270,44 300,40" fill="none" stroke="#7C5CFF" stroke-width="2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>
+              <polyline points="0,62 30,58 60,60 90,48 120,50 150,40 180,36 210,38 240,26 270,22 300,14" fill="none" stroke="#22D3EE" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <p class="evals__score"><strong>+4.2 pts</strong> on 1,920 replayed tickets</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Workflow builder ============ -->
+  <section class="section workflow" id="workflow" aria-labelledby="workflow-title">
+    <div class="wrap">
+      <header class="section-head section-head--split reveal">
+        <p class="eyebrow">Builder</p>
+        <h2 id="workflow-title">Draw the workflow. Ostavio runs it.</h2>
+        <p>Start from a template, drag steps into place and follow the thought trace as it lights up every decision the agent makes.</p>
+      </header>
+
+      <div class="wf reveal" data-wf>
+        <div class="wf__tabs" role="tablist" aria-label="Agent templates">
+          <button class="wf-tab" type="button" role="tab" id="wf-tab-refund" aria-controls="wf-panel" aria-selected="true" data-template="refund"><span class="wf-tab__title">Refund triage</span><span class="wf-tab__sub">Support · 6 steps</span></button>
+          <button class="wf-tab" type="button" role="tab" id="wf-tab-incident" aria-controls="wf-panel" aria-selected="false" tabindex="-1" data-template="incident"><span class="wf-tab__title">Incident response</span><span class="wf-tab__sub">Ops · 6 steps</span></button>
+          <button class="wf-tab" type="button" role="tab" id="wf-tab-access" aria-controls="wf-panel" aria-selected="false" tabindex="-1" data-template="access"><span class="wf-tab__title">Access requests</span><span class="wf-tab__sub">IT · 7 steps</span></button>
+        </div>
+
+        <div class="wf__frame" id="wf-panel" role="tabpanel" aria-labelledby="wf-tab-refund" data-wf-frame>
+          <div class="wf__toolbar">
+            <p class="wf__crumb"><span>Workspace</span> / <strong data-wf-name>Refund triage</strong></p>
+            <p class="wf__hint" id="wf-hint">Drag nodes or move them with the arrow keys</p>
+            <div class="wf__actions">
+              <button class="btn btn--ghost btn--sm" type="button" data-wf-reset>Reset layout</button>
+              <button class="btn btn--primary btn--sm" type="button" data-wf-run><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor"/></svg>Run agent</button>
+            </div>
+          </div>
+
+          <div class="wf__stage" data-wf-stage>
+            <canvas data-wf-canvas aria-hidden="true"></canvas>
+            <div class="wf__nodes" data-wf-nodes role="group" aria-label="Workflow nodes"></div>
+          </div>
+
+          <div class="wf__list" data-wf-list-wrap>
+            <ol data-wf-list aria-label="Workflow steps"></ol>
+            <span class="wf__rail-fill" aria-hidden="true"></span>
+            <span class="wf__rail-dot" aria-hidden="true"></span>
+          </div>
+
+          <div class="wf__inspector">
+            <div class="ins__main" data-ins-main aria-live="off">
+              <span class="kind-chip" data-ins-kind data-kind="trigger">Trigger</span>
+              <div class="ins__text">
+                <p class="ins__label" data-ins-label>New ticket</p>
+                <p class="ins__detail" data-ins-detail>Helpdesk · tagged billing</p>
+              </div>
+            </div>
+            <p class="ins__status" data-wf-status-wrap data-state="idle"><span class="ins__dot" aria-hidden="true"></span><span data-wf-status></span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Proof ============ -->
+  <section class="section proof" id="proof" aria-labelledby="proof-title">
+    <div class="wrap">
+      <header class="section-head section-head--split reveal">
+        <p class="eyebrow">Customers</p>
+        <h2 id="proof-title">Measured in closed tickets, not chat replies</h2>
+        <p>Crateloom’s first 90 days on Ostavio, across 31,000 support tickets.</p>
+      </header>
+      <div class="proof__inner">
+        <figure class="quote reveal">
+          <blockquote><p>“We stopped measuring the backlog in days. Ostavio clears the refund queue before our morning stand-up, and every action is in the audit log when finance asks.”</p></blockquote>
+          <figcaption>
+            <span class="avatar" aria-hidden="true">DO</span>
+            <span class="quote__who"><strong>Dana Okafor, Head of Support</strong><span>Crateloom · customer since 2025</span></span>
+          </figcaption>
+        </figure>
+        <dl class="stats">
+          <div class="reveal" style="--d:60ms"><dt>Tickets resolved with no human touch</dt><dd>62%</dd></div>
+          <div class="reveal" style="--d:120ms"><dt>Median time to resolution</dt><dd>41 s</dd></div>
+          <div class="reveal" style="--d:180ms"><dt>CSAT on agent-closed tickets</dt><dd>4.8/5</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Pricing ============ -->
+  <section class="section pricing" id="pricing" aria-labelledby="pricing-title" data-pricing>
+    <div class="wrap">
+      <header class="section-head section-head--center reveal">
+        <p class="eyebrow">Pricing</p>
+        <h2 id="pricing-title">Pay for runs, not for seats</h2>
+        <p>Every plan includes the builder, the run log and verify steps. Change plans any time.</p>
+      </header>
+
+      <div class="billing reveal">
+        <span class="billing__label" data-bill="monthly" aria-hidden="true">Monthly</span>
+        <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Bill yearly" data-billing></button>
+        <span class="billing__label" data-bill="yearly" aria-hidden="true">Yearly</span>
+        <span class="billing__save">Save 20%</span>
+      </div>
+
+      <div class="plans">
+        <article class="plan reveal">
+          <h3>Starter</h3>
+          <p class="plan__for">For one team putting its first agent on shift.</p>
+          <p class="plan__price"><span class="plan__cur">$</span><span class="plan__amount" data-price data-monthly="29" data-yearly="23">29</span><span class="plan__per">/ month</span></p>
+          <p class="plan__note" data-price-note data-yearly-total="276">Billed monthly</p>
+          <a class="btn btn--ghost btn--block" href="#top">Start free</a>
+          <ul class="plan__list">
+            <li>1 agent</li>
+            <li>2,000 runs a month</li>
+            <li>40 connectors</li>
+            <li>7-day run history</li>
+            <li>Community support</li>
+          </ul>
+        </article>
+
+        <article class="plan plan--featured reveal" style="--d:80ms">
+          <span class="plan__badge">Most popular</span>
+          <h3>Growth</h3>
+          <p class="plan__for">For support and ops teams running agents in production.</p>
+          <p class="plan__price"><span class="plan__cur">$</span><span class="plan__amount" data-price data-monthly="149" data-yearly="119">149</span><span class="plan__per">/ month</span></p>
+          <p class="plan__note" data-price-note data-yearly-total="1428">Billed monthly</p>
+          <a class="btn btn--primary btn--block" href="#top">Start free trial</a>
+          <ul class="plan__list">
+            <li>10 agents</li>
+            <li>25,000 runs a month</li>
+            <li>All 180+ connectors</li>
+            <li>Approvals and human handoff</li>
+            <li>Evals and run replay</li>
+            <li>90-day run history</li>
+          </ul>
+        </article>
+
+        <article class="plan reveal" style="--d:160ms">
+          <h3>Enterprise</h3>
+          <p class="plan__for">For regulated teams that need their own runners.</p>
+          <p class="plan__price"><span class="plan__amount plan__amount--text">Custom</span></p>
+          <p class="plan__note">Volume pricing from 250,000 runs</p>
+          <a class="btn btn--ghost btn--block" href="#faq">Talk to sales</a>
+          <ul class="plan__list">
+            <li>Unlimited agents</li>
+            <li>Runners in your VPC</li>
+            <li>SSO, SCIM and audit export</li>
+            <li>99.95% uptime SLA</li>
+            <li>Named solutions engineer</li>
+          </ul>
+        </article>
+      </div>
+      <p class="pricing__fine">Prices in USD, before tax. Extra runs cost $0.04 each on every plan.</p>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq__inner">
+      <header class="section-head reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">Questions teams ask before the first run</h2>
+        <p>Still have a question? Our solutions team answers within one business day.</p>
+        <a class="btn btn--ghost btn--sm faq__contact" href="#top">Contact us</a>
+      </header>
+      <div class="faq__list reveal" data-faq>
+        <div class="faq__item">
+          <h3><button class="faq__q" type="button" id="faq-1-btn" aria-expanded="true" aria-controls="faq-1"><span>What counts as a run?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
+          <div class="faq__a is-open" id="faq-1" role="region" aria-labelledby="faq-1-btn"><div><p>A run is one agent working one task from trigger to final step, however many tools it calls along the way. Retries after a failed verify step are free.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <h3><button class="faq__q" type="button" id="faq-2-btn" aria-expanded="false" aria-controls="faq-2"><span>Can an agent act without a person approving it?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
+          <div class="faq__a" id="faq-2" role="region" aria-labelledby="faq-2-btn"><div><p>Only inside the limits you set. Every tool has a guardrail, such as refunds under $100 or read-only database access, and anything outside it waits for a person.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <h3><button class="faq__q" type="button" id="faq-3-btn" aria-expanded="false" aria-controls="faq-3"><span>Where do my data and agents run?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
+          <div class="faq__a" id="faq-3" role="region" aria-labelledby="faq-3-btn"><div><p>In our EU or US region by default. On Enterprise, runners deploy inside your own VPC, so ticket data never leaves your network.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <h3><button class="faq__q" type="button" id="faq-4-btn" aria-expanded="false" aria-controls="faq-4"><span>Which models does Ostavio use?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
+          <div class="faq__a" id="faq-4" role="region" aria-labelledby="faq-4-btn"><div><p>You choose per agent. Ostavio routes planning and verification to the models you approve and logs which one handled each step.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <h3><button class="faq__q" type="button" id="faq-5-btn" aria-expanded="false" aria-controls="faq-5"><span>How long does setup take?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
+          <div class="faq__a" id="faq-5" role="region" aria-labelledby="faq-5-btn"><div><p>Most teams ship their first agent in an afternoon by starting from a template and connecting their helpdesk.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Closing CTA ============ -->
+  <section class="section cta" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta__card reveal">
+        <h2 id="cta-title">Put your first agent on shift this afternoon.</h2>
+        <p>Start from a template, connect your helpdesk and watch the first run in the log. No card needed for 14 days.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--primary btn--lg" href="#pricing">Start free</a>
+          <a class="btn btn--ghost btn--lg" href="#faq">Book a demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand" href="#top" aria-label="Ostavio home">
+          <svg class="brand__mark" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="url(#rl-grad)"/><path d="M10.5 23V9h6.2a4.5 4.5 0 0 1 0 9h-6.2M16.5 18l5.5 5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Ostavio</span>
+        </a>
+        <p>Autonomous agents for support and ops teams, with a run log for every decision.</p>
+        <p class="footer__status"><span class="ins__dot" aria-hidden="true"></span>All systems normal</p>
+      </div>
+      <nav aria-labelledby="ft-product"><h2 id="ft-product">Product</h2><ul><li><a href="#features">Platform</a></li><li><a href="#workflow">Templates</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#top">Changelog</a></li></ul></nav>
+      <nav aria-labelledby="ft-company"><h2 id="ft-company">Company</h2><ul><li><a href="#top">About</a></li><li><a href="#top">Careers</a></li><li><a href="#top">Security</a></li><li><a href="#faq">Contact</a></li></ul></nav>
+      <nav aria-labelledby="ft-resources"><h2 id="ft-resources">Resources</h2><ul><li><a href="#top">Docs</a></li><li><a href="#top">API reference</a></li><li><a href="#top">Status</a></li><li><a href="#top">Community</a></li></ul></nav>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 Ostavio Labs · Fictional brand created for this demo.</p>
+      <ul><li><a href="#top">Privacy</a></li><li><a href="#top">Terms</a></li><li><a href="#top">Cookies</a></li></ul>
+    </div>
+  </div>
+</footer>
+
+<script src="page-ai-agent-platform.js"></script>
+</body>
+</html>

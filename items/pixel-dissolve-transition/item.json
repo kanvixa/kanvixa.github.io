@@ -1,0 +1,239 @@
+{
+  "slug": "pixel-dissolve-transition",
+  "title": "Pixel Dissolve Transition",
+  "kind": "animation",
+  "category": "Transitions",
+  "description": "A canvas transition that breaks the current panel into a grid of pixels, flies them into a field sorted by hue, recolors them and lands them as the next artwork. It ships with three generated artworks, four sweep directions, three pixel sizes, a color-sort switch, a live phase meter and an autoplay countdown that pauses on hover or keyboard focus. Under reduced motion the panels crossfade instead.",
+  "tags": [
+    "transition",
+    "pixel",
+    "dissolve",
+    "canvas",
+    "color-sort",
+    "slideshow",
+    "autoplay",
+    "generative-art",
+    "vivid"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "Canvas 2D engine with per-cell flight buffers, hue sorting, queued navigation, a CSS-timed autoplay and full teardown; no WebGL and no library."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/pixel-dissolve-transition/",
+    "files": [
+      "index.html",
+      "pixel-dissolve-transition.css",
+      "pixel-dissolve-transition.js",
+      "pt.js"
+    ],
+    "note": "Markup in index.html, styles in pixel-dissolve-transition.css, engine and UI wiring in pixel-dissolve-transition.js (window.PixelDissolve.mount, auto-mounted on [data-pixel-dissolve]). pt.js holds the Portuguese strings for the storefront; ../i18n.js is the storefront's shared loader and not part of the item. The only external request is Google Fonts for Space Grotesk."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/pixel-dissolve-engine.ts",
+      "from": "pixel-dissolve-transition.js",
+      "role": "the exported mount(root) function with the artworks, color ordering, flight renderer, autoplay and the destroy() it returns, without the window global and the auto-mount (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/pixel-dissolve-transition.tsx",
+      "from": "index.html",
+      "role": "the stage markup (intro, viewer, settings) rendered once, with an effect that calls mount on the root ref and returns destroy (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/pixel-dissolve-transition.css",
+      "from": "pixel-dissolve-transition.css",
+      "role": "tokens, frame, glass caption, phase meter, autoplay bar, panel bar, settings and reduced-motion rules, with the document-wide rules scoped to the component root"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Space Grotesk (font, weights 500, 600, 700)",
+      "version": "Google Fonts CSS2 API, no version pinned",
+      "license": "SIL Open Font License 1.1",
+      "url": "https://fonts.google.com/specimen/Space+Grotesk"
+    }
+  ],
+  "props": [
+    {
+      "name": "DEFAULT_PIXEL_SIZE",
+      "where": "pixel-dissolve-transition.js, Options",
+      "type": "number (CSS px per cell)",
+      "default": "10",
+      "note": "Must match the value of one radio in input[name=\"pd-size\"] (6, 10, 16); otherwise the first radio wins. The script checks the matching radio on mount."
+    },
+    {
+      "name": "DEFAULT_DIRECTION",
+      "where": "pixel-dissolve-transition.js, Options",
+      "type": "'right' | 'down' | 'diagonal' | 'center'",
+      "default": "'right'",
+      "note": "Must match a radio value in input[name=\"pd-direction\"]; 'center' is labelled Radial."
+    },
+    {
+      "name": "DEFAULT_COLOR_SORT / DEFAULT_AUTOPLAY",
+      "where": "pixel-dissolve-transition.js, Options",
+      "type": "boolean",
+      "default": "true / true",
+      "note": "Written to aria-checked of the [data-switch=\"sort\"] and [data-switch=\"autoplay\"] switches on mount."
+    },
+    {
+      "name": "DURATION_MS",
+      "where": "pixel-dissolve-transition.js, Options",
+      "type": "number (ms)",
+      "default": "2800",
+      "note": "First lift-off to last landing. A full pixel transition lasts PIXELATE_MS + DURATION_MS + PIXELATE_MS."
+    },
+    {
+      "name": "PIXELATE_MS",
+      "where": "pixel-dissolve-transition.js, Options",
+      "type": "number (ms)",
+      "default": "240",
+      "note": "Fade from the sharp artwork to pixel blocks at the start, and back at the end."
+    },
+    {
+      "name": "CROSSFADE_MS",
+      "where": "pixel-dissolve-transition.js, Options",
+      "type": "number (ms)",
+      "default": "420",
+      "note": "Panel crossfade used under prefers-reduced-motion: reduce."
+    },
+    {
+      "name": "PREVIEW_MS",
+      "where": "pixel-dissolve-transition.js, Options",
+      "type": "number (ms)",
+      "default": "900",
+      "note": "Pixelation preview shown after the pixel size changes."
+    },
+    {
+      "name": "AUTOPLAY_MS",
+      "where": "pixel-dissolve-transition.js, Options",
+      "type": "number (ms)",
+      "default": "6000",
+      "note": "Written to --pd-autoplay on the root element and, divided by 1000, to .pd-autoplay-seconds. The CSS fallback --pd-autoplay: 6000ms and the markup text 6 should match it."
+    },
+    {
+      "name": "SCATTER / SWIRL",
+      "where": "pixel-dissolve-transition.js, Options",
+      "type": "number (fraction of the shorter frame side)",
+      "default": "0.2 / 0.16",
+      "note": "Lift distance and sideways arc of each cell."
+    },
+    {
+      "name": "BLOOM / BLOOM_DOWNSCALE",
+      "where": "pixel-dissolve-transition.js, Options",
+      "type": "number / integer",
+      "default": "0.4 / 8",
+      "note": "Peak opacity and downscale factor of the additive glow pass during the flight."
+    },
+    {
+      "name": "MAX_DPR",
+      "where": "pixel-dissolve-transition.js, Options",
+      "type": "number",
+      "default": "2"
+    },
+    {
+      "name": "HUE_OFFSET / NEUTRAL_SATURATION",
+      "where": "pixel-dissolve-transition.js, Options",
+      "type": "number 0 to 1",
+      "default": "0.1 / 0.2",
+      "note": "Where the hue sort starts (pink) and the saturation below which cells sort with the grays by lightness."
+    },
+    {
+      "name": "BACKDROP_COLOR / GRID_COLOR / GLOW_COLOR",
+      "where": "pixel-dissolve-transition.js, Options",
+      "type": "CSS color",
+      "default": "'#0c0c0c' / 'rgba(244, 244, 244, 0.045)' / 'rgba(0, 255, 163, 0.07)'",
+      "note": "Canvas backdrop behind flying cells: fill, cell grid lines and center glow."
+    },
+    {
+      "name": "PALETTE_COLS / PALETTE_ROWS",
+      "where": "pixel-dissolve-transition.js, Options",
+      "type": "integer",
+      "default": "48 / 8",
+      "note": "Coupled with width=\"48\" height=\"8\" on canvas.pd-palette__strip in index.html."
+    },
+    {
+      "name": "T",
+      "where": "pixel-dissolve-transition.js",
+      "type": "frozen object of timeline fractions",
+      "default": "liftSpread .18, liftJitter .03, liftDur .17, sortGap .1, sortJitter .03, sortDur .24, tintStart .44, tintSpread .12, tintDur .1, landStart .68, landSpread .14, landJitter .03, landDur .15",
+      "note": "landStart + landSpread + landJitter + landDur must stay at or below 1 (it is exactly 1)."
+    },
+    {
+      "name": "PHASES",
+      "where": "pixel-dissolve-transition.js",
+      "type": "array of [start, end] fractions",
+      "default": "[[0, 0.38], [0.3, 0.66], [0.68, 1]]",
+      "note": "Fill ranges of the Dissolve, Sort and Reform meters; order matches the three .pd-phase elements."
+    },
+    {
+      "name": "PANELS",
+      "where": "pixel-dissolve-transition.js",
+      "type": "array of { title, alt, seed, draw }",
+      "default": "Signal Bloom (seed 11, drawSignalBloom), Neon Tide (27, drawNeonTide), Tile Theory (53, drawTileTheory)",
+      "note": "Coupled with the .pd-tab buttons and their data-index, the 1 to N keys, the --pd-art-0/1/2 stand-ins and the .pd-frame[data-panel] and .pd-tab[data-index] rules in the CSS, and the pt.js entries."
+    },
+    {
+      "name": "--pd-accent / --pd-hot",
+      "where": "pixel-dissolve-transition.css, :root",
+      "type": "CSS color",
+      "default": "#00FFA3 / #FF2E88",
+      "note": "Accent for focus, active tab, checked options and switches; both form the phase and autoplay bar gradients. The frame shadows and caption chip repeat them as rgba literals."
+    },
+    {
+      "name": "--pd-bg / --pd-ink / --pd-muted",
+      "where": "pixel-dissolve-transition.css, :root",
+      "type": "CSS color",
+      "default": "#101010 / #F4F4F4 / #A8A8A8"
+    },
+    {
+      "name": "--pd-ease / --pd-fast / --pd-mid",
+      "where": "pixel-dissolve-transition.css, :root",
+      "type": "easing / CSS time",
+      "default": "cubic-bezier(.22, 1, .36, 1) / .18s / .32s"
+    },
+    {
+      "name": "--pd-art-0 / --pd-art-1 / --pd-art-2",
+      "where": "pixel-dissolve-transition.css, :root",
+      "type": "CSS gradient",
+      "default": "radial, linear and conic gradients approximating the three artworks",
+      "note": "Shown in the tab swatches and behind the canvas before it paints or when canvas 2D is unavailable."
+    },
+    {
+      "name": "--pd-display",
+      "where": "pixel-dissolve-transition.css, :root",
+      "type": "font stack",
+      "default": "\"Space Grotesk\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce, a panel change is a 420 ms canvas crossfade (CROSSFADE_MS) instead of the pixel flight. Autoplay does not run and its countdown bar is hidden, the pixel size and direction fieldsets and both switches are disabled, the phase meter is hidden, the pixel-size preview does not run, a note explains that the settings are off, and CSS transitions are cut to .01ms. Previous and Next, the panel tabs and the keyboard shortcuts still work. The preference is re-read live through a matchMedia change listener.",
+    "other": [
+      "The canvas has role=\"img\" and its aria-label is replaced with the current panel's description on every change.",
+      "A visually hidden aria-live=\"polite\" region announces \"Panel n of 3: title\" for changes the visitor asks for; autoplay changes are not announced.",
+      "Previous and Next are native buttons with aria-labels; the panel buttons sit in role=\"group\" labelled Panels and mark the current one with aria-current=\"true\".",
+      "Color sort and Autoplay are buttons with role=\"switch\" and aria-checked, labelled and described by their visible text through aria-labelledby and aria-describedby.",
+      "Pixel size and Direction are native radio groups in fieldsets with legends; the radios stay focusable and their face shows a 2px outline on :focus-visible.",
+      "Every other control shows a 2px #00FFA3 outline with a 3px offset on :focus-visible.",
+      "Left and Right arrows and the keys 1 to 3 switch panels from anywhere on the page; they are ignored with Alt, Ctrl or Meta held and while focus is in an input, textarea, select or contenteditable element.",
+      "Autoplay pauses while the pointer is over the viewer or keyboard focus is inside it, while the tab is hidden and while the frame is off screen; the Autoplay switch turns it off.",
+      "The phase meter and the autoplay bar are aria-hidden; muted text #A8A8A8 on #101010 is about 8:1."
+    ],
+    "gaps": [
+      "Autoplay is on by default outside reduced motion; keyboard focus in the settings panel does not pause it.",
+      "The panel buttons use aria-current inside a group rather than the tablist pattern, and arrow keys switch panels globally instead of moving focus between them.",
+      "The artworks exist only on the canvas and are described only through its aria-label.",
+      "Under reduced motion the Autoplay switch keeps aria-checked=\"true\" while it is disabled and autoplay does not run.",
+      "Below 600px the panel names are visually hidden (they stay in the accessibility tree); the keyboard hint is hidden on touch-only screens.",
+      "Without canvas 2D the panels switch instantly and show the CSS gradient stand-ins.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Signal Bloom",
+    "Neon Tide",
+    "Tile Theory"
+  ]
+}

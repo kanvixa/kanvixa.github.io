@@ -1,0 +1,223 @@
+{
+  "slug": "pricing-usage-calculator",
+  "title": "Usage-Based Pricing Calculator",
+  "kind": "section",
+  "category": "Pricing",
+  "description": "A usage-based pricing section where sliders for API requests, team seats and storage price every plan live, and a gold Best fit badge springs across to the cheapest one. A stacked cost bar, a per-line breakdown and a monthly or yearly toggle explain the total. Any eligible plan can be pinned for comparison, and plans that cannot hold the team are marked unavailable with the reason.",
+  "tags": [
+    "pricing",
+    "calculator",
+    "usage-based",
+    "slider",
+    "billing-toggle",
+    "plan-comparison",
+    "saas",
+    "dark",
+    "interactive"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "One section with real pricing logic: logarithmic sliders, per-plan quotes with included quotas, overage rates and seat limits, a pinned-plan comparison, a count-up total and a badge that travels between cards. No canvas or 3D."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/pricing-usage-calculator/",
+    "files": [
+      "index.html",
+      "pricing-usage-calculator.css",
+      "pricing-usage-calculator.js",
+      "pt.js"
+    ],
+    "note": "index.html holds the section markup. All styles are in pricing-usage-calculator.css. The classic script in pricing-usage-calculator.js holds the plan data, the pricing math and the rendering; it builds the three plan cards and the slider tick labels. pt.js and ../i18n.js only provide the demo's Brazilian Portuguese. The only external request is the Space Grotesk stylesheet from Google Fonts."
+  },
+  "files": [
+    {
+      "path": "sections/{{brand}}/pricing-usage-calculator.tsx",
+      "from": "index.html + pricing-usage-calculator.js",
+      "role": "the section component: heading, billing toggle, preset chips, three sliders, the summary panel, the plan cards and the fine print, with the render logic, the count-up, the sheen, the badge placement and a cleanup that removes every listener, the observer, the frame and the timers (extension follows the detected stack)"
+    },
+    {
+      "path": "sections/{{brand}}/pricing-usage-calculator.config.ts",
+      "from": "pricing-usage-calculator.js",
+      "role": "the PLANS, METRICS and PRESETS data, YEARLY_DISCOUNT, CURRENCY and the pure quote(), shareOf(), roundNice(), toPosition() and fromPosition() functions (extension follows the detected stack)"
+    },
+    {
+      "path": "sections/{{brand}}/pricing-usage-calculator.css",
+      "from": "pricing-usage-calculator.css",
+      "role": "every .tw rule, the custom properties on .tw, the responsive and reduced-motion blocks and the tw-spin keyframes, without the demo-page rules for *, html and body"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Space Grotesk (Google Fonts, weights 500, 600, 700)",
+      "version": "Google Fonts css2 API, wght@500;600;700, display=swap",
+      "license": "SIL Open Font License 1.1",
+      "url": "https://fonts.google.com/specimen/Space+Grotesk"
+    }
+  ],
+  "props": [
+    {
+      "name": "ROOT_SELECTOR",
+      "where": "pricing-usage-calculator.js",
+      "type": "string",
+      "default": "'[data-usage-calculator]'",
+      "note": "Each matching root gets root.usageCalculator.destroy()."
+    },
+    {
+      "name": "CURRENCY",
+      "where": "pricing-usage-calculator.js",
+      "type": "ISO 4217 code",
+      "default": "'USD'",
+      "note": "Used by every Intl currency formatter. The fine print 'Prices in USD before tax.' is static copy and must change with it."
+    },
+    {
+      "name": "YEARLY_DISCOUNT",
+      "where": "pricing-usage-calculator.js",
+      "type": "number 0 to 1",
+      "default": "0.2",
+      "note": "Applies to the platform fee and extra seats only; requests and storage overage keep their rate. The script writes the '−20%' chip text from it at start."
+    },
+    {
+      "name": "LOG_STEPS",
+      "where": "pricing-usage-calculator.js",
+      "type": "integer",
+      "default": "200",
+      "note": "Slider positions on the logarithmic requests and storage scales; the script sets those inputs to min 0, max LOG_STEPS."
+    },
+    {
+      "name": "LABEL_MIN_SHARE",
+      "where": "pricing-usage-calculator.js",
+      "type": "number 0 to 1",
+      "default": "0.16",
+      "note": "A stacked-bar segment prints its amount from this share of the total."
+    },
+    {
+      "name": "TOTAL_TWEEN_MS / SHEEN_MS / BADGE_POP_MS",
+      "where": "pricing-usage-calculator.js",
+      "type": "milliseconds",
+      "default": "520 / 760 / 620",
+      "note": "Count-up of the total, sheen sweep over the bar, pop of the badge on arrival."
+    },
+    {
+      "name": "ANNOUNCE_DELAY_MS",
+      "where": "pricing-usage-calculator.js",
+      "type": "milliseconds",
+      "default": "700",
+      "note": "Debounce before the role=status region announces the new total."
+    },
+    {
+      "name": "CTA_BUSY_MS / CTA_DONE_MS",
+      "where": "pricing-usage-calculator.js",
+      "type": "milliseconds",
+      "default": "900 / 2400",
+      "note": "Simulated trial reservation: busy state, then done state, then back to idle."
+    },
+    {
+      "name": "DEFAULT_PRESET",
+      "where": "pricing-usage-calculator.js",
+      "type": "key of PRESETS",
+      "default": "'startup'",
+      "note": "Initial usage. The first render rewrites the slider positions to match it."
+    },
+    {
+      "name": "PLANS",
+      "where": "pricing-usage-calculator.js",
+      "type": "array of { id, name, tagline, base, requests, seats, storage, perKRequests, perSeat, perGB, maxSeats }",
+      "default": "starter: 29, 100k, 1, 5 GB, 0.4, 15, 0.25, 3 · growth: 199, 1M, 5, 50 GB, 0.28, 12, 0.18, 25 · scale: 899, 6M, 20, 500 GB, 0.16, 9, 0.1, Infinity",
+      "note": "Prices are USD per month; storage is in GB. The tier bars on each card grow with the array index. Taglines go through kxT, so their pt.js keys must change with them."
+    },
+    {
+      "name": "METRICS",
+      "where": "pricing-usage-calculator.js",
+      "type": "object of { min, max, scale: 'log' | 'linear', ticks[] }",
+      "default": "requests 10,000 to 50,000,000 log, ticks 10k/100k/1M/10M/50M · seats 1 to 60 linear, ticks 1/15/30/45/60 · storage 1 to 2,000 GB log, ticks 1/10/100/500/2,000",
+      "note": "The fine print 'Need more than 50M requests a month?' matches requests.max. Storage switches to TB from 1,000 GB."
+    },
+    {
+      "name": "PRESETS",
+      "where": "pricing-usage-calculator.js",
+      "type": "object of { requests, seats, storage }",
+      "default": "side: 40,000, 1, 2 · startup: 1,200,000, 6, 80 · scale: 8,000,000, 24, 600",
+      "note": "Keys match data-preset on the chips. A chip shows aria-pressed=true only while the usage equals its preset exactly, so preset values should be values the sliders can reach after roundNice()."
+    },
+    {
+      "name": "--tw-accent / --tw-violet / --tw-gold / --tw-warn",
+      "where": "pricing-usage-calculator.css, .tw",
+      "type": "CSS color",
+      "default": "#7DD3FC / #C084FC / #FACC15 / #FDA4AF",
+      "note": "Accent drives sliders, CTA and focus; gold is reserved for the Best fit badge and savings. The logo gradient stops in index.html (#7DD3FC, #C084FC) and several rgba() glows repeat these colors literally."
+    },
+    {
+      "name": "--tw-c-platform / --tw-c-requests / --tw-c-seats / --tw-c-storage",
+      "where": "pricing-usage-calculator.css, .tw",
+      "type": "CSS color",
+      "default": "#F1F5F9 / #7DD3FC / #C084FC / #FDA4AF",
+      "note": "One color per cost part, shared by the slider fill, the bar segment and the breakdown dot."
+    },
+    {
+      "name": "--tw-bg / --tw-text / --tw-muted / --tw-faint",
+      "where": "pricing-usage-calculator.css, .tw",
+      "type": "CSS color",
+      "default": "#0D0B1A / #F1F5F9 / #AAA7C7 / #8F8BAF",
+      "note": "The demo-page body rule repeats #0D0B1A."
+    },
+    {
+      "name": "--tw-thumb / --tw-track",
+      "where": "pricing-usage-calculator.css, .tw",
+      "type": "CSS length",
+      "default": "22px / 8px",
+      "note": "--tw-thumb also positions the slider fill, the quota notch and the tick labels; change it only through the variable."
+    },
+    {
+      "name": "--tw-reflow / --tw-travel",
+      "where": "pricing-usage-calculator.css, .tw",
+      "type": "CSS time",
+      "default": "560ms / 700ms",
+      "note": "Bar segments and quota notch / badge travel between plan cards."
+    },
+    {
+      "name": "--tw-ease / --tw-spring",
+      "where": "pricing-usage-calculator.css, .tw",
+      "type": "CSS easing",
+      "default": "cubic-bezier(.22,1,.36,1) / cubic-bezier(.34,1.45,.5,1)",
+      "note": "The script repeats both curves literally for the sheen and the badge pop."
+    },
+    {
+      "name": "--tw-radius",
+      "where": "pricing-usage-calculator.css, .tw",
+      "type": "CSS length",
+      "default": "24px"
+    },
+    {
+      "name": "--tw-display / --tw-body",
+      "where": "pricing-usage-calculator.css, .tw",
+      "type": "font-family list",
+      "default": "\"Space Grotesk\",ui-sans-serif,system-ui,sans-serif / ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the CSS removes the transitions of the billing pill, chips, quota notch, bar segments and their labels, breakdown rows, CTA, plan cards and plan buttons, badge, Breakdown toggle and its chevron, the plan pill in the summary and the slider thumbs, and stops the rotation of the CTA busy ring (the ring stays visible, still). The script then sets the total directly with no count-up, skips the sheen over the bar and moves the Best fit badge to the new card with no travel and no pop. The script listens for changes of the setting while the page is open. All values, states and announcements stay the same.",
+    "other": [
+      "Native range inputs with visible <label>s, aria-valuetext in words (for example '1.2M requests per month') and aria-describedby pointing at the included-quota and extra-cost line; each value is also shown in an <output>.",
+      "The billing toggle is a fieldset of two native radios with a visually hidden legend 'Billing period'; the focused option shows a 2px accent outline.",
+      "Preset chips and plan buttons expose their state with aria-pressed; plans over the seat limit get a disabled button labelled 'Over the seat limit' and a note giving the seat cap.",
+      "The Breakdown toggle on narrow screens uses aria-expanded and aria-controls on the breakdown list.",
+      "A visually hidden role=status region announces the new monthly total and plan 700 ms after the last change, and announces the trial reservation.",
+      "'Back to best fit' moves focus to the summary heading (tabindex=-1), so focus does not fall back to the body when the button hides itself.",
+      "The travelling badge and the stacked bar are aria-hidden; each plan card carries a visually hidden 'Best fit for your usage' line and the breakdown list carries every amount as text.",
+      "Buttons show a 2px accent outline with a 3px offset on :focus-visible; slider thumbs show a ring in their metric color.",
+      "Body text uses #F1F5F9, #AAA7C7 and #8F8BAF on panels no lighter than rgb(31,27,60); the calculated contrast of the faintest pair is above 5:1."
+    ],
+    "gaps": [
+      "Without JavaScript the sliders still move but the readouts, totals, breakdown and plan cards stay empty; there is no static fallback.",
+      "The CTA only simulates a trial reservation with timers. While busy or done it sets aria-disabled and ignores clicks but stays focusable.",
+      "Glows and dot shadows use color-mix(); browsers without it drop those shadows.",
+      "Browsers without Element.animate skip the sheen and the badge pop; browsers without ResizeObserver reposition the badge on window resize only.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Tokenwell"
+  ]
+}

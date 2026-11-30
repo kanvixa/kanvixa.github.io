@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stridewell Plumacell 3 · Daily Running Shoe</title>
+<link rel="stylesheet" href="page-running-shoe-cushion.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+<script src="page-running-shoe-cushion.js" defer></script>
+</head>
+<body data-colorway="glacier">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Shared drawings: the shoe side profile reads its colors from --su, --sa, --sf, --so, --sl and --sm -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="upperClip"><path d="M66 176C54 150 56 112 74 92C82 82 96 78 110 82C136 90 150 108 176 112C200 116 220 106 236 92C244 74 252 62 266 60C278 59 284 68 282 80C320 108 380 130 430 142C500 156 560 166 584 184C520 188 470 192 430 192C320 190 190 180 66 176Z"/></clipPath>
+    <symbol id="shoe" viewBox="0 0 620 300">
+      <path d="M70 246C160 252 330 254 440 252C510 250 560 236 590 206L597 213C566 245 512 262 440 262C330 264 160 262 74 257C62 255 61 248 70 246Z" style="fill:var(--so,#101828)"/>
+      <path d="M64 174C52 196 50 230 70 246C160 252 330 254 440 252C510 250 560 236 590 206C600 196 596 184 582 184C520 188 470 192 430 192C320 190 190 180 64 174Z" style="fill:var(--sf,#B8F2E6)"/>
+      <path d="M96 232C210 238 350 240 480 236" fill="none" stroke="rgba(16,24,40,.14)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M112 212C250 218 400 220 528 210" fill="none" stroke="#FF8A3D" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+      <path d="M66 176C54 150 56 112 74 92C82 82 96 78 110 82C136 90 150 108 176 112C200 116 220 106 236 92C244 74 252 62 266 60C278 59 284 68 282 80C320 108 380 130 430 142C500 156 560 166 584 184C520 188 470 192 430 192C320 190 190 180 66 176Z" style="fill:var(--su,#fff)"/>
+      <g clip-path="url(#upperClip)" fill="none" stroke-width="2.4" stroke-dasharray="1 7" stroke-linecap="round" opacity=".75" style="stroke:var(--sm,#98A2B3)">
+        <path d="M30 100C230 88 420 128 620 140"/><path d="M30 116C230 104 420 144 620 156"/><path d="M30 132C230 120 420 160 620 172"/><path d="M30 148C230 136 420 176 620 188"/><path d="M30 164C230 152 420 192 620 204"/><path d="M30 180C230 168 420 208 620 220"/>
+      </g>
+      <path d="M512 160C548 166 572 174 584 184C540 189 520 190 500 191C506 180 510 170 512 160Z" fill="rgba(16,24,40,.08)"/>
+      <path d="M66 176C54 150 56 112 74 92C82 84 92 81 102 83C96 116 104 150 132 179Z" style="fill:var(--sa,#2E6BFF)"/>
+      <!-- Midfoot saddle: a fused overlay that wraps from the eyelets down to the midsole -->
+      <g clip-path="url(#upperClip)">
+        <path d="M254 92C300 110 370 134 420 150C428 164 434 177 438 190C370 189 296 186 226 182C232 150 240 118 254 92Z" style="fill:var(--sa,#2E6BFF)" opacity=".94"/>
+        <path d="M258 97C304 114 372 138 416 153" fill="none" stroke="rgba(255,255,255,.42)" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M244 172C300 175 362 178 424 181" fill="none" stroke="rgba(16,24,40,.18)" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+      </g>
+      <path d="M236 92C244 74 252 62 266 60C278 59 284 68 282 80C268 88 252 92 236 92Z" fill="rgba(16,24,40,.1)"/>
+      <path d="M104 86C130 94 150 110 176 113C200 116 218 108 232 95" fill="none" stroke="rgba(16,24,40,.35)" stroke-width="5" stroke-linecap="round"/>
+      <g fill="rgba(255,255,255,.7)"><circle cx="268" cy="104" r="3"/><circle cx="300" cy="116" r="3"/><circle cx="332" cy="128" r="3"/><circle cx="364" cy="139" r="3"/><circle cx="396" cy="150" r="3"/></g>
+      <g fill="none" stroke-width="5" stroke-linecap="round" style="stroke:var(--sl,#2E6BFF)"><path d="M280 77L272 99"/><path d="M312 89L304 111"/><path d="M344 101L336 123"/><path d="M376 112L368 134"/><path d="M408 123L400 145"/></g>
+      <path d="M76 94C64 84 66 66 80 64C92 63 96 76 92 86" fill="none" stroke-width="7" stroke-linecap="round" style="stroke:var(--sa,#2E6BFF)"/>
+    </symbol>
+    <symbol id="lugs" viewBox="0 0 620 300">
+      <g style="fill:var(--so,#101828)">
+        <rect x="84" y="259" width="14" height="8" rx="2"/><rect x="112" y="259" width="14" height="8" rx="2"/><rect x="140" y="259" width="14" height="8" rx="2"/><rect x="168" y="259" width="14" height="8" rx="2"/><rect x="196" y="259" width="14" height="8" rx="2"/><rect x="224" y="259" width="14" height="8" rx="2"/><rect x="252" y="259" width="14" height="8" rx="2"/><rect x="280" y="259" width="14" height="8" rx="2"/><rect x="308" y="259" width="14" height="8" rx="2"/><rect x="336" y="259" width="14" height="8" rx="2"/><rect x="364" y="259" width="14" height="8" rx="2"/><rect x="392" y="259" width="14" height="8" rx="2"/><rect x="420" y="259" width="14" height="8" rx="2"/>
+        <rect x="455" y="261" width="14" height="8" rx="2" transform="rotate(-6 462 265)"/><rect x="483" y="259" width="14" height="8" rx="2" transform="rotate(-12 490 263)"/><rect x="507" y="255" width="14" height="8" rx="2" transform="rotate(-20 514 259)"/><rect x="529" y="249" width="14" height="8" rx="2" transform="rotate(-28 536 253)"/><rect x="551" y="240" width="14" height="8" rx="2" transform="rotate(-36 558 244)"/><rect x="569" y="229" width="14" height="8" rx="2" transform="rotate(-44 576 233)"/>
+      </g>
+    </symbol>
+    <symbol id="star" viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="logo" href="#top" aria-label="Stridewell home">
+      <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#2E6BFF"/><path d="M7 21c4-1 6-9 10.5-9s4 5.5 7.5 4.5" fill="none" stroke="#B8F2E6" stroke-width="3.2" stroke-linecap="round"/><circle cx="24.5" cy="9.5" r="2.6" fill="#FF8A3D"/></svg>
+      <span>Stridewell</span>
+    </a>
+    <nav class="nav__nav" aria-label="Primary">
+      <button class="nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks"><span class="nav__burger" aria-hidden="true"></span><span>Menu</span></button>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#cushion">Cushion</a></li>
+        <li><a href="#upper">Upper</a></li>
+        <li><a href="#terrain">Terrain</a></li>
+        <li><a href="#fit">Size &amp; fit</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="nav__actions">
+      <button class="nav__cart" id="cartBtn" type="button">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5.5 8h13l-1.2 12H6.7L5.5 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="sr-only">Items in cart:</span>
+        <span class="nav__count" id="cartCount">0</span>
+      </button>
+      <a class="btn btn--primary btn--sm nav__buy" href="#fit">Buy · $148</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ========== Hero ========== -->
+<section class="hero" id="top" aria-labelledby="heroTitle">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="pill"><span class="pill__dot" aria-hidden="true"></span>New · Daily trainer</p>
+      <h1 class="hero__title" id="heroTitle">Land soft.<br><em>Leave fast.</em></h1>
+      <p class="hero__lead">The Stridewell Plumacell 3 puts 38 mm of nitrogen-infused foam over a carbon-free flex plate, so easy days feel easy and long days stay that way.</p>
+      <div class="hero__buy">
+        <p class="price"><span class="price__now">$148</span><span class="price__note">or 4 payments of $37</span></p>
+        <p class="guarantee"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" fill="currentColor" opacity=".18"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>90-day run guarantee</p>
+      </div>
+      <fieldset class="swatches">
+        <legend>Colorway: <span id="cwName">Glacier</span></legend>
+        <div class="swatches__row">
+          <label class="swatch" style="--c1:#FFFFFF;--c2:#2E6BFF"><input type="radio" name="colorway" value="glacier" checked><span class="swatch__dot" aria-hidden="true"></span><span class="sr-only">Glacier</span></label>
+          <label class="swatch" style="--c1:#FF8A3D;--c2:#101828"><input type="radio" name="colorway" value="ember"><span class="swatch__dot" aria-hidden="true"></span><span class="sr-only">Ember</span></label>
+          <label class="swatch" style="--c1:#1D2939;--c2:#FF8A3D"><input type="radio" name="colorway" value="midnight"><span class="swatch__dot" aria-hidden="true"></span><span class="sr-only">Midnight</span></label>
+        </div>
+      </fieldset>
+      <div class="hero__ctas">
+        <button class="btn btn--primary btn--lg" id="heroBuy" type="button">Add to cart · $148</button>
+        <a class="btn btn--ghost btn--lg" href="#cushion">See the cushion</a>
+      </div>
+      <ul class="hero__trust">
+        <li><span class="stars-mini" aria-hidden="true">★★★★★</span> 4.8 from 2,316 runners</li>
+        <li>Free returns, worn or not</li>
+        <li>Ships in 24 hours</li>
+      </ul>
+    </div>
+    <div class="hero__visual">
+      <div class="hero__stage">
+        <div class="hero__disc" aria-hidden="true"></div>
+        <div class="hero__shoe-wrap">
+          <svg class="shoe hero__shoe" viewBox="36 40 576 236" role="img" aria-label="Side profile of the Stridewell Plumacell 3"><use href="#shoe" width="620" height="300"/></svg>
+          <span class="hero__shadow" aria-hidden="true"></span>
+        </div>
+      </div>
+      <ul class="hero__chips">
+        <li class="chip chip--a"><strong>38/30 mm</strong><span>Stack height</span></li>
+        <li class="chip chip--b"><strong>8 mm</strong><span>Heel-to-toe drop</span></li>
+        <li class="chip chip--c"><strong>71%</strong><span>Energy return</span></li>
+        <li class="chip chip--d"><strong>248 g</strong><span>Weight, US M 9</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Benefits ========== -->
+<section class="benefits" aria-labelledby="benefitsTitle">
+  <div class="wrap">
+    <h2 class="sr-only" id="benefitsTitle">Why runners switch</h2>
+    <ul class="benefits__grid">
+      <li class="benefit reveal" style="--d:0;--tint:var(--blue-soft)">
+        <span class="benefit__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 15c3 0 3-4 6-4s3 4 6 4 3-4 6-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M3 20h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <p class="benefit__num">−24%</p>
+        <h3>Softer landings</h3>
+        <p>Lower peak impact than the Plumacell 2, measured on a force plate at 5:00 per kilometer.</p>
+      </li>
+      <li class="benefit reveal" style="--d:1;--tint:var(--orange-soft)">
+        <span class="benefit__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 17c5 1 10 0 14-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 9h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <p class="benefit__num">70%</p>
+        <h3>Rolls you forward</h3>
+        <p>The rocker starts 70% along the sole, so toe-off takes less work from your calves.</p>
+      </li>
+      <li class="benefit reveal" style="--d:2;--tint:var(--mint-soft)">
+        <span class="benefit__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M20 4C10 4 5 10 5 19M5 19c6 0 12-3 15-15M9 15h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <p class="benefit__num">248 g</p>
+        <h3>Light for its stack</h3>
+        <p>Twelve grams lighter than the last version, with 3 mm more foam under the heel.</p>
+      </li>
+      <li class="benefit reveal" style="--d:3;--tint:#EEF1F6">
+        <span class="benefit__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <p class="benefit__num">800 km</p>
+        <h3>Built to last</h3>
+        <p>The foam keeps 90% of its rebound after 800 km of machine testing.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========== Cushioning cross-section ========== -->
+<section class="section xsec" id="cushion" aria-labelledby="xsTitle">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Inside the midsole</p>
+        <h2 class="h2" id="xsTitle">Watch the foam work.</h2>
+      </div>
+      <p class="lead">Move the strike point from heel to toe. Each cell is modeled: it squashes under load, the plate bends with it, and the foam springs back once the foot rolls on.</p>
+    </div>
+
+    <div class="xsec__layout">
+      <div class="xsec__stage">
+        <div class="xsec__bar">
+          <p class="xsec__phase"><span class="xsec__pulse" aria-hidden="true"></span><span id="xsPhase">Heel strike</span></p>
+          <p class="xsec__spec">38/30 mm stack · 8 mm drop</p>
+          <button class="btn btn--ghost btn--sm xsec__play" id="xsPlay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Play one stride</button>
+        </div>
+
+        <div class="xsec__figwrap">
+          <svg class="xs-fig" id="xsFig" viewBox="0 0 800 350" role="img" aria-label="Midsole cross-section: foam cells compress under the strike point and spring back as the foot rolls forward">
+            <defs>
+              <linearGradient id="xsFoam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4FEFB"/><stop offset="1" stop-color="#D5F6EE"/></linearGradient>
+              <radialGradient id="xsGlowGrad"><stop offset="0" stop-color="#FF8A3D" stop-opacity=".6"/><stop offset="1" stop-color="#FF8A3D" stop-opacity="0"/></radialGradient>
+            </defs>
+            <line class="xs-ground" x1="24" y1="304" x2="776" y2="304"/>
+            <path class="xs-tick" d="M60 122H118"/>
+            <text class="xs-dim" x="60" y="112">38 mm</text>
+            <path class="xs-tick" d="M540 169H600"/>
+            <text class="xs-dim" x="600" y="160" text-anchor="end">30 mm</text>
+            <ellipse id="xsGlow" fill="url(#xsGlowGrad)" cx="128" cy="122" rx="64" ry="16"/>
+            <g data-fig></g>
+            <g class="xs-load">
+              <line class="xs-arrow" id="xsArrow" x1="128" y1="32" x2="128" y2="106"/>
+              <path class="xs-head" id="xsHead" d="M119 96L128 112L137 96Z"/>
+              <text class="xs-label xs-label--load" id="xsLoadLbl" x="128" y="24" text-anchor="middle">Load</text>
+            </g>
+            <text class="xs-label" x="60" y="334">Heel</text>
+            <text class="xs-label" x="740" y="334" text-anchor="end">Toe</text>
+          </svg>
+        </div>
+
+        <ul class="xs-legend">
+          <li><i class="lg lg--rest" aria-hidden="true"></i>Foam cell at rest</li>
+          <li><i class="lg lg--load" aria-hidden="true"></i>Cell under load</li>
+          <li><i class="lg lg--plate" aria-hidden="true"></i>Nylon plate, carbon-free</li>
+          <li><i class="lg lg--sole" aria-hidden="true"></i>Outsole rubber</li>
+        </ul>
+
+        <div class="xsec__control">
+          <div class="xsec__label">
+            <label for="strike">Foot strike position</label>
+            <output id="strikeOut" for="strike"><span id="strikeNum">8</span>% of stride</output>
+          </div>
+          <input class="range range--xl" id="strike" type="range" min="0" max="100" step="1" value="8" style="--p:8%">
+          <div class="xsec__presets" role="group" aria-label="Jump to a phase">
+            <button class="preset" type="button" data-strike="6">Heel strike</button>
+            <button class="preset" type="button" data-strike="50">Midstance</button>
+            <button class="preset" type="button" data-strike="94">Toe-off</button>
+          </div>
+          <p class="xsec__hint">Tip: focus the slider and use the arrow keys. Home and End jump to heel and toe.</p>
+        </div>
+      </div>
+
+      <aside class="xsec__readouts" aria-label="Live readouts">
+        <div class="readout">
+          <p class="readout__k">Stack at strike</p>
+          <p class="readout__v"><span id="roStack">38.0</span><small>mm</small></p>
+          <p class="readout__s">38 at the heel, 30 at the forefoot</p>
+        </div>
+        <div class="readout">
+          <p class="readout__k">Compression</p>
+          <p class="readout__v"><span id="roComp">0.0</span><small>mm</small></p>
+          <div class="meter" aria-hidden="true"><span id="roCompBar"></span></div>
+          <p class="readout__s"><span id="roCompPct">0</span>% of local stack</p>
+        </div>
+        <div class="readout">
+          <p class="readout__k">Plate flex</p>
+          <p class="readout__v"><span id="roFlex">0.0</span><small>°</small></p>
+          <p class="readout__s">Bends at toe-off, no carbon</p>
+        </div>
+        <div class="readout">
+          <p class="readout__k">Drop</p>
+          <p class="readout__v">8<small>mm</small></p>
+          <div class="dropviz" aria-hidden="true"><span style="--h:38"></span><span style="--h:30"></span></div>
+        </div>
+        <div class="readout readout--wide readout--ring">
+          <svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="ring__bg" cx="32" cy="32" r="26"/><circle class="ring__fg" cx="32" cy="32" r="26" pathLength="100" stroke-dasharray="71 100" transform="rotate(-90 32 32)"/></svg>
+          <div>
+            <p class="readout__k">Energy return</p>
+            <p class="readout__v">71<small>%</small></p>
+            <p class="readout__s">Lab drop test at the heel</p>
+          </div>
+        </div>
+        <div class="readout readout--wide">
+          <p class="readout__k">Vertical load across one stride</p>
+          <svg class="lc" viewBox="0 0 320 120" role="img" aria-label="Load curve with an impact peak at the heel and a push-off peak at the toe">
+            <defs><linearGradient id="lcFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E6BFF" stop-opacity=".22"/><stop offset="1" stop-color="#2E6BFF" stop-opacity="0"/></linearGradient></defs>
+            <line class="lc-base" x1="16" y1="104" x2="304" y2="104"/>
+            <path id="lcArea" fill="url(#lcFill)"/>
+            <path class="lc-line" id="lcLine"/>
+            <text class="lc-text" x="45" y="15" text-anchor="middle">Impact</text>
+            <text class="lc-text" x="241" y="18" text-anchor="middle">Push-off</text>
+            <text class="lc-text" x="16" y="119">Heel</text>
+            <text class="lc-text" x="304" y="119" text-anchor="end">Toe</text>
+            <circle class="lc-dot" id="lcDot" cx="16" cy="40" r="6"/>
+          </svg>
+        </div>
+      </aside>
+    </div>
+
+    <div class="xsec__states" role="group" aria-label="Three compression states">
+      <figure class="state">
+        <svg class="state__fig" viewBox="30 110 740 200" role="img" aria-label="Heel strike: the heel foam is compressed"><g data-fig data-state="0"></g></svg>
+        <figcaption><strong>Heel strike</strong><span data-state-out></span></figcaption>
+      </figure>
+      <figure class="state">
+        <svg class="state__fig" viewBox="30 110 740 200" role="img" aria-label="Midstance: the load spreads under the midfoot"><g data-fig data-state="0.5"></g></svg>
+        <figcaption><strong>Midstance</strong><span data-state-out></span></figcaption>
+      </figure>
+      <figure class="state">
+        <svg class="state__fig" viewBox="30 110 740 200" role="img" aria-label="Toe-off: the forefoot foam and the plate flex"><g data-fig data-state="1"></g></svg>
+        <figcaption><strong>Toe-off</strong><span data-state-out></span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Upper breakdown ========== -->
+<section class="section upper" id="upper" aria-labelledby="upperTitle">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Upper breakdown</p>
+        <h2 class="h2" id="upperTitle">Every layer earns its grams.</h2>
+      </div>
+      <p class="lead">Pick a part to see what it is made of and why it is there. The whole upper weighs 74 g in a US M 9.</p>
+    </div>
+    <div class="upper__layout">
+      <div class="upper__visual reveal">
+        <div class="upper__shoebox">
+          <svg class="shoe" viewBox="36 40 576 236" role="img" aria-label="Plumacell 3 with numbered parts"><use href="#shoe" width="620" height="300"/></svg>
+          <span class="hotspot is-active" data-part="mesh" style="--x:75.3%;--y:53%" aria-hidden="true">1</span>
+          <span class="hotspot" data-part="heel" style="--x:8.3%;--y:42.4%" aria-hidden="true">2</span>
+          <span class="hotspot" data-part="tongue" style="--x:39.2%;--y:13.6%" aria-hidden="true">3</span>
+          <span class="hotspot" data-part="laces" style="--x:54.5%;--y:33%" aria-hidden="true">4</span>
+          <span class="hotspot" data-part="midsole" style="--x:45.8%;--y:77%" aria-hidden="true">5</span>
+          <span class="hotspot" data-part="outsole" style="--x:87.5%;--y:81%" aria-hidden="true">6</span>
+        </div>
+        <div class="mix">
+          <p class="mix__title">Material mix by weight</p>
+          <div class="mix__bar" aria-hidden="true"><span style="--w:46%;--c:#B8F2E6"></span><span style="--w:22%;--c:#2E6BFF"></span><span style="--w:17%;--c:#101828"></span><span style="--w:15%;--c:#FF8A3D"></span></div>
+          <ul class="mix__legend">
+            <li><i style="--c:#7FE0CB" aria-hidden="true"></i>Foam 46%</li>
+            <li><i style="--c:#2E6BFF" aria-hidden="true"></i>Recycled polyester 22%</li>
+            <li><i style="--c:#101828" aria-hidden="true"></i>Rubber 17%</li>
+            <li><i style="--c:#FF8A3D" aria-hidden="true"></i>Nylon and TPU 15%</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="upper__info reveal" style="--d:1">
+        <div class="upper__tabs" id="upperTabs" role="tablist" aria-label="Shoe parts" aria-orientation="vertical">
+          <button role="tab" type="button" id="tab-mesh" aria-controls="panel-mesh" aria-selected="true" data-part="mesh"><span class="tab__n">1</span>Engineered mesh</button>
+          <button role="tab" type="button" id="tab-heel" aria-controls="panel-heel" aria-selected="false" tabindex="-1" data-part="heel"><span class="tab__n">2</span>Heel counter</button>
+          <button role="tab" type="button" id="tab-tongue" aria-controls="panel-tongue" aria-selected="false" tabindex="-1" data-part="tongue"><span class="tab__n">3</span>Gusseted tongue</button>
+          <button role="tab" type="button" id="tab-laces" aria-controls="panel-laces" aria-selected="false" tabindex="-1" data-part="laces"><span class="tab__n">4</span>Lacing</button>
+          <button role="tab" type="button" id="tab-midsole" aria-controls="panel-midsole" aria-selected="false" tabindex="-1" data-part="midsole"><span class="tab__n">5</span>Plumacell midsole</button>
+          <button role="tab" type="button" id="tab-outsole" aria-controls="panel-outsole" aria-selected="false" tabindex="-1" data-part="outsole"><span class="tab__n">6</span>Outsole</button>
+        </div>
+        <div class="upper__panel" role="tabpanel" id="panel-mesh" aria-labelledby="tab-mesh" tabindex="0">
+          <h3>Engineered mesh</h3>
+          <p>A zoned knit: open over the toes for airflow, tighter across the midfoot so the shoe holds you through corners.</p>
+          <ul class="specs"><li>118 g/m²</li><li>62% recycled polyester</li><li>Breathability 9/10</li></ul>
+        </div>
+        <div class="upper__panel" role="tabpanel" id="panel-heel" aria-labelledby="tab-heel" tabindex="0" hidden>
+          <h3>Heel counter</h3>
+          <p>A flexible TPU cradle locks the heel without a rigid cup. The collar dips away from the Achilles so it never rubs.</p>
+          <ul class="specs"><li>1.2 mm TPU</li><li>7 mm collar foam</li><li>Pull loop</li></ul>
+        </div>
+        <div class="upper__panel" role="tabpanel" id="panel-tongue" aria-labelledby="tab-tongue" tabindex="0" hidden>
+          <h3>Gusseted tongue</h3>
+          <p>Stitched to the upper on both sides, so it never slides on a long run. Four millimeters of foam spread the lace pressure.</p>
+          <ul class="specs"><li>4 mm foam</li><li>Gusset on both sides</li><li>Reflective tab</li></ul>
+        </div>
+        <div class="upper__panel" role="tabpanel" id="panel-laces" aria-labelledby="tab-laces" tabindex="0" hidden>
+          <h3>Lacing</h3>
+          <p>Six eyelets plus a runner's loop for heel lock. Flat laces with a grip thread stay tied through a full marathon.</p>
+          <ul class="specs"><li>6 + 1 eyelets</li><li>Grip-thread laces</li><li>Lockdown 8/10</li></ul>
+        </div>
+        <div class="upper__panel" role="tabpanel" id="panel-midsole" aria-labelledby="tab-midsole" tabindex="0" hidden>
+          <h3>Plumacell midsole</h3>
+          <p>Nitrogen-infused foam over a nylon flex plate. No carbon, so it bends with your foot instead of levering it.</p>
+          <ul class="specs"><li>38/30 mm</li><li>71% energy return</li><li>Nylon plate</li></ul>
+        </div>
+        <div class="upper__panel" role="tabpanel" id="panel-outsole" aria-labelledby="tab-outsole" tabindex="0" hidden>
+          <h3>Outsole</h3>
+          <p>Rubber only where runners wear through: the heel edge and the forefoot. The rocker begins 70% along the sole.</p>
+          <ul class="specs"><li>3 mm rubber</li><li>Rocker at 70%</li><li>Wet-grip tested</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Terrain and pace selector ========== -->
+<section class="section terrain" id="terrain" aria-labelledby="terrainTitle">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Terrain and pace</p>
+        <h2 class="h2" id="terrainTitle">Road or trail? Let your pace decide.</h2>
+      </div>
+      <p class="lead">Tell us where you run and how fast your easy days go. We weigh grip, stability and weight, then pick the right Plumacell.</p>
+    </div>
+    <div class="terrain__card reveal">
+      <form class="terrain__form" id="terrainForm">
+        <fieldset>
+          <legend class="group__label">Where do you run most?</legend>
+          <div class="seg">
+            <label><input type="radio" name="terrain" value="road" checked><span>Road</span></label>
+            <label><input type="radio" name="terrain" value="mixed"><span>Paths and gravel</span></label>
+            <label><input type="radio" name="terrain" value="trail"><span>Trail</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <div class="field__row">
+            <label for="pace">Easy-run pace</label>
+            <output id="paceOut" for="pace"><span id="paceKm">5:30</span> /km · <span id="paceMi">8:51</span> /mi</output>
+          </div>
+          <input class="range" id="pace" type="range" min="210" max="480" step="5" value="330">
+          <div class="field__ticks" aria-hidden="true"><span>Faster</span><span>Slower</span></div>
+        </div>
+        <p class="terrain__note">Paces between 3:30 and 8:00 per kilometer. Mixed terrain tips toward the Trail model once easy runs pass about 5:45 per kilometer.</p>
+        <table class="compare" id="compare" data-pick="road">
+          <caption>Side by side</caption>
+          <thead>
+            <tr><th scope="col"><span class="sr-only">Spec</span></th><th scope="col" data-col="road" class="is-pick">Road</th><th scope="col" data-col="trail">Trail</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Weight</th><td data-col="road" class="is-pick">248 g</td><td data-col="trail">276 g</td></tr>
+            <tr><th scope="row">Stack</th><td data-col="road" class="is-pick">38/30 mm</td><td data-col="trail">36/28 mm</td></tr>
+            <tr><th scope="row">Outsole</th><td data-col="road" class="is-pick">Road rubber</td><td data-col="trail">4 mm lugs</td></tr>
+            <tr><th scope="row">Rock-guard film</th><td data-col="road" class="is-pick">No</td><td data-col="trail">Yes</td></tr>
+            <tr><th scope="row">Price</th><td data-col="road" class="is-pick">$148</td><td data-col="trail">$158</td></tr>
+          </tbody>
+        </table>
+      </form>
+
+      <div class="rec" id="rec">
+        <p class="rec__k">Our pick</p>
+        <h3 class="rec__name" id="recName">Plumacell 3</h3>
+        <div class="rec__shoe">
+          <svg class="shoe" viewBox="36 40 576 236" aria-hidden="true"><use href="#shoe" width="620" height="300"/><use id="recLugs" href="#lugs" width="620" height="300" visibility="hidden"/></svg>
+        </div>
+        <div class="rec__bars">
+          <div class="rec__bar is-pick" data-model="road"><span>Plumacell 3</span><div class="meter" aria-hidden="true"><span id="barRoad"></span></div><b id="pctRoad">98%</b></div>
+          <div class="rec__bar" data-model="trail"><span>Plumacell 3 Trail</span><div class="meter" aria-hidden="true"><span id="barTrail"></span></div><b id="pctTrail">40%</b></div>
+        </div>
+        <ul class="specs" id="recSpecs"></ul>
+        <p class="rec__why" id="recWhy"></p>
+        <button class="btn btn--primary" id="recBuy" type="button">Add to cart · $148</button>
+        <p class="sr-only" id="recLive" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Size and fit ========== -->
+<section class="section fit" id="fit" aria-labelledby="fitTitle">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Size and fit</p>
+        <h2 class="h2" id="fitTitle">Three widths. Half sizes. No guessing.</h2>
+      </div>
+      <p class="lead">Pick your size, or let the fit finder work it out from your foot length. Wide and extra wide are built on their own lasts, not stretched.</p>
+    </div>
+    <div class="fit__layout">
+      <div class="card fit__picker reveal" id="fitPicker">
+        <fieldset>
+          <legend class="group__label">Width</legend>
+          <div class="seg">
+            <label><input type="radio" name="width" value="standard" checked><span>Standard</span></label>
+            <label><input type="radio" name="width" value="wide"><span>Wide</span></label>
+            <label><input type="radio" name="width" value="xwide"><span>Extra wide</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="sizes">
+          <legend class="group__label">Size (US men's)</legend>
+          <div class="sizes__grid" id="sizeGrid"></div>
+          <p class="sizes__note">Crossed-out sizes are sold out in this width.</p>
+        </fieldset>
+        <p class="fit__summary" id="fitSummary"></p>
+        <p class="fit__warn" id="fitWarn" hidden>That size is sold out in this width. Pick another size or width.</p>
+        <button class="btn btn--primary btn--lg btn--block" id="fitAdd" type="button">Add to cart · $148</button>
+        <p class="fit__fine">Free returns and exchanges for 90 days, even after you run in them.</p>
+      </div>
+
+      <div class="card card--mint finder reveal" style="--d:1">
+        <h3 class="finder__title">Fit finder</h3>
+        <p class="finder__intro">Stand on a sheet of paper, mark your heel and longest toe, then measure the gap.</p>
+        <div class="field">
+          <div class="field__row">
+            <label for="footLen">Foot length</label>
+            <output id="footOut" for="footLen"><span id="footVal">26.8</span> cm</output>
+          </div>
+          <input class="range" id="footLen" type="range" min="22" max="31" step="0.1" value="26.8">
+          <div class="ruler" aria-hidden="true"></div>
+        </div>
+        <fieldset class="finder__feel">
+          <legend class="group__label">My feet usually feel</legend>
+          <div class="seg">
+            <label><input type="radio" name="feel" value="average" checked><span>Narrow or average</span></label>
+            <label><input type="radio" name="feel" value="wide"><span>Wide</span></label>
+            <label><input type="radio" name="feel" value="xwide"><span>Very wide</span></label>
+          </div>
+        </fieldset>
+        <label class="check">
+          <input type="checkbox" id="swell" checked>
+          <span class="check__box" aria-hidden="true"></span>
+          <span>Leave room for swelling on long runs (+½ size)</span>
+        </label>
+        <div class="finder__result" aria-live="polite">
+          <p class="finder__k">Your fit</p>
+          <p class="finder__v" id="finderV"></p>
+          <p class="finder__note" id="finderNote"></p>
+        </div>
+        <button class="btn btn--dark btn--block" id="finderApply" type="button">Use this fit</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Reviews ========== -->
+<section class="section reviews" id="reviews" aria-labelledby="revTitle">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Reviews</p>
+        <h2 class="h2" id="revTitle">Rated by how far they ran.</h2>
+      </div>
+      <p class="lead">Filter by the longest race each runner did in their pair. Overall: 4.8 from 2,316 verified buyers.</p>
+    </div>
+    <div class="reviews__layout">
+      <aside class="card rsum reveal" aria-label="Rating summary">
+        <p class="rsum__k">Recent reviews in this view</p>
+        <p class="rsum__avg" id="rsumAvg">4.5</p>
+        <div id="rsumStars"></div>
+        <p class="rsum__count"><span id="rsumCount">8</span> verified runners</p>
+        <ul class="rsum__dist" id="rsumDist">
+          <li><span>5</span><div class="meter" aria-hidden="true"><span data-bar="5"></span></div><b data-count="5">0</b></li>
+          <li><span>4</span><div class="meter" aria-hidden="true"><span data-bar="4"></span></div><b data-count="4">0</b></li>
+          <li><span>3</span><div class="meter" aria-hidden="true"><span data-bar="3"></span></div><b data-count="3">0</b></li>
+          <li><span>2</span><div class="meter" aria-hidden="true"><span data-bar="2"></span></div><b data-count="2">0</b></li>
+          <li><span>1</span><div class="meter" aria-hidden="true"><span data-bar="1"></span></div><b data-count="1">0</b></li>
+        </ul>
+      </aside>
+      <div class="reviews__main">
+        <div class="filters" role="group" aria-label="Filter reviews by distance">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">All distances <span class="filter__n"></span></button>
+          <button class="filter" type="button" data-filter="5k" aria-pressed="false">5K <span class="filter__n"></span></button>
+          <button class="filter" type="button" data-filter="half" aria-pressed="false">Half marathon <span class="filter__n"></span></button>
+          <button class="filter" type="button" data-filter="marathon" aria-pressed="false">Marathon <span class="filter__n"></span></button>
+        </div>
+        <ul class="reviews__list" id="reviewList">
+          <li class="review" data-distance="marathon" data-rating="5">
+            <div class="review__head"><span class="avatar" style="--h:222" aria-hidden="true">PN</span><div><p class="review__name">Priya N.</p><p class="review__meta"><span class="tag tag--marathon">Marathon</span><span><b>612</b> km on this pair</span></p></div><span data-stars></span></div>
+            <h3 class="review__title">Still soft at kilometer 35</h3>
+            <p>Ran the Harbor City Marathon in 3:38. When my form fell apart late, the heel kept catching me. My second pair is already waiting.</p>
+            <p class="review__fit">Fit: true to size</p>
+          </li>
+          <li class="review" data-distance="half" data-rating="5">
+            <div class="review__head"><span class="avatar" style="--h:24" aria-hidden="true">MR</span><div><p class="review__name">Mateo R.</p><p class="review__meta"><span class="tag tag--half">Half marathon</span><span><b>288</b> km on this pair</span></p></div><span data-stars></span></div>
+            <h3 class="review__title">Half-marathon best, first try</h3>
+            <p>Ran 1:34 at my local half. The rocker does the work when you get lazy on toe-off in the last 5 km.</p>
+            <p class="review__fit">Fit: true to size</p>
+          </li>
+          <li class="review" data-distance="5k" data-rating="4">
+            <div class="review__head"><span class="avatar" style="--h:168" aria-hidden="true">JS</span><div><p class="review__name">Jun S.</p><p class="review__meta"><span class="tag tag--5k">5K</span><span><b>140</b> km on this pair</span></p></div><span data-stars></span></div>
+            <h3 class="review__title">Bouncy, not a racer</h3>
+            <p>Great for Saturday 5Ks and easy days. For an all-out 5K I still reach for something lighter.</p>
+            <p class="review__fit">Fit: slightly long</p>
+          </li>
+          <li class="review" data-distance="marathon" data-rating="4">
+            <div class="review__head"><span class="avatar" style="--h:280" aria-hidden="true">EK</span><div><p class="review__name">Elena K.</p><p class="review__meta"><span class="tag tag--marathon">Marathon</span><span><b>455</b> km on this pair</span></p></div><span data-stars></span></div>
+            <h3 class="review__title">Went down half a size</h3>
+            <p>The upper ran a touch long for me. The fit finder suggested half a size down and my second pair is dialed in.</p>
+            <p class="review__fit">Fit: half size down</p>
+          </li>
+          <li class="review" data-distance="half" data-rating="5">
+            <div class="review__head"><span class="avatar" style="--h:198" aria-hidden="true">DP</span><div><p class="review__name">Dev P.</p><p class="review__meta"><span class="tag tag--half">Half marathon</span><span><b>310</b> km on this pair</span></p></div><span data-stars></span></div>
+            <h3 class="review__title">Wide that is actually wide</h3>
+            <p>The 2E is a real wide last, not a marketing wide. No hot spots after 21 km.</p>
+            <p class="review__fit">Fit: true to size</p>
+          </li>
+          <li class="review" data-distance="5k" data-rating="5">
+            <div class="review__head"><span class="avatar" style="--h:140" aria-hidden="true">AO</span><div><p class="review__name">Ama O.</p><p class="review__meta"><span class="tag tag--5k">5K</span><span><b>302</b> km on this pair</span></p></div><span data-stars></span></div>
+            <h3 class="review__title">Easy runs feel easier</h3>
+            <p>My legs feel fresher the day after. The foam still pops at 300 km.</p>
+            <p class="review__fit">Fit: true to size</p>
+          </li>
+          <li class="review" data-distance="marathon" data-rating="5">
+            <div class="review__head"><span class="avatar" style="--h:40" aria-hidden="true">TL</span><div><p class="review__name">Tomás L.</p><p class="review__meta"><span class="tag tag--marathon">Marathon</span><span><b>740</b> km on this pair</span></p></div><span data-stars></span></div>
+            <h3 class="review__title">A full training block in one pair</h3>
+            <p>Sixteen weeks of training, 740 km, and the foam is only now starting to feel a little flatter.</p>
+            <p class="review__fit">Fit: true to size</p>
+          </li>
+          <li class="review" data-distance="half" data-rating="3">
+            <div class="review__head"><span class="avatar" style="--h:330" aria-hidden="true">HW</span><div><p class="review__name">Hana W.</p><p class="review__meta"><span class="tag tag--half">Half marathon</span><span><b>96</b> km on this pair</span></p></div><span data-stars></span></div>
+            <h3 class="review__title">Comfortable, laces slip</h3>
+            <p>Cushion and fit are great, but the laces came undone twice. A double knot fixed it.</p>
+            <p class="review__fit">Fit: true to size</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Two-pair bundle ========== -->
+<section class="section bundle" id="bundle" aria-labelledby="bundleTitle">
+  <div class="wrap">
+    <div class="bundle__card reveal">
+      <div class="bundle__copy">
+        <p class="eyebrow">Rotation bundle</p>
+        <h2 class="h2" id="bundleTitle">Two pairs, $44 off.</h2>
+        <p class="lead">Foam recovers best with 48 hours between runs. Alternate two pairs and each one lasts longer.</p>
+      </div>
+      <div class="bundle__pairs">
+        <fieldset class="pair">
+          <legend>Pair one</legend>
+          <div class="pair__shoe" id="pairAShoe" data-colorway="glacier"><svg class="shoe" viewBox="36 40 576 236" aria-hidden="true"><use href="#shoe" width="620" height="300"/></svg></div>
+          <div class="swatches__row">
+            <label class="swatch swatch--sm" style="--c1:#FFFFFF;--c2:#2E6BFF"><input type="radio" name="pairA" value="glacier" checked><span class="swatch__dot" aria-hidden="true"></span><span class="sr-only">Glacier</span></label>
+            <label class="swatch swatch--sm" style="--c1:#FF8A3D;--c2:#101828"><input type="radio" name="pairA" value="ember"><span class="swatch__dot" aria-hidden="true"></span><span class="sr-only">Ember</span></label>
+            <label class="swatch swatch--sm" style="--c1:#1D2939;--c2:#FF8A3D"><input type="radio" name="pairA" value="midnight"><span class="swatch__dot" aria-hidden="true"></span><span class="sr-only">Midnight</span></label>
+          </div>
+        </fieldset>
+        <span class="bundle__plus" aria-hidden="true">+</span>
+        <fieldset class="pair">
+          <legend>Pair two</legend>
+          <div class="pair__shoe" id="pairBShoe" data-colorway="ember"><svg class="shoe" viewBox="36 40 576 236" aria-hidden="true"><use href="#shoe" width="620" height="300"/></svg></div>
+          <div class="swatches__row">
+            <label class="swatch swatch--sm" style="--c1:#FFFFFF;--c2:#2E6BFF"><input type="radio" name="pairB" value="glacier"><span class="swatch__dot" aria-hidden="true"></span><span class="sr-only">Glacier</span></label>
+            <label class="swatch swatch--sm" style="--c1:#FF8A3D;--c2:#101828"><input type="radio" name="pairB" value="ember" checked><span class="swatch__dot" aria-hidden="true"></span><span class="sr-only">Ember</span></label>
+            <label class="swatch swatch--sm" style="--c1:#1D2939;--c2:#FF8A3D"><input type="radio" name="pairB" value="midnight"><span class="swatch__dot" aria-hidden="true"></span><span class="sr-only">Midnight</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="bundle__price">
+        <p class="bundle__was"><span class="sr-only">Regular price</span> <s>$296</s> <span class="bundle__save">Save $44</span></p>
+        <p class="bundle__now">$252</p>
+        <p class="bundle__mix" id="bundleMix"></p>
+        <p class="bundle__size">Both pairs in <span id="bundleSize"></span></p>
+        <button class="btn btn--primary btn--lg btn--block" id="bundleAdd" type="button">Add both pairs · $252</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section class="section faq" id="faq" aria-labelledby="faqTitle">
+  <div class="wrap faq__layout">
+    <div class="faq__head reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2 class="h2" id="faqTitle">Questions runners ask us.</h2>
+      <p class="lead">Still stuck? Our run coaches answer chat within 10 minutes, from 7 am to 10 pm.</p>
+    </div>
+    <div class="faq__list reveal" style="--d:1">
+      <details class="qa" open>
+        <summary>How does the 90-day run guarantee work?</summary>
+        <div class="qa__a"><p>Run in them for up to 90 days. If they are not right, send them back in any condition for a full refund or an exchange. Return shipping is on us.</p></div>
+      </details>
+      <details class="qa">
+        <summary>Is there carbon in the plate?</summary>
+        <div class="qa__a"><p>No. The plate is a nylon blend that flexes with your foot. It adds stability through toe-off without the stiff lever feel of carbon.</p></div>
+      </details>
+      <details class="qa">
+        <summary>How long will the foam last?</summary>
+        <div class="qa__a"><p>In machine testing the midsole kept 90% of its rebound after 800 km. Most runners retire a pair between 700 and 900 km.</p></div>
+      </details>
+      <details class="qa">
+        <summary>Should I size up from the Plumacell 2?</summary>
+        <div class="qa__a"><p>Stay with your usual size. The toe box is 2 mm roomier, so if the Plumacell 2 felt snug, the 3 will feel just right.</p></div>
+      </details>
+      <details class="qa">
+        <summary>Can I run on gravel or light trails?</summary>
+        <div class="qa__a"><p>Packed gravel and park paths are fine. For roots, rocks or mud, the Plumacell 3 Trail adds 4 mm lugs and a rock-guard film.</p></div>
+      </details>
+      <details class="qa">
+        <summary>When will my order arrive?</summary>
+        <div class="qa__a"><p>Orders placed before 2 pm ship the same day. Standard delivery takes 2 to 4 business days and is free over $100.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Final call to action ========== -->
+<section class="cta" id="final" aria-labelledby="ctaTitle">
+  <div class="wrap">
+    <div class="cta__card">
+      <div class="cta__copy">
+        <p class="eyebrow eyebrow--light">Plumacell 3 · $148</p>
+        <h2 class="cta__title" id="ctaTitle">The next 800 km start here.</h2>
+        <p class="cta__text">90-day run guarantee, free returns and three widths. Lace up this week.</p>
+        <div class="cta__btns">
+          <button class="btn btn--light btn--lg" id="ctaBuy" type="button">Add to cart · $148</button>
+          <a class="btn btn--outline-light btn--lg" href="#fit">Find my size</a>
+        </div>
+      </div>
+      <div class="cta__visual" aria-hidden="true">
+        <svg class="shoe" viewBox="36 40 576 236"><use href="#shoe" width="620" height="300"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <a class="logo" href="#top" aria-label="Stridewell home">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#2E6BFF"/><path d="M7 21c4-1 6-9 10.5-9s4 5.5 7.5 4.5" fill="none" stroke="#B8F2E6" stroke-width="3.2" stroke-linecap="round"/><circle cx="24.5" cy="9.5" r="2.6" fill="#FF8A3D"/></svg>
+        <span>Stridewell</span>
+      </a>
+      <p>Running shoes shaped by 40,000 logged strides. A fictional brand made for this demo.</p>
+    </div>
+    <nav aria-label="Shop">
+      <h3>Shop</h3>
+      <ul>
+        <li><a href="#top">Plumacell 3</a></li>
+        <li><a href="#terrain">Plumacell 3 Trail</a></li>
+        <li><a href="#bundle">Rotation bundle</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Support">
+      <h3>Support</h3>
+      <ul>
+        <li><a href="#fit">Size guide</a></li>
+        <li><a href="#faq">Returns and guarantee</a></li>
+        <li><a href="#faq">Shipping</a></li>
+      </ul>
+    </nav>
+    <form class="news" id="newsForm" novalidate>
+      <h3>Training notes</h3>
+      <p>One training plan a month. No spam.</p>
+      <div class="news__row">
+        <label class="sr-only" for="newsEmail">Email address</label>
+        <input id="newsEmail" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+        <button class="btn btn--primary btn--sm" type="submit">Subscribe</button>
+      </div>
+      <p class="news__msg" id="newsMsg" role="status"></p>
+    </form>
+  </div>
+  <div class="wrap footer__base">
+    <p>© 2026 Stridewell · Fictional brand created for this demo.</p>
+    <p>Prices in US dollars.</p>
+  </div>
+</footer>
+
+<div class="buybar" id="buybar" role="region" aria-label="Quick buy">
+  <svg class="shoe buybar__shoe" viewBox="36 40 576 236" aria-hidden="true"><use href="#shoe" width="620" height="300"/></svg>
+  <div class="buybar__info">
+    <p class="buybar__name">Plumacell 3 · $148</p>
+    <p class="buybar__meta" id="buybarMeta"></p>
+  </div>
+  <button class="btn btn--primary btn--sm" id="buybarAdd" type="button">Add to cart</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

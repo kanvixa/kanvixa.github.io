@@ -30,7 +30,7 @@ window.KX_PT = {
   // Sales dashboard
   'Sales': 'Vendas',
   'Sales overview': 'Visão geral de vendas',
-  'Alder Supply Co. · All regions': 'Alder Supply Co. · Todas as regiões',
+  'Tamberlow Supply Co. · All regions': 'Tamberlow Supply Co. · Todas as regiões',
   'Revenue': 'Receita',
   'Cost of sales': 'Custo das vendas',
   'Orders': 'Pedidos',
@@ -61,7 +61,7 @@ window.KX_PT = {
   // Support dashboard
   'Support': 'Suporte',
   'Support overview': 'Visão geral do suporte',
-  'Alder Supply Co. · Customer support': 'Alder Supply Co. · Atendimento ao cliente',
+  'Tamberlow Supply Co. · Customer support': 'Tamberlow Supply Co. · Atendimento ao cliente',
   'Tickets opened': 'Tickets abertos',
   'Tickets resolved': 'Tickets resolvidos',
   'First response time': 'Tempo de primeira resposta',

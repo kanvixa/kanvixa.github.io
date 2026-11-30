@@ -1,0 +1,263 @@
+{
+  "slug": "standings-table-streaks",
+  "title": "Sortable Conference Standings with Streaks",
+  "kind": "component",
+  "category": "Tables",
+  "description": "A sports standings table for a fictional conference with East and West tabs, ten sortable columns, last-ten form dots and streak pills that turn solid at five games or more. After every sort, filter or conference switch the rows glide to their new places with a FLIP animation, and playoff and play-in cutoff rows appear whenever the table is sorted by seed. A clinched-only filter, a compact density, sticky seed and team columns and a shimmering loading skeleton with a Refresh button are built in.",
+  "tags": [
+    "table",
+    "standings",
+    "sortable",
+    "sports",
+    "flip-animation",
+    "streaks",
+    "sticky-columns",
+    "skeleton-loading",
+    "tabs",
+    "accessible"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "One component with real logic: computed seeds and games behind, ten sorters with per-column first direction, FLIP reordering through the Web Animations API, cutoff rows, a filter, a loading flow paused off screen, live-region announcements and a destroy() teardown."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/standings-table-streaks/",
+    "files": [
+      "index.html",
+      "standings-table-streaks.css",
+      "standings-table-streaks.js",
+      "pt.js"
+    ],
+    "note": "index.html holds the three demo hosts ([data-standings]) and the <template id=\"standings-template\"> that the script clones into each host. Styles live in standings-table-streaks.css; its :root tokens, body background and the .stage, .intro, .facts and .variant rules belong to the demo page. pt.js holds the Brazilian Portuguese strings read by the shared ../i18n.js loader. The only external request is the Google Fonts stylesheet for Bricolage Grotesque."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/standings-table-streaks.tsx",
+      "from": "standings-table-streaks.js + the #standings-template markup in index.html",
+      "role": "the standings component: card markup from the template, conference tabs, Clinched filter, Refresh button, sort headers, StandingsTable logic (sorting, FLIP update, cutoff rows, loading flow, announcements) started on mount and torn down with destroy() on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/standings-data.ts",
+      "from": "standings-table-streaks.js",
+      "role": "CONFERENCES, CONF_LABEL and prepare(): raw team rows and the derived seeds, games behind, away record, last-ten wins and streak (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/standings-table-streaks.css",
+      "from": "standings-table-streaks.css",
+      "role": "card tokens, card, tabs, buttons, table, sticky columns, rows, pills, cutoff rows, empty state, skeleton, footer, the 640px breakpoint, the reduced-motion block and both keyframes; without the demo page rules"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Bricolage Grotesque (Google Fonts)",
+      "version": "variable font, opsz 12..96, wght 600..800, loaded through the Google Fonts css2 API with display=swap",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+    }
+  ],
+  "props": [
+    {
+      "name": "data-conference",
+      "where": "index.html, host element [data-standings]",
+      "type": "'east' | 'west'",
+      "default": "east (any value other than 'west' opens the East)",
+      "note": "Conference shown on mount."
+    },
+    {
+      "name": "data-density",
+      "where": "index.html, host element [data-standings]",
+      "type": "'compact' or absent",
+      "default": "absent (full density)",
+      "note": "Compact hides the city line, tightens rows and sorts the Team column by mascot instead of full name."
+    },
+    {
+      "name": "data-loading",
+      "where": "index.html, host element [data-standings]",
+      "type": "boolean attribute",
+      "default": "absent",
+      "note": "Shows the Refresh button and starts in the skeleton state; the load finishes LOAD_MS after the card first becomes VISIBLE_THRESHOLD visible."
+    },
+    {
+      "name": "SELECTOR / TEMPLATE_ID",
+      "where": "standings-table-streaks.js, Options",
+      "type": "string",
+      "default": "'[data-standings]' / 'standings-template'"
+    },
+    {
+      "name": "PLAYOFF_SEEDS / PLAYIN_SEEDS",
+      "where": "standings-table-streaks.js, Options",
+      "type": "number",
+      "default": "6 / 10",
+      "note": "Coupled with the hardcoded strings 'Playoff cutoff · Seeds 1–6' and 'Play-in cutoff · Seeds 7–10' in buildCut(), the legend items 'Playoffs · seeds 1–6' and 'Play-in · seeds 7–10' in the template, and their pt.js entries."
+    },
+    {
+      "name": "HOT_STREAK",
+      "where": "standings-table-streaks.js, Options",
+      "type": "number",
+      "default": "5",
+      "note": "Streaks this long or longer get the solid .is-hot pill."
+    },
+    {
+      "name": "FLIP_MS / ENTER_MS",
+      "where": "standings-table-streaks.js, Options",
+      "type": "milliseconds",
+      "default": "560 / 420",
+      "note": "Travel time of moved rows / fade-in of rows that were not shown before."
+    },
+    {
+      "name": "ENTER_STAGGER_MS / ENTER_STAGGER_CAP",
+      "where": "standings-table-streaks.js, Options",
+      "type": "milliseconds / count",
+      "default": "26 / 14"
+    },
+    {
+      "name": "EASE",
+      "where": "standings-table-streaks.js, Options",
+      "type": "CSS easing string",
+      "default": "'cubic-bezier(.22,1,.36,1)'",
+      "note": "Same curve as --ease in the stylesheet; change both together."
+    },
+    {
+      "name": "LOAD_MS / SKELETON_ROWS",
+      "where": "standings-table-streaks.js, Options",
+      "type": "milliseconds / count",
+      "default": "2400 / 8"
+    },
+    {
+      "name": "VISIBLE_THRESHOLD",
+      "where": "standings-table-streaks.js, Options",
+      "type": "number 0 to 1",
+      "default": "0.3",
+      "note": "IntersectionObserver threshold that pauses the shimmer off screen and starts the deferred load."
+    },
+    {
+      "name": "CONFERENCES",
+      "where": "standings-table-streaks.js, Data",
+      "type": "object of arrays: [city, mascot, monogram, crest color, sash color, W, L, home W, home L, last 10 oldest first, clinched]",
+      "default": "east and west, 15 teams each",
+      "note": "Seeds come from win percentage with wins as tie-break; games behind, away record and streak are derived in prepare()."
+    },
+    {
+      "name": "SORTERS",
+      "where": "standings-table-streaks.js, Columns",
+      "type": "object keyed by column",
+      "default": "seed, team, l, gb first sort ascending; w, pct, home, away, last10, streak first sort descending",
+      "note": "Keys must match data-sort-key in the template and the .st-table[data-sort=...] selector list in the stylesheet. Ties fall back to seed."
+    },
+    {
+      "name": "--st-row-h / --st-head-h",
+      "where": "standings-table-streaks.css, .st-card",
+      "type": "CSS length",
+      "default": "56px / 44px (compact: 40px / 38px)",
+      "note": "--st-head-h also positions the right-edge scroll fade."
+    },
+    {
+      "name": "--st-seed-w / --st-team-w",
+      "where": "standings-table-streaks.css, .st-card",
+      "type": "CSS length",
+      "default": "56px / 252px (compact team 188px; at 640px and below 44px / 164px, compact team 152px)",
+      "note": "The team column is sticky at left: var(--st-seed-w); change both together."
+    },
+    {
+      "name": "--st-streak-w / --st-crest / --st-dot / --st-font / --st-min-w",
+      "where": "standings-table-streaks.css, .st-card",
+      "type": "CSS length",
+      "default": "112px / 30px / 8px / 15px / 960px (compact: 96px / 22px / 7px / 14px / 820px; phones crest 26px, compact phones 20px)"
+    },
+    {
+      "name": "--st-playoff / --st-playin",
+      "where": "standings-table-streaks.css, .st-card",
+      "type": "CSS color",
+      "default": "var(--accent) / #93C5FD",
+      "note": "The dashed play-in cutoff line uses a separate #60A5FA."
+    },
+    {
+      "name": "--st-head-bg / --st-head-hover / --st-sorted / --st-hover",
+      "where": "standings-table-streaks.css, .st-card",
+      "type": "CSS color",
+      "default": "var(--ink) / #1F2937 / #F5F8FF / #EEF3FF"
+    },
+    {
+      "name": "--accent / --accent-deep / --accent-soft",
+      "where": "standings-table-streaks.css, :root",
+      "type": "CSS color",
+      "default": "#2563EB / #1D4ED8 / #EAF1FF"
+    },
+    {
+      "name": "--win / --win-strong / --win-ink / --win-soft",
+      "where": "standings-table-streaks.css, :root",
+      "type": "CSS color",
+      "default": "#16A34A / #15803D / #166534 / #DCFCE7"
+    },
+    {
+      "name": "--loss / --loss-ink / --loss-soft",
+      "where": "standings-table-streaks.css, :root",
+      "type": "CSS color",
+      "default": "#DC2626 / #991B1B / #FEE2E2"
+    },
+    {
+      "name": "--radius / --ease / --font-display",
+      "where": "standings-table-streaks.css, :root",
+      "type": "CSS length / easing / font stack",
+      "default": "20px / cubic-bezier(.22,1,.36,1) / \"Bricolage Grotesque\", then the system stack"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the script skips the FLIP and fade-in animations, so rows reorder instantly; the check runs on every update, so changing the setting applies at once. The stylesheet removes the transitions on the tab pill, the scroll fade, row cells, sort buttons, buttons and tabs, stops the skeleton shimmer and the Refresh spinner (the skeleton shows still gray bars) and drops the pressed scale on buttons. The loading variant still waits LOAD_MS (2400 ms) before swapping the skeleton for the rows.",
+    "other": [
+      "Native <table> with a visually hidden caption ('Saltreach Conference standings, East'); the team cell of each row is a th with scope=\"row\".",
+      "Every column header is a <button> inside a th; abbreviated labels (#, W, L, PCT, GB) are aria-hidden and paired with visually hidden full names; the sorted th carries aria-sort ascending or descending.",
+      "Conference switcher uses role=\"tablist\" and role=\"tab\" with aria-selected, roving tabindex, aria-controls and Left, Right, Home and End keys; the scroll container is the role=\"tabpanel\", labelled by the active tab and focusable with tabindex=\"0\" for keyboard scrolling.",
+      "The Clinched filter is a toggle button with aria-pressed and a count of clinched teams in the current conference.",
+      "Streak pills, form dots, crests and clinch badges are aria-hidden; visually hidden text reads 'Win streak 5', 'Losing streak 3' and 'Clinched playoff berth', and the last-ten record stays as visible text.",
+      "A polite live region announces sorting ('Sorted by Wins, descending'), conference changes with the team count, the filter state, 'Loading standings…' and 'Standings loaded'; it is cleared first so repeated messages are read again.",
+      "While loading, the table has aria-busy=\"true\", skeleton rows are aria-hidden, tabs, filter and sort buttons are disabled and Refresh gets aria-disabled=\"true\" so it keeps focus.",
+      "Every control shows a 2px :focus-visible outline in the accent color (white and inset on the dark header buttons); tabs and buttons are at least 40px and 48px tall.",
+      "Shimmer and spinner pause through animation-play-state when the card is less than 30% visible or the tab is hidden.",
+      "Text colors on their backgrounds compute above 4.5:1, for example #4B5563 and #5F6672 on white, white on #2563EB and #DC2626, #166534 on #DCFCE7."
+    ],
+    "gaps": [
+      "The cutoff and legend labels are fixed strings and do not follow PLAYOFF_SEEDS and PLAYIN_SEEDS.",
+      "Without JavaScript the hosts stay empty: the table lives in a <template> that only the script clones.",
+      "Without the Web Animations API rows reorder without motion; without IntersectionObserver the deferred load finishes LOAD_MS after mount and the shimmer does not pause off screen.",
+      "The empty state ('No teams match this filter.') is never reached with the bundled data, where both conferences have clinched teams.",
+      "Team names are translated once when the script loads, so a runtime language switch needs prepare() to run again.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Saltreach Conference",
+    "Harrowbay Gulls",
+    "Saltmarsh Herons",
+    "Cape Verity Mariners",
+    "Port Alder Tides",
+    "Driftmere Foxes",
+    "Lantern Point Owls",
+    "Kelp City Otters",
+    "Brinehaven Pilots",
+    "Cormorant Cove Divers",
+    "Seaglass Comets",
+    "Northjetty Wolves",
+    "Palisand Rays",
+    "Grayhaven Sentinels",
+    "Tidewick Royals",
+    "Shellbridge Anchors",
+    "Redcairn Condors",
+    "Calderra Sunbirds",
+    "Glasspeak Falcons",
+    "Emberline Lynx",
+    "Quartz Basin Miners",
+    "Juniper Ridge Elk",
+    "Ironvale Rangers",
+    "Dune Harbor Scorpions",
+    "Blue Mesa Hawks",
+    "Silverpine Ghosts",
+    "Copperline Rattlers",
+    "Highmoor Bison",
+    "Lowtide Coyotes",
+    "Starfall Meteors",
+    "Cindermere Pioneers"
+  ]
+}

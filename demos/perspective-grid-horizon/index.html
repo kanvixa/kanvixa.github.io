@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perspective Grid Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&display=swap">
+<link rel="stylesheet" href="perspective-grid-horizon.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<main class="stage" data-pgh-stage>
+  <header class="intro">
+    <div class="intro__text">
+      <h1>Perspective grid horizon</h1>
+      <p>A canvas grid floor rolls toward you under a glowing horizon while a soft fog band swallows the far lines; move the pointer to tilt the vanishing point.</p>
+    </div>
+    <div class="controls" role="group" aria-label="Demo controls">
+      <button class="ctl-btn" type="button" data-pgh-pause data-paused="false">
+        <svg class="ctl-btn__icon ctl-btn__icon--pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
+        <svg class="ctl-btn__icon ctl-btn__icon--play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2.6v10.8a1 1 0 0 0 1.52.85l8.8-5.4a1 1 0 0 0 0-1.7l-8.8-5.4A1 1 0 0 0 4 2.6z"/></svg>
+        <span data-pgh-pause-label>Pause motion</span>
+      </button>
+      <div class="fog-ctl">
+        <label for="pgh-fog">Fog density</label>
+        <input id="pgh-fog" type="range" min="0" max="100" step="1" value="60" data-pgh-fog style="--fill:60%">
+        <output for="pgh-fog" data-pgh-fog-out>60%</output>
+      </div>
+    </div>
+    <p class="motion-note" data-pgh-motion-note hidden>Your system asks for reduced motion, so the grid stays still.</p>
+  </header>
+
+  <!-- Variant 1: neon, featured -->
+  <section class="pgh pgh--neon" data-pgh data-palette="neon" data-speed="1.1" data-horizon="0.62" data-sun-x="0.76" aria-labelledby="neon-title">
+    <canvas class="pgh__canvas" aria-hidden="true"></canvas>
+    <div class="pgh__content pgh__content--split">
+      <div class="hero" data-pgh-anchor>
+        <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span>Gridfall Sessions</span><span class="eyebrow__sep" aria-hidden="true"></span><span class="eyebrow__date">June 12–14 · Online</span></p>
+        <h2 id="neon-title" class="display">The floor never ends.</h2>
+        <p class="lede">A 48-hour online synth festival streamed from twelve cities in a row. 36 artists, 4 stages, one endless night.</p>
+        <div class="actions">
+          <button class="btn btn--neon" type="button">Get a weekend pass <span class="btn__price">$24</span></button>
+          <button class="btn btn--ghost" type="button">See the lineup</button>
+        </div>
+      </div>
+      <aside class="tonight" data-pgh-anchor aria-labelledby="tonight-title">
+        <p class="tonight__head"><span id="tonight-title">Tonight on Stage 1</span><span class="tonight__count">2,140 watching</span></p>
+        <ol class="slots">
+          <li class="slot">
+            <span class="slot__time">21:00</span>
+            <span class="slot__who"><strong>Velnoire</strong><span>Live set</span></span>
+            <span class="live-badge"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Live</span>
+          </li>
+          <li class="slot">
+            <span class="slot__time">22:30</span>
+            <span class="slot__who"><strong>Tidewire</strong><span>Hardware jam</span></span>
+            <button class="remind" type="button" aria-pressed="false" data-remind>Remind me</button>
+          </li>
+          <li class="slot">
+            <span class="slot__time">00:00</span>
+            <span class="slot__who"><strong>Rubessa Drive</strong><span>Closing set</span></span>
+            <button class="remind" type="button" aria-pressed="false" data-remind>Remind me</button>
+          </li>
+        </ol>
+      </aside>
+    </div>
+    <p class="pgh__tag"><span class="swatches" aria-hidden="true"><i style="--c:#FF2FD1"></i><i style="--c:#2FE6FF"></i><i style="--c:#FFE45E"></i></span>Neon</p>
+  </section>
+
+  <div class="variants">
+    <!-- Variant 2: monochrome -->
+    <section class="pgh pgh--mono" data-pgh data-palette="mono" data-speed="0.6" data-horizon="0.58" data-sun-x="0.84" aria-labelledby="mono-title">
+      <canvas class="pgh__canvas" aria-hidden="true"></canvas>
+      <div class="pgh__content" data-pgh-anchor>
+        <p class="eyebrow">Quillmere 3 · Private beta</p>
+        <h2 id="mono-title" class="display display--sm">Write in the dark.</h2>
+        <p class="lede">A focus editor with nothing on screen but your words and a quiet horizon. Opens in 0.2 s and syncs offline.</p>
+        <form class="waitlist" data-waitlist novalidate>
+          <label class="sr-only" for="mono-email">Email address</label>
+          <div class="waitlist__row">
+            <input id="mono-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="mono-status">
+            <button class="btn btn--mono" type="submit">Join the beta</button>
+          </div>
+          <p class="waitlist__status" id="mono-status" role="status" data-waitlist-status>No spam. One invite, then silence.</p>
+        </form>
+      </div>
+      <p class="pgh__tag"><span class="swatches" aria-hidden="true"><i style="--c:#f2f2f6"></i><i style="--c:#8a8a94"></i><i style="--c:#2a2a31"></i></span>Monochrome</p>
+    </section>
+
+    <!-- Variant 3: daylight -->
+    <section class="pgh pgh--day" data-pgh data-palette="daylight" data-speed="0.8" data-horizon="0.58" data-sun-x="0.84" aria-labelledby="day-title">
+      <canvas class="pgh__canvas" aria-hidden="true"></canvas>
+      <div class="pgh__content" data-pgh-anchor>
+        <p class="eyebrow">Milevane · Road trip planner</p>
+        <h2 id="day-title" class="display display--sm">Plan the drive, not the detours.</h2>
+        <p class="lede">Routes, fuel stops and golden-hour viewpoints, laid out on one calm timeline.</p>
+        <p class="route">
+          <svg class="route__pin" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5a5 5 0 0 0-5 5c0 3.6 5 8 5 8s5-4.4 5-8a5 5 0 0 0-5-5zm0 6.8a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6z"/></svg>
+          <span>Saltmarsh Bay</span>
+          <svg class="route__arrow" viewBox="0 0 24 12" aria-hidden="true" focusable="false"><path d="M1 6h20m-5-4.5L21 6l-5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="sr-only">to</span>
+          <span>Ember Ridge</span>
+        </p>
+        <ul class="chips">
+          <li>312 km</li>
+          <li>3 h 40 min</li>
+          <li>4 viewpoints</li>
+        </ul>
+        <div class="actions">
+          <button class="btn btn--day" type="button">Plan a road trip</button>
+          <button class="btn btn--day-ghost" type="button">Browse 1,200 routes</button>
+        </div>
+      </div>
+      <p class="pgh__tag"><span class="swatches" aria-hidden="true"><i style="--c:#78c2ff"></i><i style="--c:#ffb648"></i><i style="--c:#5a2fe0"></i></span>Daylight</p>
+    </section>
+  </div>
+
+  <p class="fineprint">Gridfall Sessions, Quillmere and Milevane, their artists and places are fictional, created for this demo.</p>
+</main>
+<script src="perspective-grid-horizon.js"></script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+{
+  "slug": "page-coffee-beans-single-origin",
+  "title": "Single-Origin Coffee Beans Sales Page",
+  "kind": "page",
+  "category": "Sales Page",
+  "description": "A complete sales page for a single-origin coffee lot, with a live buy box that redraws an SVG coffee bag as you choose grind, size and subscription, and morphs the beans in the bag window into grounds. It also includes a flavor wheel with selectable notes, an origin story with an elevation profile, tabbed brew guides with working timers, filterable reviews, bundles that add to a mini cart, an FAQ, a final call to action and a sticky buy bar on phones.",
+  "tags": [
+    "sales-page",
+    "ecommerce",
+    "coffee",
+    "subscription",
+    "product-configurator",
+    "svg",
+    "flavor-wheel",
+    "brew-timer",
+    "reviews-filter",
+    "google-fonts"
+  ],
+  "tier": {
+    "value": "XL",
+    "reason": "Full landing page with eleven blocks (nav, hero buy box, tasting notes, origin, brew guides, reviews, guarantee, bundles, FAQ, final CTA, footer) plus a price and subscription calculator, a 48-particle SVG morph, a generated flavor wheel, tabs, timers, review filters, a cart and a sticky buy bar."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/page-coffee-beans-single-origin/",
+    "files": [
+      "index.html",
+      "page-coffee-beans-single-origin.css",
+      "page-coffee-beans-single-origin.js",
+      "pt.js"
+    ],
+    "note": "Markup, the inline SVG sprite and the bag illustration live in index.html; all styles in page-coffee-beans-single-origin.css; all behavior in page-coffee-beans-single-origin.js. pt.js and the shared ../i18n.js only translate the demo to Brazilian Portuguese. The only external request is the Fraunces font from Google Fonts."
+  },
+  "files": [
+    {
+      "path": "pages/{{brand}}/page-coffee-beans-single-origin.tsx",
+      "from": "index.html",
+      "role": "the page markup: SVG sprite, hero stage with the bag SVG and its defs, buy form, every section, footer, sticky buy bar and toast; mounts the behavior module after render (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-coffee-beans-single-origin.css",
+      "from": "page-coffee-beans-single-origin.css",
+      "role": "design tokens, component styles, breakpoints and the reduced-motion block, scoped under a page root class instead of :root, html and body"
+    },
+    {
+      "path": "pages/{{brand}}/page-coffee-beans-single-origin.behavior.ts",
+      "from": "page-coffee-beans-single-origin.js",
+      "role": "an init(root) function holding the options, price calculator, bag particle morph, rolling per-cup counter, flavor wheel, tabs, timers, review filters, cart, newsletter, buy bar and scroll reveal, returning a cleanup function (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Fraunces",
+      "version": "variable font, axes opsz 9..144 and wght 400..800, loaded from the Google Fonts css2 API (no pinned version)",
+      "license": "SIL Open Font License 1.1",
+      "url": "https://fonts.google.com/specimen/Fraunces"
+    }
+  ],
+  "props": [
+    {
+      "name": "BASE_PRICE",
+      "where": "page-coffee-beans-single-origin.js, Options",
+      "type": "object, size in grams to one-time price in USD",
+      "default": "{ 250: 19, 500: 34, 1000: 62 }",
+      "note": "The prices printed in index.html are only initial values; update() rewrites them on load."
+    },
+    {
+      "name": "SUB_DISCOUNT",
+      "where": "page-coffee-beans-single-origin.js, Options",
+      "type": "number 0 to 1",
+      "default": "0.15",
+      "note": "Coupled with the static '−15%' flag on the Subscribe & save option and the FAQ answer that says 'You save 15%'."
+    },
+    {
+      "name": "FREE_SHIP_AT",
+      "where": "page-coffee-beans-single-origin.js, Options",
+      "type": "number, USD",
+      "default": "40",
+      "note": "Coupled with the static copy 'Free shipping over $40' in the trust list and the shipping FAQ answer."
+    },
+    {
+      "name": "DOSE",
+      "where": "page-coffee-beans-single-origin.js, Options",
+      "type": "object, grind to grams per cup",
+      "default": "{ whole: 15, espresso: 18, filter: 15, french: 16 }",
+      "note": "Cups = floor(size / dose); per-cup price = price / cups. The FAQ assumes a 15 g cup."
+    },
+    {
+      "name": "BAG_SCALE",
+      "where": "page-coffee-beans-single-origin.js, Options",
+      "type": "object, size to scale factor",
+      "default": "{ 250: 0.9, 500: 1, 1000: 1.08 }",
+      "note": "Written to --bag-scale on #bag-wrap."
+    },
+    {
+      "name": "GRIND_NAME / GRIND_HINT / SIZE_LABEL",
+      "where": "page-coffee-beans-single-origin.js, Options",
+      "type": "objects of strings",
+      "default": "GRIND_NAME { whole: 'Whole bean', espresso: 'Espresso', filter: 'Filter', french: 'French press' }; SIZE_LABEL { 250: '250 g', 500: '500 g', 1000: '1 kg' }",
+      "note": "Keys must match the value attributes of the grind and size radios."
+    },
+    {
+      "name": "BUY_LOADING_MS / BUY_DONE_MS",
+      "where": "page-coffee-beans-single-origin.js, Options",
+      "type": "number, ms",
+      "default": "700 / 1800",
+      "note": "Spinner time before the item is added, then how long the button shows 'Added to cart'."
+    },
+    {
+      "name": "TOAST_MS",
+      "where": "page-coffee-beans-single-origin.js, Options",
+      "type": "number, ms",
+      "default": "2800"
+    },
+    {
+      "name": "LIVE_DEBOUNCE_MS",
+      "where": "page-coffee-beans-single-origin.js, Options",
+      "type": "number, ms",
+      "default": "450",
+      "note": "Delay before the selection summary is written to the #buy-live region."
+    },
+    {
+      "name": "ROLL_STAGGER_MS / --roll-ms",
+      "where": "page-coffee-beans-single-origin.js / page-coffee-beans-single-origin.css :root",
+      "type": "number, ms / CSS time",
+      "default": "70 / 720ms",
+      "note": "Delay between digits and duration of each digit roll in the per-cup counter."
+    },
+    {
+      "name": "BUYBAR_QUERY",
+      "where": "page-coffee-beans-single-origin.js, Options",
+      "type": "media query string",
+      "default": "'(max-width: 899px)'",
+      "note": "Coupled with the @media (max-width:899px) block in the CSS that shows the menu toggle and adds footer bottom padding for the bar."
+    },
+    {
+      "name": "TIMER_TICK_MS",
+      "where": "page-coffee-beans-single-origin.js, Options",
+      "type": "number, ms",
+      "default": "200"
+    },
+    {
+      "name": "data-seconds",
+      "where": "index.html, each [data-timer]",
+      "type": "integer seconds",
+      "default": "30 (espresso), 180 (pour-over), 240 (French press)",
+      "note": "The initial timer__time text (0:30, 3:00, 4:00) is repainted from this value on load."
+    },
+    {
+      "name": "PARTICLE_COUNT / BEANS_PER_ROW",
+      "where": "page-coffee-beans-single-origin.js, particle cascade",
+      "type": "integer",
+      "default": "48 / 8"
+    },
+    {
+      "name": "PARTICLE_MS / CASCADE_MS / PARTICLE_JITTER_MS / PARTICLE_HOP",
+      "where": "page-coffee-beans-single-origin.js, particle cascade",
+      "type": "number, ms / ms / ms / viewBox units",
+      "default": "760 / 420 / 140 / 16"
+    },
+    {
+      "name": "WIN_L / WIN_R / WIN_B / BED_FLOOR",
+      "where": "page-coffee-beans-single-origin.js, particle cascade",
+      "type": "number, bag viewBox units",
+      "default": "74 / 246 / 382 / 400",
+      "note": "Must match the bag window rect and #bag-window-clip in index.html (x 74, y 250, width 172, height 132)."
+    },
+    {
+      "name": "GRIND_LOOK",
+      "where": "page-coffee-beans-single-origin.js, particle cascade",
+      "type": "object, grind to { rx, ry, crease, bed, tex }",
+      "default": "whole { rx 10.5, ry 7, crease 1, bed BED_FLOOR, tex null }; espresso { 1.7, 1.7, 0, 314, 'tex-espresso' }; filter { 2.8, 2.6, 0, 318, 'tex-filter' }; french { 4.4, 3.8, 0, 322, 'tex-french' }",
+      "note": "tex names the <pattern> ids in the bag SVG defs; rename both together."
+    },
+    {
+      "name": "BEAN_COLORS / GROUND_COLORS",
+      "where": "page-coffee-beans-single-origin.js, particle cascade",
+      "type": "array of hex colors",
+      "default": "['#3E2314', '#4A2A18', '#5A341F', '#2F1A0F'] / ['#6B4027', '#8A5734', '#4B2C1A', '#7A4B2E']",
+      "note": "Six-digit hex only; hexRgb() parses them."
+    },
+    {
+      "name": "WHEEL",
+      "where": "page-coffee-beans-single-origin.js, flavor wheel",
+      "type": "array of 4 families { family, color, ink, notes: [id or null, name] x 3 }",
+      "default": "Fruity #E8562A, Sweet #F2B544, Cocoa & nut #8A5433, Floral & spice #7A9E7E; six notes with ids (apple, orange, panela, caramel, chocolate, hazelnut)",
+      "note": "Note ids must match data-note on the .note-pick buttons and data-note-detail panels; null notes render faded. The hub number '6' and the legend colors in index.html are coupled."
+    },
+    {
+      "name": "LABEL_MAX / LABEL_SPLIT_BELOW",
+      "where": "page-coffee-beans-single-origin.js, flavor wheel",
+      "type": "number, viewBox units",
+      "default": "10 / 9.6"
+    },
+    {
+      "name": "--orange / --espresso / --cream / --paper / --sage / --gold",
+      "where": "page-coffee-beans-single-origin.css, :root",
+      "type": "CSS color",
+      "default": "#E8562A / #1C1410 / #F4EDE4 / #FBF7F1 / #7A9E7E / #F2B544",
+      "note": "Several of the same hex values are hard-coded in the inline SVGs of index.html and in WHEEL; change them together."
+    },
+    {
+      "name": "--display / --sans",
+      "where": "page-coffee-beans-single-origin.css, :root",
+      "type": "font stack",
+      "default": "\"Fraunces\",ui-serif,Georgia,\"Times New Roman\",serif / system UI stack"
+    },
+    {
+      "name": "--nav-h / --wrap / --section-y / --section-join",
+      "where": "page-coffee-beans-single-origin.css, :root",
+      "type": "CSS length",
+      "default": "68px / 1240px / clamp(64px,8vw,104px) / clamp(24px,4vw,48px)",
+      "note": "--nav-h also drives scroll-padding-top, the sticky reviews score and the mobile menu offset."
+    },
+    {
+      "name": "--wheel-off-fill / --ripple-gap",
+      "where": "page-coffee-beans-single-origin.css, :root",
+      "type": "number / CSS length",
+      "default": ".22 / 46px"
+    },
+    {
+      "name": "data-price",
+      "where": "index.html, each bundle [data-add] button",
+      "type": "number, USD",
+      "default": "34, 58, 112",
+      "note": "Coupled with the printed bundle prices next to each button."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the stylesheet sets every animation and transition to 0.01 ms with one iteration and no delay, turns off smooth scrolling and removes the hover lifts on review cards, bundle cards, the cart button and the guarantee seal; the loading spinner shows as a still ring. The script swaps the bag-window particles to the new grind instantly instead of running the cascade, skips the cart-count bump and scrolls to the buy box without smooth behavior. When the preference is set at load, the scroll reveal is not armed, so every section, the elevation line and the rating bars are shown in their final state at once. Price changes, the per-cup counter, bag scale, the Subscriber sticker and the flavor-wheel highlight jump straight to their end state.",
+    "other": [
+      "Skip link to #main, landmarks for header, primary and footer navigation, main and footer; each section is labelled by its heading.",
+      "The menu toggle exposes aria-expanded and aria-controls and swaps its label between 'Open menu' and 'Close menu'. Escape closes the menu and the cart panel and returns focus to their buttons; a click outside also closes them.",
+      "The cart button label carries the item count ('Cart, 0 items'); the panel shows an empty state and a subtotal.",
+      "Grind, size and purchase options are native radio inputs grouped in fieldsets with legends; the visual box shows a 3px orange outline on :focus-visible. The cadence select is disabled for one-time purchases.",
+      "Selection changes are announced in a polite live region after 450 ms (summary, price and per-cup price); the rolling digits are aria-hidden and a visually hidden copy of the per-cup price sits next to them.",
+      "The buy button sets aria-busy while loading.",
+      "Brew guides are an ARIA tablist with roving tabindex, ArrowLeft, ArrowRight, Home and End. Timers use role=timer and write their completion message to a polite live region, as do the 'Use the ... grind' buttons.",
+      "Note picks, review filter chips and Helpful buttons are buttons with aria-pressed. The review count is a polite live region and the empty state has a Clear filters button that returns focus to the first chip.",
+      "The newsletter field sets aria-invalid and shows its message in a polite live region.",
+      "The sticky buy bar is aria-hidden and inert while it is off screen. The toast is role=status.",
+      "The bag, flavor wheel, elevation profile and star ratings are role=img with text alternatives; decorative SVGs are aria-hidden. The horizontally scrollable elevation figure and journey list are focusable.",
+      "Body text #1C1410 and secondary text #5B4A40 on #F4EDE4 (calculated about 16:1 and 7:1); #1C1410 labels on the #E8562A primary buttons (calculated about 5:1)."
+    ],
+    "gaps": [
+      "The flavor-wheel segments respond to clicks but are not focusable; keyboard users select notes with the six note buttons beside the wheel.",
+      "Whether the scroll reveal is used is decided once at load; turning reduced motion on later does not re-show hidden sections, although they still reveal when scrolled into view.",
+      "Without JavaScript the markup shows the default selection and prices, but the flavor wheel and the bag-window beans are not drawn and tabs, timers, filters and the cart do not work.",
+      "Footer links point to '#', checkout only shows a toast and the newsletter has no backend.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Velmiro Roasters",
+    "Altamira Lot 17",
+    "Altamira Estate",
+    "Valença family",
+    "Serra da Névoa",
+    "Pico da Névoa",
+    "Lot 22 Decaf",
+    "Morning Pair",
+    "Brew Lab Kit",
+    "Office Kilo Pack",
+    "Marisol T.",
+    "Devin A.",
+    "Hana K.",
+    "Tobias R.",
+    "Priya N.",
+    "Lucas M.",
+    "Ines F.",
+    "Owen B.",
+    "Sade O."
+  ]
+}

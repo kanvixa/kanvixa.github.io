@@ -1,0 +1,278 @@
+{
+  "slug": "page-neobank-card",
+  "title": "Neobank Card Landing Page",
+  "kind": "page",
+  "category": "Landing Pages",
+  "description": "A dark, lime-accented landing page for a fictional neobank card. The hero has a brushed-metal card that tilts and catches light under the pointer and flips to its back on click, and the page includes a working cashback calculator, a stacked app-screen carousel, live card-control switches and a pricing table with a monthly or yearly toggle. It has ten blocks (sticky navigation, hero, calculator, bento features, app carousel, security, plans with a comparison table, testimonials, sign-up band, footer), all drawn in HTML, CSS and inline SVG with no images.",
+  "tags": [
+    "landing-page",
+    "fintech",
+    "neobank",
+    "credit-card",
+    "cashback-calculator",
+    "carousel",
+    "pricing-toggle",
+    "dark-theme",
+    "lime",
+    "google-fonts"
+  ],
+  "tier": {
+    "value": "XL",
+    "reason": "Full landing page with ten blocks and nine scripted behaviors: responsive navigation, an IntersectionObserver reveal and loop pause, a pointer-driven card tilt and flip, a cashback calculator with a live chart, a two-mode carousel, card-control switches, a billing toggle and a validated sign-up form."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/page-neobank-card/",
+    "files": [
+      "index.html",
+      "page-neobank-card.css",
+      "page-neobank-card.js",
+      "pt.js"
+    ],
+    "note": "Markup in index.html, all styles in page-neobank-card.css, all behavior in one IIFE in page-neobank-card.js. pt.js holds the Brazilian Portuguese strings and is applied by the shared ../i18n.js loader, which lives outside the item folder. An inline script in <head> adds the class js to <html>. The only external request is the Bricolage Grotesque stylesheet from fonts.googleapis.com."
+  },
+  "files": [
+    {
+      "path": "pages/{{brand}}/page-neobank-card.tsx",
+      "from": "index.html",
+      "role": "the page markup as one component: navigation, hero with the flip card, cashback calculator, bento features, app carousel, security console, plans with the comparison table, testimonials, sign-up band and footer (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-neobank-card.css",
+      "from": "page-neobank-card.css",
+      "role": "every style, token and keyframe, with the document-wide rules scoped to the page root (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-neobank-card.behavior.ts",
+      "from": "page-neobank-card.js",
+      "role": "the options, SPEND_MIX and PLANS tables and the nine init functions (nav, loops, reveal, card, calculator, carousel, security, pricing, sign-up), each returning a cleanup function and run from an effect (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-neobank-card.pt.ts",
+      "from": "pt.js",
+      "role": "optional Brazilian Portuguese strings, including the {placeholder} templates the script fills; feed them to the project's i18n system or leave the file out for an English-only project"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Bricolage Grotesque (Google Fonts)",
+      "version": "Google Fonts css2 API, variable axes opsz 12..96 and wght 500..800, display=swap (Google Fonts does not pin versions)",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+    }
+  ],
+  "props": [
+    {
+      "name": "--lime / --violet",
+      "where": "page-neobank-card.css, :root",
+      "type": "CSS color",
+      "default": "#C6FF3D / #8B5CF6",
+      "note": "Dominant and secondary accent. The lime also appears as literal values (#C6FF3D in the inline SVG logo and ring, rgba(198,255,61,…) in glows and shadows; #8B5CF6 in the ring and in rgba(139,92,246,…)), so a recolor must change those literals too."
+    },
+    {
+      "name": "--bg / --surface / --surface-2 / --paper / --muted",
+      "where": "page-neobank-card.css, :root",
+      "type": "CSS color",
+      "default": "#0A0F0D / #1F2A24 / #141D18 / #F2F7F0 / #A9B8AE"
+    },
+    {
+      "name": "--card-metal",
+      "where": "page-neobank-card.css, :root",
+      "type": "CSS gradient",
+      "default": "linear-gradient(118deg,#DAFF7C 0%,#C6FF3D 32%,#B0EC2A 56%,#CDFF55 76%,#A6DE20 100%)",
+      "note": "Shared by the hero card faces, the security mini card and the mini cards inside the phone screens."
+    },
+    {
+      "name": "--card-w",
+      "where": "page-neobank-card.css, :root",
+      "type": "CSS length",
+      "default": "clamp(232px,20vw + 120px,380px)",
+      "note": "Hero card width; the card's corner radius (width × .055) and font size (width / 22) are derived from it."
+    },
+    {
+      "name": "--card-tilt",
+      "where": "page-neobank-card.css, :root",
+      "type": "CSS angle",
+      "default": "-8deg",
+      "note": "Resting rotation of the hero card; the card-in keyframe starts from -22deg."
+    },
+    {
+      "name": "--phone-w / --phone-dim",
+      "where": "page-neobank-card.css, :root",
+      "type": "CSS length / number",
+      "default": "clamp(220px,19vw,268px) (below 760px: clamp(210px,64vw,260px)) / .28",
+      "note": "Phone width in the app carousel; --phone-dim is the brightness lost per step away from the centred phone. The track height is derived from --phone-w."
+    },
+    {
+      "name": "--wrap / --gutter / --section-pad",
+      "where": "page-neobank-card.css, :root",
+      "type": "CSS length",
+      "default": "1200px / clamp(16px,4vw,40px) / clamp(64px,6.5vw,104px)"
+    },
+    {
+      "name": "--font-display",
+      "where": "page-neobank-card.css, :root",
+      "type": "font stack",
+      "default": "\"Bricolage Grotesque\",ui-sans-serif,system-ui,sans-serif",
+      "note": "Headings, numbers and the card logo. Body text uses --font-body, the system stack."
+    },
+    {
+      "name": "--ease-out / --ease-in-out",
+      "where": "page-neobank-card.css, :root",
+      "type": "CSS easing",
+      "default": "cubic-bezier(.16,1,.3,1) / cubic-bezier(.65,0,.35,1)"
+    },
+    {
+      "name": "TILT_MAX_DEG",
+      "where": "page-neobank-card.js",
+      "type": "number (deg)",
+      "default": "9",
+      "note": "Hero card tilt when the pointer reaches an edge."
+    },
+    {
+      "name": "SHEEN_LERP",
+      "where": "page-neobank-card.js",
+      "type": "number 0 to 1",
+      "default": "0.14",
+      "note": "Share of the remaining distance the tilt and sheen cover per animation frame; the loop stops when settled."
+    },
+    {
+      "name": "SHEEN_REST",
+      "where": "page-neobank-card.js",
+      "type": "{ x, y } fractions",
+      "default": "{ x: 0.3, y: 0.24 }",
+      "note": "Coupled with the --mx:30% and --my:24% defaults on .zcard-tilt in the stylesheet."
+    },
+    {
+      "name": "SHEEN_ANGLE_BASE / SHEEN_ANGLE_RANGE",
+      "where": "page-neobank-card.js",
+      "type": "number (deg)",
+      "default": "115 / 70",
+      "note": "SHEEN_ANGLE_BASE is coupled with --sheen-a:115deg on .zcard-tilt and in the reduced-motion block."
+    },
+    {
+      "name": "COUNT_MS",
+      "where": "page-neobank-card.js",
+      "type": "number (ms)",
+      "default": "480",
+      "note": "Count-up of the monthly cashback figure (ease-out cubic)."
+    },
+    {
+      "name": "LIVE_DELAY_MS",
+      "where": "page-neobank-card.js",
+      "type": "number (ms)",
+      "default": "700",
+      "note": "Debounce before the calculator summary is written to the polite live region."
+    },
+    {
+      "name": "FLAT_RATE",
+      "where": "page-neobank-card.js",
+      "type": "number (%)",
+      "default": "0.5",
+      "note": "Flat-rate card used in the calculator's comparison note."
+    },
+    {
+      "name": "SPEND_MIX",
+      "where": "page-neobank-card.js",
+      "type": "array of { id, share }",
+      "default": "groceries 0.30, dining 0.18, travel 0.14, transport 0.10, bills 0.08, other 0.20",
+      "note": "Ids must match data-bar in the markup. The static bar heights (--h) and values in index.html are the result for $2,400 on Plus; the script overwrites them on load."
+    },
+    {
+      "name": "PLANS",
+      "where": "page-neobank-card.js",
+      "type": "object keyed core / plus / metal",
+      "default": "core cap 15, plus cap 60, metal cap 200, each with per-category rates and a next plan",
+      "note": "Keys must match the radio values in the calculator. Caps and top rates are also written in the plan cards and the comparison table; change them together."
+    },
+    {
+      "name": "calculator range",
+      "where": "index.html, #calc-spend",
+      "type": "min / max / step / value",
+      "default": "250 / 8000 / 50 / 2400 (inline --fill:27.74%)",
+      "note": "The $250 and $8,000 scale labels and the initial --fill are written by hand; the script recalculates --fill on load."
+    },
+    {
+      "name": "data-monthly / data-yearly",
+      "where": "index.html, .plan__amount",
+      "type": "number (dollars)",
+      "default": "Core 0 / 0, Plus 7 / 70, Metal 19 / 190",
+      "note": "Yearly billing shows data-yearly / 12 rounded to cents and the note \"Billed {amount} once a year\". The \"2 months free\" badge assumes yearly = 10 × monthly."
+    },
+    {
+      "name": "CAROUSEL_MOBILE_QUERY",
+      "where": "page-neobank-card.js",
+      "type": "media query string",
+      "default": "'(max-width: 759px)'",
+      "note": "Must match the @media (max-width:759px) carousel block in the stylesheet."
+    },
+    {
+      "name": "CAROUSEL_START",
+      "where": "page-neobank-card.js",
+      "type": "number (slide index)",
+      "default": "2",
+      "note": "Centred screen on wide viewports (Home). Phones start at index 0."
+    },
+    {
+      "name": "SWIPE_PX",
+      "where": "page-neobank-card.js",
+      "type": "number (px)",
+      "default": "40"
+    },
+    {
+      "name": "SIGNUP_DELAY_MS",
+      "where": "page-neobank-card.js",
+      "type": "number (ms)",
+      "default": "700",
+      "note": "Simulated sending delay; nothing is sent."
+    },
+    {
+      "name": "REVEAL_MARGIN",
+      "where": "page-neobank-card.js",
+      "type": "IntersectionObserver rootMargin",
+      "default": "'0px 0px 6% 0px'"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the stylesheet sets animation:none on every element and pseudo-element, so the hero entrance, ring segment sweep, card float, chip bob, tick-ring spin, transfer runner and price bump do not run. Reveal blocks are visible at once with no transition. The hero card is held flat with the sheen frozen at a fixed position (115deg, 34%), the script ignores pointer movement and resets the tilt when the preference changes, and the flip becomes a .25s opacity cross-fade between front and back instead of a 3D turn. Transitions are removed from the carousel slides and phones, chart bars and values, switch thumbs, buttons (no hover lift), tiles, plan cards and the comparison chevron. The calculator total is set directly instead of counting up, anchor links jump without smooth scrolling, and the phone carousel scrolls to a slide instantly. Short color and opacity fades (navigation links, plan picker, frozen card overlay) remain.",
+    "other": [
+      "Skip link to #main, landmarks for header, nav (Main and Footer), main and footer, and every section labelled by its heading.",
+      "Below 900px the menu button sets aria-expanded and aria-controls; Escape closes the menu and returns focus to the button; choosing a link closes it.",
+      "The hero card is a native button with aria-pressed and an aria-label; click, Enter and Space flip it. The spending ring is an SVG with role=img and a title listing every category.",
+      "The calculator uses a labelled range with an <output> and aria-valuetext (\"$2,400 a month\"), a fieldset with a legend for the plan radios, and a polite live region that announces the monthly and yearly totals 700ms after the last change.",
+      "The app carousel is a labelled region with a focusable track: ArrowLeft, ArrowRight, Home and End change the screen. Each slide is a group labelled \"Name, n of 5\"; the drawn phone screens are aria-hidden and the caption carries the content. Dots expose aria-current; the end buttons use aria-disabled so focus stays on them.",
+      "Card controls and the billing toggle are buttons with role=switch, aria-checked and aria-labelledby; the card status line is a polite live region.",
+      "The plan comparison is a native details/summary with a table that has a screen-reader caption and scoped headers.",
+      "The sign-up input has a visually hidden label, aria-describedby pointing at a polite message, and aria-invalid on a failed submit, which also returns focus to the input.",
+      "A 2px lime :focus-visible outline everywhere, switched to violet on the light plans band and to ink on the lime sign-up band."
+    ],
+    "gaps": [
+      "Outside reduced motion the hero float, chip bob, tick-ring spin and transfer runner loop for as long as they are on screen; they pause off screen and in hidden tabs but there is no pause control.",
+      "Without JavaScript the mobile menu cannot be opened, the card does not flip, the carousel slides overlap on wide screens, and the calculator, switches and billing toggle stay at their static defaults. Reveal blocks stay visible because the js class is never set.",
+      "On wide screens the side phones in the carousel respond to clicks but are not focusable; keyboard users change screens with the arrow keys, the dots or the previous and next buttons.",
+      "Dollar amounts are always formatted as US dollars in US format, also in Portuguese; only percentages follow the page language.",
+      "The script adds listeners and observers but exposes no teardown; a port must add cleanup.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Zestrel",
+    "Zestrel Metal",
+    "Fennory Market",
+    "Moccavel Coffee",
+    "Kestaro Rail",
+    "Pellwick Studio",
+    "Ava Moreno",
+    "Theo Lindqvist",
+    "Noor",
+    "Marisol Tavener",
+    "Jonah Okelo",
+    "Lea Brandt",
+    "Ana Moreira",
+    "Téo Lins",
+    "Marisol Tavares",
+    "Jonas Okelo",
+    "Lia Brandt"
+  ]
+}

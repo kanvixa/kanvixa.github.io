@@ -1,0 +1,306 @@
+{
+  "slug": "page-shooting-app-tracker",
+  "title": "Basketball Shooting App Sales Page",
+  "kind": "page",
+  "category": "Sales Page",
+  "description": "A dark, orange-accented sales page for a camera-based basketball shot-tracking app, led by an SVG phone where live shots arc onto a half court and the session stats update after every make and miss. Below it, range tabs drive an FG% line chart, a zone heat map and KPI cards. A drill carousel builds a practice plan, reviews filter by coach or player, pricing switches between monthly and annual billing, and the page closes with an FAQ accordion, a signup form and a sticky mobile trial bar.",
+  "tags": [
+    "landing-page",
+    "sales-page",
+    "basketball",
+    "sports-app",
+    "svg-charts",
+    "heat-map",
+    "tabs",
+    "carousel",
+    "pricing-toggle",
+    "accordion"
+  ],
+  "tier": {
+    "value": "XL",
+    "reason": "Full landing page with nine sections plus footer: a seeded live shot simulation in an SVG phone with pause and resume, a resizable SVG line chart and zone heat map driven by three data ranges, a drill carousel with a plan builder, review filter, billing switch, accordion, sticky mobile bar and a validated form."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/page-shooting-app-tracker/",
+    "files": [
+      "index.html",
+      "page-shooting-app-tracker.css",
+      "page-shooting-app-tracker.js",
+      "pt.js"
+    ],
+    "note": "index.html holds all markup, the SVG icon sprite and the shared #court-lines symbol; an inline script in <head> adds the class js to <html>. All styles are in page-shooting-app-tracker.css and all behavior in page-shooting-app-tracker.js (one IIFE). pt.js holds the Brazilian Portuguese strings and works with the shared ../i18n.js, which lives outside the item folder. The only external request is the Google Fonts stylesheet for Bricolage Grotesque."
+  },
+  "files": [
+    {
+      "path": "pages/{{brand}}/page-shooting-app-tracker.tsx",
+      "from": "index.html",
+      "role": "the page markup: SVG sprite, nav, hero with the SVG phone, trust strip, tracking, drills, how it tracks, reviews, pricing, FAQ, final CTA, footer and mobile bar; mounts the behavior module on a root ref and runs its cleanup on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-shooting-app-tracker.css",
+      "from": "page-shooting-app-tracker.css",
+      "role": "all page styles, with the :root tokens, element resets and the reduced-motion block scoped to the page root (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-shooting-app-tracker.client.ts",
+      "from": "page-shooting-app-tracker.js",
+      "role": "the init functions (nav, hero tracker, tracking charts, drills, reviews, pricing, FAQ, mobile bar, reveal, form) taking a root element and returning one cleanup function (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-shooting-app-tracker.pt.ts",
+      "from": "pt.js",
+      "role": "the Brazilian Portuguese strings, moved into the project's i18n system; skip when the project is single-language"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Bricolage Grotesque (Google Fonts)",
+      "version": "css2 variable font, opsz 12..96, wght 400..800, display=swap",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+    }
+  ],
+  "props": [
+    {
+      "name": "--accent / --accent-hi",
+      "where": "page-shooting-app-tracker.css, :root",
+      "type": "CSS color",
+      "default": "#FF6B2C / #FF8F57",
+      "note": "The same orange is hard-coded in index.html (logo symbol, ph-glow, ph-cta and cone-grad gradients, the CTA panel gradient), in the line-area gradient stops created in the script, and as [255, 107, 44] in HEAT_STOPS. Change them together."
+    },
+    {
+      "name": "--bg / --bg-alt / --surface / --surface-hi",
+      "where": "page-shooting-app-tracker.css, :root",
+      "type": "CSS color",
+      "default": "#0B1020 / #0D1328 / #121A38 / #18224A"
+    },
+    {
+      "name": "--ink / --muted / --faint",
+      "where": "page-shooting-app-tracker.css, :root",
+      "type": "CSS color",
+      "default": "#E9EEFF / #A6B1D6 / #8490BA"
+    },
+    {
+      "name": "--blue / --mint / --miss / --miss-hi / --gold",
+      "where": "page-shooting-app-tracker.css, :root",
+      "type": "CSS color",
+      "default": "#3B82F6 / #20E3B2 / #FF4D6D / #FF8098 / #FFC94D",
+      "note": "--mint marks makes and --miss marks misses in the hero; HEAT_STOPS repeats --miss, --gold and --mint as RGB triplets."
+    },
+    {
+      "name": "--font-display / --font-body",
+      "where": "page-shooting-app-tracker.css, :root",
+      "type": "CSS font-family list",
+      "default": "\"Bricolage Grotesque\", system stack / system stack"
+    },
+    {
+      "name": "--wrap / --gutter",
+      "where": "page-shooting-app-tracker.css, :root",
+      "type": "CSS length",
+      "default": "1200px / clamp(16px,4vw,40px)"
+    },
+    {
+      "name": "--nav-h",
+      "where": "page-shooting-app-tracker.css, :root",
+      "type": "CSS length",
+      "default": "68px",
+      "note": "Also drives html scroll-padding-top, the mobile menu offset and the sticky offsets of .rating and the FAQ heading."
+    },
+    {
+      "name": "--section-pad",
+      "where": "page-shooting-app-tracker.css, :root",
+      "type": "CSS length",
+      "default": "clamp(64px,7vw,104px)"
+    },
+    {
+      "name": "--carousel-fade",
+      "where": "page-shooting-app-tracker.css, :root",
+      "type": "CSS length",
+      "default": "56px",
+      "note": "Width of the edge fade the script switches on with has-more-start / has-more-end."
+    },
+    {
+      "name": "--zone-opacity",
+      "where": "page-shooting-app-tracker.css, :root",
+      "type": "number 0 to 1",
+      "default": ".68",
+      "note": "Heat-map fill strength at rest; hover and .is-active use .9, focus .95."
+    },
+    {
+      "name": "SHOT_INTERVAL / FIRST_SHOT_DELAY",
+      "where": "page-shooting-app-tracker.js",
+      "type": "number (ms)",
+      "default": "1000 / 450"
+    },
+    {
+      "name": "FLIGHT_MS / ARC_FADE_MS",
+      "where": "page-shooting-app-tracker.js",
+      "type": "number (ms)",
+      "default": "620 / 560"
+    },
+    {
+      "name": "ARC_BOW / ARC_BOW_MAX / ARC_MIN_Y",
+      "where": "page-shooting-app-tracker.js",
+      "type": "number",
+      "default": "0.34 / 52 / -6",
+      "note": "ARC_BOW_MAX and ARC_MIN_Y are court units; ARC_MIN_Y keeps arcs below the stats card."
+    },
+    {
+      "name": "BALL_R / BALL_LIFT",
+      "where": "page-shooting-app-tracker.js",
+      "type": "number (court units)",
+      "default": "3.4 / 2.6"
+    },
+    {
+      "name": "SEED_SHOTS / SEED_SHOTS_REDUCED",
+      "where": "page-shooting-app-tracker.js",
+      "type": "integer",
+      "default": "14 / 24",
+      "note": "Shots plotted at load in the live and the reduced-motion version."
+    },
+    {
+      "name": "SESSION_SHOTS / SAVE_PAUSE_MS",
+      "where": "page-shooting-app-tracker.js",
+      "type": "integer / number (ms)",
+      "default": "40 / 1800",
+      "note": "After SESSION_SHOTS the 'Session saved' toast shows for SAVE_PAUSE_MS, then the court clears."
+    },
+    {
+      "name": "RECENT_COUNT",
+      "where": "page-shooting-app-tracker.js",
+      "type": "integer",
+      "default": "10",
+      "note": "Chips are spaced 28 units apart inside #ph-chips at translate(40 556) and the label reads 'Last 10 shots'; change all three together."
+    },
+    {
+      "name": "RNG_SEED",
+      "where": "page-shooting-app-tracker.js",
+      "type": "integer",
+      "default": "2026",
+      "note": "Seeds mulberry32 so the first frame is identical on every load."
+    },
+    {
+      "name": "LINE_DRAW_MS / SMOOTHING",
+      "where": "page-shooting-app-tracker.js",
+      "type": "number (ms) / number",
+      "default": "900 / 0.18"
+    },
+    {
+      "name": "HEAT_STOPS",
+      "where": "page-shooting-app-tracker.js",
+      "type": "array of [FG%, [r, g, b]]",
+      "default": "[[30, [255,77,109]], [42, [255,107,44]], [52, [255,201,77]], [62, [32,227,178]]]",
+      "note": "Mirrored by the gradient stops of .heat__bar in the stylesheet."
+    },
+    {
+      "name": "LINE",
+      "where": "page-shooting-app-tracker.js",
+      "type": "object",
+      "default": "{ w: 640, h: 380, minH: 300, maxH: 640, padL: 44, padR: 22, padT: 22, padB: 42, min: 25, max: 75, ticks: [30, 40, 50, 60, 70] }",
+      "note": "w and h match the initial viewBox '0 0 640 380' of #line-chart and --line-ratio:640/380 on .panel--line."
+    },
+    {
+      "name": "MIN_BEST_ATTEMPTS",
+      "where": "page-shooting-app-tracker.js",
+      "type": "integer",
+      "default": "10",
+      "note": "Minimum attempts for a zone to count as the 'Hottest zone' KPI."
+    },
+    {
+      "name": "RANGES",
+      "where": "page-shooting-app-tracker.js",
+      "type": "object keyed session / week / month",
+      "default": "caption, kind, labels, fg[] and zones { id: [makes, attempts] } per range",
+      "note": "The KPI and insight values written in index.html are the 'session' range; the script overwrites them on load."
+    },
+    {
+      "name": "ZONES",
+      "where": "page-shooting-app-tracker.js",
+      "type": "array",
+      "default": "paint .62/.24, midL .45/.13, midR .48/.13, threeL .36/.17, threeT .39/.16, threeR .41/.17 (make chance / weight)",
+      "note": "Weights sum to 1. Zone ids match data-zone on the zone paths and data-for on the labels."
+    },
+    {
+      "name": "COURT",
+      "where": "page-shooting-app-tracker.js",
+      "type": "object",
+      "default": "{ width: 300, rimX: 150, rimY: 31.5, arcR: 142.5, cornerX: 18, cornerY: 85.2, paintX0: 102, paintX1: 198, paintY: 114, wingLeftDeg: 112, wingRightDeg: 68 }",
+      "note": "Coupled to the #court-lines symbol and the zone path data in index.html."
+    },
+    {
+      "name": "SUBMIT_DELAY",
+      "where": "page-shooting-app-tracker.js",
+      "type": "number (ms)",
+      "default": "700",
+      "note": "Fake send time of the signup form; no request is made."
+    },
+    {
+      "name": "REVEAL_ROOT_MARGIN",
+      "where": "page-shooting-app-tracker.js",
+      "type": "string",
+      "default": "'0px 0px -6% 0px'"
+    },
+    {
+      "name": "data-monthly / data-annual",
+      "where": "index.html, .plan__amt and .plan__note in #pricing",
+      "type": "string",
+      "default": "Pro $9.99 / $7.99 and 'Billed monthly' / '$95.88 billed yearly'; Team $49 / $39 and 'Billed monthly' / '$468 billed yearly'",
+      "note": "The yearly totals are 12 × the annual price, and the mobile bar repeats 'then $9.99/mo'."
+    },
+    {
+      "name": "data-minutes",
+      "where": "index.html, .btn-add",
+      "type": "integer",
+      "default": "8, 10, 12, 10, 12, 9",
+      "note": "Summed into the plan status line."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the hero runs no animation loop: it shows a static session of 24 seeded shots, the button reads 'Simulate a shot' and each press adds one shot without a flight (the court clears first once it holds 40). All .reveal blocks are visible at once, the FG% line and the price swap are not animated, carousel buttons jump instead of scrolling smoothly, and smooth anchor scrolling is off. A global rule shortens every CSS animation and transition to .001ms with one iteration, so the floating hero cards, the live dots and hover lifts are still. Changing the setting while the page is open resets and reseeds the hero.",
+    "other": [
+      "Skip link to #main, header, nav with aria-label, main and footer landmarks; footer link groups are nav elements labelled by their headings.",
+      "The hero phone is an SVG with role img plus title and desc; the live demo has a Pause/Resume button, and the loop also stops when the phone is off screen or the tab is hidden.",
+      "Range tabs follow the tabs pattern: aria-selected, roving tabindex, ArrowLeft, ArrowRight, Home and End, and the tabpanel's aria-labelledby follows the selected tab.",
+      "Each line-chart point and each court zone is focusable with an aria-label that includes its value; focus shows the same tooltip as hover. A zone list repeats the numbers as text.",
+      "Add-to-plan and review filter buttons use aria-pressed; the plan summary is an aria-live polite region.",
+      "The billing control is a button with role switch, aria-checked and an aria-label; the Monthly and Annual labels are clickable too.",
+      "FAQ questions are buttons inside headings with aria-expanded and aria-controls; answers are regions labelled by their question.",
+      "The mobile menu button updates aria-expanded and its label, and Escape closes the menu and returns focus to it.",
+      "The sticky mobile bar is inert while hidden.",
+      "The email field has a visually hidden label; invalid input sets aria-invalid, focuses the field and writes the error to a role status region.",
+      "Every interactive element shows a :focus-visible outline; body text is #E9EEFF or #A6B1D6 on #0B1020."
+    ],
+    "gaps": [
+      "Pausing the live demo stops the shot loop but not the CSS bob of the two floating hero cards or the pulsing live dot on the phone screen; only reduced motion stills them.",
+      "Hero stat changes are not announced; the live session is described only by the SVG's title and desc.",
+      "Filtering reviews does not announce how many cards remain.",
+      "The enlarged focus state of chart points uses the CSS r property; browsers without it only change the fill.",
+      "Without IntersectionObserver the mobile trial bar never appears and the hero loop no longer pauses off screen.",
+      "Log in, Contact support and several footer links point to in-page anchors as placeholders.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Arcwyn",
+    "Brennick Kestrels",
+    "Marrowby Prep",
+    "Cedarholt Youth Club",
+    "Quarrow Lions",
+    "Port Velling Academy",
+    "Tessmoor Elite",
+    "Dana Whitlow",
+    "Malik Arden",
+    "Theo Ramires",
+    "Jo Kessling",
+    "Priya Nand",
+    "Evan Holt",
+    "Daniela Werneck",
+    "Mateus Araújo",
+    "Tiago Ribeiro",
+    "João Kessler",
+    "Paula Nogueira",
+    "Enzo Holanda"
+  ]
+}

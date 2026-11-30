@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shot Chart Heatmap on a Half Court</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="shot-chart-heatmap-court.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<main class="stage">
+  <header class="intro">
+    <h1>Shot chart heatmap</h1>
+    <p>Fourteen court zones shaded against the league average, or every make and miss on the floor, filtered by zone, quarter, result and player.</p>
+  </header>
+
+  <section class="sc" data-shot-chart aria-labelledby="sc-name">
+    <!-- Player identity and switcher -->
+    <div class="sc__head">
+      <div class="sc-id">
+        <svg class="sc-id__logo" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="sc-logo-fill" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#FF4D2E"/>
+              <stop offset="1" stop-color="#FACC15"/>
+            </linearGradient>
+          </defs>
+          <rect width="48" height="48" rx="14" fill="url(#sc-logo-fill)"/>
+          <path d="M9 36 L25 23 M15 40 L28 29 M8 29 L22 19" stroke="#0F1419" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+          <circle cx="31" cy="19" r="7.5" fill="#0F1419"/>
+          <circle cx="33.5" cy="16.5" r="2.2" fill="#F3EDE2"/>
+        </svg>
+        <div class="sc-id__text">
+          <h2 class="sc-id__name" id="sc-name" data-sc-name><span class="sc-id__first" data-sc-first>Dario</span> <span class="sc-id__last" data-sc-last>Vance</span></h2>
+          <p class="sc-id__meta" data-sc-meta><span data-sc-num>#7</span><span aria-hidden="true"> · </span><span data-sc-role>Guard</span><span aria-hidden="true"> · </span><span>Harbor Comets</span><span aria-hidden="true"> · </span><span>2025–26 season</span></p>
+        </div>
+      </div>
+
+      <fieldset class="sc-players" data-sc-control="player">
+        <legend class="sr-only">Player</legend>
+        <label class="sc-player">
+          <input type="radio" name="sc-player" value="dario" checked>
+          <span class="sc-player__card">
+            <span class="sc-avatar" style="--a1:#FF4D2E;--a2:#FACC15" aria-hidden="true">DV</span>
+            <span class="sc-player__text"><span class="sc-player__name">Vance</span><span class="sc-player__num">#7</span></span>
+          </span>
+        </label>
+        <label class="sc-player">
+          <input type="radio" name="sc-player" value="kofi">
+          <span class="sc-player__card">
+            <span class="sc-avatar" style="--a1:#3B82F6;--a2:#8DB3EE" aria-hidden="true">KW</span>
+            <span class="sc-player__text"><span class="sc-player__name">Wendling</span><span class="sc-player__num">#21</span></span>
+          </span>
+        </label>
+        <label class="sc-player">
+          <input type="radio" name="sc-player" value="ilan">
+          <span class="sc-player__card">
+            <span class="sc-avatar" style="--a1:#FACC15;--a2:#F3EDE2" aria-hidden="true">IC</span>
+            <span class="sc-player__text"><span class="sc-player__name">Corbeau</span><span class="sc-player__num">#34</span></span>
+          </span>
+        </label>
+      </fieldset>
+    </div>
+
+    <!-- Court -->
+    <div class="sc__court">
+      <div class="sc-courthead">
+        <fieldset class="sc-seg sc-seg--view" data-sc-control="view">
+          <legend class="sr-only">View</legend>
+          <label class="sc-seg__opt"><input type="radio" name="sc-view" value="zones" checked><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5h5v5H2zM9 2.5h5v5H9zM2 9.5h5v4H2zM9 9.5h5v4H9z" fill="currentColor"/></svg>Zones</span></label>
+          <label class="sc-seg__opt"><input type="radio" name="sc-view" value="shots"><span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="4" r="2" fill="currentColor"/><circle cx="11.5" cy="5.5" r="2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="6" cy="11.5" r="2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>Shots</span></label>
+        </fieldset>
+        <p class="sc-count" data-sc-count aria-live="polite">412 shots charted</p>
+      </div>
+
+      <div class="sc-courtwrap" data-sc-wrap>
+        <svg class="sc-svg" data-sc-svg viewBox="-12 -12 524 494" role="group" aria-label="Half-court shot chart">
+          <defs>
+            <linearGradient id="sc-surface" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1A2430"/>
+              <stop offset="1" stop-color="#0E141A"/>
+            </linearGradient>
+            <radialGradient id="sc-glow" cx="250" cy="52.5" r="320" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#FF4D2E" stop-opacity=".24"/>
+              <stop offset="1" stop-color="#FF4D2E" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="sc-sheen" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FFFFFF" stop-opacity=".16"/>
+              <stop offset=".55" stop-color="#FFFFFF" stop-opacity="0"/>
+            </linearGradient>
+            <pattern id="sc-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <path d="M0 0 V8" stroke="#F3EDE2" stroke-opacity=".26" stroke-width="2"/>
+            </pattern>
+          </defs>
+          <rect class="sc-surface" x="0" y="0" width="500" height="470" rx="4" fill="url(#sc-surface)"/>
+          <rect class="sc-glow" x="0" y="0" width="500" height="470" fill="url(#sc-glow)"/>
+          <g class="sc-zones" data-sc-zones></g>
+          <rect class="sc-sheen" x="0" y="0" width="500" height="470" fill="url(#sc-sheen)"/>
+          <g class="sc-lines" data-sc-lines aria-hidden="true"></g>
+          <g class="sc-labels" data-sc-labels aria-hidden="true"></g>
+          <g class="sc-dots" data-sc-dots aria-hidden="true"></g>
+          <path class="sc-ring" data-sc-ring fill-rule="evenodd" d=""/>
+        </svg>
+
+        <div class="sc-tip" data-sc-tip role="tooltip">
+          <p class="sc-tip__group" data-tip="group"></p>
+          <p class="sc-tip__zone" data-tip="zone"></p>
+          <p class="sc-tip__main"><span class="sc-tip__pct" data-tip="pct"></span><span class="sc-tip__delta" data-tip="delta"></span></p>
+          <p class="sc-tip__line" data-tip="line"></p>
+          <div class="sc-tip__bar" aria-hidden="true"><span data-tip="fill"></span><i data-tip="league"></i></div>
+          <p class="sc-tip__flag" data-tip="flag" hidden>Low volume</p>
+        </div>
+
+        <div class="sc-empty" data-sc-empty hidden>
+          <div class="sc-empty__card">
+            <p class="sc-empty__title">No shots match these filters</p>
+            <p class="sc-empty__text">Try another quarter or zone group.</p>
+            <button class="sc-btn" type="button" data-sc-reset>Reset filters</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="sc-hint"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1.8v8.6l2.1-1.9 1.5 3.6 1.7-.7-1.5-3.5 2.9-.2z" fill="currentColor"/></svg><span>Hover, tap or tab to a zone for its numbers.</span></p>
+    </div>
+
+    <!-- Filters -->
+    <div class="sc__filters" role="group" aria-label="Filters">
+      <fieldset class="sc-filter" data-sc-control="group">
+        <legend class="sc-eyebrow">Zone group</legend>
+        <div class="sc-seg">
+          <label class="sc-seg__opt"><input type="radio" name="sc-group" value="all" checked><span>All</span></label>
+          <label class="sc-seg__opt"><input type="radio" name="sc-group" value="paint"><span>Paint</span></label>
+          <label class="sc-seg__opt"><input type="radio" name="sc-group" value="mid"><span>Mid-range</span></label>
+          <label class="sc-seg__opt"><input type="radio" name="sc-group" value="three"><span>Three</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="sc-filter" data-sc-control="quarter">
+        <legend class="sc-eyebrow">Quarter</legend>
+        <div class="sc-seg">
+          <label class="sc-seg__opt"><input type="radio" name="sc-quarter" value="all" checked><span>All</span></label>
+          <label class="sc-seg__opt"><input type="radio" name="sc-quarter" value="1"><span>Q1</span></label>
+          <label class="sc-seg__opt"><input type="radio" name="sc-quarter" value="2"><span>Q2</span></label>
+          <label class="sc-seg__opt"><input type="radio" name="sc-quarter" value="3"><span>Q3</span></label>
+          <label class="sc-seg__opt"><input type="radio" name="sc-quarter" value="4"><span>Q4</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="sc-filter" data-sc-control="result" disabled>
+        <legend class="sc-eyebrow">Result <span class="sc-filter__hint">Applies in shot view</span></legend>
+        <div class="sc-seg">
+          <label class="sc-seg__opt"><input type="radio" name="sc-result" value="all" checked><span>All</span></label>
+          <label class="sc-seg__opt"><input type="radio" name="sc-result" value="made"><span>Makes</span></label>
+          <label class="sc-seg__opt"><input type="radio" name="sc-result" value="missed"><span>Misses</span></label>
+        </div>
+      </fieldset>
+    </div>
+
+    <!-- Summary row -->
+    <dl class="sc-stats">
+      <div class="sc-stat"><dt>FGA</dt><dd><span class="sc-stat__val" data-stat="fga">—</span><span class="sc-stat__sub" data-sub="fga"></span></dd></div>
+      <div class="sc-stat"><dt>FG%</dt><dd><span class="sc-stat__val" data-stat="fg">—</span><span class="sc-stat__sub" data-sub="fg"></span></dd></div>
+      <div class="sc-stat"><dt>eFG%</dt><dd><span class="sc-stat__val" data-stat="efg">—</span><span class="sc-stat__sub" data-sub="efg"></span></dd></div>
+      <div class="sc-stat"><dt>Pts / shot</dt><dd><span class="sc-stat__val" data-stat="pps">—</span><span class="sc-stat__sub" data-sub="pps"></span></dd></div>
+    </dl>
+
+    <!-- Legend -->
+    <div class="sc-legend">
+      <div class="sc-legend__block" data-legend="zones">
+        <p class="sc-eyebrow sc-legend__title">FG% vs league average</p>
+        <div class="sc-legend__bar" data-sc-bar aria-hidden="true"></div>
+        <div class="sc-legend__ticks" aria-hidden="true"><span data-sc-tick-min>−10</span><span>League avg</span><span data-sc-tick-max>+10</span></div>
+        <p class="sc-legend__note"><span class="sc-legend__hatch" aria-hidden="true"></span><span data-sc-low>Fewer than 4 attempts</span></p>
+      </div>
+      <div class="sc-legend__block" data-legend="shots" hidden>
+        <p class="sc-eyebrow sc-legend__title">Shot result</p>
+        <ul class="sc-legend__keys">
+          <li><span class="sc-key sc-key--make" aria-hidden="true"></span>Make <b data-sc-makes>0</b></li>
+          <li><span class="sc-key sc-key--miss" aria-hidden="true"></span>Miss <b data-sc-misses>0</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="shot-chart-heatmap-court.js"></script>
+</body>
+</html>

@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Courtgrain Pro · Indoor and Outdoor Basketball</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="page-basketball-indoor-outdoor.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body data-surface="indoor">
+
+<!-- Shared drawings: the ball, its pebble texture and the star used by ratings -->
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="cg-ball-base" cx="38%" cy="32%" r="78%">
+      <stop offset="0" stop-color="#F7A060"/>
+      <stop offset=".45" stop-color="#E2661E"/>
+      <stop offset="1" stop-color="#93360A"/>
+    </radialGradient>
+    <radialGradient id="cg-ball-shade" cx="36%" cy="30%" r="82%">
+      <stop offset=".5" stop-color="#1A1210" stop-opacity="0"/>
+      <stop offset="1" stop-color="#1A1210" stop-opacity=".6"/>
+    </radialGradient>
+    <radialGradient id="cg-ball-spec" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFF4E6" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#FFF4E6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="cg-ball-pebble" width="5" height="4.33" patternUnits="userSpaceOnUse">
+      <circle cx="1.25" cy="1.08" r=".95" fill="#5A240A" fill-opacity=".38"/>
+      <circle cx="3.75" cy="3.25" r=".95" fill="#5A240A" fill-opacity=".38"/>
+      <circle cx="1" cy=".86" r=".42" fill="#FFE2C8" fill-opacity=".38"/>
+      <circle cx="3.5" cy="3.03" r=".42" fill="#FFE2C8" fill-opacity=".38"/>
+    </pattern>
+    <clipPath id="cg-ball-clip"><circle r="96"/></clipPath>
+    <g id="cg-seams">
+      <path d="M-100 -10C-40 14 40 14 100 -10"/>
+      <path d="M10 -100C-16 -40 -16 40 10 100"/>
+      <path d="M-70 -76C-30 -42 -30 42 -70 76"/>
+      <path d="M72 -74C34 -40 34 40 72 74"/>
+    </g>
+    <symbol id="cg-ball" viewBox="-100 -100 200 200">
+      <circle r="96" fill="url(#cg-ball-base)"/>
+      <circle r="96" fill="url(#cg-ball-pebble)"/>
+      <g clip-path="url(#cg-ball-clip)" fill="none" stroke-linecap="round">
+        <use href="#cg-seams" stroke="#F59A55" stroke-opacity=".35" stroke-width="9"/>
+        <use href="#cg-seams" stroke="#1A1210" stroke-width="5.5"/>
+        <use href="#cg-seams" stroke="#FFC9A0" stroke-opacity=".3" stroke-width="1.2" transform="translate(1.8 2)"/>
+      </g>
+      <circle r="96" fill="url(#cg-ball-shade)"/>
+      <ellipse cx="-36" cy="-44" rx="36" ry="22" fill="url(#cg-ball-spec)" transform="rotate(-32 -36 -44)"/>
+      <circle r="95.5" fill="none" stroke="#1A1210" stroke-opacity=".45"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" data-nav>
+  <div class="nav__inner wrap">
+    <a class="brand" href="#main" aria-label="Courtgrain home">
+      <svg class="brand__mark" viewBox="0 0 200 200" aria-hidden="true"><use href="#cg-ball" width="200" height="200"/></svg>
+      <span class="brand__word">Courtgrain</span>
+    </a>
+    <nav class="nav__links" id="nav-menu" aria-label="Primary">
+      <a href="#grip">Grip</a>
+      <a href="#anatomy">Anatomy</a>
+      <a href="#sizes">Sizes</a>
+      <a href="#bounce">Bounce test</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="cart-btn" type="button" aria-label="Cart, 0 items" data-cart-btn>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 4h2.2l2.3 11.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L21 8H6.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20.2" r="1.3" fill="currentColor"/><circle cx="17" cy="20.2" r="1.3" fill="currentColor"/></svg>
+        <span class="cart-btn__count" data-cart-count aria-hidden="true">0</span>
+      </button>
+      <a class="btn btn--primary btn--sm nav__buy" href="#bundle">Buy now</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu" data-menu-btn><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="hero-title" data-hero>
+    <div class="hero__grid">
+      <div class="hero__intro">
+        <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>New for 2026 · One cover for every floor</p>
+        <h1 id="hero-title" class="hero__title">One ball.<br><span>Both courts.</span></h1>
+        <p class="hero__lede">The Courtgrain Pro wraps a deep-pebble composite cover around a wound nylon core. It grips like broken-in leather on hardwood and shrugs off asphalt. Pick your floor and watch the numbers change.</p>
+      </div>
+
+      <div class="hero__stage stage" data-stage>
+        <div class="floor floor--wood" aria-hidden="true"><span class="court-line court-line--wood"></span></div>
+        <div class="floor floor--seam" aria-hidden="true"></div>
+        <div class="floor floor--concrete" aria-hidden="true"><span class="court-line court-line--concrete"></span></div>
+        <div class="stage__light" aria-hidden="true"></div>
+        <span class="floor-tag floor-tag--wood" aria-hidden="true">Hardwood</span>
+        <span class="floor-tag floor-tag--concrete" aria-hidden="true">Asphalt</span>
+
+        <div class="stage__card" aria-hidden="true">
+          <span class="stage__card-k">Bounce kept on day 30</span>
+          <span class="stage__card-v"><span data-stat="pro-keep">97</span>%</span>
+          <span class="stage__card-s"><span data-for="indoor">Hardwood lab test</span><span data-for="outdoor">Asphalt lab test</span></span>
+        </div>
+
+        <div class="ball-rig" data-ball-rig>
+          <span class="ball-shadow" data-ball-shadow aria-hidden="true"></span>
+          <div class="ripples" data-ripples aria-hidden="true"></div>
+          <button class="ball-btn" type="button" data-ball aria-label="Drop the ball" aria-describedby="ball-hint">
+            <span class="ball-body" data-ball-body>
+              <svg class="ball-svg" data-ball-spin viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#cg-ball" width="200" height="200"/></svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="stage__bar">
+          <p class="stage__hint" id="ball-hint"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Press the ball or hit Enter to drop it</p>
+          <p class="stage__readout" data-ball-readout role="status"></p>
+        </div>
+      </div>
+
+      <div class="hero__controls">
+        <div class="surface-toggle" role="group" aria-label="Playing surface" data-surface-toggle>
+          <button type="button" data-surface-value="indoor" aria-pressed="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5V20H3z M8 20v-6h8v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+            Indoor
+          </button>
+          <button type="button" data-surface-value="outdoor" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            Outdoor
+          </button>
+        </div>
+
+        <div class="claims">
+          <div class="claim-set" data-for="indoor">
+            <div class="claim">
+              <p class="claim__label">Grip</p>
+              <p class="claim__value">Tack-dry pebble</p>
+              <div class="meter" role="img" aria-label="Grip score 9.4 out of 10"><span style="--v:.94"></span></div>
+              <p class="claim__note">Wicks sweat through four quarters.</p>
+            </div>
+            <div class="claim">
+              <p class="claim__label">Durability</p>
+              <p class="claim__value">18 months of daily gym use</p>
+              <div class="meter" role="img" aria-label="Durability score 7.8 out of 10"><span style="--v:.78"></span></div>
+              <p class="claim__note">Rated for two practices a day.</p>
+            </div>
+          </div>
+          <div class="claim-set" data-for="outdoor">
+            <div class="claim">
+              <p class="claim__label">Grip</p>
+              <p class="claim__value">Deep-cut pebble</p>
+              <div class="meter" role="img" aria-label="Grip score 8.8 out of 10"><span style="--v:.88"></span></div>
+              <p class="claim__note">0.9 mm pebbles bite through dust.</p>
+            </div>
+            <div class="claim">
+              <p class="claim__label">Durability</p>
+              <p class="claim__value">1,200 hours on asphalt</p>
+              <div class="meter" role="img" aria-label="Durability score 9.5 out of 10"><span style="--v:.95"></span></div>
+              <p class="claim__note">Abrasion-hardened skin under the pebble.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#bundle" data-buy-label>Buy now</a>
+          <a class="btn btn--ghost" href="#bounce">See the bounce test</a>
+        </div>
+        <p class="hero__rating"><span class="stars stars--sm" data-rating="5" aria-hidden="true"></span><strong>4.8</strong> from 2,316 reviews</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GRIP ============ -->
+  <section class="section section--ink grip" id="grip" aria-labelledby="grip-title">
+    <div class="wrap grip__grid">
+      <div class="grip__copy" data-reveal>
+        <p class="kicker">Grip close-up</p>
+        <h2 class="h2" id="grip-title">4,180 pebbles per panel. Every one does work.</h2>
+        <p class="lede">Move across the cover to look closer. Indoors the pebbles sit low and tacky for fingertip control. Outdoors they stand taller, so dust and grit have somewhere to go.</p>
+        <div class="surface-toggle surface-toggle--sm" role="group" aria-label="Texture for surface" data-surface-toggle>
+          <button type="button" data-surface-value="indoor" aria-pressed="true">Indoor</button>
+          <button type="button" data-surface-value="outdoor" aria-pressed="false">Outdoor</button>
+        </div>
+        <dl class="specs">
+          <div><dt>Pebble height</dt><dd><span data-for="indoor">0.6 mm</span><span data-for="outdoor">0.9 mm</span></dd></div>
+          <div><dt>Pebble pitch</dt><dd><span data-for="indoor">2.4 mm</span><span data-for="outdoor">2.8 mm</span></dd></div>
+          <div><dt>Channel depth</dt><dd>2.1 mm</dd></div>
+          <div><dt>Wet grip kept</dt><dd><span data-for="indoor">91%</span><span data-for="outdoor">87%</span></dd></div>
+        </dl>
+      </div>
+
+      <div class="grip__panel" data-grip-panel tabindex="0" role="group" aria-label="Pebble texture close-up. Use the arrow keys to move the zoom lens." data-reveal style="--d:.1s">
+        <svg class="grip__svg" viewBox="0 0 480 360" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="grip-peb" cx="35%" cy="30%" r="70%">
+              <stop offset="0" stop-color="#FFC08F"/>
+              <stop offset=".55" stop-color="#E2661E"/>
+              <stop offset="1" stop-color="#9A3A0B"/>
+            </radialGradient>
+            <radialGradient id="grip-light" cx="28%" cy="18%" r="95%">
+              <stop offset="0" stop-color="#FFF4E6" stop-opacity=".2"/>
+              <stop offset=".5" stop-color="#FFF4E6" stop-opacity="0"/>
+              <stop offset="1" stop-color="#1A1210" stop-opacity=".5"/>
+            </radialGradient>
+            <pattern id="grip-pebble-indoor" width="12" height="10.392" patternUnits="userSpaceOnUse">
+              <g fill="#5B2006" fill-opacity=".55">
+                <circle cx=".9" cy=".9" r="2.9"/><circle cx="12.9" cy=".9" r="2.9"/><circle cx="6.9" cy="6.1" r="2.9"/><circle cx=".9" cy="11.3" r="2.9"/><circle cx="12.9" cy="11.3" r="2.9"/>
+              </g>
+              <g fill="url(#grip-peb)">
+                <circle cx="0" cy="0" r="2.7"/><circle cx="12" cy="0" r="2.7"/><circle cx="6" cy="5.196" r="2.7"/><circle cx="0" cy="10.392" r="2.7"/><circle cx="12" cy="10.392" r="2.7"/>
+              </g>
+            </pattern>
+            <pattern id="grip-pebble-outdoor" width="15" height="12.99" patternUnits="userSpaceOnUse">
+              <g fill="#4A1A05" fill-opacity=".6">
+                <circle cx="1.3" cy="1.3" r="4.1"/><circle cx="16.3" cy="1.3" r="4.1"/><circle cx="8.8" cy="7.8" r="4.1"/><circle cx="1.3" cy="14.3" r="4.1"/><circle cx="16.3" cy="14.3" r="4.1"/>
+              </g>
+              <g fill="url(#grip-peb)">
+                <circle cx="0" cy="0" r="3.9"/><circle cx="15" cy="0" r="3.9"/><circle cx="7.5" cy="6.495" r="3.9"/><circle cx="0" cy="12.99" r="3.9"/><circle cx="15" cy="12.99" r="3.9"/>
+              </g>
+            </pattern>
+          </defs>
+          <g id="grip-art">
+            <rect width="480" height="360" fill="#8E3A0C"/>
+            <rect width="480" height="360" fill="url(#grip-pebble-indoor)" data-grip-field/>
+            <g fill="none" stroke-linecap="round">
+              <path d="M-20 300C110 210 260 330 500 90" stroke="#F59A55" stroke-opacity=".35" stroke-width="24"/>
+              <path d="M-20 300C110 210 260 330 500 90" stroke="#1A1210" stroke-width="17"/>
+              <path d="M-20 300C110 210 260 330 500 90" stroke="#000" stroke-opacity=".35" stroke-width="6"/>
+            </g>
+            <rect width="480" height="360" fill="url(#grip-light)"/>
+          </g>
+        </svg>
+        <div class="lens" data-lens aria-hidden="true">
+          <div class="lens__view"><svg class="lens__svg" viewBox="0 0 30 30" data-lens-svg focusable="false"><use href="#grip-art"/></svg></div>
+          <span class="lens__tag">4× zoom</span>
+        </div>
+        <p class="grip__help" aria-hidden="true">Move, tap or use arrow keys</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ANATOMY ============ -->
+  <section class="section section--cream anatomy" id="anatomy" aria-labelledby="anatomy-title">
+    <div class="wrap anatomy__grid">
+      <header class="section-head anatomy__head" data-reveal>
+        <p class="kicker">Anatomy</p>
+        <h2 class="h2" id="anatomy-title">Three layers. Zero shortcuts.</h2>
+        <p class="lede">Cut a Pro in half and you find the reason it stays round, grippy and full of air long after a regular ball goes flat.</p>
+      </header>
+      <figure class="anatomy__fig" data-anatomy-fig data-active="cover" data-reveal>
+        <svg viewBox="-130 -130 260 260" role="img" aria-labelledby="ana-fig-title">
+          <title id="ana-fig-title">Cutaway of the Courtgrain Pro showing cover, wound nylon and butyl bladder</title>
+          <defs>
+            <clipPath id="ana-cut"><path d="M0 0L0 -100A100 100 0 1 0 100 0Z"/></clipPath>
+            <radialGradient id="ana-air" cx="0%" cy="100%" r="100%">
+              <stop offset="0" stop-color="#3A2A22"/>
+              <stop offset="1" stop-color="#120C0A"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="0" cy="112" rx="88" ry="10" fill="#1A1210" opacity=".14"/>
+          <g clip-path="url(#ana-cut)"><use href="#cg-ball" x="-100" y="-100" width="200" height="200"/></g>
+          <path d="M0 0L0 -62A62 62 0 0 1 62 0Z" fill="url(#ana-air)"/>
+          <g class="ana-layer ana-layer--bladder" data-layer="bladder">
+            <path d="M0 -72A72 72 0 0 1 72 0L62 0A62 62 0 0 0 0 -62Z" fill="#2F4858" stroke="#1A1210" stroke-width=".8"/>
+            <g class="ana-badge"><circle cx="23" cy="-63" r="9"/><text x="23" y="-59.5">3</text></g>
+          </g>
+          <g class="ana-layer ana-layer--nylon" data-layer="nylon">
+            <path d="M0 -86A86 86 0 0 1 86 0L72 0A72 72 0 0 0 0 -72Z" fill="#F6EEE3" stroke="#1A1210" stroke-width=".8"/>
+            <g fill="none" stroke="#B9A48A" stroke-width=".9">
+              <path d="M0 -74.5A74.5 74.5 0 0 1 74.5 0"/><path d="M0 -77A77 77 0 0 1 77 0"/><path d="M0 -79.5A79.5 79.5 0 0 1 79.5 0"/><path d="M0 -82A82 82 0 0 1 82 0"/><path d="M0 -84.3A84.3 84.3 0 0 1 84.3 0"/>
+            </g>
+            <g class="ana-badge"><circle cx="56" cy="-56" r="9"/><text x="56" y="-52.5">2</text></g>
+          </g>
+          <g class="ana-layer ana-layer--cover" data-layer="cover">
+            <path d="M0 -96A96 96 0 0 1 96 0L86 0A86 86 0 0 0 0 -86Z" fill="#E2661E" stroke="#1A1210" stroke-width=".8"/>
+            <path d="M0 -96A96 96 0 0 1 96 0L86 0A86 86 0 0 0 0 -86Z" fill="url(#cg-ball-pebble)"/>
+            <g class="ana-badge"><circle cx="86" cy="-31" r="9"/><text x="86" y="-27.5">1</text></g>
+          </g>
+        </svg>
+      </figure>
+
+      <div class="anatomy__tabs" data-reveal style="--d:.12s">
+        <div class="layer-tabs" role="tablist" aria-label="Ball layers" data-layer-tabs>
+          <button type="button" role="tab" id="tab-cover" aria-controls="panel-cover" aria-selected="true" data-layer="cover"><span class="layer-tabs__n" aria-hidden="true">1</span>Composite cover</button>
+          <button type="button" role="tab" id="tab-nylon" aria-controls="panel-nylon" aria-selected="false" tabindex="-1" data-layer="nylon"><span class="layer-tabs__n" aria-hidden="true">2</span>Wound nylon</button>
+          <button type="button" role="tab" id="tab-bladder" aria-controls="panel-bladder" aria-selected="false" tabindex="-1" data-layer="bladder"><span class="layer-tabs__n" aria-hidden="true">3</span>Butyl bladder</button>
+        </div>
+        <div class="layer-panel" role="tabpanel" id="panel-cover" aria-labelledby="tab-cover" tabindex="0">
+          <ul class="chips"><li>1.9 mm thick</li><li>4,180 pebbles per panel</li></ul>
+          <p>A moisture-wicking microfiber skin bonded to an abrasion-hardened base. It feels broken-in on day one and keeps its pebble on blacktop.</p>
+        </div>
+        <div class="layer-panel" role="tabpanel" id="panel-nylon" aria-labelledby="tab-nylon" tabindex="0" hidden>
+          <ul class="chips"><li>2,100 m of thread</li><li>±0.4 mm roundness</li></ul>
+          <p>Thread is wound around the bladder at constant tension, so the ball stays round and every bounce comes back to the same height.</p>
+        </div>
+        <div class="layer-panel" role="tabpanel" id="panel-bladder" aria-labelledby="tab-bladder" tabindex="0" hidden>
+          <ul class="chips"><li>−0.5 psi in 21 days</li><li>7.5 to 8.5 psi</li></ul>
+          <p>Butyl rubber holds air far longer than latex, so you pump before the season, not before every game.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SIZES ============ -->
+  <section class="section section--sand sizes" id="sizes" aria-labelledby="sizes-title">
+    <div class="wrap sizes__grid">
+      <div class="sizes__main">
+        <header class="section-head section-head--tight" data-reveal>
+          <p class="kicker">Size picker</p>
+          <h2 class="h2" id="sizes-title">The right size for every player.</h2>
+          <p class="lede">Same cover, same core, three sizes. The guide below matches the size most school and club leagues use for each age.</p>
+        </header>
+        <fieldset class="size-cards" data-reveal>
+          <legend class="sr-only">Ball size</legend>
+          <label class="size-card">
+            <input type="radio" name="size" value="5">
+            <span class="size-card__n">5</span>
+            <span class="size-card__dim">27.5 in · 70 cm</span>
+            <span class="size-card__who">Ages 9 to 11</span>
+            <span class="size-card__price" data-price="5"></span>
+          </label>
+          <label class="size-card">
+            <input type="radio" name="size" value="6">
+            <span class="size-card__n">6</span>
+            <span class="size-card__dim">28.5 in · 72.4 cm</span>
+            <span class="size-card__who">Women and girls 12+</span>
+            <span class="size-card__price" data-price="6"></span>
+          </label>
+          <label class="size-card">
+            <input type="radio" name="size" value="7" checked>
+            <span class="size-card__n">7</span>
+            <span class="size-card__dim">29.5 in · 75 cm</span>
+            <span class="size-card__who">Men and boys 15+</span>
+            <span class="size-card__price" data-price="7"></span>
+          </label>
+        </fieldset>
+
+        <div class="finder" data-reveal>
+          <p class="finder__title">Not sure? Find the right size</p>
+          <div class="finder__row">
+            <label class="field">
+              <span class="field__label">Player age</span>
+              <select data-finder-age>
+                <option value="u9">8 and under</option>
+                <option value="9-11">9 to 11</option>
+                <option value="12-14">12 to 14</option>
+                <option value="15+" selected>15 and over</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field__label">Plays in</span>
+              <select data-finder-league>
+                <option value="men" selected>Boys' or men's games</option>
+                <option value="women">Girls' or women's games</option>
+                <option value="mixed">Mixed games</option>
+              </select>
+            </label>
+          </div>
+          <div class="finder__result">
+            <p aria-live="polite" data-finder-result></p>
+            <button class="btn btn--dark btn--sm" type="button" data-finder-apply>Use this size</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="size-visual" data-reveal style="--d:.1s" aria-label="Selected size preview">
+        <div class="size-visual__stage">
+          <span class="size-visual__ring" aria-hidden="true"></span>
+          <svg class="size-visual__ball" data-size-ball viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#cg-ball" width="200" height="200"/></svg>
+          <span class="size-visual__floor" aria-hidden="true"></span>
+        </div>
+        <p class="size-visual__name" data-size-name>Size 7</p>
+        <p class="size-visual__dims" data-size-dims>29.5 in · 75 cm · 620 g</p>
+        <p class="size-visual__note">Dashed ring shows a size 7 for scale.</p>
+      </aside>
+
+      <div class="table-wrap sizes__table" data-reveal>
+        <table class="size-table">
+          <caption>Size guide by age and league</caption>
+          <thead><tr><th scope="col">Size</th><th scope="col">Circumference</th><th scope="col">Weight</th><th scope="col">Typical players</th></tr></thead>
+          <tbody>
+            <tr data-size-row="5"><th scope="row">5</th><td>27.5 in · 70 cm</td><td>470 g</td><td>Ages 9 to 11, all players</td></tr>
+            <tr data-size-row="6"><th scope="row">6</th><td>28.5 in · 72.4 cm</td><td>540 g</td><td>Women and girls 12+, boys 12 to 14</td></tr>
+            <tr data-size-row="7"><th scope="row">7</th><td>29.5 in · 75 cm</td><td>620 g</td><td>Men and boys 15+</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BOUNCE TEST ============ -->
+  <section class="section section--slate bounce" id="bounce" aria-labelledby="bounce-title">
+    <div class="wrap">
+      <div class="bounce__head" data-reveal>
+        <div>
+          <p class="kicker">Bounce test</p>
+          <h2 class="h2" id="bounce-title">Day 30 bounces like day one.</h2>
+          <p class="lede">We dropped a Pro and a generic composite ball from 1.8 m every day for a month, after 400 dribbles of wear each day. Here is how high they came back.</p>
+        </div>
+        <div class="surface-toggle surface-toggle--sm" role="group" aria-label="Test surface" data-surface-toggle>
+          <button type="button" data-surface-value="indoor" aria-pressed="true">Hardwood</button>
+          <button type="button" data-surface-value="outdoor" aria-pressed="false">Asphalt</button>
+        </div>
+      </div>
+
+      <div class="bounce__grid">
+        <div class="chart-card" data-chart-card data-reveal>
+          <div class="chart-card__top">
+            <ul class="legend">
+              <li><span class="swatch swatch--pro" aria-hidden="true"></span>Courtgrain Pro, average of 12</li>
+              <li><span class="swatch swatch--gen" aria-hidden="true"></span>Generic composite, average of 12</li>
+            </ul>
+            <p class="chart-readout" data-chart-readout></p>
+          </div>
+          <div class="chart-box" data-chart-box>
+            <svg class="chart" data-chart role="img" aria-labelledby="chart-title chart-desc" width="720" height="340" viewBox="0 0 720 340">
+              <title id="chart-title">Rebound height over 30 days</title>
+              <desc id="chart-desc" data-chart-desc></desc>
+              <defs>
+                <linearGradient id="chart-area-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#E2661E" stop-opacity=".35"/>
+                  <stop offset="1" stop-color="#E2661E" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <g data-chart-grid></g>
+              <path class="chart__area" data-chart-area fill="url(#chart-area-grad)"/>
+              <path class="chart__line chart__line--gen" data-chart-gen pathLength="1"/>
+              <path class="chart__line chart__line--pro" data-chart-pro pathLength="1"/>
+              <line class="chart__scrub" data-chart-scrub/>
+              <circle class="chart__dot chart__dot--gen" r="6" data-chart-dot-gen/>
+              <circle class="chart__dot chart__dot--pro" r="7" data-chart-dot-pro/>
+            </svg>
+          </div>
+          <div class="scrub">
+            <label for="scrub-day">Inspect a day</label>
+            <input id="scrub-day" type="range" min="0" max="30" step="1" value="30" data-scrub>
+          </div>
+          <details class="data-table">
+            <summary>View data table</summary>
+            <div class="table-wrap" data-chart-table></div>
+          </details>
+        </div>
+
+        <div class="stats" data-reveal style="--d:.12s">
+          <p class="stat stat--hi"><span class="stat__v"><span data-stat="pro-keep">97</span>%</span><span class="stat__k">Bounce the Pro keeps after 30 days</span></p>
+          <p class="stat"><span class="stat__v"><span data-stat="gen-keep">83</span>%</span><span class="stat__k">What the generic ball keeps</span></p>
+          <p class="stat"><span class="stat__v">+<span data-stat="gap">20.4</span> <small>cm</small></span><span class="stat__k">Higher rebound on day 30</span></p>
+          <p class="stat__method">Method: 12 balls of each type at 8 psi and 21 °C, rebound filmed at 240 fps. Courtgrain test lab, March 2026.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REVIEWS ============ -->
+  <section class="section section--cream reviews" id="reviews" aria-labelledby="reviews-title">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <p class="kicker">Reviews</p>
+        <h2 class="h2" id="reviews-title">Coaches buy it twice.</h2>
+        <p class="lede">Verified reviews from coaches, trainers and players who run it on both kinds of court.</p>
+      </header>
+
+      <div class="reviews__layout">
+        <aside class="rating-summary" data-reveal aria-label="Rating summary">
+          <p class="rating-summary__score">4.8</p>
+          <span class="stars" data-rating="5" role="img" aria-label="Rated 4.8 out of 5"></span>
+          <p class="rating-summary__count">Based on 2,316 verified reviews</p>
+          <ul class="dist">
+            <li><span>5 stars</span><span class="dist__bar"><span style="--v:.84"></span></span><span>84%</span></li>
+            <li><span>4 stars</span><span class="dist__bar"><span style="--v:.12"></span></span><span>12%</span></li>
+            <li><span>3 stars</span><span class="dist__bar"><span style="--v:.03"></span></span><span>3%</span></li>
+            <li><span>2 stars</span><span class="dist__bar"><span style="--v:.01"></span></span><span>1%</span></li>
+            <li><span>1 star</span><span class="dist__bar"><span style="--v:0"></span></span><span>0%</span></li>
+          </ul>
+        </aside>
+
+        <div class="reviews__main">
+          <div class="reviews__bar">
+            <div class="filter" role="group" aria-label="Filter reviews" data-review-filter>
+              <button type="button" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" data-filter="coach" aria-pressed="false">Coaches</button>
+              <button type="button" data-filter="player" aria-pressed="false">Players</button>
+            </div>
+            <p class="reviews__count" data-review-count aria-live="polite">Showing 6 reviews</p>
+          </div>
+
+          <ul class="review-grid" data-review-grid>
+            <li class="review" data-role="coach" data-reveal>
+              <div class="review__top"><span class="stars stars--sm" data-rating="5" role="img" aria-label="Rated 5 out of 5"></span><span class="tag tag--wood">Indoor</span></div>
+              <blockquote><p>We go through balls fast with two practices a day. Six months in, the Pro still has its pebble and the girls stopped asking for the old leather ones.</p></blockquote>
+              <div class="review__who"><span class="avatar" data-seed="3" aria-hidden="true"></span><span><strong>Dana Okafor, head coach</strong><span class="review__role">Riverside Lynx U16 girls</span></span></div>
+              <span class="review__badge">Verified buyer · Mar 2026</span>
+            </li>
+            <li class="review" data-role="player" data-reveal style="--d:.06s">
+              <div class="review__top"><span class="stars stars--sm" data-rating="5" role="img" aria-label="Rated 5 out of 5"></span><span class="tag tag--concrete">Outdoor</span></div>
+              <blockquote><p>I play on cracked asphalt five nights a week. My last ball went bald in eight weeks. This one still grips when the court is dusty.</p></blockquote>
+              <div class="review__who"><span class="avatar" data-seed="7" aria-hidden="true"></span><span><strong>Mateo Lindqvist, point guard</strong><span class="review__role">Harbor Park pickup games</span></span></div>
+              <span class="review__badge">Verified buyer · Feb 2026</span>
+            </li>
+            <li class="review" data-role="coach" data-reveal style="--d:.12s">
+              <div class="review__top"><span class="stars stars--sm" data-rating="5" role="img" aria-label="Rated 5 out of 5"></span><span class="tag tag--wood">Indoor</span></div>
+              <blockquote><p>The channels are deep enough that young players feel the seams under their fingertips. Shooting form got cleaner within a week.</p></blockquote>
+              <div class="review__who"><span class="avatar" data-seed="11" aria-hidden="true"></span><span><strong>Priya Raman, skills trainer</strong><span class="review__role">Eastgate Hoops Academy, youth program</span></span></div>
+              <span class="review__badge">Verified buyer · Jan 2026</span>
+            </li>
+            <li class="review" data-role="player" data-reveal>
+              <div class="review__top"><span class="stars stars--sm" data-rating="4" role="img" aria-label="Rated 4 out of 5"></span><span class="tag tag--wood">Indoor</span></div>
+              <blockquote><p>Great grip out of the box, no break-in. One star off because it felt a little tacky for the first couple of days.</p></blockquote>
+              <div class="review__who"><span class="avatar" data-seed="5" aria-hidden="true"></span><span><strong>Jalen Price, shooting guard</strong><span class="review__role">Northfield varsity team</span></span></div>
+              <span class="review__badge">Verified buyer · Mar 2026</span>
+            </li>
+            <li class="review" data-role="coach" data-reveal style="--d:.06s">
+              <div class="review__top"><span class="stars stars--sm" data-rating="5" role="img" aria-label="Rated 5 out of 5"></span><span class="tag tag--concrete">Outdoor</span></div>
+              <blockquote><p>We bought four team bundles for outdoor camps. Zero peeling claims all summer, and the mesh bag survived riding in a truck bed every day.</p></blockquote>
+              <div class="review__who"><span class="avatar" data-seed="2" aria-hidden="true"></span><span><strong>Tomás Aguilar, director</strong><span class="review__role">Calloway summer rec league</span></span></div>
+              <span class="review__badge">Verified buyer · Sep 2025</span>
+            </li>
+            <li class="review" data-role="player" data-reveal style="--d:.12s">
+              <div class="review__top"><span class="stars stars--sm" data-rating="4" role="img" aria-label="Rated 4 out of 5"></span><span class="tag tag--concrete">Outdoor</span></div>
+              <blockquote><p>Bounce is true on concrete and it does not get slick in the heat. I just wish it came in a darker colorway.</p></blockquote>
+              <div class="review__who"><span class="avatar" data-seed="9" aria-hidden="true"></span><span><strong>Keisha Brandt, 3x3 player</strong><span class="review__role">Dockside Cages, outdoor courts</span></span></div>
+              <span class="review__badge">Verified buyer · Aug 2025</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GUARANTEE ============ -->
+  <section class="section section--orange guarantee" id="guarantee" aria-labelledby="guarantee-title">
+    <div class="wrap guarantee__grid">
+      <div class="seal" data-reveal aria-hidden="true">
+        <svg viewBox="0 0 200 200" focusable="false">
+          <defs><path id="seal-path" d="M100 100m-79 0a79 79 0 1 1 158 0a79 79 0 1 1-158 0"/></defs>
+          <circle cx="100" cy="100" r="97" fill="#1A1210"/>
+          <circle cx="100" cy="100" r="64" fill="#F6EEE3"/>
+          <circle cx="100" cy="100" r="58" fill="none" stroke="#E2661E" stroke-width="2" stroke-dasharray="3 5"/>
+          <text class="seal__ring"><textPath href="#seal-path">NO-PEEL GUARANTEE · COVER · SEAMS · BLADDER ·</textPath></text>
+          <text class="seal__big" x="100" y="108" text-anchor="middle">365</text>
+          <text class="seal__small" x="100" y="130" text-anchor="middle">DAYS</text>
+        </svg>
+      </div>
+      <div class="guarantee__copy">
+        <header data-reveal>
+          <p class="kicker kicker--ink">1-year no-peel guarantee</p>
+          <h2 class="h2" id="guarantee-title">If it peels in year one, it's on us.</h2>
+        </header>
+        <ol class="steps">
+          <li data-reveal><span class="steps__n" aria-hidden="true">01</span><h3>Spot a peel</h3><p>Lifting panel, split channel or bald patch, any time in the first 365 days.</p></li>
+          <li data-reveal style="--d:.08s"><span class="steps__n" aria-hidden="true">02</span><h3>Send one photo</h3><p>Upload it from your order page. No receipt hunting, no shipping the old ball back.</p></li>
+          <li data-reveal style="--d:.16s"><span class="steps__n" aria-hidden="true">03</span><h3>Get a new ball</h3><p>A replacement leaves our warehouse within 48 hours.</p></li>
+        </ol>
+        <p class="guarantee__fine">Covers peeling, delamination, channel separation and bladder leaks from normal play on any surface. Punctures and dog bites are on you.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BUNDLE ============ -->
+  <section class="section section--ink bundle" id="bundle" aria-labelledby="bundle-title">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <p class="kicker">Team bundle</p>
+        <h2 class="h2" id="bundle-title">Kit out the whole team.</h2>
+        <p class="lede">Six Pros, a dual-action pump and a ventilated bag, priced for coaches who buy once and play all season.</p>
+      </header>
+
+      <div class="bundle__grid">
+        <article class="offer" data-reveal aria-labelledby="offer-single-title">
+          <svg class="offer__ball" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#cg-ball" width="200" height="200"/></svg>
+          <h3 class="offer__title" id="offer-single-title">Single ball</h3>
+          <p class="offer__sub">Courtgrain Pro, any size</p>
+          <p class="offer__price" data-price-current>$69</p>
+          <label class="field field--dark">
+            <span class="field__label">Size</span>
+            <select data-size-select>
+              <option value="5">Size 5</option>
+              <option value="6">Size 6</option>
+              <option value="7" selected>Size 7</option>
+            </select>
+          </label>
+          <button class="btn btn--ghost btn--block" type="button" data-add="single"><span class="btn__label">Add to cart</span></button>
+          <ul class="ticks">
+            <li>Free shipping over $60</li>
+            <li>30-day returns</li>
+            <li>1-year no-peel guarantee</li>
+          </ul>
+        </article>
+
+        <article class="offer offer--featured" data-reveal style="--d:.1s" aria-labelledby="offer-bundle-title">
+          <span class="offer__badge">Best value for teams</span>
+          <div class="offer__split">
+            <div class="offer__art" aria-hidden="true">
+              <svg viewBox="0 0 360 240" focusable="false">
+                <defs>
+                  <pattern id="mesh" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <path d="M0 0H10M0 0V10" stroke="#F6EEE3" stroke-opacity=".32" stroke-width="1.3"/>
+                  </pattern>
+                  <linearGradient id="pump-grad" x1="0" x2="1">
+                    <stop offset="0" stop-color="#D9CDBD"/><stop offset=".5" stop-color="#F6EEE3"/><stop offset="1" stop-color="#BFB1A0"/>
+                  </linearGradient>
+                </defs>
+                <ellipse cx="170" cy="226" rx="150" ry="10" fill="#000" opacity=".35"/>
+                <use href="#cg-ball" x="22" y="34" width="78" height="78"/>
+                <use href="#cg-ball" x="90" y="18" width="80" height="80"/>
+                <use href="#cg-ball" x="160" y="34" width="78" height="78"/>
+                <use href="#cg-ball" x="24" y="112" width="76" height="76"/>
+                <use href="#cg-ball" x="92" y="120" width="76" height="76"/>
+                <use href="#cg-ball" x="160" y="112" width="76" height="76"/>
+                <path d="M14 76Q130 60 246 76L236 214Q130 226 24 214Z" fill="#2F4858" fill-opacity=".62"/>
+                <path d="M14 76Q130 60 246 76L236 214Q130 226 24 214Z" fill="url(#mesh)"/>
+                <path d="M14 76Q130 60 246 76" fill="none" stroke="#F2C14E" stroke-width="5" stroke-linecap="round"/>
+                <path d="M128 70q-6 18 4 34" fill="none" stroke="#F2C14E" stroke-width="3" stroke-linecap="round"/>
+                <rect x="290" y="66" width="30" height="150" rx="9" fill="url(#pump-grad)"/>
+                <rect x="303" y="34" width="5" height="34" fill="#9C8D7C"/>
+                <rect x="280" y="26" width="50" height="12" rx="6" fill="#E2661E"/>
+                <rect x="282" y="208" width="46" height="10" rx="5" fill="#1A1210"/>
+                <circle cx="305" cy="110" r="11" fill="#1A1210"/>
+                <path d="M305 110l5-6" stroke="#F2C14E" stroke-width="2" stroke-linecap="round"/>
+                <path d="M290 190c-30 6-30 30-48 26" fill="none" stroke="#1A1210" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="offer__body">
+              <h3 class="offer__title" id="offer-bundle-title">Team bundle</h3>
+              <ul class="lines">
+                <li><span data-b-balls-label>6 × Courtgrain Pro, size 7</span><span data-b-balls>$414</span></li>
+                <li><span>Dual-action pump with gauge</span><span data-b-pump>$29</span></li>
+                <li><span>Ventilated mesh bag, holds 6</span><span data-b-bag>$49</span></li>
+              </ul>
+              <div class="anchor">
+                <p class="anchor__was"><span>If bought separately</span> <s data-b-separate>$492</s></p>
+                <p class="anchor__now"><span data-b-price>$349</span><span class="save" data-b-save>Save $143</span></p>
+                <p class="anchor__per" data-b-per>Works out to $58 a ball, pump and bag included.</p>
+              </div>
+              <div class="offer__controls">
+                <label class="field field--dark">
+                  <span class="field__label">Ball size</span>
+                  <select data-bundle-size>
+                    <option value="5">Size 5</option>
+                    <option value="6">Size 6</option>
+                    <option value="7" selected>Size 7</option>
+                  </select>
+                </label>
+                <div class="field field--dark">
+                  <span class="field__label" id="qty-label">Bundles</span>
+                  <div class="stepper" role="group" aria-labelledby="qty-label">
+                    <button type="button" data-qty-step="-1" aria-label="Fewer bundles">−</button>
+                    <input type="number" inputmode="numeric" min="1" max="20" value="1" aria-labelledby="qty-label" data-qty>
+                    <button type="button" data-qty-step="1" aria-label="More bundles">+</button>
+                  </div>
+                </div>
+              </div>
+              <div class="offer__total">
+                <p><span>Total</span> <strong data-b-total>$349</strong></p>
+                <button class="btn btn--primary btn--block" type="button" data-add="bundle"><span class="btn__label">Add bundle to cart</span></button>
+              </div>
+              <p class="offer__note">Ships in one box within 24 hours.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section section--cream faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq__grid">
+      <div class="faq__side" data-reveal>
+        <p class="kicker">FAQ</p>
+        <h2 class="h2" id="faq-title">Questions before tip-off.</h2>
+        <div class="contact-card">
+          <p class="contact-card__title">Still deciding?</p>
+          <p>Our team desk replies within two hours on weekdays.</p>
+          <a class="btn btn--dark btn--sm" href="mailto:teams@courtgrain.example">Email the team desk</a>
+        </div>
+      </div>
+      <div class="accordion" data-accordion data-reveal style="--d:.1s">
+        <div class="acc">
+          <h3><button type="button" aria-expanded="false" aria-controls="faq-1" id="faq-1-btn">Can one ball really play indoors and outdoors?<span class="acc__icon" aria-hidden="true"></span></button></h3>
+          <div class="acc__panel" id="faq-1" role="region" aria-labelledby="faq-1-btn"><div><p>Yes. The composite cover is softer than rubber, so it feels close to leather on hardwood, but it is bonded over an abrasion-hardened layer that takes asphalt. Most of our players use the same ball for both all season.</p></div></div>
+        </div>
+        <div class="acc">
+          <h3><button type="button" aria-expanded="false" aria-controls="faq-2" id="faq-2-btn">Will the pebbling wear smooth on asphalt?<span class="acc__icon" aria-hidden="true"></span></button></h3>
+          <div class="acc__panel" id="faq-2" role="region" aria-labelledby="faq-2-btn"><div><p>It wears, but slowly. In our 1,200-hour abrasion test the outdoor pebble lost 0.2 mm of height. If a bald patch shows up within a year, the no-peel guarantee covers it.</p></div></div>
+        </div>
+        <div class="acc">
+          <h3><button type="button" aria-expanded="false" aria-controls="faq-3" id="faq-3-btn">What pressure should I use?<span class="acc__icon" aria-hidden="true"></span></button></h3>
+          <div class="acc__panel" id="faq-3" role="region" aria-labelledby="faq-3-btn"><div><p>7.5 to 8.5 psi. Indoors most players like 8; outdoors, drop to 7.5 for a softer touch on hard ground. The pump in the team bundle has a built-in gauge.</p></div></div>
+        </div>
+        <div class="acc">
+          <h3><button type="button" aria-expanded="false" aria-controls="faq-4" id="faq-4-btn">How does the no-peel guarantee work?<span class="acc__icon" aria-hidden="true"></span></button></h3>
+          <div class="acc__panel" id="faq-4" role="region" aria-labelledby="faq-4-btn"><div><p>For 365 days from delivery, if the cover peels, a panel lifts or a channel separates, send us one photo. We ship a new ball within 48 hours.</p></div></div>
+        </div>
+        <div class="acc">
+          <h3><button type="button" aria-expanded="false" aria-controls="faq-5" id="faq-5-btn">Can I mix sizes in a team bundle?<span class="acc__icon" aria-hidden="true"></span></button></h3>
+          <div class="acc__panel" id="faq-5" role="region" aria-labelledby="faq-5-btn"><div><p>Bundles ship in one size so the price stays simple. Need mixed sizes for a club? Email the team desk and we will put together a quote.</p></div></div>
+        </div>
+        <div class="acc">
+          <h3><button type="button" aria-expanded="false" aria-controls="faq-6" id="faq-6-btn">How fast does it ship?<span class="acc__icon" aria-hidden="true"></span></button></h3>
+          <div class="acc__panel" id="faq-6" role="region" aria-labelledby="faq-6-btn"><div><p>Orders placed before 2 pm ship the same day. Standard delivery takes 3 to 5 business days and is free on orders over $60.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="wrap cta__grid">
+      <div class="cta__copy" data-reveal>
+        <h2 class="cta__title" id="cta-title">Hardwood at six.<br><span>Asphalt at nine.</span></h2>
+        <p class="lede">One ball for practice, pickup and everything in between. Free shipping over $60, 30-day returns and a full year of no-peel cover.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#bundle" data-buy-label>Buy now</a>
+          <a class="btn btn--ghost" href="#sizes">Check my size</a>
+        </div>
+      </div>
+      <div class="cta__art" data-reveal style="--d:.1s" aria-hidden="true">
+        <div class="cta__floor"><span class="cta__wood"></span><span class="cta__concrete"></span></div>
+        <svg class="cta__ball" viewBox="0 0 200 200" focusable="false"><use href="#cg-ball" width="200" height="200"/></svg>
+        <span class="cta__shadow"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <a class="brand" href="#main" aria-label="Courtgrain home">
+        <svg class="brand__mark" viewBox="0 0 200 200" aria-hidden="true"><use href="#cg-ball" width="200" height="200"/></svg>
+        <span class="brand__word">Courtgrain</span>
+      </a>
+      <p>Composite basketballs for players who don't pick their court.</p>
+    </div>
+    <nav class="footer__col" aria-label="Shop">
+      <p class="footer__h">Shop</p>
+      <a href="#bundle">Single ball</a>
+      <a href="#bundle">Team bundle</a>
+      <a href="#sizes">Size guide</a>
+    </nav>
+    <nav class="footer__col" aria-label="Support">
+      <p class="footer__h">Support</p>
+      <a href="#faq">Shipping</a>
+      <a href="#faq">Returns</a>
+      <a href="#guarantee">No-peel claim</a>
+    </nav>
+    <form class="footer__news" data-news novalidate>
+      <p class="footer__h">Court notes</p>
+      <p class="footer__news-copy">Drills, restocks and the occasional free ball. Twice a month.</p>
+      <label class="sr-only" for="news-email">Email address</label>
+      <div class="news-row">
+        <input id="news-email" type="email" placeholder="you@example.com" autocomplete="email" required data-news-input>
+        <button class="btn btn--primary btn--sm" type="submit">Subscribe</button>
+      </div>
+      <p class="news-msg" data-news-msg aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="wrap footer__base">
+    <p>© 2026 Courtgrain Athletics. A fictional brand made for this demo.</p>
+    <p><a href="#main">Back to top</a></p>
+  </div>
+</footer>
+
+<div class="buybar" data-buybar role="region" aria-label="Quick buy">
+  <svg class="buybar__ball" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#cg-ball" width="200" height="200"/></svg>
+  <label class="sr-only" for="buybar-size">Ball size</label>
+  <select id="buybar-size" class="buybar__select" data-size-select>
+    <option value="5">Size 5</option>
+    <option value="6">Size 6</option>
+    <option value="7" selected>Size 7</option>
+  </select>
+  <span class="buybar__price" data-price-current>$69</span>
+  <button class="btn btn--primary btn--sm" type="button" data-add="single" aria-label="Add to cart"><span class="btn__label">Add</span></button>
+</div>
+
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+<p class="sr-only" data-sr-status aria-live="polite"></p>
+
+<script src="page-basketball-indoor-outdoor.js"></script>
+</body>
+</html>

@@ -214,5 +214,12 @@
       "The shipped screen textures show the Portuguese version of the demo app, so the hand-over to the English HTML is visible until they are re-shot.",
       "Not run in a browser by the author of this package: everything here was read from the source code and from demos/README.md. That includes the hand-written click and scroll drivers that replaced the animation library."
     ]
-  }
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Quorvik Hub",
+    "Balvio",
+    "Velto CRM",
+    "Aurora Metalworks"
+  ]
 }

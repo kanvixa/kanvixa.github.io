@@ -1,0 +1,131 @@
+{
+  "slug": "page-vsl-course-launch",
+  "title": "Video Sales Letter Course Page",
+  "kind": "page",
+  "category": "Digital Product",
+  "description": "A complete video sales letter landing page for an online course. A canvas-drawn faux class autoplays muted with kinetic captions, chapters and a sound prompt, and the offer button unlocks at 0:45. Below it come the promise, a modules accordion, the instructor, an animated bonus stack whose total climbs before the anchor price is struck and the launch price slams in, a guarantee seal, a reviews carousel, an evergreen countdown, an FAQ, a final call to action and a sticky mobile buy bar.",
+  "tags": [
+    "landing-page",
+    "vsl",
+    "sales-page",
+    "online-course",
+    "countdown",
+    "canvas",
+    "pricing",
+    "accordion",
+    "carousel",
+    "web-audio"
+  ],
+  "tier": {
+    "value": "XL",
+    "reason": "Full landing page with eleven parts: a canvas video player with its own timeline, a scrubber, chapters, a synthesized audio bed and an unlock gate; a timed bonus stack with a counter tween; two accordions; a carousel; a shared countdown; a sticky bar; and a mobile menu."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/page-vsl-course-launch/",
+    "files": [
+      "index.html",
+      "page-vsl-course-launch.css",
+      "page-vsl-course-launch.js",
+      "pt.js"
+    ],
+    "note": "Markup in index.html, all styles in page-vsl-course-launch.css, all behavior in page-vsl-course-launch.js (classic script loaded at the end of body). pt.js and the shared ../i18n.js only provide the Portuguese translation. The only external request is the Bricolage Grotesque stylesheet from Google Fonts. The countdown deadline is stored in localStorage under 'tarivell-launch-deadline' when storage is available; the page works without it."
+  },
+  "files": [
+    {
+      "path": "pages/{{brand}}/page-vsl-course-launch.tsx",
+      "from": "index.html",
+      "role": "the page markup: SVG sprite, promo bar, nav, hero with the VSL player and side rail, promise, modules, instructor, offer, guarantee, reviews, countdown band, FAQ, final CTA, footer, sticky buy bar and toast (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-vsl-course-launch.css",
+      "from": "page-vsl-course-launch.css",
+      "role": "custom properties, component styles, the pc-* keyframes and the reduced-motion block, scoped to the page root (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-vsl-course-launch.controller.ts",
+      "from": "page-vsl-course-launch.js",
+      "role": "an init(root) function that runs the countdown, unlock gate, VSL player, transcript, accordions, bonus stack, seal, carousel, nav, sticky bar, checkout toast and reveal, and returns a destroy() that removes every listener, observer, timer, animation frame and the AudioContext"
+    },
+    {
+      "path": "pages/{{brand}}/page-vsl-course-launch.pt.ts",
+      "from": "pt.js",
+      "role": "the Brazilian Portuguese strings, moved into the project's i18n system; skip when the project is English only"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Bricolage Grotesque (Google Fonts)",
+      "version": "Google Fonts css2, variable axes opsz 12..96 and wght 500..800",
+      "license": "SIL Open Font License 1.1",
+      "url": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+    }
+  ],
+  "props": [
+    { "name": "--ink / --ink-2 / --ink-3 / --ink-4", "where": "page-vsl-course-launch.css, :root", "type": "CSS color", "default": "#0B0B12 / #11111b / #181826 / #232338", "note": "Page background and card surfaces. --ink is coupled with PALETTE.ink in the script." },
+    { "name": "--paper / --muted / --dim", "where": "page-vsl-course-launch.css, :root", "type": "CSS color", "default": "#F4F4F8 / #ADADC2 / #8f8fa8", "note": "Text colors. --paper is coupled with PALETTE.paper." },
+    { "name": "--sun / --sun-ink / --coral / --sky", "where": "page-vsl-course-launch.css, :root", "type": "CSS color", "default": "#FFD23F / #1a1500 / #FF4D6D / #3A86FF", "note": "--sun is the dominant accent. Coupled with PALETTE.sun, PALETTE.coral and PALETTE.sky in the script and with literal hex values in the inline SVGs (brand mark, arrow, seal, portrait, final note)." },
+    { "name": "--font-display / --font-body", "where": "page-vsl-course-launch.css, :root", "type": "font stack", "default": "\"Bricolage Grotesque\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif / ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif", "note": "--font-display is coupled with DISPLAY_FONT, which the canvas uses." },
+    { "name": "--wrap / --gutter / --radius / --section-y", "where": "page-vsl-course-launch.css, :root", "type": "CSS length", "default": "1200px / clamp(16px,4vw,40px) / 20px / clamp(64px,8vw,112px)" },
+    { "name": "--nav-h", "where": "page-vsl-course-launch.css, :root", "type": "CSS length", "default": "64px", "note": "Also drives html scroll-padding-top and the sticky offsets of .modules__intro and .summary." },
+    { "name": "--side-w", "where": "page-vsl-course-launch.css, :root", "type": "CSS length", "default": "380px", "note": "Maximum width of the hero side rail (chapters and unlock)." },
+    { "name": "--ghost-bonus / --ghost-price / --ghost-blur", "where": "page-vsl-course-launch.css, :root", "type": "number / number / CSS length", "default": ".38 / .32 / 5px", "note": "How visible waiting bonuses and the launch price are before the stack animation reaches them." },
+    { "name": "--ease-out / --ease-spring", "where": "page-vsl-course-launch.css, :root", "type": "cubic-bezier", "default": "cubic-bezier(.16,1,.3,1) / cubic-bezier(.34,1.56,.64,1)" },
+    { "name": "VIDEO_SECONDS", "where": "page-vsl-course-launch.js", "type": "number (s)", "default": "120", "note": "Length of the faux class. Coupled with the last CAPTIONS entry and the last data-seek value." },
+    { "name": "PROGRESS_CURVE", "where": "page-vsl-course-launch.js", "type": "number", "default": "2.2", "note": "Above 1 the progress bar runs ahead early and slows down later; the scrubber maps back through the inverse curve." },
+    { "name": "UNLOCK_AT", "where": "page-vsl-course-launch.js", "type": "number (s)", "default": "45", "note": "Coupled with the markup text 'The offer unlocks at 0:45 of the class.' and its pt.js entry." },
+    { "name": "WORD_STEP / WORD_IN / LINE_FADE", "where": "page-vsl-course-launch.js", "type": "number (s)", "default": "0.14 / 0.38 / 0.35", "note": "Caption word stagger, word entrance and line fade-out." },
+    { "name": "CAPTION_Y / CAPTION_Y_NARROW / NARROW_CANVAS", "where": "page-vsl-course-launch.js", "type": "number / number / number (px)", "default": "0.6 / 0.56 / 520", "note": "Below NARROW_CANVAS the caption moves up and the chapter chip and watermark are not drawn." },
+    { "name": "AUDIO_BED_GAIN", "where": "page-vsl-course-launch.js", "type": "number", "default": "0.035", "note": "Volume of the synthesized chord when sound is on." },
+    { "name": "DPR_CAP", "where": "page-vsl-course-launch.js", "type": "number", "default": "2" },
+    { "name": "LAUNCH_WINDOW_MS / DEADLINE_KEY", "where": "page-vsl-course-launch.js", "type": "number (ms) / string", "default": "((23 * 60 + 47) * 60 + 12) * 1000 (85,632,000) / 'tarivell-launch-deadline'", "note": "Evergreen window per browser that restarts when it ends. Coupled with the static 23:47:12 in both [data-countdown] elements and the 23 / 47 / 12 in the [data-cd] clock." },
+    { "name": "BONUS_LEAD_MS / BONUS_STAGGER_MS / COUNTER_MS / STRIKE_DELAY_MS / SLAM_DELAY_MS", "where": "page-vsl-course-launch.js", "type": "number (ms)", "default": "150 / 480 / 560 / 350 / 500", "note": "Bonus stack choreography: first landing, gap between bonuses, each counter climb, pause before the anchor strike, pause before the price slam." },
+    { "name": "TOAST_MS", "where": "page-vsl-course-launch.js", "type": "number (ms)", "default": "3600" },
+    { "name": "PALETTE", "where": "page-vsl-course-launch.js", "type": "object", "default": "{ ink: '#0B0B12', sun: '#FFD23F', coral: '#FF4D6D', paper: '#F4F4F8', sky: '#3A86FF' }", "note": "Canvas colors; keep in sync with the CSS custom properties." },
+    { "name": "DISPLAY_FONT", "where": "page-vsl-course-launch.js", "type": "string", "default": "'\"Bricolage Grotesque\", ui-sans-serif, system-ui, sans-serif'" },
+    { "name": "BRAND / PRESENTER", "where": "page-vsl-course-launch.js", "type": "string / object", "default": "'Tarivell' / { initials: 'LN', name: 'Lia Navarro', role: 'Founder, Tarivell' }", "note": "Drawn on the canvas (watermark, presenter badge). Coupled with the brand and instructor text in the markup." },
+    { "name": "CAPTIONS", "where": "page-vsl-course-launch.js", "type": "array of { t, text }", "default": "15 lines from t: 0 to t: 112", "note": "Words between asterisks are drawn on a highlight block; the transcript strips the asterisks. Each text needs a pt.js entry with the asterisks kept." },
+    { "name": "data-seek", "where": "index.html, .chapter buttons", "type": "number (s)", "default": "0, 24, 48, 72, 96", "note": "Coupled with the .chapter__time labels (0:00, 0:24, 0:48, 1:12, 1:36)." },
+    { "name": "data-value", "where": "index.html, [data-bonus] items", "type": "number (dollars)", "default": "497, 397, 347, 447, 252 (sum 1940)", "note": "The script sums them for the counter. The sum is also written as text in the offer heading ('worth $1,940'), the .sr-only summary, the initial [data-total] and pt.js." },
+    { "name": "Launch price text", "where": "index.html", "type": "text", "default": "$297, 12 x $29.70, regular price $397", "note": "Not a variable: repeated in the summary card, sr-only summary, sticky bar, countdown band, FAQ, final CTA and pt.js; change every occurrence together." }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the VSL does not autoplay and shows a still first frame with the first caption fully drawn; if the visitor presses play, the timeline advances but the background glows do not drift, the presenter rings stay still and each caption appears as a whole line without the word entrance. The bonus stack is never armed: all bonuses, the struck $1,940 anchor and the $297 price are shown in their final state and the 'Replay the stack' button is hidden. Scroll reveals are skipped, smooth scrolling is turned off in CSS and in the script's scrollIntoView and scrollBy calls, and the countdown digits update without the tick animation. The seal rotation, the pulsing dots, the play-button ring, the sound-prompt nudge and the unlock shine are removed; every other animation and transition is shortened to 0.01ms.",
+    "other": [
+      "Skip link to #main, header, nav (Primary and Footer labels), main and footer landmarks; every section is labelled by its heading.",
+      "Mobile menu button exposes aria-expanded and aria-controls; Escape closes the open menu and returns focus to the button.",
+      "Player controls are native buttons whose aria-label follows state (Play/Pause, Turn sound on/off, Play the class/Watch again); the scrubber is a native range input with aria-label 'Video position' and an aria-valuetext in m:ss. The canvas is aria-hidden and the full caption text is available in a 'Read the transcript' details element.",
+      "The current chapter button gets aria-current='true'.",
+      "The locked offer button uses aria-disabled with aria-describedby pointing at the note, which tells the visitor how long remains; the skip button unlocks it, scrolls to the offer and moves focus to the offer heading (tabindex='-1').",
+      "Accordion triggers sit inside h3 elements with aria-expanded and aria-controls; panels are role='region' labelled by their trigger. The 'Expand all' button updates its label and aria-expanded.",
+      "The animated price block is aria-hidden and a .sr-only sentence states the total value and both prices.",
+      "Countdown band uses role='timer' with an aria-label; the checkout toast is role='status' with aria-live='polite'.",
+      "The reviews track is keyboard focusable (tabindex='0'); the arrow buttons get aria-disabled at either end. Star ratings are role='img' with 'Rated 5 out of 5' or 'Rated 4 out of 5'.",
+      ":focus-visible draws a 3px #3A86FF outline across the page."
+    ],
+    "gaps": [
+      "Not tested with a screen reader.",
+      "Outside reduced motion the VSL autoplays muted on load; it can be paused, but the seal rotation and the pulsing dots have no pause control (the seal only pauses off screen).",
+      "The countdown is evergreen: it restarts per browser when it reaches zero, so the urgency it shows is not real until the deadline is enforced on a server.",
+      "Without JavaScript the transcript is empty, the mobile menu cannot open, the sticky buy bar never appears and the countdown shows a fixed 23:47:12.",
+      "The canvas captions themselves are not exposed to assistive technology; only the transcript carries the text."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Tarivell",
+    "Tarivell Studio",
+    "Lia Navarro",
+    "Renata Paiva",
+    "Tomás Ilha",
+    "Aiyana Brooks",
+    "Kenji Mori-Alves",
+    "Dalia Ferraz",
+    "Owen Castell",
+    "Proposal Template Vault",
+    "Project Pricing Calculator",
+    "Client Call Scripts",
+    "Private Critique Circle",
+    "Portfolio Teardown"
+  ]
+}

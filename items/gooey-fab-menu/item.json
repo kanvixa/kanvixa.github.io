@@ -1,0 +1,225 @@
+{
+  "slug": "gooey-fab-menu",
+  "title": "Gooey Floating Action Menu",
+  "kind": "animation",
+  "category": "Micro-Interactions",
+  "description": "A floating action button whose actions split off as drops of liquid. Each drop stretches a bridge that thins and snaps under an SVG goo filter, and on close the bridges reach out again and swallow the drops back. The demo shows three layouts: a radial burst with a liquid tether to the hovered action, a vertical stack with sliding labels, and a fused liquid toolbar of formatting toggles. All three have keyboard menu navigation and a calm reduced-motion mode.",
+  "tags": [
+    "fab",
+    "floating-action-button",
+    "menu",
+    "gooey",
+    "svg-filter",
+    "spring-physics",
+    "micro-interaction",
+    "keyboard",
+    "vanilla-js"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "One reusable class with spring physics, three layout geometries, snapping bridges, menu keyboard handling and a reduced-motion mode. It is an interactive component, not a full scene."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/gooey-fab-menu/",
+    "files": [
+      "index.html",
+      "gooey-fab-menu.css",
+      "gooey-fab-menu.js",
+      "pt.js"
+    ],
+    "note": "The shared #gfab-goo SVG filter and the markup of the three menus are in index.html. Component styles are in the 'Gooey FAB menu' block of gooey-fab-menu.css; the other rules style the demo stage and mock app surfaces. gooey-fab-menu.js creates one GooeyMenu per [data-gfab] and ends with demo-only wiring that formats the document phrase. pt.js holds the Portuguese strings. The only external request is the Bricolage Grotesque stylesheet from Google Fonts, used by stage headings only."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/gooey-fab-engine.ts",
+      "from": "gooey-fab-menu.js",
+      "role": "the exported GooeyMenu class with its constants, LAYOUTS, GEOMETRY and spring helpers, without the auto-init loop and the demo formatting wiring (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/gooey-fab-menu.tsx",
+      "from": "index.html",
+      "role": "a component that renders one .gfab root (toggle, menu items, toast), creates a GooeyMenu on it after mount and calls destroy() on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/gooey-fab-filter.tsx",
+      "from": "index.html",
+      "role": "the hidden .gfab-defs SVG holding filter #gfab-goo, rendered once per document"
+    },
+    {
+      "path": "components/{{brand}}/gooey-fab-menu.css",
+      "from": "gooey-fab-menu.css",
+      "role": "the .gfab rules, calm-mode rules, .gfab-defs and the reduced-motion overrides for .gfab__plus, .gfab__swap, .gfab__label and .gfab__toast, plus the tokens they read (--white, --plum, --ease-out, --ease-spring, --font-body)"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Bricolage Grotesque (Google Fonts, opsz 12..96, wght 600..800)",
+      "version": "Google Fonts CSS2 API, current release",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+    }
+  ],
+  "props": [
+    {
+      "name": "data-layout",
+      "where": "index.html, .gfab root",
+      "type": "'radial' | 'up' | 'toolbar'",
+      "default": "'radial' (unknown values fall back to radial)",
+      "note": "radial: main blob at bottom center, items on an arc. up: main blob at bottom right, items stacked upward. toolbar: main blob at bottom left, items in a row to the right."
+    },
+    {
+      "name": "data-open / data-current",
+      "where": "index.html, .gfab root",
+      "type": "boolean attribute / item index",
+      "default": "absent (closed) / -1",
+      "note": "data-current is applied only when data-open is present and the index is in range. All three demo menus start open, and the radial one starts with data-current=\"2\"."
+    },
+    {
+      "name": "data-tether",
+      "where": "index.html, .gfab root",
+      "type": "'true' | absent",
+      "default": "absent",
+      "note": "When 'true', the current (hovered or focused) item keeps a liquid link of width BRIDGE_HOLD to the main blob. The radial demo uses it."
+    },
+    {
+      "name": "data-close-on-select",
+      "where": "index.html, .gfab root",
+      "type": "'false' | absent",
+      "default": "absent (menuitem clicks close the menu)",
+      "note": "menuitemcheckbox items never close the menu."
+    },
+    {
+      "name": "data-gfab-scope",
+      "where": "index.html, ancestor of .gfab",
+      "type": "boolean attribute",
+      "default": "absent (scope is document.documentElement)",
+      "note": "A pointerdown inside the scope but outside the menu closes it."
+    },
+    {
+      "name": "data-toast / data-action / role=\"menuitemcheckbox\" + aria-checked",
+      "where": "index.html, .gfab__item",
+      "type": "string / string / ARIA",
+      "default": "none",
+      "note": "data-toast text is shown in .gfab__toast for TOAST_MS. data-action is sent in the gfab:select event. Checkbox items flip aria-checked and recolor to their 'on' fill."
+    },
+    {
+      "name": "gfab:select",
+      "where": "gooey-fab-menu.js, GooeyMenu.select()",
+      "type": "CustomEvent, bubbles",
+      "default": "detail { index, action, checked }",
+      "note": "checked is null for menuitem items and a boolean for menuitemcheckbox items."
+    },
+    {
+      "name": "--gfab-main / --gfab-main-2 / --gfab-ink",
+      "where": "gooey-fab-menu.css, .gfab",
+      "type": "CSS color",
+      "default": "#FF5C8A / #FFB86B / #1B1033",
+      "note": "Main blob gradient and toggle icon color. The two blob colors are read once when the menu is created."
+    },
+    {
+      "name": "--gfab-label-bg / --gfab-label-ink",
+      "where": "gooey-fab-menu.css, .gfab",
+      "type": "CSS color",
+      "default": "#FFFFFF / #1B1033"
+    },
+    {
+      "name": "--fill / --fill-on / --ink (per item), --gfab-item-fill / --gfab-item-fill-on / --gfab-item-ink (per menu)",
+      "where": "index.html inline styles, read by fillOf() and .gfab__item",
+      "type": "CSS color",
+      "default": "unset; the item fill falls back to --gfab-main, the 'on' fill to the base fill, and the ink to --gfab-ink",
+      "note": "Fills are read at creation and again when a checkbox item is toggled."
+    },
+    {
+      "name": "--gfab-fab-size / --gfab-hit / --gfab-blob",
+      "where": "gooey-fab-menu.css, .gfab; rewritten by measure()",
+      "type": "CSS length",
+      "default": "60px / 46px / 46px",
+      "note": "Written by the script from the layout scale. Hit areas never go below MIN_HIT."
+    },
+    {
+      "name": "LAYOUTS",
+      "where": "gooey-fab-menu.js",
+      "type": "object",
+      "default": "radial { fab: 30, item: 23, radius: 112, from: 162, to: 18, stagger: 40, order: 'forward' }; up { fab: 30, item: 22, firstGap: 20, gap: 14, stagger: 50, order: 'reverse' }; toolbar { fab: 28, item: 21, firstGap: 18, gap: 3, stagger: 40, order: 'reverse' }",
+      "note": "Radii, gaps and arc angles are in px and degrees, stagger is in ms. The toolbar gap of 3 is what keeps its items fused into one liquid bar."
+    },
+    {
+      "name": "EDGE / SIDE_ROOM / LABEL_ROOM / MIN_SCALE / MIN_HIT",
+      "where": "gooey-fab-menu.js",
+      "type": "number",
+      "default": "24 / 12 / 40 / 0.72 / 40",
+      "note": "Layouts shrink to fit the container, but never below MIN_SCALE."
+    },
+    {
+      "name": "OPEN_SPRING / CLOSE_SPRING / MAIN_SPRING / ITEM_SCALE_SPRING",
+      "where": "gooey-fab-menu.js",
+      "type": "{ k, zeta }",
+      "default": "{ k: 340, zeta: 0.5 } / { k: 420, zeta: 0.8 } / { k: 380, zeta: 0.3 } / { k: 420, zeta: 0.38 }"
+    },
+    {
+      "name": "SNAP_AT / CAPTURE_AT / BRIDGE_START / BRIDGE_SNAP / BRIDGE_HOLD / BRIDGE_OVERLAP / CAPTURE_WIDTH / STRETCH_CURVE",
+      "where": "gooey-fab-menu.js",
+      "type": "number",
+      "default": "0.72 / 0.6 / 0.8 / 11 / 12 / 6 / 0.6 / 0.8",
+      "note": "BRIDGE_SNAP and BRIDGE_HOLD (px) are coupled to the #gfab-goo filter in index.html (stdDeviation 8, alpha row 0 0 0 18 -7), which erases necks under about 8 px. Change them together."
+    },
+    {
+      "name": "EXTEND_RATE / RETRACT_RATE / WIDTH_RATE",
+      "where": "gooey-fab-menu.js",
+      "type": "number per second",
+      "default": "12 / 24 / 12"
+    },
+    {
+      "name": "OPEN_KICK / CLOSE_KICK / SNAP_RECOIL / SNAP_BULGE / PRESS_KICK / SELECT_KICK",
+      "where": "gooey-fab-menu.js",
+      "type": "number (scale units per second)",
+      "default": "2.6 / 1.8 / 0.9 / 2.2 / 2.4 / 3"
+    },
+    {
+      "name": "HOVER_SCALE / PRESS_SCALE / CURRENT_SCALE / ICON_HIDE / ICON_FADE",
+      "where": "gooey-fab-menu.js",
+      "type": "number",
+      "default": "1.06 / 0.92 / 1.14 / 0.55 / 0.6"
+    },
+    {
+      "name": "TOAST_MS",
+      "where": "gooey-fab-menu.js",
+      "type": "number (ms)",
+      "default": "2400"
+    },
+    {
+      "name": "SELECTOR / SCOPE_SELECTOR / FILTER_ID",
+      "where": "gooey-fab-menu.js",
+      "type": "string",
+      "default": "'[data-gfab]' / '[data-gfab-scope]' / 'gfab-goo'",
+      "note": "FILTER_ID must match the id of the filter element in the page."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "When prefers-reduced-motion: reduce matches, checked at start and live on change, each menu gets the class gfab--calm. The spring loop never runs and every state change jumps straight to its resting state. The gooey item blobs and bridges are hidden. Each action becomes a plain colored circle at its final position that fades in with a 0.22s opacity transition, staggered 40 ms per item. The current item gets a white ring, and the main blob's hover and press scale change without a spring. The plus and icon-swap rotations, the label slide and the toast slide jump instead of animating; only their opacity fades over 0.2s. The demo scrim fades over 0.2s and the formatted phrase changes instantly. Neither mode has any infinite motion.",
+    "other": [
+      "The toggle is a native button with aria-haspopup=\"menu\", aria-expanded and aria-controls. The list uses role=\"menu\" with aria-orientation, and items use role=\"menuitem\" or role=\"menuitemcheckbox\" with aria-checked.",
+      "Enter or Space on the toggle opens the menu and moves focus to the first item. ArrowDown or ArrowUp on the toggle does the same. Inside the menu the arrow keys move with wrap-around (ArrowUp and ArrowRight move forward in the vertical stack), Home and End jump to the ends, and Escape closes the menu and returns focus to the toggle.",
+      "Items have tabindex=\"-1\" and the menu is inert while closed where inert is supported. Focus leaving the menu closes it, and closing moves focus back to the toggle when it was inside the menu.",
+      "Toast messages go to a role=\"status\" element. Decorative SVGs and the mock app content are aria-hidden.",
+      ":focus-visible draws a 2px white outline with a 4px offset on the toggle and on every item.",
+      "Each item's accessible name is its visible label text. Labels are dark #1B1033 on white or white on #120A26."
+    ],
+    "gaps": [
+      "Without JavaScript the menu does not work and the buttons are not positioned; there is no no-script fallback.",
+      "In browsers without the inert property, closed items stay in the accessibility tree; only pointer-events: none blocks them.",
+      "In browsers without :has() the demo scrim behind an open menu does not appear.",
+      "Toggling a checkbox item announces nothing beyond its aria-checked change; only items with data-toast show a status message.",
+      "On browsers that only support MediaQueryList.addListener, the reduced-motion listener is not removed by destroy().",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Trevolo",
+    "Scrivetta",
+    "Lena",
+    "Marta"
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "slug": "page-music-festival",
+  "title": "Music Festival Landing Page",
+  "kind": "page",
+  "category": "Landing Pages",
+  "description": "A complete landing page for a fictional three-day lakeside electronic music festival, with an SVG sunset horizon whose equalizer bars pulse at 124 BPM without any audio. It includes a live countdown, a tiered lineup grid that jumps to each artist's set, a day-tabbed schedule timeline with stage filters and starred sets, an interactive SVG site map with popovers, ticket steppers with a live order total and a simulated checkout, an FAQ accordion and a newsletter form with validation.",
+  "tags": [
+    "landing-page",
+    "music-festival",
+    "event",
+    "schedule",
+    "countdown",
+    "interactive-map",
+    "ticketing",
+    "svg-animation",
+    "dark",
+    "vivid"
+  ],
+  "tier": {
+    "value": "XL",
+    "reason": "Full page with nine interactive modules (nav, animated SVG horizon, countdown, marquee, lineup, schedule timeline and agenda, site map popover, ticket calculator, newsletter) sharing one data set and one teardown."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/page-music-festival/",
+    "files": [
+      "index.html",
+      "page-music-festival.css",
+      "page-music-festival.js",
+      "pt.js"
+    ],
+    "note": "Markup in index.html, all styles in page-music-festival.css, all behavior in page-music-festival.js (one IIFE bound to [data-festival], with an AbortController and a teardown list run on pagehide). The only external request is the Unbounded font from Google Fonts. pt.js and the shared ../i18n.js are the storefront translation layer; the script falls back to identity when window.kxT is missing."
+  },
+  "files": [
+    {
+      "path": "pages/{{brand}}/page-music-festival.tsx",
+      "from": "index.html",
+      "role": "the page markup (nav, hero SVG, marquee band, lineup, schedule shell, site map SVG and zone data, tickets, FAQ, footer) as a component that runs the behavior module in an effect and calls its destroy function on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-music-festival.css",
+      "from": "page-music-festival.css",
+      "role": "all page styles, keyframes and the reduced-motion block, with the global html, body and utility rules scoped under the page root"
+    },
+    {
+      "path": "pages/{{brand}}/page-music-festival.data.ts",
+      "from": "page-music-festival.js",
+      "role": "the option constants and the STAGES, HEADLINERS and SETS data (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-music-festival.behavior.ts",
+      "from": "page-music-festival.js",
+      "role": "initNav, initHorizon, initCountdown, initBand, initReveal, initSchedule, initLineup, initMap, initTickets and initNewsletter, exported as one init function that takes the root element and returns a destroy function (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Unbounded (Google Fonts)",
+      "version": "Google Fonts css2 API, weights 500, 700 and 900, display=swap (the API serves no version number)",
+      "license": "SIL Open Font License 1.1",
+      "url": "https://fonts.google.com/specimen/Unbounded"
+    }
+  ],
+  "props": [
+    { "name": "ROOT_SELECTOR", "where": "page-music-festival.js", "type": "string", "default": "'[data-festival]'" },
+    { "name": "TEMPO_BPM", "where": "page-music-festival.js", "type": "number", "default": "124", "note": "Coupled with the .tempo__bpm text '124' and the band text '124 BPM horizon' in index.html." },
+    { "name": "EQ_BARS", "where": "page-music-festival.js", "type": "number", "default": "72", "note": "Bars created inside the [data-eq] group of the hero SVG." },
+    { "name": "EQ_MAX_HEIGHT / EQ_SPREAD", "where": "page-music-festival.js", "type": "number (SVG units)", "default": "230 / 360" },
+    { "name": "STATIC_BEAT_PHASE", "where": "page-music-festival.js", "type": "number 0 to 1", "default": "0.18", "note": "Beat phase of the still frame drawn on first paint and under reduced motion." },
+    { "name": "VIEW_WIDTH / HORIZON_Y / SUN_X / SUN_Y", "where": "page-music-festival.js", "type": "number (SVG units)", "default": "1600 / 600 / 1180 / 560", "note": "Must match the hero SVG viewBox (0 0 1600 900), the horizon line at y 600 and the sun, halo and glow circles at cx 1180, cy 560 in index.html." },
+    { "name": "DOORS_OPEN / FESTIVAL_END", "where": "page-music-festival.js", "type": "ISO 8601 date string", "default": "'2026-06-19T16:00:00+02:00' / '2026-06-22T02:00:00+02:00'", "note": "Coupled with the hidden sentence and the status line 'until doors open · Friday 16:00 CEST' in the countdown markup." },
+    { "name": "PREVIEW_LEAD_MS", "where": "page-music-festival.js", "type": "number (ms)", "default": "((23 * 24 + 7) * 60 + 42) * 60 * 1000 (23 days 7 h 42 min)", "note": "Demo only: after FESTIVAL_END the countdown runs from this lead instead of resting at zero. Set to 0 in production." },
+    { "name": "DAY_START_HOUR / DAY_HOURS / SLOT_MINUTES", "where": "page-music-festival.js", "type": "number", "default": "14 / 12 / 30", "note": "DAY_HOURS * 60 / SLOT_MINUTES must equal the 24 columns of .sched__grid in the CSS; the hour lines in .sched__lines use calc(100% / 12), tied to DAY_HOURS." },
+    { "name": "SUNSET", "where": "page-music-festival.js", "type": "'HH:MM' string", "default": "'22:14'", "note": "Coupled with the band text 'Sunset 22:14'." },
+    { "name": "BOOKING_FEE / CURRENCY", "where": "page-music-festival.js", "type": "number / ISO 4217 code", "default": "4.5 / 'EUR'", "note": "Coupled with the '€4.50 booking fee' sentence and the € prices written in the tier markup." },
+    { "name": "CHECKOUT_HOLD_MS", "where": "page-music-festival.js", "type": "number (ms)", "default": "900", "note": "Duration of the simulated checkout loading state." },
+    { "name": "FLASH_MS", "where": "page-music-festival.js", "type": "number (ms)", "default": "1800", "note": "Removes .is-flash; the sd-flash keyframe lasts 1.6s in the CSS." },
+    { "name": "STAGES / HEADLINERS / SETS", "where": "page-music-festival.js", "type": "arrays", "default": "3 stages (sunfield, tidepool, hollow with closedNote), 3 headliners, 24 sets as [day, stage, start, end, artist, genre]", "note": "Times before 12:00 count as the night after. Lineup data-artist values must match SETS artist names exactly; stage ids must match the data-stage filter buttons and the .sw--, .sched__stage-- and .set-- classes." },
+    { "name": "data-price / data-max", "where": "index.html, each [data-tier]", "type": "number", "default": "84/8, 189/8, 249/8, 429/4", "note": "Keep the visible price, the input max attribute and the summary fine print in step." },
+    { "name": "--pink / --mint / --sun / --ink / --paper / --muted", "where": "page-music-festival.css, .sd", "type": "CSS color", "default": "#FF4FD8 / #2EF2C5 / #FFE14D / #120A2A / #F7F1FF / #CBC1E8", "note": "The hero and logo SVG gradients repeat these values as literal stop colors in index.html." },
+    { "name": "--nav-h", "where": "page-music-festival.css, .sd", "type": "CSS length", "default": "72px", "note": "html scroll-padding-top is 88px; change both together." },
+    { "name": "--display / --text", "where": "page-music-festival.css, .sd", "type": "font stack", "default": "\"Unbounded\",ui-sans-serif,system-ui,sans-serif / system stack" },
+    { "name": "--section-pad / --gutter / --wrap", "where": "page-music-festival.css, .sd", "type": "CSS length", "default": "clamp(64px,8vw,112px) / clamp(16px,4vw,48px) / min(1200px,100% - 2 * var(--gutter))" },
+    { "name": "--z", "where": "page-music-festival.css, .zone--* and .legend-btn--*", "type": "CSS color", "default": "sunfield #FFE14D, tidepool #2EF2C5, hollow #FF4FD8, camp #A897FF, market #FF9A62, wellness #8EF5B5, gate #F7F1FF, shuttle #7DC2FF", "note": "Zone and legend colors are declared separately and must match." },
+    { "name": "sd-marquee duration", "where": "page-music-festival.css, .band__track", "type": "CSS time", "default": "40s" }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce every animation and transition inside .sd is removed in CSS, smooth scrolling is not enabled, the sun does not rise, the marquee band stands still and the Pause motion button is hidden. The script never starts the horizon animation frame loop and draws one still equalizer frame at STATIC_BEAT_PHASE; scroll reveals are skipped so all content is visible at once; countdown digits update every second without the tick keyframe; the map popover opens without its entrance animation; jumps from the lineup and the map to the schedule scroll instantly; a set reached from the lineup gets a static 3px sun-colored ring for FLASH_MS instead of the pulse. Switching the setting while the page is open stops the loop and reveals any hidden content.",
+    "other": [
+      "Skip link to #main, header, nav (Main and Footer), main and footer landmarks; every section is labelled by its heading.",
+      "Mobile menu toggle exposes aria-expanded; Escape closes it and returns focus to the toggle. The link of the section in view gets aria-current.",
+      "Day tabs follow the tabs pattern with roving tabindex and ArrowLeft, ArrowRight, Home and End; stage filters and star buttons use aria-pressed; each star is labelled by 'Save to my plan' plus the artist name; the starred count is announced in a polite live region.",
+      "Map zones are focusable SVG groups with role=button that open on Enter or Space; the legend buttons mirror them with aria-expanded and aria-controls. The popover closes on Escape (focus returns to the trigger), on its close button and on a pointer press outside it.",
+      "Ticket steppers have labelled buttons and inputs, set aria-disabled at the limits, clamp typed values to 0 through data-max, and the total is a polite live region; the checkout button uses aria-disabled while the basket is empty and aria-busy while holding, with the result in a role=status element.",
+      "The countdown is a role=timer with a hidden sentence stating the opening date and time zone; the newsletter form marks invalid input with aria-invalid and reports the result in a polite live region tied by aria-describedby.",
+      "The horizon animation pauses with the Pause motion button, when the hero leaves the viewport and when the tab is hidden; the marquee pauses off screen and with the same button; the countdown interval stops while the tab is hidden.",
+      "FAQ uses native details and summary. :focus-visible draws a 3px #2EF2C5 outline. Body text is #F7F1FF or #CBC1E8 on #120A2A (calculated contrast above 10:1); dark #120A2A labels sit on the pink and mint buttons.",
+      "Artist, stage and brand names carry translate=\"no\"; decorative SVG, marquee and art layers are aria-hidden."
+    ],
+    "gaps": [
+      "Outside reduced motion the horizon and the marquee run until the Pause motion button is pressed; the countdown digits keep changing every second in every mode.",
+      "Without JavaScript the schedule grid stays empty, the countdown shows zeros, the mobile menu cannot open and the map popover cannot open.",
+      "Map zones are SVG <g> elements with role=button; support for this varies between browsers and assistive technologies.",
+      "The checkout is simulated: it shows a hold message and takes no payment.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Solvarra Drift",
+    "Solvarra Drift Collective",
+    "Drift VIP",
+    "Lake Varra",
+    "Varra station",
+    "Norhaven",
+    "Sunfield",
+    "Tidepool",
+    "The Hollow",
+    "Drift Camp",
+    "Ember Market",
+    "Grove Wellness",
+    "Halvoryn Static",
+    "Mirevale",
+    "Oro & the Vantides",
+    "Cassia Moor",
+    "Neon Fathom",
+    "Tessaract Bloom",
+    "Juno Ferro",
+    "Glassveil Kids",
+    "Saltwater Arcade",
+    "Pale Signal",
+    "Sandeli Club",
+    "Ama Rosette",
+    "Kip Varga",
+    "Mosswire",
+    "Quill Kahale",
+    "Fenn & Ivo",
+    "Static Orchard",
+    "Dusk Arcana",
+    "Velvet Parallax",
+    "Marigold Loop",
+    "Yelena Brisk",
+    "Sora Delacroix",
+    "Rhea Solberg",
+    "Tinman Coast"
+  ]
+}

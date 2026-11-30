@@ -1,0 +1,275 @@
+{
+  "slug": "page-fitness-app",
+  "title": "Fitness App Landing Page",
+  "kind": "page",
+  "category": "Landing Pages",
+  "description": "A dark landing page for a fictional heart-rate training app. A live ECG trace runs between the sections and climbs from 72 to 168 BPM whenever a call to action is hovered or keyboard-focused. Choosing Strength, Endurance or Mobility recolors the page and swaps the phone mockup's workout screen, the program carousel and the highlighted coach. The page also has a sticky navigation with a mobile menu, a stats count-up, a monthly/yearly pricing toggle, a FAQ accordion and a validated newsletter form.",
+  "tags": [
+    "landing-page",
+    "fitness",
+    "heart-rate",
+    "canvas",
+    "carousel",
+    "pricing-toggle",
+    "accordion",
+    "dark-theme",
+    "svg-illustration",
+    "vanilla-js"
+  ],
+  "tier": {
+    "value": "XL",
+    "reason": "A full landing page with nine blocks (nav, hero, goals, programs, stats, coaches, pricing, FAQ, final CTA) and a footer. It runs a synthetic ECG signal drawn on five canvases, one goal state that drives the phone screen, carousel, coaches and accent color, and six other interactive widgets with teardown."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/page-fitness-app/",
+    "files": [
+      "index.html",
+      "page-fitness-app.css",
+      "page-fitness-app.js",
+      "pt.js"
+    ],
+    "note": "Markup, the SVG sprite and the drawn avatars are in index.html, all styles are in page-fitness-app.css, and all behavior and the per-goal content (GOALS) are in page-fitness-app.js. pt.js holds the Portuguese dictionary for the storefront's shared ../i18n.js, which is not part of the item. The script falls back to plain English when window.kxT is missing. The only external request is the Archivo font from Google Fonts."
+  },
+  "files": [
+    {
+      "path": "pages/{{brand}}/page-fitness-app.tsx",
+      "from": "index.html",
+      "role": "the page component: SVG sprite, sticky nav, hero with phone mockup, goals, programs, stats, coaches, pricing, FAQ, final CTA and footer markup, with a ref on the .pw root (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-fitness-app.client.ts",
+      "from": "page-fitness-app.js",
+      "role": "the options constants, the GOALS content and an init(root) function holding the signal, canvas loop, goal, carousel, billing, count-up, reveal, nav, FAQ and newsletter logic; returns { destroy, setGoal } (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-fitness-app.css",
+      "from": "page-fitness-app.css",
+      "role": "all page styles, the @property --goal registration and the pw-* keyframes; the @property rule and keyframes must stay global"
+    },
+    {
+      "path": "pages/{{brand}}/page-fitness-app.pt.ts",
+      "from": "pt.js",
+      "role": "Brazilian Portuguese strings keyed by the English text; create only when the project has an i18n setup to plug them into"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Archivo (font)",
+      "version": "Google Fonts css2 API, variable axes wdth 62..125 and wght 400..900, display=swap",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Archivo"
+    }
+  ],
+  "props": [
+    {
+      "name": "data-goal",
+      "where": "index.html, the .pw root",
+      "type": "'strength' | 'endurance' | 'mobility'",
+      "default": "\"strength\"",
+      "note": "The initial goal. If the value is not a GOALS key, the script falls back to GOAL_DEFAULT. The checked radios in both goal groups and the markup of the phone screen match this value."
+    },
+    {
+      "name": "GOAL_DEFAULT",
+      "where": "page-fitness-app.js",
+      "type": "string",
+      "default": "'strength'"
+    },
+    {
+      "name": "GOALS",
+      "where": "page-fitness-app.js",
+      "type": "object keyed by goal",
+      "default": "strength, endurance, mobility; each has eyebrow, announce, phone {kicker, title, bpm, amp, zone, zoneIndex, pct, plabel, s0..s2l, tiz[5], next, nextMeta} and four programs {name, level, weeks, days, mins, desc, profile[12]}",
+      "note": "The keys must match the radio values of the hero-goal and goal groups, data-goal-card, data-coach-goal, the .pw[data-goal] color rules and the .goal--{key} classes. zoneIndex runs from 0 to 4. tiz holds five percentages. Profile levels run from 1 to 5 (bar height is level × 17 in a 96-unit viewBox)."
+    },
+    {
+      "name": "REST_BPM / SPIKE_BPM",
+      "where": "page-fitness-app.js",
+      "type": "number",
+      "default": "72 / 168",
+      "note": "REST_BPM is also written as the static text 72 in the five [data-bpm] spans of index.html, and as --page-beat .833s (60/72) in the CSS."
+    },
+    {
+      "name": "REST_AMP / SPIKE_AMP",
+      "where": "page-fitness-app.js",
+      "type": "number",
+      "default": "1 / 1.7"
+    },
+    {
+      "name": "RISE_RATE / FALL_RATE",
+      "where": "page-fitness-app.js",
+      "type": "number, per second",
+      "default": "5 / 1.2"
+    },
+    {
+      "name": "SAMPLE_RATE / HISTORY_SECONDS",
+      "where": "page-fitness-app.js",
+      "type": "number",
+      "default": "120 / 16",
+      "note": "HISTORY_SECONDS must cover the widest divider: 1920 px / PAGE_SPEED."
+    },
+    {
+      "name": "PAGE_SPEED / PHONE_SPEED",
+      "where": "page-fitness-app.js",
+      "type": "number, px per second",
+      "default": "140 / 64"
+    },
+    {
+      "name": "STEP_PX / MAX_DPR",
+      "where": "page-fitness-app.js",
+      "type": "number",
+      "default": "2 / 2"
+    },
+    {
+      "name": "PHONE_WOBBLE / WOBBLE_MS",
+      "where": "page-fitness-app.js",
+      "type": "number",
+      "default": "3 / 2200",
+      "note": "The phone readout drifts ±3 BPM around the goal's phone.bpm every 2.2 s."
+    },
+    {
+      "name": "BPM_TEXT_MS",
+      "where": "page-fitness-app.js",
+      "type": "number, ms",
+      "default": "250"
+    },
+    {
+      "name": "SWAP_MS",
+      "where": "page-fitness-app.js",
+      "type": "number, ms",
+      "default": "180",
+      "note": "Matches the .18s opacity and transform transition on .screen__swap in the CSS."
+    },
+    {
+      "name": "COUNT_MS",
+      "where": "page-fitness-app.js",
+      "type": "number, ms",
+      "default": "1600"
+    },
+    {
+      "name": "NEWS_DELAY_MS",
+      "where": "page-fitness-app.js",
+      "type": "number, ms",
+      "default": "700",
+      "note": "Simulated subscribe delay. No request is made."
+    },
+    {
+      "name": "data-count / data-decimals",
+      "where": "index.html, stats band",
+      "type": "number / integer",
+      "default": "2.4/1, 31/0, 4.9/1, 180/0"
+    },
+    {
+      "name": "data-monthly / data-yearly",
+      "where": "index.html, .price__amount and .plan__note",
+      "type": "number / string",
+      "default": "Starter 0/0; Pro 14/9.92; Crew 24/16.58; notes 'Billed monthly' / 'Billed $119 once a year' and 'Billed $199 once a year'",
+      "note": "The yearly price is the yearly total divided by 12, and 'Save up to 31%' is computed from the Crew pair."
+    },
+    {
+      "name": "--red / --blue / --yellow",
+      "where": "page-fitness-app.css, .pw",
+      "type": "CSS color",
+      "default": "#FF3B5C / #3A86FF / #FFD23F",
+      "note": "These are the goal colors for strength, endurance and mobility. The same values are also hard-coded in the @property --goal initial-value, the #pw-mark symbol, the avatar gradients, .trust__faces, .hero__bg and several rgba() shadows."
+    },
+    {
+      "name": "--accent / --on-accent",
+      "where": "page-fitness-app.css, .pw",
+      "type": "CSS color",
+      "default": "var(--red) / #08080C"
+    },
+    {
+      "name": "--goal",
+      "where": "page-fitness-app.css, registered with @property",
+      "type": "<color>",
+      "default": "var(--red); var(--blue) for [data-goal=\"endurance\"] and var(--yellow) for [data-goal=\"mobility\"]",
+      "note": "Interpolated over --goal-fade."
+    },
+    {
+      "name": "--bg / --bg-2 / --surface / --surface-2 / --text / --muted",
+      "where": "page-fitness-app.css, .pw",
+      "type": "CSS color",
+      "default": "#08080C / #0D0D14 / #13131C / #1A1A25 / #F5F3F7 / #A9A7B8"
+    },
+    {
+      "name": "--wrap / --gutter / --nav-h",
+      "where": "page-fitness-app.css, .pw",
+      "type": "CSS length",
+      "default": "1200px / clamp(16px, 4vw, 40px) / 72px"
+    },
+    {
+      "name": "--radius / --radius-lg / --section-y",
+      "where": "page-fitness-app.css, .pw",
+      "type": "CSS length",
+      "default": "20px / 28px / clamp(72px, 9vw, 120px)"
+    },
+    {
+      "name": "--carousel-fade",
+      "where": "page-fitness-app.css, .pw",
+      "type": "CSS length",
+      "default": "72px (40px at max-width 640px)"
+    },
+    {
+      "name": "--ease-out / --ease-spring",
+      "where": "page-fitness-app.css, .pw",
+      "type": "CSS easing",
+      "default": "cubic-bezier(.22, 1, .36, 1) / cubic-bezier(.34, 1.56, .64, 1)"
+    },
+    {
+      "name": "--goal-fade / --reveal-stagger",
+      "where": "page-fitness-app.css, .pw",
+      "type": "CSS time",
+      "default": ".6s / 90ms"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce, the CSS removes every animation inside .pw: the phone heart, the divider hearts, the eyebrow ping, the live-dot blink, the floating-card bob, the card entry and the price flip. It also cuts transitions to .01ms, shows all .reveal blocks, removes the hover lift on buttons, goal, coach and program cards, and does not set smooth scrolling on html. The script never starts the animation loop. Each trace is drawn once as a complete static line, the stats show their final values, scroll reveal is not armed, a goal change swaps the phone screen with no fade, and the carousel jumps without smooth scrolling. Hovering or keyboard-focusing a call to action still switches the dividers to a static 168 BPM trace and the red pill, then back to 72. If the preference changes while the page is open, the loop stops and the traces and reveals settle at once.",
+    "other": [
+      "A skip link to #main, then header, nav (labelled Main, Product, Company and Support), main and footer landmarks; every section is labelled by its heading.",
+      "The mobile menu button has aria-expanded and aria-controls, and its aria-label switches between Open menu and Close menu. Escape closes the menu and returns focus to the button, a pointer down outside closes it, and widening the viewport past 880 px closes it.",
+      "The goal choices are two native radio groups (hero segmented control and goal cards) kept in sync. A polite live region announces the goal change, for example 'Endurance selected. Programs and phone preview updated.'",
+      "The billing period is a native radio group inside a fieldset with a visually hidden legend.",
+      "The carousel is a labelled region. Its track is focusable for keyboard scrolling, the previous and next buttons use aria-disabled at the ends, and the dot buttons have a 'Show {name}' label and aria-current on the active program.",
+      "FAQ questions are buttons with aria-expanded and aria-controls, and each answer is a region labelled by its question; collapsed answers are visibility: hidden.",
+      "The newsletter input has a label. An invalid address sets aria-invalid and shows the error in a polite live message, and while submitting the form has aria-busy and the button is disabled.",
+      "The phone mockup is a single role=\"img\" with a description, and its inner screen is aria-hidden. The rating is a role=\"img\" labelled 'Rated 4.9 out of 5'. The ECG dividers, floating cards and decorative SVGs are aria-hidden.",
+      "Every focusable element shows a 2px white :focus-visible outline, and goal cards outline themselves through :has(:focus-visible).",
+      "Body text is #F5F3F7, and muted text #A9A7B8 on #08080C to #13131C has a calculated contrast above 7:1."
+    ],
+    "gaps": [
+      "Outside reduced motion, the CSS animations (floating-card bob, eyebrow ping, live-dot blink, heart beats) run forever even off screen, and there is no pause control. Only the canvas loop pauses when no trace or the final CTA is in view, or when the tab is hidden.",
+      "Without JavaScript the program carousel is empty, the mobile menu cannot be opened below 881 px, and the ECG canvases stay blank.",
+      "Without @property support the accent color switches instantly instead of fading; color-mix(), :has() and container query units are required for the intended look.",
+      "The newsletter form only simulates a request, and the footer links to #top are placeholders.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Pulsewave",
+    "Pulsewave Labs",
+    "Zoë Okafor",
+    "Théo Lindqvist",
+    "Inês Duarte",
+    "Caio Brandão",
+    "Starter",
+    "Pro",
+    "Crew",
+    "Lower Power",
+    "Lower Power 03",
+    "Upper Builder",
+    "Full-Body 5×5",
+    "Peak Strength",
+    "Threshold Builder",
+    "Threshold Builder 05",
+    "First 10K",
+    "Half Marathon Base",
+    "Row Engine",
+    "Hip Flow",
+    "Hip Flow 02",
+    "Spine Reset",
+    "Shoulder Freedom",
+    "Recovery Days"
+  ]
+}

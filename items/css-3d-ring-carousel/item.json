@@ -1,0 +1,221 @@
+{
+  "slug": "css-3d-ring-carousel",
+  "title": "3D Ring Carousel",
+  "kind": "animation",
+  "category": "3D CSS Effects",
+  "description": "Cards stand on a turning CSS 3D ring above a glossy floor. The front card steps forward with a gradient rim and a mirrored reflection, and it flips to a details back when clicked. Drag with fling, sideways wheel or Shift + wheel, arrow keys, prev and next buttons, three ring presets (8, 12 and 5 cards) and an optional auto-rotate all drive one rotation value eased in a requestAnimationFrame loop that stops when the ring settles.",
+  "tags": [
+    "carousel",
+    "3d",
+    "css-3d",
+    "ring",
+    "reflection",
+    "card-flip",
+    "drag",
+    "keyboard",
+    "autoplay"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "A component with real logic: an eased rotation loop, per-card scale, lift and dim computed from the angle, drag with fling, wheel, keyboard, roving focus, presets and pausable autoplay. Pure CSS 3D, no 3D library."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/css-3d-ring-carousel/",
+    "files": [
+      "index.html",
+      "css-3d-ring-carousel.css",
+      "css-3d-ring-carousel.js",
+      "pt.js"
+    ],
+    "note": "index.html holds the stage markup (presets, viewport, control bar, autoplay switch, live region) and loads Bricolage Grotesque from Google Fonts. The script builds every card with innerHTML from the MIXES array and draws the cover art as inline SVG. pt.js and ../i18n.js are the storefront translation layer and are not part of the port."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/css-3d-ring-carousel.tsx",
+      "from": "index.html + css-3d-ring-carousel.js",
+      "role": "the stage markup and an effect that calls createRingCarousel on the root element and calls the returned destroy() on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/css-3d-ring-carousel.data.ts",
+      "from": "css-3d-ring-carousel.js",
+      "role": "MIXES, the MOTIFS cover-art generators, rng, the two icon strings, waveSvg, the text helpers and cardMarkup (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/css-3d-ring-carousel.css",
+      "from": "css-3d-ring-carousel.css",
+      "role": "the @property --flip rule, the ring, floor, card, face, reflection and control styles, imported as global CSS"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Bricolage Grotesque",
+      "version": "Google Fonts css2, variable axes opsz 12..96 and wght 500..800",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+    }
+  ],
+  "props": [
+    {
+      "name": "SELECTOR",
+      "where": "css-3d-ring-carousel.js",
+      "type": "string",
+      "default": "'[data-ring-carousel]'",
+      "note": "The demo calls createRingCarousel on every match at load."
+    },
+    {
+      "name": "DEFAULT_PRESET",
+      "where": "css-3d-ring-carousel.js",
+      "type": "'gallery' | 'panorama' | 'spotlight'",
+      "default": "'gallery'",
+      "note": "The matching preset button in index.html starts with aria-pressed=\"true\"; change both together."
+    },
+    {
+      "name": "PRESETS",
+      "where": "css-3d-ring-carousel.js",
+      "type": "object of { count, cardVw, cardVwPhone, cardMax, tilt, scaleBack, dimMax }",
+      "default": "gallery { 8, 0.19, 0.54, 260, -7, 0.82, 0.62 }; panorama { 12, 0.15, 0.44, 210, -15, 0.86, 0.66 }; spotlight { 5, 0.21, 0.58, 290, -4, 0.74, 0.8 }",
+      "note": "count may not exceed MIXES.length (12) because cards come from MIXES.slice(0, count). The preset__meta labels in index.html (\"8 cards\", \"12 cards\", \"5 cards\") must match count."
+    },
+    {
+      "name": "MIXES",
+      "where": "css-3d-ring-carousel.js",
+      "type": "array of { title, mood, tracks, minutes, saves, updates, seed, motif, desc, c1, c2, c3, hl, art }",
+      "default": "12 fictional Ondaro mixes",
+      "note": "motif must be a key of MOTIFS (rings, sun, arcs, bars, track, waves, dots, blobs, petals, pulse, scan); each motif reads its own art color keys."
+    },
+    {
+      "name": "PHONE_MAX",
+      "where": "css-3d-ring-carousel.js",
+      "type": "number (px)",
+      "default": "600",
+      "note": "At or below this viewport width the preset's cardVwPhone replaces cardVw."
+    },
+    {
+      "name": "CARD_RATIO / CARD_MIN / HEIGHT_SHARE",
+      "where": "css-3d-ring-carousel.js",
+      "type": "number / number (px) / number",
+      "default": "1.42 / 132 / 0.64",
+      "note": "Card width is clamped between CARD_MIN and the preset's cardMax and limited by HEIGHT_SHARE of the stage height divided by CARD_RATIO."
+    },
+    {
+      "name": "REFLECTION_SHARE",
+      "where": "css-3d-ring-carousel.js",
+      "type": "number (card heights)",
+      "default": "0.36",
+      "note": "Room reserved under the card when the ring is centered vertically; raise it with --mirror-fade so the reflection is not clipped by the stage."
+    },
+    {
+      "name": "GAP_RATIO / LIFT_RATIO / FLOOR_MARGIN",
+      "where": "css-3d-ring-carousel.js",
+      "type": "number (card widths)",
+      "default": "0.14 / 0.14 / 0.7",
+      "note": "Gap between neighbours on the ring, how far the front card steps out, floor radius beyond the ring."
+    },
+    {
+      "name": "PERSPECTIVE_FACTOR / MIN_PERSPECTIVE",
+      "where": "css-3d-ring-carousel.js",
+      "type": "number / number (px)",
+      "default": "3.6 / 900",
+      "note": "--persp is max(MIN_PERSPECTIVE, ring radius × PERSPECTIVE_FACTOR)."
+    },
+    {
+      "name": "SETTLE_TAU / DRAG_TAU / INTRO_TAU",
+      "where": "css-3d-ring-carousel.js",
+      "type": "number (ms)",
+      "default": "120 / 28 / 340",
+      "note": "Time constants of the exponential easing after input, while dragging and for the opening spin."
+    },
+    {
+      "name": "INTRO_SPIN",
+      "where": "css-3d-ring-carousel.js",
+      "type": "number (steps)",
+      "default": "1.25",
+      "note": "How far the ring turns in on load and on every preset change (skipped with reduced motion)."
+    },
+    {
+      "name": "DRAG_THRESHOLD / FLING_MS / MAX_FLING_STEPS / VELOCITY_STALE_MS",
+      "where": "css-3d-ring-carousel.js",
+      "type": "number (px) / number (ms) / number / number (ms)",
+      "default": "6 / 260 / 3 / 90"
+    },
+    {
+      "name": "WHEEL_PX_PER_STEP / WHEEL_IDLE_MS",
+      "where": "css-3d-ring-carousel.js",
+      "type": "number (px) / number (ms)",
+      "default": "120 / 140"
+    },
+    {
+      "name": "AUTOPLAY_MS",
+      "where": "css-3d-ring-carousel.js",
+      "type": "number (ms)",
+      "default": "3200",
+      "note": "Delay between automatic steps; auto-rotate starts off."
+    },
+    {
+      "name": "ANNOUNCE_DELAY",
+      "where": "css-3d-ring-carousel.js",
+      "type": "number (ms)",
+      "default": "450"
+    },
+    {
+      "name": "--flip-duration / --ease-flip",
+      "where": "css-3d-ring-carousel.css, :root",
+      "type": "CSS time / easing",
+      "default": ".75s / cubic-bezier(.65, 0, .25, 1)",
+      "note": "--flip-duration also delays the visibility switch on the card back, so the details never pop mid-turn."
+    },
+    {
+      "name": "--mirror-gap / --mirror-strength / --mirror-fade",
+      "where": "css-3d-ring-carousel.css, :root",
+      "type": "CSS length / number 0 to 1 / percentage",
+      "default": "2px / .42 / 55%"
+    },
+    {
+      "name": "--bg / --ink / --muted / --violet / --pink / --cyan / --accent-strong",
+      "where": "css-3d-ring-carousel.css, :root",
+      "type": "CSS color / gradient",
+      "default": "#0A0A14 / #E0E0FF / #A6A6CC / #8B5CF6 / #F472B6 / #22D3EE / linear-gradient(135deg, #7C3AED, #BE185D)",
+      "note": "--bg is also the color of the depth-dimming overlay on far cards; --cyan is the focus outline and floor track color."
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the ring jumps straight to each new position with no easing, the opening spin and the drag fling are skipped, and the card flip and all button and switch transitions are instant. The Auto-rotate switch is turned off and disabled and the note \"Off with reduced motion\" appears under it. Drag still turns the ring one-to-one, and buttons, keys, wheel and clicks still work. A change of the preference while the page is open is followed live.",
+    "other": [
+      "The stage is a <section> labelled \"Curated mixes\" with aria-roledescription \"carousel\" set by the script.",
+      "Each card holds one <button> with roving tabindex: only the front card is in the tab order and carries aria-current=\"true\". Its aria-label gives title, mood, position (\"3 of 8\") and the action (Bring to front, Show details or Show cover). The visual faces and the reflection copies are aria-hidden; the back face is exposed only while that card is flipped.",
+      "With focus on a card, ArrowLeft and ArrowRight turn the ring and move focus to the new front card, Home and End jump to the first and last card, Escape turns a flipped card back, and Enter or Space flips the front card.",
+      "A polite live region announces the new title and position 450 ms after the front card changes; it is set to aria-live=\"off\" while auto-rotate runs.",
+      "Auto-rotate is off by default and pauses on hover, on keyboard focus inside the ring, during a drag, while a card is flipped, when the stage is off screen and when the tab is hidden.",
+      "Prev and next buttons have aria-labels and aria-controls; the preset buttons use aria-pressed inside a group labelled \"Ring layout\"; Auto-rotate is a role=\"switch\" button with aria-checked.",
+      "Every control shows a 2 to 3 px cyan :focus-visible outline; the focused card outlines its visible face through :has(), with an outline on the button itself as the fallback.",
+      "Muted text #A6A6CC on #0A0A14 has a calculated contrast of about 8:1; body text #E0E0FF is higher.",
+      "Only sideways wheel input or Shift + wheel turns the ring, and the stage uses touch-action: pan-y, so vertical page scrolling passes through.",
+      "The frame loop runs only while the ring is moving and stops when it settles; off screen the next frame snaps to the target. Listeners, observers, timers and the frame are released by destroy()."
+    ],
+    "gaps": [
+      "Browsers without @property support show the card flip as an instant switch.",
+      "Without JavaScript the ring and the caption stay empty.",
+      "Text on cards away from the front is dimmed by an overlay and is decorative; only the front card is meant to be read.",
+      "Without IntersectionObserver the loop does not know when the stage is off screen; without ResizeObserver the layout updates on window resize only.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Ondaro",
+    "Ondaro Mix",
+    "Deep Focus",
+    "Neon Night Drive",
+    "Sunday Slow Start",
+    "Late Shift Lo-fi",
+    "Tempo Run",
+    "Rain on Glass",
+    "Rooftop Golden Hour",
+    "Afterglow",
+    "Night Bloom",
+    "Strobe Grid",
+    "Blue Static",
+    "Morning Brew Jazz"
+  ]
+}

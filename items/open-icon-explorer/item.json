@@ -115,5 +115,7 @@
       "Tile size is the chosen icon size inside a fixed 60 to 72 px square; light icon colors on white were not measured for contrast.",
       "Not run in a browser by the author: the code was syntax-checked (node --check) and read against the vendored library source only."
     ]
-  }
+  },
+  "fictionalContent": false,
+  "inventedNames": []
 }

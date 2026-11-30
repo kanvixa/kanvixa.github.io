@@ -1,0 +1,216 @@
+{
+  "slug": "floating-glass-orbs",
+  "title": "Floating Glass Orbs",
+  "kind": "background",
+  "category": "Backgrounds",
+  "description": "Glossy translucent orbs float behind frosted glass cards, and the blur tints each card with the colors passing under it. Orbs near the pointer slide away on a damped spring and settle back. Three palettes (warm, cool, monochrome) show the effect behind a hero card, a tabbed status card and a quiet-hours switch, with a pause control, off-screen idling and a still reduced-motion mode.",
+  "tags": [
+    "background",
+    "glassmorphism",
+    "frosted-glass",
+    "backdrop-filter",
+    "orbs",
+    "spring-physics",
+    "pointer-interaction",
+    "css-animation",
+    "gradient"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "CSS orbs and two layered backdrop-filter surfaces, plus a per-field spring simulation for the pointer nudge, measured sizing, idling and full teardown."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/floating-glass-orbs/",
+    "files": [
+      "index.html",
+      "floating-glass-orbs.css",
+      "floating-glass-orbs.js",
+      "pt.js"
+    ],
+    "note": "Styles live in floating-glass-orbs.css. pt.js holds the Portuguese strings and the shared ../i18n.js is loaded by the demo page only. The only external request is the Bricolage Grotesque stylesheet from Google Fonts. The frost grain is an inline SVG data URI inside the CSS."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/floating-glass-orbs.css",
+      "from": "floating-glass-orbs.css",
+      "role": "tokens scoped to the component, field, orb and glass rules, the orb-float, glass-in and metric-in keyframes, the @supports fallback, breakpoints and the reduced-motion block (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/orb-sets.ts",
+      "from": "floating-glass-orbs.js",
+      "role": "ORB_SETS (warm, cool, mono) and the tuning constants NUDGE_REACH, NUDGE_MAX, SPRING_STIFFNESS, SPRING_DAMPING, REST_EPSILON, MAX_STEP, MAX_DEPTH_BLUR, ALPHA_FAR, ALPHA_RANGE"
+    },
+    {
+      "path": "components/{{brand}}/orb-field.tsx",
+      "from": "floating-glass-orbs.js",
+      "role": "a field component that renders the orb layer for one set and runs the logic of mountField() in an effect: --u measuring, spring nudge, card sheen, idle class, cleanup"
+    },
+    {
+      "path": "components/{{brand}}/glass-card.tsx",
+      "from": "index.html",
+      "role": "the frosted card shell: .glass with the aria-hidden .glass__rim and .glass__frost layers and a .glass__content slot for children"
+    },
+    {
+      "path": "components/{{brand}}/floating-glass-orbs-demo.tsx",
+      "from": "index.html",
+      "role": "the three demo fields and their cards, the motion toggle, the tablist and the quiet-hours switch (logic from bindMotionToggle, bindTabs and bindQuietSwitch in floating-glass-orbs.js)"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Bricolage Grotesque (Google Fonts)",
+      "version": "Google Fonts css2 API, axes opsz 12..96, weights 600 and 700",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+    }
+  ],
+  "props": [
+    {
+      "name": "ORB_SETS",
+      "where": "floating-glass-orbs.js",
+      "type": "object of orb arrays keyed warm, cool, mono",
+      "default": "6 warm, 5 cool, 5 mono orbs",
+      "note": "Each orb: x, y (center in % of the field), s (diameter in % of the field's mean side), d (depth 0 far to 1 near), t (float period in s), ax, ay (drift in % of the mean side), c (highlight, body, edge colors). The key must match the field's data-orb-field value, and the field's modifier class (.field--warm, .field--cool, .field--mono) supplies the matching --field-bg and --dot1 to --dot3."
+    },
+    {
+      "name": "NUDGE_REACH / NUDGE_MAX",
+      "where": "floating-glass-orbs.js",
+      "type": "number (fraction of the field's mean side)",
+      "default": "0.26 / 0.1",
+      "note": "Reach is added to the orb radius; the push is eased with smoothstep and scaled by 0.5 + 0.5 * depth."
+    },
+    {
+      "name": "SPRING_STIFFNESS / SPRING_DAMPING",
+      "where": "floating-glass-orbs.js",
+      "type": "number",
+      "default": "110 / 15",
+      "note": "Damping below 2 * sqrt(stiffness) (about 21 at the default) keeps the soft overshoot; change them together."
+    },
+    {
+      "name": "REST_EPSILON / MAX_STEP",
+      "where": "floating-glass-orbs.js",
+      "type": "number",
+      "default": "0.05 / 1 / 30",
+      "note": "Settle threshold in px and px/s; longest simulated frame in seconds. The animation frame loop stops once every orb has settled."
+    },
+    {
+      "name": "MAX_DEPTH_BLUR",
+      "where": "floating-glass-orbs.js",
+      "type": "number (px)",
+      "default": "5",
+      "note": "An orb's blur is (1 - d) * MAX_DEPTH_BLUR."
+    },
+    {
+      "name": "ALPHA_FAR / ALPHA_RANGE",
+      "where": "floating-glass-orbs.js",
+      "type": "number",
+      "default": "0.62 / 0.3",
+      "note": "An orb's opacity is ALPHA_FAR + d * ALPHA_RANGE (0.92 at depth 1)."
+    },
+    {
+      "name": "IDLE_CLASS",
+      "where": "floating-glass-orbs.js",
+      "type": "string",
+      "default": "'is-idle'",
+      "note": "Also styled in the CSS (.field.is-idle .orb pauses the float)."
+    },
+    {
+      "name": "FIELD_SELECTOR / LAYER_SELECTOR / CARD_SELECTOR",
+      "where": "floating-glass-orbs.js",
+      "type": "string",
+      "default": "'[data-orb-field]' / '[data-orb-layer]' / '.glass'"
+    },
+    {
+      "name": "COPY",
+      "where": "floating-glass-orbs.js",
+      "type": "object of strings",
+      "default": "pause 'Pause motion', resume 'Resume motion', quietOn, quietOff, chipOn 'Held until 8 AM', chipOff 'Delivering live'",
+      "note": "Strings written by the demo controls; each has an entry in pt.js."
+    },
+    {
+      "name": "--frost-blur / --frost-saturate / --frost-brightness",
+      "where": "floating-glass-orbs.css, :root",
+      "type": "CSS length / number / number",
+      "default": "28px / 1.9 / .62",
+      "note": "Backdrop filter of the card center; the brightness keeps text readable over bright orbs."
+    },
+    {
+      "name": "--frost-tint-top / --frost-tint-bottom",
+      "where": "floating-glass-orbs.css, :root",
+      "type": "CSS color",
+      "default": "rgba(15,12,41,.34) / rgba(15,12,41,.5)"
+    },
+    {
+      "name": "--rim-width / --rim-blur / --rim-saturate / --rim-brightness",
+      "where": "floating-glass-orbs.css, :root",
+      "type": "CSS length / CSS length / number / number",
+      "default": "10px / 3px / 2.4 / 1.2",
+      "note": "The frost is inset by --rim-width and its radius is --radius-card minus --rim-width."
+    },
+    {
+      "name": "--radius-field / --radius-card",
+      "where": "floating-glass-orbs.css, :root",
+      "type": "CSS length",
+      "default": "28px / 24px"
+    },
+    {
+      "name": "--card-w / --enter-delay",
+      "where": "floating-glass-orbs.css, .glass modifiers",
+      "type": "CSS length / CSS time",
+      "default": "440px fallback (warm 540px, cool and mono 420px) / 0ms (cool 120ms, mono 240ms)"
+    },
+    {
+      "name": "--field-min",
+      "where": "floating-glass-orbs.css, .field",
+      "type": "CSS length",
+      "default": "288px (warm 520px; at 900px and below 340px, warm 520px)"
+    },
+    {
+      "name": "--u",
+      "where": "floating-glass-orbs.css, .field (written by measure() in the script)",
+      "type": "CSS length",
+      "default": "6px until the script measures 1% of the field's mean side",
+      "note": "Orb size (--s) and float drift (--ax, --ay) are multiplied by it."
+    },
+    {
+      "name": "--ink / --indigo / --peach / --sky / --text / --muted",
+      "where": "floating-glass-orbs.css, :root",
+      "type": "CSS color",
+      "default": "#0F0C29 / #302B63 / #FF9A8B / #A1C4FD / #F6F4FF / #D6D3EE"
+    },
+    {
+      "name": "--ease-out / --ease-float",
+      "where": "floating-glass-orbs.css, :root",
+      "type": "CSS easing",
+      "default": "cubic-bezier(.22,1,.36,1) / cubic-bezier(.45,0,.55,1)"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the CSS removes the orb float, the card entrance and the tab panel fade, removes the transitions on the switch, its thumb, the buttons and the motion toggle, hides the Pause motion button and shows the note 'Reduced motion is on, so the orbs stay still.' The script marks every field is-idle, runs no spring loop, ignores the pointer nudge and keeps the card sheen at its default position. If the preference turns on while the page is open, the script resets every orb offset and the sheen.",
+    "other": [
+      "The orb layers are aria-hidden with pointer-events: none; the card rim and frost layers and all decorative SVGs are aria-hidden.",
+      "Each field is a section labelled by its visible tag (Warm set, Cool set, Monochrome set).",
+      "The Pause motion button pauses the float in every field; its visible label switches between Pause motion and Resume motion, and it is at least 44px tall.",
+      "Fields that are off screen (IntersectionObserver) or in a hidden tab get the is-idle class, which pauses the CSS float, and stop the spring loop.",
+      "The metric tabs follow the tabs pattern: role tablist, tab and tabpanel, roving tabindex, ArrowLeft, ArrowRight, Home and End; panels are focusable.",
+      "The quiet-hours control is a button with role switch and aria-checked, labelled by the Quiet hours heading; its description sits in an aria-live polite region and updates with the state.",
+      "The sparklines are role img with an aria-label describing the trend.",
+      ":focus-visible draws a 2px white outline with a 3px offset (1px on tabs).",
+      "Without backdrop-filter support an @supports rule gives the frost, the rim and the field tags opaque backgrounds."
+    ],
+    "gaps": [
+      "Text sits on a darkened, tinted frost over moving orbs; contrast was not measured for every orb position behind the cards.",
+      "The pointer nudge and the card sheen have no keyboard equivalent; both are decorative.",
+      "The card sheen keeps following the pointer while motion is paused with the button (only reduced motion disables it).",
+      "Browsers without color-mix() drop the colored glow around each orb.",
+      "Start free trial, Watch the 2-min tour and Edit schedule are demo buttons with no action.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Halden",
+    "Fjordline"
+  ]
+}

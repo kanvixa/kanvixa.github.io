@@ -104,5 +104,7 @@
       "The idle drift runs until the first pointer or keyboard interaction; set IDLE_DRIFT to false to remove it.",
       "Not run in a browser by the author; not tested with a screen reader."
     ]
-  }
+  },
+  "fictionalContent": false,
+  "inventedNames": []
 }

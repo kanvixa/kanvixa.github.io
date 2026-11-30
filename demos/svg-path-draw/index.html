@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SVG Line Drawing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="svg-path-draw.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<main class="pd" data-path-draw data-mode="scroll">
+
+  <header class="pd-intro">
+    <div class="pd-intro__copy">
+      <p class="pd-eyebrow"><span class="pd-eyebrow__dot" aria-hidden="true"></span>SVG line drawing · Scroll effects</p>
+      <h1 class="pd-title">Lines that <em class="pd-title__em">draw themselves<svg class="pd-swash" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 14 C60 5 140 3 200 8 C240 11 270 15 296 6"/></svg></em></h1>
+      <p class="pd-lead">A product sketch, a signature, a route and a chart that draw themselves as you scroll down and erase as you scroll back up.</p>
+    </div>
+
+    <section class="pd-panel" aria-labelledby="pd-panel-title">
+      <h2 class="pd-panel__title" id="pd-panel-title">Playback</h2>
+      <div class="pd-seg" role="group" aria-label="Playback mode" data-mode-group data-active="scroll">
+        <button class="pd-seg__btn" type="button" data-mode-btn="scroll" aria-pressed="true">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><rect x="4" y="1.5" width="8" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.5v2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Scroll-linked
+        </button>
+        <button class="pd-seg__btn" type="button" data-mode-btn="time" aria-pressed="false">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.5V8l2.5 1.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Time-based
+        </button>
+      </div>
+      <p class="pd-panel__note" data-mode-note aria-live="polite">Stroke progress follows the scroll position. Scroll back up to erase.</p>
+      <dl class="pd-facts">
+        <div><dt>Drawings</dt><dd>4</dd></div>
+        <div><dt>Paths</dt><dd data-path-count>36</dd></div>
+        <div><dt>Libraries</dt><dd>0</dd></div>
+      </dl>
+    </section>
+  </header>
+
+  <div class="pd-board">
+
+    <!-- 01 Product sketch -->
+    <article class="pd-card pd-card--sketch" data-card aria-labelledby="pd-t1">
+      <header class="pd-card__head">
+        <div class="pd-card__id">
+          <span class="pd-card__num" aria-hidden="true">01</span>
+          <h2 class="pd-card__title" id="pd-t1">Product sketch</h2>
+          <span class="pd-chip">Construction + callouts</span>
+        </div>
+        <div class="pd-card__tools">
+          <span class="pd-card__pct" data-percent aria-hidden="true">100%</span>
+          <button class="pd-replay" type="button" data-replay hidden aria-label="Replay the product sketch">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M13 8a5 5 0 1 1-1.46-3.54M13 2.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="pd-replay__label">Replay</span>
+          </button>
+        </div>
+      </header>
+      <div class="pd-meter" aria-hidden="true"><span data-meter></span></div>
+      <div class="pd-card__art">
+        <svg class="pd-art" viewBox="0 0 480 340" data-drawing data-duration="3000" role="img" aria-label="Side elevation sketch of the Ondrel Arc desk lamp with dimensions and callouts">
+          <defs>
+            <linearGradient id="arc-glow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FF5A1F" stop-opacity=".32"/>
+              <stop offset="1" stop-color="#FF5A1F" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path class="rv rv--fade" data-reveal="0.95" d="M321.8 174.4 L402.2 129.6 L472 286 L292 286 Z" fill="url(#arc-glow)"/>
+          <path class="sk-faint" data-draw data-weight="0.4" d="M44 254 A170 170 0 0 1 373.7 195.9"/>
+          <path class="sk-guide" data-draw data-weight="0.3" d="M20 286 H460"/>
+          <path class="sk-ink" data-draw d="M146 286 V272 a8 8 0 0 1 8 -8 h112 a8 8 0 0 1 8 8 v14"/>
+          <circle class="sk-ink" data-draw cx="214" cy="254" r="9"/>
+          <path class="sk-ink" data-draw data-group="arm-low" d="M215.2 242.9 L176.2 137.7"/>
+          <path class="sk-ink" data-draw data-group="arm-low" d="M205.8 246.3 L166.8 141.1"/>
+          <path class="sk-ink sk-thin" data-draw d="M213 238 L230 232 L228.3 219.7 L215.9 212.8 L217.8 198.7 L205.4 191.8 L207.3 177.7 L194.9 170.8 L196.8 156.7 L188 148 L180 146"/>
+          <circle class="sk-ink" data-draw cx="168" cy="130" r="9"/>
+          <path class="sk-ink" data-draw data-group="arm-up" d="M179.1 131.2 L311.3 81.9"/>
+          <path class="sk-ink" data-draw data-group="arm-up" d="M175.6 121.8 L307.8 72.5"/>
+          <circle class="sk-ink" data-draw cx="318" cy="74" r="8"/>
+          <path class="sk-ink" data-draw data-group="shade" d="M338.2 79.2 L402.2 129.6"/>
+          <path class="sk-ink" data-draw data-group="shade" d="M313.8 92.8 L321.8 174.4"/>
+          <path class="sk-ink" data-draw d="M338.2 79.2 A14 6 -29 0 0 313.8 92.8"/>
+          <path class="sk-ink" data-draw d="M402.2 129.6 A46 13 -29 0 1 321.8 174.4 A46 13 -29 0 1 402.2 129.6"/>
+          <path class="sk-guide" data-draw data-group="dims" data-weight="0.4" d="M28 66 V286 M22 66 H34 M22 286 H34"/>
+          <path class="sk-faint" data-draw data-group="dims" data-weight="0.4" d="M36 66 H304"/>
+          <path class="sk-guide" data-draw data-group="dims" data-weight="0.4" d="M146 306 H274 M146 300 V312 M274 300 V312"/>
+          <path class="sk-call" data-draw d="M161 123 L134 96 H84"/>
+          <path class="sk-call" data-draw d="M325 68 L350 40 H404"/>
+          <circle class="sk-dot rv" data-reveal="auto" data-x="161" data-y="123" cx="161" cy="123" r="3.5"/>
+          <circle class="sk-dot rv" data-reveal="auto" data-x="325" data-y="68" cx="325" cy="68" r="3.5"/>
+          <text class="sk-label rv rv--text" data-reveal="auto" data-x="84" data-y="96" x="84" y="88">Friction hinge</text>
+          <text class="sk-label rv rv--text" data-reveal="auto" data-x="404" data-y="40" x="404" y="32" text-anchor="end">Swivel head</text>
+          <g transform="translate(16 176) rotate(-90)"><text class="sk-dim rv rv--text" data-reveal="auto" data-x="28" data-y="286" text-anchor="middle">420 mm</text></g>
+          <text class="sk-dim rv rv--text" data-reveal="auto" data-x="274" data-y="306" x="210" y="330" text-anchor="middle">245 mm</text>
+        </svg>
+      </div>
+      <footer class="pd-card__foot">
+        <strong>Ondrel Arc desk lamp</strong>
+        <span>Concept 3 · rev. B</span>
+      </footer>
+    </article>
+
+    <!-- 02 Signature -->
+    <article class="pd-card pd-card--sign" data-card aria-labelledby="pd-t2">
+      <header class="pd-card__head">
+        <div class="pd-card__id">
+          <span class="pd-card__num" aria-hidden="true">02</span>
+          <h2 class="pd-card__title" id="pd-t2">Signature</h2>
+          <span class="pd-chip">Pen tip</span>
+        </div>
+        <div class="pd-card__tools">
+          <span class="pd-card__pct" data-percent aria-hidden="true">100%</span>
+          <button class="pd-replay" type="button" data-replay hidden aria-label="Replay the signature">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M13 8a5 5 0 1 1-1.46-3.54M13 2.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="pd-replay__label">Replay</span>
+          </button>
+        </div>
+      </header>
+      <div class="pd-meter" aria-hidden="true"><span data-meter></span></div>
+      <div class="pd-card__art pd-card__art--sign">
+        <p class="pd-sign__label">Release checklist</p>
+        <svg class="pd-art" viewBox="0 -144 480 384" data-drawing data-duration="3600" role="img" aria-label="Release checklist with three passed checks, signed by hand by Mara Lind">
+          <rect class="sg-box" x="40" y="-133" width="22" height="22" rx="7"/>
+          <text class="sg-row" x="78" y="-117">Form and proportions</text>
+          <path class="sg-check" data-draw data-weight="8" d="M44 -121 l5 5 l9.5 -10.5"/>
+          <text class="sg-pass rv rv--text" data-reveal="auto" data-x="58.5" data-y="-126.5" x="456" y="-117" text-anchor="end">Passed</text>
+          <path class="sg-rule" d="M40 -100 H456"/>
+
+          <rect class="sg-box" x="40" y="-89" width="22" height="22" rx="7"/>
+          <text class="sg-row" x="78" y="-73">Hinge torque: 1.2 N·m</text>
+          <path class="sg-check" data-draw data-weight="8" d="M44 -77 l5 5 l9.5 -10.5"/>
+          <text class="sg-pass rv rv--text" data-reveal="auto" data-x="58.5" data-y="-82.5" x="456" y="-73" text-anchor="end">Passed</text>
+          <path class="sg-rule" d="M40 -56 H456"/>
+
+          <rect class="sg-box" x="40" y="-45" width="22" height="22" rx="7"/>
+          <text class="sg-row" x="78" y="-29">Finish: Signal Orange</text>
+          <path class="sg-check" data-draw data-weight="8" d="M44 -33 l5 5 l9.5 -10.5"/>
+          <text class="sg-pass rv rv--text" data-reveal="auto" data-x="58.5" data-y="-38.5" x="456" y="-29" text-anchor="end">Passed</text>
+          <path class="sg-rule" d="M40 -12 H456"/>
+
+          <text class="sg-label" x="40" y="28">Approved by</text>
+          <path class="sg-base" d="M40 224 H456"/>
+          <path class="sg-x" d="M30 206 l10 10 M40 206 l-10 10"/>
+          <path class="sg-ink" data-draw d="M58 176 C70 150 78 104 86 74 C90 60 96 62 95 78 C93 104 92 136 96 160 C100 120 112 88 122 74 C128 66 134 70 132 86 C130 112 128 142 134 160 C140 172 150 160 156 146 C160 134 170 128 176 136 C182 146 170 162 162 156 C156 150 166 132 180 134 C184 146 184 156 192 158 C200 158 204 140 206 132 C210 140 214 138 220 134 C226 130 236 128 240 138 C244 148 230 160 224 152 C220 146 230 132 242 134 C244 146 246 158 256 156 C264 154 270 146 274 140"/>
+          <path class="sg-ink" data-draw d="M300 168 C300 130 312 70 330 58 C342 50 342 70 332 92 C320 120 300 156 296 170 C292 182 310 180 330 170 C346 162 352 150 356 140 C358 150 358 160 366 160 C372 160 376 150 380 140 C382 150 380 158 384 160 C388 148 394 138 402 140 C408 142 404 156 410 160 C414 162 420 152 424 146 C430 136 440 134 444 142 C448 152 436 162 430 156 C424 148 438 130 450 134 C452 110 454 86 456 72 C454 100 452 140 458 160 C462 166 468 160 472 154"/>
+          <path class="sg-ink" data-draw d="M362 120 l3 -3"/>
+          <path class="sg-ink sg-flourish" data-draw d="M64 200 C150 214 260 208 340 196 C384 190 424 186 456 194"/>
+          <g class="pen" data-pen><circle class="pen__halo" r="13"/><circle class="pen__tip" r="5.5"/></g>
+        </svg>
+      </div>
+      <footer class="pd-card__foot">
+        <div class="pd-signer"><strong>Mara Lind, Design lead</strong><span>Wrenhale Studio · Final sign-off</span></div>
+        <time datetime="2026-03-14">14 Mar 2026</time>
+      </footer>
+    </article>
+
+    <!-- 03 Route map -->
+    <article class="pd-card pd-card--map" data-card aria-labelledby="pd-t3">
+      <header class="pd-card__head">
+        <div class="pd-card__id">
+          <span class="pd-card__num" aria-hidden="true">03</span>
+          <h2 class="pd-card__title" id="pd-t3">Route map</h2>
+          <span class="pd-chip">Stops reveal on arrival</span>
+        </div>
+        <div class="pd-card__tools">
+          <span class="pd-card__pct" data-percent aria-hidden="true">100%</span>
+          <button class="pd-replay" type="button" data-replay hidden aria-label="Replay the route map">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M13 8a5 5 0 1 1-1.46-3.54M13 2.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="pd-replay__label">Replay</span>
+          </button>
+        </div>
+      </header>
+      <div class="pd-meter" aria-hidden="true"><span data-meter></span></div>
+      <div class="pd-card__art">
+        <svg class="pd-art" viewBox="0 0 480 320" data-drawing data-duration="2600" role="img" aria-label="City map with a delivery route from Pier 4 to Harbor Market, past the depot and over Kessel Bridge">
+          <path class="mp-river" d="M0 214 C90 204 160 222 240 212 C320 202 390 222 480 210 V244 C390 256 320 236 240 246 C160 256 90 238 0 248 Z"/>
+          <g class="mp-blocks">
+            <rect x="24" y="24" width="80" height="68" rx="8"/>
+            <rect x="120" y="24" width="88" height="68" rx="8"/>
+            <rect x="224" y="24" width="76" height="68" rx="8"/>
+            <rect class="mp-park" x="316" y="24" width="68" height="68" rx="8"/>
+            <rect x="400" y="24" width="56" height="68" rx="8"/>
+            <rect x="24" y="116" width="80" height="68" rx="8"/>
+            <rect x="120" y="116" width="88" height="68" rx="8"/>
+            <rect x="224" y="116" width="76" height="68" rx="8"/>
+            <rect x="316" y="116" width="68" height="68" rx="8"/>
+            <rect x="400" y="116" width="56" height="68" rx="8"/>
+            <rect x="24" y="272" width="116" height="32" rx="8"/>
+            <rect x="156" y="272" width="144" height="32" rx="8"/>
+            <rect x="316" y="272" width="140" height="32" rx="8"/>
+          </g>
+          <path class="mp-bridge" d="M300 202 V252 M316 202 V252"/>
+          <text class="mp-park-label" x="350" y="62" text-anchor="middle">Osterlin Park</text>
+          <text class="mp-water" x="44" y="234">Aune River</text>
+          <g class="mp-compass" transform="translate(428 60)">
+            <circle r="13"/>
+            <path d="M0 -8 L4.5 5 L0 2 L-4.5 5 Z"/>
+            <text y="-17" text-anchor="middle">N</text>
+          </g>
+          <path class="mp-ghost" d="M40 104 H204 Q216 104 216 116 V184 Q216 196 228 196 H296 Q308 196 308 208 V248 Q308 260 320 260 H436"/>
+          <path id="map-route" class="mp-route" data-draw d="M40 104 H204 Q216 104 216 116 V184 Q216 196 228 196 H296 Q308 196 308 208 V248 Q308 260 320 260 H436"/>
+          <circle class="mp-start rv" data-reveal="auto" data-x="40" data-y="104" cx="40" cy="104" r="7"/>
+          <text class="mp-label rv rv--text" data-reveal="auto" data-x="40" data-y="104" x="30" y="84">Pier 4</text>
+          <circle class="mp-stop rv" data-reveal="auto" data-x="216" data-y="150" cx="216" cy="150" r="6"/>
+          <text class="mp-label rv rv--text" data-reveal="auto" data-x="216" data-y="150" x="230" y="155">Depot</text>
+          <circle class="mp-stop rv" data-reveal="auto" data-x="308" data-y="228" cx="308" cy="228" r="6"/>
+          <text class="mp-label rv rv--text" data-reveal="auto" data-x="308" data-y="228" x="294" y="233" text-anchor="end">Kessel Bridge</text>
+          <g class="mp-pin rv" data-reveal="auto" data-x="436" data-y="260">
+            <path d="M436 262 C428 252 422 245 422 237 a14 14 0 1 1 28 0 C450 245 444 252 436 262 Z"/>
+            <circle cx="436" cy="237" r="5"/>
+          </g>
+          <text class="mp-label rv rv--text" data-reveal="auto" data-x="436" data-y="260" x="462" y="212" text-anchor="end">Harbor Market</text>
+        </svg>
+      </div>
+      <footer class="pd-card__foot">
+        <dl class="pd-stats">
+          <div><dt>Distance</dt><dd><b data-count="4.8" data-decimals="1">4.8</b> km</dd></div>
+          <div><dt>Travel time</dt><dd><b data-count="17">17</b> min</dd></div>
+          <div><dt>Stops</dt><dd><b>3</b></dd></div>
+        </dl>
+      </footer>
+    </article>
+
+    <!-- 04 Chart -->
+    <article class="pd-card pd-card--chart" data-card aria-labelledby="pd-t4">
+      <header class="pd-card__head">
+        <div class="pd-card__id">
+          <span class="pd-card__num" aria-hidden="true">04</span>
+          <h2 class="pd-card__title" id="pd-t4">Chart</h2>
+          <span class="pd-chip">Area follows the line</span>
+        </div>
+        <div class="pd-card__tools">
+          <span class="pd-card__pct" data-percent aria-hidden="true">100%</span>
+          <button class="pd-replay" type="button" data-replay hidden aria-label="Replay the chart">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M13 8a5 5 0 1 1-1.46-3.54M13 2.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="pd-replay__label">Replay</span>
+          </button>
+        </div>
+      </header>
+      <div class="pd-meter" aria-hidden="true"><span data-meter></span></div>
+      <div class="pd-card__art">
+        <svg class="pd-art" viewBox="0 0 480 290" data-drawing data-duration="2800" role="img" aria-label="Line chart of weekly active studios in 2026 against 2025, rising to 12,480 in December">
+          <defs>
+            <linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FF5A1F" stop-opacity=".38"/>
+              <stop offset="1" stop-color="#FF5A1F" stop-opacity="0"/>
+            </linearGradient>
+            <clipPath id="chart-clip"><rect data-wipe="chart-line" x="48" y="0" width="408" height="290"/></clipPath>
+          </defs>
+          <g class="ch-ticks rv rv--fade" data-reveal="0.02">
+            <text x="38" y="36" text-anchor="end">16k</text>
+            <text x="38" y="89" text-anchor="end">12k</text>
+            <text x="38" y="142" text-anchor="end">8k</text>
+            <text x="38" y="195" text-anchor="end">4k</text>
+            <text x="38" y="248" text-anchor="end">0</text>
+            <text x="48" y="268" text-anchor="middle">Jan</text>
+            <text x="159.3" y="268" text-anchor="middle">Apr</text>
+            <text x="270.5" y="268" text-anchor="middle">Jul</text>
+            <text x="381.8" y="268" text-anchor="middle">Oct</text>
+            <text x="456" y="268" text-anchor="middle">Dec</text>
+          </g>
+          <path class="ch-grid" data-draw data-group="grid" data-weight="0.15" d="M48 32 H456"/>
+          <path class="ch-grid" data-draw data-group="grid" data-weight="0.15" d="M48 85 H456"/>
+          <path class="ch-grid" data-draw data-group="grid" data-weight="0.15" d="M48 138 H456"/>
+          <path class="ch-grid" data-draw data-group="grid" data-weight="0.15" d="M48 191 H456"/>
+          <path class="ch-grid ch-axis" data-draw data-group="grid" data-weight="0.15" d="M48 244 H456"/>
+          <path class="ch-area" clip-path="url(#chart-clip)" fill="url(#chart-fill)" d="M48 212 L85.1 200 L122.2 206 L159.3 184 L196.4 176 L233.5 162 L270.5 168 L307.6 140 L344.7 128 L381.8 112 L418.9 96 L456 79 V244 H48 Z"/>
+          <path class="ch-prev" data-draw data-weight="0.6" d="M48 204 L85.1 200 L122.2 196 L159.3 190 L196.4 184 L233.5 178 L270.5 170 L307.6 162 L344.7 152 L381.8 142 L418.9 134 L456 124"/>
+          <path id="chart-line" class="ch-line" data-draw d="M48 212 L85.1 200 L122.2 206 L159.3 184 L196.4 176 L233.5 162 L270.5 168 L307.6 140 L344.7 128 L381.8 112 L418.9 96 L456 79"/>
+          <circle class="ch-dot rv" data-reveal="auto" data-on="chart-line" data-x="48" data-y="212" cx="48" cy="212" r="3.5"/>
+          <circle class="ch-dot rv" data-reveal="auto" data-on="chart-line" data-x="85.1" data-y="200" cx="85.1" cy="200" r="3.5"/>
+          <circle class="ch-dot rv" data-reveal="auto" data-on="chart-line" data-x="122.2" data-y="206" cx="122.2" cy="206" r="3.5"/>
+          <circle class="ch-dot rv" data-reveal="auto" data-on="chart-line" data-x="159.3" data-y="184" cx="159.3" cy="184" r="3.5"/>
+          <circle class="ch-dot rv" data-reveal="auto" data-on="chart-line" data-x="196.4" data-y="176" cx="196.4" cy="176" r="3.5"/>
+          <circle class="ch-dot rv" data-reveal="auto" data-on="chart-line" data-x="233.5" data-y="162" cx="233.5" cy="162" r="3.5"/>
+          <circle class="ch-dot rv" data-reveal="auto" data-on="chart-line" data-x="270.5" data-y="168" cx="270.5" cy="168" r="3.5"/>
+          <circle class="ch-dot rv" data-reveal="auto" data-on="chart-line" data-x="307.6" data-y="140" cx="307.6" cy="140" r="3.5"/>
+          <circle class="ch-dot rv" data-reveal="auto" data-on="chart-line" data-x="344.7" data-y="128" cx="344.7" cy="128" r="3.5"/>
+          <circle class="ch-dot rv" data-reveal="auto" data-on="chart-line" data-x="381.8" data-y="112" cx="381.8" cy="112" r="3.5"/>
+          <circle class="ch-dot rv" data-reveal="auto" data-on="chart-line" data-x="418.9" data-y="96" cx="418.9" cy="96" r="3.5"/>
+          <circle class="ch-end rv" data-reveal="auto" data-on="chart-line" data-x="456" data-y="79" cx="456" cy="79" r="6"/>
+          <text class="ch-value rv rv--text" data-reveal="auto" data-on="chart-line" data-x="456" data-y="79" x="446" y="62" text-anchor="end">12.5k</text>
+          <path class="ch-lead" data-draw data-weight="0.6" d="M159.3 178 V128"/>
+          <text class="ch-note rv rv--text" data-reveal="auto" data-x="159.3" data-y="128" x="166" y="122">Overtook 2025 in April</text>
+        </svg>
+      </div>
+      <footer class="pd-card__foot">
+        <div class="pd-kpi"><b data-count="12480">12,480</b><span>weekly active studios</span></div>
+        <div class="pd-legend">
+          <span class="pd-delta">+38% vs 2025</span>
+          <span class="pd-key pd-key--now">2026</span>
+          <span class="pd-key pd-key--prev">2025</span>
+        </div>
+      </footer>
+    </article>
+
+  </div>
+
+  <footer class="pd-foot">
+    <p class="pd-foot__lead">Every stroke is an SVG path: its length is measured once, then its dash offset follows the progress.</p>
+    <p class="pd-foot__fine">© 2026 Ondrel, Wrenhale Studio and Mara Lind are fictional, created for this demo.</p>
+  </footer>
+</main>
+<script src="svg-path-draw.js"></script>
+</body>
+</html>

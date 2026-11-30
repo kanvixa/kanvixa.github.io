@@ -1,0 +1,230 @@
+{
+  "slug": "particle-galaxy-3d",
+  "title": "Particle Galaxy",
+  "kind": "3d",
+  "category": "3D Abstract",
+  "description": "An interactive spiral galaxy of 60,000 additive-blended points (36,000 on narrow windows) drawn with three.js, with a glowing core, a distant starfield and a glass control panel. Drag to orbit, scroll or pinch to zoom, pick one of four presets or move the arms and spin sliders to morph the arms, and press Regenerate to swirl a newly seeded galaxy into place. The render loop runs only while something moves, pauses off screen and in hidden tabs, and a static SVG galaxy replaces the scene when WebGL 2 is unavailable.",
+  "tags": [
+    "three.js",
+    "webgl",
+    "particles",
+    "galaxy",
+    "shader",
+    "orbit-controls",
+    "generative",
+    "interactive",
+    "space"
+  ],
+  "tier": {
+    "value": "L",
+    "reason": "Custom point shader with seeded star generation, GPU morph and swirl transitions mirrored on the CPU, orbit and keyboard camera control, a live settings panel and a WebGL fallback in one 3D element."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/particle-galaxy-3d/",
+    "files": [
+      "index.html",
+      "particle-galaxy-3d.css",
+      "particle-galaxy-3d.js",
+      "pt.js"
+    ],
+    "note": "index.html holds the markup, the inline SVG fallback galaxy, the three.js import map and the Space Grotesk link. particle-galaxy-3d.js is an ES module that imports three and OrbitControls dynamically. pt.js and ../i18n.js only translate the demo into Portuguese. External requests: three.js 0.185.0 from jsDelivr and Space Grotesk from Google Fonts."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/particle-galaxy-3d.tsx",
+      "from": "index.html",
+      "role": "the component markup (intro, viewport with the inline SVG fallback, hint, readout, notice, control panel, status region) and an effect that mounts the scene on the root element and runs its cleanup on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/particle-galaxy-3d-scene.ts",
+      "from": "particle-galaxy-3d.js",
+      "role": "the scene engine: options, seeded star data, shaders, morphs, camera helpers, panel sync and render loop, exported as a function that takes the root element and returns a cleanup (extension follows the detected stack)"
+    },
+    {
+      "path": "components/{{brand}}/particle-galaxy-3d.css",
+      "from": "particle-galaxy-3d.css",
+      "role": "tokens, layout, panel, range, button, loader and fallback styles, scoped to the component root (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "three",
+      "version": "0.185.0",
+      "license": "MIT",
+      "url": "https://github.com/mrdoob/three.js"
+    },
+    {
+      "name": "Space Grotesk (Google Fonts, weights 400, 500, 600, 700)",
+      "version": "Google Fonts css2 API, latest",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Space+Grotesk"
+    }
+  ],
+  "props": [
+    {
+      "name": "COUNT_FULL / COUNT_COMPACT / COMPACT_BELOW",
+      "where": "particle-galaxy-3d.js",
+      "type": "number",
+      "default": "60000 / 36000 / 700",
+      "note": "COUNT_COMPACT is used when window.innerWidth is below COMPACT_BELOW at start; the count is not re-chosen on resize. Point brightness is scaled by sqrt(COUNT_FULL / count), capped at 1.35."
+    },
+    {
+      "name": "PRESETS / DEFAULT_PRESET",
+      "where": "particle-galaxy-3d.js",
+      "type": "object of { arms, spin } / string",
+      "default": "classic {3, 1.15}, grand {2, 1.6}, pinwheel {5, 0.85}, starburst {8, 0.3} / 'classic'",
+      "note": "Coupled with the data-preset buttons, their .preset__meta text, the initial aria-pressed, the readout values and the range min/max/value/--fill in index.html."
+    },
+    {
+      "name": "INITIAL_SEED",
+      "where": "particle-galaxy-3d.js",
+      "type": "integer",
+      "default": "0x2f9a41",
+      "note": "Shown as Catalog ID PG-2F9A41; the markup readout repeats it. Regenerate picks a random seed below 0xffffff."
+    },
+    {
+      "name": "RADIUS / RADIUS_POWER / SCATTER / SCATTER_POWER / BULGE / DISK_FLATNESS",
+      "where": "particle-galaxy-3d.js",
+      "type": "number",
+      "default": "5 / 1.35 / 0.24 / 2.6 / 0.85 / 0.42",
+      "note": "Shape of the disk, the arm thickness and the core bulge."
+    },
+    {
+      "name": "DUST_RATIO / DUST_SPREAD / DUST_WIND / DUST_GAIN / HOT_STAR_RATIO",
+      "where": "particle-galaxy-3d.js",
+      "type": "number",
+      "default": "0.14 / 2.4 / 0.4 / 0.45 / 0.025"
+    },
+    {
+      "name": "COLORS",
+      "where": "particle-galaxy-3d.js",
+      "type": "object of hex strings",
+      "default": "{ core: '#FFB86C', mid: '#BD93F9', outer: '#8BE9FD', hot: '#FFFFFF' }",
+      "note": "Coupled with --pg-warm, --pg-violet, --pg-cyan in the CSS, the SVG fallback gradients in index.html and the glow gradient stops in makeGlowTexture()."
+    },
+    {
+      "name": "POINT_SIZE / REFERENCE_HEIGHT / BRIGHTNESS / TWINKLE",
+      "where": "particle-galaxy-3d.js",
+      "type": "number",
+      "default": "30 / 800 / 0.62 / 0.22",
+      "note": "Point size is multiplied by viewport height / REFERENCE_HEIGHT, clamped to 0.65 to 1.4. TWINKLE is compiled into the vertex shader as a #define."
+    },
+    {
+      "name": "ROTATION_SPEED / DISK_TILT",
+      "where": "particle-galaxy-3d.js",
+      "type": "number",
+      "default": "0.06 rad/s / 0.22"
+    },
+    {
+      "name": "SQUEEZE / LIFT / SWIRL_SIZE_GAIN / SWIRL_DIM",
+      "where": "particle-galaxy-3d.js",
+      "type": "number",
+      "default": "0.72 / 2.4 / 0.4 / 0.45",
+      "note": "Compiled into the vertex shader as #defines; SQUEEZE and LIFT are also used by captureCurrent(), which mirrors the shader math."
+    },
+    {
+      "name": "INTRO",
+      "where": "particle-galaxy-3d.js",
+      "type": "object",
+      "default": "{ twist: 0.9, scale: 1.22, dim: 0.3 }"
+    },
+    {
+      "name": "MORPH",
+      "where": "particle-galaxy-3d.js",
+      "type": "object of { duration ms, swirl, span }",
+      "default": "intro {2200, 0, 0.5}, regenerate {2400, 1, 0.5}, preset {900, 0, 0.35}, reshape {420, 0, 0.15}"
+    },
+    {
+      "name": "CAMERA",
+      "where": "particle-galaxy-3d.js",
+      "type": "object",
+      "default": "{ fov: 50, minHorizontalFov: 62, position: [0, 4.8, 9.2], minDistance: 3.2, maxDistance: 20 }"
+    },
+    {
+      "name": "RESET_DURATION / KEY_ORBIT_STEP / KEY_ZOOM_STEP",
+      "where": "particle-galaxy-3d.js",
+      "type": "number",
+      "default": "750 ms / 0.14 rad / 0.88"
+    },
+    {
+      "name": "GLOW",
+      "where": "particle-galaxy-3d.js",
+      "type": "object",
+      "default": "{ scale: 3.4, opacity: 0.75, pulse: 0.6 }"
+    },
+    {
+      "name": "STARFIELD",
+      "where": "particle-galaxy-3d.js",
+      "type": "object",
+      "default": "{ count: 1600, inner: 30, outer: 70, size: 1.3, opacity: 0.55, color: 0xd9dcff }"
+    },
+    {
+      "name": "DPR_CAP",
+      "where": "particle-galaxy-3d.js",
+      "type": "number",
+      "default": "2"
+    },
+    {
+      "name": "DESKTOP_QUERY / PANEL_GAP / VIEW_DROP",
+      "where": "particle-galaxy-3d.js",
+      "type": "media query string / px / share of height",
+      "default": "'(min-width: 1000px)' / 48 / 0.09",
+      "note": "DESKTOP_QUERY must match the 1000px and 999px breakpoints in the CSS; the view offset uses the panel's offsetWidth."
+    },
+    {
+      "name": "--pg-panel-w",
+      "where": "particle-galaxy-3d.css, :root",
+      "type": "CSS length",
+      "default": "360px",
+      "note": "Also limits the intro width on desktop and pads the fallback art."
+    },
+    {
+      "name": "--pg-accent / --pg-focus",
+      "where": "particle-galaxy-3d.css, :root",
+      "type": "CSS color",
+      "default": "var(--pg-violet) / var(--pg-cyan)"
+    },
+    {
+      "name": "--pg-reveal",
+      "where": "particle-galaxy-3d.css, :root",
+      "type": "CSS time",
+      "default": ".6s",
+      "note": "Canvas fade-in; the fallback fades out in 60% of it."
+    },
+    {
+      "name": "--pg-stacked-h",
+      "where": "particle-galaxy-3d.css, :root",
+      "type": "CSS length",
+      "default": "clamp(320px,min(108vw,72svh),620px)",
+      "note": "Galaxy height below 1000px; the stacked .viewport rule repeats it with vh as a fallback."
+    },
+    {
+      "name": "--pg-edge / --pg-font",
+      "where": "particle-galaxy-3d.css, :root",
+      "type": "CSS length / font stack",
+      "default": "clamp(16px,3.75vw,48px) / \"Space Grotesk\",ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif"
+    }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the galaxy starts with rotation paused and no twinkle (shader time only advances while rotating), and the button reads Resume rotation. The intro wind-in, the Regenerate swirl and the preset and slider morphs jump straight to their final layout, and Reset view jumps to the home camera instead of tweening. The loader ring and the Regenerate icon spin are removed, the canvas, fallback and panel transitions are removed, and buttons and presets no longer move on hover or press. The visitor can still start rotation with Resume rotation; dragging keeps the short OrbitControls damping glide after release. A change of the setting while the page is open is applied immediately.",
+    "other": [
+      "The viewport is a focusable role=group labelled Galaxy view and described by a hidden hint: arrow keys orbit, + or = and - or _ zoom, R regenerates, Home or 0 resets the view.",
+      "The canvas is aria-hidden; the fallback SVG is role=img with the label Still illustration of a spiral galaxy.",
+      "A visually hidden role=status region announces New galaxy charted with the new catalog ID after each Regenerate; the loader text is also a status.",
+      "Controls sit in a fieldset with a hidden legend, disabled until the first frame renders; presets use aria-pressed, sliders have labels and output elements, and the spin slider has a described hint.",
+      "Pause rotation / Resume rotation button stops and restarts the continuous rotation.",
+      ":focus-visible shows a 2px cyan outline on buttons and sliders and an inset cyan ring on the viewport.",
+      "Body text is #F5F2FF and #BDB7DD on a near-black #000005 background, with scrims and text shadows behind the intro and readout."
+    ],
+    "gaps": [
+      "Without WebGL 2 or JavaScript the control panel stays disabled and only the still SVG is shown.",
+      "On touch screens the canvas uses touch-action: pan-y, so a vertical one-finger swipe scrolls the page and the camera cannot be tilted by touch.",
+      "The mouse wheel over the galaxy zooms the camera; the page only scrolls once the zoom limit in that direction is reached.",
+      "The galaxy itself has no text alternative beyond its label and the readout values.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": false,
+  "inventedNames": []
+}

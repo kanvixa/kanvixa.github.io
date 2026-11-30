@@ -111,5 +111,7 @@
       "The 9 degree hover hint stays after a tap on touch screens until the next tap elsewhere.",
       "Not run in a browser by the author; not tested with a screen reader."
     ]
-  }
+  },
+  "fictionalContent": false,
+  "inventedNames": []
 }

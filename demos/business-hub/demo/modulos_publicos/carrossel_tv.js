@@ -185,7 +185,7 @@
     manual: {
       pt: {
         destaque: 'A comunicação interna das TVs da empresa administrada de dentro do portal: cada TV toca sozinha a grade do seu setor, aplica as mudanças sem ninguém ir até ela e avisa quando sai do ar.',
-        oque: 'O que é. O Carrossel TV alimenta as televisões espalhadas pela empresa (recepção, fábrica, refeitório, áreas administrativas) com imagens e vídeos de comunicação interna. É um módulo do Nortiq Hub, a camada inteligente sobre o ERP, e usa o login e as permissões do portal.\n\n'
+        oque: 'O que é. O Carrossel TV alimenta as televisões espalhadas pela empresa (recepção, fábrica, refeitório, áreas administrativas) com imagens e vídeos de comunicação interna. É um módulo do Quorvik Hub, a camada inteligente sobre o ERP, e usa o login e as permissões do portal.\n\n'
           + 'Quem cuida do conteúdo monta no portal a grade de cada TV com imagens e vídeos, períodos, mídias temporárias, rádio online e horário de desligamento. A TV abre um endereço, se atualiza sozinha sem cortar o que está na tela e o responsável é avisado quando uma tela fica sem sinal e quando volta. Funciona em PC, TV Box ou smart TV; um aplicativo próprio mantém a TV Box no ar sem intervenção.\n\n'
           + 'Nesta demonstração, a tela Carrosséis está aberta com dados fictícios e uma TV simulada; as outras telas ficam fora da demonstração.',
         finalidade: 'O que resolve. Cada setor cuida do próprio conteúdo no portal, a TV se atualiza e se recupera sozinha, e o responsável é avisado quando uma tela fica sem sinal e quando volta.',
@@ -199,7 +199,7 @@
       },
       en: {
         destaque: 'Internal communication on the company TVs, run from inside the portal: each TV plays its department grid by itself, applies changes with nobody walking up to it, and reports when it goes off the air.',
-        oque: 'What it is. TV Carousel feeds the televisions spread across the company (front desk, shop floor, cafeteria, offices) with internal communication images and videos. It is a module of the Nortiq Hub, the intelligent layer on top of the ERP, and it uses the portal login and permissions.\n\n'
+        oque: 'What it is. TV Carousel feeds the televisions spread across the company (front desk, shop floor, cafeteria, offices) with internal communication images and videos. It is a module of the Quorvik Hub, the intelligent layer on top of the ERP, and it uses the portal login and permissions.\n\n'
           + 'Whoever looks after the content builds each TV grid in the portal with images and videos, periods, temporary media, online radio and switch-off hours. The TV opens an address, updates itself without cutting what is on screen, and the person in charge is notified when a screen loses signal and when it is back. It runs on a PC, a TV box or a smart TV; an app of its own keeps the TV box on air with no intervention.\n\n'
           + 'In this demo, the Carousels screen is open with fictitious data and a simulated TV; the other screens are not part of the demo.',
         finalidade: 'What it solves. Each department runs its own content in the portal, the TV updates and recovers on its own, and the owner is notified when a screen loses signal and when it returns.',

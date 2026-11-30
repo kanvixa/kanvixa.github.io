@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sticky Scroll Feature Story · Brellow CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap">
+<link rel="stylesheet" href="feature-sticky-scroll.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<main>
+<section class="fs" data-sticky-story aria-labelledby="fs-title">
+  <div class="fs-layout">
+
+    <header class="fs-head">
+      <p class="fs-eyebrow"><span class="fs-eyebrow__mark" aria-hidden="true"></span>How Brellow works</p>
+      <h2 class="fs-title" id="fs-title">From first hello to signed deal, <em>without the busywork.</em></h2>
+      <p class="fs-lede">Brellow CRM logs every conversation, completes every profile, moves every deal and forecasts the quarter on its own. Follow one deal from inbox to forecast.</p>
+    </header>
+
+    <!-- Sticky visual: beside the steps on wide screens, pinned above them on phones -->
+    <div class="fs-visual" data-state="1">
+      <div class="fs-visual__inner">
+        <nav class="fs-tabs" aria-label="Feature steps">
+          <ol class="fs-tabs__list">
+            <li><button class="fs-tab" type="button" data-step-target="0" aria-current="step"><span class="fs-tab__bar" aria-hidden="true"><span class="fs-tab__fill"></span></span><span class="fs-tab__num">01</span> <span class="fs-tab__label">Capture</span></button></li>
+            <li><button class="fs-tab" type="button" data-step-target="1"><span class="fs-tab__bar" aria-hidden="true"><span class="fs-tab__fill"></span></span><span class="fs-tab__num">02</span> <span class="fs-tab__label">Enrich</span></button></li>
+            <li><button class="fs-tab" type="button" data-step-target="2"><span class="fs-tab__bar" aria-hidden="true"><span class="fs-tab__fill"></span></span><span class="fs-tab__num">03</span> <span class="fs-tab__label">Pipeline</span></button></li>
+            <li><button class="fs-tab" type="button" data-step-target="3"><span class="fs-tab__bar" aria-hidden="true"><span class="fs-tab__fill"></span></span><span class="fs-tab__num">04</span> <span class="fs-tab__label">Forecast</span></button></li>
+          </ol>
+        </nav>
+
+        <div class="fs-stage">
+          <div class="fs-plinth" aria-hidden="true"><span class="fs-plinth__glow"></span></div>
+
+          <div class="fs-device" role="img" aria-label="Brellow inbox showing a new lead from Lena Marsh at Kestrova Logistics">
+            <div class="fs-topbar">
+              <svg class="fs-logo" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2.5c4.7 0 8.5 3.5 8.5 7.8 0 2.7-1.9 4.7-4.4 4.7H7.9c-2.5 0-4.4-2-4.4-4.7 0-4.3 3.8-7.8 8.5-7.8z" fill="#EA580C"/>
+                <path d="M8 9.6c1.3-2.2 3.4-3.3 6-3.2" fill="none" stroke="#FFF1E6" stroke-width="1.6" stroke-linecap="round"/>
+                <rect x="11" y="14" width="2" height="7.5" rx="1" fill="#1C1917"/>
+              </svg>
+              <span class="fs-brand">Brellow</span>
+              <span class="fs-slash" aria-hidden="true">/</span>
+              <span class="fs-crumb">
+                <span class="fs-x" data-in="1">Inbox</span>
+                <span class="fs-x" data-in="2">Lena Marsh</span>
+                <span class="fs-x" data-in="3">Pipeline</span>
+                <span class="fs-x" data-in="4">Q3 forecast</span>
+              </span>
+              <span class="fs-search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+                <span class="fs-search__text">Search or jump to…</span>
+                <kbd>/</kbd>
+              </span>
+              <span class="fs-av fs-me" style="--tone:#57534E">JR</span>
+            </div>
+
+            <div class="fs-viewport">
+              <!-- Artboard: drawn at 560 x 440 and scaled to the device width by the script -->
+              <div class="fs-art">
+                <div class="fs-side"></div>
+                <span class="fs-shared fs-navpill"></span>
+                <svg class="fs-ico fs-a" data-i="1" viewBox="0 0 24 24" style="--x:16;--y:28;--w:24;--h:24"><path d="M3.5 13.5 6 5.5h12l2.5 8V18a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18z"/><path d="M3.5 13.5h4.5l1.2 2.2h5.6l1.2-2.2h4.5"/></svg>
+                <svg class="fs-ico fs-a" data-i="2" viewBox="0 0 24 24" style="--x:16;--y:84;--w:24;--h:24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg>
+                <svg class="fs-ico fs-a" data-i="3" viewBox="0 0 24 24" style="--x:16;--y:140;--w:24;--h:24"><rect x="3.5" y="4.5" width="4.5" height="15" rx="1.2"/><rect x="9.75" y="4.5" width="4.5" height="10" rx="1.2"/><rect x="16" y="4.5" width="4.5" height="6.5" rx="1.2"/></svg>
+                <svg class="fs-ico fs-a" data-i="4" viewBox="0 0 24 24" style="--x:16;--y:196;--w:24;--h:24"><path d="M4 4v16h16"/><path d="m7.5 14.5 3.5-4 3 2.5 5-6"/></svg>
+                <svg class="fs-ico fs-a" viewBox="0 0 24 24" style="--x:16;--y:396;--w:24;--h:24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg>
+
+                <!-- State 1 · Capture -->
+                <div class="fs-x fs-a fs-ihead" data-in="1" style="--x:72;--y:16;--w:472;--h:28;--d:0">
+                  <strong>Inbox</strong><span class="fs-count">12 new</span>
+                  <span class="fs-seg"><span class="is-on">All</span><span>Email</span><span>Calls</span></span>
+                </div>
+                <div class="fs-x fs-a fs-row" data-in="1" style="--x:72;--y:160;--w:472;--h:64;--d:2">
+                  <span class="fs-av" style="--tone:#0E7490">TB</span>
+                  <span class="fs-row__text"><span class="fs-row__top"><b>Tomas Brandt</b><span>Quarnby &amp; Co</span></span><span class="fs-row__msg">Pricing for 40 seats?</span></span>
+                  <span class="fs-row__time">18m</span>
+                </div>
+                <div class="fs-x fs-a fs-row" data-in="1" style="--x:72;--y:232;--w:472;--h:64;--d:3">
+                  <span class="fs-av" style="--tone:#57534E">IV</span>
+                  <span class="fs-row__text"><span class="fs-row__top"><b>Ines Vale</b><span>Salvenn Studio</span></span><span class="fs-row__msg">Call recording · 6 min</span></span>
+                  <span class="fs-row__time">1h</span>
+                </div>
+                <div class="fs-x fs-a fs-row" data-in="1" style="--x:72;--y:304;--w:472;--h:64;--d:4">
+                  <span class="fs-av" style="--tone:#1C1917">AM</span>
+                  <span class="fs-row__text"><span class="fs-row__top"><b>Arjun Mehta</b><span>Tidewyn Health</span></span><span class="fs-row__msg">Demo booked for Friday at 10:00</span></span>
+                  <span class="fs-row__time">3h</span>
+                </div>
+                <div class="fs-x fs-a fs-note" data-in="1" style="--x:72;--y:388;--w:472;--h:28;--d:5">
+                  <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Auto-logged from email, calendar and calls</span>
+                </div>
+
+                <!-- State 2 · Enrich -->
+                <div class="fs-x fs-a fs-field" data-in="2" style="--x:72;--y:160;--w:232;--h:64;--d:1">
+                  <span class="fs-field__label">Company size</span><span class="fs-field__value">240–500 employees</span><span class="fs-field__skel"></span><span class="fs-field__auto">Auto</span>
+                </div>
+                <div class="fs-x fs-a fs-field" data-in="2" style="--x:312;--y:160;--w:232;--h:64;--d:2">
+                  <span class="fs-field__label">Headquarters</span><span class="fs-field__value">Rotterdam, NL</span><span class="fs-field__skel"></span><span class="fs-field__auto">Auto</span>
+                </div>
+                <div class="fs-x fs-a fs-field" data-in="2" style="--x:72;--y:232;--w:232;--h:64;--d:3">
+                  <span class="fs-field__label">Tools in use</span><span class="fs-field__value">Shipvoro, Ledgrin</span><span class="fs-field__skel"></span><span class="fs-field__auto">Auto</span>
+                </div>
+                <div class="fs-x fs-a fs-field" data-in="2" style="--x:312;--y:232;--w:232;--h:64;--d:4">
+                  <span class="fs-field__label">Buying intent</span><span class="fs-field__value fs-field__value--hot">High · 3 pricing visits</span><span class="fs-field__skel"></span><span class="fs-field__auto">Auto</span>
+                </div>
+                <div class="fs-x fs-a fs-label" data-in="2" style="--x:72;--y:308;--w:472;--h:16;--d:5"><span>Activity</span></div>
+                <div class="fs-x fs-a fs-act" data-in="2" style="--x:72;--y:332;--w:472;--h:28;--d:6"><i style="--tone:#EA580C"></i><span>Opened the proposal draft</span><span>Today</span></div>
+                <div class="fs-x fs-a fs-act" data-in="2" style="--x:72;--y:362;--w:472;--h:28;--d:7"><i style="--tone:#0891B2"></i><span>Visited the pricing page 3×</span><span>Yesterday</span></div>
+                <div class="fs-x fs-a fs-act" data-in="2" style="--x:72;--y:392;--w:472;--h:28;--d:8"><i style="--tone:#A8A29E"></i><span>Replied to the intro email</span><span>Mon</span></div>
+
+                <!-- State 3 · Pipeline -->
+                <div class="fs-x fs-a fs-col" data-in="3" style="--x:72;--y:48;--w:152;--h:376;--d:0"></div>
+                <div class="fs-x fs-a fs-col fs-col--hot" data-in="3" style="--x:232;--y:48;--w:152;--h:376;--d:1"></div>
+                <div class="fs-x fs-a fs-col" data-in="3" style="--x:392;--y:48;--w:152;--h:376;--d:2"></div>
+                <div class="fs-x fs-a fs-colhead" data-in="3" style="--x:72;--y:8;--w:152;--h:36;--d:0">Qualified<em>6</em><span>$182k</span></div>
+                <div class="fs-x fs-a fs-colhead fs-colhead--hot" data-in="3" style="--x:232;--y:8;--w:152;--h:36;--d:1">Proposal<em>4</em><span>$131k</span></div>
+                <div class="fs-x fs-a fs-colhead" data-in="3" style="--x:392;--y:8;--w:152;--h:36;--d:2">Closing<em>3</em><span>$96k</span></div>
+                <div class="fs-x fs-a fs-card" data-in="3" style="--x:80;--y:56;--w:136;--h:100;--d:3">
+                  <span class="fs-card__row"><span class="fs-av" style="--tone:#0E7490">TB</span><span class="fs-card__text"><b>Tomas Brandt</b><span>Quarnby &amp; Co</span></span></span><span class="fs-val">$36,500</span>
+                </div>
+                <div class="fs-x fs-a fs-card" data-in="3" style="--x:80;--y:164;--w:136;--h:100;--d:4">
+                  <span class="fs-card__row"><span class="fs-av" style="--tone:#155E75">PN</span><span class="fs-card__text"><b>Priya Nand</b><span>Glimmet Dental</span></span></span><span class="fs-val">$12,000</span>
+                </div>
+                <div class="fs-x fs-a fs-card" data-in="3" style="--x:240;--y:164;--w:136;--h:100;--d:4">
+                  <span class="fs-card__row"><span class="fs-av" style="--tone:#57534E">IV</span><span class="fs-card__text"><b>Ines Vale</b><span>Salvenn Studio</span></span></span><span class="fs-val">$22,800</span>
+                </div>
+                <div class="fs-x fs-a fs-card" data-in="3" style="--x:400;--y:56;--w:136;--h:100;--d:3">
+                  <span class="fs-card__row"><span class="fs-av" style="--tone:#1C1917">AM</span><span class="fs-card__text"><b>Arjun Mehta</b><span>Tidewyn Health</span></span></span><span class="fs-val">$64,000</span>
+                </div>
+                <div class="fs-x fs-a fs-card" data-in="3" style="--x:400;--y:164;--w:136;--h:100;--d:4">
+                  <span class="fs-card__row"><span class="fs-av" style="--tone:#9A3412">MQ</span><span class="fs-card__text"><b>Mara Quist</b><span>Paylorn</span></span></span><span class="fs-val">$19,400</span>
+                </div>
+                <div class="fs-x fs-a fs-toast" data-in="3" style="--x:108;--y:368;--w:400;--h:44;--d:6">
+                  <span class="fs-toast__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+                  <span class="fs-toast__msg">Moved to Proposal after Lena's reply</span>
+                  <span class="fs-toast__undo">Undo</span>
+                </div>
+
+                <!-- State 4 · Forecast -->
+                <div class="fs-x fs-a fs-chart" data-in="4" style="--x:72;--y:16;--w:472;--h:248;--d:0">
+                  <div class="fs-chart__head">
+                    <div>
+                      <div class="fs-chart__label">Q3 forecast</div>
+                      <div class="fs-chart__value"><b>$412,600</b><span class="fs-pill-up">+18% vs plan</span></div>
+                    </div>
+                    <div class="fs-legend">
+                      <span><i></i>Closed</span>
+                      <span><i class="is-range"></i>Forecast range</span>
+                    </div>
+                  </div>
+                  <svg class="fs-chart__svg" viewBox="0 0 432 112" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="fs-chart-fill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#EA580C" stop-opacity=".22"/>
+                        <stop offset="1" stop-color="#EA580C" stop-opacity="0"/>
+                      </linearGradient>
+                    </defs>
+                    <line class="fs-chart__plan" x1="0" y1="34" x2="432" y2="34"/>
+                    <text class="fs-chart__note" x="0" y="27">Plan $350k</text>
+                    <path class="fs-chart__band" d="M240 48 L300 30 L360 16 L432 4 L432 34 L360 44 L300 48 Z"/>
+                    <path class="fs-chart__mid" d="M240 48 L300 40 L360 30 L432 18"/>
+                    <path class="fs-chart__fill" d="M0 100 L40 94 L80 86 L120 80 L160 70 L200 60 L240 48 L240 112 L0 112 Z"/>
+                    <line class="fs-chart__today" x1="240" y1="0" x2="240" y2="112"/>
+                    <path class="fs-chart__line" pathLength="1" d="M0 100 L40 94 L80 86 L120 80 L160 70 L200 60 L240 48"/>
+                    <circle class="fs-chart__dot" cx="240" cy="48" r="4.5"/>
+                    <text class="fs-chart__note" x="246" y="106">Today</text>
+                  </svg>
+                  <div class="fs-axis"><span>Jul</span><span>Aug</span><span>Sep</span></div>
+                </div>
+                <div class="fs-x fs-a fs-label" data-in="4" style="--x:72;--y:276;--w:472;--h:16;--d:2"><span>Top deals</span><span>This quarter</span></div>
+                <div class="fs-x fs-a fs-drow" data-in="4" style="--x:72;--y:366;--w:472;--h:56;--d:4">
+                  <span class="fs-av" style="--tone:#0E7490">TB</span>
+                  <span class="fs-card__text"><b>Tomas Brandt</b><span>Quarnby &amp; Co</span></span>
+                  <span class="fs-likely"><span class="fs-meter"><i style="--v:.62"></i></span>62% likely</span>
+                  <span class="fs-val fs-val--row">$36,500</span>
+                </div>
+
+                <!-- Shared elements: present in several states and glide between positions -->
+                <div class="fs-shared fs-contact">
+                  <span class="fs-contact__row">
+                    <span class="fs-contact__av">LM</span>
+                    <span class="fs-contact__text">
+                      <span class="fs-contact__name">Lena Marsh</span>
+                      <span class="fs-contact__role"><span class="fs-contact__title">Head of Operations · </span>Kestrova Logistics</span>
+                    </span>
+                  </span>
+                  <span class="fs-x fs-contact__new" data-in="1" style="--d:1"><span class="fs-pulse" aria-hidden="true"></span>New lead</span>
+                  <span class="fs-x fs-contact__snippet" data-in="1" style="--d:1">Re: Routing pilot for 14 depots. Can we talk Thursday?</span>
+                  <span class="fs-x fs-contact__time" data-in="1" style="--d:1">2m</span>
+                  <span class="fs-x fs-contact__tags" data-in="2" style="--d:2">
+                    <span class="fs-tag">Decision maker</span><span class="fs-tag">Logistics</span>
+                    <span class="fs-tag fs-tag--cyan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Enriched 4s ago</span>
+                  </span>
+                  <span class="fs-x fs-contact__likely fs-likely" data-in="4" style="--d:3"><span class="fs-meter"><i style="--v:.78"></i></span>78% likely</span>
+                </div>
+                <div class="fs-shared fs-deal"><span class="fs-deal__dot"></span>$48,000</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fs-copy">
+      <article class="fs-step is-active" data-step="0" aria-labelledby="fs-step-1">
+        <p class="fs-step__kicker"><span class="fs-step__num">01</span>Capture</p>
+        <h3 id="fs-step-1">Every conversation lands in one inbox.</h3>
+        <p class="fs-step__body">Email threads, calls and meeting notes are logged against the right contact the moment they happen. Nobody copies anything into a spreadsheet on Friday afternoon.</p>
+        <ul class="fs-step__points">
+          <li>Logged from email, calendar and your dialer</li>
+          <li>Duplicates merged before they reach your list</li>
+        </ul>
+        <p class="fs-step__stat"><strong>2.4 h</strong><span>saved per rep, every week</span></p>
+      </article>
+
+      <article class="fs-step" data-step="1" aria-labelledby="fs-step-2">
+        <p class="fs-step__kicker"><span class="fs-step__num">02</span>Enrich</p>
+        <h3 id="fs-step-2">Profiles that fill themselves in.</h3>
+        <p class="fs-step__body">Brellow completes company size, location, the tools they already use and buying intent from public signals and your own touchpoints, so you walk into every call prepared.</p>
+        <ul class="fs-step__points">
+          <li>Every field shows its source and freshness</li>
+          <li>Lock any value you edit by hand</li>
+        </ul>
+        <p class="fs-step__stat"><strong>94%</strong><span>of profile fields completed in under 5 seconds</span></p>
+      </article>
+
+      <article class="fs-step" data-step="2" aria-labelledby="fs-step-3">
+        <p class="fs-step__kicker"><span class="fs-step__num">03</span>Pipeline</p>
+        <h3 id="fs-step-3">Deals move when your buyers do.</h3>
+        <p class="fs-step__body">A reply asking for a proposal, a booked demo or a returned NDA advances the deal on its own. Drag a card to override, and Brellow learns how your team defines each stage.</p>
+        <ul class="fs-step__points">
+          <li>Stage rules you can read and edit</li>
+          <li>One-click undo on every automatic move</li>
+        </ul>
+        <p class="fs-step__stat"><strong>31%</strong><span>fewer deals left to go stale</span></p>
+      </article>
+
+      <article class="fs-step" data-step="3" aria-labelledby="fs-step-4">
+        <p class="fs-step__kicker"><span class="fs-step__num">04</span>Forecast</p>
+        <h3 id="fs-step-4">Know the quarter before it closes.</h3>
+        <p class="fs-step__body">Each deal's likelihood rolls up into a forecast your finance team can actually plan with, shown as an honest range instead of one hopeful number.</p>
+        <ul class="fs-step__points">
+          <li>The range updates with every reply and stage change</li>
+          <li>Export to your board deck in one click</li>
+        </ul>
+        <p class="fs-step__stat"><strong>±4%</strong><span>average forecast accuracy at mid-quarter</span></p>
+      </article>
+
+      <div class="fs-cta">
+        <h3 class="fs-cta__title">See it on your own pipeline.</h3>
+        <form class="fs-form" data-trial-form novalidate>
+          <label class="fs-sr" for="fs-email">Work email</label>
+          <input class="fs-input" id="fs-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="fs-form-status" required>
+          <button class="fs-btn" type="submit"><span class="fs-btn__spin" aria-hidden="true"></span><span class="fs-btn__label">Start free trial</span></button>
+          <p class="fs-form__status" id="fs-form-status" role="status" aria-live="polite"></p>
+        </form>
+        <p class="fs-cta__note">14 days free · No card needed · Import a CSV in two minutes</p>
+      </div>
+      <p class="fs-fine">© 2026 Brellow · Fictional brand, people and figures created for this demo.</p>
+    </div>
+
+  </div>
+</section>
+</main>
+<script src="feature-sticky-scroll.js"></script>
+</body>
+</html>

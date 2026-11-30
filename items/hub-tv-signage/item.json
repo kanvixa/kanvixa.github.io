@@ -29,7 +29,7 @@
     ],
     "demo": "demos/hub-tv-signage/index.html",
     "route": "#/carrossel_tv",
-    "note": "One self-registering module of the Nortiq Hub shell. Sample data only, no network requests, no third-party library. Screen texts ship in English and Portuguese. demos/hub-tv-signage/index.html opens it alone through the shell's solo mode (demos/business-hub/demo/index.html?solo=carrossel_tv#/carrossel_tv): no hub menu, dashboard, search, profile switch or manual, and the route is locked to this system. The live demo covers the main screen; the other areas show a placeholder card."
+    "note": "One self-registering module of the Quorvik Hub shell. Sample data only, no network requests, no third-party library. Screen texts ship in English and Portuguese. demos/hub-tv-signage/index.html opens it alone through the shell's solo mode (demos/business-hub/demo/index.html?solo=carrossel_tv#/carrossel_tv): no hub menu, dashboard, search, profile switch or manual, and the route is locked to this system. The live demo covers the main screen; the other areas show a placeholder card."
   },
   "files": [
     {
@@ -105,5 +105,7 @@
       "Areas other than the main screen open the shell placeholder card; they are not implemented.",
       "The author syntax-checked the module with node --check; it was not run in a browser by the author. Behavior described here is read from the code."
     ]
-  }
+  },
+  "fictionalContent": false,
+  "inventedNames": []
 }

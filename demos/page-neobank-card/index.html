@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zestrel · The lime card that pays you back</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
+<link rel="stylesheet" href="page-neobank-card.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ Navigation ============ -->
+<header class="nav" data-nav>
+  <div class="nav__bar wrap">
+    <a class="brand" href="#top" aria-label="Zestrel, back to top">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#C6FF3D"/><path d="M10.5 10.5h11l-11 11h11" fill="none" stroke="#0A0F0D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23.6" cy="8.4" r="2" fill="#8B5CF6"/></svg>
+      <span class="brand__name">Zestrel</span>
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle>
+      <span class="nav__burger" aria-hidden="true"></span><span class="sr-only">Menu</span>
+    </button>
+    <nav class="nav__menu" id="nav-menu" aria-label="Main">
+      <ul class="nav__links">
+        <li><a href="#cashback">Cashback</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#app">App</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#plans">Plans</a></li>
+      </ul>
+      <div class="nav__actions">
+        <a class="link-quiet" href="#signup">Log in</a>
+        <a class="btn btn--lime btn--sm" href="#signup">Get your card</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ Hero ============ -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="hero__grid wrap">
+    <div class="hero__copy">
+      <p class="eyebrow" style="--i:0"><span class="eyebrow__dot" aria-hidden="true"></span>Now with up to 5% cashback</p>
+      <h1 class="hero__title" id="hero-title" style="--i:1">The card that <span class="hl">pays you back</span> in real time.</h1>
+      <p class="hero__lede" style="--i:2">Zestrel is a lime metal card and a money app in one. Cashback lands the second a payment clears, transfers arrive in two seconds, and your savings earn 4.10% APY in vaults you name yourself.</p>
+      <div class="hero__ctas" style="--i:3">
+        <a class="btn btn--lime" href="#signup">Open an account in 4 minutes</a>
+        <a class="btn btn--ghost" href="#cashback">See your cashback</a>
+      </div>
+      <ul class="hero__stats" style="--i:4">
+        <li><strong>1.2M</strong><span>members in 31 countries</span></li>
+        <li><strong>1.8 s</strong><span>median transfer time</span></li>
+        <li><strong>$0</strong><span>fees on card payments abroad</span></li>
+      </ul>
+    </div>
+
+    <div class="hero__media">
+      <div class="hero__visual" data-loop>
+        <svg class="ring" viewBox="0 0 240 240" role="img" aria-labelledby="ring-title">
+          <title id="ring-title">May spending by category: groceries 31%, dining 22%, travel 18%, transport 12%, bills 9%, everything else 8%.</title>
+          <defs>
+            <radialGradient id="ring-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="58%" stop-color="#C6FF3D" stop-opacity="0"/>
+              <stop offset="80%" stop-color="#C6FF3D" stop-opacity=".12"/>
+              <stop offset="100%" stop-color="#C6FF3D" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="120" cy="120" r="119" fill="url(#ring-glow)"/>
+          <circle class="ring__ticks" cx="120" cy="120" r="114" pathLength="360"/>
+          <circle class="ring__base" cx="120" cy="120" r="90"/>
+          <g transform="rotate(-90 120 120)">
+            <circle class="ring__seg" cx="120" cy="120" r="90" pathLength="100" stroke="#C6FF3D" stroke-dasharray="30 70" stroke-dashoffset="0" style="--d:0"/>
+            <circle class="ring__seg" cx="120" cy="120" r="90" pathLength="100" stroke="#8B5CF6" stroke-dasharray="21 79" stroke-dashoffset="-31" style="--d:1"/>
+            <circle class="ring__seg" cx="120" cy="120" r="90" pathLength="100" stroke="#F2F7F0" stroke-dasharray="17 83" stroke-dashoffset="-53" style="--d:2"/>
+            <circle class="ring__seg" cx="120" cy="120" r="90" pathLength="100" stroke="#6FA524" stroke-dasharray="11 89" stroke-dashoffset="-71" style="--d:3"/>
+            <circle class="ring__seg" cx="120" cy="120" r="90" pathLength="100" stroke="#B9A2FF" stroke-dasharray="8 92" stroke-dashoffset="-83" style="--d:4"/>
+            <circle class="ring__seg" cx="120" cy="120" r="90" pathLength="100" stroke="#3B4D42" stroke-dasharray="7 93" stroke-dashoffset="-92" style="--d:5"/>
+          </g>
+        </svg>
+
+        <div class="chip chip--spend">
+          <p class="chip__label">May spending</p>
+          <p class="chip__value">$2,480.17</p>
+          <ul class="chip__legend">
+            <li><span class="sw" style="--c:#C6FF3D" aria-hidden="true"></span>Groceries <b>31%</b></li>
+            <li><span class="sw" style="--c:#8B5CF6" aria-hidden="true"></span>Dining <b>22%</b></li>
+            <li><span class="sw" style="--c:#F2F7F0" aria-hidden="true"></span>Travel <b>18%</b></li>
+          </ul>
+        </div>
+
+        <div class="chip chip--pay">
+          <span class="chip__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9h14l-1.2 10H6.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 9V7a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+          <span class="chip__pay-text"><b>Fennory Market</b><small>Groceries · just now</small></span>
+          <span class="chip__pay-amt"><b>−$46.20</b><small>+$1.85 back</small></span>
+        </div>
+
+        <div class="chip chip--back">
+          <span class="chip__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><span class="chip__label">Cashback this month</span><span class="chip__value chip__value--violet">+$61.40</span></span>
+        </div>
+
+        <div class="hero__card">
+          <div class="zcard-float">
+            <div class="zcard-tilt" data-card-tilt>
+              <button class="zcard" type="button" aria-pressed="false" aria-label="Zestrel Metal card. Press to flip it and see the back." data-card>
+                <span class="zcard__inner">
+                  <span class="zcard__face zcard__face--front">
+                    <span class="zcard__brush" aria-hidden="true"></span>
+                    <span class="zcard__top"><span class="zcard__logo">zestrel</span><span class="zcard__tier">Metal</span></span>
+                    <span class="zcard__chip" aria-hidden="true"></span>
+                    <svg class="zcard__nfc" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7.5a6 6 0 0 1 0 9M12 5a9.5 9.5 0 0 1 0 14M16 2.8a13 13 0 0 1 0 18.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    <span class="zcard__bottom">
+                      <span class="zcard__holder"><span class="zcard__name">Ava Moreno</span><span class="zcard__num">•••• 4821</span></span>
+                      <svg class="zcard__network" viewBox="0 0 48 32" aria-hidden="true"><ellipse cx="24" cy="16" rx="20" ry="8" fill="none" stroke="currentColor" stroke-width="2.6" transform="rotate(-18 24 16)"/><circle cx="24" cy="16" r="6" fill="currentColor"/></svg>
+                    </span>
+                    <span class="zcard__sheen" aria-hidden="true"></span>
+                  </span>
+                  <span class="zcard__face zcard__face--back">
+                    <span class="zcard__brush" aria-hidden="true"></span>
+                    <span class="zcard__stripe" aria-hidden="true"></span>
+                    <span class="zcard__sig"><span class="zcard__sig-name">Ava Moreno</span></span>
+                    <span class="zcard__cvv"><span>CVV</span><b>•••</b></span>
+                    <span class="zcard__details">
+                      <span class="zcard__holder"><span class="zcard__num zcard__num--sm">•••• •••• •••• 4821</span><span class="zcard__name">Valid thru</span><span class="zcard__exp">09/30</span></span>
+                      <span class="zcard__lost">Lost it? Freeze it in the Zestrel app.</span>
+                    </span>
+                    <span class="zcard__sheen" aria-hidden="true"></span>
+                  </span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="hero__hint"><span class="hero__hint-key" aria-hidden="true">↻</span>Click the card or press Enter to flip it</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Cashback calculator ============ -->
+<section class="section calc" id="cashback" aria-labelledby="calc-title">
+  <div class="wrap">
+    <header class="section__head section__head--split reveal">
+      <p class="kicker">Cashback calculator</p>
+      <h2 id="calc-title">See what your spending earns.</h2>
+      <p>Move the slider to your usual monthly spend. We split it the way a typical Zestrel member spends and apply your plan's category rates.</p>
+    </header>
+
+    <div class="calc__panel reveal" data-calc>
+      <div class="calc__controls">
+        <div class="field">
+          <div class="field__row">
+            <label class="field__label" for="calc-spend">Monthly card spend</label>
+            <output class="field__out" for="calc-spend" data-calc-spend>$2,400</output>
+          </div>
+          <input class="range" id="calc-spend" type="range" min="250" max="8000" step="50" value="2400" style="--fill:27.74%" data-calc-range>
+          <div class="field__scale" aria-hidden="true"><span>$250</span><span>$8,000</span></div>
+        </div>
+
+        <fieldset class="seg">
+          <legend class="field__label">Plan</legend>
+          <div class="seg__track">
+            <label class="seg__opt"><input type="radio" name="plan" value="core"><span>Core</span></label>
+            <label class="seg__opt"><input type="radio" name="plan" value="plus" checked><span>Plus</span></label>
+            <label class="seg__opt"><input type="radio" name="plan" value="metal"><span>Metal</span></label>
+          </div>
+        </fieldset>
+
+        <dl class="calc__stats">
+          <div class="calc__stat calc__stat--main"><dt>Monthly cashback</dt><dd data-calc-monthly>$46.08</dd></div>
+          <div class="calc__stat"><dt>Per year</dt><dd data-calc-yearly>$552.96</dd></div>
+          <div class="calc__stat"><dt>Effective rate</dt><dd data-calc-rate>1.92%</dd></div>
+        </dl>
+        <p class="calc__note" data-calc-note></p>
+        <p class="sr-only" aria-live="polite" data-calc-live></p>
+      </div>
+
+      <figure class="chart">
+        <div class="chart__head">
+          <figcaption class="chart__title">Monthly cashback by category</figcaption>
+          <span class="chart__key"><span class="sw" style="--c:#8B5CF6" aria-hidden="true"></span>Top category</span>
+        </div>
+        <div class="chart__plot">
+          <div class="chart__grid" aria-hidden="true">
+            <span data-tick="2">$25</span><span data-tick="1">$12.50</span><span>$0</span>
+          </div>
+          <ul class="chart__bars">
+            <li class="bar is-top" data-bar="groceries" style="--h:.864"><span class="bar__label">Groceries</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__value" data-bar-value>$21.60</span></li>
+            <li class="bar" data-bar="dining" style="--h:.3456"><span class="bar__label">Dining</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__value" data-bar-value>$8.64</span></li>
+            <li class="bar" data-bar="travel" style="--h:.2688"><span class="bar__label">Travel</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__value" data-bar-value>$6.72</span></li>
+            <li class="bar" data-bar="transport" style="--h:.096"><span class="bar__label">Transport</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__value" data-bar-value>$2.40</span></li>
+            <li class="bar" data-bar="bills" style="--h:.0768"><span class="bar__label">Bills</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__value" data-bar-value>$1.92</span></li>
+            <li class="bar" data-bar="other" style="--h:.192"><span class="bar__label">Other</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__value" data-bar-value>$4.80</span></li>
+          </ul>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Features ============ -->
+<section class="section features" id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <header class="section__head section__head--split reveal">
+      <p class="kicker">Built for moving money</p>
+      <h2 id="features-title">Instant when you spend. Patient when you save.</h2>
+      <p>Transfers clear in seconds, every purchase can round up into a vault, and the app explains where each dollar went.</p>
+    </header>
+
+    <div class="bento">
+      <article class="tile tile--transfer reveal">
+        <div class="tile__visual transfer" data-loop aria-hidden="true">
+          <div class="transfer__row">
+            <span class="transfer__party"><span class="avatar avatar--a">AM</span><span>Ava</span></span>
+            <span class="transfer__track"><span class="transfer__runner"></span><span class="transfer__amount">$120.00</span></span>
+            <span class="transfer__party"><span class="avatar avatar--b">TL</span><span>Theo</span></span>
+          </div>
+          <ul class="transfer__log">
+            <li><span>Rent split · Theo</span><b>1.6 s</b></li>
+            <li><span>Payday · Pellwick Studio</span><b>1.9 s</b></li>
+            <li><span>Dinner · Noor</span><b>1.4 s</b></li>
+          </ul>
+        </div>
+        <h3>Instant transfers</h3>
+        <p>Send money to any Zestrel member in under two seconds, day or night, holidays included. Free and unlimited on every plan.</p>
+      </article>
+
+      <article class="tile tile--vaults reveal" style="--d:1">
+        <div class="tile__visual vaults" aria-hidden="true">
+          <div class="vault"><span class="vault__row"><span>Lisbon trip</span><b>$1,240 / $2,000</b></span><span class="vault__bar"><span style="--p:62%"></span></span></div>
+          <div class="vault"><span class="vault__row"><span>Rainy day</span><b>$4,250 / $5,000</b></span><span class="vault__bar"><span style="--p:85%"></span></span></div>
+          <div class="vault vault--violet"><span class="vault__row"><span>New bike</span><b>$540 / $1,800</b></span><span class="vault__bar"><span style="--p:30%"></span></span></div>
+          <span class="vault__apy">4.10% APY</span>
+        </div>
+        <h3>Vaults that earn</h3>
+        <p>Park money in up to 20 named vaults, each with its own goal and lock date. Every vault earns 4.10% APY, paid daily.</p>
+      </article>
+
+      <article class="tile reveal">
+        <div class="tile__visual roundup" aria-hidden="true">
+          <span class="roundup__from">$4.60</span>
+          <span class="roundup__arrow">→</span>
+          <span class="roundup__to">$5.00</span>
+          <span class="roundup__tag">+$0.40 to Lisbon trip</span>
+        </div>
+        <h3>Round-ups</h3>
+        <p>Every purchase rounds up to the next dollar and the change drops into the vault you choose.</p>
+      </article>
+
+      <article class="tile reveal" style="--d:1">
+        <div class="tile__visual fx" aria-hidden="true">
+          <span>USD</span><span>EUR</span><span>GBP</span><span>JPY</span><span>BRL</span><span>MXN</span><span>CHF</span><span class="fx__more">+25</span>
+        </div>
+        <h3>32 currencies, one card</h3>
+        <p>Hold, convert and spend at the mid-market rate. No markup on weekdays, 0.3% on weekends.</p>
+      </article>
+
+      <article class="tile reveal" style="--d:2">
+        <div class="tile__visual split" aria-hidden="true">
+          <span class="split__faces"><span class="avatar avatar--a">AM</span><span class="avatar avatar--b">TL</span><span class="avatar avatar--c">NK</span><span class="avatar avatar--d">JR</span></span>
+          <span class="split__sum"><b>$86.40</b><small>$21.60 each</small></span>
+        </div>
+        <h3>Split in one tap</h3>
+        <p>Split any payment with friends right from the receipt. They get a link, even if they bank somewhere else.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ App screens carousel ============ -->
+<section class="section app" id="app" aria-labelledby="app-title">
+  <div class="wrap">
+    <header class="section__head section__head--center reveal">
+      <p class="kicker">The Zestrel app</p>
+      <h2 id="app-title">Every screen does one job well.</h2>
+      <p>Balance, vaults, insights, transfers and card controls, each a single thumb away.</p>
+    </header>
+
+    <div class="carousel reveal" role="region" aria-label="Zestrel app screens" data-carousel>
+      <div class="carousel__track" role="group" tabindex="0" aria-label="App screens. Use the arrow keys to browse." data-track>
+
+        <div class="slide" role="group" aria-label="Vaults, 1 of 5" data-slide>
+          <div class="phone" aria-hidden="true"><div class="phone__screen">
+            <div class="ps__status"><span>9:41</span><span class="ps__icons"></span></div>
+            <p class="ps__title">Vaults</p>
+            <p class="ps__label">Total saved</p>
+            <p class="ps__big">$6,030.00</p>
+            <p class="ps__pill">4.10% APY, paid daily</p>
+            <ul class="ps__vaults">
+              <li><span class="ps__row"><span>Lisbon trip</span><b>$1,240</b></span><span class="ps__bar"><span style="--p:62%"></span></span></li>
+              <li><span class="ps__row"><span>Rainy day</span><b>$4,250</b></span><span class="ps__bar"><span style="--p:85%"></span></span></li>
+              <li><span class="ps__row"><span>New bike</span><b>$540</b></span><span class="ps__bar ps__bar--violet"><span style="--p:30%"></span></span></li>
+            </ul>
+            <span class="ps__cta">New vault</span>
+          </div></div>
+          <div class="slide__cap"><h3>Vaults</h3><p>Name a goal, set a lock date and watch interest arrive every morning.</p></div>
+        </div>
+
+        <div class="slide" role="group" aria-label="Send money, 2 of 5" data-slide>
+          <div class="phone" aria-hidden="true"><div class="phone__screen">
+            <div class="ps__status"><span>9:41</span><span class="ps__icons"></span></div>
+            <p class="ps__title">Send money</p>
+            <div class="ps__contact"><span class="ps__avatar">TL</span><span>Theo Lindqvist<small>Zestrel member</small></span></div>
+            <p class="ps__big ps__big--center">$120.00</p>
+            <p class="ps__hint">Arrives in about 2 seconds</p>
+            <div class="ps__keys"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>.</span><span>0</span><span>⌫</span></div>
+            <span class="ps__cta">Slide to send</span>
+          </div></div>
+          <div class="slide__cap"><h3>Send money</h3><p>Pick a contact, type the amount, slide to send. It lands before you lock your phone.</p></div>
+        </div>
+
+        <div class="slide" role="group" aria-label="Home, 3 of 5" data-slide>
+          <div class="phone" aria-hidden="true"><div class="phone__screen">
+            <div class="ps__status"><span>9:41</span><span class="ps__icons"></span></div>
+            <p class="ps__hello">Good morning, Ava</p>
+            <p class="ps__label">Balance</p>
+            <p class="ps__big">$8,412.50</p>
+            <p class="ps__pill">+$61.40 cashback in May</p>
+            <div class="ps__mini-card"><span>zestrel</span><span>•• 4821</span></div>
+            <div class="ps__actions"><span><i></i>Send</span><span><i></i>Add money</span><span><i></i>Vaults</span></div>
+            <p class="ps__label">Today</p>
+            <ul class="ps__tx">
+              <li><i style="--c:#C6FF3D"></i><span>Fennory Market<small>Groceries</small></span><b>−$46.20</b></li>
+              <li><i style="--c:#8B5CF6"></i><span>Moccavel Coffee<small>Dining</small></span><b>−$5.40</b></li>
+              <li><i style="--c:#6FA524"></i><span>Kestaro Rail<small>Transport</small></span><b>−$2.90</b></li>
+            </ul>
+          </div></div>
+          <div class="slide__cap"><h3>Home</h3><p>Your balance, this month's cashback and every payment the moment it happens.</p></div>
+        </div>
+
+        <div class="slide" role="group" aria-label="Insights, 4 of 5" data-slide>
+          <div class="phone" aria-hidden="true"><div class="phone__screen">
+            <div class="ps__status"><span>9:41</span><span class="ps__icons"></span></div>
+            <p class="ps__title">May insights</p>
+            <p class="ps__label">Spent this month</p>
+            <p class="ps__big">$2,480.17</p>
+            <div class="ps__weeks">
+              <span style="--p:72%"><i>W1</i></span><span style="--p:54%"><i>W2</i></span><span class="is-hi" style="--p:92%"><i>W3</i></span><span style="--p:61%"><i>W4</i></span>
+            </div>
+            <div class="ps__note"><b>Dining is down 12%</b><span>You spent $74 less than in April.</span></div>
+            <ul class="ps__cats">
+              <li><i style="--c:#C6FF3D"></i>Groceries<b>$769</b></li>
+              <li><i style="--c:#8B5CF6"></i>Dining<b>$546</b></li>
+              <li><i style="--c:#F2F7F0"></i>Travel<b>$446</b></li>
+            </ul>
+          </div></div>
+          <div class="slide__cap"><h3>Insights</h3><p>Weekly spending, category trends and plain-language notes when something changes.</p></div>
+        </div>
+
+        <div class="slide" role="group" aria-label="Card controls, 5 of 5" data-slide>
+          <div class="phone" aria-hidden="true"><div class="phone__screen">
+            <div class="ps__status"><span>9:41</span><span class="ps__icons"></span></div>
+            <p class="ps__title">Card controls</p>
+            <div class="ps__mini-card ps__mini-card--big"><span>zestrel</span><span>•• 4821</span></div>
+            <ul class="ps__toggles">
+              <li>Online payments<span class="ps__sw is-on"></span></li>
+              <li>Contactless<span class="ps__sw is-on"></span></li>
+              <li>ATM withdrawals<span class="ps__sw"></span></li>
+            </ul>
+            <div class="ps__limit"><span class="ps__row"><span>Weekly limit</span><b>$1,500</b></span><span class="ps__bar"><span style="--p:48%"></span></span><small>$720 used</small></div>
+          </div></div>
+          <div class="slide__cap"><h3>Card controls</h3><p>Freeze the card, switch payment types off and set limits without calling anyone.</p></div>
+        </div>
+      </div>
+
+      <div class="carousel__nav">
+        <button class="round-btn" type="button" aria-label="Previous screen" data-prev><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="dots" role="group" aria-label="Choose a screen">
+          <button class="dot" type="button" aria-label="Vaults" data-dot></button>
+          <button class="dot" type="button" aria-label="Send money" data-dot></button>
+          <button class="dot" type="button" aria-label="Home" data-dot></button>
+          <button class="dot" type="button" aria-label="Insights" data-dot></button>
+          <button class="dot" type="button" aria-label="Card controls" data-dot></button>
+        </div>
+        <button class="round-btn" type="button" aria-label="Next screen" data-next><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Security ============ -->
+<section class="section security" id="security" aria-labelledby="security-title">
+  <div class="security__grid wrap">
+    <div class="security__copy reveal">
+      <p class="kicker">Security</p>
+      <h2 id="security-title">Locked down by default, unlocked by you.</h2>
+      <p class="security__lede">Zestrel checks every payment in real time and gives you the switches to stop anything you did not expect.</p>
+      <ul class="sec-list">
+        <li>
+          <span class="sec-list__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-7 7v3M19 10a7 7 0 0 0-11.5-5.4M12 7a3 3 0 0 0-3 3v4a6 6 0 0 0 1 3.3M15 10v3a9 9 0 0 1-.8 3.8M12 11v3a3 3 0 0 1-1 2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <span><strong>Face or fingerprint</strong>Required to sign in on any new device and to approve transfers over $500.</span>
+        </li>
+        <li>
+          <span class="sec-list__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M7 15h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <span><strong>Single-use virtual cards</strong>A fresh number for every online checkout, so a leaked number is worthless.</span>
+        </li>
+        <li>
+          <span class="sec-list__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+          <span><strong>Instant alerts</strong>A notification for every payment, usually before the receipt prints.</span>
+        </li>
+        <li>
+          <span class="sec-list__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><strong>Protected deposits</strong>Your money sits in ring-fenced accounts at our partner banks, separate from ours.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="console reveal" style="--d:1" data-controls aria-labelledby="console-title" role="region">
+      <div class="console__head">
+        <h3 id="console-title">Card controls</h3>
+        <span class="console__live"><span class="console__dot" aria-hidden="true"></span>Live</span>
+      </div>
+      <div class="mini-card" data-mini-card>
+        <span class="mini-card__brush" aria-hidden="true"></span>
+        <span class="mini-card__logo">zestrel</span>
+        <span class="mini-card__num">•••• 4821</span>
+        <span class="mini-card__frost" aria-hidden="true"><span>Frozen</span></span>
+      </div>
+      <ul class="controls">
+        <li class="control">
+          <span class="control__text"><span class="control__name" id="ctl-freeze">Freeze card</span><span class="control__desc">Declines every payment until you switch it back.</span></span>
+          <button class="switch switch--violet" type="button" role="switch" aria-checked="false" aria-labelledby="ctl-freeze" data-control="freeze"></button>
+        </li>
+        <li class="control">
+          <span class="control__text"><span class="control__name" id="ctl-online">Online payments</span><span class="control__desc">Shops, apps and subscriptions.</span></span>
+          <button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="ctl-online" data-control="online"></button>
+        </li>
+        <li class="control">
+          <span class="control__text"><span class="control__name" id="ctl-contactless">Contactless</span><span class="control__desc">Tap to pay in stores and on transit.</span></span>
+          <button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="ctl-contactless" data-control="contactless"></button>
+        </li>
+      </ul>
+      <p class="console__status" aria-live="polite" data-controls-status>Card active. All payment types are allowed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Plans ============ -->
+<section class="section plans" id="plans" aria-labelledby="plans-title">
+  <div class="wrap">
+    <header class="section__head section__head--center reveal">
+      <p class="kicker">Plans</p>
+      <h2 id="plans-title">Pick a plan. Change it whenever you like.</h2>
+      <div class="billing">
+        <span class="billing__label" id="billing-label">Yearly billing</span>
+        <button class="switch switch--light" type="button" role="switch" aria-checked="false" aria-labelledby="billing-label" data-billing></button>
+        <span class="billing__badge">2 months free</span>
+      </div>
+    </header>
+
+    <div class="plan-grid">
+      <article class="plan reveal">
+        <h3 class="plan__name">Core</h3>
+        <p class="plan__pitch">For everyday spending and your first vaults.</p>
+        <p class="plan__price"><span class="plan__amount" data-price data-monthly="0" data-yearly="0">$0</span><span class="plan__per">/month</span></p>
+        <p class="plan__note" data-price-note>Free forever</p>
+        <a class="btn btn--dark btn--block" href="#signup">Open Core</a>
+        <ul class="plan__list">
+          <li>Virtual card plus a lime physical card</li>
+          <li>Up to 1% cashback, capped at $15 a month</li>
+          <li>2 vaults at 4.10% APY</li>
+          <li>Free instant transfers</li>
+          <li>In-app support</li>
+        </ul>
+      </article>
+
+      <article class="plan plan--featured reveal" style="--d:1">
+        <span class="plan__badge">Most picked</span>
+        <h3 class="plan__name">Plus</h3>
+        <p class="plan__pitch">For people who travel and want more back.</p>
+        <p class="plan__price"><span class="plan__amount" data-price data-monthly="7" data-yearly="70">$7</span><span class="plan__per">/month</span></p>
+        <p class="plan__note" data-price-note>Billed monthly</p>
+        <a class="btn btn--lime btn--block" href="#signup">Choose Plus</a>
+        <ul class="plan__list">
+          <li>Up to 3% cashback, capped at $60 a month</li>
+          <li>Up to 20 vaults at 4.10% APY</li>
+          <li>Free ATM withdrawals up to $400 a month</li>
+          <li>Hold and spend 32 currencies</li>
+          <li>Single-use virtual cards</li>
+        </ul>
+      </article>
+
+      <article class="plan reveal" style="--d:2">
+        <h3 class="plan__name">Metal</h3>
+        <p class="plan__pitch">For big spenders who want the full kit.</p>
+        <p class="plan__price"><span class="plan__amount" data-price data-monthly="19" data-yearly="190">$19</span><span class="plan__per">/month</span></p>
+        <p class="plan__note" data-price-note>Billed monthly</p>
+        <a class="btn btn--dark btn--block" href="#signup">Go Metal</a>
+        <ul class="plan__list">
+          <li>Brushed stainless-steel lime card</li>
+          <li>Up to 5% cashback, capped at $200 a month</li>
+          <li>Everything in Plus</li>
+          <li>Six airport lounge passes a year</li>
+          <li>Priority support, answered in under 2 minutes</li>
+        </ul>
+      </article>
+    </div>
+
+    <details class="compare reveal">
+      <summary class="compare__toggle"><span>Compare every feature</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="compare__scroll">
+        <table class="compare__table">
+          <caption class="sr-only">Plan comparison</caption>
+          <thead><tr><th scope="col">Feature</th><th scope="col">Core</th><th scope="col">Plus</th><th scope="col">Metal</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Cashback rate</th><td>Up to 1%</td><td>Up to 3%</td><td>Up to 5%</td></tr>
+            <tr><th scope="row">Monthly cashback cap</th><td>$15</td><td>$60</td><td>$200</td></tr>
+            <tr><th scope="row">Vaults at 4.10% APY</th><td>2</td><td>20</td><td>20</td></tr>
+            <tr><th scope="row">Free ATM withdrawals</th><td>$200 a month</td><td>$400 a month</td><td>Unlimited</td></tr>
+            <tr><th scope="row">Currencies</th><td>USD only</td><td>32</td><td>32</td></tr>
+            <tr><th scope="row">Card</th><td>Recycled plastic</td><td>Recycled plastic</td><td>Stainless steel</td></tr>
+            <tr><th scope="row">Lounge passes</th><td>—</td><td>—</td><td>6 a year</td></tr>
+            <tr><th scope="row">Support</th><td>In-app</td><td>In-app, 24/7</td><td>Priority, under 2 min</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ Testimonials ============ -->
+<section class="section voices" aria-labelledby="voices-title">
+  <div class="wrap">
+    <header class="voices__head reveal">
+      <div>
+        <p class="kicker">Members</p>
+        <h2 id="voices-title">1.2 million people switched. Here is why they stayed.</h2>
+      </div>
+      <div class="rating">
+        <span class="rating__stars" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>
+        </span>
+        <p><strong>4.8 out of 5</strong><span>from 21,400 reviews</span></p>
+      </div>
+    </header>
+
+    <div class="quotes">
+      <figure class="quote reveal">
+        <blockquote>The cashback lands while I'm still at the till. Watching $1.85 appear for groceries never gets old.</blockquote>
+        <figcaption><span class="avatar avatar--a" aria-hidden="true">MT</span><span><strong>Marisol Tavener</strong><span>Product designer, Lisbon</span></span></figcaption>
+      </figure>
+      <figure class="quote quote--accent reveal" style="--d:1">
+        <blockquote>I run payroll for a two-person bakery from my phone. Transfers clear before the oven timer does.</blockquote>
+        <figcaption><span class="avatar avatar--b" aria-hidden="true">JO</span><span><strong>Jonah Okelo</strong><span>Bakery owner, Nairobi</span></span></figcaption>
+      </figure>
+      <figure class="quote reveal" style="--d:2">
+        <blockquote>Three vaults, three goals, and the round-ups did most of the work. The bike vault filled itself in five months.</blockquote>
+        <figcaption><span class="avatar avatar--c" aria-hidden="true">LB</span><span><strong>Lea Brandt</strong><span>Nurse, Hamburg</span></span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Sign-up ============ -->
+<section class="cta" id="signup" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="cta__panel reveal">
+      <div class="cta__rings" aria-hidden="true"></div>
+      <div class="cta__copy">
+        <h2 id="cta-title">Your lime card ships in 3 days.</h2>
+        <p>Open an account in about four minutes. No credit check, no minimum balance.</p>
+      </div>
+      <form class="signup" novalidate data-signup>
+        <label class="sr-only" for="signup-email">Email address</label>
+        <div class="signup__row">
+          <input class="signup__input" id="signup-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="signup-msg">
+          <button class="btn btn--ink" type="submit"><span data-signup-label>Get started</span></button>
+        </div>
+        <p class="signup__msg" id="signup-msg" aria-live="polite" data-signup-msg>This is a demo. Nothing is sent anywhere.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ Footer ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand" href="#top" aria-label="Zestrel, back to top">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#C6FF3D"/><path d="M10.5 10.5h11l-11 11h11" fill="none" stroke="#0A0F0D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23.6" cy="8.4" r="2" fill="#8B5CF6"/></svg>
+          <span class="brand__name">Zestrel</span>
+        </a>
+        <p>The lime card that pays you back in real time.</p>
+      </div>
+      <nav class="footer__cols" aria-label="Footer">
+        <div>
+          <h3>Product</h3>
+          <ul><li><a href="#cashback">Cashback</a></li><li><a href="#features">Vaults</a></li><li><a href="#features">Transfers</a></li><li><a href="#plans">Plans</a></li></ul>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <ul><li><a href="#top">About</a></li><li><a href="#top">Careers</a></li><li><a href="#top">Press kit</a></li><li><a href="#top">Blog</a></li></ul>
+        </div>
+        <div>
+          <h3>Help</h3>
+          <ul><li><a href="#top">Help center</a></li><li><a href="#top">System status</a></li><li><a href="#security">Report a lost card</a></li><li><a href="#signup">Contact us</a></li></ul>
+        </div>
+      </nav>
+    </div>
+    <div class="footer__legal">
+      <p>© 2026 Zestrel · Fictional brand created for this demo.</p>
+      <p>No banking services are offered.</p>
+      <ul><li><a href="#top">Privacy</a></li><li><a href="#top">Terms</a></li><li><a href="#top">Cookies</a></li></ul>
+    </div>
+  </div>
+</footer>
+
+<script src="page-neobank-card.js"></script>
+</body>
+</html>

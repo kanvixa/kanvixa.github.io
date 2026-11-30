@@ -107,5 +107,7 @@
       "The Print button stays enabled during a cycle; printing again restarts it.",
       "The source has no teardown."
     ]
-  }
+  },
+  "fictionalContent": false,
+  "inventedNames": []
 }

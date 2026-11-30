@@ -4,7 +4,20 @@
   "kind": "system-screen",
   "category": "System screens / application layout",
   "description": "A complete application frame: grouped sidebar with an active item, top bar with search and avatar, and a content area with summary cards and a table that scrolls inside its own panel. On phones the sidebar becomes a focus-trapped drawer, and a second sign-in view ships in the same files.",
-  "tags": ["app-shell", "sidebar", "drawer", "navigation", "dashboard", "table", "sign-in", "login", "responsive", "vanilla-js", "no-build", "no-dependencies"],
+  "tags": [
+    "app-shell",
+    "sidebar",
+    "drawer",
+    "navigation",
+    "dashboard",
+    "table",
+    "sign-in",
+    "login",
+    "responsive",
+    "vanilla-js",
+    "no-build",
+    "no-dependencies"
+  ],
   "tier": {
     "value": "M",
     "reason": "A full layout with a responsive drawer, focus handling, an example page and a sign-in view, but no routing or data layer of its own."
@@ -12,28 +25,111 @@
   "free": false,
   "source": {
     "folder": "demos/app-shell/",
-    "files": ["index.html", "app-shell.css", "app-shell.js"],
+    "files": [
+      "index.html",
+      "app-shell.css",
+      "app-shell.js"
+    ],
     "note": "Self-contained: no images, no fonts to download, no network requests. The sign-in form sends nothing."
   },
   "files": [
-    { "path": "src/{{brand}}/app-shell/AppShell.<ext>", "from": "index.html", "role": "markup of the shell (#app): skip link, sidebar, top bar, content area with cards and table; extension follows the detected stack" },
-    { "path": "src/{{brand}}/app-shell/SignIn.<ext>", "from": "index.html", "role": "markup of the sign-in view (#signin): email, password, forgot password, status message" },
-    { "path": "src/{{brand}}/app-shell/app-shell.css", "from": "app-shell.css", "role": "variables, layout, sidebar and drawer, top bar, cards, table panel, sign-in view, breakpoints" },
-    { "path": "src/{{brand}}/app-shell/app-shell.js", "from": "app-shell.js", "role": "example data, rendering, drawer with focus trap, table search, view switch" }
+    {
+      "path": "src/{{brand}}/app-shell/AppShell.<ext>",
+      "from": "index.html",
+      "role": "markup of the shell (#app): skip link, sidebar, top bar, content area with cards and table; extension follows the detected stack"
+    },
+    {
+      "path": "src/{{brand}}/app-shell/SignIn.<ext>",
+      "from": "index.html",
+      "role": "markup of the sign-in view (#signin): email, password, forgot password, status message"
+    },
+    {
+      "path": "src/{{brand}}/app-shell/app-shell.css",
+      "from": "app-shell.css",
+      "role": "variables, layout, sidebar and drawer, top bar, cards, table panel, sign-in view, breakpoints"
+    },
+    {
+      "path": "src/{{brand}}/app-shell/app-shell.js",
+      "from": "app-shell.js",
+      "role": "example data, rendering, drawer with focus trap, table search, view switch"
+    }
   ],
   "dependencies": [],
   "props": [
-    { "name": "DATA.brand / DATA.user", "where": "app-shell.js", "type": "string / { name, initials }", "default": "'Tallybase' / { 'Morgan Ellis', 'ME' }", "note": "The brand fills every element with data-brand. The avatar shows the initials and announces the name." },
-    { "name": "DATA.nav", "where": "app-shell.js", "type": "{ group, items: { id, label, icon, badge? }[] }[]", "default": "2 groups, 7 items", "note": "icon is a key of ICONS (grid, doc, people, chart, card, plug). Add a path to ICONS for a new icon." },
-    { "name": "DATA.activeItem", "where": "app-shell.js", "type": "string (item id)", "default": "'overview'", "note": "In a routed app, derive it from the current route instead." },
-    { "name": "DATA.cards", "where": "app-shell.js", "type": "{ label, value, note }[]", "default": "4 cards", "note": "note is inserted as HTML (it carries <b>). Escape it if it can contain user input." },
-    { "name": "DATA.invoices", "where": "app-shell.js", "type": "{ id, customer, issued, amount, status }[]", "default": "14 rows", "note": "status is Paid, Pending or Overdue and maps to the class as-pill-<status>. amount is formatted as US dollars by money()." },
-    { "name": "DATA.usage / DATA.updated", "where": "app-shell.js", "type": "{ label, used, limit } / string", "default": "412 of 500 / 'Figures were updated today at 09:40.'" },
-    { "name": "MOBILE_QUERY", "where": "app-shell.js", "type": "media query string", "default": "'(max-width: 860px)'", "note": "Coupled with the @media (max-width: 860px) block in app-shell.css. Change both together." },
-    { "name": "Colors", "where": "app-shell.css, :root", "type": "CSS color", "default": "--sand #ddd2b4, --card #e7dec4, --line #b9ae8c, --sage #a9b592, --ink #1d231c, --rust #b5532a, --rust-ink #8a3a18, --muted #4d5546, --on-ink #ddd2b4, --on-ink-muted #a9b592, --on-rust #fffaf0" },
-    { "name": "Measures", "where": "app-shell.css, :root", "type": "CSS length / time", "default": "--side-w 248px, --drawer-w 300px, --top-h 64px, --radius 10px, --gap 16px, --touch 44px, --table-min-h 260px, --ease .22s ease", "note": "The drawer's visibility delay (.22s) is written literally next to --ease; change both together." },
-    { "name": "Screen texts", "where": "index.html", "type": "HTML", "default": "search placeholder, table headings, sign-in headings, labels and messages, all in English" },
-    { "name": "Sign-in messages", "where": "app-shell.js, #forgot and #signinForm handlers", "type": "string", "default": "two notices stating that nothing is sent", "note": "Replace the submit handler with the call to your authentication service." }
+    {
+      "name": "DATA.brand / DATA.user",
+      "where": "app-shell.js",
+      "type": "string / { name, initials }",
+      "default": "'Tallybase' / { 'Morgan Ellis', 'ME' }",
+      "note": "The brand fills every element with data-brand. The avatar shows the initials and announces the name."
+    },
+    {
+      "name": "DATA.nav",
+      "where": "app-shell.js",
+      "type": "{ group, items: { id, label, icon, badge? }[] }[]",
+      "default": "2 groups, 7 items",
+      "note": "icon is a key of ICONS (grid, doc, people, chart, card, plug). Add a path to ICONS for a new icon."
+    },
+    {
+      "name": "DATA.activeItem",
+      "where": "app-shell.js",
+      "type": "string (item id)",
+      "default": "'overview'",
+      "note": "In a routed app, derive it from the current route instead."
+    },
+    {
+      "name": "DATA.cards",
+      "where": "app-shell.js",
+      "type": "{ label, value, note }[]",
+      "default": "4 cards",
+      "note": "note is inserted as HTML (it carries <b>). Escape it if it can contain user input."
+    },
+    {
+      "name": "DATA.invoices",
+      "where": "app-shell.js",
+      "type": "{ id, customer, issued, amount, status }[]",
+      "default": "14 rows",
+      "note": "status is Paid, Pending or Overdue and maps to the class as-pill-<status>. amount is formatted as US dollars by money()."
+    },
+    {
+      "name": "DATA.usage / DATA.updated",
+      "where": "app-shell.js",
+      "type": "{ label, used, limit } / string",
+      "default": "412 of 500 / 'Figures were updated today at 09:40.'"
+    },
+    {
+      "name": "MOBILE_QUERY",
+      "where": "app-shell.js",
+      "type": "media query string",
+      "default": "'(max-width: 860px)'",
+      "note": "Coupled with the @media (max-width: 860px) block in app-shell.css. Change both together."
+    },
+    {
+      "name": "Colors",
+      "where": "app-shell.css, :root",
+      "type": "CSS color",
+      "default": "--sand #ddd2b4, --card #e7dec4, --line #b9ae8c, --sage #a9b592, --ink #1d231c, --rust #b5532a, --rust-ink #8a3a18, --muted #4d5546, --on-ink #ddd2b4, --on-ink-muted #a9b592, --on-rust #fffaf0"
+    },
+    {
+      "name": "Measures",
+      "where": "app-shell.css, :root",
+      "type": "CSS length / time",
+      "default": "--side-w 248px, --drawer-w 300px, --top-h 64px, --radius 10px, --gap 16px, --touch 44px, --table-min-h 260px, --ease .22s ease",
+      "note": "The drawer's visibility delay (.22s) is written literally next to --ease; change both together."
+    },
+    {
+      "name": "Screen texts",
+      "where": "index.html",
+      "type": "HTML",
+      "default": "search placeholder, table headings, sign-in headings, labels and messages, all in English"
+    },
+    {
+      "name": "Sign-in messages",
+      "where": "app-shell.js, #forgot and #signinForm handlers",
+      "type": "string",
+      "default": "two notices stating that nothing is sent",
+      "note": "Replace the submit handler with the call to your authentication service."
+    }
   ],
   "a11y": {
     "reducedMotion": "With prefers-reduced-motion: reduce every transition is disabled, so the drawer and the hover states change without movement.",
@@ -54,5 +150,7 @@
       "At 375 px the table may be wider than its panel; it then scrolls sideways inside the panel, not the page.",
       "The author syntax-checked the script but did not run the demo in a browser; behavior described here is read from the code."
     ]
-  }
+  },
+  "fictionalContent": false,
+  "inventedNames": []
 }

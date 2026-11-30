@@ -1,0 +1,135 @@
+{
+  "slug": "notification-center-panel",
+  "title": "Notification Center Panel",
+  "kind": "component",
+  "category": "Overlays",
+  "description": "A notification bell with an unread badge that opens a tabbed inbox: All, Mentions and System tabs, an Unread only filter, mark all as read, archive by button or by swipe with an undo bar, and earlier items that load behind a skeleton. When a new notification lands the bell rings once, the badge pops and the new row flashes. On phones the panel becomes a full-screen dialog with a focus trap and a page scroll lock.",
+  "tags": [
+    "notifications",
+    "bell",
+    "inbox",
+    "popover",
+    "tabs",
+    "swipe-to-archive",
+    "undo",
+    "badge",
+    "skeleton",
+    "dark-ui"
+  ],
+  "tier": {
+    "value": "M",
+    "reason": "One component with real state: unread counts per tab, filtering, pointer swipe with an arming threshold, undo, lazy loading with a skeleton, timed arrivals paused off screen, a desktop popover and a phone modal with a focus trap."
+  },
+  "free": false,
+  "source": {
+    "folder": "demos/notification-center-panel/",
+    "files": [
+      "index.html",
+      "notification-center-panel.css",
+      "notification-center-panel.js",
+      "pt.js"
+    ],
+    "note": "index.html holds the SVG icon sprite, the component markup inside a mock workspace called Velquin, and a side column with demo controls and static bell states. The CSS file starts with demo page rules and continues with the component (.nc, .nc-theme). The script builds every row from the SEED, OLDER and INCOMING arrays. pt.js and the shared ../i18n.js provide the Brazilian Portuguese strings. The only external request is the Manrope font from Google Fonts."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/notification-center-panel.tsx",
+      "from": "notification-center-panel.js",
+      "role": "the bell, badge, panel, tabs, filter bar, groups, empty state, load more and undo bar (markup from index.html) with the behavior of init() run in an effect that returns the destroy function; extension follows the detected stack"
+    },
+    {
+      "path": "components/{{brand}}/notification-center-panel.css",
+      "from": "notification-center-panel.css",
+      "role": "the component part of the stylesheet (from the Component banner to the end, including the keyframes, the max-width:640px full-screen rules and the reduced-motion block) plus the html.nc-lock and .nc-sprite rules from the demo section"
+    },
+    {
+      "path": "components/{{brand}}/notification-center-icons.tsx",
+      "from": "index.html",
+      "role": "the hidden SVG sprite with the nc-i-* symbols, rendered once per page"
+    },
+    {
+      "path": "components/{{brand}}/notification-center-panel.data.ts",
+      "from": "notification-center-panel.js",
+      "role": "the PEOPLE, KINDS, CTAS, SEED, OLDER, INCOMING and EMPTY content constants, kept as example data the real notification source replaces"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Manrope (Google Fonts)",
+      "version": "Google Fonts CSS2 API, weights 400, 500, 600, 700, 800",
+      "license": "SIL Open Font License 1.1",
+      "url": "https://fonts.google.com/specimen/Manrope"
+    }
+  ],
+  "props": [
+    { "name": "ROOT_SELECTOR", "where": "notification-center-panel.js", "type": "CSS selector", "default": "'[data-notification-center]'", "note": "Each match gets its own init() and destroy function." },
+    { "name": "HOST_SELECTOR", "where": "notification-center-panel.js", "type": "CSS selector", "default": "'[data-nc-host]'", "note": "Closest ancestor observed by IntersectionObserver to pause arrivals off screen; the root itself when none is found." },
+    { "name": "IGNORE_OUTSIDE", "where": "notification-center-panel.js", "type": "CSS selector", "default": "'[data-nc-ignore-outside]'", "note": "Pointer presses inside it do not close the panel." },
+    { "name": "PHONE_QUERY", "where": "notification-center-panel.js", "type": "media query", "default": "'(max-width:640px)'", "note": "Coupled with @media (max-width:640px) in the CSS that makes the panel full screen." },
+    { "name": "OPEN_ON_LOAD", "where": "notification-center-panel.js", "type": "boolean", "default": "true", "note": "Opens the panel on load when PHONE_QUERY does not match, without moving focus." },
+    { "name": "PANEL_MS / --nc-panel-ms", "where": "notification-center-panel.js / .nc in the CSS", "type": "number (ms) / CSS time", "default": "240 / 240ms", "note": "The script writes PANEL_MS to --nc-panel-ms on the root and waits that long before hiding the panel." },
+    { "name": "LEAVE_MS / --nc-leave", "where": "notification-center-panel.js / .nc in the CSS", "type": "number (ms) / CSS time", "default": "320 / 320ms", "note": "The script writes LEAVE_MS to --nc-leave; the row is removed after LEAVE_MS * 1.45 + 60 ms." },
+    { "name": "STAGGER_MS / --nc-stagger", "where": "notification-center-panel.js / .nc in the CSS", "type": "number (ms) / CSS time", "default": "45 / 45ms", "note": "Delay between unread dots fading on Mark all as read. Change both together." },
+    { "name": "RING_MS / --nc-ring-ms", "where": "notification-center-panel.js / .nc in the CSS", "type": "number (ms) / CSS time", "default": "900 / 900ms", "note": "Length of the ring, clapper, waves and ripple. Change both together." },
+    { "name": "POP_MS", "where": "notification-center-panel.js", "type": "number (ms)", "default": "500", "note": "Matches the .5s nc-pop animation on .nc-bell__badge.is-pop." },
+    { "name": "FLASH_MS", "where": "notification-center-panel.js", "type": "number (ms)", "default": "1800", "note": "Matches the 1.8s nc-flash animation on .nc-item.is-new." },
+    { "name": "FIRST_ARRIVAL_MS / ARRIVAL_MS", "where": "notification-center-panel.js", "type": "number (ms)", "default": "2600 / 9000", "note": "Demo arrivals from INCOMING; the help text shows ARRIVAL_MS in seconds." },
+    { "name": "SNACK_MS", "where": "notification-center-panel.js", "type": "number (ms)", "default": "5000", "note": "How long the Undo bar stays; restarted when focus leaves it." },
+    { "name": "LOAD_MS", "where": "notification-center-panel.js", "type": "number (ms)", "default": "900", "note": "Skeleton duration before OLDER is inserted." },
+    { "name": "TICK_MS", "where": "notification-center-panel.js", "type": "number (ms)", "default": "30000", "note": "Refresh of the time-ago labels while the panel is open and the tab is visible." },
+    { "name": "SWIPE_START_PX / SWIPE_ARM_RATIO / SWIPE_ARM_MIN_PX", "where": "notification-center-panel.js", "type": "number", "default": "8 / 0.32 / 80", "note": "A drag starts after 8 px of horizontal movement and archives on release beyond max(80 px, 32% of the row width)." },
+    { "name": "BADGE_CAP", "where": "notification-center-panel.js", "type": "number", "default": "9", "note": "Counts above it show as 9+." },
+    { "name": "MAX_ITEMS", "where": "notification-center-panel.js", "type": "number", "default": "30", "note": "The oldest active rows are dropped beyond this." },
+    { "name": "TODAY_HOURS", "where": "notification-center-panel.js", "type": "number (hours)", "default": "20", "note": "Rows younger than this go to the Today group when inserted." },
+    { "name": "FADE_END_PX / --nc-fade", "where": "notification-center-panel.js / .nc in the CSS", "type": "number (px) / CSS length", "default": "4 / 40px", "note": "Bottom fade of the list height, removed when the list is scrolled within 4 px of the end." },
+    { "name": "--nc-accent / --nc-accent-strong / --nc-sky", "where": ".nc, .nc-theme in the CSS", "type": "CSS color", "default": "#F43F5E / #E11D48 / #38BDF8", "note": "--nc-accent-strong is the fill behind white text (badge, primary buttons, selected tab count, switch on). Several rgba(244,63,94,…) glows and rgba(225,29,72,…) fills are written literally and must change with the accent." },
+    { "name": "--nc-surface / --nc-surface-top / --nc-card / --nc-card-hover / --nc-raised", "where": ".nc, .nc-theme in the CSS", "type": "CSS color", "default": "#141821 / #1A1F2B / #171B25 / #1D2230 / #1F2937" },
+    { "name": "--nc-text / --nc-text-soft / --nc-muted / --nc-line", "where": ".nc, .nc-theme in the CSS", "type": "CSS color", "default": "#E5E7EB / #B8BEC8 / #9CA3AF / rgba(229,231,235,.07)" },
+    { "name": "--nc-badge-ring", "where": ".nc, .nc-theme in the CSS", "type": "CSS color", "default": "#12151C", "note": "Should match the surface behind the bell." },
+    { "name": "--nc-width / --nc-max-h / --nc-radius / --nc-row-radius", "where": ".nc, .nc-theme in the CSS", "type": "CSS length", "default": "400px / 520px / 20px / 14px", "note": "Width is capped at 100vw - 24px and height at 100vh - 140px." },
+    { "name": "--nc-ease / --nc-spring", "where": ".nc, .nc-theme in the CSS", "type": "CSS easing", "default": "cubic-bezier(.2,.8,.2,1) / cubic-bezier(.34,1.56,.64,1)" },
+    { "name": "nc-kind--* / nc-tone--*", "where": "notification-center-panel.css", "type": "CSS classes", "default": "mention and reply #38BDF8, request #FBBF24, share #A78BFA, invite #34D399, like #FB7185; tones sky 56 189 248, rose 251 113 133, amber 251 191 36", "note": "Tones are space-separated RGB triplets used with rgb(… / alpha)." }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the bell ring, clapper, sound waves and ripple, the badge pop, the new-row flash and the skeleton shimmer are removed. The panel opens and closes instantly with no fade or scale, rows appear without the slide-in, archived rows are removed at once without sliding, and the unread dots, tab indicator, switch thumbs, badge and Undo bar change state without transitions. Live arrivals start switched off and the help text reads 'Paused for reduced motion. Send one with the button below.'; the user can still send a test notification or switch arrivals on, and those rows appear without animation. Short hover and press transitions remain (background colors, the bell's press scale, the archive reveal opacity).",
+    "other": [
+      "The bell is a native button with aria-expanded, aria-controls and an aria-label that includes the unread count ('Notifications, 4 unread'); the visual badge is aria-hidden.",
+      "The panel is role=dialog labelled by its heading. On desktop it is non-modal (aria-modal=false); at 640 px and below it is full screen, aria-modal=true, Tab and Shift+Tab are trapped inside it and html gets the nc-lock class that stops page scroll.",
+      "Opening with the bell moves focus to the selected tab, or to the close button on phones; the close button and Escape return focus to the bell; a press outside the component closes it without moving focus.",
+      "Tabs follow the ARIA tablist pattern with roving tabindex: Arrow Left and Right wrap, Home and End jump. The shared tabpanel is focusable and its aria-labelledby follows the selected tab. Each tab count carries a visually hidden ' unread'.",
+      "Unread only and Live arrivals are buttons with role=switch and aria-checked.",
+      "Every row has a Mark as read / Mark as unread button and an Archive button, so swiping is never the only way to archive. On fine pointers with hover these tools are transparent until the row is hovered or contains focus.",
+      "Archiving moves focus to the next row's Archive button, or to the list when none is left; Undo and the row actions keep focus inside the panel.",
+      "Mark all as read and Load earlier use aria-disabled; Load earlier sets aria-busy while the skeleton shows and hands focus to the end message when it had focus.",
+      "A polite live region announces new arrivals, archive, restore, mark all, read state changes, action results and loaded items.",
+      ":focus-visible shows a 2px #38BDF8 outline.",
+      "Body text #E5E7EB and muted text #9CA3AF on the #141821 surface are above 4.5:1 by calculation; white on #E11D48 is 4.7:1."
+    ],
+    "gaps": [
+      "Not tested with a screen reader.",
+      "On desktop the panel does not trap focus; Tab can leave it while it stays open.",
+      "The Undo bar disappears after 5 seconds; the timer pauses only while focus is inside the bar.",
+      "Rows keep the Today or Earlier group they were inserted into while the page stays open.",
+      "The reduced-motion preference is read once for the default of Live arrivals; changing it later only updates the help text.",
+      "The destroy function removes listeners, timers, observers and the nc-lock class, but it does not remove the rows it built or cancel pending requestAnimationFrame callbacks.",
+      "Without IntersectionObserver the arrivals do not pause when the component is off screen."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Velquin",
+    "Inês Caldeira",
+    "Theo Brandt",
+    "Kenji Moreau",
+    "Aiyana Ruiz",
+    "Mateo Lindqvist",
+    "Priya Okafor",
+    "Lena Vasquez",
+    "Omar Haddad",
+    "Sofia Brandão",
+    "Ravi Menon",
+    "Hana Sato",
+    "Diego Ferraz",
+    "@jordan"
+  ]
+}

@@ -101,5 +101,7 @@
       "Timers are CSS animations, so they also pause in background tabs.",
       "Not tested with a screen reader."
     ]
-  }
+  },
+  "fictionalContent": false,
+  "inventedNames": []
 }

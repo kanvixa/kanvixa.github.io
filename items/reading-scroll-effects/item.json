@@ -149,5 +149,11 @@
       "The page copy is placeholder portfolio text in the first person and must be replaced.",
       "Not run in a browser by the author of this package, and the dependency-free rewrite of the script was checked only with node --check and a Node test of its pure functions: confirm the effects in a browser before publishing."
     ]
-  }
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Balvio",
+    "Velto CRM",
+    "Velto"
+  ]
 }

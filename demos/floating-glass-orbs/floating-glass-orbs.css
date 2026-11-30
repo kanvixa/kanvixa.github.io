@@ -1,0 +1,345 @@
+/* ---------- Tokens ---------- */
+:root{
+  --ink:#0F0C29;
+  --indigo:#302B63;
+  --peach:#FF9A8B;
+  --sky:#A1C4FD;
+  --white:#FFFFFF;
+  --text:#F6F4FF;
+  --muted:#D6D3EE;
+
+  --radius-field:28px;
+  --radius-card:24px;
+
+  /* Frosted center of the card: heavy blur, boosted saturation, darkened so text keeps contrast. */
+  --frost-blur:28px;
+  --frost-saturate:1.9;
+  --frost-brightness:.62;
+  --frost-tint-top:rgba(15,12,41,.34);
+  --frost-tint-bottom:rgba(15,12,41,.5);
+
+  /* Bevel ring: light blur and strong saturation, so the orbs read sharper and brighter at the edge. */
+  --rim-width:10px;
+  --rim-blur:3px;
+  --rim-saturate:2.4;
+  --rim-brightness:1.2;
+
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-float:cubic-bezier(.45,0,.55,1);
+
+  --font-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --font-body:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+
+/* ---------- Demo page ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:dark}
+body{
+  margin:0;min-height:100vh;color:var(--text);
+  font:16px/1.5 var(--font-body);-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(1100px 640px at 88% -12%,rgba(48,43,99,.85),transparent 62%),
+    radial-gradient(900px 600px at -10% 110%,rgba(48,43,99,.55),transparent 60%),
+    var(--ink);
+  overflow-x:clip;
+}
+.stage{display:flex;flex-direction:column;gap:24px;min-height:100vh;padding:clamp(16px,3vw,32px)}
+.intro{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;width:min(100%,1440px);margin-inline:auto}
+.intro__text{max-width:64ch;min-width:0}
+.intro h1{
+  margin:0 0 8px;font-family:var(--font-display);font-weight:700;
+  font-size:clamp(28px,4vw,44px);line-height:1.05;letter-spacing:-.03em;
+  background:linear-gradient(100deg,#FFFFFF 30%,#FFD1C4 62%,#A1C4FD 92%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.intro p{margin:0;color:var(--muted);overflow-wrap:anywhere}
+
+.motion-toggle{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;
+  border:0;border-radius:999px;cursor:pointer;
+  background:rgba(255,255,255,.08);color:var(--text);font:600 14px/1 var(--font-body);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 8px 24px -12px rgba(0,0,0,.6);
+  transition:background-color .2s,transform .2s var(--ease-out);
+}
+.motion-toggle:hover{background:rgba(255,255,255,.14)}
+.motion-toggle:active{transform:scale(.97)}
+.motion-toggle svg{width:16px;height:16px;flex:none}
+.motion-toggle .icon-play,.motion-toggle[data-paused="true"] .icon-pause{display:none}
+.motion-toggle[data-paused="true"] .icon-play{display:block}
+.motion-note{display:none;margin:0;font-size:14px;color:var(--muted)}
+
+.fields{
+  display:grid;gap:16px;width:min(100%,1440px);margin-inline:auto;
+  grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+  grid-template-rows:repeat(2,minmax(clamp(288px,36vh,440px),auto));
+}
+.field--warm{grid-row:span 2}
+
+:where(button,[tabindex]):focus-visible{outline:2px solid var(--white);outline-offset:3px}
+
+/* ---------- Orb field ---------- */
+.field{
+  --u:6px;                      /* 1% of the field's mean side; the script measures it */
+  --field-min:288px;
+  position:relative;isolation:isolate;overflow:hidden;
+  display:grid;grid-template-rows:auto 1fr;gap:12px;
+  min-height:var(--field-min);
+  padding:16px clamp(16px,3vw,32px) clamp(16px,3vw,32px);
+  border-radius:var(--radius-field);
+  background:var(--field-bg);
+  box-shadow:0 40px 80px -48px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.07);
+}
+.field--warm{
+  --field-min:520px;
+  --field-bg:radial-gradient(120% 80% at 0% 0%,#3B2466 0%,transparent 60%),linear-gradient(160deg,#1B1338,#0F0C29);
+  --dot1:#FFE3CF;--dot2:#FF9A8B;--dot3:#E0457B;
+}
+.field--cool{
+  --field-bg:radial-gradient(110% 90% at 100% 0%,#22307A 0%,transparent 60%),linear-gradient(160deg,#121A44,#0F0C29);
+  --dot1:#C2E9FB;--dot2:#A1C4FD;--dot3:#6E7BFF;
+}
+.field--mono{
+  --field-bg:radial-gradient(110% 90% at 0% 100%,#2A2650 0%,transparent 60%),linear-gradient(160deg,#1A1734,#0B0920);
+  --dot1:#FFFFFF;--dot2:#B9B6D6;--dot3:#5B5788;
+}
+.field__tag{
+  justify-self:start;align-self:start;display:inline-flex;align-items:center;gap:8px;
+  margin:0;padding:6px 12px 6px 10px;border-radius:999px;
+  font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#EFEDFB;
+  background:rgba(15,12,41,.5);
+  -webkit-backdrop-filter:blur(14px) brightness(.75);backdrop-filter:blur(14px) brightness(.75);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);
+}
+.field__dots{
+  width:28px;height:8px;flex:none;
+  background:
+    radial-gradient(circle at 4px 4px,var(--dot1) 3.5px,transparent 4px),
+    radial-gradient(circle at 14px 4px,var(--dot2) 3.5px,transparent 4px),
+    radial-gradient(circle at 24px 4px,var(--dot3) 3.5px,transparent 4px);
+}
+
+/* ---------- Orbs ---------- */
+.orbs{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.orb{
+  --size:calc(var(--s) * var(--u));
+  position:absolute;left:var(--x);top:var(--y);
+  width:var(--size);height:var(--size);
+  margin:calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  border-radius:50%;
+  opacity:var(--alpha,.9);
+  filter:blur(var(--blur,0px));
+  background:radial-gradient(circle at 34% 28%,var(--c1) 0%,var(--c2) 44%,var(--c3) 100%);
+  box-shadow:0 0 calc(var(--size) * .35) calc(var(--size) * -.05) color-mix(in srgb,var(--c2) 45%,transparent);
+  animation:orb-float var(--dur,24s) var(--ease-float) var(--delay,0s) infinite;
+  will-change:transform,translate;
+}
+/* Specular highlight: a soft tilted ellipse near the top left. */
+.orb::before{
+  content:"";position:absolute;left:16%;top:10%;width:38%;height:26%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.55) 45%,rgba(255,255,255,0));
+  transform:rotate(-32deg);
+}
+/* Glint, bottom caustic, fresnel rim and core shading. */
+.orb::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  background:
+    radial-gradient(circle at 74% 30%,rgba(255,255,255,.75) 0 1.1%,transparent 2.4%),
+    radial-gradient(ellipse 46% 26% at 60% 88%,rgba(255,255,255,.38),transparent 70%),
+    radial-gradient(circle closest-side,transparent 80%,rgba(255,255,255,.32) 96%,transparent 100%),
+    radial-gradient(circle at 32% 24%,transparent 40%,rgba(15,12,41,.4) 100%);
+}
+@keyframes orb-float{
+  0%,100%{translate:0 0;scale:1}
+  33%{translate:calc(var(--ax) * var(--u)) calc(var(--ay) * var(--u));scale:1.03}
+  66%{translate:calc(var(--ay) * var(--u) * -.8) calc(var(--ax) * var(--u) * .7);scale:.98}
+}
+.field.is-idle .orb{animation-play-state:paused}
+
+/* ---------- Frosted glass card ---------- */
+/* No filter, opacity or mask on .glass or its ancestors: those would cut the backdrop the blur layers read. */
+.glass{
+  --mx:22%;--my:0%;
+  position:relative;place-self:center;width:min(100%,var(--card-w,440px));
+  border-radius:var(--radius-card);
+  box-shadow:0 32px 64px -28px rgba(5,3,20,.75),0 8px 24px -12px rgba(5,3,20,.5);
+  animation:glass-in .9s var(--ease-out) var(--enter-delay,0ms) both;
+}
+.glass--warm{--card-w:540px}
+.glass--cool{--card-w:420px;--enter-delay:120ms}
+.glass--mono{--card-w:420px;--enter-delay:240ms}
+@keyframes glass-in{from{translate:0 24px;scale:.985}}
+
+.glass__rim{
+  position:absolute;inset:0;border-radius:inherit;padding:var(--rim-width);
+  background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.03) 45%,rgba(255,255,255,.1));
+  -webkit-backdrop-filter:blur(var(--rim-blur)) saturate(var(--rim-saturate)) brightness(var(--rim-brightness));
+  backdrop-filter:blur(var(--rim-blur)) saturate(var(--rim-saturate)) brightness(var(--rim-brightness));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+}
+/* The frost sits inside the rim, never under it, so each layer blurs the orbs directly. */
+.glass__frost{
+  position:absolute;inset:var(--rim-width);
+  border-radius:calc(var(--radius-card) - var(--rim-width));
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .12 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(170deg,rgba(255,255,255,.1),rgba(255,255,255,0) 40%),
+    linear-gradient(var(--frost-tint-top),var(--frost-tint-bottom));
+  -webkit-backdrop-filter:blur(var(--frost-blur)) saturate(var(--frost-saturate)) brightness(var(--frost-brightness));
+  backdrop-filter:blur(var(--frost-blur)) saturate(var(--frost-saturate)) brightness(var(--frost-brightness));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.06);
+}
+.glass__content{
+  position:relative;display:flex;flex-direction:column;gap:16px;
+  padding:clamp(20px,3vw,32px);border-radius:inherit;
+  background:radial-gradient(circle 420px at var(--mx) var(--my),rgba(255,255,255,.1),transparent 70%);
+}
+/* Gradient hairline around the slab. */
+.glass::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(155deg,rgba(255,255,255,.6),rgba(255,255,255,.1) 35%,rgba(255,255,255,.04) 65%,rgba(255,255,255,.3));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass__frost{background:rgba(22,18,56,.9)}
+  .glass__rim{background:rgba(255,255,255,.14)}
+  .field__tag{background:rgba(15,12,41,.85)}
+}
+
+/* ---------- Card contents ---------- */
+.glass h2,.glass p{margin:0}
+.brand-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.brand-titles{display:flex;flex-direction:column;gap:4px;min-width:0}
+.logo{width:32px;height:32px;flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.logo--lg{width:40px;height:40px}
+.brand-name{font:700 17px/1.2 var(--font-display);letter-spacing:-.01em}
+.chip{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.chip--warm{color:#FFE1DA;background:rgba(255,154,139,.18);box-shadow:inset 0 0 0 1px rgba(255,154,139,.35)}
+
+.warm-title{font:700 clamp(26px,3vw,38px)/1.08 var(--font-display);letter-spacing:-.025em;text-wrap:balance}
+.lede{color:var(--muted);font-size:clamp(15px,1.4vw,17px);max-width:44ch}
+.stats{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;
+  margin:0;padding:16px 0;border-block:1px solid rgba(255,255,255,.1);
+}
+.stats div{display:flex;flex-direction:column-reverse;gap:2px;min-width:0}
+.stats dt{font-size:13px;color:var(--muted)}
+.stats dd{margin:0;font:700 clamp(22px,2.2vw,26px)/1.1 var(--font-display);letter-spacing:-.02em}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;
+  border:0;border-radius:14px;cursor:pointer;font:600 15px/1 var(--font-body);
+  transition:transform .2s var(--ease-out),box-shadow .2s,background-color .2s;
+}
+.btn svg{width:14px;height:14px;flex:none}
+.btn--primary{
+  color:var(--ink);
+  background:linear-gradient(135deg,#FFD9C2,var(--peach) 55%,#FF7E9C);
+  box-shadow:0 10px 28px -12px rgba(255,154,139,.8),inset 0 1px 0 rgba(255,255,255,.6);
+}
+.btn--primary:hover{transform:translateY(-1px);box-shadow:0 14px 34px -10px rgba(255,154,139,.9),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn--ghost{color:var(--text);background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.btn--ghost:hover{background:rgba(255,255,255,.14)}
+.btn:active{transform:scale(.97)}
+.fine{font-size:13px;color:var(--muted)}
+
+.status{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:1.3;color:var(--muted)}
+.status__dot{width:8px;height:8px;flex:none;border-radius:50%;background:#7CF5C8;box-shadow:0 0 0 3px rgba(124,245,200,.18),0 0 12px #7CF5C8}
+.tabs{
+  display:inline-flex;align-self:flex-start;gap:4px;max-width:100%;padding:4px;border-radius:999px;
+  background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);
+}
+.tab{
+  min-height:32px;padding:0 14px;border:0;border-radius:999px;cursor:pointer;white-space:nowrap;
+  background:transparent;color:var(--muted);font:600 13px/1 var(--font-body);
+  transition:background-color .2s,color .2s;
+}
+.tab:hover{color:var(--white)}
+.tab[aria-selected="true"]{background:rgba(255,255,255,.16);color:var(--white);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.tab:focus-visible{outline-offset:1px}
+.metric{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:8px 20px;border-radius:12px}
+.metric:not([hidden]){animation:metric-in .45s var(--ease-out)}
+.metric[hidden]{display:none}
+@keyframes metric-in{from{opacity:0;translate:0 6px}}
+.metric__value{font:700 clamp(26px,2.6vw,32px)/1.05 var(--font-display);letter-spacing:-.025em}
+.metric__label{font-size:13px;color:var(--muted);max-width:18ch}
+.spark{display:block;width:100%;height:48px;overflow:visible}
+
+.qh-head{display:flex;align-items:center;gap:12px}
+.qh-icon{
+  display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;
+  background:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.04));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);
+}
+.qh-icon svg{width:20px;height:20px}
+.qh-titles{flex:1;min-width:0}
+.qh-titles h2{font:700 19px/1.2 var(--font-display);letter-spacing:-.01em}
+.qh-sub{font-size:13px;color:var(--muted)}
+.switch{
+  position:relative;flex:none;width:52px;height:30px;padding:0;border:0;border-radius:999px;cursor:pointer;
+  background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);
+  transition:background-color .25s;
+}
+.switch__thumb{
+  position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#FFFFFF,#D9D6EE 60%,#A9A5C8);
+  box-shadow:0 2px 6px rgba(0,0,0,.35);
+  transition:transform .3s var(--ease-out);
+}
+.switch[aria-checked="true"]{background:linear-gradient(135deg,#C9C6E0,#6F6AAE)}
+.switch[aria-checked="true"] .switch__thumb{transform:translateX(22px)}
+.qh-body{font-size:15px;color:var(--muted)}
+.qh-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.qh-chip{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;
+  font-size:13px;font-weight:600;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);
+}
+.qh-chip__dot{width:8px;height:8px;border-radius:50%;background:#E2E0F0;box-shadow:0 0 10px rgba(255,255,255,.7)}
+.qh-chip[data-state="off"] .qh-chip__dot{background:#7CF5C8;box-shadow:0 0 10px #7CF5C8}
+.text-btn{
+  min-height:36px;padding:0 4px;border:0;border-radius:8px;cursor:pointer;background:none;
+  color:var(--white);font:600 13px/1 var(--font-body);text-decoration:underline;
+  text-decoration-color:rgba(255,255,255,.35);text-underline-offset:4px;transition:text-decoration-color .2s;
+}
+.text-btn:hover{text-decoration-color:var(--white)}
+
+/* ---------- Layout breakpoints ---------- */
+@media (max-width:900px){
+  .fields{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .field--warm{grid-row:auto}
+  .field{--field-min:340px}
+  .field--warm{--field-min:520px}
+}
+/* Narrow cards: stats become a label/value list, the Quiet hours title gets its own full-width line. */
+@media (max-width:480px){
+  .stats{grid-template-columns:minmax(0,1fr);gap:10px}
+  .stats div{flex-direction:row;align-items:baseline;justify-content:space-between;gap:12px}
+  .stats dt{font-size:14px}
+  .stats dd{font-size:22px;white-space:nowrap}
+  .qh-head{flex-wrap:wrap;row-gap:14px}
+  .qh-titles{order:3;flex-basis:100%}
+  .switch{margin-left:auto}
+}
+/* Phones: the segmented tabs span the card, the metric stacks over its sparkline, buttons fill the row. */
+@media (max-width:420px){
+  .tabs{align-self:stretch}
+  .tab{flex:1 1 0;padding:0 10px}
+  .metric{grid-template-columns:minmax(0,1fr)}
+  .btn{flex:1 1 auto}
+}
+/* Smallest phones: trim the field and card gutters so the longest translated tab labels still fit. */
+@media (max-width:360px){
+  .field{padding-inline:12px}
+  .glass__content{padding:20px 16px}
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  .orb,.glass,.metric:not([hidden]){animation:none}
+  .switch,.switch__thumb,.btn,.motion-toggle{transition:none}
+  .motion-toggle{display:none}
+  .motion-note{display:block}
+}

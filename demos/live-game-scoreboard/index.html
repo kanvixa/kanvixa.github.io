@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live Game Scoreboard with Play-by-Play</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="live-game-scoreboard.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+
+<!-- Crest sprite: drawn monograms used by the scoreboard and the feed -->
+<svg class="lgs-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="lgs-grad-home" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF5C70"/>
+      <stop offset="1" stop-color="#A8102B"/>
+    </linearGradient>
+    <linearGradient id="lgs-grad-away" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6BE7FF"/>
+      <stop offset="1" stop-color="#0A7CA3"/>
+    </linearGradient>
+    <symbol id="lgs-crest-home" viewBox="0 0 64 64">
+      <path d="M32 2 58 10v20c0 16-11 26-26 32C17 56 6 46 6 30V10Z" fill="url(#lgs-grad-home)"/>
+      <path d="M32 7.5 53 14v16c0 13-8.6 21.4-21 26.6C19.6 51.4 11 43 11 30V14Z" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>
+      <path d="M44 9.5 12 26l32-8.5Z" fill="#fff" fill-opacity=".3"/>
+      <circle cx="45.5" cy="13.5" r="4.5" fill="#FFC93C"/>
+      <text x="32" y="47" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="800" font-size="22" fill="#fff">HC</text>
+    </symbol>
+    <symbol id="lgs-crest-away" viewBox="0 0 64 64">
+      <path d="M32 2 60 16v28L32 62 4 44V16Z" fill="url(#lgs-grad-away)"/>
+      <path d="M32 7.5 55 19v22.5L32 56.5 9 41.5V19Z" fill="none" stroke="#07090F" stroke-opacity=".35" stroke-width="1.5"/>
+      <path d="M11 30 20 20l6 6 8-12 9 10 4-5 6 6" fill="none" stroke="#07090F" stroke-opacity=".6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <text x="32" y="50" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="800" font-size="20" fill="#07090F">RF</text>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="lgs" data-live-scoreboard aria-labelledby="lgs-title">
+
+  <header class="lgs-meta">
+    <div class="lgs-brand">
+      <svg class="lgs-brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="16" r="15" fill="#FFC93C"/>
+        <path d="M1 16h30M16 1v30M5.5 5.5c4.6 4.6 4.6 16.4 0 21M26.5 5.5c-4.6 4.6-4.6 16.4 0 21" fill="none" stroke="#07090F" stroke-width="1.6"/>
+      </svg>
+      <div class="lgs-brand__text">
+        <p class="lgs-brand__eyebrow"><span translate="no">Courtwire</span><span>Regular season · Game 41</span><span class="lgs-venue">Pier 9 Arena</span></p>
+        <h1 class="lgs-brand__title" id="lgs-title">Comets vs Foxes</h1>
+      </div>
+      <p class="lgs-status" data-status data-state="live"><span class="lgs-status__dot" aria-hidden="true"></span><span data-status-text>Live</span></p>
+    </div>
+
+    <div class="lgs-controls" role="group" aria-label="Simulation controls">
+      <button type="button" class="lgs-btn lgs-btn--primary" data-toggle data-icon="pause">
+        <svg class="lgs-ico lgs-ico--pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
+        <svg class="lgs-ico lgs-ico--play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2.2v11.6L14 8Z"/></svg>
+        <svg class="lgs-ico lgs-ico--restart" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12.6 1.4v3.5H9.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-toggle-label>Pause</span>
+      </button>
+      <button type="button" class="lgs-btn lgs-btn--compact" data-next disabled>
+        <svg class="lgs-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 2.5v11L10 8Z"/><rect x="11" y="2.5" width="2.5" height="11" rx="1"/></svg>
+        <span class="lgs-btn__label">Next play</span>
+      </button>
+      <div class="lgs-seg" role="group" aria-label="Simulation speed" data-speed>
+        <button type="button" aria-pressed="true" data-speed-value="1">1x</button>
+        <button type="button" aria-pressed="false" data-speed-value="4">4x</button>
+      </div>
+      <p class="lgs-hint" data-hint hidden></p>
+    </div>
+  </header>
+
+  <section class="lgs-bug" aria-label="Scoreboard" data-bug data-ball="home" data-leader="tie">
+    <svg class="lgs-bug__court" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <path d="M600 0v240"/>
+      <circle cx="600" cy="120" r="64"/>
+      <circle cx="600" cy="120" r="20"/>
+      <path d="M0 64h190v112H0M190 80a40 40 0 0 1 0 80M0 16h96c130 0 176 64 176 104s-46 104-176 104H0"/>
+      <path d="M1200 64h-190v112h190M1010 80a40 40 0 0 0 0 80M1200 16h-96c-130 0-176 64-176 104s46 104 176 104h96"/>
+    </svg>
+    <span class="lgs-flash lgs-flash--home" data-flash="home" aria-hidden="true"></span>
+    <span class="lgs-flash lgs-flash--away" data-flash="away" aria-hidden="true"></span>
+
+    <div class="lgs-side lgs-side--home">
+      <div class="lgs-team">
+        <svg class="lgs-crest" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#lgs-crest-home"/></svg>
+        <p class="lgs-team__id">
+          <span class="lgs-team__city">Harbor</span>
+          <span class="lgs-team__name">Comets</span>
+          <span class="lgs-team__abbr" aria-hidden="true">HAR</span>
+          <span class="lgs-team__record">28–12</span>
+        </p>
+      </div>
+      <div class="lgs-team__meta">
+        <span class="lgs-to"><span class="lgs-to__label">Timeouts</span><span class="lgs-pips" data-pips="home" aria-hidden="true"></span><span class="lgs-sr" data-to-sr="home"></span></span>
+        <span class="lgs-fouls"><span class="lgs-fouls__label">Fouls</span><span class="lgs-fouls__num" data-roll="home-fouls">0</span><span class="lgs-bonus" data-bonus="home" hidden>Bonus</span></span>
+      </div>
+    </div>
+
+    <p class="lgs-score lgs-score--home"><span class="lgs-sr">Harbor Comets score</span><span data-roll="home-score">0</span><span class="lgs-poss" aria-hidden="true"></span></p>
+
+    <div class="lgs-center">
+      <span class="lgs-period"><span class="lgs-sr">Period</span><span data-period></span></span>
+      <span class="lgs-clock"><span class="lgs-sr">Game clock</span><span data-roll="clock">0:00</span></span>
+      <span class="lgs-shot" data-shot><span class="lgs-shot__label" aria-hidden="true">Shot</span><span class="lgs-sr">Shot clock</span><span class="lgs-shot__val" data-roll="shot">24</span></span>
+      <span class="lgs-sr" data-poss-sr></span>
+    </div>
+
+    <p class="lgs-score lgs-score--away"><span class="lgs-sr">Ridgeline Foxes score</span><span data-roll="away-score">0</span><span class="lgs-poss" aria-hidden="true"></span></p>
+
+    <div class="lgs-side lgs-side--away">
+      <div class="lgs-team">
+        <svg class="lgs-crest" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#lgs-crest-away"/></svg>
+        <p class="lgs-team__id">
+          <span class="lgs-team__city">Ridgeline</span>
+          <span class="lgs-team__name">Foxes</span>
+          <span class="lgs-team__abbr" aria-hidden="true">RDG</span>
+          <span class="lgs-team__record">25–15</span>
+        </p>
+      </div>
+      <div class="lgs-team__meta">
+        <span class="lgs-to"><span class="lgs-to__label">Timeouts</span><span class="lgs-pips" data-pips="away" aria-hidden="true"></span><span class="lgs-sr" data-to-sr="away"></span></span>
+        <span class="lgs-fouls"><span class="lgs-fouls__label">Fouls</span><span class="lgs-fouls__num" data-roll="away-fouls">0</span><span class="lgs-bonus" data-bonus="away" hidden>Bonus</span></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="lgs-tabs" role="tablist" aria-label="Game details" data-tabs>
+    <button type="button" role="tab" id="lgs-tab-stats" aria-controls="lgs-panel-stats" aria-selected="true" data-tab="stats">Stats</button>
+    <button type="button" role="tab" id="lgs-tab-feed" aria-controls="lgs-panel-feed" aria-selected="false" tabindex="-1" data-tab="feed">Play-by-play <span class="lgs-tabs__badge" data-badge hidden></span></button>
+  </div>
+
+  <div class="lgs-body">
+    <div class="lgs-col" id="lgs-panel-stats" data-panel="stats">
+      <section class="lgs-panel" aria-labelledby="lgs-stats-h">
+        <header class="lgs-panel__head">
+          <h2 id="lgs-stats-h">Team stats</h2>
+          <p class="lgs-legend" aria-hidden="true"><span class="lgs-legend__home">HAR</span><span class="lgs-legend__away">RDG</span></p>
+        </header>
+        <ul class="lgs-stats">
+          <li class="lgs-stat" data-stat="fg">
+            <span class="lgs-stat__label">Field goals</span>
+            <span class="lgs-stat__val lgs-stat__val--home"><span class="lgs-sr">Comets</span><b data-v>–</b><small data-sub></small></span>
+            <span class="lgs-stat__track lgs-stat__track--home" aria-hidden="true"><i></i></span>
+            <span class="lgs-stat__track lgs-stat__track--away" aria-hidden="true"><i></i></span>
+            <span class="lgs-stat__val lgs-stat__val--away"><span class="lgs-sr">Foxes</span><b data-v>–</b><small data-sub></small></span>
+          </li>
+          <li class="lgs-stat" data-stat="tp">
+            <span class="lgs-stat__label">Three-pointers</span>
+            <span class="lgs-stat__val lgs-stat__val--home"><span class="lgs-sr">Comets</span><b data-v>–</b><small data-sub></small></span>
+            <span class="lgs-stat__track lgs-stat__track--home" aria-hidden="true"><i></i></span>
+            <span class="lgs-stat__track lgs-stat__track--away" aria-hidden="true"><i></i></span>
+            <span class="lgs-stat__val lgs-stat__val--away"><span class="lgs-sr">Foxes</span><b data-v>–</b><small data-sub></small></span>
+          </li>
+          <li class="lgs-stat" data-stat="reb">
+            <span class="lgs-stat__label">Rebounds</span>
+            <span class="lgs-stat__val lgs-stat__val--home"><span class="lgs-sr">Comets</span><b data-v>–</b></span>
+            <span class="lgs-stat__track lgs-stat__track--home" aria-hidden="true"><i></i></span>
+            <span class="lgs-stat__track lgs-stat__track--away" aria-hidden="true"><i></i></span>
+            <span class="lgs-stat__val lgs-stat__val--away"><span class="lgs-sr">Foxes</span><b data-v>–</b></span>
+          </li>
+          <li class="lgs-stat" data-stat="ast">
+            <span class="lgs-stat__label">Assists</span>
+            <span class="lgs-stat__val lgs-stat__val--home"><span class="lgs-sr">Comets</span><b data-v>–</b></span>
+            <span class="lgs-stat__track lgs-stat__track--home" aria-hidden="true"><i></i></span>
+            <span class="lgs-stat__track lgs-stat__track--away" aria-hidden="true"><i></i></span>
+            <span class="lgs-stat__val lgs-stat__val--away"><span class="lgs-sr">Foxes</span><b data-v>–</b></span>
+          </li>
+          <li class="lgs-stat" data-stat="tov">
+            <span class="lgs-stat__label">Turnovers</span>
+            <span class="lgs-stat__val lgs-stat__val--home"><span class="lgs-sr">Comets</span><b data-v>–</b></span>
+            <span class="lgs-stat__track lgs-stat__track--home" aria-hidden="true"><i></i></span>
+            <span class="lgs-stat__track lgs-stat__track--away" aria-hidden="true"><i></i></span>
+            <span class="lgs-stat__val lgs-stat__val--away"><span class="lgs-sr">Foxes</span><b data-v>–</b></span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="lgs-panel" aria-labelledby="lgs-leaders-h">
+        <header class="lgs-panel__head">
+          <h2 id="lgs-leaders-h">Top performers</h2>
+          <p class="lgs-panel__note">Leaders across both teams</p>
+        </header>
+        <ul class="lgs-leaders">
+          <li class="lgs-leader" data-leader-stat="pts" data-side="home">
+            <span class="lgs-avatar" aria-hidden="true"><span data-initials>–</span><small data-num></small></span>
+            <p class="lgs-leader__value"><span>Points</span><b data-value>0</b></p>
+            <div class="lgs-leader__body">
+              <p class="lgs-leader__name" data-name translate="no">–</p>
+              <p class="lgs-leader__meta" data-meta></p>
+              <p class="lgs-leader__line" data-line></p>
+            </div>
+          </li>
+          <li class="lgs-leader" data-leader-stat="reb" data-side="home">
+            <span class="lgs-avatar" aria-hidden="true"><span data-initials>–</span><small data-num></small></span>
+            <p class="lgs-leader__value"><span>Rebounds</span><b data-value>0</b></p>
+            <div class="lgs-leader__body">
+              <p class="lgs-leader__name" data-name translate="no">–</p>
+              <p class="lgs-leader__meta" data-meta></p>
+              <p class="lgs-leader__line" data-line></p>
+            </div>
+          </li>
+          <li class="lgs-leader" data-leader-stat="ast" data-side="home">
+            <span class="lgs-avatar" aria-hidden="true"><span data-initials>–</span><small data-num></small></span>
+            <p class="lgs-leader__value"><span>Assists</span><b data-value>0</b></p>
+            <div class="lgs-leader__body">
+              <p class="lgs-leader__name" data-name translate="no">–</p>
+              <p class="lgs-leader__meta" data-meta></p>
+              <p class="lgs-leader__line" data-line></p>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="lgs-panel lgs-panel--feed" id="lgs-panel-feed" data-panel="feed" aria-labelledby="lgs-feed-h">
+      <header class="lgs-panel__head">
+        <h2 id="lgs-feed-h">Play-by-play</h2>
+        <div class="lgs-filters" role="group" aria-label="Filter plays">
+          <button type="button" class="lgs-chip" data-filter-value="all" aria-pressed="true">All</button>
+          <button type="button" class="lgs-chip" data-filter-value="scoring" aria-pressed="false">Scoring</button>
+          <button type="button" class="lgs-chip" data-filter-value="foul" aria-pressed="false">Fouls</button>
+          <button type="button" class="lgs-chip" data-filter-value="timeout" aria-pressed="false">Timeouts</button>
+        </div>
+      </header>
+      <div class="lgs-feed-wrap">
+        <ol class="lgs-feed" data-feed data-filter="all" tabindex="0" aria-label="Plays, newest first"></ol>
+        <p class="lgs-feed__empty" data-empty hidden></p>
+      </div>
+    </section>
+  </div>
+
+  <footer class="lgs-foot">
+    <p>© 2026 Courtwire · Teams, players and network are fictional, created for this demo.</p>
+  </footer>
+
+  <p class="lgs-sr" aria-live="polite" data-live></p>
+</main>
+
+<script src="live-game-scoreboard.js"></script>
+</body>
+</html>
