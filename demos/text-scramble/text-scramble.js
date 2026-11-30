@@ -99,7 +99,7 @@ const CYCLE_PAUSE = 2200;    // ms a phrase stays before the next one (data-scra
     }
   }
 
-  // Kanvixa storefront in Portuguese: the phrases must be in place before they are read.
+  // AI Library Hub storefront in Portuguese: the phrases must be in place before they are read.
   if (window.KX_LANG === 'pt') document.querySelectorAll('[data-scramble]').forEach((el) => {
     el.textContent = window.kxT(el.textContent);
     const cycle = el.getAttribute('data-scramble-cycle');

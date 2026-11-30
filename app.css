@@ -8,12 +8,14 @@
 [data-theme="dark"] {
   --bg: #0b0c0a; --bg2: #121411; --card: #151713; --line: #262a22;
   --ink: #f1f3ec; --dim: #9aa191; --accent: #c8f060; --on-accent: #10130a;
+  --brand-accent: #c8f060; /* logo only: --accent turns ink in Earth */
   --prev1: #1c2017; --prev2: #c8f060; --prev3: #f1f3ec; --prev4: #ff7a45;
   --display-wdth: 112; --display-wght: 720; --display-case: none; --display-track: -0.03em;
 }
 [data-theme="earth"] {
   --bg: #ddd2b4; --bg2: #d3c8a8; --card: #e7dec4; --line: #b9ae8c;
   --ink: #1d231c; --dim: #586150; --accent: #1d231c; --on-accent: #ddd2b4;
+  --brand-accent: #b5532a;
   --prev1: #a9b592; --prev2: #1d231c; --prev3: #e7dec4; --prev4: #b5532a;
   --display-wdth: 78; --display-wght: 800; --display-case: uppercase; --display-track: -0.01em;
 }
@@ -28,8 +30,12 @@ a { color: inherit; }
 
 .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 24px; padding: 12px var(--gut);
   background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 750; font-size: 20px; font-stretch: 110%; letter-spacing: -0.02em; }
-.mark { width: 22px; height: 22px; border-radius: 6px 6px 6px 0; background: var(--accent); box-shadow: inset -6px -6px 0 color-mix(in srgb, var(--on-accent) 35%, transparent); }
+/* Logo lockup in em of the wordmark size: symbol 1.2 x 1.0667, bottom 0.1684 below the baseline, 0.4 gap.
+   Width, weights and case are set here so no theme display style (Earth headings are condensed uppercase) reaches it. */
+.brand { display: block; width: max-content; white-space: nowrap; text-decoration: none; font-size: 20px; font-weight: 620; font-stretch: 112%; letter-spacing: -0.01em; text-transform: none; }
+.brand svg { width: 1.2em; height: 1.0667em; margin-right: .4em; vertical-align: -0.1684em; fill: var(--brand-accent); }
+.brand-ai { font-weight: 780; color: var(--brand-accent); }
+.brand-rest { color: var(--ink); }
 .brand-col { display: grid; gap: 3px; }
 .lang { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 99px; width: max-content; }
 .lang button { display: inline-flex; align-items: center; gap: 5px; font: 600 10.5px/1 var(--mono); letter-spacing: .06em; color: var(--dim); background: none; border: 0; padding: 3px 8px 3px 3px; border-radius: 99px; cursor: pointer; }

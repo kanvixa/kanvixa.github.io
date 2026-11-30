@@ -32,7 +32,7 @@ None. Do not add any package or web font.
 
 ## Customization points (apply only what the user requested)
 
-- Starting value: `DEFAULT_VALUE` 'KVX-2048-A7'. The field has `maxlength="32"` in the markup.
+- Starting value: `DEFAULT_VALUE` 'ALH-2048-A7'. The field has `maxlength="32"` in the markup.
 - Bar size: `MODULE_WIDTH` 2 px per module, `BAR_HEIGHT` 88 px. Total width is (11 x characters + 35 + 2 x `QUIET_ZONE`) x `MODULE_WIDTH`.
 - Margin: `QUIET_ZONE` 10 modules on each side. Ten is the minimum the standard asks for; do not go lower.
 - Text under the bars: `SHOW_TEXT` true.

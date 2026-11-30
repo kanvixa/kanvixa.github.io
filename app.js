@@ -1,6 +1,7 @@
 // Prototype storefront. Static, no build. Routes: #/  #/item/<slug>  #/pricing  #/license
 // ponytail: catalog lives in this file; move to a JSON/CMS when the real catalog passes ~50 items.
-const BRAND = 'Kanvixa'; // owner's candidate (kanvixa.ai), checks in docs/NOMES.md
+const BRAND = 'AI Library Hub'; // owner's choice on 2026-11-27, clearance notes in docs/NOMES.md
+const BRAND_SLUG = 'ailibraryhub'; // domain, GitHub and npm scope; also fills {{brand}} in item file paths
 document.title = `${BRAND} · Interfaces for developers and AI builders`;
 document.querySelector('.brand').setAttribute('aria-label', `${BRAND}, home`);
 
@@ -118,7 +119,7 @@ async function item(slug) {
   if (!it) return explore();
   // items/<slug>/item.json (optional) carries the real package details.
   const info = await fetch(`items/${slug}/item.json`).then(r => r.ok ? r.json() : null).catch(() => null);
-  const files = info?.files?.length ? info.files.map(f => String(f.path || f).replaceAll('{{brand}}', BRAND.toLowerCase())) : null;
+  const files = info?.files?.length ? info.files.map(f => String(f.path || f).replaceAll('{{brand}}', BRAND_SLUG)) : null;
   const deps = info?.dependencies?.map(d => typeof d === 'string' ? d : [d.name || d.package, d.version].filter(Boolean).join(' ')).join(', ');
   main.innerHTML = `
   <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Library</a> / ${KINDS[it.kind]} / ${esc(titleOf(it))}</nav>
@@ -232,7 +233,7 @@ let saved = null; try { saved = localStorage.getItem('theme'); } catch {}
 const forced = new URLSearchParams(location.search).get('theme'); // compare.html pins one theme per frame
 if (forced) document.documentElement.dataset.theme = forced === 'earth' ? 'earth' : 'dark';
 else setTheme(saved === 'earth' ? 'earth' : 'dark');
-document.querySelectorAll('[data-brand]').forEach(n => n.textContent = BRAND);
+document.querySelectorAll('[data-brand]').forEach(n => n.textContent = BRAND); // plain-text mentions only; the header logo is markup
 document.querySelectorAll('[data-lang]').forEach(b => {
   b.setAttribute('aria-pressed', b.dataset.lang === LANG);
   b.onclick = () => { try { localStorage.setItem('lang', b.dataset.lang); } catch {} location.reload(); };

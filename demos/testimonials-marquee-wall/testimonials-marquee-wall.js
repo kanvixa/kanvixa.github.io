@@ -11,7 +11,7 @@ const START_PAUSED = false;      // true: the wall waits for the visitor to pres
   if (!root) return;
   const wall = root.querySelector('.tmw-wall'), button = root.querySelector('.tmw-pause');
 
-  /* Kanvixa storefront in Portuguese: the brand opens the sentence ("Com a Yondrel, o time entrega mais rápido."). */
+  /* AI Library Hub storefront in Portuguese: the brand opens the sentence ("Com a Yondrel, o time entrega mais rápido."). */
   if (window.KX_LANG === 'pt') {
     const title = root.querySelector('h1'), brand = title && title.querySelector('span');
     if (brand) title.prepend(brand, ' ');
@@ -32,7 +32,7 @@ const START_PAUSED = false;      // true: the wall waits for the visitor to pres
     if (!button) return;
     button.setAttribute('aria-pressed', String(paused));
     const label = paused ? PAUSE_LABELS.paused : PAUSE_LABELS.running;
-    button.textContent = window.kxT ? window.kxT(label) : label;   // kxT: Kanvixa storefront language, absent elsewhere
+    button.textContent = window.kxT ? window.kxT(label) : label;   // kxT: AI Library Hub storefront language, absent elsewhere
   }
   if (button) {
     button.hidden = false;

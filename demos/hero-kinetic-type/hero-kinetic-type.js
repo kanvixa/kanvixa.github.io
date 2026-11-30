@@ -10,7 +10,7 @@ const ROWS = [
   ['bolder', 'faster', 'louder', 'smarter'],
   ['pages', 'brands', 'stories', 'products'],
 ];
-// Kanvixa storefront in Portuguese: Portuguese word order (verb, noun, adjective), words of similar length.
+// AI Library Hub storefront in Portuguese: Portuguese word order (verb, noun, adjective), words of similar length.
 if (window.KX_LANG === 'pt') ROWS.splice(0, ROWS.length,
   ['Crie', 'Construa', 'Lance', 'Escale'],
   ['páginas', 'marcas', 'histórias', 'produtos'],

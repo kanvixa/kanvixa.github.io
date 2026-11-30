@@ -65,7 +65,7 @@ const ONCE = false;             // true = reveal only the first time
     el.classList.add('is-split');
   }
 
-  // Kanvixa storefront in Portuguese: the text must be in place before it is split.
+  // AI Library Hub storefront in Portuguese: the text must be in place before it is split.
   if (window.KX_LANG === 'pt') items.forEach((el) => {
     const texts = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     for (let node; (node = texts.nextNode());) node.nodeValue = window.kxT(node.nodeValue);

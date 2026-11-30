@@ -34,7 +34,7 @@ const SCRIPT = [
   ] },
 ];
 
-/* Kanvixa storefront in Portuguese: the output lines are translated; the commands stay as typed. */
+/* AI Library Hub storefront in Portuguese: the output lines are translated; the commands stay as typed. */
 if (window.KX_LANG === 'pt') SCRIPT.forEach((s) => {
   s.out = (s.out || []).map((o) => (typeof o === 'string' ? window.kxT(o) : { ...o, text: window.kxT(o.text) }));
 });
@@ -90,7 +90,7 @@ if (window.KX_LANG === 'pt') SCRIPT.forEach((s) => {
   function label() {
     if (!ctl) return;
     const name = done() && !LOOP ? 'Replay' : paused ? 'Play' : 'Pause';
-    ctl.textContent = window.kxT ? window.kxT(name) : name;   // kxT: Kanvixa storefront language, absent elsewhere
+    ctl.textContent = window.kxT ? window.kxT(name) : name;   // kxT: AI Library Hub storefront language, absent elsewhere
   }
   function schedule(ms) {
     clearTimeout(timer);

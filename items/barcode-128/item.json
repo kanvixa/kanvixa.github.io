@@ -50,7 +50,7 @@
       "name": "DEFAULT_VALUE",
       "where": "barcode-128.js",
       "type": "string",
-      "default": "'KVX-2048-A7'"
+      "default": "'ALH-2048-A7'"
     },
     {
       "name": "MODULE_WIDTH",

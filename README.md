@@ -1,5 +1,7 @@
-# Kanvixa
+# AI Library Hub
 
-Public storefront of the Kanvixa interface library: 90 items with a live demo, 14 of them free and open (code and AI prompts included).
+Public storefront of AI Library Hub, the interface library: 90 items with a live demo, 14 of them free and open (code and AI prompts included).
+
+The logo, the favicon and the app icons are in brand/.
 
 Third-party parts keep their own licenses; see the THIRD_PARTY.md file inside each demo that uses one.

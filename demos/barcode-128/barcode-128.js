@@ -1,7 +1,7 @@
 'use strict';
 
 /* ---------- Options ---------- */
-const DEFAULT_VALUE = 'KVX-2048-A7';
+const DEFAULT_VALUE = 'ALH-2048-A7';
 const MODULE_WIDTH = 2;        // px per module (the narrowest bar)
 const BAR_HEIGHT = 88;         // px
 const QUIET_ZONE = 10;         // modules of blank margin on each side (10 is the standard minimum)
