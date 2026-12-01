@@ -341,6 +341,10 @@ function pricing() {
     : list.length ? list.map(c => `<div class="buy"><a class="btn btn-solid" ${payHref(`/api/checkout/${encodeURIComponent(c.provider)}`)}>Get Lifetime</a>
         <small><span>${esc(via(c))}</span>${c.price ? ` <b>${esc(c.price)}</b>` : ''}${me.user ? '' : ` <span>${FIRST}</span>`}</small></div>`).join('')
     : '<button class="btn" type="button" disabled>Sales open soon</button>';
+  // The amounts on the cards are the ones really charged: with a checkout configured, its price and currency (today BRL
+  // through Kiwify); the dollar figures are only the placeholder for when nothing is on sale.
+  const life = (list.find(c => c.currency === mine) || list[0])?.price || '';
+  const real = /^R\$/.test(life) || mine === 'BRL';
   const b = (config?.builder || [])[0]; // Builder is sold in BRL through Kiwify; without it the card says Coming soon
   const sub = !b ? '<button class="btn" type="button" disabled>Coming soon</button>'
     : me.plan === 'lifetime' ? '<button class="btn" type="button" disabled>Lifetime already includes every prompt</button>'
@@ -351,14 +355,14 @@ function pricing() {
   <section class="hero"><span class="eyebrow">Pricing</span><h1>Pay once to build. Subscribe to prompt.</h1>
   <p class="lede">Developers usually want the files forever. AI builders usually want a low monthly price. Pick the one that fits how you work.</p></section>
   <div class="plans">
-    <article class="plan"><h2>Free</h2><p class="for">Try the library</p><div class="amount">$0</div>
+    <article class="plan"><h2>Free</h2><p class="for">Try the library</p><div class="amount">${real ? 'R$ 0' : '$0'}</div>
       <ul><li>Every live demo, no account</li><li>Open items with full code and prompts</li><li>A free account keeps your purchases and access</li></ul>
       <a class="btn" href="#/">Browse the library</a></article>
     <article class="plan pick"><h2>Builder</h2><p class="for">For people who build with AI</p><div class="amount">${b ? esc(b.price || '') : '$12'} <small>per month</small></div>
       <ul><li>250 credits every week</li><li>Unused credits expire at the end of each week</li><li>Prompts for Claude Code, Cursor, Codex and Lovable</li><li>Prompts only: source code and package come with Lifetime</li><li>Prompts you unlock stay yours after you cancel</li><li>Commercial license, client work included</li><li>Cancel any time</li></ul>
       ${sub}</article>
-    <article class="plan"><h2>Lifetime</h2><p class="for">For developers and studios</p><div class="amount">$149 <small>once, launch price</small></div>
-      <ul><li>Every item, code and prompts, no credit limit</li><li>First 7 days: up to 10 items a day</li><li>All future items and updates</li><li>Commercial license, client work included</li><li>$199 after launch</li></ul>
+    <article class="plan"><h2>Lifetime</h2><p class="for">For developers and studios</p><div class="amount">${life ? esc(life) : '$149'} <small>${life ? 'one-time payment' : 'once, launch price'}</small></div>
+      <ul><li>Every item, code and prompts, no credit limit</li><li>First 7 days: up to 10 items a day</li><li>All future items and updates</li><li>Commercial license, client work included</li>${life ? '' : '<li>$199 after launch</li>'}</ul>
       ${buy}</article>
   </div>`;
   main.querySelectorAll('[data-pay]').forEach(a => a.onclick = () => saveNext('#/pricing'));

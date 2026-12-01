@@ -73,6 +73,7 @@ window.PT = {
   "Commercial license, client work included": "Licença comercial, vale para clientes",
   "Cancel any time": "Cancele quando quiser",
   "For developers and studios": "Para devs e estúdios",
+  "one-time payment": "pagamento único",
   "once, launch price": "uma vez só, preço de lançamento",
   "Every item, code and prompts, no credit limit": "Tudo liberado: código e prompts, sem limite de créditos",
   "All future items and updates": "Novos itens e atualizações incluídos",
