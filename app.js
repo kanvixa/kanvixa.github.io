@@ -351,7 +351,7 @@ function pricing() {
       <ul><li>Every live demo, no account</li><li>Open items with full code and prompts</li><li>A free account keeps your purchases and access</li></ul>
       <a class="btn" href="#/">Browse the library</a></article>
     <article class="plan pick"><h2>Builder</h2><p class="for">For people who build with AI</p><div class="amount">${b ? esc(b.price || '') : '$12'} <small>per month</small></div>
-      <ul><li>250 credits every week</li><li>Unused credits expire at the end of each week</li><li>Prompts for Claude Code, Cursor, Codex and Lovable</li><li>Prompts only: source code and package come with Lifetime</li><li>Prompts you unlock stay yours after you cancel</li><li>Commercial license, client work included</li><li>Cancel any time, no fee. Full refund within 7 days of the first charge</li></ul>
+      <ul><li>250 credits every week</li><li>Unused credits expire at the end of each week</li><li>Prompts for Claude Code, Cursor, Codex and Lovable</li><li>Prompts only: source code and package come with Lifetime</li><li>Prompts you unlock stay yours after you cancel</li><li>Commercial license, client work included</li><li>Cancel any time</li></ul>
       ${sub}</article>
     <article class="plan"><h2>Lifetime</h2><p class="for">For developers and studios</p><div class="amount">$149 <small>once, launch price</small></div>
       <ul><li>Every item, code and prompts, no credit limit</li><li>First 7 days: up to 10 items a day</li><li>All future items and updates</li><li>Commercial license, client work included</li><li>$199 after launch</li></ul>
