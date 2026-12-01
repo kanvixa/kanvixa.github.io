@@ -1,6 +1,7 @@
 // Payment platform callbacks. The signature is checked on the raw bytes before anything is read.
 import type { Env } from '../../_lib/env.ts';
-import { applyEvent } from '../../_lib/payments/apply.ts';
+import { notifyAdmin, saleNotice } from '../../_lib/mail.ts';
+import { applyEvent, productKind } from '../../_lib/payments/apply.ts';
 import { adapters } from '../../_lib/payments/index.ts';
 import { fail, json, nowIso, readBody } from '../../_lib/util.ts';
 
@@ -37,5 +38,6 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, params }
   if (!ev) return fail(400, 'bad_payload', 'Event not recognized.');
   const outcome = await applyEvent(env, adapter, ev);
   if (outcome === 'busy') return fail(503, 'busy', 'This event is still being processed. Retry later.');
+  await notifyAdmin(env, saleNotice(ev, outcome, productKind(ev.productId, adapter.lifetimeProducts(env), adapter.builderProducts?.(env) ?? [])));
   return json({ ok: true, outcome });
 };

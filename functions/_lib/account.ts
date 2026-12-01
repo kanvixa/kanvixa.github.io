@@ -3,6 +3,7 @@ import { listOf } from './env.ts';
 import type { Env } from './env.ts';
 import { randomToken, sha256Hex } from './crypto.ts';
 import { balanceOf, WEEKLY } from './credits.ts';
+import { notifyAdmin } from './mail.ts';
 import { cookie, fail, inMs, nowIso, readCookie } from './util.ts';
 
 export const SESSION_COOKIE = 'alh_session';
@@ -22,14 +23,18 @@ export const isAdminEmail = (env: Env, email: string): boolean =>
 interface UserRow { id: string; email: string; name: string | null; created_at: string; status: string }
 const toUser = (r: UserRow): User => ({ id: r.id, email: r.email, name: r.name, createdAt: r.created_at, status: r.status });
 
-/** Account for an e-mail, created on first sight. A name only fills an empty one. */
-export async function upsertUser(env: Env, email: string, name: string | null): Promise<User> {
+/** Account for an e-mail, created on first sight. A name only fills an empty one. `via` = how the person signed in. */
+export async function upsertUser(env: Env, email: string, name: string | null, via = 'link por e-mail'): Promise<User> {
+  const id = crypto.randomUUID();
   const row = await env.DB.prepare(
     `INSERT INTO users (id, email, name, created_at) VALUES (?, ?, ?, ?)
      ON CONFLICT (email) DO UPDATE SET name = COALESCE(users.name, excluded.name)
      RETURNING id, email, name, created_at, status`,
-  ).bind(crypto.randomUUID(), email, name ? name.slice(0, 80) : null, nowIso()).first<UserRow>();
+  ).bind(id, email, name ? name.slice(0, 80) : null, nowIso()).first<UserRow>();
   if (!row) throw new Error('user upsert returned nothing');
+  if (row.id === id) { // the row is new: the owner's notice (only with NOTIFY_ADMIN=on)
+    await notifyAdmin(env, { subject: `Novo cadastro: ${email}`, lines: ['Novo cadastro no AI Library Hub.', `E-mail: ${email}`, `Nome: ${row.name ?? 'não informado'}`, `Entrou por: ${via}`] });
+  }
   return toUser(row);
 }
 

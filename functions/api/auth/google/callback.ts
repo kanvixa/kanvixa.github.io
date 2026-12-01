@@ -47,7 +47,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
     `SELECT u.id, u.email, u.name, u.created_at AS createdAt, u.status FROM identities i JOIN users u ON u.id = i.user_id
       WHERE i.provider = 'google' AND i.subject = ?`,
   ).bind(c.sub).first<User>();
-  const user = linked ?? (await upsertUser(env, email, c.name));
+  const user = linked ?? (await upsertUser(env, email, c.name, 'Google'));
   if (!linked) {
     await env.DB.prepare('INSERT INTO identities (provider, subject, user_id, email, created_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT DO NOTHING')
       .bind('google', c.sub, user.id, email, nowIso()).run();

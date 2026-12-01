@@ -81,6 +81,7 @@ Lifetime), `CREEM_CHECKOUT_URL`, `CREEM_PRODUCT_LIFETIME`, `CREEM_API_URL`, `PRI
 `KIWIFY_PRODUCT_BUILDER`, `KIWIFY_CHECKOUT_URL_BUILDER`, `PRICE_BUILDER_BRL` (Builder: the monthly subscription; product id and
 checkout link together or the card stays "Coming soon"; once the product id is set, `KIWIFY_PRODUCT_LIFETIME` must be set too,
 because an order of an unlisted product is then `unmatched` instead of Lifetime),
+`NOTIFY_ADMIN` (`on` = each new account, sale, refund and chargeback sends a notice to `ADMIN_EMAILS`; off by default; needs mail on),
 `EARLY_DAILY_ITEMS` (paid items an account may open per 24 h during the 7 days after its purchase; unset = 10, `0` or `off` = no
 limit; the number is also written in the storefront text; e2e checks it with the server at `1` and `E2E_DAILY_LIMIT=1`).
 Secrets: `ADMIN_EMAILS` (comma list), `RESEND_API_KEY`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`,

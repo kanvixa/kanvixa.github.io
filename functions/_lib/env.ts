@@ -7,6 +7,8 @@ export interface Env {
   MAIL_ENABLED?: string;
   MAIL_FROM?: string;
   MAIL_REPLY_TO?: string;
+  /** `on` = the owner (ADMIN_EMAILS) gets an e-mail for each new account, sale, refund and chargeback. Off by default. */
+  NOTIFY_ADMIN?: string;
   RESEND_API_KEY?: string;
   DEV_LOGIN_LINKS?: string;
   GOOGLE_CLIENT_ID?: string;

@@ -1,6 +1,8 @@
-// Outgoing e-mail through Resend. Only one message exists: the sign-in link, sent only to the person who asked for it.
-// Off until MAIL_ENABLED=on and the Resend key and sender are set (house rule: anything that sends e-mail starts off).
-import { isOn } from './env.ts';
+// Outgoing e-mail through Resend. Two kinds exist: the sign-in link, sent only to the person who asked for it, and the
+// owner's notices (new account, sale, refund, chargeback), sent only to ADMIN_EMAILS and only with NOTIFY_ADMIN=on.
+// Nothing is ever sent to a customer besides the sign-in link. Off until MAIL_ENABLED=on and the Resend key and sender
+// are set (house rule: anything that sends e-mail starts off).
+import { isOn, listOf } from './env.ts';
 import type { Env } from './env.ts';
 
 export const mailReady = (env: Env): boolean => isOn(env.MAIL_ENABLED) && !!env.RESEND_API_KEY && !!env.MAIL_FROM;
@@ -52,5 +54,48 @@ export async function sendSignInLink(env: Env, to: string, link: string, lang: '
   } catch (e) {
     console.error('resend unreachable', e);
     return false;
+  }
+}
+
+export interface Notice { subject: string; lines: string[] }
+
+const brl = (cents: number | null, currency: string | null): string =>
+  cents === null ? 'valor não informado' : `${currency === 'BRL' || !currency ? 'R$' : currency} ${(cents / 100).toFixed(2).replace('.', ',')}`;
+
+/** The owner's notice for a payment event. Written in Portuguese: it is read by the owner, never by a customer. */
+export function saleNotice(e: { kind: string; provider: string; orderId: string | null; email: string | null; amountCents: number | null; currency: string | null },
+  outcome: string, plan: string | null): Notice | null {
+  if (!['paid', 'refunded', 'chargeback'].includes(e.kind) || outcome === 'duplicate' || outcome === 'busy' || outcome === 'ignored') return null;
+  const what = e.kind === 'paid' ? (outcome === 'unmatched' ? 'Venda SEM acesso liberado' : 'Venda aprovada') : e.kind === 'refunded' ? 'Reembolso' : 'Contestação no cartão';
+  const product = plan === 'builder' ? 'Builder' : plan === 'lifetime' ? 'Lifetime' : 'produto não reconhecido';
+  return {
+    subject: `${what}: ${product}, ${brl(e.amountCents, e.currency)}`,
+    lines: [
+      `${what} no AI Library Hub.`,
+      `Produto: ${product}`,
+      `Valor: ${brl(e.amountCents, e.currency)}`,
+      `Comprador: ${e.email ?? 'e-mail não informado'}`,
+      `Plataforma: ${e.provider}, pedido ${e.orderId ?? 'sem número'}`,
+      `Resultado no site: ${outcome}`,
+      ...(outcome === 'unmatched' ? ['Atenção: o pagamento entrou, mas ninguém recebeu acesso. Veja Admin > Eventos.'] : []),
+    ],
+  };
+}
+
+/** Sends a notice to the owner. Never throws and never delays the caller for long: a failed notice is only logged. */
+export async function notifyAdmin(env: Env, n: Notice | null): Promise<void> {
+  const to = listOf(env.ADMIN_EMAILS);
+  if (!n || !isOn(env.NOTIFY_ADMIN) || !mailReady(env) || !to.length) return;
+  const text = `${n.lines.join('\n')}\n\nPainel: ${(env.SITE_URL ?? '').replace(/\/$/, '')}/#/admin`;
+  try {
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { authorization: `Bearer ${env.RESEND_API_KEY ?? ''}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ from: env.MAIL_FROM, to, subject: `[AI Library Hub] ${n.subject}`, text }),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!r.ok) console.error('notice failed', r.status);
+  } catch (e) {
+    console.error('notice unreachable', e instanceof Error ? e.name : e);
   }
 }
