@@ -2028,6 +2028,30 @@
   ]
  },
  {
+  "slug": "page-developer-portfolio",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Developer Portfolio Page",
+  "kind": "page",
+  "tier": "L",
+  "free": true,
+  "fictional": true,
+  "blurb": "A personal site for a fictional product engineer, light by default with a dark theme that follows the system preference and a button that flips it.",
+  "tags": [
+   "landing-page",
+   "portfolio",
+   "personal-site",
+   "developer"
+  ],
+  "prompts": true,
+  "sources": [
+   "demos/page-developer-portfolio/index.html",
+   "demos/page-developer-portfolio/page-developer-portfolio.css",
+   "demos/page-developer-portfolio/page-developer-portfolio.js",
+   "demos/page-developer-portfolio/pt.js"
+  ]
+ },
+ {
   "slug": "page-espresso-machine-exploded",
   "demo": true,
   "thumb": "thumb.png",

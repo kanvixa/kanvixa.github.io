@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noa Lindqvist · Product engineer</title>
+<script>if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="page-developer-portfolio.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="#top" aria-label="Noa Lindqvist, back to top">
+      <span class="brand__mark" aria-hidden="true" translate="no">NL</span>
+      <span class="brand__name" translate="no">Noa Lindqvist</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#open-source">Open source</a>
+      <a href="#experience">Experience</a>
+      <a href="#writing">Writing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav__end">
+      <button class="theme" type="button" id="theme" aria-label="Switch to dark theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="theme__sun" cx="12" cy="12" r="4.5"/><path class="theme__rays" d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/><path class="theme__moon" d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z"/></svg>
+      </button>
+      <a class="btn btn--ink nav__cta" href="#contact">Hire me</a>
+    </div>
+  </div>
+  <div class="nav__bar" id="bar" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+
+<section class="hero wrap" aria-labelledby="hero-h">
+  <p class="pill"><span class="pill__dot" aria-hidden="true"></span>Available for new work from March 2027</p>
+  <h1 id="hero-h"><span>Product engineering for teams</span> <em>that ship every week.</em></h1>
+  <div class="hero__row">
+    <div class="hero__copy">
+      <p class="lead">I'm Noa, a senior engineer based in Lisbon. For nine years I have designed and built web apps end to end: the interface, the API under it and the pipeline that takes both to production.</p>
+      <div class="hero__cta">
+        <a class="btn btn--ink" href="#work">See selected work</a>
+        <button class="btn btn--line" type="button" data-copy="hello@noalindqvist.example"><span data-copy-label>Copy email</span></button>
+      </div>
+    </div>
+    <dl class="facts">
+      <div><dt>Based in</dt><dd>Lisbon, Portugal</dd></div>
+      <div><dt>Local time</dt><dd><span id="clock" translate="no">--:--</span> <small>Lisbon</small></dd></div>
+      <div><dt>Works with</dt><dd translate="no">TypeScript · React · Node · Postgres</dd></div>
+      <div><dt>Engagement</dt><dd>Contract or full time, remote</dd></div>
+    </dl>
+  </div>
+  <ul class="stats" aria-label="Career in numbers">
+    <li><b>9</b><span>years building for the web</span></li>
+    <li><b>31</b><span>products taken to production</span></li>
+    <li><b>4</b><span>open-source libraries maintained</span></li>
+    <li><b>1.2M</b><span>package downloads per week</span></li>
+  </ul>
+</section>
+
+<section class="sec wrap" id="work" aria-labelledby="work-h">
+  <header class="sec__head">
+    <p class="eyebrow">01 · Selected work</p>
+    <h2 id="work-h">Five projects, each with a number that moved.</h2>
+    <div class="chips" role="group" aria-label="Filter projects">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All <small>5</small></button>
+      <button class="chip" type="button" data-filter="product" aria-pressed="false">Product <small>3</small></button>
+      <button class="chip" type="button" data-filter="platform" aria-pressed="false">Platform <small>1</small></button>
+      <button class="chip" type="button" data-filter="oss" aria-pressed="false">Open source <small>1</small></button>
+    </div>
+  </header>
+
+  <div class="work" id="work-list">
+    <article class="case case--wide" data-kind="product" style="--tint: 47 91 255">
+      <div class="case__body">
+        <p class="case__meta"><span>2026</span><span>Lead frontend engineer</span></p>
+        <h3><a href="#contact"><span translate="no">Brindle Health</span></a></h3>
+        <p class="case__sum">Patient scheduling for 240 clinics. I rebuilt the booking flow as one screen that works offline and syncs when the connection returns.</p>
+        <p class="case__num"><b>−38%</b><span>time to book an appointment</span></p>
+        <ul class="tags" translate="no"><li>React</li><li>TypeScript</li><li>GraphQL</li><li>IndexedDB</li></ul>
+      </div>
+      <div class="shot" aria-hidden="true">
+        <div class="shot__bar"><i></i><i></i><i></i></div>
+        <div class="cal">
+          <span class="cal__h"></span><span class="cal__h"></span><span class="cal__h"></span><span class="cal__h"></span><span class="cal__h"></span>
+          <i></i><i class="on"></i><i></i><i></i><i class="on"></i>
+          <i class="on"></i><i></i><i class="pick"></i><i></i><i></i>
+          <i></i><i></i><i class="on"></i><i class="on"></i><i></i>
+          <i></i><i class="on"></i><i></i><i></i><i class="on"></i>
+        </div>
+      </div>
+    </article>
+
+    <article class="case" data-kind="product" style="--tint: 14 159 110">
+      <div class="shot" aria-hidden="true">
+        <div class="shot__bar"><i></i><i></i><i></i></div>
+        <svg class="route" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><path class="route__grid" d="M0 38h320M0 75h320M0 112h320M80 0v150M160 0v150M240 0v150"/><path class="route__line" pathLength="1" d="M18 118C70 112 84 54 132 60s60 52 104 34 44-58 66-62"/><circle cx="18" cy="118" r="5"/><circle cx="132" cy="60" r="5"/><circle class="route__end" cx="302" cy="32" r="6"/></svg>
+      </div>
+      <div class="case__body">
+        <p class="case__meta"><span>2025</span><span>Senior full-stack engineer</span></p>
+        <h3><a href="#contact"><span translate="no">Nordlys Freight</span></a></h3>
+        <p class="case__sum">Live tracking for 9,000 trucks. A streaming map and a timeline that stay readable when positions arrive out of order.</p>
+        <p class="case__num"><b>120k</b><span>events per minute, under 200 ms on screen</span></p>
+        <ul class="tags" translate="no"><li>Node</li><li>WebSockets</li><li>Postgres</li><li>MapLibre</li></ul>
+      </div>
+    </article>
+
+    <article class="case" data-kind="platform" style="--tint: 217 119 6">
+      <div class="shot" aria-hidden="true">
+        <div class="shot__bar"><i></i><i></i><i></i></div>
+        <div class="kit"><span class="kit__sw"></span><span class="kit__sw"></span><span class="kit__sw"></span><span class="kit__sw"></span><span class="kit__btn"></span><span class="kit__btn kit__btn--line"></span><span class="kit__field"></span><span class="kit__tog"></span></div>
+      </div>
+      <div class="case__body">
+        <p class="case__meta"><span>2024</span><span>Design system lead</span></p>
+        <h3><a href="#contact"><span translate="no">Kettlebrook UI</span></a></h3>
+        <p class="case__sum">One component library for nine product teams, with tokens, accessibility tests and release notes that write themselves.</p>
+        <p class="case__num"><b>64</b><span>components adopted by 9 teams in a year</span></p>
+        <ul class="tags" translate="no"><li>React</li><li>Storybook</li><li>Style Dictionary</li><li>Playwright</li></ul>
+      </div>
+    </article>
+
+    <article class="case" data-kind="product" style="--tint: 219 39 119">
+      <div class="shot" aria-hidden="true">
+        <div class="shot__bar"><i></i><i></i><i></i></div>
+        <div class="pay"><span class="pay__step on"></span><span class="pay__step on"></span><span class="pay__step"></span><span class="pay__f"></span><span class="pay__f pay__f--s"></span><span class="pay__f pay__f--s"></span><span class="pay__go"></span></div>
+      </div>
+      <div class="case__body">
+        <p class="case__meta"><span>2023</span><span>Frontend engineer</span></p>
+        <h3><a href="#contact"><span translate="no">Paperlane</span></a></h3>
+        <p class="case__sum">Checkout rebuilt for a stationery store: three steps instead of seven, address lookup and a payment form that forgives typos.</p>
+        <p class="case__num"><b>+11%</b><span>completed purchases in the first quarter</span></p>
+        <ul class="tags" translate="no"><li>Next.js</li><li>Zod</li><li>Stripe</li></ul>
+      </div>
+    </article>
+
+    <article class="case" data-kind="oss" style="--tint: 124 58 237">
+      <div class="shot" aria-hidden="true">
+        <div class="shot__bar"><i></i><i></i><i></i></div>
+        <div class="up" id="up"></div>
+      </div>
+      <div class="case__body">
+        <p class="case__meta"><span>2022 to today</span><span>Author and maintainer</span></p>
+        <h3><a href="#open-source"><span translate="no">Tidewatch</span></a></h3>
+        <p class="case__sum">An uptime monitor that fits in one container. Checks from five regions, a public status page and alerts without a paid plan.</p>
+        <p class="case__num"><b>6.4k</b><span>stars and 212 contributors</span></p>
+        <ul class="tags" translate="no"><li>Go</li><li>SQLite</li><li>Preact</li></ul>
+      </div>
+    </article>
+  </div>
+  <p class="sr-only" id="live" aria-live="polite"></p>
+</section>
+
+<section class="sec wrap" id="open-source" aria-labelledby="oss-h">
+  <header class="sec__head">
+    <p class="eyebrow">02 · Open source</p>
+    <h2 id="oss-h">Small libraries that other people depend on.</h2>
+  </header>
+  <div class="oss">
+    <ul class="repos">
+      <li><a href="#open-source"><span class="repo__name" translate="no">tidewatch</span><span class="repo__desc">Self-hosted uptime monitor with a public status page.</span><span class="repo__meta"><i style="--c:#00ADD8"></i><span translate="no">Go</span><b>6.4k</b></span></a></li>
+      <li><a href="#open-source"><span class="repo__name" translate="no">formkeep</span><span class="repo__desc">Form state that survives a page reload, in 2 kB.</span><span class="repo__meta"><i style="--c:#3178C6"></i><span translate="no">TypeScript</span><b>3.1k</b></span></a></li>
+      <li><a href="#open-source"><span class="repo__name" translate="no">pg-outbox</span><span class="repo__desc">The transactional outbox pattern for Postgres and Node.</span><span class="repo__meta"><i style="--c:#3178C6"></i><span translate="no">TypeScript</span><b>1.8k</b></span></a></li>
+      <li><a href="#open-source"><span class="repo__name" translate="no">a11y-snap</span><span class="repo__desc">Accessibility snapshots for Playwright tests.</span><span class="repo__meta"><i style="--c:#F1E05A"></i><span translate="no">JavaScript</span><b>940</b></span></a></li>
+    </ul>
+    <figure class="heat">
+      <figcaption><b id="heat-n">1,076</b> <span>contributions in the last year</span></figcaption>
+      <div class="heat__grid" id="heat" aria-hidden="true"></div>
+      <p class="heat__key" aria-hidden="true"><span>Less</span><i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i><span>More</span></p>
+    </figure>
+  </div>
+</section>
+
+<section class="sec wrap" id="experience" aria-labelledby="exp-h">
+  <header class="sec__head">
+    <p class="eyebrow">03 · Experience</p>
+    <h2 id="exp-h">Nine years, four teams.</h2>
+  </header>
+  <div class="exp">
+    <ol class="jobs">
+      <li>
+        <p class="job__when">2024 to today</p>
+        <div><h3>Independent product engineer</h3><p class="job__where">Lisbon, remote</p>
+        <p>Three to six month engagements with product teams that need a senior pair of hands on the interface and the API at once.</p></div>
+      </li>
+      <li>
+        <p class="job__when">2021 to 2024</p>
+        <div><h3>Staff engineer, design systems</h3><p class="job__where" translate="no">Kettlebrook</p>
+        <p>Started the component library, grew it to a team of four and moved nine product teams onto it without a freeze.</p></div>
+      </li>
+      <li>
+        <p class="job__when">2019 to 2021</p>
+        <div><h3>Senior full-stack engineer</h3><p class="job__where" translate="no">Nordlys Freight</p>
+        <p>Owned the tracking service and its map, from the event queue to the pixel. On call for a system with 99.97% uptime.</p></div>
+      </li>
+      <li>
+        <p class="job__when">2017 to 2019</p>
+        <div><h3>Frontend engineer</h3><p class="job__where" translate="no">Paperlane</p>
+        <p>First engineering hire. Shipped the storefront, the checkout and the first automated test the company ever had.</p></div>
+      </li>
+    </ol>
+    <aside class="kitbox" aria-labelledby="kit-h">
+      <h3 id="kit-h">Toolbox</h3>
+      <dl>
+        <div><dt>Interface</dt><dd translate="no">React, Next.js, Preact, CSS, Storybook</dd></div>
+        <div><dt>Server</dt><dd translate="no">Node, Go, GraphQL, tRPC, WebSockets</dd></div>
+        <div><dt>Data</dt><dd translate="no">Postgres, SQLite, Redis, ClickHouse</dd></div>
+        <div><dt>Delivery</dt><dd translate="no">Playwright, Vitest, GitHub Actions, Docker</dd></div>
+      </dl>
+      <a class="btn btn--line" href="#contact">Request the full résumé</a>
+    </aside>
+  </div>
+</section>
+
+<section class="sec wrap" id="writing" aria-labelledby="wr-h">
+  <header class="sec__head">
+    <p class="eyebrow">04 · Writing</p>
+    <h2 id="wr-h">Notes from work in progress.</h2>
+  </header>
+  <ul class="posts">
+    <li><a href="#writing"><time datetime="2026-10-14">Oct 14, 2026</time><span class="post__t">Offline first is a product decision, not a library</span><span class="post__r">9 min read</span></a></li>
+    <li><a href="#writing"><time datetime="2026-07-02">Jul 2, 2026</time><span class="post__t">What a design system release note should say</span><span class="post__r">6 min read</span></a></li>
+    <li><a href="#writing"><time datetime="2026-03-21">Mar 21, 2026</time><span class="post__t">Rendering 120,000 events a minute without dropping a frame</span><span class="post__r">12 min read</span></a></li>
+  </ul>
+  <figure class="quote">
+    <blockquote><p>Noa is the rare engineer who asks what the customer is trying to do before asking which framework we use. Our booking flow went from a support problem to the thing clinics praise.</p></blockquote>
+    <figcaption><span class="quote__av" aria-hidden="true" translate="no">IA</span><span><b translate="no">Imani Achterberg</b><span>Head of Product, Brindle Health</span></span></figcaption>
+  </figure>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="ct-h">
+  <div class="wrap">
+    <p class="eyebrow">05 · Contact</p>
+    <h2 id="ct-h"><span>Have something</span> <em>that needs to ship?</em></h2>
+    <p class="contact__lead">Tell me what you are building and when it has to be live. I answer within two working days.</p>
+    <button class="mail" type="button" data-copy="hello@noalindqvist.example">
+      <span translate="no">hello@noalindqvist.example</span>
+      <small data-copy-label>Click to copy</small>
+    </button>
+    <ul class="links">
+      <li><a href="#contact" translate="no">GitHub</a></li>
+      <li><a href="#contact" translate="no">LinkedIn</a></li>
+      <li><a href="#contact" translate="no">Mastodon</a></li>
+      <li><a href="#contact">Résumé (PDF)</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot wrap">
+  <span>© 2026 Noa Lindqvist · Fictional person and companies created for this demo.</span>
+  <a href="#top">Back to top</a>
+</footer>
+
+<script src="page-developer-portfolio.js"></script>
+</body>
+</html>

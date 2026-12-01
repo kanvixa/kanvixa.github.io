@@ -1,0 +1,137 @@
+{
+  "slug": "page-developer-portfolio",
+  "title": "Developer Portfolio Page",
+  "kind": "page",
+  "category": "Landing Pages",
+  "description": "A personal site for a fictional product engineer, light by default with a dark theme that follows the system preference and a button that flips it. The hero has an availability pill, an oversized headline with a serif italic accent, a facts list with a live local clock and four career stats. Below it come five case-study cards with CSS-drawn previews and a filter by kind, an open-source block with four repositories and a seeded contribution heatmap, an experience timeline with a sticky toolbox card, a writing list with a testimonial, and a contact block whose email copies to the clipboard. A thin bar under the sticky nav follows the scroll position and the nav highlights the section on screen. With reduced motion nothing is hidden for the entrance and the page appears in its finished state.",
+  "tags": [
+    "landing-page",
+    "portfolio",
+    "personal-site",
+    "developer",
+    "light-dark-theme",
+    "case-studies",
+    "heatmap",
+    "filter",
+    "copy-to-clipboard",
+    "scroll-progress",
+    "scroll-spy",
+    "timeline"
+  ],
+  "tier": {
+    "value": "L",
+    "reason": "Full personal page with six content blocks plus nav and footer and a complete light and dark token set, but the behavior is small: a theme switch, a scroll progress bar with section spy, a five-card filter, clipboard copy with a fallback, an Intl clock, a seeded heatmap and uptime bars built as markup, and an IntersectionObserver entrance. No canvas, no rAF animation loop and no dependencies beyond three web fonts."
+  },
+  "free": true,
+  "source": {
+    "folder": "demos/page-developer-portfolio/",
+    "files": [
+      "index.html",
+      "page-developer-portfolio.css",
+      "page-developer-portfolio.js",
+      "pt.js"
+    ],
+    "note": "Markup in index.html, all styles in page-developer-portfolio.css, all behavior in page-developer-portfolio.js (one IIFE, no modules). pt.js is the Brazilian Portuguese dictionary and is read through the shared ../i18n.js, which lives outside the item folder; the script also uses its kxT and KX_LANG globals when present. The only external request is the Google Fonts stylesheet for Geist, Geist Mono and Instrument Serif. The project previews are drawn with CSS and one inline SVG; there are no images."
+  },
+  "files": [
+    {
+      "path": "pages/{{brand}}/page-developer-portfolio.tsx",
+      "from": "index.html",
+      "role": "the page markup: skip link, sticky nav with theme button and progress bar, hero with availability pill, facts and stats, selected work with filter chips and five case cards, open source with repository list and heatmap, experience timeline with toolbox card, writing list with testimonial, contact block, footer and the polite live region (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-developer-portfolio.css",
+      "from": "page-developer-portfolio.css",
+      "role": "light and dark design tokens, every section's styles, the CSS-drawn project previews, the entrance classes, two breakpoints and the reduced-motion block, scoped to the page root where the stack allows"
+    },
+    {
+      "path": "pages/{{brand}}/page-developer-portfolio-behavior.ts",
+      "from": "page-developer-portfolio.js",
+      "role": "an init function that takes the page root element, runs the theme switch, scroll progress and section spy, project filter, copy buttons, local clock, heatmap, uptime bars and entrance on scroll, and returns a cleanup function (extension follows the detected stack)"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Geist (Google Fonts)",
+      "version": "Google Fonts css2 API, weights 400;500;600;700, display=swap",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Geist"
+    },
+    {
+      "name": "Geist Mono (Google Fonts)",
+      "version": "Google Fonts css2 API, weights 400;500, display=swap",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Geist+Mono"
+    },
+    {
+      "name": "Instrument Serif (Google Fonts)",
+      "version": "Google Fonts css2 API, ital 0;1 (weight 400), display=swap",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Instrument+Serif"
+    }
+  ],
+  "props": [
+    { "name": "--bg / --surface / --ink / --muted", "where": "page-developer-portfolio.css, :root and :root[data-theme=\"dark\"]", "type": "CSS color", "default": "light #F6F4EF / #FFFFFF / #14151A / #5A5D68; dark #0E0F12 / #16181D / #F1F0EC / #A2A5B0", "note": "--ink is also the background of the primary button, the toolbox card and the contact block, so those invert with the theme." },
+    { "name": "--line / --line-soft", "where": "page-developer-portfolio.css, :root and :root[data-theme=\"dark\"]", "type": "CSS color", "default": "light #DEDAD0 / #EAE6DC; dark #2A2D36 / #1F2229" },
+    { "name": "--accent / --accent-ink / --ok", "where": "page-developer-portfolio.css, :root and :root[data-theme=\"dark\"]", "type": "CSS color", "default": "light #2F5BFF / #FFFFFF / #0E9F6E; dark #8AA2FF / #0B1030 / #3DDC97", "note": "The contact heading accent repeats #8AA2FF (light theme) and #2F5BFF (dark theme) as literals, swapped because that block sits on --ink; change them with --accent. The incident bars use the literal #E0A106." },
+    { "name": "--heat-0 … --heat-4", "where": "page-developer-portfolio.css, :root and :root[data-theme=\"dark\"]", "type": "CSS color", "default": "light #E7E3D8 / #C3D0FF / #8FA6FF / #5378FF / #2F5BFF; dark #1D2028 / #26346E / #3A50A8 / #5F7BE6 / #8AA2FF", "note": "Applied through data-l=\"0\" to \"4\" on the heatmap cells and the legend." },
+    { "name": "--sans / --serif / --mono", "where": "page-developer-portfolio.css, :root", "type": "font stack", "default": "\"Geist\", ui-sans-serif, system-ui, … / \"Instrument Serif\", \"Iowan Old Style\", Georgia, serif / \"Geist Mono\", ui-monospace, …", "note": "--serif is used only for the italic half of the hero and contact headings and for the quote." },
+    { "name": "--wrap / --gutter / --nav-h / --sec", "where": "page-developer-portfolio.css, :root", "type": "CSS length", "default": "1160px / clamp(18px, 4vw, 40px) / 64px / clamp(72px, 10vw, 128px)", "note": "--nav-h also sets scroll-margin-top for anchored ids (plus 16px) and the sticky offset of the toolbox card (plus 24px)." },
+    { "name": "--ease", "where": "page-developer-portfolio.css, :root", "type": "CSS easing", "default": "cubic-bezier(.16, 1, .3, 1)" },
+    { "name": "--tint", "where": "index.html, style attribute of each .case", "type": "RGB triplet, space separated", "default": "Brindle Health 47 91 255; Nordlys Freight 14 159 110; Kettlebrook UI 217 119 6; Paperlane 219 39 119; Tidewatch 124 58 237", "note": "Colors the card's preview, result number, hover border, shadow and arrow through rgb(var(--tint) / alpha). In the dark theme the number and arrow are lightened with filter: brightness(1.45) saturate(.85)." },
+    { "name": "--c", "where": "index.html, style attribute of each .repo__meta i", "type": "CSS color", "default": "#00ADD8 (Go) / #3178C6 (TypeScript) / #F1E05A (JavaScript)", "note": "The language dot of each repository." },
+    { "name": "data-theme", "where": "index.html, <html>", "type": "'light' | 'dark'", "default": "'light' in the markup; the script replaces it on load with the system preference", "note": "Nothing is stored, so the choice made with the button is lost on reload." },
+    { "name": "data-kind / data-filter", "where": "index.html, .case and .chip", "type": "'product' | 'platform' | 'oss' (chips also 'all')", "default": "3 product, 1 platform, 1 oss", "note": "The counts inside the chips (5 / 3 / 1 / 1) are static text and must be updated with the cards." },
+    { "name": "data-copy", "where": "index.html, hero button and .mail button", "type": "string", "default": "'hello@noalindqvist.example'", "note": "The button needs a child with data-copy-label, which receives the feedback text." },
+    { "name": "TIME_ZONE", "where": "page-developer-portfolio.js", "type": "IANA time zone string", "default": "'Europe/Lisbon'", "note": "The clock refreshes every 20 s (literal 20000 in the script). The 'Lisbon' label next to it is static text in index.html." },
+    { "name": "COPY_RESET_MS", "where": "page-developer-portfolio.js", "type": "number (ms)", "default": "1800", "note": "How long a copy button shows 'Copied' or 'Could not copy, select the address'." },
+    { "name": "HEAT_WEEKS / HEAT_SEED", "where": "page-developer-portfolio.js", "type": "number", "default": "53 / 20261", "note": "Columns of seven cells; the seed feeds a linear congruential generator, so the grid is identical on every load. The script writes the generated total into #heat-n (1,076 with this seed), replacing the static 1,076 in the markup. The same generator then sets the heights of the uptime bars." },
+    { "name": "UPTIME_BARS / UPTIME_WARN", "where": "page-developer-portfolio.js", "type": "number / number[]", "default": "44 / [17, 31]", "note": "Bars in the Tidewatch preview and the indexes drawn as incidents (46% tall, amber); the others are 78% to 100% tall." },
+    { "name": "REVEAL_STEP_MS", "where": "page-developer-portfolio.js", "type": "number (ms)", "default": "70", "note": "Entrance stagger between sibling blocks, capped at five steps (350 ms). The observer uses rootMargin '0px 0px -8% 0px'." }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce, a global rule removes every CSS animation (the pulsing availability dot) and shortens transitions to 0.01 ms with no delay; smooth anchor scrolling and the hover lift of the case cards and their previews are turned off. The script does not add the entrance classes at all, so every block is visible from the start, the route line in the freight preview is drawn and the uptime bars are at full height. The progress bar under the nav and the highlighted nav link still follow the scroll position, since they move only when the user scrolls, and the clock still updates its text every 20 seconds. The setting is read once when the page loads; changing it afterwards takes effect in CSS immediately but in the script only after a reload.",
+    "other": [
+      "Skip link to #main, a header with a Primary nav, main and a footer; each section is labelled by its heading and the toolbox aside by its own heading.",
+      "The nav link of the section on screen carries aria-current=\"true\".",
+      "The theme button has an aria-label that names the theme it switches to.",
+      "Filter chips are toggle buttons with aria-pressed inside a group labelled 'Filter projects'; hidden cards use the hidden attribute and a polite live region announces '{n} projects shown'.",
+      "Copy buttons try navigator.clipboard, then execCommand('copy') on a temporary textarea, and if both fail the label changes to 'Could not copy, select the address'; the address is visible text in the contact block.",
+      "Each case card is clickable as a whole through a pseudo-element on its heading link, so there is one link per card; keyboard focus on that link outlines the whole card.",
+      "The CSS-drawn previews, heatmap grid and legend, progress bar, brand mark, avatar initials and availability dot are aria-hidden decoration; the heatmap total is real text in the figcaption.",
+      "Dates in the writing list use <time datetime>; the experience list is an ordered list and the facts and toolbox are definition lists.",
+      ":focus-visible draws a 2px outline in --accent with a 3px offset; inside the contact block the outline uses --bg.",
+      "Measured contrast: body text #14151A on #F6F4EF is 16.6:1 and muted text #5A5D68 is 6.0:1 (6.6:1 on white cards); in the dark theme #A2A5B0 on #0E0F12 is 7.8:1.",
+      "Buttons are at least 46 px tall, the nav button and theme toggle 40 px and the filter chips 38 px.",
+      "Personal names, company and product names, repository names, the email address and technology lists carry translate=\"no\"."
+    ],
+    "gaps": [
+      "Below 900 px the nav links are hidden and there is no menu; only the brand, the theme button and Hire me remain, so the other sections are reached by scrolling.",
+      "Outside reduced motion the availability dot pulses forever with no pause control.",
+      "Without JavaScript the theme button and the filter do nothing, the copy buttons do nothing, the clock stays at '--:--', and the heatmap grid and the uptime preview are empty while the caption still reads 1,076 contributions.",
+      "The theme is not stored and does not follow a system change after load; the markup starts as light, so a visitor with a dark system preference can see a light flash until the script at the end of the body runs.",
+      "Copy feedback only changes the text inside the button; it is not sent to the live region, so a screen reader may not announce it.",
+      "The card focus ring depends on :has(); in browsers without it the heading link has its outline removed and keyboard focus on a card is not visible.",
+      "Small text in --accent (#2F5BFF on #F6F4EF, the employer names at 14.5 px) measures 4.7:1, just above AA. The amber result number (rgb 217 119 6 on white) measures 3.2:1 and the green one 3.4:1, acceptable only because they are 28 px semibold.",
+      "The heatmap cells have no per-day values or text alternative beyond the total, and the 53 columns are clipped from the left when the card is narrower than the grid.",
+      "Case study, repository, article and social links are placeholders that point to sections of the same page.",
+      "color-mix() and the space-separated rgb(var(--tint) / alpha) syntax have no fallback for older browsers.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Noa Lindqvist",
+    "Imani Achterberg",
+    "Brindle Health",
+    "Nordlys Freight",
+    "Kettlebrook",
+    "Kettlebrook UI",
+    "Paperlane",
+    "Tidewatch",
+    "formkeep",
+    "pg-outbox",
+    "a11y-snap",
+    "hello@noalindqvist.example"
+  ]
+}
