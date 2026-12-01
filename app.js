@@ -105,6 +105,7 @@ const sameSite = u => { try { return new URL(u, location.href).origin === locati
 
 const ERR = {
   invalid_email: 'Enter a valid e-mail address.',
+  daily_limit: 'In the first 7 days after a purchase you can open up to 10 different items every 24 hours. The ones you already opened in that period stay open. Come back later for more.',
   mail_off: 'Sign-in by e-mail is not available yet. Use Google or try again later.',
   invalid_token: 'This link expired or was already used. Request a new one.',
   signin: 'Sign in to continue.',
@@ -240,7 +241,7 @@ async function item(slug) {
           <div><dt>Dependencies</dt><dd>${esc(deps || 'Listed at launch')}</dd></div>
           <div><dt>License</dt><dd>Commercial, client work included</dd></div>
         </dl>
-        ${it.locked && all ? `<div class="box-actions"><a class="btn" href="/api/items/${encodeURIComponent(slug)}/download" download>Download package (.zip)</a></div>` : ''}
+        ${it.locked && all ? `<div class="box-actions"><a class="btn" href="/api/items/${encodeURIComponent(slug)}/download" download data-dl>Download package (.zip)</a></div>` : ''}
       </div>
       ${all ? '' : '<a class="btn btn-solid" href="#/pricing">Unlock the library</a>'}
     </aside>
@@ -250,6 +251,15 @@ async function item(slug) {
     main.querySelectorAll('[data-size]').forEach(x => x.setAttribute('aria-pressed', x === b));
   });
   main.querySelectorAll('[data-tool]').forEach(b => b.onclick = () => openSheet(it, b.dataset.tool, files));
+  // The .zip goes through fetch so a refusal (daily limit, ended session) shows as a message, not as a broken download.
+  main.querySelectorAll('[data-dl]').forEach(a => a.onclick = async e => {
+    e.preventDefault();
+    const r = await fetch(a.href, { credentials: 'same-origin' }).catch(() => null);
+    if (!r?.ok) return alert(t(r?.status === 429 ? ERR.daily_limit : UNAVAILABLE));
+    const u = URL.createObjectURL(await r.blob());
+    Object.assign(document.createElement('a'), { href: u, download: `${slug}.zip` }).click();
+    URL.revokeObjectURL(u);
+  });
   scrollTo({ top: 0, behavior: 'instant' }); // the item renders after an await, so reset the scroll here too
 }
 
@@ -263,6 +273,7 @@ async function openSheet(it, tool, files) {
     const r = await fetch(`/api/items/${encodeURIComponent(it.slug)}/${tool === 'code' ? 'code' : `prompts/${tool}`}`, { credentials: 'same-origin' }).catch(() => null);
     if (r?.ok) { text = await r.text(); locked = false; note = tool === 'code' ? 'Included in your access.' : 'Included in your access. Prompts stay in English on purpose.'; }
     else if (r?.status === 401) { me = { user: null }; paintHeader(); text = 'Your session ended. Sign in again to open this item.'; note = 'Paid item.'; }
+    else if (r?.status === 429) { text = ERR.daily_limit; note = 'Paid item.'; actions = ' '; locked = true; }
     else if (r?.status !== 403) { text = r?.status === 404 ? ERR.not_found : UNAVAILABLE; note = 'Paid item.'; actions = ' '; }
   }
   // Locked items (public build): the demo is open, code and prompts are not served.
@@ -317,7 +328,7 @@ function pricing() {
       <ul><li>250 credits every week</li><li>Prompts for Claude Code, Cursor, Codex and Lovable</li><li>Commercial license, client work included</li><li>Cancel any time</li></ul>
       <button class="btn" type="button" disabled>Coming soon</button></article>
     <article class="plan"><h2>Lifetime</h2><p class="for">For developers and studios</p><div class="amount">$149 <small>once, launch price</small></div>
-      <ul><li>Every item, code and prompts, no credit limit</li><li>All future items and updates</li><li>Commercial license, client work included</li><li>$199 after launch</li></ul>
+      <ul><li>Every item, code and prompts, no credit limit</li><li>First 7 days: up to 10 items a day</li><li>All future items and updates</li><li>Commercial license, client work included</li><li>$199 after launch</li></ul>
       ${buy}</article>
   </div>`;
 }
@@ -416,6 +427,7 @@ function terms() {
     <h2>Withdrawal and refunds</h2>
     <p>You can cancel within 7 days of the purchase and receive a full refund, with no need to give a reason, wherever you live and even if you have already downloaded items. Ask through Kiwify, using the link in your purchase e-mail, or write to us.</p>
     <p>The refund goes back through Kiwify to the payment method you used. When it shows up depends on your bank or card issuer.</p>
+    <p>During the 7 days after a purchase you can open up to 10 different items per day. After that there is no limit.</p>
     <p>When a purchase is refunded or disputed with the card issuer, the access and the license that came from it end: stop using the items and delete the code, prompts and files you copied or downloaded. We keep a record of what each account opened, copied and downloaded, and using the items after a refund is a breach of the license.</p>
     <p>We answer any request about a purchase, refund or cancellation within 5 days.</p>
     <h2>AI-made and sample content</h2>
@@ -584,6 +596,7 @@ async function admin() {
       </form></section>
     <section class="box"><header class="tools"><span>Users</span><input class="search" type="search" placeholder="Search by e-mail or name" aria-label="Search users"></header>
       <div class="table-wrap" data-users><p class="msg">Loading.</p></div></section>
+    <section class="box"><header><span>Use of paid items</span></header><div class="table-wrap" data-usage><p class="msg">Loading.</p></div></section>
     <section class="box"><header><span>Sales</span></header><div class="table-wrap" data-sales><p class="msg">Loading.</p></div></section>
     <section class="box"><header><span>Webhook events</span></header><div class="table-wrap" data-events><p class="msg">Loading.</p></div></section>
   </div>`;
@@ -609,6 +622,10 @@ async function admin() {
     (d.users || []).map(u => [esc(u.email), esc(u.name || ''), PLAN[u.plan] || esc(u.plan), fmtDate(u.createdAt), fmtTime(u.lastLoginAt),
       (u.grants || []).map(g => `<span class="grant" title="${esc(g.note || '')}"><span>${KIND[g.kind] || esc(g.kind)}</span> <small>${SOURCE[g.source] || esc(g.source)}</small>
         <button class="btn btn-mini" type="button" data-revoke="${esc(g.id)}" aria-label="${esc(t('Revoke'))}: ${esc(u.email)}">Revoke</button></span>`).join('')])));
+  const usage = () => fill('[data-usage]', '/api/admin/usage?limit=200', d => table(
+    ['E-mail', 'Items', 'Code opened', 'Prompts copied', 'Downloads', 'First use', 'Last use', 'Refund'],
+    (d.usage || []).map(x => [esc(x.email), Number(x.items) || 0, Number(x.codes) || 0, Number(x.prompts) || 0, Number(x.downloads) || 0, fmtTime(x.firstAt), fmtTime(x.lastAt),
+      x.refunded ? '<span class="flag">Refunded</span>' : ''])));
   const sales = () => fill('[data-sales]', '/api/admin/sales?limit=200', d => table(
     ['Date', 'E-mail', 'Product', 'Platform', 'Amount', 'Net', 'Status', 'Order'],
     (d.sales || []).map(s => [fmtTime(s.paidAt || s.refundedAt), esc(s.email), esc(PRODUCT[s.productCode] || s.productCode || ''), esc(provider(s.provider)),
@@ -617,7 +634,7 @@ async function admin() {
     ['Received', 'Platform', 'Event', 'Order', 'E-mail', 'Outcome', 'Detail'],
     (d.events || []).map(v => [fmtTime(v.receivedAt), esc(provider(v.provider)), esc(v.eventType || ''), `<code>${esc(v.orderId || '')}</code>`, esc(v.email || ''),
       `<span class="${/^(rejected|error|unmatched|processing)$/.test(v.outcome) ? 'flag' : ''}">${OUTCOME[v.outcome] || esc(v.outcome)}</span>`, esc(v.detail || '')])));
-  stats(); users(); sales(); events();
+  stats(); users(); usage(); sales(); events();
 
   const search = $('.admin .search');
   let wait = 0;

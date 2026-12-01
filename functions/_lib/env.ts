@@ -27,6 +27,9 @@ export interface Env {
   PRICE_LIFETIME_BRL?: string;
   PRICE_LIFETIME_USD?: string;
   HASH_SALT?: string;
+  /** Paid items one account may open per day during the 7 days after its purchase. Default 10; 0 or off = no limit.
+   *  The number 10 is written on the Pricing card, in the Terms and in ERR.daily_limit (app.js, pt.js): change them together. */
+  EARLY_DAILY_ITEMS?: string;
 }
 
 /** "on", "1", "true" or "yes" (any case) switch a setting on; anything else, or nothing, is off. */

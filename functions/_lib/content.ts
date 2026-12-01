@@ -9,12 +9,35 @@ const SLUG = /^[a-z0-9][a-z0-9-]{0,79}$/;
 type Ctx = EventContext<Env, string, Record<string, unknown>>;
 export type Part = { kind: 'code' } | { kind: 'download' } | { kind: 'prompt'; tool: string };
 
+/** The refund window: a buyer can take the money back for 7 days, so for those days the library opens a few items a day,
+ *  not everything at once. Items already opened that day stay open. Admins and hand-granted access are never limited. */
+export const EARLY_DAYS = 7;
+export const earlyLimit = (env: Pick<Env, 'EARLY_DAILY_ITEMS'>): number => {
+  const raw = (env.EARLY_DAILY_ITEMS ?? '').trim().toLowerCase();
+  if (raw === 'off') return 0;
+  const n = Number.parseInt(raw, 10);
+  return Number.isFinite(n) && n >= 0 ? n : 10;
+};
+export const earlyBlocked = (boughtAt: string | null, otherItemsToday: number, limit: number, now = Date.now()): boolean =>
+  limit > 0 && !!boughtAt && now - Date.parse(boughtAt) < EARLY_DAYS * 86400000 && otherItemsToday >= limit;
+
 export async function serveItem(ctx: Ctx, slug: string, part: Part): Promise<Response> {
   if (!SLUG.test(slug) || (part.kind === 'prompt' && !TOOLS.has(part.tool))) return fail(404, 'not_found', 'Unknown item.');
   const user = await getUser(ctx);
   if (!user) return fail(401, 'signin', 'Sign in to open this item.');
   const access = await accessOf(ctx.env, user);
   if (!access.all && !(await hasItemUnlock(ctx.env, user.id, slug))) return fail(403, 'no_access', 'This item is part of the paid library.');
+
+  const limit = earlyLimit(ctx.env);
+  if (limit && access.all && !access.admin) {
+    // ponytail: the count reads rows written by waitUntil, so a burst of parallel requests can pass a few over the limit.
+    const row = await ctx.env.DB.prepare(
+      `SELECT (SELECT MIN(starts_at) FROM entitlements WHERE user_id = ?1 AND kind = 'lifetime' AND revoked_at IS NULL
+                  AND NOT EXISTS (SELECT 1 FROM entitlements WHERE user_id = ?1 AND kind = 'lifetime' AND source <> 'purchase' AND revoked_at IS NULL)) AS boughtAt,
+              (SELECT COUNT(DISTINCT item_slug) FROM content_events WHERE user_id = ?1 AND created_at > ?2 AND item_slug <> ?3) AS others`,
+    ).bind(user.id, new Date(Date.now() - 86400000).toISOString(), slug).first<{ boughtAt: string | null; others: number }>().catch(e => (console.error('early_limit', e), null)); // a soft limit never blocks delivery
+    if (row && earlyBlocked(row.boughtAt, row.others, limit)) return fail(429, 'daily_limit', 'Daily limit of items reached. Try again tomorrow.');
+  }
 
   const key = part.kind === 'code' ? `items/${slug}/code.txt`
     : part.kind === 'download' ? `items/${slug}/${slug}.zip`

@@ -22,9 +22,10 @@ Every POST/PATCH except webhooks must carry an `Origin` header equal to the site
 | `GET /api/auth/google?next=#/route` | 302 to Google (state, nonce and PKCE in a 10-minute cookie). 503 `google_off` when not configured. |
 | `GET /api/auth/google/callback` | 302 to `/` + `next` (default `#/account`), or to `/#/account/google-error`. |
 | `GET /api/checkout/:provider` | 302 to the platform checkout, e-mail and name prefilled when signed in. 404 `no_checkout` when not configured. |
-| `GET /api/items/:slug/code` | `text/plain`, every file of the item with its path. 401 `signin`, 403 `no_access`, 404 `not_found`. |
+| `GET /api/items/:slug/code` | `text/plain`, every file of the item with its path. 401 `signin`, 403 `no_access`, 404 `not_found`, 429 `daily_limit` (in the 7 days after a purchase: `EARLY_DAILY_ITEMS` other items already opened in the last 24 h). |
 | `GET /api/items/:slug/prompts/:tool` | `text/markdown`. `tool` = `claude-code` \| `cursor` \| `codex` \| `lovable`. Same errors. |
 | `GET /api/items/:slug/download` | `application/zip` (`<slug>.zip`). Same errors. |
+| `GET /api/admin/usage?limit=` | Admin. `{ usage: [{ email, items, codes, prompts, downloads, firstAt, lastAt, refunded }] }`, one row per account that opened paid content. |
 | `POST /api/webhooks/:provider` | Payment platform callbacks (`kiwify`, `creem`). Signature checked; never for browsers. |
 | `GET /api/admin/summary` | `{ users, lifetime, sales: { paid, refunded, chargeback }, revenue: [{ currency, cents, count }], lastEvent }` |
 | `GET /api/admin/users?q=&limit=` | `{ users: [{ id, email, name, createdAt, lastLoginAt, plan, grants: [{ id, kind, source, startsAt, note }] }] }` |
@@ -44,7 +45,7 @@ delivery of the same event is still being processed (a stuck claim expires after
 platform retries). Bodies over 256 KB are refused before they are read.
 
 Error codes the storefront translates: `invalid_email`, `too_many`, `mail_off`, `mail_failed`, `invalid_token`, `confirm`,
-`signin`, `no_access`, `not_found`, `not_admin`, `google_off`, `no_checkout`, `origin`, `bad_request`, `server_error`.
+`signin`, `no_access`, `daily_limit`, `not_found`, `not_admin`, `google_off`, `no_checkout`, `origin`, `bad_request`, `server_error`.
 
 Session: cookie `alh_session`, HttpOnly, SameSite=Lax, Path=/, 30 days, `Secure` on https. Sign-in link:
 `<SITE_URL>/#/signin/<token>`, valid 20 minutes, works once. Limits, checked in the same statement that stores the link (parallel
@@ -75,7 +76,9 @@ private repository by `node tools/accounts/content.mjs local|remote` (paid items
 
 Plain variables (dashboard or `.dev.vars`): `SITE_URL`, `MAIL_ENABLED` (`on` to send e-mail; off by default), `MAIL_FROM`,
 `MAIL_REPLY_TO`, `KIWIFY_CHECKOUT_URL`, `KIWIFY_PRODUCT_LIFETIME` (comma list; empty = any approved Kiwify order is
-Lifetime), `CREEM_CHECKOUT_URL`, `CREEM_PRODUCT_LIFETIME`, `CREEM_API_URL`, `PRICE_LIFETIME_BRL`, `PRICE_LIFETIME_USD`.
+Lifetime), `CREEM_CHECKOUT_URL`, `CREEM_PRODUCT_LIFETIME`, `CREEM_API_URL`, `PRICE_LIFETIME_BRL`, `PRICE_LIFETIME_USD`,
+`EARLY_DAILY_ITEMS` (paid items an account may open per 24 h during the 7 days after its purchase; unset = 10, `0` or `off` = no
+limit; the number is also written in the storefront text; e2e checks it with the server at `1` and `E2E_DAILY_LIMIT=1`).
 Secrets: `ADMIN_EMAILS` (comma list), `RESEND_API_KEY`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`,
 `KIWIFY_WEBHOOK_TOKEN`, `KIWIFY_CLIENT_ID`, `KIWIFY_CLIENT_SECRET`, `KIWIFY_ACCOUNT_ID` (optional, to read a sale back
 when a webhook has no e-mail), `CREEM_WEBHOOK_SECRET`, `CREEM_API_KEY`, `HASH_SALT`.
