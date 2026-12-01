@@ -97,6 +97,7 @@ window.PT = {
   "Admin": "Administração",
   "Sign in or create your account": "Entre ou crie sua conta",
   "No password. Continue with Google or get a one-time link by e-mail.": "Sem senha. Continue com o Google ou receba por e-mail um link de acesso de uso único.",
+  "No password. Get a one-time sign-in link by e-mail.": "Sem senha. Receba por e-mail um link de acesso de uso único.",
   "Continue with Google": "Continuar com o Google",
   "Confirm the sign-in": "Confirme a entrada",
   "This link was opened in a different browser from the one that asked for it.": "Este link foi aberto em um navegador diferente daquele que pediu o acesso.",

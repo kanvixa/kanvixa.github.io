@@ -338,7 +338,7 @@ function license() {
 function signinCard(note = '', noteIsError = false) {
   main.innerHTML = `
   <section class="hero"><span class="eyebrow">Account</span><h1 class="page-title">Sign in or create your account</h1>
-  <p class="lede">No password. Continue with Google or get a one-time link by e-mail.</p></section>
+  <p class="lede">${config?.google ? 'No password. Continue with Google or get a one-time link by e-mail.' : 'No password. Get a one-time sign-in link by e-mail.'}</p></section>
   <section class="box signin">
     ${note ? `<p class="note${noteIsError ? ' err' : ''}">${parts(note)}</p>` : ''}
     <div class="signin-body">
