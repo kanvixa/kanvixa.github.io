@@ -138,6 +138,8 @@ window.PT = {
   "With Lifetime, the code itself.": "No Lifetime, o próprio código.",
   "Copy the files and use them: no AI needed.": "Copie os arquivos e use: nem precisa de IA.",
   "All subjects": "Todos os assuntos",
+  "Featured": "Destaque",
+  "New": "Novo",
   "Sales pages": "Páginas de vendas",
   "Store and product": "Loja e produto",
   "SaaS and apps": "SaaS e aplicativos",

@@ -60,6 +60,14 @@ const ITEMS = [
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const main = $('#main');
+// The shop window. FEATURED is our own pick, in the order it opens the grid: showpieces of every type, with a free one every few cards
+// so a visitor can try before paying. It is a curated list, not a sales ranking; a "popular" label waits for real usage numbers.
+const FEATURED = ['page-neobank-card', 'glass-shapes-3d', 'page-creative-agency', 'page-developer-portfolio', 'iridescent-fluid-shader', 'page-headphones-product',
+  'hero-image-tube', 'smartwatch-3d', 'card-glass-profile', 'page-music-festival', 'keyboard-typing-3d', 'page-skincare-brand',
+  'text-scramble', 'card-holographic', 'chaptered-product-page', 'hub-budget-control', 'page-dev-cli-tool', 'phone-scroll-3d'];
+const NEW_DAYS = 30; // an item carries "New" for this long after the `added` date in its item.json
+const isNew = it => !!it.added && Date.now() - Date.parse(it.added) < NEW_DAYS * 864e5;
+const flagOf = it => (isNew(it) ? 'New' : FEATURED.includes(it.slug) ? 'Featured' : '');
 const priceLabel = it => it.free ? 'Free' : `${CREDITS[it.tier]} credits`;
 
 // Accounts API (Pages Functions). A network failure or a non-JSON answer (static server, HTML fallback) = { ok: false, status: 0 }.
@@ -165,7 +173,7 @@ const thumb = it => it.thumb ? `<img src="demos/${it.slug}/${it.thumb}" alt="" l
 
 function card(it) {
   return `<a class="card" href="#/item/${it.slug}">
-    <div class="thumb">${it.thumb ? thumb(it) : preview(it)}<span class="badge ${it.demo ? 'live' : ''}">${it.free ? 'Free · live demo' : it.demo ? 'Live demo' : KINDS[it.kind].replace(/s$/, '')}</span>${it.fictional ? '<span class="chip-fictional">Fictional brand</span>' : ''}</div>
+    <div class="thumb">${it.thumb ? thumb(it) : preview(it)}<span class="badge ${it.demo ? 'live' : ''}">${it.free ? 'Free · live demo' : it.demo ? 'Live demo' : KINDS[it.kind].replace(/s$/, '')}</span>${flagOf(it) ? `<span class="flag">${flagOf(it)}</span>` : ''}${it.fictional ? '<span class="chip-fictional">Fictional brand</span>' : ''}</div>
     <div class="meta"><div><b>${esc(titleOf(it))}</b><br><small>${esc(blurbOf(it))}</small></div><span class="price">${priceLabel(it)}</span></div>
   </a>`;
 }
@@ -875,10 +883,13 @@ fetch('catalog.json').then(r => r.ok ? r.json() : []).catch(() => []).then(async
     if (i >= 0) Object.assign(ITEMS[i], r);
     else if (r.title && KINDS[r.kind] && CREDITS[r.tier]) ITEMS.push({ blurb: '', tags: [], ...r });
   }
-  // Real items first; then showpieces lead and the many system screens close the grid. Newest first inside a kind.
+  // Real items first. Then the featured ones in their written order, then the new ones, then everything else with the types
+  // taking turns (one page, one section, one animation...), newest first inside a type, so the grid never opens as a wall of one kind.
   const ORDER = ['page', 'section', 'animation', '3d', 'component', 'background', 'system'];
-  const pos = new Map(ITEMS.map((it, i) => [it.slug, i]));
-  ITEMS.sort((a, b) => !!b.demo - !!a.demo || ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind) || pos.get(b.slug) - pos.get(a.slug));
+  const pos = new Map(ITEMS.map((it, i) => [it.slug, i])), turn = new Map(), seen = {};
+  [...ITEMS].sort((a, b) => pos.get(b.slug) - pos.get(a.slug)).forEach(it => { seen[it.kind] = (seen[it.kind] || 0) + 1; turn.set(it.slug, seen[it.kind] * ORDER.length + ORDER.indexOf(it.kind)); });
+  const feat = it => { const i = FEATURED.indexOf(it.slug); return i < 0 ? FEATURED.length : i; };
+  ITEMS.sort((a, b) => !!b.demo - !!a.demo || feat(a) - feat(b) || isNew(b) - isNew(a) || turn.get(a.slug) - turn.get(b.slug));
   // The catalog never waits long for the account API: after 2.5 s the page draws signed out and redraws when it answers.
   const ready = await Promise.race([session.then(() => true), new Promise(ok => setTimeout(ok, 2500, false))]);
   route();

@@ -2035,6 +2035,7 @@
   "kind": "page",
   "tier": "L",
   "free": true,
+  "added": "2026-12-01",
   "fictional": true,
   "blurb": "A personal site for a fictional product engineer, light by default with a dark theme that follows the system preference and a button that flips it.",
   "tags": [

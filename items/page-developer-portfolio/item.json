@@ -23,6 +23,7 @@
     "reason": "Full personal page with six content blocks plus nav and footer and a complete light and dark token set, but the behavior is small: a theme switch, a scroll progress bar with section spy, a five-card filter, clipboard copy with a fallback, an Intl clock, a seeded heatmap and uptime bars built as markup, and an IntersectionObserver entrance. No canvas, no rAF animation loop and no dependencies beyond three web fonts."
   },
   "free": true,
+  "added": "2026-12-01",
   "source": {
     "folder": "demos/page-developer-portfolio/",
     "files": [
@@ -92,6 +93,7 @@
   "a11y": {
     "reducedMotion": "With prefers-reduced-motion: reduce, a global rule removes every CSS animation (the pulsing availability dot) and shortens transitions to 0.01 ms with no delay; smooth anchor scrolling and the hover lift of the case cards and their previews are turned off. The script does not add the entrance classes at all, so every block is visible from the start, the route line in the freight preview is drawn and the uptime bars are at full height. The progress bar under the nav and the highlighted nav link still follow the scroll position, since they move only when the user scrolls, and the clock still updates its text every 20 seconds. The setting is read once when the page loads; changing it afterwards takes effect in CSS immediately but in the script only after a reload.",
     "other": [
+      "At 900 px and below the section links become a strip under the bar that scrolls sideways (CSS only, --strip-h 54px); the script keeps the current link in view.",
       "Skip link to #main, a header with a Primary nav, main and a footer; each section is labelled by its heading and the toolbox aside by its own heading.",
       "The nav link of the section on screen carries aria-current=\"true\".",
       "The theme button has an aria-label that names the theme it switches to.",
@@ -106,7 +108,6 @@
       "Personal names, company and product names, repository names, the email address and technology lists carry translate=\"no\"."
     ],
     "gaps": [
-      "Below 900 px the nav links are hidden and there is no menu; only the brand, the theme button and Hire me remain, so the other sections are reached by scrolling.",
       "Outside reduced motion the availability dot pulses forever with no pause control.",
       "Without JavaScript the theme button and the filter do nothing, the copy buttons do nothing, the clock stays at '--:--', and the heatmap grid and the uptime preview are empty while the caption still reads 1,076 contributions.",
       "The theme is not stored and does not follow a system change after load; the markup starts as light, so a visitor with a dark system preference can see a light flash until the script at the end of the body runs.",

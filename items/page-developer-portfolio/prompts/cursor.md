@@ -49,7 +49,7 @@ Do not edit other files except the dependency manifest, the place where fonts ar
 
 - Light tokens: `--bg` #F6F4EF, `--surface` #FFFFFF, `--ink` #14151A, `--muted` #5A5D68, `--line` #DEDAD0, `--accent` #2F5BFF, `--ok` #0E9F6E, `--heat-0` to `--heat-4`. Dark tokens: `--bg` #0E0F12, `--surface` #16181D, `--ink` #F1F0EC, `--accent` #8AA2FF, `--ok` #3DDC97. The contact heading repeats the two accents as literals (#8AA2FF in light, #2F5BFF in dark) and the incident bars use #E0A106.
 - Per-project color: the inline `--tint` RGB triplet on each `.case` (47 91 255, 14 159 110, 217 119 6, 219 39 119, 124 58 237); repo language dots use inline `--c`.
-- Layout: `--wrap` 1160px, `--gutter`, `--nav-h` 64px, `--sec`, `--ease`; breakpoints at 900px (nav links hidden, single-column rows) and 640px (one-column work grid, two-column stats).
+- Layout: `--wrap` 1160px, `--gutter`, `--nav-h` 64px, `--sec`, `--ease`; breakpoints at 900px (nav links become a sideways-scrolling strip under the bar, `--strip-h` 54px; single-column rows) and 640px (one-column work grid, two-column stats).
 - Fonts: `--sans` Geist, `--serif` Instrument Serif (the italic `em` in the hero and contact headings, the quote), `--mono` Geist Mono.
 - Clock: `TIME_ZONE` 'Europe/Lisbon', refreshed every 20000 ms, plus the static `Lisbon` label.
 - Heatmap: `HEAT_WEEKS` 53, `HEAT_SEED` 20261, the weekend and busy-week weights in the loop, and the level cut-offs (0, under 3, under 5, under 8, 8 and up).

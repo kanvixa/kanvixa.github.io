@@ -28,7 +28,8 @@
 
   // Scroll progress under the nav, and the nav link of the section on screen.
   const bar = $('#bar'), links = $$('.nav__links a'), sections = links.map(a => $(a.getAttribute('href')));
-  let ticking = false;
+  const strip = $('.nav__links');
+  let ticking = false, was = -1;
   const onScroll = () => {
     ticking = false;
     const max = root.scrollHeight - innerHeight;
@@ -37,6 +38,8 @@
     let on = -1;
     sections.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) on = i; });
     links.forEach((a, i) => (i === on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    // On phones the links are a strip that scrolls sideways: keep the current one in view.
+    if (on !== was) { was = on; if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: on < 0 ? 0 : links[on].offsetLeft - 16, behavior: reduced.matches ? 'auto' : 'smooth' }); }
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   addEventListener('resize', onScroll);
