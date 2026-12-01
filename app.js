@@ -264,7 +264,8 @@ function explore() {
     $('.grid').innerHTML = list.map(card).join('') || '<p class="lede">No items match this filter.</p>';
     $('.count').textContent = `${list.length} of ${ITEMS.length} items`;
   };
-  // A type chip filters by type and opens, right under itself, the subjects of that type. No second row of filters.
+  // A type chip filters by type. Its subjects open right under it while the mouse is over it and go away when the mouse leaves;
+  // with touch or keyboard, where nothing hovers, the chip itself opens and closes them. No second row of filters.
   const closeMenus = () => main.querySelectorAll('.pick .menu').forEach(m => { m.hidden = true; m.previousElementSibling.setAttribute('aria-expanded', 'false'); });
   const paint = () => {
     main.querySelectorAll('[data-kind]').forEach(x => {
@@ -274,20 +275,28 @@ function explore() {
     });
     $('[data-free]').setAttribute('aria-pressed', filter.free);
   };
-  main.querySelectorAll('[data-kind]').forEach(b => b.onclick = () => {
-    const k = b.dataset.kind, menu = b.nextElementSibling, wasOpen = !menu.hidden, subs = subjects(k);
+  const openMenu = b => {
+    const k = b.dataset.kind, menu = b.nextElementSibling, subs = subjects(k);
     closeMenus();
-    if (filter.kind !== k) { filter.kind = k; filter.tag = ''; }
-    if (subs.length && !wasOpen) {
-      menu.innerHTML = [['', 'All subjects'], ...subs]
-        .map(([t, l]) => `<button type="button" role="menuitemradio" aria-checked="${filter.tag === t}" data-tag="${esc(t)}">${esc(l)}</button>`).join('');
-      menu.style.left = '0'; menu.style.right = 'auto';
-      menu.hidden = false;
-      b.setAttribute('aria-expanded', 'true');
-      if (menu.getBoundingClientRect().right > innerWidth - 8) { menu.style.left = 'auto'; menu.style.right = '0'; } // keep it on screen
-      menu.querySelectorAll('[data-tag]').forEach(o => o.onclick = () => { filter.tag = o.dataset.tag; closeMenus(); paint(); draw(); b.focus(); });
-    }
-    paint(); draw();
+    if (!subs.length) return;
+    menu.innerHTML = [['', 'All subjects'], ...subs]
+      .map(([t, l]) => `<button type="button" role="menuitemradio" aria-checked="${filter.kind === k && filter.tag === t}" data-tag="${esc(t)}">${esc(l)}</button>`).join('');
+    menu.style.left = '0'; menu.style.right = 'auto';
+    menu.hidden = false;
+    b.setAttribute('aria-expanded', 'true');
+    if (menu.getBoundingClientRect().right > innerWidth - 8) { menu.style.left = 'auto'; menu.style.right = '0'; } // keep it on screen
+    menu.querySelectorAll('[data-tag]').forEach(o => o.onclick = () => { filter.kind = k; filter.tag = o.dataset.tag; closeMenus(); paint(); draw(); b.focus(); });
+  };
+  main.querySelectorAll('[data-kind]').forEach(b => {
+    const pick = b.parentElement, menu = b.nextElementSibling;
+    pick.onpointerenter = e => { if (e.pointerType === 'mouse') openMenu(b); };
+    pick.onpointerleave = e => { if (e.pointerType === 'mouse') closeMenus(); };
+    b.onclick = e => {
+      const k = b.dataset.kind, wasOpen = !menu.hidden;
+      if (filter.kind !== k) { filter.kind = k; filter.tag = ''; }
+      if (e.pointerType !== 'mouse') { if (wasOpen) closeMenus(); else openMenu(b); } // the mouse already has it open by hovering
+      paint(); draw();
+    };
   });
   $('[data-free]').onclick = () => { filter.free = !filter.free; paint(); draw(); };
   main.onclick = e => { if (!e.target.closest('.pick')) closeMenus(); };
