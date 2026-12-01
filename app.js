@@ -364,7 +364,9 @@ function pricing() {
     <article class="plan"><h2>Lifetime</h2><p class="for">For developers and studios</p><div class="amount">${life ? esc(life) : '$149'} <small>${life ? 'one-time payment' : 'once, launch price'}</small></div>
       <ul><li>Every item, code and prompts, no credit limit</li><li>First 7 days: up to 10 items a day</li><li>All future items and updates</li><li>Commercial license, client work included</li>${life ? '' : '<li>$199 after launch</li>'}</ul>
       ${buy}</article>
-  </div>`;
+  </div>
+  <section class="why"><h2>Why not just ask the AI?</h2><p class="lede">You can. This is what the library saves you.</p>
+    <ul><li><b>See it before you spend.</b> <span>Every item has a live demo: you pick a finished screen instead of finding out the result after the credits are gone.</span></li><li><b>A prompt written for that screen.</b> <span>The prompt you take was written to rebuild that demo, so you skip most of the back and forth asking the AI to try again.</span></li><li><b>A finish the AI does not reach alone.</b> <span>Without direction, a generated screen comes out generic. The direction is what you are buying.</span></li><li><b>With Lifetime, the code itself.</b> <span>Copy the files and use them: no AI needed.</span></li></ul></section>`;
   main.querySelectorAll('[data-pay]').forEach(a => a.onclick = () => saveNext('#/pricing'));
 }
 
