@@ -177,13 +177,63 @@ const WHY = `<section class="why"><h2>Why not just ask the AI?</h2><p class="led
 let filter = { kind: 'all', q: '', tag: '', free: false }; // tag = one subject of the chosen type ('' = all of it)
 // Subjects offered under a type: the tags at least two of its items share, minus the ones nearly all of them carry
 // (they would filter nothing). ponytail: tags come as written in the catalog; curate a short list per type if this gets noisy.
+// Subjects per type, written by hand: a few plain groups, each fed by the item tags (and, where tags miss it, the slug).
+// Types without a list here fall back to their most shared tags.
+const GROUPS = {
+  page: [
+    ['Sales pages', 'sales-page vsl online-course mentorship'],
+    ['Store and product', 'ecommerce product-page product-launch product-configurator configurator headphones electric-car skincare coffee subscription'],
+    ['SaaS and apps', 'saas ai-agents developer-tools cli fintech neobank product-analytics sports-app fitness'],
+    ['Portfolio and agency', 'portfolio personal-site agency architecture'],
+    ['Events and sign-ups', 'event tickets enrollment music-festival raffle'],
+    ['Sports', 'basketball sneaker running-shoe sports-app sports fitness', /basketball|jersey|streetball|sneaker|running|fitness/],
+  ],
+  system: [
+    ['Sales and CRM', 'sales crm funnel sales-funnel leads campaigns customer-360 customer-reactivation win-back order-promising repeat-orders'],
+    ['Finance', 'finance invoices budget budget-vs-actual debit-note invoicing accounts-payable advance-payment'],
+    ['Stock and purchasing', 'inventory purchase-orders purchasing procurement warehouse storeroom stock-levels imports supply-chain mrp'],
+    ['People', 'hr people people-management surveys enps'],
+    ['Dashboards and BI', 'dashboard analytics chart charts kpi business-intelligence dashboard-builder'],
+    ['TV and presentation', 'tv digital-signage signage presentation slides wallboard'],
+    ['AI and chat', 'ai ai-assistant chat customer-service'],
+    ['App structure', 'app-shell admin navigation sidebar tour onboarding hub portal'],
+  ],
+  component: [
+    ['Buttons', 'button'],
+    ['Cards', 'card trading-card kpi'],
+    ['Menus and navigation', 'navigation dock command-palette cmdk popover app-launcher dialog'],
+    ['Tables and data', 'table data-table chart line-chart sparkline kanban heatmap standings timeline'],
+    ['Forms and input', 'forms otp date-range-picker calendar search textarea composer icon-picker'],
+    ['Mockups and frames', 'mockup frame device browser laptop phone window'],
+    ['Notices and loading', 'toast notification notifications loading progress alert confetti'],
+    ['Effects', '3d flip tilt glass holographic parallax hover magnetic gradient'],
+  ],
+  section: [
+    ['Hero', 'hero'],
+    ['Pricing and plans', 'pricing plans calculator billing-toggle'],
+    ['Social proof', 'testimonials social-proof marquee integrations'],
+    ['Features', 'features bento-grid bento feature-grid feature-section stacking-cards'],
+    ['Scroll storytelling', 'storytelling scroll sticky scrollytelling horizontal-scroll scroll-driven sticky-scroll scroll-animation'],
+    ['AI features', 'ai llm prompt-box'],
+    ['Footer and FAQ', 'footer faq newsletter accordion'],
+    ['Sports', 'basketball sports scoreboard tournament'],
+  ],
+};
 const GENERIC = new Set(['page', 'landing-page', 'section', 'component', 'animation', 'background', '3d', 'three.js']); // say the type, not a subject
+// [key, label] pairs for the menu under a type chip. Only groups that have at least one item are offered.
 const subjects = kind => {
   if (kind === 'all') return [];
-  const pool = ITEMS.filter(i => i.kind === kind), n = {};
+  const pool = ITEMS.filter(i => i.kind === kind);
+  if (GROUPS[kind]) return GROUPS[kind].filter(g => pool.some(i => inSubject(i, g[0]))).map(g => [g[0], g[0]]);
+  const n = {};
   pool.forEach(i => i.tags.forEach(t => { n[t] = (n[t] || 0) + 1; }));
-  return Object.entries(n).filter(([t, c]) => c >= 2 && c <= pool.length * 0.6 && !GENERIC.has(t)).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([t]) => t);
+  return Object.entries(n).filter(([t, c]) => c >= 2 && c <= pool.length * 0.6 && !GENERIC.has(t)).sort((x, y) => y[1] - x[1]).slice(0, 10).map(([t]) => [t, tagLabel(t)]);
 };
+const inSubject = (it, key) => {
+  const g = (GROUPS[it.kind] || []).find(x => x[0] === key);
+  return g ? g[1].split(' ').some(t => it.tags.includes(t)) || !!g[2]?.test(it.slug) : it.tags.includes(key);
+};
+const subjectLabel = (kind, key) => ((GROUPS[kind] || []).some(g => g[0] === key) ? key : tagLabel(key));
 const tagLabel = t => { const l = tagOf(t).replaceAll('-', ' '); return { webgl: 'WebGL', glsl: 'GLSL' }[l] || (l.length <= 3 ? l.toUpperCase() : l.charAt(0).toUpperCase() + l.slice(1)); };
 function explore() {
   main.innerHTML = `
@@ -210,7 +260,7 @@ function explore() {
   const draw = () => {
     const q = filter.q.toLowerCase();
     const list = ITEMS.filter(it => (filter.kind === 'all' || it.kind === filter.kind)
-      && (!filter.free || it.free) && (!filter.tag || it.tags.includes(filter.tag)) && (!q || (it.title + titleOf(it) + it.blurb + blurbOf(it) + it.tags.join(' ') + it.tags.map(tagOf).join(' ')).toLowerCase().includes(q)));
+      && (!filter.free || it.free) && (!filter.tag || inSubject(it, filter.tag)) && (!q || (it.title + titleOf(it) + it.blurb + blurbOf(it) + it.tags.join(' ') + it.tags.map(tagOf).join(' ')).toLowerCase().includes(q)));
     $('.grid').innerHTML = list.map(card).join('') || '<p class="lede">No items match this filter.</p>';
     $('.count').textContent = `${list.length} of ${ITEMS.length} items`;
   };
@@ -220,7 +270,7 @@ function explore() {
     main.querySelectorAll('[data-kind]').forEach(x => {
       const on = x.dataset.kind === filter.kind;
       x.setAttribute('aria-pressed', on);
-      $('[data-sub]', x).textContent = on && filter.tag ? tagLabel(filter.tag) : '';
+      $('[data-sub]', x).textContent = on && filter.tag ? subjectLabel(filter.kind, filter.tag) : '';
     });
     $('[data-free]').setAttribute('aria-pressed', filter.free);
   };
@@ -229,7 +279,7 @@ function explore() {
     closeMenus();
     if (filter.kind !== k) { filter.kind = k; filter.tag = ''; }
     if (subs.length && !wasOpen) {
-      menu.innerHTML = [['', 'All subjects'], ...subs.map(t => [t, tagLabel(t)])]
+      menu.innerHTML = [['', 'All subjects'], ...subs]
         .map(([t, l]) => `<button type="button" role="menuitemradio" aria-checked="${filter.tag === t}" data-tag="${esc(t)}">${esc(l)}</button>`).join('');
       menu.style.left = '0'; menu.style.right = 'auto';
       menu.hidden = false;
