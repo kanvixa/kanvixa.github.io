@@ -1,10 +1,22 @@
 // Shared by every platform: what a paid, refunded or chargeback event does to purchases and access.
 // Each event is claimed once by (provider, key); its writes go in one D1 batch (one transaction) with the log line.
 import type { Env } from '../env.ts';
+import { F, GRACE_DAYS } from '../credits.ts';
 import { nowIso } from '../util.ts';
 import type { PaymentAdapter, PaymentEvent } from './types.ts';
 
 export type Outcome = 'granted' | 'revoked' | 'recorded' | 'ignored' | 'unmatched' | 'duplicate' | 'busy';
+
+/** Which plan a platform product is. "No list = every order is Lifetime" holds only while Lifetime is the single product:
+ *  once a Builder product is set, an order must name a listed product, or a R$ 49,90 charge could become Lifetime for good. */
+export const productKind = (id: string | null, lifetime: string[], builder: string[]): 'lifetime' | 'builder' | null =>
+  id !== null && builder.includes(id) ? 'builder'
+    : (lifetime.length === 0 && builder.length === 0) || (id !== null && lifetime.includes(id)) ? 'lifetime' : null;
+
+/** When a Builder charge starts counting: the time it was paid, if the platform says so and it is recent (a webhook retried
+ *  a day later must not move the month); a missing, future or old date (a renewal carrying the first order's date) = now. */
+export const chargeStart = (occurredAt: string | null, now: string): string =>
+  occurredAt && occurredAt <= now && Date.parse(now) - Date.parse(occurredAt) < 3 * 86_400_000 ? occurredAt : now;
 
 const STALE_MS = 120_000; // a claim left in 'processing' this long (crashed run) may be taken again
 
@@ -63,13 +75,13 @@ async function paid(env: Env, adapter: PaymentAdapter, ev: PaymentEvent, orderId
     await finish('unmatched', 'no buyer e-mail in the event; grant access by hand in the admin panel').run();
     return 'unmatched';
   }
-  const lifetimeIds = adapter.lifetimeProducts(env);
-  const isLifetime = lifetimeIds.length === 0 || (ev.productId !== null && lifetimeIds.includes(ev.productId));
+  const plan = productKind(ev.productId, adapter.lifetimeProducts(env), adapter.builderProducts?.(env) ?? []);
+  const startsAt = plan === 'builder' ? chargeStart(ev.occurredAt, now) : now;
   const before = await db.prepare('SELECT status FROM purchases WHERE provider = ? AND provider_order_id = ?')
     .bind(ev.provider, orderId).first<{ status: string }>();
-  const outcome: Outcome = before && before.status !== 'paid' ? 'recorded' : isLifetime ? 'granted' : 'unmatched';
+  const outcome: Outcome = before && before.status !== 'paid' ? 'recorded' : plan ? 'granted' : 'unmatched';
   const detail = outcome === 'recorded' ? `order already ${before?.status}; no access granted`
-    : outcome === 'unmatched' ? `product ${ev.productId ?? '(none)'} is not set as Lifetime` : null;
+    : outcome === 'unmatched' ? `product ${ev.productId ?? '(none)'} is not set as Lifetime or Builder` : null;
   await db.batch([
     db.prepare(
       `INSERT INTO users (id, email, name, created_at) VALUES (?, ?, ?, ?)
@@ -91,16 +103,17 @@ async function paid(env: Env, adapter: PaymentAdapter, ev: PaymentEvent, orderId
          paid_at = COALESCE(purchases.paid_at, excluded.paid_at),
          updated_at = excluded.updated_at`,
     ).bind(
-      crypto.randomUUID(), ev.provider, orderId, ev.productId, isLifetime ? 'lifetime' : null, email, email,
+      crypto.randomUUID(), ev.provider, orderId, ev.productId, plan, email, email,
       ev.amountCents, ev.netCents, ev.currency, ev.clientRef, ev.occurredAt ?? now, now, now,
     ),
     // Grant only while the order is still paid, once per purchase.
     db.prepare(
-      `INSERT INTO entitlements (id, user_id, kind, source, purchase_id, granted_by, starts_at, created_at)
-       SELECT ?, p.user_id, 'lifetime', 'purchase', p.id, ?, ?, ? FROM purchases p
-        WHERE p.provider = ? AND p.provider_order_id = ? AND p.status = 'paid' AND p.product_code = 'lifetime'
+      `INSERT INTO entitlements (id, user_id, kind, source, purchase_id, granted_by, starts_at, ends_at, created_at)
+       SELECT ?1, p.user_id, p.product_code, 'purchase', p.id, ?2, ?3,
+              CASE WHEN p.product_code = 'builder' THEN strftime(${F}, ?3, '+1 month', '+${GRACE_DAYS} days') END, ?4 FROM purchases p
+        WHERE p.provider = ?5 AND p.provider_order_id = ?6 AND p.status = 'paid' AND p.product_code IN ('lifetime', 'builder')
           AND p.user_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM entitlements e WHERE e.purchase_id = p.id)`,
-    ).bind(crypto.randomUUID(), `webhook:${ev.provider}`, now, now, ev.provider, orderId),
+    ).bind(crypto.randomUUID(), `webhook:${ev.provider}`, startsAt, now, ev.provider, orderId),
     finish(outcome, detail),
   ]);
   return outcome;
@@ -131,6 +144,17 @@ async function undo(env: Env, ev: PaymentEvent, orderId: string, finish: Finish)
     db.prepare(
       `UPDATE entitlements SET revoked_at = ?, revoked_by = ?, revoke_reason = ?
         WHERE revoked_at IS NULL AND purchase_id = (SELECT id FROM purchases WHERE provider = ? AND provider_order_id = ?)`,
+    ).bind(now, `webhook:${ev.provider}`, status, ev.provider, orderId),
+    // A Builder charge that is taken back also takes back the items its credits unlocked: from its start until the next
+    // charge started, or until its own end (grace included) when no other charge followed. Other charges keep theirs.
+    db.prepare(
+      `UPDATE entitlements SET revoked_at = ?1, revoked_by = ?2, revoke_reason = ?3
+        WHERE kind = 'item' AND source = 'credits' AND revoked_at IS NULL
+          AND EXISTS (SELECT 1 FROM entitlements b JOIN purchases p ON p.id = b.purchase_id
+                       WHERE p.provider = ?4 AND p.provider_order_id = ?5 AND b.kind = 'builder' AND b.user_id = entitlements.user_id
+                         AND entitlements.created_at >= b.starts_at
+                         AND entitlements.created_at < COALESCE((SELECT MIN(n.starts_at) FROM entitlements n WHERE n.user_id = b.user_id
+                               AND n.kind = 'builder' AND n.revoked_at IS NULL AND n.starts_at > b.starts_at), b.ends_at))`,
     ).bind(now, `webhook:${ev.provider}`, status, ev.provider, orderId),
     finish(outcome, detail),
   ]);

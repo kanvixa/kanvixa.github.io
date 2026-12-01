@@ -6,10 +6,11 @@ import type { Env } from '../env.ts';
 import { hmacHex, safeEqual } from '../crypto.ts';
 import { normalizeEmail } from '../util.ts';
 import { first, isObj, str, toCents, toIso } from './parse.ts';
-import type { EventKind, PaymentAdapter } from './types.ts';
+import type { Buyer, EventKind, PaymentAdapter } from './types.ts';
 
 const BY_EVENT: Record<string, EventKind> = {
   order_approved: 'paid',
+  subscription_renewed: 'paid', // comes with order_approved for the same order; whichever arrives first grants, the other changes nothing
   order_refunded: 'refunded',
   chargeback: 'chargeback',
   pix_created: 'pending',
@@ -28,6 +29,17 @@ const BY_STATUS: Record<string, EventKind> = {
 
 const API = 'https://public-api.kiwify.com/v1';
 
+// Prefill documented by Kiwify (ajuda.kiwify.com.br, "preencher os campos do checkout pela URL"); sck comes back as tracking.
+function prefill(checkout: string, buyer: Buyer | null): string {
+  const u = new URL(checkout);
+  if (buyer) {
+    u.searchParams.set('email', buyer.email);
+    if (buyer.name) u.searchParams.set('name', buyer.name);
+    u.searchParams.set('sck', buyer.id);
+  }
+  return u.toString();
+}
+
 export const kiwify: PaymentAdapter = {
   id: 'kiwify',
   currency: 'BRL',
@@ -44,8 +56,9 @@ export const kiwify: PaymentAdapter = {
     if (!isObj(body)) return null;
     const type = str(first(body, 'webhook_event_type')) ?? '';
     const status = (str(first(body, 'order_status')) ?? '').toLowerCase();
-    // The event name decides; order_status only when the name is missing. Unknown names (subscription_*,
-    // abandoned cart) change nothing, even when their order_status says paid.
+    // The event name decides; order_status only when the name is missing. Unknown names (subscription_canceled,
+    // subscription_late, abandoned cart) change nothing, even when their order_status says paid: a Builder charge is
+    // valid for its own month, so a cancellation needs no action and a refund arrives as order_refunded.
     const kind: EventKind = type ? (BY_EVENT[type] ?? 'other') : (BY_STATUS[status] ?? 'other');
     const orderId = str(first(body, 'order_id', 'order_ref'));
     const undo = kind === 'refunded' || kind === 'chargeback';
@@ -68,18 +81,18 @@ export const kiwify: PaymentAdapter = {
 
   lifetimeProducts: (env: Env) => listOf(env.KIWIFY_PRODUCT_LIFETIME),
 
+  builderProducts: (env: Env) => listOf(env.KIWIFY_PRODUCT_BUILDER),
+
+  builderCheckout(env, buyer) {
+    // Both settings or nothing: without the product id a Builder charge would not be told apart from Lifetime.
+    if (!env.KIWIFY_CHECKOUT_URL_BUILDER || !listOf(env.KIWIFY_PRODUCT_BUILDER).length) return null;
+    return { url: prefill(env.KIWIFY_CHECKOUT_URL_BUILDER, buyer), price: env.PRICE_BUILDER_BRL || null };
+  },
+
   hasCheckout: env => !!env.KIWIFY_CHECKOUT_URL,
 
   async checkoutUrl(env, buyer) {
-    if (!env.KIWIFY_CHECKOUT_URL) return null;
-    const u = new URL(env.KIWIFY_CHECKOUT_URL);
-    if (buyer) {
-      // Prefill documented by Kiwify (ajuda.kiwify.com.br, "preencher os campos do checkout pela URL"); sck comes back as tracking.
-      u.searchParams.set('email', buyer.email);
-      if (buyer.name) u.searchParams.set('name', buyer.name);
-      u.searchParams.set('sck', buyer.id);
-    }
-    return u.toString();
+    return env.KIWIFY_CHECKOUT_URL ? prefill(env.KIWIFY_CHECKOUT_URL, buyer) : null;
   },
 
   price: env => env.PRICE_LIFETIME_BRL || null,

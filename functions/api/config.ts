@@ -12,5 +12,6 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
     devLinks: !mail && isOn(env.DEV_LOGIN_LINKS) && isLocal(request),
     google: !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET),
     checkout: adapterList.filter(a => a.hasCheckout(env)).map(a => ({ provider: a.id, currency: a.currency, price: a.price(env) })),
+    builder: adapterList.flatMap(a => { const b = a.builderCheckout?.(env, null); return b ? [{ provider: a.id, currency: a.currency, price: b.price }] : []; }),
   });
 };

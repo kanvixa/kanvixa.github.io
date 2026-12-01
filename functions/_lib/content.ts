@@ -26,7 +26,11 @@ export async function serveItem(ctx: Ctx, slug: string, part: Part): Promise<Res
   const user = await getUser(ctx);
   if (!user) return fail(401, 'signin', 'Sign in to open this item.');
   const access = await accessOf(ctx.env, user);
-  if (!access.all && !(await hasItemUnlock(ctx.env, user.id, slug))) return fail(403, 'no_access', 'This item is part of the paid library.');
+  if (!access.all) {
+    // Unlocked with Builder credits: the prompts, for good. Code and package stay with Lifetime.
+    if (!(await hasItemUnlock(ctx.env, user.id, slug))) return fail(403, 'no_access', 'This item is part of the paid library.');
+    if (part.kind !== 'prompt') return fail(403, 'lifetime_only', 'The source code and the package come with Lifetime.');
+  }
 
   const limit = earlyLimit(ctx.env);
   if (limit && access.all && !access.admin) {

@@ -68,6 +68,7 @@ let config = null; // GET /api/config; null = API unavailable
 let lastRoute = '#/'; // page before the account pages, to come back to after signing in
 let timer = 0; // polling on #/account/welcome
 const access = () => me.access || { all: false, admin: false };
+const unlockedHas = slug => (me.unlocked || []).includes(slug); // Builder: prompts opened with credits
 async function api(path, { method = 'GET', body } = {}) {
   try {
     const r = await fetch(path, { method, credentials: 'same-origin', signal: AbortSignal.timeout(10000),
@@ -105,6 +106,9 @@ const sameSite = u => { try { return new URL(u, location.href).origin === locati
 
 const ERR = {
   invalid_email: 'Enter a valid e-mail address.',
+  unlock_no_credits: 'Not enough credits this week. They renew every week while the plan is active.',
+  unlock_no_plan: 'Credits come with the Builder plan.',
+  unlock_lifetime: 'Your Lifetime access already opens this item.',
   daily_limit: 'In the first 7 days after a purchase you can open up to 10 different items every 24 hours. The ones you already opened in that period stay open. Come back later for more.',
   mail_off: 'Sign-in by e-mail is not available yet. Use Google or try again later.',
   invalid_token: 'This link expired or was already used. Request a new one.',
@@ -208,7 +212,7 @@ async function item(slug) {
   const info = await fetch(`items/${slug}/item.json`).then(r => r.ok ? r.json() : null).catch(() => null);
   const files = info?.files?.length ? info.files.map(f => String(f.path || f).replaceAll('{{brand}}', BRAND_SLUG)) : null;
   const deps = info?.dependencies?.map(d => typeof d === 'string' ? d : [d.name || d.package, d.version].filter(Boolean).join(' ')).join(', ');
-  const all = access().all;
+  const all = access().all, mine = !all && unlockedHas(slug), cost = CREDITS[it.tier];
   main.innerHTML = `
   <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Library</a> / ${KINDS[it.kind]} / ${esc(titleOf(it))}</nav>
   <div class="item">
@@ -243,7 +247,10 @@ async function item(slug) {
         </dl>
         ${it.locked && all ? `<div class="box-actions"><a class="btn" href="/api/items/${encodeURIComponent(slug)}/download" download data-dl>Download package (.zip)</a></div>` : ''}
       </div>
-      ${all ? '' : '<a class="btn btn-solid" href="#/pricing">Unlock the library</a>'}
+      ${all ? '' : mine ? '<p class="msg">Prompts unlocked with your credits. The source code and the package come with Lifetime.</p><a class="btn" href="#/pricing">Get Lifetime</a>'
+        : it.locked && me.credits ? `<button class="btn btn-solid" type="button" data-unlock>Unlock the prompts</button>
+          <p class="msg" data-unlock-msg role="status" aria-live="polite"><span>This item costs</span> <b>${cost}</b> <span>credits. You have</span> <b>${Number(me.credits.balance) || 0}</b> <span>this week.</span></p>`
+        : '<a class="btn btn-solid" href="#/pricing">Unlock the library</a>'}
     </aside>
   </div>`;
   main.querySelectorAll('[data-size]').forEach(b => b.onclick = () => {
@@ -251,6 +258,18 @@ async function item(slug) {
     main.querySelectorAll('[data-size]').forEach(x => x.setAttribute('aria-pressed', x === b));
   });
   main.querySelectorAll('[data-tool]').forEach(b => b.onclick = () => openSheet(it, b.dataset.tool, files));
+  const ub = $('[data-unlock]');
+  if (ub) ub.onclick = async () => {
+    if (!confirm(`${t('Unlock the prompts of this item? Unlocking is final. Credits to spend:')} ${cost}`)) return;
+    ub.disabled = true;
+    const r = await api(`/api/items/${encodeURIComponent(slug)}/unlock`, { method: 'POST', body: {} });
+    const failed = !r.ok && r.data?.error !== 'unlock_already';
+    await loadSession(); // new balance and the unlocked item; after a refusal, what is true now (plan ended, session ended)
+    if (location.hash !== `#/item/${slug}`) return;
+    await item(slug);
+    const m = $('[data-unlock-msg]');
+    if (failed) m ? setMsg(m, errParts(r), true) : alert(errParts(r).map(t).join(' '));
+  };
   // The .zip goes through fetch so a refusal (daily limit, ended session) shows as a message, not as a broken download.
   main.querySelectorAll('[data-dl]').forEach(a => a.onclick = async e => {
     e.preventDefault();
@@ -264,12 +283,13 @@ async function item(slug) {
 }
 
 const LOCKED = 'This item is part of the paid library. The live demo is open; the source files and the prompt pack unlock with a plan.\n\nFree items open here in full, code and prompts included.';
+const LOCKED_CODE = 'The source code and the package come with Lifetime. The prompts of this item are unlocked for you.';
 const sheet = $('#sheet');
 async function openSheet(it, tool, files) {
   const name = TOOLS.find(x => x[0] === tool)[1];
   let text, note = 'In the real store this unlocks with credits or a plan.', actions = '', locked = !!it.locked;
   // Paid item with access: the content comes from the API (R2), never from the public files.
-  if (it.locked && access().all) {
+  if (it.locked && (access().all || (tool !== 'code' && unlockedHas(it.slug)))) {
     const r = await fetch(`/api/items/${encodeURIComponent(it.slug)}/${tool === 'code' ? 'code' : `prompts/${tool}`}`, { credentials: 'same-origin' }).catch(() => null);
     if (r?.ok) { text = await r.text(); locked = false; note = tool === 'code' ? 'Included in your access.' : 'Included in your access. Prompts stay in English on purpose.'; }
     else if (r?.status === 401) { me = { user: null }; paintHeader(); text = 'Your session ended. Sign in again to open this item.'; note = 'Paid item.'; }
@@ -277,7 +297,7 @@ async function openSheet(it, tool, files) {
     else if (r?.status !== 403) { text = r?.status === 404 ? ERR.not_found : UNAVAILABLE; note = 'Paid item.'; actions = ' '; }
   }
   // Locked items (public build): the demo is open, code and prompts are not served.
-  if (locked && !text) { text = LOCKED; note = 'Paid item.'; }
+  if (locked && !text) { text = tool === 'code' && unlockedHas(it.slug) ? LOCKED_CODE : LOCKED; note = 'Paid item.'; }
   if (locked && !actions) actions = `${me.user ? '' : `<a class="btn" href="#/account" data-next="#/item/${it.slug}">Sign in</a>`}<a class="btn btn-solid" href="#/pricing">Get Lifetime</a>`;
   if (!it.locked) {
     // Free items in the public build list their real files in it.sources: show the code itself, not only the paths.
@@ -317,6 +337,12 @@ function pricing() {
     : list.length ? list.map(c => `<div class="buy"><a class="btn btn-solid" href="/api/checkout/${encodeURIComponent(c.provider)}">Get Lifetime</a>
         <small><span>${esc(via(c))}</span>${c.price ? ` <b>${esc(c.price)}</b>` : ''}</small></div>`).join('')
     : '<button class="btn" type="button" disabled>Sales open soon</button>';
+  const b = (config?.builder || [])[0]; // Builder is sold in BRL through Kiwify; without it the card says Coming soon
+  const sub = !b ? '<button class="btn" type="button" disabled>Coming soon</button>'
+    : me.plan === 'lifetime' ? '<button class="btn" type="button" disabled>Lifetime already includes every prompt</button>'
+    : me.plan === 'builder' ? '<button class="btn" type="button" disabled>You already have Builder</button>'
+    : `<div class="buy"><a class="btn btn-solid" href="/api/checkout/${encodeURIComponent(b.provider)}?plan=builder">Subscribe to Builder</a>
+        <small><span>Monthly, charged in BRL. Renews automatically until you cancel.</span></small></div>`;
   main.innerHTML = `
   <section class="hero"><span class="eyebrow">Pricing</span><h1>Pay once to build. Subscribe to prompt.</h1>
   <p class="lede">Developers usually want the files forever. AI builders usually want a low monthly price. Pick the one that fits how you work.</p></section>
@@ -324,9 +350,9 @@ function pricing() {
     <article class="plan"><h2>Free</h2><p class="for">Try the library</p><div class="amount">$0</div>
       <ul><li>Every live demo, no account</li><li>Open items with full code and prompts</li><li>A free account keeps your purchases and access</li></ul>
       <a class="btn" href="#/">Browse the library</a></article>
-    <article class="plan pick"><h2>Builder</h2><p class="for">For people who build with AI</p><div class="amount">$12 <small>per month</small></div>
-      <ul><li>250 credits every week</li><li>Prompts for Claude Code, Cursor, Codex and Lovable</li><li>Commercial license, client work included</li><li>Cancel any time</li></ul>
-      <button class="btn" type="button" disabled>Coming soon</button></article>
+    <article class="plan pick"><h2>Builder</h2><p class="for">For people who build with AI</p><div class="amount">${b ? esc(b.price || '') : '$12'} <small>per month</small></div>
+      <ul><li>250 credits every week</li><li>Unused credits expire at the end of each week</li><li>Prompts for Claude Code, Cursor, Codex and Lovable</li><li>Prompts only: source code and package come with Lifetime</li><li>Prompts you unlock stay yours after you cancel</li><li>Commercial license, client work included</li><li>Cancel any time, no fee. Full refund within 7 days of the first charge</li></ul>
+      ${sub}</article>
     <article class="plan"><h2>Lifetime</h2><p class="for">For developers and studios</p><div class="amount">$149 <small>once, launch price</small></div>
       <ul><li>Every item, code and prompts, no credit limit</li><li>First 7 days: up to 10 items a day</li><li>All future items and updates</li><li>Commercial license, client work included</li><li>$199 after launch</li></ul>
       ${buy}</article>
@@ -361,7 +387,7 @@ function privacy() {
       <li>Account: your e-mail address, which is required to have an account, and your name if you give it.</li>
       <li>Google sign-in: if you choose Continue with Google, we receive your e-mail address, your name and your Google account ID. We do not store your profile picture and we do not access contacts, files or anything else in your Google account.</li>
       <li>Purchases: the payment provider handles your card and we never see the full card number. From what it sends us we keep the order number, the product, the amounts, the currency, the dates and the e-mail used at checkout, plus a log of the payment notices with the order number and that e-mail. A purchase creates an account for the checkout e-mail, and if the account has no name yet, the name used at checkout becomes its name. We do not store your tax ID, phone number or address.</li>
-      <li>Use of paid items: we record which paid items an account opens, copies or downloads, and when, to detect shared accounts and misuse and, in the future, to pay the authors of each item.</li>
+      <li>Use of paid items: we record which paid items an account opens, copies or downloads and, for Builder, which items it unlocks with credits, and when, to detect shared accounts and misuse, to keep the credit balance and, in the future, to pay the authors of each item.</li>
       <li>Sign-in requests: for about two days we keep the e-mail address typed and a one-way hash of the network address, only to deliver the link and to limit repeated requests. We do not store IP addresses or browser details in readable form.</li>
     </ul>
     <h2>Cookies and browser storage</h2>
@@ -424,10 +450,19 @@ function terms() {
     <h2>Price and payment</h2>
     <p>Prices are shown on the Pricing page. Payment is processed by Kiwify, which may offer installments under its own terms. The total, including any installment interest, is shown at checkout before you pay.</p>
     <p>Access is unlocked automatically when Kiwify confirms the payment, for the account that uses the same e-mail as the purchase. If the access does not appear, or you paid with a different e-mail, write to us and we will link the purchase to your account.</p>
+    <h2>Builder subscription</h2>
+    <p>Builder is a monthly subscription. The price shown at checkout is charged every month and it renews automatically until you cancel.</p>
+    <p>While a charge is paid you receive 250 credits per week. Weeks are counted from the hour of each charge, not from a weekday: each monthly charge has four weeks, and the fourth runs until the next charge (1,000 credits per charge). Credits you do not use in a week expire when it ends, and the count restarts at every new charge. Credits have no cash value and cannot be carried over or transferred.</p>
+    <p>Spending credits on an item unlocks its prompts, and they stay unlocked after the subscription ends, unless the charge in which you unlocked them is refunded or reversed. Unlocking is final: credits spent are not returned. The source code and the package of the items are part of Lifetime, not of Builder.</p>
+    <p>You can cancel at any time, with no fee, through the button in the payment e-mail Kiwify sends you, or by writing to us. After you cancel there are no new charges, and your weekly credits continue until the end of the month you already paid.</p>
+    <p>Credits run until 5 days after the paid month ends. If the renewal is paid by then, they continue; otherwise they stop until a new payment. What you already unlocked stays.</p>
+    <p>We announce a price change at least 30 days in advance. It applies only from the next renewal after the notice, so you can cancel before it.</p>
+    <p>Lifetime already opens every item, so credits are not needed with it. Buying Lifetime does not cancel Builder: cancel it through Kiwify.</p>
     <h2>Withdrawal and refunds</h2>
     <p>You can cancel within 7 days of the purchase and receive a full refund, with no need to give a reason, wherever you live and even if you have already downloaded items. Ask through Kiwify, using the link in your purchase e-mail, or write to us.</p>
+    <p>For Builder, the 7 days count from the first charge, and we refund it in full even if you spent credits. Whenever a Builder charge is refunded or reversed, the prompts unlocked with that charge close again; those from other charges stay.</p>
     <p>The refund goes back through Kiwify to the payment method you used. When it shows up depends on your bank or card issuer.</p>
-    <p>During the 7 days after a purchase you can open up to 10 different items per day. After that there is no limit.</p>
+    <p>During the 7 days after buying Lifetime you can open up to 10 different items per day. After that there is no limit.</p>
     <p>When a purchase is refunded or disputed with the card issuer, the access and the license that came from it end: stop using the items and delete the code, prompts and files you copied or downloaded. We keep a record of what each account opened, copied and downloaded, and using the items after a refund is a breach of the license.</p>
     <p>We answer any request about a purchase, refund or cancellation within 5 days.</p>
     <h2>AI-made and sample content</h2>
@@ -491,6 +526,7 @@ async function account(sub) {
   if (!me.user) return signinCard(sub === 'google-error' ? 'Google sign-in did not complete. Try again or use the e-mail link.'
     : sub === 'welcome' ? 'Sign in with the e-mail used at checkout to see your access.' : '', sub === 'google-error');
   const a = access(), u = me.user;
+  const opened = (me.unlocked || []).map(x => ITEMS.find(y => y.slug === x)).filter(Boolean); // Builder: prompts opened with credits
   const life = (me.entitlements || []).find(e => e.kind === 'lifetime' && !e.revokedAt);
   const waiting = sub === 'welcome' && !a.all;
   main.innerHTML = `
@@ -510,7 +546,7 @@ async function account(sub) {
         <div><dt>Plan</dt><dd>${PLAN[me.plan] || 'Free'}</dd></div>
         ${life ? `<div><dt>Lifetime since</dt><dd>${fmtDate(life.startsAt)}</dd></div>` : ''}
         ${a.admin ? '<div><dt>Role</dt><dd>Administrator</dd></div>' : ''}
-        <div><dt>Credits</dt><dd>Arrive with the Builder plan</dd></div>
+        <div><dt>Credits</dt><dd>${me.credits ? `<b>${Number(me.credits.balance) || 0}</b> <span>left this week, of</span> ${Number(me.credits.weekly) || 0}` : 'Arrive with the Builder plan'}</dd></div>
       </dl>
     </section>
     <section class="box">
@@ -519,6 +555,8 @@ async function account(sub) {
         fmtDate(p.paidAt || p.refundedAt), esc(PRODUCT[p.productCode] || p.productCode || ''), esc(provider(p.provider)), money(p.amountCents, p.currency), esc(STATUS[p.status] || p.status)]), 'No purchases yet.')}</div>
     </section>
   </div>
+  ${opened.length ? `<section class="box"><header><span>Prompts unlocked with credits</span></header>
+    <ul class="rows">${opened.map(x => `<li><div><b>${esc(titleOf(x))}</b></div><a class="btn" href="#/item/${x.slug}">Open</a></li>`).join('')}</ul></section>` : ''}
   <div class="actions">${a.admin ? '<a class="btn" href="#/admin">Admin panel</a>' : ''}<button class="btn" type="button" data-logout>Sign out</button></div>`;
   takeNext(); // signed in: a return route left by an earlier sign-in attempt is spent
   const form = $('[data-profile]'), msg = $('.msg', form), save = $('button[type="submit"]', form);

@@ -34,6 +34,10 @@ export interface PaymentAdapter {
   parse(body: unknown): PaymentEvent | null;
   /** Platform product ids that grant Lifetime. Empty = every approved order counts (launch: Lifetime is the only product). */
   lifetimeProducts(env: Env): string[];
+  /** Platform product ids of the Builder subscription. Checked before the Lifetime list. Absent = this platform has no Builder. */
+  builderProducts?(env: Env): string[];
+  /** Checkout address and display price of the Builder subscription. null = not configured. */
+  builderCheckout?(env: Env, buyer: Buyer | null): { url: string; price: string | null } | null;
   /** True when a buy button for this platform can be shown. */
   hasCheckout(env: Env): boolean;
   /** Checkout address for the Lifetime product, prefilled for a signed-in buyer. null = not configured. */

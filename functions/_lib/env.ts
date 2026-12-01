@@ -25,6 +25,10 @@ export interface Env {
   CREEM_CHECKOUT_URL?: string;
   CREEM_PRODUCT_LIFETIME?: string;
   PRICE_LIFETIME_BRL?: string;
+  /** Builder (monthly subscription, weekly credits): product id(s), checkout link and display price. All three or none. */
+  KIWIFY_PRODUCT_BUILDER?: string;
+  KIWIFY_CHECKOUT_URL_BUILDER?: string;
+  PRICE_BUILDER_BRL?: string;
   PRICE_LIFETIME_USD?: string;
   HASH_SALT?: string;
   /** Paid items one account may open per day during the 7 days after its purchase. Default 10; 0 or off = no limit.

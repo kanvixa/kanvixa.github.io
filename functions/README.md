@@ -25,6 +25,7 @@ Every POST/PATCH except webhooks must carry an `Origin` header equal to the site
 | `GET /api/items/:slug/code` | `text/plain`, every file of the item with its path. 401 `signin`, 403 `no_access`, 404 `not_found`, 429 `daily_limit` (in the 7 days after a purchase: `EARLY_DAILY_ITEMS` other items already opened in the last 24 h). |
 | `GET /api/items/:slug/prompts/:tool` | `text/markdown`. `tool` = `claude-code` \| `cursor` \| `codex` \| `lovable`. Same errors. |
 | `GET /api/items/:slug/download` | `application/zip` (`<slug>.zip`). Same errors. |
+| `POST /api/items/:slug/unlock` | Builder: spends this week's credits to open the item's prompts for good. `{ ok, slug, cost, balance }`. 401 `signin`, 404 `not_found`, 403 `unlock_no_plan`, 402 `unlock_no_credits`, 409 `unlock_already` / `unlock_lifetime`, each with `{ balance, cost }`. |
 | `GET /api/admin/usage?limit=` | Admin. `{ usage: [{ email, items, codes, prompts, downloads, firstAt, lastAt, refunded }] }`, one row per account that opened paid content. |
 | `POST /api/webhooks/:provider` | Payment platform callbacks (`kiwify`, `creem`). Signature checked; never for browsers. |
 | `GET /api/admin/summary` | `{ users, lifetime, sales: { paid, refunded, chargeback }, revenue: [{ currency, cents, count }], lastEvent }` |
@@ -45,7 +46,7 @@ delivery of the same event is still being processed (a stuck claim expires after
 platform retries). Bodies over 256 KB are refused before they are read.
 
 Error codes the storefront translates: `invalid_email`, `too_many`, `mail_off`, `mail_failed`, `invalid_token`, `confirm`,
-`signin`, `no_access`, `daily_limit`, `not_found`, `not_admin`, `google_off`, `no_checkout`, `origin`, `bad_request`, `server_error`.
+`signin`, `no_access`, `lifetime_only`, `unlock_no_plan`, `unlock_no_credits`, `unlock_lifetime`, `daily_limit`, `not_found`, `not_admin`, `google_off`, `no_checkout`, `origin`, `bad_request`, `server_error`.
 
 Session: cookie `alh_session`, HttpOnly, SameSite=Lax, Path=/, 30 days, `Secure` on https. Sign-in link:
 `<SITE_URL>/#/signin/<token>`, valid 20 minutes, works once. Limits, checked in the same statement that stores the link (parallel
@@ -77,6 +78,9 @@ private repository by `node tools/accounts/content.mjs local|remote` (paid items
 Plain variables (dashboard or `.dev.vars`): `SITE_URL`, `MAIL_ENABLED` (`on` to send e-mail; off by default), `MAIL_FROM`,
 `MAIL_REPLY_TO`, `KIWIFY_CHECKOUT_URL`, `KIWIFY_PRODUCT_LIFETIME` (comma list; empty = any approved Kiwify order is
 Lifetime), `CREEM_CHECKOUT_URL`, `CREEM_PRODUCT_LIFETIME`, `CREEM_API_URL`, `PRICE_LIFETIME_BRL`, `PRICE_LIFETIME_USD`,
+`KIWIFY_PRODUCT_BUILDER`, `KIWIFY_CHECKOUT_URL_BUILDER`, `PRICE_BUILDER_BRL` (Builder: the monthly subscription; product id and
+checkout link together or the card stays "Coming soon"; once the product id is set, `KIWIFY_PRODUCT_LIFETIME` must be set too,
+because an order of an unlisted product is then `unmatched` instead of Lifetime),
 `EARLY_DAILY_ITEMS` (paid items an account may open per 24 h during the 7 days after its purchase; unset = 10, `0` or `off` = no
 limit; the number is also written in the storefront text; e2e checks it with the server at `1` and `E2E_DAILY_LIMIT=1`).
 Secrets: `ADMIN_EMAILS` (comma list), `RESEND_API_KEY`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`,
@@ -90,3 +94,20 @@ Local only: `DEV_LOGIN_LINKS=on`, `GOOGLE_AUTH_URL`, `GOOGLE_TOKEN_URL` (test do
 `wrangler pages dev` on http://localhost:8798 (state in `.wrangler/state`). `npm run content:local` packs and uploads the
 paid content to the local R2. `npm test` runs the unit tests, `npm run e2e` the end-to-end check against the running
 server, `npm run check` the TypeScript check.
+
+## Builder (monthly subscription)
+
+- Each paid charge of a Builder product (`order_approved` or its twin `subscription_renewed`, same order id) is a purchase with
+  `product_code` 'builder' and an entitlement kind 'builder' from the paid time to one month plus 5 days. Nothing is done on
+  cancellation: without a new charge the plan lapses. A refund or chargeback revokes that charge and the items unlocked with
+  its credits (from its start to the next charge, or to its own end).
+- Credits are computed, never granted by a job (`_lib/credits.ts`): 250 per week, four weeks per charge counted from the paid
+  time, the fourth running to the end; spending in a week comes from `credit_ledger` rows with reason 'unlock'.
+- An item unlocked with credits (`entitlements` kind 'item', source 'credits') opens its prompts only; code and download answer
+  403 `lifetime_only`. Costs by size are in `COSTS` (same table as `CREDITS` in app.js; a unit test compares them) and need the
+  `items` table filled (`npm run content:remote` does it).
+- `/api/me` adds `credits: { balance, weekly } | null` and `unlocked: [slug]`; `/api/config` adds `builder: [{ provider, currency, price }]`;
+  `/api/checkout/:provider?plan=builder` goes to the subscription checkout.
+- e2e: start the server with `KIWIFY_PRODUCT_BUILDER=prod-e2e-builder` and `KIWIFY_PRODUCT_LIFETIME=prod-e2e-lifetime` in
+  `.dev.vars`, load the items table (`wrangler d1 execute ailibraryhub --local --persist-to .wrangler/state --file .content-build/items.sql`)
+  and run with `E2E_BUILDER_PRODUCT=prod-e2e-builder`. Without that variable the Builder block is skipped.

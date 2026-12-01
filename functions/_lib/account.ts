@@ -2,6 +2,7 @@
 import { listOf } from './env.ts';
 import type { Env } from './env.ts';
 import { randomToken, sha256Hex } from './crypto.ts';
+import { balanceOf, WEEKLY } from './credits.ts';
 import { cookie, fail, inMs, nowIso, readCookie } from './util.ts';
 
 export const SESSION_COOKIE = 'alh_session';
@@ -107,8 +108,11 @@ export async function requireAdmin(ctx: Ctx): Promise<User | Response> {
 
 /** What /api/me answers for a signed-in person. */
 export async function accountView(env: Env, user: User): Promise<Record<string, unknown>> {
-  const [access, purchases, entitlements] = await Promise.all([
+  const [access, balance, unlocked, purchases, entitlements] = await Promise.all([
     accessOf(env, user),
+    balanceOf(env, user.id),
+    env.DB.prepare("SELECT item_slug AS slug FROM entitlements WHERE user_id = ? AND kind = 'item' AND revoked_at IS NULL ORDER BY created_at DESC LIMIT 1000")
+      .bind(user.id).all<{ slug: string }>(),
     env.DB.prepare(
       `SELECT id, provider, provider_order_id AS orderId, product_code AS productCode, status, amount_cents AS amountCents,
               currency, paid_at AS paidAt, refunded_at AS refundedAt
@@ -123,7 +127,8 @@ export async function accountView(env: Env, user: User): Promise<Record<string, 
     user: { id: user.id, email: user.email, name: user.name, createdAt: user.createdAt },
     plan: access.plan,
     access: { all: access.all, admin: access.admin },
-    credits: null, // phase 2 (Builder)
+    credits: balance === null ? null : { balance, weekly: WEEKLY }, // null = no paid Builder charge right now
+    unlocked: unlocked.results.map(r => r.slug), // items opened with credits: prompts only, kept after the plan ends
     purchases: purchases.results,
     entitlements: entitlements.results,
   };
