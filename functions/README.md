@@ -21,7 +21,7 @@ Every POST/PATCH except webhooks must carry an `Origin` header equal to the site
 | `POST /api/auth/logout` | Ends the session, clears the cookie, `{ ok: true }`. |
 | `GET /api/auth/google?next=#/route` | 302 to Google (state, nonce and PKCE in a 10-minute cookie). 503 `google_off` when not configured. |
 | `GET /api/auth/google/callback` | 302 to `/` + `next` (default `#/account`), or to `/#/account/google-error`. |
-| `GET /api/checkout/:provider` | 302 to the platform checkout, e-mail and name prefilled when signed in. 404 `no_checkout` when not configured. |
+| `GET /api/checkout/:provider` | Signed in: 302 to the platform checkout, e-mail and name prefilled. Signed out: 302 to `/#/account` (an account comes before paying). 404 `no_checkout` when not configured. |
 | `GET /api/items/:slug/code` | `text/plain`, every file of the item with its path. 401 `signin`, 403 `no_access`, 404 `not_found`, 429 `daily_limit` (in the 7 days after a purchase: `EARLY_DAILY_ITEMS` other items already opened in the last 24 h). |
 | `GET /api/items/:slug/prompts/:tool` | `text/markdown`. `tool` = `claude-code` \| `cursor` \| `codex` \| `lovable`. Same errors. |
 | `GET /api/items/:slug/download` | `application/zip` (`<slug>.zip`). Same errors. |

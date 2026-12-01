@@ -329,20 +329,24 @@ $('#sheet-actions').onclick = e => {
 };
 
 // Prices are the proposal in docs/PLANO.md, not final. Lifetime is sold at launch; Builder (credits) is phase 2.
+// Paying needs an account, so the purchase always has where to land. Signed out, a buy button goes to sign-in and the
+// person comes back to Pricing; the server refuses a checkout without a session in the same way.
+const FIRST = 'Free account first, then payment';
+const payHref = url => (me.user ? `href="${url}"` : 'href="#/account" data-pay');
 function pricing() {
   const mine = LANG === 'pt' ? 'BRL' : 'USD';
   const list = (config?.checkout || []).slice().sort((x, y) => (x.currency !== mine) - (y.currency !== mine));
   const via = c => c.currency === 'BRL' ? 'Pix or card, charged in BRL' : c.currency === 'USD' ? 'Card, charged in USD' : c.currency;
   const buy = me.plan === 'lifetime' ? '<button class="btn" type="button" disabled>You already have Lifetime</button>'
-    : list.length ? list.map(c => `<div class="buy"><a class="btn btn-solid" href="/api/checkout/${encodeURIComponent(c.provider)}">Get Lifetime</a>
-        <small><span>${esc(via(c))}</span>${c.price ? ` <b>${esc(c.price)}</b>` : ''}</small></div>`).join('')
+    : list.length ? list.map(c => `<div class="buy"><a class="btn btn-solid" ${payHref(`/api/checkout/${encodeURIComponent(c.provider)}`)}>Get Lifetime</a>
+        <small><span>${esc(via(c))}</span>${c.price ? ` <b>${esc(c.price)}</b>` : ''}${me.user ? '' : ` <span>${FIRST}</span>`}</small></div>`).join('')
     : '<button class="btn" type="button" disabled>Sales open soon</button>';
   const b = (config?.builder || [])[0]; // Builder is sold in BRL through Kiwify; without it the card says Coming soon
   const sub = !b ? '<button class="btn" type="button" disabled>Coming soon</button>'
     : me.plan === 'lifetime' ? '<button class="btn" type="button" disabled>Lifetime already includes every prompt</button>'
     : me.plan === 'builder' ? '<button class="btn" type="button" disabled>You already have Builder</button>'
-    : `<div class="buy"><a class="btn btn-solid" href="/api/checkout/${encodeURIComponent(b.provider)}?plan=builder">Subscribe to Builder</a>
-        <small><span>Monthly, charged in BRL. Renews automatically until you cancel.</span></small></div>`;
+    : `<div class="buy"><a class="btn btn-solid" ${payHref(`/api/checkout/${encodeURIComponent(b.provider)}?plan=builder`)}>Subscribe to Builder</a>
+        <small><span>Monthly, charged in BRL. Renews automatically until you cancel.</span>${me.user ? '' : ` <span>${FIRST}</span>`}</small></div>`;
   main.innerHTML = `
   <section class="hero"><span class="eyebrow">Pricing</span><h1>Pay once to build. Subscribe to prompt.</h1>
   <p class="lede">Developers usually want the files forever. AI builders usually want a low monthly price. Pick the one that fits how you work.</p></section>
@@ -357,6 +361,7 @@ function pricing() {
       <ul><li>Every item, code and prompts, no credit limit</li><li>First 7 days: up to 10 items a day</li><li>All future items and updates</li><li>Commercial license, client work included</li><li>$199 after launch</li></ul>
       ${buy}</article>
   </div>`;
+  main.querySelectorAll('[data-pay]').forEach(a => a.onclick = () => saveNext('#/pricing'));
 }
 
 function license() {
@@ -524,7 +529,8 @@ function signinCard(note = '', noteIsError = false) {
 
 async function account(sub) {
   if (!me.user) return signinCard(sub === 'google-error' ? 'Google sign-in did not complete. Try again or use the e-mail link.'
-    : sub === 'welcome' ? 'Sign in with the e-mail used at checkout to see your access.' : '', sub === 'google-error');
+    : sub === 'welcome' ? 'Sign in with the e-mail used at checkout to see your access.'
+    : readNext() === '#/pricing' ? 'Sign in or create your free account first. You come back to Pricing to pay, and the purchase goes straight to your account.' : '', sub === 'google-error');
   const a = access(), u = me.user;
   const opened = (me.unlocked || []).map(x => ITEMS.find(y => y.slug === x)).filter(Boolean); // Builder: prompts opened with credits
   const life = (me.entitlements || []).find(e => e.kind === 'lifetime' && !e.revokedAt);
@@ -616,11 +622,9 @@ async function signin(token, confirmed = false) {
 }
 
 async function admin() {
-  if (!me.user) return signinCard(); // returns here after signing in (backRoute keeps #/admin)
-  if (!access().admin) {
-    main.innerHTML = '<section class="hero"><span class="eyebrow">Admin</span><h1 class="page-title">This page is for administrators.</h1></section>';
-    return;
-  }
+  // For anyone who is not an administrator this address behaves like one that does not exist: the library, and the
+  // address bar goes back to the home. The data itself is guarded on the server (every /api/admin/* checks the session).
+  if (!access().admin) { history.replaceState(null, '', '#/'); lastRoute = '#/'; return route(); }
   main.innerHTML = `
   <section class="hero"><span class="eyebrow">Admin</span><h1 class="page-title">Sales and access</h1></section>
   <div class="stats" data-stats><p class="msg">Loading.</p></div>

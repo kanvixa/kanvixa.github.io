@@ -124,6 +124,8 @@ window.PT = {
   "For Builder, the 7 days count from the first charge, and we refund it in full even if you spent credits. Whenever a Builder charge is refunded or reversed, the prompts unlocked with that charge close again; those from other charges stay.": "No Builder, os 7 dias contam a partir da primeira cobrança, e devolvemos o valor integral mesmo que você tenha gastado créditos. Sempre que uma cobrança do Builder é reembolsada ou estornada, os prompts liberados com ela voltam a ficar fechados; os das outras cobranças continuam.",
   "Prompts only: source code and package come with Lifetime": "Só prompts: código-fonte e pacote fazem parte do Lifetime",
   "Lifetime already opens every item, so credits are not needed with it. Buying Lifetime does not cancel Builder: cancel it through Kiwify.": "O Lifetime já abre todos os itens e dispensa créditos. Comprar o Lifetime não cancela o Builder: cancele pela Kiwify.",
+  "Free account first, then payment": "Primeiro a conta grátis, depois o pagamento",
+  "Sign in or create your free account first. You come back to Pricing to pay, and the purchase goes straight to your account.": "Entre ou crie sua conta grátis primeiro. Depois você volta a Planos para pagar, e a compra já cai na sua conta.",
   "Privacy Policy": "Política de Privacidade",
   "Terms of Use": "Termos de Uso",
   "Contact": "Contato",
