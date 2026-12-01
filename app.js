@@ -1,4 +1,4 @@
-// Prototype storefront. Static, no build. Routes: #/  #/item/<slug>  #/pricing  #/license
+// Prototype storefront. Static, no build. Routes: #/  #/item/<slug>  #/pricing  #/license  #/privacy  #/terms  #/refunds
 // Accounts (functions/README.md): #/account[/welcome|/google-error]  #/signin/<token>  #/admin. Without the /api functions
 // (plain static server) the storefront works as before: signed out, free items open, paid items locked.
 // ponytail: catalog lives in this file; move to a JSON/CMS when the real catalog passes ~50 items.
@@ -330,7 +330,107 @@ function license() {
     <h2>What you cannot do</h2><p>Resell or redistribute the items as a library, template pack or competing catalog.</p>
     <h2>Third-party parts</h2><p>Each item lists its dependencies and their licenses. Open-source parts keep their own license and notices.</p>
     <h2>Demo content</h2><p>Brand names, logos, products, people, testimonials, prices and figures in the demos are fictional sample content made to show the layout. They are not affiliated with, sponsored or endorsed by any real company or person, and any resemblance is unintentional. The license covers the layout and the code; it grants no right to use the sample names, logos or images as trademarks. Replace all sample content before you publish, never present sample testimonials as real, and search the trademark office before you adopt any name as your own brand. If someone points out a resemblance to a real brand or person, we will change the item.</p>
-    <p>This page is a draft for the prototype and is not legal text.</p>
+  </div>`;
+}
+
+// Privacy and terms, in plain words. Every claim was checked against functions/ and migrations/ on 2026-12-01: when the code
+// changes what is kept, shared or promised, change the text and its date. Portuguese is in pt.js, one entry per paragraph
+// (no inline tags inside a sentence, or the entry stops matching); tools/accounts/test/legal.test.mjs keeps the two in step.
+const CONTACT = '<h2>Contact</h2><p><a href="mailto:support@ailibraryhub.com">support@ailibraryhub.com</a></p>';
+
+function privacy() {
+  main.innerHTML = `
+  <section class="hero"><span class="eyebrow">Privacy</span><h1>What we keep, and why.</h1><p class="lede">Last updated: December 1, 2026.</p></section>
+  <div class="prose">
+    <h2>Who is responsible</h2>
+    <p>AI Library Hub is run by an independent seller based in Brazil, who is the controller of the personal data described on this page.</p>
+    <p>For anything about your data, write to support@ailibraryhub.com.</p>
+    <h2>What we collect</h2>
+    <ul>
+      <li>Account: your e-mail address, which is required to have an account, and your name if you give it.</li>
+      <li>Google sign-in: if you choose Continue with Google, we receive your e-mail address, your name and your Google account ID. We do not store your profile picture and we do not access contacts, files or anything else in your Google account.</li>
+      <li>Purchases: the payment provider handles your card and we never see the full card number. From what it sends us we keep the order number, the product, the amounts, the currency, the dates and the e-mail used at checkout, plus a log of the payment notices with the order number and that e-mail. A purchase creates an account for the checkout e-mail, and if the account has no name yet, the name used at checkout becomes its name. We do not store your tax ID, phone number or address.</li>
+      <li>Use of paid items: we record which paid items an account opens, copies or downloads, and when, to detect shared accounts and misuse and, in the future, to pay the authors of each item.</li>
+      <li>Sign-in requests: for about two days we keep the e-mail address typed and a one-way hash of the network address, only to deliver the link and to limit repeated requests. We do not store IP addresses or browser details in readable form.</li>
+    </ul>
+    <h2>Cookies and browser storage</h2>
+    <p>We use only what the site needs to work: one cookie that keeps you signed in for up to 30 days and two short-lived cookies used during sign-in. Your preferences (language, theme and the page to return to after sign-in) are saved in your browser. There are no analytics, advertising or tracking cookies.</p>
+    <p>Fonts are loaded from Google Fonts, and some live demos load code libraries from the jsDelivr CDN. Your browser contacts those services to download them, so they see your IP address.</p>
+    <h2>Why we use it</h2>
+    <ul>
+      <li>To create your account, sign you in and give you access to what you bought (performance of our contract with you).</li>
+      <li>To keep the sales records that tax and consumer law require (legal obligation).</li>
+      <li>To detect shared accounts, to protect the site and its buyers against abuse and fraud, and to know which items are used (legitimate interest).</li>
+    </ul>
+    <p>We do not sell your data, we do not use it for advertising or profiling and we do not use it to train AI models. Data received from Google is used only to sign you in and identify your account.</p>
+    <h2>Who processes it for us</h2>
+    <ul>
+      <li>Cloudflare: hosting, database and file storage. As the host, it also processes technical data such as your IP address to deliver and protect the site.</li>
+      <li>Resend: delivers the sign-in e-mail. It receives your e-mail address and the sign-in link.</li>
+      <li>Google: sign-in, only if you choose Continue with Google, and the fonts mentioned above.</li>
+      <li>jsDelivr: delivers the code libraries used by some live demos.</li>
+      <li>Kiwify: checkout, payment and refunds. If you are signed in when you click to buy, we pass your e-mail, name and account ID to the checkout so the purchase matches your account. Kiwify collects your payment details under its own privacy policy.</li>
+    </ul>
+    <p>These companies may store and process data outside Brazil, including in the United States, because the site, the sign-in e-mail and the checkout run on their services. Each one receives only what it needs to do its part.</p>
+    <h2>How long we keep it</h2>
+    <ul>
+      <li>Sign-in links expire in 20 minutes. Their records are deleted about two days later, when a new sign-in request is processed.</li>
+      <li>A session lasts up to 30 days, or until you sign out.</li>
+      <li>Account data and the record of items used stay while your account exists. You can ask us to delete them at any time.</li>
+      <li>Purchase records are kept for the period required by tax and consumer law, even after the account is deleted.</li>
+    </ul>
+    <h2>Your rights</h2>
+    <p>You can ask us to confirm whether we hold data about you, to see it, correct it, receive it in a portable format or delete it, to have unnecessary data anonymised or blocked, and to tell you who it was shared with. Brazilian law (LGPD, article 18) gives you these rights. If you are in the European Union, the GDPR gives you equivalent ones, including the right to restrict or object to a use.</p>
+    <p>None of the uses above depends on your consent. If that ever changes, you will be able to withdraw it at any time.</p>
+    <p>Write to support@ailibraryhub.com from the e-mail of your account. We answer within 15 days, free of charge. You can change your name yourself on the Account page, and if you signed in with Google you can remove our access in your Google account settings.</p>
+    <p>If you are not satisfied with our answer, you can complain to your data protection authority. In Brazil, that is the ANPD.</p>
+    <p>As a small processing agent under ANPD Resolution 2/2022, we are not required to appoint a data protection officer and have not appointed one. The e-mail above is the channel for every request.</p>
+    <h2>Children</h2>
+    <p>The site is intended for adults. We do not knowingly collect data from anyone under 18.</p>
+    <h2>Changes to this policy</h2>
+    <p>When this policy changes, the date at the top changes too. If we ever want to use your data for a new purpose, we will tell you first and ask for your consent where the law requires it.</p>
+    <p>If the seller moves this service to a company of their own, your data goes with it under the same rules, and this page will say so.</p>
+    ${CONTACT}
+  </div>`;
+}
+
+function terms() {
+  main.innerHTML = `
+  <section class="hero"><span class="eyebrow">Terms</span><h1>Fair terms, in plain words.</h1><p class="lede">Last updated: December 1, 2026.</p></section>
+  <div class="prose">
+    <h2>Who we are</h2>
+    <p>AI Library Hub is a library of interface components, full screens, source code and AI prompts, run by an independent seller based in Brazil.</p>
+    <p>By creating an account or buying, you agree to these terms. The Privacy Policy explains how we handle your data.</p>
+    <h2>Your account</h2>
+    <p>You sign in with a one-time link sent by e-mail or with Google. There is no password. Whoever controls your e-mail controls your account, so keep it safe.</p>
+    <p>An account is for one person. If we find an account being used to share paid content, to attempt fraud or to attack the site, we may suspend it. We will tell you why by e-mail and you can answer us. If we got it wrong, we restore the access.</p>
+    <h2>Lifetime access</h2>
+    <p>Lifetime is a one-time payment, not a subscription. It unlocks every item in the library, with code and prompts, including the items and updates added later, for as long as the library exists.</p>
+    <p>If we ever decide to close the library, we will announce it on the site at least 60 days in advance so you can download what you bought. Your license to what you downloaded continues.</p>
+    <h2>What the license allows</h2>
+    <p>What you can and cannot do with the items is described on the License page, which is part of these terms.</p>
+    <p><a href="#/license">Read the License</a></p>
+    <h2>Price and payment</h2>
+    <p>Prices are shown on the Pricing page. Payment is processed by Kiwify, which may offer installments under its own terms. The total, including any installment interest, is shown at checkout before you pay.</p>
+    <p>Access is unlocked automatically when Kiwify confirms the payment, for the account that uses the same e-mail as the purchase. If the access does not appear, or you paid with a different e-mail, write to us and we will link the purchase to your account.</p>
+    <h2 id="refunds">Withdrawal and refunds</h2>
+    <p>You can cancel within 7 days of the purchase and receive a full refund, with no need to give a reason, wherever you live and even if you have already downloaded items. Ask through Kiwify, using the link in your purchase e-mail, or write to us.</p>
+    <p>The refund goes back through Kiwify to the payment method you used. When it shows up depends on your bank or card issuer.</p>
+    <p>When a purchase is refunded or disputed with the card issuer, the access and the license that came from it end: stop using the items and delete the code, prompts and files you copied or downloaded. We keep a record of what each account opened, copied and downloaded, and using the items after a refund is a breach of the license.</p>
+    <p>We answer any request about a purchase, refund or cancellation within 5 days.</p>
+    <h2>AI-made and sample content</h2>
+    <p>Many items were created with AI assistance, and we do not promise that such items are protected by copyright. Prompts are instructions for third-party AI tools: results vary by tool and version, and what those tools generate is your responsibility.</p>
+    <p>Demos use fictional brands, people and figures, as the License page explains.</p>
+    <h2>Problems and responsibility</h2>
+    <p>If an item does not work as described, tell us: we will fix it or refund you, as consumer law requires. Test every item before you rely on it in production.</p>
+    <p>If you are a consumer, nothing in these terms limits what consumer law makes us answerable for. If you bought for your business and are not a consumer, our total liability is limited to the amount you paid.</p>
+    <h2>Availability</h2>
+    <p>We work to keep the site online, but we do not promise it will never be interrupted.</p>
+    <h2>Changes to these terms</h2>
+    <p>When these terms change, the date at the top changes too. We will not change them to take away access you have already paid for.</p>
+    <h2>Governing law</h2>
+    <p>These terms are governed by the laws of Brazil. If you bought as a consumer, you may bring a claim in the courts of the place where you live.</p>
+    ${CONTACT}
   </div>`;
 }
 
@@ -553,11 +653,13 @@ function route() {
   clearInterval(timer);
   const [, page, slug] = location.hash.split('/');
   if (page !== 'account' && page !== 'signin') lastRoute = location.hash || '#/';
-  const nav = ['pricing', 'license', 'admin'].includes(page) ? page : page === 'account' || page === 'signin' ? '' : 'explore';
+  const nav = ['pricing', 'license', 'admin', 'privacy', 'terms', 'refunds'].includes(page) ? page : page === 'account' || page === 'signin' ? '' : 'explore';
   document.querySelectorAll('[data-nav]').forEach(a => a.dataset.nav === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   if (page === 'item') item(slug); else if (page === 'pricing') pricing(); else if (page === 'license') license();
+  else if (page === 'privacy') privacy(); else if (page === 'terms' || page === 'refunds') terms();
   else if (page === 'account') account(slug); else if (page === 'signin') signin(slug); else if (page === 'admin') admin(); else explore();
   scrollTo({ top: 0, behavior: 'instant' });
+  if (page === 'refunds') document.getElementById('refunds').scrollIntoView(); // footer link: the refund section of the terms
 }
 addEventListener('hashchange', route);
 
