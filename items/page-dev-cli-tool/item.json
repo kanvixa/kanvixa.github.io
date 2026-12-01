@@ -20,7 +20,7 @@
     "value": "XL",
     "reason": "Full landing page with nine content blocks plus nav and footer, a pausable scripted terminal session, a scroll-linked ASCII progress bar mirrored in the nav, an rAF benchmark race with tabs, a plugin filter, a hand-written YAML/TOML highlighter with line ranges, and clipboard handling with a fallback."
   },
-  "free": false,
+  "free": true,
   "source": {
     "folder": "demos/page-dev-cli-tool/",
     "files": [

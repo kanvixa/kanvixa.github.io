@@ -2010,6 +2010,7 @@
   "title": "Developer CLI Tool Landing Page",
   "kind": "page",
   "tier": "XL",
+  "free": true,
   "fictional": true,
   "blurb": "A dark, terminal-first landing page for a fictional deployment CLI, with a terminal that types out a full production deploy and an ASCII progress bar that fills as you scroll the page.",
   "tags": [
@@ -2018,8 +2019,13 @@
    "cli",
    "terminal"
   ],
-  "prompts": false,
-  "locked": true
+  "prompts": true,
+  "sources": [
+   "demos/page-dev-cli-tool/index.html",
+   "demos/page-dev-cli-tool/page-dev-cli-tool.css",
+   "demos/page-dev-cli-tool/page-dev-cli-tool.js",
+   "demos/page-dev-cli-tool/pt.js"
+  ]
  },
  {
   "slug": "page-espresso-machine-exploded",

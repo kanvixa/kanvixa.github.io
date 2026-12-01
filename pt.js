@@ -137,6 +137,7 @@ window.PT = {
   "Without direction, a generated screen comes out generic. The direction is what you are buying.": "Sem direção, a tela gerada sai genérica. A direção é o que você está comprando.",
   "With Lifetime, the code itself.": "No Lifetime, o próprio código.",
   "Copy the files and use them: no AI needed.": "Copie os arquivos e use: nem precisa de IA.",
+  "All subjects": "Todos os assuntos",
   "Privacy Policy": "Política de Privacidade",
   "Terms of Use": "Termos de Uso",
   "Contact": "Contato",

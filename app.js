@@ -170,7 +170,21 @@ function card(it) {
   </a>`;
 }
 
-let filter = { kind: 'all', q: '' };
+// The answer to "why pay if an AI can generate a screen?": shown on the home page and on Pricing.
+const WHY = `<section class="why"><h2>Why not just ask the AI?</h2><p class="lede">You can. This is what the library saves you.</p>
+    <ul><li><b>See it before you spend.</b> <span>Every item has a live demo: you pick a finished screen instead of finding out the result after the credits are gone.</span></li><li><b>A prompt written for that screen.</b> <span>The prompt you take was written to rebuild that demo, so you skip most of the back and forth asking the AI to try again.</span></li><li><b>A finish the AI does not reach alone.</b> <span>Without direction, a generated screen comes out generic. The direction is what you are buying.</span></li><li><b>With Lifetime, the code itself.</b> <span>Copy the files and use them: no AI needed.</span></li></ul></section>`;
+
+let filter = { kind: 'all', q: '', tag: '', free: false }; // tag = one subject of the chosen type ('' = all of it)
+// Subjects offered under a type: the tags at least two of its items share, minus the ones nearly all of them carry
+// (they would filter nothing). ponytail: tags come as written in the catalog; curate a short list per type if this gets noisy.
+const GENERIC = new Set(['page', 'landing-page', 'section', 'component', 'animation', 'background', '3d', 'three.js']); // say the type, not a subject
+const subjects = kind => {
+  if (kind === 'all') return [];
+  const pool = ITEMS.filter(i => i.kind === kind), n = {};
+  pool.forEach(i => i.tags.forEach(t => { n[t] = (n[t] || 0) + 1; }));
+  return Object.entries(n).filter(([t, c]) => c >= 2 && c <= pool.length * 0.6 && !GENERIC.has(t)).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([t]) => t);
+};
+const tagLabel = t => { const l = tagOf(t).replaceAll('-', ' '); return { webgl: 'WebGL', glsl: 'GLSL' }[l] || (l.length <= 3 ? l.toUpperCase() : l.charAt(0).toUpperCase() + l.slice(1)); };
 function explore() {
   main.innerHTML = `
   <section class="hero">
@@ -182,9 +196,12 @@ function explore() {
       <div class="way"><b>For AI builders</b><span>One prompt per tool: Claude Code, Cursor, Codex and Lovable. Paste and run.</span></div>
     </div>
   </section>
+  ${WHY}
   <div class="bar">
     <div class="chips" role="group" aria-label="Filter by type">
-      ${[['all', 'All'], ...Object.entries(KINDS)].map(([k, l]) => `<button class="chip" type="button" data-kind="${k}" aria-pressed="${filter.kind === k}">${l}</button>`).join('')}
+      ${[['all', 'All'], ...Object.entries(KINDS)].map(([k, l]) => `<span class="pick"><button class="chip" type="button" data-kind="${k}" aria-pressed="${filter.kind === k}"
+        ${k === 'all' ? '' : 'aria-haspopup="menu" aria-expanded="false"'}><span>${l}</span><small data-sub></small></button><div class="menu" role="menu" hidden></div></span>`).join('')}
+      <button class="chip" type="button" data-free aria-pressed="${filter.free}">Free</button>
     </div>
     <input class="search" type="search" placeholder="Search the library" aria-label="Search the library" value="${esc(filter.q)}">
     <span class="count" aria-live="polite"></span>
@@ -192,15 +209,40 @@ function explore() {
   <div class="grid"></div>`;
   const draw = () => {
     const q = filter.q.toLowerCase();
-    const list = ITEMS.filter(it => (filter.kind === 'all' || it.kind === filter.kind) && (!q || (it.title + titleOf(it) + it.blurb + blurbOf(it) + it.tags.join(' ') + it.tags.map(tagOf).join(' ')).toLowerCase().includes(q)));
+    const list = ITEMS.filter(it => (filter.kind === 'all' || it.kind === filter.kind)
+      && (!filter.free || it.free) && (!filter.tag || it.tags.includes(filter.tag)) && (!q || (it.title + titleOf(it) + it.blurb + blurbOf(it) + it.tags.join(' ') + it.tags.map(tagOf).join(' ')).toLowerCase().includes(q)));
     $('.grid').innerHTML = list.map(card).join('') || '<p class="lede">No items match this filter.</p>';
     $('.count').textContent = `${list.length} of ${ITEMS.length} items`;
   };
+  // A type chip filters by type and opens, right under itself, the subjects of that type. No second row of filters.
+  const closeMenus = () => main.querySelectorAll('.pick .menu').forEach(m => { m.hidden = true; m.previousElementSibling.setAttribute('aria-expanded', 'false'); });
+  const paint = () => {
+    main.querySelectorAll('[data-kind]').forEach(x => {
+      const on = x.dataset.kind === filter.kind;
+      x.setAttribute('aria-pressed', on);
+      $('[data-sub]', x).textContent = on && filter.tag ? tagLabel(filter.tag) : '';
+    });
+    $('[data-free]').setAttribute('aria-pressed', filter.free);
+  };
   main.querySelectorAll('[data-kind]').forEach(b => b.onclick = () => {
-    filter.kind = b.dataset.kind;
-    main.querySelectorAll('[data-kind]').forEach(x => x.setAttribute('aria-pressed', x === b));
-    draw();
+    const k = b.dataset.kind, menu = b.nextElementSibling, wasOpen = !menu.hidden, subs = subjects(k);
+    closeMenus();
+    if (filter.kind !== k) { filter.kind = k; filter.tag = ''; }
+    if (subs.length && !wasOpen) {
+      menu.innerHTML = [['', 'All subjects'], ...subs.map(t => [t, tagLabel(t)])]
+        .map(([t, l]) => `<button type="button" role="menuitemradio" aria-checked="${filter.tag === t}" data-tag="${esc(t)}">${esc(l)}</button>`).join('');
+      menu.style.left = '0'; menu.style.right = 'auto';
+      menu.hidden = false;
+      b.setAttribute('aria-expanded', 'true');
+      if (menu.getBoundingClientRect().right > innerWidth - 8) { menu.style.left = 'auto'; menu.style.right = '0'; } // keep it on screen
+      menu.querySelectorAll('[data-tag]').forEach(o => o.onclick = () => { filter.tag = o.dataset.tag; closeMenus(); paint(); draw(); b.focus(); });
+    }
+    paint(); draw();
   });
+  $('[data-free]').onclick = () => { filter.free = !filter.free; paint(); draw(); };
+  main.onclick = e => { if (!e.target.closest('.pick')) closeMenus(); };
+  main.onkeydown = e => { if (e.key === 'Escape') closeMenus(); };
+  paint();
   $('.search').oninput = e => { filter.q = e.target.value; draw(); };
   draw();
 }
@@ -365,8 +407,7 @@ function pricing() {
       <ul><li>Every item, code and prompts, no credit limit</li><li>First 7 days: up to 10 items a day</li><li>All future items and updates</li><li>Commercial license, client work included</li>${life ? '' : '<li>$199 after launch</li>'}</ul>
       ${buy}</article>
   </div>
-  <section class="why"><h2>Why not just ask the AI?</h2><p class="lede">You can. This is what the library saves you.</p>
-    <ul><li><b>See it before you spend.</b> <span>Every item has a live demo: you pick a finished screen instead of finding out the result after the credits are gone.</span></li><li><b>A prompt written for that screen.</b> <span>The prompt you take was written to rebuild that demo, so you skip most of the back and forth asking the AI to try again.</span></li><li><b>A finish the AI does not reach alone.</b> <span>Without direction, a generated screen comes out generic. The direction is what you are buying.</span></li><li><b>With Lifetime, the code itself.</b> <span>Copy the files and use them: no AI needed.</span></li></ul></section>`;
+  ${WHY}`;
   main.querySelectorAll('[data-pay]').forEach(a => a.onclick = () => saveNext('#/pricing'));
 }
 
