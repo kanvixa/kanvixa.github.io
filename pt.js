@@ -87,7 +87,6 @@ window.PT = {
   "Each item lists its dependencies and their licenses. Open-source parts keep their own license and notices.": "Cada item lista o que usa e sob qual licença. O que é código aberto continua com a própria licença e os avisos.",
   "Privacy Policy": "Política de Privacidade",
   "Terms of Use": "Termos de Uso",
-  "Refunds": "Reembolso",
   "Contact": "Contato",
   "Last updated: December 1, 2026.": "Última atualização: 1º de dezembro de 2026.",
   "Privacy": "Privacidade",

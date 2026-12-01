@@ -1,4 +1,4 @@
-// Prototype storefront. Static, no build. Routes: #/  #/item/<slug>  #/pricing  #/license  #/privacy  #/terms  #/refunds
+// Prototype storefront. Static, no build. Routes: #/  #/item/<slug>  #/pricing  #/license  #/privacy  #/terms
 // Accounts (functions/README.md): #/account[/welcome|/google-error]  #/signin/<token>  #/admin. Without the /api functions
 // (plain static server) the storefront works as before: signed out, free items open, paid items locked.
 // ponytail: catalog lives in this file; move to a JSON/CMS when the real catalog passes ~50 items.
@@ -413,7 +413,7 @@ function terms() {
     <h2>Price and payment</h2>
     <p>Prices are shown on the Pricing page. Payment is processed by Kiwify, which may offer installments under its own terms. The total, including any installment interest, is shown at checkout before you pay.</p>
     <p>Access is unlocked automatically when Kiwify confirms the payment, for the account that uses the same e-mail as the purchase. If the access does not appear, or you paid with a different e-mail, write to us and we will link the purchase to your account.</p>
-    <h2 id="refunds">Withdrawal and refunds</h2>
+    <h2>Withdrawal and refunds</h2>
     <p>You can cancel within 7 days of the purchase and receive a full refund, with no need to give a reason, wherever you live and even if you have already downloaded items. Ask through Kiwify, using the link in your purchase e-mail, or write to us.</p>
     <p>The refund goes back through Kiwify to the payment method you used. When it shows up depends on your bank or card issuer.</p>
     <p>When a purchase is refunded or disputed with the card issuer, the access and the license that came from it end: stop using the items and delete the code, prompts and files you copied or downloaded. We keep a record of what each account opened, copied and downloaded, and using the items after a refund is a breach of the license.</p>
@@ -653,13 +653,12 @@ function route() {
   clearInterval(timer);
   const [, page, slug] = location.hash.split('/');
   if (page !== 'account' && page !== 'signin') lastRoute = location.hash || '#/';
-  const nav = ['pricing', 'license', 'admin', 'privacy', 'terms', 'refunds'].includes(page) ? page : page === 'account' || page === 'signin' ? '' : 'explore';
+  const nav = ['pricing', 'license', 'admin', 'privacy', 'terms'].includes(page) ? page : page === 'account' || page === 'signin' ? '' : 'explore';
   document.querySelectorAll('[data-nav]').forEach(a => a.dataset.nav === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   if (page === 'item') item(slug); else if (page === 'pricing') pricing(); else if (page === 'license') license();
-  else if (page === 'privacy') privacy(); else if (page === 'terms' || page === 'refunds') terms();
+  else if (page === 'privacy') privacy(); else if (page === 'terms') terms();
   else if (page === 'account') account(slug); else if (page === 'signin') signin(slug); else if (page === 'admin') admin(); else explore();
   scrollTo({ top: 0, behavior: 'instant' });
-  if (page === 'refunds') document.getElementById('refunds').scrollIntoView(); // footer link: the refund section of the terms
 }
 addEventListener('hashchange', route);
 
