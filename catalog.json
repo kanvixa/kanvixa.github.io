@@ -796,6 +796,25 @@
   "locked": true
  },
  {
+  "slug": "electric-coupe-3d",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "3D Electric Car Showcase",
+  "kind": "3d",
+  "tier": "L",
+  "added": "2026-12-01",
+  "fictional": true,
+  "blurb": "A full-height three.js stage that loads a glTF concept car (Draco geometry, KTX2 textures) and lights it with a generated room environment.",
+  "tags": [
+   "3d",
+   "three.js",
+   "webgl",
+   "car"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
   "slug": "extruded-word",
   "demo": true,
   "thumb": "thumb.png",

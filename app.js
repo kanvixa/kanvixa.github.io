@@ -62,7 +62,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const main = $('#main');
 // The shop window. FEATURED is our own pick, in the order it opens the grid: showpieces of every type, with a free one every few cards
 // so a visitor can try before paying. It is a curated list, not a sales ranking; a "popular" label waits for real usage numbers.
-const FEATURED = ['page-neobank-card', 'glass-shapes-3d', 'page-creative-agency', 'page-developer-portfolio', 'iridescent-fluid-shader', 'page-headphones-product',
+const FEATURED = ['page-neobank-card', 'electric-coupe-3d', 'glass-shapes-3d', 'page-creative-agency', 'page-developer-portfolio', 'iridescent-fluid-shader', 'page-headphones-product',
   'hero-image-tube', 'smartwatch-3d', 'card-glass-profile', 'page-music-festival', 'keyboard-typing-3d', 'page-skincare-brand',
   'text-scramble', 'card-holographic', 'chaptered-product-page', 'hub-budget-control', 'page-dev-cli-tool', 'phone-scroll-3d'];
 const NEW_DAYS = 30; // an item carries "New" for this long after the `added` date in its item.json

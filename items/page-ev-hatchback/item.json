@@ -45,7 +45,7 @@
     {
       "path": "pages/{{brand}}/page-ev-hatchback-car.tsx",
       "from": "page-ev-hatchback.js",
-      "role": "the side-view car and rim drawings (BODY_D, WINDOW_D, MIRROR_D, LIGHT_D, TAIL_D, carSVG, wheelSVG, rimSVG) as a component with a variant for the hero, config and summary frames"
+      "role": "the side-view car and rim drawings (BODY_D, WINDOW_D, MIRROR_D, LIGHT_D, TAIL_D, CLADDING_D, ARCHES_D, carSVG, wheelSVG, rimSVG) as a component with a variant for the hero, config and summary frames"
     },
     {
       "path": "pages/{{brand}}/page-ev-hatchback.data.ts",
@@ -85,7 +85,7 @@
     { "name": "COUNT_MS / LIVE_DEBOUNCE_MS / FORM_DELAY_MS", "where": "page-ev-hatchback.js", "type": "number (ms)", "default": "650 / 500 / 1400", "note": "Range number tween, delay before the polite live region announces the estimate, simulated reservation time." },
     { "name": "NAV_BREAKPOINT", "where": "page-ev-hatchback.js", "type": "number (px)", "default": "860", "note": "Coupled with @media (max-width: 860px) in the CSS; above it a resize closes the mobile menu." },
     { "name": "REF_PREFIX", "where": "page-ev-hatchback.js", "type": "string", "default": "'AX-26-'", "note": "Followed by a random number from 1000 to 9999 on the success screen." },
-    { "name": "CAR_VIEWBOX / TIGHT_FRAME", "where": "page-ev-hatchback.js", "type": "object / Set", "default": "{ full: '0 0 880 300', tight: '24 44 760 252' } / new Set(['config', 'summary'])", "note": "Cars in TIGHT_FRAME are cropped to the body and drawn without the headlight beam." },
+    { "name": "CAR_VIEWBOX / TIGHT_FRAME", "where": "page-ev-hatchback.js", "type": "object / Set", "default": "{ full: '0 0 880 300', tight: '22 18 764 280' } / new Set(['config', 'summary'])", "note": "Cars in TIGHT_FRAME are cropped to the body and drawn without the headlight beam." },
     { "name": "RANGE_MODEL", "where": "page-ev-hatchback.js", "type": "object", "default": "{ optimalTemp: 21, tempLoss: 0.00018, refSpeed: 90, aeroShare: 0.3, climateMild: 0.97, climateHarsh: 0.92, harshBelow: 10, harshAbove: 28, tripKm: 1000, firstLeg: 0.9, chargeLeg: 0.7, barScale: 1.3, lowShare: 0.6 }", "note": "tripKm is also printed in the label 'Stops on a 1,000 km trip'." },
     { "name": "TRIMS", "where": "page-ev-hatchback.js", "type": "object", "default": "standard { price 34900, monthly 349, range 410, battery 58, accel 7.4 }, long { 39900, 399, 512, 77, 5.9 }, dual { 46500, 469, 478, 77, 4.4 }", "note": "The trim cards, hero specs and 'From €34,900' line in index.html repeat these figures as static text; change both." },
     { "name": "PAINTS", "where": "page-ev-hatchback.js", "type": "object", "default": "cyan Spark Cyan #00C2FF €0, frost Arctic Frost #E6EAF0 €0, rose Signal Rose #E11D48 €1200, navy Midnight Navy #1E2A44 €900, lunar Grey #94A3B8 €700 (Lunar Grey)", "note": "Keys match the value of the paint radios in index.html." },

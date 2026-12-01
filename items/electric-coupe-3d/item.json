@@ -1,0 +1,164 @@
+{
+  "slug": "electric-coupe-3d",
+  "title": "3D Electric Car Showcase",
+  "kind": "3d",
+  "category": "3D Product",
+  "description": "A full-height three.js stage that loads a glTF concept car (Draco geometry, KTX2 textures) and lights it with a generated room environment. Visitors turn the car by drag or arrow keys, jump between four camera views, switch between three paints through the model's own KHR_materials_variants, open the doors, dim the lights and pause the turntable. A poster image shows while the model loads and stays when WebGL2, the CDN or the model file is unavailable, when the WebGL context is lost, when ?fallback=1 is set and without JavaScript.",
+  "tags": [
+    "3d",
+    "three.js",
+    "webgl",
+    "car",
+    "electric-car",
+    "product-showcase",
+    "gltf",
+    "material-variants",
+    "configurator",
+    "turntable",
+    "draco",
+    "ktx2",
+    "drag-rotate"
+  ],
+  "tier": {
+    "value": "L",
+    "reason": "A third-party glTF model of about 3 MB loaded with GLTFLoader, DRACOLoader and KTX2Loader, paint changes through KHR_materials_variants, an orbit camera with pointer and keyboard control, four eased view presets and a turntable, door nodes animated by name, emissive light materials dimmed by name, a load progress bar, a poster that doubles as the fallback, a context-loss path and a destroy function that disposes the scene."
+  },
+  "free": false,
+  "added": "2026-12-01",
+  "source": {
+    "folder": "demos/electric-coupe-3d/",
+    "files": [
+      "index.html",
+      "electric-coupe-3d.css",
+      "electric-coupe-3d.js",
+      "pt.js",
+      "poster.jpg",
+      "model/CarConcept.gltf",
+      "model/CarConcept.data.bin",
+      "model/Dash_E.ktx2",
+      "model/Dot_C.ktx2",
+      "model/Dot_N.ktx2",
+      "model/Hex_N.ktx2",
+      "model/Mechanical_N.ktx2",
+      "model/Mechanical_ORM.ktx2",
+      "model/Occlusion.ktx2",
+      "model/Powdercoat_N.ktx2",
+      "model/Rib_N.ktx2",
+      "model/Thickness.ktx2",
+      "model/Tiretread_N.ktx2",
+      "model/THIRD_PARTY.md"
+    ],
+    "note": "electric-coupe-3d.js is an ES module. It imports three.js 0.185.0 and four addons (GLTFLoader, DRACOLoader, KTX2Loader, RoomEnvironment) through the import map in index.html, and the Draco and Basis decoders load at run time from the jsDelivr path in DECODERS. The car in model/ is a third-party model, \"Car Concept\" by Khronos Group, under CC BY 4.0; the credit and the changes made to it are recorded in model/THIRD_PARTY.md, and the credit must stay visible in the product (the demo shows it in .credit under the controls). The model is resolved relative to the module with import.meta.url. Outfit comes from Google Fonts. pt.js holds the Brazilian Portuguese strings for the storefront's shared ../i18n.js, which is not part of the item; the module calls window.kxT when it exists and falls back to the English text. The module mounts itself on [data-coupe]."
+  },
+  "files": [
+    {
+      "path": "components/{{brand}}/electric-coupe-3d.tsx",
+      "from": "index.html",
+      "role": "The component markup: header with the brand mark, the focusable viewer with the WebGL canvas, the poster image and the loader, the copy block with the three specs, the control panel (paint radios, four view buttons, Doors, Lights and Turntable toggles), the live status paragraph and the model credit line, which must be kept. An effect mounts the engine on a ref and calls the returned destroy on unmount. The extension follows the detected stack."
+    },
+    {
+      "path": "components/{{brand}}/electric-coupe-3d.css",
+      "from": "electric-coupe-3d.css",
+      "role": "Tokens (declared on :root in the demo, to be scoped to the component root), the per-paint accent overrides on [data-paint], stage, viewer, poster, loader, copy, control panel, the is-ready and is-fallback state classes, the 760px layout and the reduced-motion rule."
+    },
+    {
+      "path": "components/{{brand}}/electric-coupe-3d-engine.ts",
+      "from": "electric-coupe-3d.js",
+      "role": "Options and mountCoupe(root), which returns a destroy function, exported with no auto-mount at module scope. MODEL_URL must point at the public model folder. The extension follows the detected stack."
+    },
+    {
+      "path": "public/{{brand}}/electric-coupe-3d/model/",
+      "from": "model/",
+      "role": "Static public assets, copied as they are: CarConcept.gltf, CarConcept.data.bin, the eleven .ktx2 textures the glTF references by relative name, and THIRD_PARTY.md with the CC BY 4.0 credit and the list of changes."
+    },
+    {
+      "path": "public/{{brand}}/electric-coupe-3d/poster.jpg",
+      "from": "poster.jpg",
+      "role": "Static public asset: the image shown while the model loads and as the fallback."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "three",
+      "version": "0.185.0",
+      "license": "MIT",
+      "url": "https://github.com/mrdoob/three.js",
+      "note": "Uses the GLTFLoader, DRACOLoader, KTX2Loader and RoomEnvironment addons. The Draco (draco/gltf/) and Basis (basis/) decoders load at run time from the jsDelivr path in DECODERS."
+    },
+    {
+      "name": "Car Concept (3D model)",
+      "version": "glTF-KTX-BasisU-Draco variant, read 2026-12-01, modified (see model/THIRD_PARTY.md); attribution must stay visible",
+      "license": "CC-BY-4.0",
+      "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept",
+      "note": "By Khronos Group, made from \"FREE Concept Car 004\", a public domain model by Unity Fan. The license excludes logos and trademarks."
+    },
+    {
+      "name": "Outfit (Google Fonts)",
+      "version": "weights 400;500;600;700 requested; 400, 600 and 700 used",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Outfit"
+    }
+  ],
+  "props": [
+    { "name": "ROOT_SELECTOR", "where": "electric-coupe-3d.js", "type": "string", "default": "'[data-coupe]'", "note": "The module auto-mounts on the first match." },
+    { "name": "MODEL_URL", "where": "electric-coupe-3d.js", "type": "URL string", "default": "new URL('./model/CarConcept.gltf', import.meta.url).href", "note": "The .bin and the .ktx2 textures are fetched relative to this file." },
+    { "name": "DECODERS", "where": "electric-coupe-3d.js", "type": "URL string", "default": "'https://cdn.jsdelivr.net/npm/three@0.185.0/examples/jsm/libs/'", "note": "draco/gltf/ and basis/ are appended. The version must match the three version in the import map." },
+    { "name": "PAINTS", "where": "electric-coupe-3d.js", "type": "object control value -> variant name", "default": "{ carmine: 'Carmine Candy', pearl: 'Pearly Swirly', graphite: 'Torched Graphite' }", "note": "Keys match the input[name=\"paint\"] radio values and the [data-paint] accent overrides in the CSS. Values are the KHR_materials_variants names in the model." },
+    { "name": "DOORS", "where": "electric-coupe-3d.js", "type": "object side -> node name", "default": "{ left: 'BodyDoorLColor1', right: 'BodyDoorRColor1' }", "note": "Node names in the model. The left door swings with sign -1, any other key with +1." },
+    { "name": "DOOR_ANGLE / DOOR_AXIS", "where": "electric-coupe-3d.js", "type": "radians / 'x' | 'y' | 'z'", "default": "1.05 / 'z'", "note": "The model is authored Z-up, so the doors hinge on their local z axis." },
+    { "name": "LIGHT_MATERIALS", "where": "electric-coupe-3d.js", "type": "array of material names", "default": "['Headlight', 'Brakelight', 'Signallight']", "note": "Materials whose emissive strength the Lights toggle scales." },
+    { "name": "LIGHTS_OFF", "where": "electric-coupe-3d.js", "type": "number 0 to 1", "default": "0.03", "note": "Share of the emissive strength kept when the lights are off." },
+    { "name": "HIDE_NODES", "where": "electric-coupe-3d.js", "type": "array of node names", "default": "['License Plate']", "note": "Looked up with spaces replaced by underscores first, then as written." },
+    { "name": "CAR_LENGTH", "where": "electric-coupe-3d.js", "type": "scene units", "default": "4.6", "note": "The car is scaled so its longest horizontal side has this length. Camera distance and the floor shadow derive from it." },
+    { "name": "VIEWS", "where": "electric-coupe-3d.js", "type": "object name -> { yaw, pitch, dist }", "default": "front { 0.62, 0.16, 1.95 }, side { Math.PI / 2, 0.08, 1.9 }, rear { Math.PI - 0.62, 0.2, 2 }, top { 0.35, 1.05, 2.1 }", "note": "Yaw and pitch in radians, dist in car lengths. Keys match the data-view buttons, and the capitalized key is the name announced in the status." },
+    { "name": "START_VIEW", "where": "electric-coupe-3d.js", "type": "string", "default": "'front'", "note": "Also the target of the Home key. Coupled with the button that has aria-pressed=\"true\" in the markup." },
+    { "name": "PITCH_MIN / PITCH_MAX", "where": "electric-coupe-3d.js", "type": "radians", "default": "0.02 / 1.25", "note": "Limits for drag and arrow keys." },
+    { "name": "DRAG_SPEED / KEY_STEP", "where": "electric-coupe-3d.js", "type": "radians per pixel / radians", "default": "0.006 / 0.22", "note": "Up and Down move the pitch by half of KEY_STEP." },
+    { "name": "FOLLOW", "where": "electric-coupe-3d.js", "type": "number 0 to 1 per 60 Hz frame", "default": "0.085", "note": "Easing of yaw, pitch, distance and the doors toward their targets." },
+    { "name": "SPIN_SPEED / SPIN_RESUME_MS", "where": "electric-coupe-3d.js", "type": "radians per second / ms", "default": "0.12 / 2500", "note": "Turntable speed and how long it waits after a drag, an arrow key or a view button." },
+    { "name": "TARGET_HEIGHT", "where": "electric-coupe-3d.js", "type": "scene units", "default": "0.42", "note": "Height above the floor the camera looks at." },
+    { "name": "FOV / EXPOSURE / ENV_INTENSITY", "where": "electric-coupe-3d.js", "type": "degrees / number / number", "default": "32 / 1.05 / 1.15" },
+    { "name": "MAX_DPR", "where": "electric-coupe-3d.js", "type": "number", "default": "2" },
+    { "name": "NARROW", "where": "electric-coupe-3d.js", "type": "number (px)", "default": "760", "note": "Below this viewer width the picture is not shifted sideways and the camera pulls back by aspect ratio. Coupled with the max-width: 760px media query in the CSS." },
+    { "name": "FALLBACK_PARAM", "where": "electric-coupe-3d.js", "type": "string", "default": "'fallback'", "note": "?fallback=1 in the page URL forces the poster." },
+    { "name": "--bg / --bg-2 / --ink / --muted", "where": "electric-coupe-3d.css, :root", "type": "CSS color", "default": "#07090D / #10141C / #F3F5F8 / #9AA3B2" },
+    { "name": "--line / --glass", "where": "electric-coupe-3d.css, :root", "type": "CSS color", "default": "rgb(255 255 255 / .12) / rgb(16 20 28 / .72)", "note": "Borders and the control panel background." },
+    { "name": "--accent", "where": "electric-coupe-3d.css, :root and [data-paint]", "type": "CSS color", "default": "#FF4D5E", "note": "Overridden to #7FD4FF by [data-paint=\"pearl\"] and to #FFB347 by [data-paint=\"graphite\"]. setPaint() writes data-paint on the root." },
+    { "name": "--sans", "where": "electric-coupe-3d.css, :root", "type": "CSS font-family", "default": "\"Outfit\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif" },
+    { "name": "--gutter", "where": "electric-coupe-3d.css, :root", "type": "CSS length", "default": "clamp(16px, 3.2vw, 40px)" },
+    { "name": "--ease", "where": "electric-coupe-3d.css, :root", "type": "CSS easing", "default": "cubic-bezier(.16, 1, .3, 1)", "note": "Used by the canvas fade-in." },
+    { "name": "--c", "where": "index.html, .swatch__chip inline style", "type": "CSS color", "default": "#B3122B / #E9EEF2 / #3B3F46", "note": "Chip color of each paint swatch. It is set by hand and is not read from the model." }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce, the CSS sets transition-duration to .01ms on every element, so the canvas and poster fade, the accent color change, the loader bar and the control hover and pressed states switch at once. In 3D the turntable does not turn, even while its button stays pressed, the opening sweep of the camera is skipped (the car appears in the start view), and view changes, drags, arrow keys and the doors jump straight to their target instead of easing. The preference is read from matchMedia on every frame, so a change applies live. The render loop still draws every frame while the viewer is visible.",
+    "other": [
+      "The 3D viewer is a <section> with tabindex=\"0\" and an aria-label explaining drag and arrow keys. It points with aria-describedby to #status, a visually hidden paragraph with aria-live=\"polite\" that announces view, paint, doors, lights and turntable changes.",
+      "Arrow keys turn the car (left/right yaw, up/down pitch within PITCH_MIN and PITCH_MAX) and Home returns to the start view. The four view buttons give the same angles without dragging.",
+      "Paint is a native radio group in a fieldset with a legend. The inputs are transparent and cover the swatch, and keyboard focus draws a 2px outline on the swatch.",
+      "The view buttons and the Doors, Lights and Turntable buttons are native buttons with aria-pressed. The panel is a role=\"group\" labelled \"Car controls\".",
+      "The WebGL canvas, the loader, the brand mark SVG and the status dot are aria-hidden, and the poster image has an empty alt.",
+      "A global :focus-visible rule draws a 2px accent outline with a 3px offset. On the viewer it is inset by 4px.",
+      "The Turntable toggle pauses the automatic rotation, and the rotation also waits 2.5 s after a drag, an arrow key or a view button.",
+      "The animation loop stops while the tab is hidden or the viewer is off screen (IntersectionObserver, 80px margin).",
+      "In the fallback the View group and the three toggles are hidden and the loader text changes to \"3D view unavailable on this device\"."
+    ],
+    "gaps": [
+      "The 3D canvas itself is aria-hidden and the poster has an empty alt, so the car is described only by the viewer label and the live status. There is no text description of the car or of each paint.",
+      "The first load downloads about 3 MB of model (a 1.9 MB .bin, a 110 KB .gltf and eleven .ktx2 textures) plus three.js, its addons and the Draco and Basis decoders from jsDelivr. There is no lighter model for slow connections or small screens.",
+      "It needs WebGL2 and a reachable CDN. Without them only the poster remains.",
+      "In the fallback only the poster, the copy and the credit remain: the controls are hidden, the viewer leaves the tab order and the status line announces that the 3D view is unavailable. A lost WebGL context is not restored without a reload.",
+      "Rotation by drag or arrow keys is not announced. Only the view buttons, Home and the toggles write to the status.",
+      "With the turntable on, the car turns away from a chosen view while its button stays pressed. With reduced motion the Turntable button stays pressed although nothing turns.",
+      "The loading progress bar and its text are aria-hidden, so loading is not announced. The bar counts loaded files, not bytes.",
+      "On touch screens vertical swipes scroll the page (touch-action: pan-y), so the pitch changes only on diagonal drags. There is no keyboard or button control for the doors per side or for zoom.",
+      "Browsers without :has() do not mark the selected swatch or show its focus outline. Without color-mix() the accent floor glow is missing.",
+      "Without JavaScript the poster shows and the controls have no effect.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Kestrin",
+    "Kestrin E-GT"
+  ]
+}

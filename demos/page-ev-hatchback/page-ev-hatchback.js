@@ -27,7 +27,7 @@
   const REF_PREFIX = 'AX-26-';
 
   // The hero car keeps room for its headlight beam; cars framed on a card are cropped to the body and drop the beam.
-  const CAR_VIEWBOX = { full: '0 0 880 300', tight: '24 44 760 252' };
+  const CAR_VIEWBOX = { full: '0 0 880 300', tight: '22 18 764 280' };
   const TIGHT_FRAME = new Set(['config', 'summary']);
 
   const RANGE_MODEL = {
@@ -93,11 +93,16 @@
   }
 
   /* ---------- Car drawing ---------- */
-  const BODY_D = 'M60 218C50 212 48 196 52 178L58 148C62 132 78 112 104 96L124 86C200 70 330 64 452 72C478 74 494 82 512 96L566 132C620 138 676 146 714 154C738 160 752 176 754 196L752 212C751 216 748 218 742 218L672 218A62 62 0 0 0 548 218L242 218A62 62 0 0 0 118 218Z';
-  const WINDOW_D = 'M146 112C150 100 158 94 172 90C240 78 340 74 446 80C466 82 480 90 494 102L522 126L156 126C146 126 142 120 146 112Z';
-  const MIRROR_D = 'M502 118L530 113C538 112 541 119 537 126L532 131H506Z';
-  const LIGHT_D = 'M684 156C708 159 728 165 742 177';
-  const TAIL_D = 'M64 150C68 137 77 123 92 110';
+  // Side view, nose to the right, ground at y=276. Wheels sit at x=180 and x=610 (y=222, tyre r=54); the body leaves an r=62 arch around each.
+  // Tall body side, slim glass band, long wheelbase, short overhangs, fast roof: the proportions of a compact electric crossover.
+  // An original shape, not a tracing of any production car.
+  const BODY_D = 'M60 234C50 231 44 214 44 194L46 150C47 134 54 122 68 110L100 76C150 54 262 38 368 38C418 38 452 46 480 62L556 108C628 112 696 124 732 140C750 148 762 162 764 180L764 212C764 228 756 236 742 236L670.4 236A62 62 0 0 0 549.6 236L240.4 236A62 62 0 0 0 119.6 236L68 236C63 236 61 235 60 234Z';
+  const WINDOW_D = 'M138 104C150 82 172 68 204 60C270 48 338 46 382 47C424 48 446 55 464 68L524 108L152 106C142 106 134 109 138 104Z';
+  const MIRROR_D = 'M520 101L552 96C561 95 564 102 560 109L555 114H526Z';
+  const LIGHT_D = 'M698 135C720 139 740 147 754 161';
+  const TAIL_D = 'M47 150C50 134 58 122 72 110';
+  const CLADDING_D = 'M60 234C52 231 48 222 46 212L119 212L119.6 236L68 236C63 236 61 235 60 234ZM240.4 236L241 214L549 214L549.6 236ZM670.4 236L671 213L764 208L764 212C764 228 756 236 742 236Z';
+  const ARCHES_D = 'M119.6 236A62 62 0 0 1 240.4 236M549.6 236A62 62 0 0 1 670.4 236';
 
   // Every rim is centred on 0,0 with an invisible r=36 circle so its bounding box stays centred while it rotates.
   function rimSVG(type) {
@@ -113,22 +118,28 @@
         + repeat(5, a => `<g transform="rotate(${a})"><path d="M-8 -33L-2.5 -9H2.5L8 -33Z" fill="${COLORS.rim}"/><path d="M-1.4 -32L-.6 -12H.6L1.4 -32Z" fill="${COLORS.rimDark}"/></g>`)
         + `<circle r="34" fill="none" stroke="${COLORS.rim}" stroke-width="4"/><circle r="11" fill="${COLORS.rim}"/><circle r="4.5" fill="${COLORS.rimDark}"/>`;
     }
-    return `<circle r="36" fill="${COLORS.rim}"/><circle r="30" fill="none" stroke="${COLORS.rimEdge}" stroke-width="1.2"/>`
+    return `<circle r="36" fill="${COLORS.rim}"/><circle r="34.6" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/><circle r="30" fill="none" stroke="${COLORS.rimEdge}" stroke-width="1.2"/><circle r="20" fill="${COLORS.rimEdge}" opacity=".45"/>`
       + repeat(5, a => `<rect transform="rotate(${a})" x="-5" y="-30" width="10" height="16" rx="5" fill="${COLORS.rimDark}"/>`)
       + `<circle r="10" fill="#93A1B5"/><circle r="4" fill="${COLORS.rimDark}"/><circle r="1.8" fill="${COLORS.accent}"/>`;
   }
 
+  // A low-profile tyre with a lit edge and a brake disc behind the rim. The rim art is drawn at r=36 and scaled up to fill it.
   function wheelSVG(x) {
     return `<g class="car__wheel" transform="translate(${x} 222)">
-      <circle r="50" fill="${COLORS.tire}"/>
-      <circle r="44" fill="none" stroke="${COLORS.sidewall}" stroke-width="2"/>
-      <path d="M14 -27A31 31 0 0 1 30 -8" fill="none" stroke="${COLORS.caliper}" stroke-width="7" stroke-linecap="round"/>
-      <g class="car__rim">${rimSVG(state.wheels)}</g>
+      <circle r="54" fill="${COLORS.tire}"/>
+      <path d="M-50 -20A54 54 0 0 1 20 -50" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="2.5" stroke-linecap="round"/>
+      <circle r="49" fill="none" stroke="${COLORS.sidewall}" stroke-width="1.5"/>
+      <circle r="43" fill="#070B14"/>
+      <g transform="scale(1.14)">
+        <circle r="27" fill="#2B3445"/><circle r="27" fill="none" stroke="#465066" stroke-width="1.2"/>
+        <path d="M14 -27A31 31 0 0 1 30 -8" fill="none" stroke="${COLORS.caliper}" stroke-width="7" stroke-linecap="round"/>
+        <g class="car__rim">${rimSVG(state.wheels)}</g>
+      </g>
     </g>`;
   }
 
   function carSVG(id, label, tight) {
-    const beam = tight ? '' : `<polygon class="car__beam" points="742,172 880,126 880,226" fill="url(#${id}-beam)"/>`;
+    const beam = tight ? '' : `<polygon class="car__beam" points="752,160 880,112 880,214" fill="url(#${id}-beam)"/>`;
     return `<svg class="car" viewBox="${tight ? CAR_VIEWBOX.tight : CAR_VIEWBOX.full}" role="img" aria-label="${label}" focusable="false">
       <defs>
         <linearGradient id="${id}-shade" x1="0" y1="0" x2="0" y2="1">
@@ -142,27 +153,45 @@
       </defs>
       ${beam}
       <g class="car__drive">
-        <ellipse cx="404" cy="274" rx="370" ry="18" fill="url(#${id}-shadow)"/>
-        <path d="M552 218A58 58 0 0 1 668 218ZM122 218A58 58 0 0 1 238 218Z" fill="#05080F"/>
+        <ellipse cx="404" cy="278" rx="372" ry="16" fill="url(#${id}-shadow)"/>
+        <ellipse cx="180" cy="276" rx="56" ry="6" fill="#020617" opacity=".55"/><ellipse cx="610" cy="276" rx="56" ry="6" fill="#020617" opacity=".55"/>
+        <path d="${ARCHES_D}" fill="#05080F"/>
         <path class="car__paint" d="${BODY_D}"/>
         <path d="${BODY_D}" fill="url(#${id}-shade)"/>
-        <path d="M250 204H540L534 217H256Z" fill="#0B1220" opacity=".55"/>
+        <!-- Sculpting: the sky on the shoulder, the ground in the lower doors, a sharp crease between them -->
+        <path d="M48 144C240 126 520 124 746 148L758 166C520 144 240 146 46 162Z" fill="#fff" opacity=".14"/>
+        <path d="M45 184C240 168 520 168 763 186L764 212C764 228 756 236 742 236L68 236C63 236 61 235 60 234C50 231 44 214 44 194Z" fill="#000" opacity=".17"/>
+        <path d="M47 146C240 128 520 126 748 150" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6"/>
+        <path d="M102 76C160 54 262 40 368 40C418 40 452 48 478 63" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.4"/>
+        <path d="${CLADDING_D}" fill="#0B1220"/>
+        <path d="${ARCHES_D}" fill="none" stroke="#0B1220" stroke-width="9"/>
+        <path d="M254 224H536" stroke="#fff" stroke-opacity=".16" stroke-width="1.5"/>
+        <!-- Glass: one dark band with the pillars blacked out -->
         <path d="${WINDOW_D}" fill="url(#${id}-glass)"/>
-        <path d="M206 88C270 80 330 77 392 78L338 124H262Z" fill="#fff" opacity=".07"/>
-        <rect x="196" y="84" width="11" height="42" fill="#070C18"/>
-        <rect x="322" y="76" width="10" height="50" fill="#070C18"/>
-        <path d="M66 150C240 139 520 140 728 158" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="2"/>
-        <path d="M182 128Q174 168 182 204M326 128V206M506 128Q520 166 516 206" fill="none" stroke="#0B1220" stroke-opacity=".28" stroke-width="1.5"/>
-        <rect x="268" y="140" width="34" height="5" rx="2.5" fill="#0B1220" opacity=".35"/>
-        <rect x="450" y="140" width="34" height="5" rx="2.5" fill="#0B1220" opacity=".35"/>
+        <path d="M214 58C272 50 330 47 382 48L330 106H250Z" fill="#fff" opacity=".08"/>
+        <path d="M398 48C424 49 444 55 462 66L472 72L432 106H372Z" fill="#fff" opacity=".05"/>
+        <path d="M328 47L338 47L342 107L330 107Z" fill="#060A14"/>
+        <path d="M196 62L207 59L232 106L216 106Z" fill="#060A14"/>
+        <path d="M138 104C150 82 172 68 204 60C270 48 338 46 382 47C424 48 446 55 464 68L524 108" fill="none" stroke="#0B1220" stroke-opacity=".5" stroke-width="2"/>
+        <path d="M152 106L524 108" stroke="#C9D3E0" stroke-opacity=".55" stroke-width="1.6"/>
+        <path d="M146 60L162 50C166 48 169 50 168 54L166 60Z" fill="#0B1220"/>
+        <!-- Shut lines, flush handles, charge door -->
+        <path d="M222 108C238 140 246 172 246 206M336 108L340 214M528 110C540 144 546 180 544 214" fill="none" stroke="#0B1220" stroke-opacity=".34" stroke-width="1.4"/>
+        <path d="M556 108C628 112 696 124 732 140" fill="none" stroke="#0B1220" stroke-opacity=".22" stroke-width="1.2"/>
+        <rect x="286" y="126" width="36" height="6" rx="3" fill="#0B1220" opacity=".42"/><rect x="286" y="126" width="36" height="1.6" rx=".8" fill="#fff" opacity=".35"/>
+        <rect x="472" y="128" width="36" height="6" rx="3" fill="#0B1220" opacity=".42"/><rect x="472" y="128" width="36" height="1.6" rx=".8" fill="#fff" opacity=".35"/>
+        <rect x="90" y="132" width="22" height="14" rx="4" fill="none" stroke="#0B1220" stroke-opacity=".32" stroke-width="1.4"/>
         <path class="car__paint" d="${MIRROR_D}"/>
         <path d="${MIRROR_D}" fill="url(#${id}-shade)"/>
-        <rect x="86" y="138" width="20" height="12" rx="3" fill="none" stroke="#0B1220" stroke-opacity=".3" stroke-width="1.5"/>
-        <path d="M700 205H744M66 210H112" stroke="#0B1220" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/>
+        <path d="M526 114H555" stroke="#0B1220" stroke-opacity=".6" stroke-width="2.4"/>
+        <!-- Lamps and lower intake -->
+        <path d="M712 218H756" stroke="${COLORS.accent}" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M690 130C716 134 742 144 758 162L752 168C736 154 714 146 688 140Z" fill="#060A14"/>
+        <path d="M44 156C47 136 56 122 72 108L78 114C64 126 56 140 53 156Z" fill="#1A0710"/>
         <path d="${TAIL_D}" fill="none" stroke="${COLORS.tail}" stroke-width="10" stroke-linecap="round" filter="url(#${id}-glow)" opacity=".7"/>
-        <path d="${TAIL_D}" fill="none" stroke="${COLORS.tail}" stroke-width="4" stroke-linecap="round"/>
+        <path d="${TAIL_D}" fill="none" stroke="${COLORS.tail}" stroke-width="3.5" stroke-linecap="round"/>
         <path class="car__light-glow" d="${LIGHT_D}" fill="none" stroke="${COLORS.lightGlow}" stroke-width="12" stroke-linecap="round" filter="url(#${id}-glow)"/>
-        <path class="car__light" d="${LIGHT_D}" pathLength="100" fill="none" stroke="${COLORS.light}" stroke-width="4" stroke-linecap="round"/>
+        <path class="car__light" d="${LIGHT_D}" pathLength="100" fill="none" stroke="${COLORS.light}" stroke-width="3.5" stroke-linecap="round"/>
         ${wheelSVG(180)}${wheelSVG(610)}
       </g>
     </svg>`;
