@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,300..800&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="app.css?v=mx3kh79i">
+<link rel="stylesheet" href="app.css?v=mx4jq73g">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,13 +38,15 @@
     <a href="#/" data-nav="explore">Explore</a>
     <a href="#/pricing" data-nav="pricing">Pricing</a>
     <a href="#/license" data-nav="license">License</a>
+    <a href="#/admin" data-nav="admin" hidden>Admin</a>
   </nav>
   <div class="top-right">
     <div class="theme" role="group" aria-label="Visual direction">
       <button type="button" data-theme-btn="dark" aria-pressed="true">Dark</button>
       <button type="button" data-theme-btn="earth" aria-pressed="false">Earth</button>
     </div>
-    <a class="btn btn-solid" href="#/pricing">Get access</a>
+    <a class="btn" href="#/account" data-account>Sign in</a>
+    <a class="btn btn-solid" href="#/pricing" data-get-access>Get access</a>
   </div>
 </header>
 <main id="main" tabindex="-1"></main>
@@ -54,9 +56,9 @@
 <dialog id="sheet" aria-labelledby="sheet-title">
   <header><h2 id="sheet-title"></h2><button type="button" class="btn" data-close>Close</button></header>
   <pre id="sheet-body" tabindex="0"></pre>
-  <footer><span id="sheet-note"></span><button type="button" class="btn btn-solid" data-copy>Copy</button></footer>
+  <footer><span id="sheet-note"></span><span class="sheet-actions"><span id="sheet-actions"></span><button type="button" class="btn btn-solid" data-copy>Copy</button></span></footer>
 </dialog>
-<script src="pt.js?v=mx3kh79i"></script>
-<script src="app.js?v=mx3kh79i"></script>
+<script src="pt.js?v=mx4jq73g"></script>
+<script src="app.js?v=mx4jq73g"></script>
 </body>
 </html>

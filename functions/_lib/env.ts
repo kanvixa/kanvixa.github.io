@@ -1,0 +1,36 @@
+// Bindings and settings of the Pages project. Plain variables and secrets both arrive as strings; see functions/README.md.
+export interface Env {
+  DB: D1Database;
+  CONTENT: R2Bucket;
+  SITE_URL?: string;
+  ADMIN_EMAILS?: string;
+  MAIL_ENABLED?: string;
+  MAIL_FROM?: string;
+  MAIL_REPLY_TO?: string;
+  RESEND_API_KEY?: string;
+  DEV_LOGIN_LINKS?: string;
+  GOOGLE_CLIENT_ID?: string;
+  GOOGLE_CLIENT_SECRET?: string;
+  GOOGLE_AUTH_URL?: string;
+  GOOGLE_TOKEN_URL?: string;
+  KIWIFY_WEBHOOK_TOKEN?: string;
+  KIWIFY_CHECKOUT_URL?: string;
+  KIWIFY_PRODUCT_LIFETIME?: string;
+  KIWIFY_CLIENT_ID?: string;
+  KIWIFY_CLIENT_SECRET?: string;
+  KIWIFY_ACCOUNT_ID?: string;
+  CREEM_WEBHOOK_SECRET?: string;
+  CREEM_API_KEY?: string;
+  CREEM_API_URL?: string;
+  CREEM_CHECKOUT_URL?: string;
+  CREEM_PRODUCT_LIFETIME?: string;
+  PRICE_LIFETIME_BRL?: string;
+  PRICE_LIFETIME_USD?: string;
+  HASH_SALT?: string;
+}
+
+/** "on", "1", "true" or "yes" (any case) switch a setting on; anything else, or nothing, is off. */
+export const isOn = (v: string | undefined): boolean => /^(1|on|true|yes)$/i.test((v ?? '').trim());
+
+/** Comma-separated setting to a clean list. */
+export const listOf = (v: string | undefined): string[] => (v ?? '').split(',').map(s => s.trim()).filter(Boolean);
