@@ -409,7 +409,7 @@ async function openSheet(it, tool, files) {
   if (locked && !actions) actions = `${me.user ? '' : `<a class="btn" href="#/account" data-next="#/item/${it.slug}">Sign in</a>`}<a class="btn btn-solid" href="#/pricing">Get Lifetime</a>`;
   if (!it.locked) {
     // Free items in the public build list their real files in it.sources: show the code itself, not only the paths.
-    if (tool === 'code') text = it.sources ? (await Promise.all(it.sources.map(async p => `/* ===== ${p} ===== */\n${/\.(html|css|m?js|json|svg|txt|md)$/i.test(p)
+    if (tool === 'code') text = it.sources ? '/* Copyright (c) 2026 AI Library Hub. Free item: use it in your projects, do not resell it as a library. */\n\n' + (await Promise.all(it.sources.map(async p => `/* ===== ${p} ===== */\n${/\.(html|css|m?js|json|svg|txt|md)$/i.test(p)
       ? await fetch(p).then(r => r.ok ? r.text() : '(not available)').catch(() => '(not available)') : '(binary file: download it from the demo folder)'}`))).join('\n\n')
       : (files || []).join('\n') || null;
     else text = await fetch(`items/${it.slug}/prompts/${tool}.md`).then(r => r.ok ? r.text() : null).catch(() => null);
@@ -543,7 +543,8 @@ function license() {
   <section class="hero"><span class="eyebrow">License</span><h1>Use it in real work.</h1></section>
   <div class="prose">
     <h2>What you can do</h2><p>Use any item in unlimited personal, commercial and client projects. Change the code as much as you need.</p>
-    <h2>What you cannot do</h2><p>Resell or redistribute the items as a library, template pack or competing catalog.</p>
+    <h2>What you cannot do</h2><p>Resell or redistribute the items as a library, template pack or competing catalog.</p><p>Remove the copyright notices from the source files you pass on.</p>
+    <h2>Who owns it</h2><p>The items, their code, design and prompts belong to AI Library Hub. A purchase gives you a license to use them; it does not transfer the library to you. Each download carries a license file with the number of your purchase.</p>
     <h2>Third-party parts</h2><p>Each item lists its dependencies and their licenses. Open-source parts keep their own license and notices.</p>
     <h2>Demo content</h2><p>Brand names, logos, products, people, testimonials, prices and figures in the demos are fictional sample content made to show the layout. They are not affiliated with, sponsored or endorsed by any real company or person, and any resemblance is unintentional. The license covers the layout and the code; it grants no right to use the sample names, logos or images as trademarks. Replace all sample content before you publish, never present sample testimonials as real, and search the trademark office before you adopt any name as your own brand. If someone points out a resemblance to a real brand or person, we will change the item.</p>
   </div>`;

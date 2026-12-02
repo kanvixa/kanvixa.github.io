@@ -1,7 +1,8 @@
 // Paid content from R2, only for people with access. Fixed content types: nothing from the bucket renders as a page.
 import { accessOf, getUser, hasItemUnlock } from './account.ts';
 import type { Env } from './env.ts';
-import { fail, nowIso } from './util.ts';
+import { fail, nowIso, siteUrl } from './util.ts';
+import { addFile, licenseText } from './zipstamp.ts';
 
 export const TOOLS = new Set(['claude-code', 'cursor', 'codex', 'lovable']);
 const SLUG = /^[a-z0-9][a-z0-9-]{0,79}$/;
@@ -57,6 +58,18 @@ export async function serveItem(ctx: Ctx, slug: string, part: Part): Promise<Res
     'content-type': part.kind === 'download' ? 'application/zip' : part.kind === 'code' ? 'text/plain; charset=utf-8' : 'text/markdown; charset=utf-8',
     'cache-control': 'private, no-store',
   });
-  if (part.kind === 'download') h.set('content-disposition', `attachment; filename="${slug}.zip"`);
-  return new Response(obj.body, { headers: h });
+  if (part.kind !== 'download') return new Response(obj.body, { headers: h });
+  h.set('content-disposition', `attachment; filename="${slug}.zip"`);
+  // Each download carries a license file with the number of the purchase, so a leaked pack can be traced to an order.
+  // The number is the order, never the person. If stamping fails the plain pack is served: a download is never blocked by this.
+  const bytes = new Uint8Array(await obj.arrayBuffer());
+  try {
+    const order = await ctx.env.DB.prepare("SELECT provider, provider_order_id FROM purchases WHERE user_id = ? AND status = 'paid' ORDER BY paid_at DESC LIMIT 1")
+      .bind(user.id).first<{ provider: string; provider_order_id: string }>();
+    const number = order ? `${order.provider}-${order.provider_order_id}` : `account-${user.id.slice(0, 8)}`;
+    return new Response(addFile(bytes, `${slug}/LICENSE.txt`, licenseText(slug, number, nowIso().slice(0, 10), siteUrl(ctx.env, ctx.request))), { headers: h });
+  } catch (e) {
+    console.error('license_stamp', e);
+    return new Response(bytes, { headers: h });
+  }
 }
