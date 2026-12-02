@@ -61,10 +61,10 @@ const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const main = $('#main');
 // The shop window. FEATURED is our own pick, in the order it opens the grid: showpieces of every type, with a free one every few cards
-// so a visitor can try before paying. It is a curated list, not a sales ranking; a "popular" label waits for real usage numbers.
-const FEATURED = ['page-ev-coupe-film', 'page-watch-film', 'page-coffee-film', 'page-coffee-cinematic', 'page-neobank-card', 'electric-coupe-3d', 'glass-shapes-3d', 'page-creative-agency', 'page-developer-portfolio', 'iridescent-fluid-shader', 'page-headphones-product',
-  'hero-image-tube', 'smartwatch-3d', 'card-glass-profile', 'page-music-festival', 'keyboard-typing-3d', 'page-skincare-brand',
-  'text-scramble', 'card-holographic', 'chaptered-product-page', 'hub-budget-control', 'page-dev-cli-tool', 'phone-scroll-3d'];
+// so a visitor can try before paying. Two items on the same subject (two coffee pages, two cars, two watches) are kept rows apart. It is a curated list, not a sales ranking; a "popular" label waits for real usage numbers.
+const FEATURED = ['page-ev-coupe-film', 'page-watch-film', 'page-coffee-film', 'page-neobank-card', 'glass-shapes-3d', 'page-creative-agency', 'page-developer-portfolio', 'iridescent-fluid-shader',
+  'page-headphones-product', 'hero-image-tube', 'electric-coupe-3d', 'card-glass-profile', 'page-music-festival', 'page-coffee-cinematic', 'keyboard-typing-3d', 'page-skincare-brand',
+  'smartwatch-3d', 'text-scramble', 'card-holographic', 'chaptered-product-page', 'hub-budget-control', 'page-dev-cli-tool', 'phone-scroll-3d'];
 const NEW_DAYS = 30; // an item carries "New" for this long after the `added` date in its item.json
 const isNew = it => !!it.added && Date.now() - Date.parse(it.added) < NEW_DAYS * 864e5;
 const flagOf = it => (isNew(it) ? 'New' : FEATURED.includes(it.slug) ? 'Featured' : '');
