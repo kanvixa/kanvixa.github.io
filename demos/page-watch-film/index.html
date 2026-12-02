@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Valdrenne Meridian 38 · Time, unhurried</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="page-watch-film.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- One film behind the whole page, cut into frames. The scroll position chooses the frame: the watch in the dark, the light crossing the dial, the close-up. -->
+<div class="film" data-film aria-hidden="true">
+  <canvas data-canvas></canvas>
+  <!-- A frame of the film: shown until the frames arrive, and without JavaScript. -->
+  <img class="film__poster" src="frames/f001.webp" alt="">
+</div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Valdrenne home">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 7.5V14l4.2 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span translate="no">Valdrenne</span>
+  </a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="#dial">The dial</a>
+    <a href="#case">Case</a>
+    <a href="#movement">Movement</a>
+  </nav>
+  <a class="btn btn--ink" href="#order">Reserve</a>
+</header>
+<div class="rail" aria-hidden="true"><i data-rail></i></div>
+
+<main id="main">
+  <section class="scene scene--hero" id="top" aria-labelledby="h-top">
+    <div class="scene__text">
+      <p class="kicker">Mechanical · finished by hand</p>
+      <h1 id="h-top"><span>Time,</span> <span>unhurried.</span></h1>
+      <p class="lede">The <span translate="no">Valdrenne Meridian 38</span>: an automatic in brushed steel, with a dial the colour of deep water. Scroll and watch the light find it.</p>
+      <p class="actions"><a class="btn btn--ink" href="#order">Reserve yours</a><a class="btn btn--line" href="#dial">See the watch</a></p>
+    </div>
+    <p class="hint" aria-hidden="true"><span>Scroll</span><i></i></p>
+  </section>
+
+  <section class="scene" id="dial" aria-labelledby="h-dial">
+    <div class="scene__text">
+      <p class="num" aria-hidden="true">01</p>
+      <h2 id="h-dial"><span>A dial that</span> <span>holds the light.</span></h2>
+      <p>Sunray green lacquer under a domed sapphire crystal. Applied steel markers, three hands and nothing else to read.</p>
+    </div>
+  </section>
+
+  <section class="scene" id="case" aria-labelledby="h-case">
+    <div class="scene__text">
+      <p class="num" aria-hidden="true">02</p>
+      <h2 id="h-case"><span>Brushed,</span> <span>then polished.</span></h2>
+      <p>The case is brushed by hand along its length and polished on the edges, so it catches the light without shouting.</p>
+      <dl class="facts">
+        <div><dt>Case</dt><dd>38 mm</dd></div>
+        <div><dt>Thickness</dt><dd>9.8 mm</dd></div>
+        <div><dt>Water resistance</dt><dd>100 m</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="scene" id="movement" aria-labelledby="h-movement">
+    <div class="scene__text">
+      <p class="num" aria-hidden="true">03</p>
+      <h2 id="h-movement"><span>Seventy hours</span> <span>on its own.</span></h2>
+      <p>An automatic movement with a seventy-hour reserve. Take it off on Friday and it is still on time on Monday.</p>
+      <dl class="facts">
+        <div><dt>Power reserve</dt><dd>70 h</dd></div>
+        <div><dt>Frequency</dt><dd>4 Hz</dd></div>
+        <div><dt>Jewels</dt><dd>26</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="scene scene--last" id="order" aria-labelledby="h-order">
+    <div class="scene__text">
+      <p class="num" aria-hidden="true">04</p>
+      <h2 id="h-order"><span>Made in</span> <span>small numbers.</span></h2>
+      <p>Each <span translate="no">Meridian</span> is numbered and assembled to order. Delivery in eight weeks.</p>
+      <div class="buy">
+        <p class="buy__what"><b><span translate="no">Meridian 38</span> Green</b> <span>Steel · leather strap</span></p>
+        <p class="buy__price">$2,400</p>
+        <a class="btn btn--ink" href="#order">Reserve with a deposit</a>
+        <p class="buy__note">Two-year warranty. Free returns for 30 days.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 Valdrenne · Fictional brand created for this demo.</span>
+  <a href="#top">Back to top</a>
+</footer>
+<script type="module" src="page-watch-film.js"></script>
+</body>
+</html>

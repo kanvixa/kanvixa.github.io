@@ -2381,6 +2381,25 @@
   "locked": true
  },
  {
+  "slug": "page-watch-film",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Watchmaker Page with a Film (scroll-scrubbed)",
+  "kind": "page",
+  "tier": "XL",
+  "added": "2026-12-02",
+  "fictional": true,
+  "blurb": "A dark landing page for a fictional watchmaker where one photorealistic macro shot of a steel wristwatch with a green dial sits behind the whole page and the scroll position is its playhead: the watch lies in the dark on the right, a warm band of light crosses the crystal and the dial, the seconds hand moves, dust floats in the light and the camera pushes in until the dial fills the right of the screen.",
+  "tags": [
+   "landing-page",
+   "watch",
+   "watchmaker",
+   "luxury"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
   "slug": "page-youth-basketball-camp",
   "demo": true,
   "thumb": "thumb.png",
