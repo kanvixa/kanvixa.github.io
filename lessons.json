@@ -1,0 +1,39 @@
+[
+ {
+  "id": "01-usar-um-prompt",
+  "title": "Do item à sua página: como usar um prompt",
+  "summary": "O caminho completo: achar um item, testar a demonstração, abrir o prompt da sua ferramenta de IA, preencher os campos e conferir o resultado.",
+  "seconds": 97,
+  "free": true
+ },
+ {
+  "id": "02-mudar-o-visual",
+  "title": "Mudar o visual: cores, fontes e tema",
+  "summary": "Onde ficam as cores e as fontes de um item, como digitar a sua cor no lugar certo e ver a página inteira mudar.",
+  "seconds": 92
+ },
+ {
+  "id": "03-textos-imagens-e-marca",
+  "title": "Trocar os textos, as imagens e a marca",
+  "summary": "O conteúdo de exemplo de cada item é de uma marca fictícia. Veja em que arquivo ele fica, como digitar o seu e onde isso aparece no prompt.",
+  "seconds": 101
+ },
+ {
+  "id": "04-outro-ramo",
+  "title": "Levar a mesma página para outro ramo",
+  "summary": "A estrutura fica, o conteúdo muda: renomear seções, tirar o que não se aplica e dizer isso à IA em três frases.",
+  "seconds": 63
+ },
+ {
+  "id": "05-codigo-direto",
+  "title": "Usar o código direto, sem IA",
+  "summary": "Onde está cada arquivo, como abrir um item no navegador e quando o prompt ainda ajuda.",
+  "seconds": 61
+ },
+ {
+  "id": "06-conferir-e-publicar",
+  "title": "Conferir antes de publicar",
+  "summary": "A lista de conferência que vem em todo prompt: celular, erros, acessibilidade, conteúdo de exemplo e créditos.",
+  "seconds": 62
+ }
+]

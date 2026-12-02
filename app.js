@@ -478,6 +478,38 @@ function pricing() {
   main.querySelectorAll('[data-pay]').forEach(a => a.onclick = () => saveNext('#/pricing'));
 }
 
+// Lessons: short narrated videos on making an item yours. The list is public; a lesson opens when it is free or the account has Lifetime.
+// Free lessons are public files under lessons/<id>/; paid ones come from /api/lessons/<id>/ (R2, Lifetime only).
+let LESSONS = null;
+const lessonList = () => (LESSONS ??= fetch('lessons.json').then(r => (r.ok ? r.json() : [])).catch(() => []));
+const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+async function learn(id) {
+  const list = await lessonList(), i = list.findIndex(l => l.id === id), l = list[i];
+  if (!l) {
+    main.innerHTML = `
+  <section class="hero"><span class="eyebrow">Lessons</span><h1>Make any item yours.</h1>
+    <p class="lede">Short video lessons on using the prompts and the code: change the look, the text and the sections, and take the same page to another line of business. Included in Lifetime. The first lesson is free.</p>
+    <p class="note">Lessons are narrated in Portuguese, with captions.</p></section>
+  ${list.length ? `<ol class="lessons">${list.map((x, n) => `<li><a href="#/learn/${x.id}"><span class="lessons-n">${n + 1}</span>
+    <span class="lessons-t"><b>${esc(x.title)}</b><small>${esc(x.summary)}</small></span>
+    <span class="lessons-m"><span>${clock(x.seconds)}</span><em>${x.free ? 'Free' : access().all ? 'Included' : 'Lifetime'}</em></span></a></li>`).join('')}</ol>` : '<p class="note">The first lessons are being recorded.</p>'}`;
+    return;
+  }
+  const open = l.free || access().all, base = l.free ? `lessons/${l.id}/` : `/api/lessons/${l.id}/`;
+  const steps = open ? await fetch(`${base}text.json`, { credentials: 'same-origin' }).then(r => (r.ok ? r.json() : [])).catch(() => []) : [];
+  const prev = list[i - 1], next = list[i + 1];
+  main.innerHTML = `
+  <section class="hero lesson-head"><a class="back" href="#/learn">All lessons</a><span class="eyebrow"><span>Lesson</span> ${i + 1} / ${list.length}</span><h1>${esc(l.title)}</h1><p class="lede">${esc(l.summary)}</p></section>
+  <div class="lesson">
+    ${open ? `<video class="lesson-video" controls preload="metadata" playsinline src="${base}video.mp4"><track kind="captions" srclang="pt" label="Português" src="${base}captions.vtt" default></video>`
+      : `<div class="lesson-locked"><b>This lesson comes with Lifetime.</b><p>Lifetime unlocks every lesson, plus the code and the prompts of every item.</p>
+        <div class="box-actions">${me.user ? '' : `<a class="btn" href="#/account" data-next="#/learn/${l.id}">Sign in</a>`}<a class="btn btn-solid" href="#/pricing">Get Lifetime</a></div></div>`}
+    ${steps.length ? `<div class="prose"><h2>In this lesson</h2><ol>${steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>` : ''}
+    <nav class="lesson-nav" aria-label="Lessons">${prev ? `<a class="btn" href="#/learn/${prev.id}">Previous lesson</a>` : '<span></span>'}${next ? `<a class="btn btn-solid" href="#/learn/${next.id}">Next lesson</a>` : ''}</nav>
+  </div>`;
+  main.querySelectorAll('[data-next]').forEach(a => a.onclick = () => saveNext(a.dataset.next));
+}
+
 function license() {
   main.innerHTML = `
   <section class="hero"><span class="eyebrow">License</span><h1>Use it in real work.</h1></section>
@@ -826,10 +858,10 @@ function route() {
   clearInterval(timer);
   const [, page, slug] = location.hash.split('/');
   if (page !== 'account' && page !== 'signin') lastRoute = location.hash || '#/';
-  const nav = ['pricing', 'license', 'admin', 'privacy', 'terms'].includes(page) ? page : page === 'account' || page === 'signin' ? '' : 'explore';
+  const nav = ['pricing', 'license', 'admin', 'privacy', 'terms', 'learn'].includes(page) ? page : page === 'account' || page === 'signin' ? '' : 'explore';
   document.querySelectorAll('[data-nav]').forEach(a => a.dataset.nav === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   if (page === 'item') item(slug); else if (page === 'pricing') pricing(); else if (page === 'license') license();
-  else if (page === 'privacy') privacy(); else if (page === 'terms') terms();
+  else if (page === 'privacy') privacy(); else if (page === 'terms') terms(); else if (page === 'learn') learn(slug);
   else if (page === 'account') account(slug); else if (page === 'signin') signin(slug); else if (page === 'admin') admin(); else explore();
   scrollTo({ top: 0, behavior: 'instant' });
 }
