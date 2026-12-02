@@ -191,6 +191,7 @@ h1 em { font-style: normal; color: var(--accent); }
 .cmp thead th, .cmp thead td { border-top: 0; font-size: 13px; color: var(--dim); font-weight: 600; } .cmp tbody th { font-weight: 600; width: 24%; } .cmp tbody td { color: var(--dim); } .cmp tbody td:last-child { color: var(--ink); }
 .faq details { border: 1px solid var(--line); border-radius: var(--r); background: var(--card); padding: 0 18px; } .faq summary { padding: 16px 0; font-weight: 650; cursor: pointer; }
 .faq details p { margin: 0 0 16px; color: var(--dim); max-width: 70ch; } .faq a { color: var(--ink); }
+.why-more { margin: 14px 0 0; } .why-more a { color: var(--ink); }
 .why-cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 40px 0 64px; }
 /* On a phone the comparison stacks: each row shows the blank-prompt answer, then the item answer under it. */
 @media (max-width: 640px) {

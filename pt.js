@@ -139,6 +139,7 @@ window.PT = {
   "Copy the files and use them: no AI needed.": "Copie os arquivos e use: nem precisa de IA.",
   "All subjects": "Todos os assuntos",
   "Why use it": "Por que usar",
+  "See the full answer": "Ver a resposta completa",
   "You can, and you should keep using it. The library is what you hand to it: a finished screen to aim at, instead of a blank prompt.": "Pode, e deve continuar usando. A biblioteca é o que você entrega para ela: uma tela pronta como alvo, em vez de um prompt em branco.",
   "The same result every time.": "O mesmo resultado, sempre.",
   "Ask twice and the AI gives you two different screens. An item is one fixed screen: the one you saw running.": "Peça duas vezes e a IA entrega duas telas diferentes. Um item é uma tela só: a que você viu funcionando.",

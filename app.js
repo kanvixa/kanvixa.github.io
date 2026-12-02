@@ -178,7 +178,7 @@ function card(it) {
   </a>`;
 }
 
-// The answer to "why pay if an AI can generate a screen?": the short form on Pricing, the full page at #/why.
+// The answer to "why pay if an AI can generate a screen?": the short form on Pricing, the full page at #/why (linked from Pricing and the footer, not from the menu).
 const WHY = `<section class="why"><h2>Why not just ask the AI?</h2><p class="lede">You can. This is what the library saves you.</p>
     <ul><li><b>See it before you spend.</b> <span>Every item has a live demo: you pick a finished screen instead of finding out the result after the credits are gone.</span></li><li><b>A prompt written for that screen.</b> <span>The prompt you take was written to rebuild that demo, so you skip most of the back and forth asking the AI to try again.</span></li><li><b>A finish the AI does not reach alone.</b> <span>Without direction, a generated screen comes out generic. The direction is what you are buying.</span></li><li><b>With Lifetime, the code itself.</b> <span>Copy the files and use them: no AI needed.</span></li></ul></section>`;
 
@@ -473,7 +473,9 @@ function pricing() {
       <ul><li>Every item, code and prompts, no credit limit</li><li>First 7 days: up to 10 items a day</li><li>All future items and updates</li><li>Commercial license, client work included</li>${life ? '' : '<li>$199 after launch</li>'}</ul>
       ${buy}</article>
   </div>
-  ${WHY}`;
+  ${WHY}
+  <p class="why-more"><a href="#/why">See the full answer</a></p>
+  ${FAQ}`;
   main.querySelectorAll('[data-pay]').forEach(a => a.onclick = () => saveNext('#/pricing'));
 }
 
@@ -508,11 +510,18 @@ async function learn(id) {
   main.querySelectorAll('[data-next]').forEach(a => a.onclick = () => saveNext(a.dataset.next));
 }
 
+// The common questions: on Pricing, where the doubt comes up, and on the full page at #/why.
+const FAQ = (() => {
+  const q = (a, b) => `<details><summary>${a}</summary><p>${b}</p></details>`;
+  return `<section class="why faq"><h2>Common questions</h2>
+    ${q('Do I need to know how to code?', 'Not for the prompts. The lessons show where to click and what to type, one step at a time.')}${q('Which AI tools does it work with?', 'Claude Code, Cursor, Codex and Lovable. Each item has one prompt written for each of them.')}${q('Can I try it before paying?', 'Yes. The free items open in full, with code and prompts, and the first lesson is free.')}
+    <details><summary>Can I use it in work for clients?</summary><p><span>Yes, in as many projects as you want. What you cannot do is resell the items as a library.</span> <a href="#/license">Read the license</a></p></details></section>`;
+})();
+
 // "Why not just ask the AI?" as a page of its own: the short answer (the same four points Pricing shows), a side-by-side,
 // who it is for, what it does not do and the common questions. Reached from the menu.
 function why() {
   const row = (a, b, c) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td></tr>`;
-  const q = (a, b) => `<details><summary>${a}</summary><p>${b}</p></details>`;
   main.innerHTML = `
   <section class="hero"><span class="eyebrow">Why use it</span><h1>Why not just ask the AI?</h1><p class="lede">You can, and you should keep using it. The library is what you hand to it: a finished screen to aim at, instead of a blank prompt.</p></section>
   ${WHY.replace('<h2>Why not just ask the AI?</h2><p class="lede">You can. This is what the library saves you.</p>', '').replace('</ul></section>',
@@ -525,9 +534,7 @@ function why() {
     <ul><li><b>You build with AI tools.</b> <span>Lovable, Cursor, Claude Code or Codex: take the prompt of your tool, fill in your brand and send it.</span></li><li><b>You write code.</b> <span>Read the files, with clear paths and pinned versions, and change what you need.</span></li><li><b>You deliver for clients.</b> <span>The license covers commercial and client work, in as many projects as you want.</span></li></ul></section>
   <section class="why"><h2>What it does not do</h2>
     <ul><li><span>It does not write your content. Brands, people and numbers in the demos are fictional: you replace them with yours before publishing.</span></li><li><span>It does not replace your AI tool. The prompts need one; the code, with Lifetime, does not.</span></li></ul></section>
-  <section class="why faq"><h2>Common questions</h2>
-    ${q('Do I need to know how to code?', 'Not for the prompts. The lessons show where to click and what to type, one step at a time.')}${q('Which AI tools does it work with?', 'Claude Code, Cursor, Codex and Lovable. Each item has one prompt written for each of them.')}${q('Can I try it before paying?', 'Yes. The free items open in full, with code and prompts, and the first lesson is free.')}
-    <details><summary>Can I use it in work for clients?</summary><p><span>Yes, in as many projects as you want. What you cannot do is resell the items as a library.</span> <a href="#/license">Read the license</a></p></details></section>
+  ${FAQ}
   <div class="why-cta"><a class="btn btn-solid" href="#/">See the free items</a><a class="btn" href="#/learn/01-usar-um-prompt">Watch the first lesson</a><a class="btn" href="#/pricing">See the plans</a></div>`;
 }
 
