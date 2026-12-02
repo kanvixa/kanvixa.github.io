@@ -1,0 +1,138 @@
+{
+  "slug": "page-coffee-film",
+  "title": "Coffee Page with a Filmed Pour (scroll-scrubbed)",
+  "kind": "page",
+  "category": "Landing Pages",
+  "description": "A landing page for a single-origin coffee where a short photorealistic clip of espresso pouring into a cup sits behind the whole page and the scroll position is its playhead: scroll down and the coffee pours, scroll up and it runs backwards. The clip was cut into 160 still frames (WebP, 1280 by 720, about 2.1 MB in total) and one fixed 2D canvas draws the frame the scroll asks for, covering the screen with a slow push-in of 7% from the top of the page to the bottom. There is no WebGL, no three.js and no video element. The footage is AI-generated: the clip was made with Google's video model in the Gemini app, so the frames are generated imagery, not a recording and not a 3D render; replace it with your own clip using the recipe in the source note. Five full-screen text beats scroll over the film, with a progress rail, an origin facts list and an order card. The first frame stays as a still picture until the frames arrive and when JavaScript is off.",
+  "tags": [
+    "landing-page",
+    "coffee",
+    "espresso",
+    "ecommerce",
+    "scroll-storytelling",
+    "scroll-scrubbed",
+    "scroll-driven",
+    "image-sequence",
+    "frame-sequence",
+    "canvas-2d",
+    "ai-generated-video",
+    "photorealistic",
+    "product-page",
+    "cinematic",
+    "poster-fallback",
+    "no-dependencies",
+    "google-fonts"
+  ],
+  "tier": {
+    "value": "XL",
+    "reason": "Full page of five full-screen beats over one scroll-scrubbed image sequence: 160 WebP stills drawn on a fixed 2D canvas at up to 2x pixel ratio with a cover crop, a focus point per screen size (centre on wide screens, the right of the clip on phones), a 7% push-in tied to the scroll, a two-pass loader (the frame on screen first, then every 8th frame, then the rest, nearest to the scroll position first and six at a time) that draws the nearest frame that has arrived, frame-rate independent scroll following, a render loop that sleeps when nothing changes and when the tab is hidden, a reduced-motion mode, text entrances, a progress rail, a vignette and grain finish, and a still-frame fallback. The 160-frame film asset is part of the deliverable and the buyer can swap in their own clip."
+  },
+  "free": false,
+  "added": "2026-12-02",
+  "source": {
+    "folder": "demos/page-coffee-film/",
+    "files": [
+      "index.html",
+      "page-coffee-film.css",
+      "page-coffee-film.js",
+      "pt.js",
+      "frames/ (f001.webp to f160.webp, 160 stills of 1280 by 720, about 2.1 MB in total)",
+      "thumb.png"
+    ],
+    "note": "Markup is in index.html, all styles in page-coffee-film.css and all behavior in page-coffee-film.js, an ES module that starts itself at module scope: text entrances, the progress rail, the frame loader and the canvas drawing. It has no dependencies and no import map; the only external requests are the two Google Fonts (Fraunces and Instrument Sans). The film is 160 stills in frames/, named f001.webp to f160.webp; the first one is also the poster <img> in index.html. IMPORTANT: the frames are AI-generated footage. The clip was generated with Google's video model in the Gemini app and then cut into stills, so it is neither a camera recording nor a 3D render, and it carries no real brand. To use your own clip: cut it into stills, for example `ffmpeg -i clip.mp4 -vf fps=16 frames/f%03d.png`, convert them to WebP, keep the names f001.webp onward with three digits, and set FRAMES in the Options block to the number of files. A longer clip means more frames, more download and more memory, so lower fps or the resolution if the total grows. The frame path is relative (frames/fNNN.webp) in both FRAME() and the poster <img>, so in a port point both at the public folder. thumb.png is the storefront thumbnail and not part of the item. pt.js and the shared ../i18n.js only provide the Brazilian Portuguese demo translation and are not part of the item."
+  },
+  "files": [
+    {
+      "path": "pages/{{brand}}/page-coffee-film.tsx",
+      "from": "index.html",
+      "role": "the page component: skip link, the fixed aria-hidden film (canvas and poster image of the first frame), navigation, progress rail, the five scenes (hero #top, #pour, #body, #origin with the facts list, #order with the buy card) and the footer; an effect starts the film on refs and cleans up on unmount (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-coffee-film.css",
+      "from": "page-coffee-film.css",
+      "role": "all page styles, custom properties and the drop keyframe, the is-ready, js and is-in state classes, the 820px layout and the reduced-motion rule, scoped under the page root instead of :root, html and body (extension follows the detected stack)"
+    },
+    {
+      "path": "pages/{{brand}}/page-coffee-film-film.ts",
+      "from": "page-coffee-film.js",
+      "role": "the Options block, the text entrance observer, the progress rail painter, the frame loader and the canvas drawing loop; exported as a function with no auto-run at module scope, taking the film, canvas and rail elements and returning a destroy function, since the demo never removes its scroll, resize and visibilitychange listeners or cancels its animation frame (extension follows the detected stack)"
+    },
+    {
+      "path": "public/{{brand}}/page-coffee-film/frames/",
+      "from": "frames/",
+      "role": "static public assets: the 160 WebP stills f001.webp to f160.webp (1280 by 720, about 2.1 MB in total). f001.webp is also the poster shown until the frames arrive and when JavaScript is off"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Fraunces (Google Fonts)",
+      "version": "Google Fonts css2 API, opsz 9..144, upright 600 and italic 400",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Fraunces"
+    },
+    {
+      "name": "Instrument Sans (Google Fonts)",
+      "version": "Google Fonts css2 API, weights 400;500;600",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Instrument+Sans"
+    }
+  ],
+  "props": [
+    { "name": "--bg / --bg-2 / --ink / --muted", "where": "page-coffee-film.css, :root", "type": "CSS color", "default": "#EBE2CC / #E2D6BE / #24160E / #6A574A", "note": "--bg is also written literally as rgb(235 226 204) in the navigation gradient, the outline button and the phone text patch, and the lighter #F1EAD8 is literal in the body gradient. The body gradient is fixed, so it only shows where the film is not yet drawn." },
+    { "name": "--line", "where": "page-coffee-film.css, :root", "type": "CSS color", "default": "rgb(36 22 14 / .16)", "note": "Borders of the outline button, the number label, the facts list and the buy card." },
+    { "name": "--accent", "where": "page-coffee-film.css, :root", "type": "CSS color", "default": "#B4532A", "note": "Brand mark, the italic second line of each heading, progress rail and focus outline. Too light for small text, which is why --accent-text exists." },
+    { "name": "--accent-text", "where": "page-coffee-film.css, :root", "type": "CSS color", "default": "#9C4420", "note": "The accent darkened for small text: the kicker and the hover of the dark button." },
+    { "name": "--serif / --sans", "where": "page-coffee-film.css, :root", "type": "font-family list", "default": "\"Fraunces\", \"Iowan Old Style\", Georgia, serif / \"Instrument Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif" },
+    { "name": "--gutter / --nav-h", "where": "page-coffee-film.css, :root", "type": "CSS length", "default": "clamp(18px, 5vw, 72px) / 68px", "note": "--nav-h also sets scroll-margin-top on every element with an id and the top padding of each scene." },
+    { "name": "--ease", "where": "page-coffee-film.css, :root", "type": "CSS easing", "default": "cubic-bezier(.16, 1, .3, 1)", "note": "Canvas fade-in, text entrances, button press and the scroll hint." },
+    { "name": "--p", "where": "page-coffee-film.js, written on [data-rail]", "type": "number 0 to 1", "default": "0", "note": "The eased scroll progress the film is showing (4 decimals), written inside the render loop; it scales the progress rail, so the rail follows the picture and not the raw scroll." },
+    { "name": "--i", "where": "page-coffee-film.js, written on each child of .scene__text", "type": "integer", "default": "child index", "note": "Staggers the entrance by 90ms per child." },
+    { "name": "FRAMES", "where": "page-coffee-film.js", "type": "number", "default": "160", "note": "How many stills the clip was cut into. Must equal the number of files in frames/, named f001.webp onward. Scroll progress 0 to 1 is spread evenly over the whole page, footer included, across frames 1 to FRAMES." },
+    { "name": "FRAME", "where": "page-coffee-film.js", "type": "function (0-based index) -> URL", "default": "n => `frames/f${String(n + 1).padStart(3, '0')}.webp`", "note": "File of frame n. Relative to the page; change it to the public path in a port or to another extension. The poster <img> in index.html repeats the path of the first frame." },
+    { "name": "FIRST_PASS", "where": "page-coffee-film.js", "type": "number", "default": "8", "note": "Every 8th frame (and the last one) is loaded right after the frame on screen, so the whole scroll works early with a coarse film; the rest fill in after. Both passes load six images at a time, nearest to the current position first." },
+    { "name": "FOLLOW", "where": "page-coffee-film.js", "type": "number 0 to 1 per 60 Hz frame", "default": "0.12", "note": "Share of the remaining scroll distance the film covers per frame, corrected for the real frame time (capped at 50 ms). Lower is floatier, 1 is locked to the scroll." },
+    { "name": "ZOOM", "where": "page-coffee-film.js", "type": "number", "default": "0.07", "note": "The picture grows by this share from the top of the page to the bottom (a slow push-in); it multiplies the cover scale by 1 + ZOOM * progress." },
+    { "name": "FOCUS", "where": "page-coffee-film.js", "type": "[x, y] share of the picture 0 to 1", "default": "[0.5, 0.5]", "note": "The point of the picture kept in view when it is cropped to the screen, on screens as wide as NARROW or wider." },
+    { "name": "FOCUS_NARROW", "where": "page-coffee-film.js", "type": "[x, y] share of the picture 0 to 1", "default": "[0.86, 0.5]", "note": "The same on phones: the cup is on the right of the clip, so a portrait screen shows only the right part of it. Set it to match where the subject sits in your own clip." },
+    { "name": "NARROW", "where": "page-coffee-film.js", "type": "number (px)", "default": "820", "note": "Below this film width FOCUS_NARROW is used. Coupled with the max-width: 820px media query in the CSS." },
+    { "name": "MAX_DPR", "where": "page-coffee-film.js", "type": "number", "default": "2", "note": "Cap on the canvas pixel ratio; the canvas is sized to the film element times this." }
+  ],
+  "a11y": {
+    "reducedMotion": "With prefers-reduced-motion: reduce the CSS sets html scroll-behavior to auto, removes the scroll hint animation and shortens every transition to .01ms with no delay, so the text of each screen appears at once instead of rising in sequence and the canvas replaces the poster without a fade. In the film the easing is skipped: the shown position snaps to the scroll position on every frame, so the picture never lags or glides after the scroll stops. The film itself is not removed: the pour is still scrubbed by the scroll (it only moves when the person scrolls) and the 7% push-in still follows the scroll. The preference is read from matchMedia on every frame, so a change applies live. Nothing in the film moves on its own, with or without the preference.",
+    "other": [
+      "Skip link to #main; landmarks for header, navigation (aria-label Primary), main and footer; one h1, one h2 per section and every section labelled by its heading with aria-labelledby.",
+      "The film container (canvas and poster image) is aria-hidden with pointer-events: none and the poster has an empty alt; the progress rail, the scene numbers 01 to 04, the Scroll hint and the brand mark SVG are aria-hidden too.",
+      "All page content is real text in the document over the film, and all controls are native links; the brand link has an aria-label, and the brand and farm names carry translate=\"no\".",
+      "A global :focus-visible rule draws a 2px accent outline with a 3px offset.",
+      "Every element with an id has scroll-margin-top equal to the navigation height, so anchor jumps do not land under the fixed header.",
+      "Text is hidden for the entrance only after the script adds the js class to the root; without JavaScript every screen is visible from the start and the first frame stays as a still picture (the poster image in the markup). Without IntersectionObserver all screens are marked visible at once.",
+      "If frames fail to load, the missing ones are skipped and the nearest frame that did arrive is drawn in their place; if none arrive, the canvas is never revealed and the poster stays, and the page still reads from top to bottom with the rail and the text entrances running.",
+      "The render loop only runs while something changes (a scroll, a resize, a frame that just arrived or the easing catching up) and does not start while the tab is hidden; it wakes again when the tab returns.",
+      "Buttons are at least 46px tall (40px in the navigation).",
+      "The kicker uses --accent-text (#9C4420) at 13px: about 4.99:1 on the page background (#EBE2CC) by calculation, above the 4.5:1 of WCAG AA for small text. The italic heading lines use --accent (#B4532A) only at large size, about 3.87:1 on #EBE2CC, above the 3:1 required for large text. The muted body text (#6A574A) is about 5.30:1 and the ink (#24160E) about 13.61:1, all on #EBE2CC.",
+      "Below 820px a soft patch of the page color sits behind each text block so the words stay readable while the picture passes behind them."
+    ],
+    "gaps": [
+      "The film is decorative and aria-hidden, so the story it tells (espresso pouring into a cup) reaches assistive technology only through the short text of each screen. There is no text alternative for the film or the poster.",
+      "The footage is AI-generated and 720p. It is upscaled to the screen: on large or high-density displays (the canvas goes up to 2x the pixel ratio) the picture is visibly softer than the page text. Use a higher resolution clip and more or larger frames if sharpness matters.",
+      "160 images are held in memory as decoded bitmaps while the page is open: about 3.7 MB each at 1280 by 720, so up to roughly 590 MB for the whole film, on top of about 2.1 MB of download. Weak phones and low-memory tablets may drop or stall images; there is no lighter quality level, and the frames are not released when out of range.",
+      "Frames are fetched in batches of six from the moment the page opens, so the film is coarse (every 8th frame) until the second pass finishes; a slow connection or a fast scroll shows the nearest loaded frame, which can look like stepping or freezing. There is no loading indicator.",
+      "The frame is chosen from the scroll position over the whole page height, so the pour is tied to how far the person has scrolled, not to time; a tall viewport or a short page changes how many screens the clip spans, and reaching a given moment of the clip means stopping at the right scroll position.",
+      "Below 820px the clip is cropped to the right part of the picture (focus 0.86) because the cup is on the right; anything on the left of the clip is not visible on a phone. A clip with a different layout needs a different FOCUS_NARROW.",
+      "Text sits directly over a moving photographic picture, so the contrast of the text against whatever frame is behind it is not guaranteed on wide screens; the kicker is also only about 4.5:1 (4.48:1 by calculation) on the darker end of the body gradient (#E2D6BE). On phones only the soft patch protects the words.",
+      "There is no pause control for the looping Scroll hint line; only the system reduced-motion setting stops it. The picture itself never plays on its own.",
+      "The text of a screen fades out again when less than 35% of it is in view, so content near the edge of the viewport can be invisible while still in the accessibility tree.",
+      "Below 820px the three navigation links are hidden with no menu in their place; only Order a bag remains in the header.",
+      "Order a bag, Choose your roast and Order the first bag all point to #order, the section the last button is already in; there is no cart or checkout.",
+      "The page has a light theme only (color-scheme: light).",
+      "The demo module adds scroll, resize and visibilitychange listeners and never removes them or cancels the pending animation frame; a component port needs a destroy path.",
+      "Not tested with a screen reader."
+    ]
+  },
+  "fictionalContent": true,
+  "inventedNames": [
+    "Solmere",
+    "Solmere Coffee",
+    "Três Ipês"
+  ]
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solmere Coffee · Poured in one take</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="page-coffee-film.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- One filmed pour behind the whole page, cut into frames. The scroll position chooses the frame. -->
+<div class="film" data-film aria-hidden="true">
+  <canvas data-canvas></canvas>
+  <!-- The first frame: shown until the frames arrive, and without JavaScript. -->
+  <img class="film__poster" src="frames/f001.webp" alt="">
+</div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Solmere Coffee home">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3c5 3 8 7 8 12a8 8 0 0 1-16 0c0-5 3-9 8-12z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 9v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span translate="no">Solmere</span>
+  </a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="#pour">The pour</a>
+    <a href="#origin">Origin</a>
+    <a href="#order">Order</a>
+  </nav>
+  <a class="btn btn--ink" href="#order">Order a bag</a>
+</header>
+<div class="rail" aria-hidden="true"><i data-rail></i></div>
+
+<main id="main">
+  <section class="scene scene--hero" id="top" aria-labelledby="h-top">
+    <div class="scene__text">
+      <p class="kicker">Single origin · roasted on Mondays</p>
+      <h1 id="h-top"><span>Start with</span> <span>the bean.</span></h1>
+      <p class="lede">One farm, one harvest, roasted in small batches. Scroll and pour a cup with us, from the first bean to the last sip.</p>
+      <p class="actions"><a class="btn btn--ink" href="#order">Choose your roast</a><a class="btn btn--line" href="#pour">Watch the pour</a></p>
+    </div>
+    <p class="hint" aria-hidden="true"><span>Scroll</span><i></i></p>
+  </section>
+
+  <section class="scene" id="pour" aria-labelledby="h-pour">
+    <div class="scene__text">
+      <p class="num" aria-hidden="true">01</p>
+      <h2 id="h-pour"><span>Then let it</span> <span>fall.</span></h2>
+      <p>Ground a moment ago, brewed for this cup and for no other. Coffee starts to fade minutes after grinding, so we never do it ahead.</p>
+    </div>
+  </section>
+
+  <section class="scene" id="body" aria-labelledby="h-body">
+    <div class="scene__text">
+      <p class="num" aria-hidden="true">02</p>
+      <h2 id="h-body"><span>Dark, thick</span> <span>and sweet.</span></h2>
+      <p>It pours like syrup and settles under a layer of crema. No sugar needed, and no milk to hide behind.</p>
+    </div>
+  </section>
+
+  <section class="scene" id="origin" aria-labelledby="h-origin">
+    <div class="scene__text">
+      <p class="num" aria-hidden="true">03</p>
+      <h2 id="h-origin"><span>One farm,</span> <span>one harvest.</span></h2>
+      <p>A clear, bright cup, with notes of red apple, cane sugar and cocoa. We buy the whole lot and roast it in small batches.</p>
+      <dl class="facts">
+        <div><dt>Farm</dt><dd translate="no">Três Ipês</dd></div>
+        <div><dt>Altitude</dt><dd>1,250 m</dd></div>
+        <div><dt>Process</dt><dd>Natural</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="scene scene--last" id="order" aria-labelledby="h-order">
+    <div class="scene__text">
+      <p class="num" aria-hidden="true">04</p>
+      <h2 id="h-order"><span>Drink it</span> <span>slowly.</span></h2>
+      <p>Roasted on Monday, at your door by Thursday.</p>
+      <div class="buy">
+        <p class="buy__what"><b>250 g · whole bean</b> <span>Medium roast</span></p>
+        <p class="buy__price">$18</p>
+        <a class="btn btn--ink" href="#order">Order the first bag</a>
+        <p class="buy__note">Free shipping on a subscription. Cancel any time.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 Solmere Coffee · Fictional brand created for this demo.</span>
+  <a href="#top">Back to top</a>
+</footer>
+<script type="module" src="page-coffee-film.js"></script>
+</body>
+</html>

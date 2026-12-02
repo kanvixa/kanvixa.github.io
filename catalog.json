@@ -1988,6 +1988,25 @@
   "locked": true
  },
  {
+  "slug": "page-coffee-film",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Coffee Page with a Filmed Pour (scroll-scrubbed)",
+  "kind": "page",
+  "tier": "XL",
+  "added": "2026-12-02",
+  "fictional": true,
+  "blurb": "A landing page for a single-origin coffee where a short photorealistic clip of espresso pouring into a cup sits behind the whole page and the scroll position is its playhead: scroll down and the coffee pours, scroll up and it runs backwards.",
+  "tags": [
+   "landing-page",
+   "coffee",
+   "espresso",
+   "ecommerce"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
   "slug": "page-coffee-roastery",
   "demo": true,
   "thumb": "thumb.png",
