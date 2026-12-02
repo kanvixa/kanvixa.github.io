@@ -482,7 +482,6 @@ function pricing() {
 // Free lessons are public files under lessons/<id>/; paid ones come from /api/lessons/<id>/ (R2, Lifetime only).
 let LESSONS = null;
 const lessonList = () => (LESSONS ??= fetch('lessons.json').then(r => (r.ok ? r.json() : [])).catch(() => []));
-const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 async function learn(id) {
   const list = await lessonList(), i = list.findIndex(l => l.id === id), l = list[i];
   if (!l) {
@@ -492,7 +491,7 @@ async function learn(id) {
     <p class="note">Lessons are narrated in Portuguese, with captions.</p></section>
   ${list.length ? `<ol class="lessons">${list.map((x, n) => `<li><a href="#/learn/${x.id}"><span class="lessons-n">${n + 1}</span>
     <span class="lessons-t"><b>${esc(x.title)}</b><small>${esc(x.summary)}</small></span>
-    <span class="lessons-m"><span>${clock(x.seconds)}</span><em>${x.free ? 'Free' : access().all ? 'Included' : 'Lifetime'}</em></span></a></li>`).join('')}</ol>` : '<p class="note">The first lessons are being recorded.</p>'}`;
+    <span class="lessons-m"><em>${x.free ? 'Free' : access().all ? 'Included' : 'Lifetime'}</em></span></a></li>`).join('')}</ol>` : '<p class="note">The first lessons are being recorded.</p>'}`;
     return;
   }
   const open = l.free || access().all, base = l.free ? `lessons/${l.id}/` : `/api/lessons/${l.id}/`;
