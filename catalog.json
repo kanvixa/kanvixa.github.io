@@ -1951,6 +1951,25 @@
   "locked": true
  },
  {
+  "slug": "page-coffee-cinematic",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Cinematic Coffee Page (scroll-driven 3D)",
+  "kind": "page",
+  "tier": "XL",
+  "added": "2026-12-02",
+  "fictional": true,
+  "blurb": "A landing page for a single-origin coffee where one fixed three.js scene sits behind the whole page and the scroll position is its timeline: 220 beans fall and funnel into the glass grinder hopper of an espresso machine, the portafilter swings in and locks, the pressure gauge needle climbs to nine bars, two streams fill a cup on the drip tray with crema, and the camera ends on that cup.",
+  "tags": [
+   "landing-page",
+   "coffee",
+   "espresso",
+   "espresso-machine"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
   "slug": "page-coffee-club-roast-quiz",
   "demo": true,
   "thumb": "thumb.png",
