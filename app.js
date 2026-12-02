@@ -178,7 +178,7 @@ function card(it) {
   </a>`;
 }
 
-// The answer to "why pay if an AI can generate a screen?": shown on the home page and on Pricing.
+// The answer to "why pay if an AI can generate a screen?": the short form on Pricing, the full page at #/why.
 const WHY = `<section class="why"><h2>Why not just ask the AI?</h2><p class="lede">You can. This is what the library saves you.</p>
     <ul><li><b>See it before you spend.</b> <span>Every item has a live demo: you pick a finished screen instead of finding out the result after the credits are gone.</span></li><li><b>A prompt written for that screen.</b> <span>The prompt you take was written to rebuild that demo, so you skip most of the back and forth asking the AI to try again.</span></li><li><b>A finish the AI does not reach alone.</b> <span>Without direction, a generated screen comes out generic. The direction is what you are buying.</span></li><li><b>With Lifetime, the code itself.</b> <span>Copy the files and use them: no AI needed.</span></li></ul></section>`;
 
@@ -254,7 +254,6 @@ function explore() {
       <div class="way"><b>For AI builders</b><span>One prompt per tool: Claude Code, Cursor, Codex and Lovable. Paste and run.</span></div>
     </div>
   </section>
-  ${WHY}
   <div class="bar">
     <div class="chips" role="group" aria-label="Filter by type">
       ${[['all', 'All'], ...Object.entries(KINDS)].map(([k, l]) => `<span class="pick"><button class="chip" type="button" data-kind="${k}" aria-pressed="${filter.kind === k}"
@@ -507,6 +506,29 @@ async function learn(id) {
     <nav class="lesson-nav" aria-label="Lessons">${prev ? `<a class="btn" href="#/learn/${prev.id}">Previous lesson</a>` : '<span></span>'}${next ? `<a class="btn btn-solid" href="#/learn/${next.id}">Next lesson</a>` : ''}</nav>
   </div>`;
   main.querySelectorAll('[data-next]').forEach(a => a.onclick = () => saveNext(a.dataset.next));
+}
+
+// "Why not just ask the AI?" as a page of its own: the short answer (the same four points Pricing shows), a side-by-side,
+// who it is for, what it does not do and the common questions. Reached from the menu.
+function why() {
+  const row = (a, b, c) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td></tr>`;
+  const q = (a, b) => `<details><summary>${a}</summary><p>${b}</p></details>`;
+  main.innerHTML = `
+  <section class="hero"><span class="eyebrow">Why use it</span><h1>Why not just ask the AI?</h1><p class="lede">You can, and you should keep using it. The library is what you hand to it: a finished screen to aim at, instead of a blank prompt.</p></section>
+  ${WHY.replace('<h2>Why not just ask the AI?</h2><p class="lede">You can. This is what the library saves you.</p>', '').replace('</ul></section>',
+    '<li><b>The same result every time.</b> <span>Ask twice and the AI gives you two different screens. An item is one fixed screen: the one you saw running.</span></li><li><b>A checklist at the end.</b> <span>Every prompt ends with what to check: phone width, errors in the console and reduced motion.</span></li></ul></section>')}
+  <section class="why"><span class="eyebrow">Blank prompt or item</span><h2>The same job, started two ways.</h2>
+    <div class="cmp-wrap"><table class="cmp"><thead><tr><td></td><th scope="col">Starting from a blank prompt</th><th scope="col">Starting from an item</th></tr></thead><tbody>
+      ${row('What you see first', 'A description in your head', 'The screen running, before you spend anything')}${row('The prompt', 'You write it, then rewrite it', 'Written for that screen and for the tool you use')}${row('Rounds of adjustment', 'As many as it takes to get close', 'Mostly your own text, images and colours')}${row('Phone, motion and keyboard', 'Only if you remember to ask', 'Already in the screen and in the checklist')}${row('Without any AI', 'Not an option', 'With Lifetime, you copy the code')}
+    </tbody></table></div></section>
+  <section class="why"><h2>Who it is for</h2>
+    <ul><li><b>You build with AI tools.</b> <span>Lovable, Cursor, Claude Code or Codex: take the prompt of your tool, fill in your brand and send it.</span></li><li><b>You write code.</b> <span>Read the files, with clear paths and pinned versions, and change what you need.</span></li><li><b>You deliver for clients.</b> <span>The license covers commercial and client work, in as many projects as you want.</span></li></ul></section>
+  <section class="why"><h2>What it does not do</h2>
+    <ul><li><span>It does not write your content. Brands, people and numbers in the demos are fictional: you replace them with yours before publishing.</span></li><li><span>It does not replace your AI tool. The prompts need one; the code, with Lifetime, does not.</span></li></ul></section>
+  <section class="why faq"><h2>Common questions</h2>
+    ${q('Do I need to know how to code?', 'Not for the prompts. The lessons show where to click and what to type, one step at a time.')}${q('Which AI tools does it work with?', 'Claude Code, Cursor, Codex and Lovable. Each item has one prompt written for each of them.')}${q('Can I try it before paying?', 'Yes. The free items open in full, with code and prompts, and the first lesson is free.')}
+    <details><summary>Can I use it in work for clients?</summary><p><span>Yes, in as many projects as you want. What you cannot do is resell the items as a library.</span> <a href="#/license">Read the license</a></p></details></section>
+  <div class="why-cta"><a class="btn btn-solid" href="#/">See the free items</a><a class="btn" href="#/learn/01-usar-um-prompt">Watch the first lesson</a><a class="btn" href="#/pricing">See the plans</a></div>`;
 }
 
 function license() {
@@ -857,10 +879,10 @@ function route() {
   clearInterval(timer);
   const [, page, slug] = location.hash.split('/');
   if (page !== 'account' && page !== 'signin') lastRoute = location.hash || '#/';
-  const nav = ['pricing', 'license', 'admin', 'privacy', 'terms', 'learn'].includes(page) ? page : page === 'account' || page === 'signin' ? '' : 'explore';
+  const nav = ['pricing', 'license', 'admin', 'privacy', 'terms', 'learn', 'why'].includes(page) ? page : page === 'account' || page === 'signin' ? '' : 'explore';
   document.querySelectorAll('[data-nav]').forEach(a => a.dataset.nav === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   if (page === 'item') item(slug); else if (page === 'pricing') pricing(); else if (page === 'license') license();
-  else if (page === 'privacy') privacy(); else if (page === 'terms') terms(); else if (page === 'learn') learn(slug);
+  else if (page === 'privacy') privacy(); else if (page === 'terms') terms(); else if (page === 'learn') learn(slug); else if (page === 'why') why();
   else if (page === 'account') account(slug); else if (page === 'signin') signin(slug); else if (page === 'admin') admin(); else explore();
   scrollTo({ top: 0, behavior: 'instant' });
 }

@@ -185,8 +185,19 @@ h1 em { font-style: normal; color: var(--accent); }
 .why ul { margin: 6px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 12px; }
 .why li { border: 1px solid var(--line); border-radius: var(--r); background: var(--card); padding: 18px; display: grid; gap: 6px; align-content: start; }
 .why li span { color: var(--dim); font-size: 14.5px; }
-.hero + .why { margin: 8px 0 26px; max-width: none; } .hero + .why h2 { font-size: 22px; }
-.hero + .why ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); } .hero + .why li { padding: 14px 16px; }
+.hero + .why { margin-top: 0; }
+.cmp-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); }
+.cmp { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14.5px; } .cmp th, .cmp td { padding: 14px 16px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+.cmp thead th, .cmp thead td { border-top: 0; font-size: 13px; color: var(--dim); font-weight: 600; } .cmp tbody th { font-weight: 600; width: 24%; } .cmp tbody td { color: var(--dim); } .cmp tbody td:last-child { color: var(--ink); }
+.faq details { border: 1px solid var(--line); border-radius: var(--r); background: var(--card); padding: 0 18px; } .faq summary { padding: 16px 0; font-weight: 650; cursor: pointer; }
+.faq details p { margin: 0 0 16px; color: var(--dim); max-width: 70ch; } .faq a { color: var(--ink); }
+.why-cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 40px 0 64px; }
+/* On a phone the comparison stacks: each row shows the blank-prompt answer, then the item answer under it. */
+@media (max-width: 640px) {
+  .cmp { min-width: 0; } .cmp thead { display: none; } .cmp tr { display: grid; gap: 6px; padding: 14px 16px; border-top: 1px solid var(--line); } .cmp tbody tr:first-child { border-top: 0; }
+  .cmp th, .cmp td { padding: 0; border: 0; } .cmp tbody th { width: auto; }
+  .cmp tbody td::before { content: "✕"; margin-right: 8px; } .cmp tbody td:last-child::before { content: "✓"; color: var(--accent); }
+}
 
 /* Account, sign-in and admin */
 .page-title { font-size: clamp(34px, 5vw, 64px); }
