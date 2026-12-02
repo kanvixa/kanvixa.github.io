@@ -2128,6 +2128,25 @@
   "locked": true
  },
  {
+  "slug": "page-ev-coupe-film",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Electric Coupe Page with a Film (scroll-scrubbed)",
+  "kind": "page",
+  "tier": "XL",
+  "added": "2026-12-02",
+  "fictional": true,
+  "blurb": "A dark landing page for a fictional electric coupe where two photorealistic shots of the car sit behind the whole page and the scroll position is their playhead: scroll down and the car comes out of the dark in a studio, a light sweeps over the body, the headlights and light bar switch on and mist drifts over the floor; after a hard cut the camera glides from the front wheel and brake caliper along the side to the rear.",
+  "tags": [
+   "landing-page",
+   "automotive",
+   "electric-car",
+   "dark-theme"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
   "slug": "page-ev-hatchback",
   "demo": true,
   "thumb": "thumb.png",

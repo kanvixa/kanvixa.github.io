@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kestrin E-GT · Out of the dark</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,600;12..96,700&family=DM+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="page-ev-coupe-film.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- One film behind the whole page, cut into frames. The scroll position chooses the frame: reveal, light, wheel, profile. -->
+<div class="film" data-film aria-hidden="true">
+  <canvas data-canvas></canvas>
+  <!-- A frame of the film: shown until the frames arrive, and without JavaScript. -->
+  <img class="film__poster" src="frames/f060.webp" alt="">
+</div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Kestrin home">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 4h4.6v8.2L17.4 4H23l-8.2 8.9L23.6 24h-5.7l-6.1-8-2.2 2.4V24H5z" fill="currentColor"/></svg>
+    <span translate="no">Kestrin</span>
+  </a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="#design">Design</a>
+    <a href="#charge">Range</a>
+    <a href="#wheels">Wheels</a>
+    <a href="#body">Body</a>
+  </nav>
+  <a class="btn btn--ink" href="#order">Reserve</a>
+</header>
+<div class="rail" aria-hidden="true"><i data-rail></i></div>
+
+<main id="main">
+  <section class="scene scene--hero" id="top" aria-labelledby="h-top">
+    <div class="scene__text">
+      <p class="kicker">Electric grand tourer · 2027</p>
+      <h1 id="h-top"><span>Out of</span> <span>the dark.</span></h1>
+      <p class="lede">Meet the <span translate="no">Kestrin E-GT</span>: two motors, 480 km of range and a shape drawn by the wind. Scroll to bring it into the light.</p>
+      <p class="actions"><a class="btn btn--ink" href="#order">Reserve yours</a><a class="btn btn--line" href="#design">See the design</a></p>
+    </div>
+    <p class="hint" aria-hidden="true"><span>Scroll</span><i></i></p>
+  </section>
+
+  <section class="scene" id="design" aria-labelledby="h-design">
+    <div class="scene__text">
+      <p class="num" aria-hidden="true">01</p>
+      <h2 id="h-design"><span>Shaped by</span> <span>the wind.</span></h2>
+      <p>One line from the nose to the tail. Light runs over the body without a break, and the low roof keeps the air attached all the way back.</p>
+    </div>
+  </section>
+
+  <section class="scene" id="charge" aria-labelledby="h-charge">
+    <div class="scene__text">
+      <p class="num" aria-hidden="true">02</p>
+      <h2 id="h-charge"><span>Lights on,</span> <span>range ready.</span></h2>
+      <p>The lights wake up and the battery is full. Four hundred and eighty kilometres on one charge, and a short stop when you need more.</p>
+      <dl class="facts">
+        <div><dt>Range</dt><dd>480 km</dd></div>
+        <div><dt>10 to 80%</dt><dd>18 min</dd></div>
+        <div><dt>0 to 100 km/h</dt><dd>3.4 s</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="scene" id="wheels" aria-labelledby="h-wheels">
+    <div class="scene__text">
+      <p class="num" aria-hidden="true">03</p>
+      <h2 id="h-wheels"><span>Power you</span> <span>can stop.</span></h2>
+      <p>Large discs and six-piston calipers sit behind the wheel. The car brakes as hard as it accelerates, and regains energy while doing it.</p>
+      <dl class="facts">
+        <div><dt>Wheels</dt><dd>21 in</dd></div>
+        <div><dt>Front discs</dt><dd>390 mm</dd></div>
+        <div><dt>Power</dt><dd>420 kW</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="scene" id="body" aria-labelledby="h-body">
+    <div class="scene__text">
+      <p class="num" aria-hidden="true">04</p>
+      <h2 id="h-body"><span>Low, wide</span> <span>and quiet.</span></h2>
+      <p>A long door, frameless glass and a roof that falls away to the tail. Nothing sticks out, so nothing makes noise at speed.</p>
+    </div>
+  </section>
+
+  <section class="scene scene--last" id="order" aria-labelledby="h-order">
+    <div class="scene__text">
+      <p class="num" aria-hidden="true">05</p>
+      <h2 id="h-order"><span>Make it</span> <span>yours.</span></h2>
+      <p>Reserve your <span translate="no">E-GT</span> today. Deliveries start next spring.</p>
+      <div class="buy">
+        <p class="buy__what"><b><span translate="no">E-GT</span> Founders Edition</b> <span>Dual motor · 480 km</span></p>
+        <p class="buy__price">$89,000</p>
+        <a class="btn btn--ink" href="#order">Reserve with a deposit</a>
+        <p class="buy__note">Fully refundable deposit. Cancel any time before delivery.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 Kestrin · Fictional brand created for this demo.</span>
+  <a href="#top">Back to top</a>
+</footer>
+<script type="module" src="page-ev-coupe-film.js"></script>
+</body>
+</html>
