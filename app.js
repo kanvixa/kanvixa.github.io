@@ -62,12 +62,14 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const main = $('#main');
 // The shop window. FEATURED is our own pick, in the order it opens the grid: showpieces of every type, with a free one every few cards
 // so a visitor can try before paying. Two items on the same subject (two coffee pages, two cars, two watches) are kept rows apart. It is a curated list, not a sales ranking; a "popular" label waits for real usage numbers.
-const FEATURED = ['page-ev-coupe-film', 'keyboard-typing-3d', 'page-coffee-film', 'page-neobank-card', 'glass-shapes-3d', 'page-creative-agency', 'page-developer-portfolio', 'page-custom-jersey-builder',
+// SPOTLIGHT opens the grid ahead of the rest of FEATURED and wears "Featured" even while it is new (the owner's pick).
+const SPOTLIGHT = ['page-burger-cinematic-film', 'page-basketball-arena-film'];
+const FEATURED = [...SPOTLIGHT, 'page-ev-coupe-film', 'keyboard-typing-3d', 'page-coffee-film', 'page-neobank-card', 'glass-shapes-3d', 'page-creative-agency', 'page-developer-portfolio', 'page-custom-jersey-builder',
   'page-headphones-product', 'hero-image-tube', 'electric-coupe-3d', 'card-glass-profile', 'page-music-festival', 'page-coffee-cinematic', 'page-watch-film', 'page-skincare-brand', 'iridescent-fluid-shader',
   'smartwatch-3d', 'text-scramble', 'card-holographic', 'chaptered-product-page', 'hub-budget-control', 'page-dev-cli-tool', 'phone-scroll-3d'];
 const NEW_DAYS = 30; // an item carries "New" for this long after the `added` date in its item.json
 const isNew = it => !!it.added && Date.now() - Date.parse(it.added) < NEW_DAYS * 864e5;
-const flagOf = it => (isNew(it) ? 'New' : FEATURED.includes(it.slug) ? 'Featured' : '');
+const flagOf = it => (SPOTLIGHT.includes(it.slug) ? 'Featured' : isNew(it) ? 'New' : FEATURED.includes(it.slug) ? 'Featured' : '');
 const priceLabel = it => it.free ? 'Free' : `${CREDITS[it.tier]} credits`;
 
 // Accounts API (Pages Functions). A network failure or a non-JSON answer (static server, HTML fallback) = { ok: false, status: 0 }.
