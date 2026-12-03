@@ -1897,6 +1897,25 @@
   "locked": true
  },
  {
+  "slug": "page-basketball-arena-film",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Basketball Arena Page with a Film (scroll-scrubbed)",
+  "kind": "page",
+  "tier": "XL",
+  "added": "2026-12-03",
+  "fictional": true,
+  "blurb": "A dark landing page for a fictional basketball club and its arena where one photorealistic drone-style clip of the empty arena sits behind the whole page and the scroll position is its playhead: scroll down and the camera starts above centre court, flies down over the floor to the hoop, passes the glass backboard, the rim and the net, and a ball drops through the net.",
+  "tags": [
+   "landing-page",
+   "sports",
+   "basketball",
+   "dark-theme"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
   "slug": "page-basketball-indoor-outdoor",
   "demo": true,
   "thumb": "thumb.png",

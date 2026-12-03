@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kovara Arena · The floor is yours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=DM+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="page-basketball-arena-film.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- One film behind the whole page, cut into frames. The scroll position chooses the frame: above the court, down to the hoop, the shot. -->
+<div class="film" data-film aria-hidden="true">
+  <canvas data-canvas></canvas>
+  <!-- A frame of the film: shown until the frames arrive, and without JavaScript. -->
+  <img class="film__poster" src="frames/f001.webp" alt="">
+</div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Kovara home">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M3 14h22M14 3c-5 4-5 18 0 22M14 3c5 4 5 18 0 22" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    <span translate="no">Kovara</span>
+  </a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="#arena">Arena</a>
+    <a href="#court">Court</a>
+    <a href="#rim">Rim</a>
+    <a href="#shot">Shot</a>
+  </nav>
+  <a class="btn btn--ink" href="#pass">Season pass</a>
+</header>
+<div class="rail" aria-hidden="true"><i data-rail></i></div>
+
+<main id="main">
+  <section class="scene scene--hero" id="top" aria-labelledby="h-top">
+    <div class="scene__text">
+      <p class="kicker">Season 2027 · Home of <span translate="no">Kovara</span> Basketball</p>
+      <h1 id="h-top"><span>The floor</span> <span>is yours.</span></h1>
+      <p class="lede">Eighteen thousand seats around one court. Scroll to fly down from the roof to the rim.</p>
+      <p class="actions"><a class="btn btn--ink" href="#pass">Get a season pass</a><a class="btn btn--line" href="#arena">Tour the arena</a></p>
+    </div>
+    <p class="hint" aria-hidden="true"><span>Scroll</span><i></i></p>
+  </section>
+
+  <section class="scene" id="arena" aria-labelledby="h-arena">
+    <div class="scene__text">
+      <p class="num" aria-hidden="true">01</p>
+      <h2 id="h-arena"><span>Every seat</span> <span>sees it all.</span></h2>
+      <p>The stands rise steeply on all four sides, so the last row is closer to the court than you expect. No pillars and no bad angles.</p>
+      <dl class="facts">
+        <div><dt>Seats</dt><dd>18,400</dd></div>
+        <div><dt>Home games</dt><dd>22</dd></div>
+        <div><dt>Last row to court</dt><dd>38 m</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="scene" id="court" aria-labelledby="h-court">
+    <div class="scene__text">
+      <p class="num" aria-hidden="true">02</p>
+      <h2 id="h-court"><span>Maple, lit</span> <span>like a stage.</span></h2>
+      <p>The floor is hard maple, sanded and sealed before every season. The house lights are tuned so the court glows and the stands stay dark.</p>
+    </div>
+  </section>
+
+  <section class="scene" id="rim" aria-labelledby="h-rim">
+    <div class="scene__text">
+      <p class="num" aria-hidden="true">03</p>
+      <h2 id="h-rim"><span>Three metres</span> <span>and five.</span></h2>
+      <p>Tempered glass, a steel rim that gives under a dunk and a net tied by hand. Everything the game hangs on, up close.</p>
+      <dl class="facts">
+        <div><dt>Rim height</dt><dd>3.05 m</dd></div>
+        <div><dt>Rim diameter</dt><dd>45 cm</dd></div>
+        <div><dt>Backboard</dt><dd>1.80 m</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="scene" id="shot" aria-labelledby="h-shot">
+    <div class="scene__text">
+      <p class="num" aria-hidden="true">04</p>
+      <h2 id="h-shot"><span>Nothing</span> <span>but net.</span></h2>
+      <p>The ball drops through and the net snaps back. Scroll up and the shot runs backwards, as many times as you like.</p>
+    </div>
+  </section>
+
+  <section class="scene scene--last" id="pass" aria-labelledby="h-pass">
+    <div class="scene__text">
+      <p class="num" aria-hidden="true">05</p>
+      <h2 id="h-pass"><span>Take your</span> <span>seat.</span></h2>
+      <p>One pass covers every home game of the season, with the same seat every night.</p>
+      <div class="buy">
+        <p class="buy__what"><b>Season pass 2027</b> <span>22 home games · lower bowl</span></p>
+        <p class="buy__price">$640</p>
+        <a class="btn btn--ink" href="#pass">Choose your seat</a>
+        <p class="buy__note">Pay in up to ten instalments. Transfer a game to a friend at no cost.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 Kovara · Fictional club and arena created for this demo.</span>
+  <a href="#top">Back to top</a>
+</footer>
+<script type="module" src="page-basketball-arena-film.js"></script>
+</body>
+</html>
