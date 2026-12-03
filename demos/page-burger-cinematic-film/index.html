@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quillmont Burger Co. · Burgers made over fire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;1,6..96,500&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="page-burger-cinematic-film.css">
+<script src="pt.js"></script>
+<script src="../i18n.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- One film behind the whole page: six shots joined by hard cuts, cut into frames. Each story scene names the frame it shows
+     (data-frame), and so does each interlude, an empty screen where a long stretch of film plays on its own; the scroll position
+     between two of them chooses the frames in between: the street, the door, the room, the kitchen, the griddle, the burger built
+     layer by layer, the finished burger. -->
+<div class="film" data-film aria-hidden="true">
+  <canvas data-canvas></canvas>
+  <!-- The opening frame of the film (frame 10, the hero's): shown until the frames arrive, and without JavaScript. -->
+  <img class="film__poster" src="frames/f011.webp" alt="">
+</div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Quillmont Burger Co. home">
+    <svg viewBox="0 0 24 28" aria-hidden="true"><path class="flame" d="M12 1.5c1.2 4.1 7.5 7.1 7.5 14.1 0 5.8-3.3 9.9-7.5 9.9s-7.5-4.1-7.5-9.1c0-3.8 1.9-6.3 3.9-8.1.1 2.1.9 3.7 2.2 4.4-.4-3.8.1-7.7 1.4-11.2Z"/><path class="flame__core" d="M12 23.2c-1.8 0-3-1.3-3-3 0-2 1.6-3.3 2.5-5.4 1.9 1.6 3.5 3.4 3.5 5.4 0 1.7-1.2 3-3 3Z"/></svg>
+    <span class="brand__word" translate="no">Quillmont <small>Burger Co.</small></span>
+  </a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="#entrance">Story</a>
+    <a href="#kitchen">Kitchen</a>
+    <a href="#menu" class="nav__keep">Menu</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <a class="btn btn--ember" href="#order">Order</a>
+</header>
+<div class="rail" aria-hidden="true"><i data-rail></i></div>
+
+<main id="main">
+  <!-- Story. data-frame = the frame (0-based) on screen when the scene's top edge is at the top of the window. The interludes
+       between some scenes are empty screens that slow the long stretches down to about 40 to 80 frames per screen. -->
+  <section class="scene scene--hero" id="top" data-frame="10" aria-labelledby="h-top">
+    <div class="scene__text">
+      <p class="kicker">Craft burgers · Open fire · <span translate="no">Quillmont</span></p>
+      <h1 id="h-top"><span>Burgers made</span> <span>over fire.</span></h1>
+      <p class="lede">Exposed brick, steel-framed windows and a griddle that never cools down. Scroll to walk in.</p>
+      <p class="actions"><a class="btn btn--ember" href="#order">Order now</a><a class="btn btn--line" href="#menu">See the menu</a></p>
+    </div>
+    <p class="hint" aria-hidden="true"><span>Scroll</span><i></i></p>
+  </section>
+
+  <section class="scene" id="entrance" data-frame="30" aria-labelledby="h-entrance">
+    <div class="scene__text">
+      <p class="kicker"><span class="kicker__n">01</span> Arrival</p>
+      <h2 id="h-entrance"><span>The door</span> <span>is open.</span></h2>
+      <p>Warm light spills out onto the stones, and the smell of the grill reaches the street before you do.</p>
+    </div>
+  </section>
+
+  <div class="interlude" data-frame="100" aria-hidden="true"></div>
+
+  <section class="scene" id="dining" data-frame="170" aria-labelledby="h-dining">
+    <div class="scene__text">
+      <p class="kicker"><span class="kicker__n">02</span> The room</p>
+      <h2 id="h-dining"><span>Brick, walnut</span> <span>and low light.</span></h2>
+      <p>Forty-eight seats at walnut tables and leather booths, under brass pendants, with music low enough to talk over.</p>
+      <dl class="facts">
+        <div><dt>Seats</dt><dd>48</dd></div>
+        <div><dt>In booths</dt><dd>20</dd></div>
+        <div><dt>Open since</dt><dd>2019</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="scene" id="kitchen" data-frame="214" aria-labelledby="h-kitchen">
+    <div class="scene__text">
+      <p class="kicker"><span class="kicker__n">03</span> The kitchen</p>
+      <h2 id="h-kitchen"><span>Nothing</span> <span>to hide.</span></h2>
+      <p>The kitchen opens onto the room. Every burger is cooked to order by cooks you can see from your table.</p>
+    </div>
+  </section>
+
+  <section class="scene" id="griddle" data-frame="258" aria-labelledby="h-griddle">
+    <div class="scene__text">
+      <p class="kicker"><span class="kicker__n">04</span> The griddle</p>
+      <h2 id="h-griddle"><span>Seared hard,</span> <span>rested right.</span></h2>
+      <p>Steel at full heat, the flame right behind it, and a dark crust forms in minutes. Then the patty rests while the cheese melts over it.</p>
+      <dl class="facts">
+        <div><dt>Griddle heat</dt><dd>500 °F</dd></div>
+        <div><dt>Patty weight</dt><dd>6 oz</dd></div>
+        <div><dt>Beef aged</dt><dd>28 days</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="interlude" data-frame="299" aria-hidden="true"></div>
+  <div class="interlude" data-frame="352" aria-hidden="true"></div>
+  <div class="interlude" data-frame="405" aria-hidden="true"></div>
+
+  <section class="scene" id="ingredients" data-frame="480" aria-labelledby="h-ingredients">
+    <div class="scene__text">
+      <p class="kicker"><span class="kicker__n">05</span> The ingredients</p>
+      <h2 id="h-ingredients"><span>Every layer</span> <span>earns its place.</span></h2>
+      <p>Sesame brioche baked every morning, sharp cheddar, crisp lettuce, ripe tomato and red onion. The Quillmont sauce is smoked chili, roasted garlic and honey.</p>
+      <dl class="facts">
+        <div><dt>Brioche</dt><dd>Baked daily</dd></div>
+        <div><dt>Cheddar</dt><dd>Sliced to order</dd></div>
+        <div><dt>Sauces</dt><dd>Made here</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="scene" id="assembly" data-frame="560" aria-labelledby="h-assembly">
+    <div class="scene__text">
+      <p class="kicker"><span class="kicker__n">06</span> The build</p>
+      <h2 id="h-assembly"><span>Built from</span> <span>the bottom up.</span></h2>
+      <p>The heel, the patty and the cheddar first, then red onion, tomato, lettuce and the crown. The order is the recipe.</p>
+    </div>
+  </section>
+
+  <div class="interlude" data-frame="600" aria-hidden="true"></div>
+  <div class="interlude" data-frame="643" aria-hidden="true"></div>
+
+  <section class="scene" id="signature" data-frame="726" aria-labelledby="h-signature">
+    <div class="scene__text">
+      <p class="kicker"><span class="kicker__n">07</span> The plate</p>
+      <h2 id="h-signature"><span>The house</span> <span>signature.</span></h2>
+      <p>A thick dry-aged patty seared on the griddle, melted cheddar, red onion, tomato, crisp lettuce and our Quillmont sauce, on sesame brioche baked this morning.</p>
+      <div class="sig">
+        <p class="sig__name"><b translate="no">The Quillmont</b> <span class="tag tag--sig">Signature</span></p>
+        <ol class="sig__layers" aria-label="Layers, from the top">
+          <li>Sesame brioche crown</li>
+          <li>Quillmont sauce and lettuce</li>
+          <li>Tomato and red onion</li>
+          <li>Melted cheddar</li>
+          <li>A 6 oz dry-aged patty</li>
+          <li>Brioche heel</li>
+        </ol>
+        <p class="sig__price">$16</p>
+        <a class="btn btn--ember" href="#order">Order <span translate="no">The Quillmont</span></a>
+        <p class="sig__note">With hand-cut fries on the side.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- The film ends here: past this anchor it holds its last frame, darker and softer, behind the menu, the visit and the order. -->
+  <section class="section" id="menu" data-frame="786" aria-labelledby="h-menu">
+    <div class="scene__text">
+      <p class="kicker">The menu</p>
+      <h2 id="h-menu"><span>Made</span> <span>to order.</span></h2>
+      <p>Everything is cooked when you order it. Tell us about allergies and we will adapt what we can.</p>
+    </div>
+    <div class="board menu">
+      <!-- Shown by the script, which turns the categories below into tabs. Without it every category is listed, one after another. -->
+      <div class="menu__tabs" role="tablist" aria-label="Menu categories" data-tabs hidden>
+        <button type="button" role="tab" id="tab-burgers" aria-controls="menu-burgers" aria-selected="true">Burgers</button>
+        <button type="button" role="tab" id="tab-sides" aria-controls="menu-sides" aria-selected="false" tabindex="-1">Sides</button>
+        <button type="button" role="tab" id="tab-drinks" aria-controls="menu-drinks" aria-selected="false" tabindex="-1">Drinks</button>
+        <button type="button" role="tab" id="tab-desserts" aria-controls="menu-desserts" aria-selected="false" tabindex="-1">Desserts</button>
+      </div>
+
+      <div class="menu__panel" id="menu-burgers">
+        <h3 class="menu__cat">Burgers</h3>
+        <ul class="dishes">
+          <li class="dish">
+            <div class="dish__head"><h4 translate="no">The Quillmont</h4><span class="dish__price">$16</span></div>
+            <p>A thick dry-aged patty, aged cheddar, red onion, tomato, lettuce, Quillmont sauce, sesame brioche.</p>
+            <p class="dish__tags"><span class="tag tag--sig">Signature</span></p>
+          </li>
+          <li class="dish">
+            <div class="dish__head"><h4>Smoke &amp; Honey</h4><span class="dish__price">$17</span></div>
+            <p>A thick patty with smoked bacon, hot honey, pickled jalapeños and pepper jack.</p>
+            <p class="dish__tags"><span class="tag tag--sig">Signature</span> <span class="tag tag--hot">Spicy</span></p>
+          </li>
+          <li class="dish">
+            <div class="dish__head"><h4>Black Truffle</h4><span class="dish__price">$19</span></div>
+            <p>Gruyère, roasted mushrooms with truffle, caramelized shallots and black-garlic mayo.</p>
+            <p class="dish__tags"><span class="tag tag--new">New</span></p>
+          </li>
+          <li class="dish">
+            <div class="dish__head"><h4>The Classic</h4><span class="dish__price">$13</span></div>
+            <p>One patty, American cheese, lettuce, tomato, pickles and house sauce.</p>
+          </li>
+          <li class="dish">
+            <div class="dish__head"><h4>The Spark</h4><span class="dish__price">$15</span></div>
+            <p>Habanero relish, chipotle mayo, crispy jalapeños and pepper jack.</p>
+            <p class="dish__tags"><span class="tag tag--hot">Spicy</span></p>
+          </li>
+          <li class="dish">
+            <div class="dish__head"><h4>Garden Grill</h4><span class="dish__price">$14</span></div>
+            <p>A smoked mushroom and black-bean patty, provolone, roasted peppers and herb aioli.</p>
+            <p class="dish__tags"><span class="tag tag--veg">Vegetarian</span></p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="menu__panel" id="menu-sides">
+        <h3 class="menu__cat">Sides</h3>
+        <ul class="dishes">
+          <li class="dish">
+            <div class="dish__head"><h4>Hand-cut fries</h4><span class="dish__price">$5</span></div>
+            <p>Cooked twice, finished with sea salt and rosemary.</p>
+            <p class="dish__tags"><span class="tag tag--veg">Vegetarian</span></p>
+          </li>
+          <li class="dish">
+            <div class="dish__head"><h4>Smoked paprika fries</h4><span class="dish__price">$6</span></div>
+            <p>Our fries with smoked paprika salt and chipotle mayo.</p>
+            <p class="dish__tags"><span class="tag tag--veg">Vegetarian</span> <span class="tag tag--hot">Spicy</span></p>
+          </li>
+          <li class="dish">
+            <div class="dish__head"><h4>Onion rings</h4><span class="dish__price">$7</span></div>
+            <p>Beer-battered, with a charred-onion dip.</p>
+            <p class="dish__tags"><span class="tag tag--veg">Vegetarian</span></p>
+          </li>
+          <li class="dish">
+            <div class="dish__head"><h4>Brisket burnt ends</h4><span class="dish__price">$9</span></div>
+            <p>Smoked brisket ends glazed in molasses barbecue sauce.</p>
+            <p class="dish__tags"><span class="tag tag--new">New</span></p>
+          </li>
+          <li class="dish">
+            <div class="dish__head"><h4>Charred corn</h4><span class="dish__price">$5</span></div>
+            <p>Grilled on the cob with lime butter, aged cheese and chili.</p>
+            <p class="dish__tags"><span class="tag tag--veg">Vegetarian</span> <span class="tag tag--hot">Spicy</span></p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="menu__panel" id="menu-drinks">
+        <h3 class="menu__cat">Drinks</h3>
+        <ul class="dishes">
+          <li class="dish">
+            <div class="dish__head"><h4>Rosemary lemonade</h4><span class="dish__price">$5</span></div>
+            <p>Pressed lemons and smoked rosemary syrup.</p>
+            <p class="dish__tags"><span class="tag tag--new">New</span></p>
+          </li>
+          <li class="dish">
+            <div class="dish__head"><h4>Craft cola</h4><span class="dish__price">$4</span></div>
+            <p>Small-batch cola with cane sugar and warm spices.</p>
+          </li>
+          <li class="dish">
+            <div class="dish__head"><h4>Amber ale</h4><span class="dish__price">$8</span></div>
+            <p>The house draft, malty and smooth. 16 oz.</p>
+          </li>
+          <li class="dish">
+            <div class="dish__head"><h4>Iced black tea</h4><span class="dish__price">$4</span></div>
+            <p>Brewed every morning and lightly sweetened.</p>
+          </li>
+          <li class="dish">
+            <div class="dish__head"><h4>Sparkling water</h4><span class="dish__price">$3</span></div>
+            <p>A tall glass, with a slice of lemon.</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="menu__panel" id="menu-desserts">
+        <h3 class="menu__cat">Desserts</h3>
+        <ul class="dishes">
+          <li class="dish">
+            <div class="dish__head"><h4>Burnt cheesecake</h4><span class="dish__price">$9</span></div>
+            <p>Caramelized on top, creamy inside, with berry compote.</p>
+          </li>
+          <li class="dish">
+            <div class="dish__head"><h4>Salted caramel shake</h4><span class="dish__price">$8</span></div>
+            <p>Vanilla ice cream, salted caramel and whipped cream.</p>
+          </li>
+          <li class="dish">
+            <div class="dish__head"><h4>Smoked-salt brownie</h4><span class="dish__price">$7</span></div>
+            <p>Warm dark chocolate brownie with vanilla ice cream.</p>
+          </li>
+          <li class="dish">
+            <div class="dish__head"><h4>Grilled peach sundae</h4><span class="dish__price">$8</span></div>
+            <p>Peaches from the griddle, honey, pecans and vanilla ice cream.</p>
+            <p class="dish__tags"><span class="tag tag--new">New</span></p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="visit" aria-labelledby="h-visit">
+    <div class="scene__text">
+      <p class="kicker">Visit</p>
+      <h2 id="h-visit"><span>Find us</span> <span>by the glow.</span></h2>
+      <p>On the corner of Foundry Row and Mill Street, two blocks from the old canal. Walk-ins are welcome; the booths are first come, first served.</p>
+    </div>
+    <div class="visit">
+      <div class="board visit__info">
+        <div>
+          <h3>Address</h3>
+          <p class="addr">214 Foundry Row<br>Docks District, <span translate="no">Quillmont</span></p>
+          <p class="visit__go"><a class="btn btn--line" href="#map">See on the map</a></p>
+        </div>
+        <div>
+          <h3>Opening hours</h3>
+          <dl class="hours">
+            <div><dt>Monday</dt><dd>Closed</dd></div>
+            <div><dt>Tuesday</dt><dd>Noon – 10 pm</dd></div>
+            <div><dt>Wednesday</dt><dd>Noon – 10 pm</dd></div>
+            <div><dt>Thursday</dt><dd>Noon – 10 pm</dd></div>
+            <div><dt>Friday</dt><dd>Noon – 11:30 pm</dd></div>
+            <div><dt>Saturday</dt><dd>Noon – 11:30 pm</dd></div>
+            <div><dt>Sunday</dt><dd>Noon – 9 pm</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3>Phone</h3>
+          <p class="addr">(555) 555-0147</p>
+          <p class="small">Tables for six or more: please call ahead.</p>
+        </div>
+      </div>
+      <figure class="board visit__map" id="map">
+        <!-- A drawn map: no map service and no request leaves the page. -->
+        <svg viewBox="0 0 520 380" role="img" aria-label="Stylized map: Quillmont Burger Co. at 214 Foundry Row, on the corner of Mill Street, two blocks from the old canal.">
+          <rect class="m-ground" width="520" height="380"/>
+          <rect class="m-park" x="334" y="244" width="166" height="70" rx="6"/>
+          <path class="m-canal" d="M-10 338C80 320 140 362 240 352S420 312 530 334"/>
+          <path class="m-minor" d="M0 70H520M0 230H520M110 0V380M200 0V380M420 0V380"/>
+          <path class="m-major" d="M0 150H520M300 0V380M36 380L262 0"/>
+          <text class="m-label" x="22" y="138">Foundry Row</text>
+          <text class="m-label" x="312" y="196" transform="rotate(90 312 196)">Mill Street</text>
+          <text class="m-label" x="350" y="284">Ironworks Park</text>
+          <text class="m-label m-label--water" x="36" y="372">Old Canal</text>
+          <circle class="m-halo" cx="300" cy="150" r="31"/>
+          <circle class="m-pin" cx="300" cy="150" r="18"/>
+          <g transform="translate(291 139) scale(.75)"><path class="m-flame" d="M12 1.5c1.2 4.1 7.5 7.1 7.5 14.1 0 5.8-3.3 9.9-7.5 9.9s-7.5-4.1-7.5-9.1c0-3.8 1.9-6.3 3.9-8.1.1 2.1.9 3.7 2.2 4.4-.4-3.8.1-7.7 1.4-11.2Z"/></g>
+          <text class="m-name" x="334" y="118" translate="no">Quillmont<tspan class="m-co" x="334" dy="18">Burger Co.</tspan></text>
+        </svg>
+        <figcaption>Stylized map, not to scale.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--order" id="order" aria-labelledby="h-order">
+    <div class="scene__text">
+      <p class="kicker">Order &amp; book</p>
+      <h2 id="h-order"><span>Hot off</span> <span>the griddle.</span></h2>
+      <p>Order ahead and pick up in about fifteen minutes, or book a table for tonight.</p>
+      <p class="actions">
+        <button class="btn btn--ember" type="button" data-demo="This is a demo: no pickup order was placed.">Order for pickup</button>
+        <button class="btn btn--line" type="button" data-demo="This is a demo: no table was booked.">Book a table</button>
+      </p>
+      <p class="note" role="status" data-note></p>
+      <p class="small">Demonstration page: ordering and booking are not connected to anything.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 Quillmont Burger Co. · Fictional brand created for this demo.</span>
+  <a href="#top">Back to top</a>
+</footer>
+<script type="module" src="page-burger-cinematic-film.js"></script>
+</body>
+</html>

@@ -1952,6 +1952,25 @@
   "locked": true
  },
  {
+  "slug": "page-burger-cinematic-film",
+  "demo": true,
+  "thumb": "thumb.png",
+  "title": "Cinematic Burger Restaurant — Scroll-Driven Experience",
+  "kind": "page",
+  "tier": "XL",
+  "added": "2026-12-03",
+  "fictional": true,
+  "blurb": "A dark landing page for a fictional craft burger restaurant where six photorealistic shots sit behind the whole page and the scroll position is their playhead: scroll down and you walk from the street at night through the open door into the dining room, then the film cuts to the open kitchen, the griddle, a slice of cheddar melting, the layers of a burger floating over the plate and landing one by one, and the finished burger.",
+  "tags": [
+   "landing-page",
+   "menu",
+   "scroll-scrubbed",
+   "dark-theme"
+  ],
+  "prompts": false,
+  "locked": true
+ },
+ {
   "slug": "page-coffee-beans-single-origin",
   "demo": true,
   "thumb": "thumb.png",

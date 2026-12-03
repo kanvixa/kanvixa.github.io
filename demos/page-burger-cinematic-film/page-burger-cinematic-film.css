@@ -1,0 +1,201 @@
+/* Quillmont Burger Co. · craft burger restaurant page with a film. A fixed picture behind the page, one frame per scroll position; the text
+   scrolls over it. Dark theme in black, cream, amber and burnt red. */
+:root {
+  --bg: #0A0705; --bg-2: #160F0B; --ink: #F3E9D8; --muted: #BDAF9B; --line: rgb(243 233 216 / .16);
+  --accent: #E9A440; --accent-text: #F0B65E;  /* amber, and a lighter amber for small text */
+  --ember: #9E3519; --ember-hi: #B8431F;      /* burnt red: the order buttons; cream text on it stays above 4.5:1 */
+  --flame: #C9502C;
+  /* Small text that sits on the film is lighter than --muted, so it keeps 4.5:1 over the scrims below whatever frame passes behind */
+  --on-film: #E6DBC8; --on-film-2: #D9CDB9;
+  --display: "Bodoni Moda", "Bodoni 72", Didot, Georgia, serif;
+  --sans: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --gutter: clamp(18px, 5vw, 72px); --nav-h: 68px;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--bg); }
+body { margin: 0; color: var(--ink); font: 400 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased;
+  background: radial-gradient(120% 80% at 70% 40%, #2B1A0F 0%, var(--bg-2) 42%, var(--bg) 100%) fixed; }
+h1, h2, h3, h4, p, dl, dd, ol, ul, figure { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+/* A link lands just under the fixed bar. The story scenes carry that space inside, so a link puts their top at the top of the window. */
+[id] { scroll-margin-top: var(--nav-h); }
+.scene[id] { scroll-margin-top: 0; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 30; padding: 10px 14px; border-radius: 10px; background: var(--ink); color: var(--bg); }
+.skip:focus { top: 12px; }
+
+/* The film: one canvas for the whole page */
+.film { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.film canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s var(--ease), filter 1.1s var(--ease); }
+.film__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; opacity: .9; transition: opacity .9s; }
+.is-ready .film canvas { opacity: 1; } .is-ready .film__poster { opacity: 0; }
+/* Past the last scene the film holds its final frame behind the menu: darker and softer, so the menu reads over it. */
+.is-held .film canvas { filter: brightness(.4) saturate(.85) blur(6px); }
+/* On wide screens a dark band holds the text column on the left and ends just past it, so the right half of the picture stays clear.
+   Its strength is measured: small text keeps 4.5:1 and the headings 3:1 even when the griddle flames pass behind them. */
+.film::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, rgb(10 7 5 / .8) 0%, rgb(10 7 5 / .72) 34%, rgb(10 7 5 / 0) 56%); }
+/* Film finish over the picture: a light warm vignette and a fine warm grain. Decorative, and under the text. */
+.film::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: .42;
+  background: radial-gradient(120% 90% at 62% 46%, rgb(0 0 0 / 0) 48%, rgb(14 6 2 / .6) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95  0 0 0 0 .82  0 0 0 0 .66  0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 10; height: var(--nav-h); display: flex; align-items: center; gap: 20px; padding: 0 var(--gutter); background: linear-gradient(rgb(10 7 5 / .94) 70%, rgb(10 7 5 / 0)); }
+.brand { display: inline-flex; align-items: center; gap: 10px; font: 600 21px var(--display); letter-spacing: .005em; white-space: nowrap; }
+.brand svg { width: 20px; height: 24px; flex: none; }
+/* The name is a two-line mark, "Quillmont" over a small spaced "Burger Co.", so the long name stays narrow enough for a phone bar */
+.brand__word { display: grid; line-height: 1; }
+.brand__word small { margin-top: 3px; font: 600 9.5px/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--accent-text); }
+.flame { fill: var(--flame); } .flame__core { fill: var(--accent); }
+.nav__links { display: flex; gap: 2px; margin-left: auto; }
+.nav__links a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 12px; border-radius: 999px; font-size: 15px; color: var(--muted); transition: color .2s, background-color .2s; }
+.nav__links a:hover { color: var(--ink); background: rgb(243 233 216 / .08); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .3em; min-height: 46px; padding: 0 22px; border-radius: 4px; border: 1px solid transparent;
+  font-weight: 600; font-size: 13.5px; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; cursor: pointer; background: none;
+  transition: background-color .2s, border-color .2s, transform .25s var(--ease); }
+.btn:active { transform: scale(.97); }
+.btn--ember { background: var(--ember); color: var(--ink); } .btn--ember:hover { background: var(--ember-hi); }
+.btn--line { border-color: rgb(243 233 216 / .3); background: rgb(10 7 5 / .55); } .btn--line:hover { border-color: var(--ink); }
+.nav .btn { padding: 0 18px; }
+.rail { position: fixed; left: 0; top: 0; bottom: 0; z-index: 9; width: 3px; background: rgb(243 233 216 / .08); }
+.rail i { display: block; width: 100%; height: 100%; background: var(--accent); transform: scaleY(var(--p, 0)); transform-origin: 50% 0; }
+
+/* Story: one screen per beat. The text sits on the left; the picture keeps the right. */
+main { position: relative; z-index: 1; }
+.scene { position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-items: center; padding: var(--nav-h) var(--gutter) 40px; }
+.scene__text { max-width: min(48vw, 600px); display: grid; gap: 18px; justify-items: start; }
+/* An interlude: one empty screen between two scenes, where a long stretch of the film plays with nothing over it */
+.interlude { height: 100vh; height: 100svh; }
+.scene--hero .scene__text { max-width: min(58vw, 780px); } /* room for "Burgers made" on one line */
+.kicker { font-size: 12.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--accent-text); }
+.kicker__n { color: var(--on-film-2); }
+.kicker__n::after { content: ""; display: inline-block; vertical-align: middle; width: 28px; height: 1px; margin: 0 12px 3px; background: currentColor; opacity: .6; }
+h1, h2 { font-family: var(--display); font-weight: 600; letter-spacing: -.02em; line-height: .98; }
+h1 { font-size: clamp(50px, 7.4vw, 116px); }
+h2 { font-size: clamp(42px, 5.8vw, 88px); }
+h1 span, h2 span { display: block; }
+h1 span + span, h2 span + span { font-style: italic; font-weight: 500; color: var(--accent); }
+.lede, .scene__text > p:not([class]) { max-width: 36ch; font-size: clamp(16px, 1.3vw, 19.5px); color: var(--on-film); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.hint { position: absolute; left: var(--gutter); bottom: 26px; display: flex; align-items: center; gap: 10px; font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--on-film-2); }
+.hint i { width: 1px; height: 34px; background: var(--ink); transform-origin: 50% 0; animation: drop 1.8s var(--ease) infinite; }
+@keyframes drop { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+.facts { display: flex; flex-wrap: wrap; gap: 14px clamp(20px, 3vw, 44px); margin-top: 6px; padding-top: 16px; border-top: 1px solid var(--line); }
+.facts dt { font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--on-film-2); }
+.facts dd { margin-top: 4px; font: 600 clamp(19px, 1.7vw, 24px)/1.15 var(--display); }
+
+/* The signature burger */
+.sig { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 14px 24px; margin-top: 4px; padding: 22px 24px; width: min(100%, 480px);
+  border: 1px solid var(--line); border-radius: 6px; background: rgb(22 15 11 / .84); }
+.sig__name { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font: 600 27px/1.1 var(--display); }
+.sig__price { grid-column: 2; grid-row: 1; font: 600 42px/1 var(--display); color: var(--accent); }
+.sig__layers { grid-column: 1 / -1; display: flex; flex-wrap: wrap; font-size: 14px; line-height: 1.7; color: var(--muted); }
+.sig__layers li:not(:last-child)::after { content: "·"; margin: 0 8px; color: var(--accent); } /* the dot ends a line, never starts one */
+.sig .btn, .sig__note { grid-column: 1 / -1; }
+.sig__note { font-size: 13.5px; color: var(--muted); }
+.tag { display: inline-block; padding: 3px 8px; border: 1px solid rgb(243 233 216 / .28); border-radius: 3px; font: 600 11px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); vertical-align: middle; }
+.tag--sig { border-color: transparent; background: var(--accent); color: var(--bg); }
+.tag--hot { border-color: rgb(201 80 44 / .85); color: #F08A66; }
+.tag--new { border-color: rgb(233 164 64 / .6); color: var(--accent-text); }
+
+/* Menu, visit and order: after the film, over its last frame. Each sits on a dark board so it reads whatever is behind. */
+.section { position: relative; display: grid; gap: 34px; padding: 48px var(--gutter) 80px; }
+.board { border: 1px solid var(--line); border-radius: 6px; background: rgb(18 12 9 / .82); }
+.menu { padding: clamp(18px, 3vw, 36px); max-width: 1180px; }
+.menu__tabs { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.menu__tabs [role="tab"] { min-height: 46px; padding: 0 20px; border: 1px solid transparent; border-radius: 4px; background: none; font-size: 15px; font-weight: 500; color: var(--muted); cursor: pointer; transition: color .2s, background-color .2s; }
+.menu__tabs [role="tab"]:hover { color: var(--ink); background: rgb(243 233 216 / .07); }
+.menu__tabs [aria-selected="true"], .menu__tabs [aria-selected="true"]:hover { color: var(--bg); background: var(--ink); }
+.menu__panel + .menu__panel { margin-top: 30px; }
+.menu__cat { font: italic 500 clamp(28px, 3vw, 40px)/1.1 var(--display); color: var(--accent); padding-bottom: 6px; }
+/* With the script the tab names the panel, so the panel's own heading stays only for screen readers. */
+.js .menu__cat { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.js .menu__panel + .menu__panel { margin-top: 0; }
+.menu__panel:focus-visible { outline-offset: 8px; }
+.dishes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 56px); }
+.dish { display: grid; align-content: start; gap: 6px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.dish__head { display: flex; align-items: baseline; gap: 10px; }
+.dish__head h4 { font: 600 clamp(20px, 1.7vw, 24px)/1.15 var(--display); }
+.dish__head::after { content: ""; order: 1; flex: 1; min-width: 16px; border-bottom: 1px dotted rgb(243 233 216 / .3); transform: translateY(-5px); } /* the dotted leader */
+.dish__price { order: 2; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--accent-text); }
+.dish p { font-size: 15px; color: var(--muted); max-width: 48ch; }
+.dish .dish__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+
+.visit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px; max-width: 1180px; }
+.visit__info { display: grid; gap: 28px; align-content: start; padding: clamp(20px, 3vw, 34px); }
+.visit__info h3 { margin-bottom: 8px; font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent-text); }
+.addr { font: 600 22px/1.3 var(--display); }
+.visit__go { margin-top: 14px; }
+.hours div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.hours dt { color: var(--muted); }
+.hours dd { font-variant-numeric: tabular-nums; }
+.small { font-size: 13.5px; color: var(--muted); }
+.visit__info .small { margin-top: 6px; }
+.visit__map { display: grid; gap: 10px; align-content: start; padding: 12px; }
+.visit__map svg { display: block; width: 100%; height: auto; border-radius: 4px; }
+.visit__map figcaption { padding: 0 4px 4px; font-size: 13px; color: var(--muted); }
+.m-ground { fill: #140E0A; }
+.m-park { fill: #1E1C10; }
+.m-canal { fill: none; stroke: #2B1B10; stroke-width: 26; }
+.m-minor { fill: none; stroke: rgb(243 233 216 / .08); stroke-width: 7; }
+.m-major { fill: none; stroke: rgb(243 233 216 / .17); stroke-width: 13; }
+.m-label { font: 600 11px var(--sans); letter-spacing: .14em; text-transform: uppercase; fill: var(--muted); paint-order: stroke; stroke: #140E0A; stroke-width: 4px; }
+.m-label--water { fill: #9C8A72; }
+.m-halo { fill: rgb(233 164 64 / .14); stroke: rgb(233 164 64 / .5); stroke-width: 1; }
+.m-pin { fill: var(--ember); stroke: var(--ink); stroke-width: 2; }
+.m-flame { fill: var(--ink); }
+.m-name { font: 600 19px var(--display); fill: var(--ink); paint-order: stroke; stroke: #140E0A; stroke-width: 5px; }
+.m-co { font: 600 10px var(--sans); letter-spacing: .22em; text-transform: uppercase; fill: var(--accent-text); stroke-width: 3px; }
+
+.section--order { min-height: 72vh; align-content: center; }
+.note { min-height: 1.6em; font-weight: 500; color: var(--accent-text); }
+
+.foot { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; padding: 22px var(--gutter) 28px; font-size: 13.5px; color: var(--muted); background: linear-gradient(transparent, var(--bg-2) 60%); }
+.foot span { max-width: 78ch; }
+.foot a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Entrance of each beat: the script adds .is-in while the section is on stage. Without the script everything is visible. */
+.js .scene__text > * { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform 1.1s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+.js .is-in .scene__text > * { opacity: 1; transform: none; }
+/* A link or button with the focus (reached with Tab) is never see-through, even while its scene is still fading in. Only the
+   opacity changes at once: it keeps its slide, so a mouse press that gives it the focus does not move it out from under the pointer. */
+.js .scene__text > :focus-within { opacity: 1; transition-property: transform; }
+
+@media (max-width: 820px) {
+  .nav { gap: 6px; }
+  .brand { font-size: 19px; gap: 8px; }
+  .nav__links a:not(.nav__keep) { display: none; } /* on a phone the bar keeps the menu and the order button */
+  .nav__links a { padding: 0 10px; }
+  .nav .btn { padding: 0 14px; }
+  /* On a phone the text sits at the bottom of its scene and the picture keeps the top of the screen: the sign and the door, the
+     room, the pass, the flames, the burger. A long scene (the signature) simply grows below the fold. */
+  .scene { align-items: end; padding-top: 46vh; padding-top: 46svh; padding-bottom: 28px; }
+  .scene__text, .scene--hero .scene__text { max-width: 100%; gap: 12px; }
+  h1 { font-size: clamp(42px, 12.4vw, 66px); } h2 { font-size: clamp(36px, 10.6vw, 56px); }
+  .lede, .scene__text > p:not([class]) { max-width: 32ch; font-size: 15.5px; }
+  /* A dark patch moves with the words: it fades in just above them and holds behind them, and nothing darkens the picture above. */
+  .scene__text { position: relative; isolation: isolate; }
+  .scene__text::before { content: ""; position: absolute; inset: -56px calc(-1 * var(--gutter)) -28px; z-index: -1; background: linear-gradient(rgb(10 7 5 / 0), rgb(10 7 5 / .74) 56px, rgb(10 7 5 / .78)); }
+  /* The griddle is the other way round: the flames fill the top of its picture and the patties the bottom, so its text sits at the
+     top, just under the bar, and its patch fades out below the words instead of above them. */
+  #griddle { align-items: start; padding-top: calc(var(--nav-h) + 8px); padding-bottom: 46vh; padding-bottom: 46svh; }
+  #griddle .scene__text::before { inset: calc(-8px - var(--nav-h)) calc(-1 * var(--gutter)) -56px; background: linear-gradient(rgb(10 7 5 / .78), rgb(10 7 5 / .74) calc(100% - 56px), rgb(10 7 5 / 0)); }
+  .hint { display: none; }
+  .film::before { background: none; } /* the text has its own patch here, not a band on the left */
+  .sig { padding: 18px; gap: 12px 16px; }
+  .sig__name { font-size: 23px; } .sig__price { font-size: 34px; }
+  .section { gap: 24px; padding-bottom: 56px; }
+  .menu__tabs { display: grid; grid-template-columns: 1fr 1fr; }
+  .dishes { grid-template-columns: minmax(0, 1fr); }
+  .visit { grid-template-columns: minmax(0, 1fr); }
+  .foot { padding-top: 44px; background: linear-gradient(transparent, var(--bg-2) 38%); } /* the footer wraps here: keep every line on the solid part */
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+}
