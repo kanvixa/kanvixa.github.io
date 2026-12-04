@@ -312,7 +312,7 @@ function explore() {
   main.onclick = e => { if (!e.target.closest('.pick')) closeMenus(); };
   main.onkeydown = e => { if (e.key === 'Escape') closeMenus(); };
   paint();
-  $('.search').oninput = e => { filter.q = e.target.value; draw(); };
+  $('.search').oninput = e => { filter.q = e.target.value; draw(); pxSearch(filter.q); };
   draw();
 }
 
@@ -584,16 +584,18 @@ function privacy() {
       <li>Purchases: the payment provider handles your card and we never see the full card number. From what it sends us we keep the order number, the product, the amounts, the currency, the dates and the e-mail used at checkout, plus a log of the payment notices with the order number and that e-mail. A purchase creates an account for the checkout e-mail, and if the account has no name yet, the name used at checkout becomes its name. We do not store your tax ID, phone number or address.</li>
       <li>Use of paid items: we record which paid items an account opens, copies or downloads and, for Builder, which items it unlocks with credits, and when, to detect shared accounts and misuse, to keep the credit balance and, in the future, to pay the authors of each item.</li>
       <li>Sign-in requests: for about two days we keep the e-mail address typed and a one-way hash of the network address, only to deliver the link and to limit repeated requests. For these requests we do not store IP addresses or browser details in readable form.</li>
-      <li>Ad measurement, only if you accepted the notice and you have an account: we store in your account the fact that you accepted, your IP address, your browser details and Meta's cookie identifiers, so that our server can send Meta the events described under Cookies and browser storage.</li>
+      <li>Ad measurement, only if you accepted the notice and you have an account: we store in your account the fact that you accepted, your IP address, your browser details, Meta's cookie identifiers and the campaign tags of the ad you came from, so that our server can send Meta the events described under Cookies and browser storage.</li>
     </ul>
     <h2>Cookies and browser storage</h2>
     <p>Our own cookies are only what the site needs to work: one cookie that keeps you signed in for up to 30 days and two short-lived cookies used during sign-in. Your preferences (language, theme and the page to return to after sign-in) are saved in your browser.</p>
     <p>If you accept the notice shown on your first visit, the storefront pages (the catalog, the item pages, the lessons, the pricing and the other pages of this site) also load the Meta Pixel, a tool from Meta, the company behind Facebook and Instagram. Meta then sets cookies and similar identifiers in your browser so that we can measure visits and the results of our ads, and so that our ads can be shown to people who visited the site. If you decline, the pixel is never loaded and nothing is sent to Meta.</p>
-    <p>Through the pixel, Meta receives the address of the page you are on and of the page you came from, data about your browser and device, and your IP address, together with three events: a page was opened, an item was viewed and a buy button was clicked. The pixel itself does not send Meta your e-mail, your name or your account ID. If you have a Facebook or Instagram account, Meta may link the visit to it, and it uses this data under its own privacy policy.</p>
+    <p>Through the pixel, Meta receives the address of the page you are on and of the page you came from, data about your browser and device, and your IP address, together with four events: a page was opened, an item was viewed, a search was made on the storefront, with the words you typed, and a buy button was clicked. The pixel itself does not send Meta your e-mail, your name or your account ID. If you have a Facebook or Instagram account, Meta may link the visit to it, and it uses this data under its own privacy policy.</p>
     <p>Only if you accepted the notice and you have an account, our server also tells Meta when your account is created, when you go to the checkout and when a purchase is confirmed, with the value and the order number. With each of these events it sends a scrambled (hashed) form of your e-mail and of your account number, your IP address, your browser details and Meta's cookie identifiers, so that Meta can match the event to the ad that brought you. Our server sends nothing to Meta about accounts that did not accept.</p>
+    <p>If you accept the notice, we also keep the campaign tags of the ad you came from (the UTM parameters in the address) in your browser for up to 90 days and, if you have an account, in your account, and we pass them to the checkout when you click to buy, so that we know which campaign led to a sale. Without your consent, these tags are not stored.</p>
     <p>The pixel is not loaded inside the live demos, nor when you arrive through a sign-in link.</p>
     <p>You can change your choice at any time with the button below: the site works the same without the pixel. You can also turn off ads based on your activity on other sites in the ad settings of your Facebook or Instagram account.</p>
     <p>If you change your choice to decline, the pixel is removed and, as soon as you are signed in on this browser, our server stops sending these events and erases those stored identifiers from your account.</p>
+    <p>Declining also erases the campaign tags from your browser and from your account, and discards any event that was still waiting to be sent.</p>
     <p><button type="button" class="btn" data-ads-choice>Change my choice</button></p>
     <p>Fonts are loaded from Google Fonts, and some live demos load code libraries from the jsDelivr CDN. Your browser contacts those services to download them, so they see your IP address.</p>
     <h2>Why we use it</h2>
@@ -610,7 +612,7 @@ function privacy() {
       <li>Resend: delivers the sign-in e-mail. It receives your e-mail address and the sign-in link.</li>
       <li>Google: sign-in, only if you choose Continue with Google, and the fonts mentioned above.</li>
       <li>jsDelivr: delivers the code libraries used by some live demos.</li>
-      <li>Kiwify: checkout, payment and refunds. If you are signed in when you click to buy, we pass your e-mail, name and account ID to the checkout so the purchase matches your account. Kiwify collects your payment details under its own privacy policy.</li>
+      <li>Kiwify: checkout, payment and refunds. If you are signed in when you click to buy, we pass your e-mail, name and account ID to the checkout so the purchase matches your account. If you accepted the cookie notice, we also pass the campaign tags of the ad you came from. Kiwify collects your payment details under its own privacy policy.</li>
       <li>Meta: the Meta Pixel on the storefront pages, to measure visits and ads. It receives the page address, the browser data and the IP address described under Cookies and browser storage, and it also uses them for its own purposes, under its own privacy policy. If you accepted the notice and you have an account, it also receives from our server the events and identifiers described there.</li>
     </ul>
     <p>These companies may store and process data outside Brazil, including in the United States, because the site, the sign-in e-mail, the checkout and the measurement of visits and ads run on their services. Each one receives only what is described on this page.</p>
@@ -621,7 +623,8 @@ function privacy() {
       <li>Account data and the record of items used stay while your account exists. You can ask us to delete them at any time.</li>
       <li>Purchase records are kept for the period required by tax and consumer law, even after the account is deleted.</li>
       <li>Meta Pixel: its cookies stay in your browser for up to about 90 days, or until you delete them. What Meta receives is kept by Meta under its own policy, and we only see totals in the ad reports.</li>
-      <li>Ad measurement data in your account (your choice, your IP address, your browser details and Meta's cookie identifiers) stays until you withdraw your consent or your account is deleted. The IP address and the browser details are replaced by the latest ones as you use the site.</li>
+      <li>Ad measurement data in your account (your choice, your IP address, your browser details, Meta's cookie identifiers and the campaign tags) stays until you withdraw your consent or your account is deleted. The IP address and the browser details are replaced by the latest ones as you use the site.</li>
+      <li>Events waiting to be sent: when an event from our server fails to reach Meta, we keep it for up to 7 days to send it again. It is discarded after that, or as soon as you withdraw your consent.</li>
     </ul>
     <h2>Your rights</h2>
     <p>You can ask us to confirm whether we hold data about you, to see it, correct it, receive it in a portable format or delete it, to have unnecessary data anonymised or blocked, and to tell you who it was shared with. Brazilian law (LGPD, article 18) gives you these rights. If you are in the European Union, the GDPR gives you equivalent ones, including the right to restrict or object to a use.</p>
@@ -916,19 +919,56 @@ const px = (...a) => { if (window.fbq) window.fbq('track', ...a); };
 // "R$ 1.497,00" or "$12" -> 1497 or 12; null when the text has no number (the same rule as priceNumber in functions/_lib/meta.ts)
 const priceNumber = s => { const m = String(s || '').match(/\d[\d.,]*/); if (!m) return null; let n = m[0].replace(/[.,]$/, ''); n = /[.,]\d{2}$/.test(n) ? n.slice(0, -3).replace(/[.,]/g, '') + '.' + n.slice(-2) : n.replace(/[.,]/g, ''); const v = Number(n); return v > 0 ? v : null; }; // px(name, params, { eventID }) de-duplicates with the server
 // The account carries the same choice (POST /api/ads/consent), because the server reports sign-up, checkout and purchase to Meta
-// only for accounts that accepted. Sent when signed in, once per choice and identifiers; never waited for, failures ignored.
+// only for accounts that accepted. Sent when signed in, once per choice and identifiers, and never waited for. A choice stays
+// in localStorage (adsPending = { c, at }) until the server answers ok: a failed or unanswered call is sent again while the page
+// stays open (5 s, 15 s, 45 s... up to 5 min), on the next page load and on the next sign-in (loadSession calls adsSync).
+// Search: the words typed in the storefront search, once the typing settles and only with the pixel loaded (consent).
+let pxSearchWait, pxSearched = '';
+const pxSearch = q => {
+  clearTimeout(pxSearchWait); q = q.trim().slice(0, 100); if (q.length < 2) return;
+  pxSearchWait = setTimeout(() => { if (window.fbq && q !== pxSearched) { pxSearched = q; px('Search', { search_string: q }); } }, 1200);
+};
+// Campaign tags of the ad that brought the visitor (?utm_source=... in the address). Before consent they live only in this
+// variable; after Accept the first ones seen are kept for 90 days in localStorage (adsUtm) and go to the account with the choice.
+// fbclid is left alone: the pixel reads it from the address and writes its own _fbc cookie once it is loaded.
+const utmArrival = (() => {
+  const q = new URLSearchParams(location.search), u = {};
+  for (const k of ['source', 'medium', 'campaign', 'content', 'term']) { const v = (q.get('utm_' + k) || '').replace(/[^\x20-\x7e]/g, '').trim().slice(0, 120); if (v) u[k] = v; }
+  return Object.keys(u).length ? u : null;
+})();
+function adsUtm() { // only called with consent
+  try {
+    let s = JSON.parse(localStorage.getItem('adsUtm') || 'null');
+    if (!s || !(Date.now() - s.at < 90 * 864e5)) { // none, or older than 90 days: this arrival is the first touch
+      s = utmArrival && { ...utmArrival, at: Date.now() };
+      if (s) localStorage.setItem('adsUtm', JSON.stringify(s)); else localStorage.removeItem('adsUtm');
+    }
+    if (!s) return;
+    const { at, ...utm } = s; return utm;
+  } catch {}
+}
 const adsCookie = n => document.cookie.match(new RegExp(`(?:^|; )${n}=([^;]*)`))?.[1];
-let adsSent = '';
+let adsSent = '', adsTries = 0, adsRetry;
 function adsSync() {
   let c; try { c = localStorage.getItem('adsConsent'); } catch {}
   if (!me.user || (c !== 'yes' && c !== 'no')) return;
-  const body = c === 'yes' ? { consent: true, fbp: adsCookie('_fbp'), fbc: adsCookie('_fbc') } : { consent: false };
+  const utm = c === 'yes' && adsUtm();
+  const body = c === 'yes' ? { consent: true, fbp: adsCookie('_fbp'), fbc: adsCookie('_fbc'), ...(utm && { utm }) } : { consent: false };
   const key = `${me.user.id || me.user.email}|${JSON.stringify(body)}`;
   if (key === adsSent) return;
-  adsSent = key;
+  adsSent = key; clearTimeout(adsRetry);
   // keepalive: declining reloads the page right after, and the call must still leave
-  fetch('/api/ads/consent', { method: 'POST', credentials: 'same-origin', keepalive: true,
-    headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).catch(() => {});
+  fetch('/api/ads/consent', { method: 'POST', credentials: 'same-origin', keepalive: true, signal: AbortSignal.timeout?.(15000),
+    headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+    .then(async r => { if (!r.ok || !(await r.json())?.ok) throw r.status; })
+    .then(() => { // the server has it: nothing left to deliver for this choice
+      adsTries = 0;
+      try { if (JSON.parse(localStorage.getItem('adsPending') || 'null')?.c === c) localStorage.removeItem('adsPending'); } catch {}
+    }, s => {
+      if (adsSent === key) adsSent = ''; // not delivered: the next adsSync() sends it again
+      if (s >= 400 && s < 500 && s !== 429) return; // refused (signed out, bad request): the next page load or sign-in tries again
+      adsRetry = setTimeout(adsSync, Math.min(5000 * 3 ** adsTries++, 300000)); // network, timeout, 5xx, 429
+    });
 }
 // Consent: the pixel stays off until the visitor accepts this notice. The choice lives in localStorage (adsConsent = yes | no);
 // index.html loads the pixel on later visits only when it is yes. The privacy page has a button that asks again.
@@ -940,9 +980,10 @@ function adsNotice() {
     <p class="consent-actions"><a href="#/privacy">Privacy Policy</a><button type="button" class="btn" data-ads="no">Decline</button><button type="button" class="btn" data-ads="yes">Accept</button></p>`;
   el.addEventListener('click', e => {
     const v = e.target.closest('[data-ads]')?.dataset.ads; if (!v) { if (e.target.closest('a')) el.dataset.keep = '1'; return; }
-    const was = adsChoice(); try { localStorage.setItem('adsConsent', v); } catch {}
+    const was = adsChoice();
+    try { localStorage.setItem('adsConsent', v); localStorage.setItem('adsPending', JSON.stringify({ c: v, at: Date.now() })); if (v !== 'yes') localStorage.removeItem('adsUtm'); } catch {}
     el.remove();
-    if (v === 'yes') { window.kxPixel?.(); setTimeout(adsSync, 2500); } // after the pixel has set its _fbp cookie
+    if (v === 'yes') { adsUtm(); window.kxPixel?.(); setTimeout(adsSync, 2500); } // after the pixel has set its _fbp cookie
     else adsSync();
     if (v !== 'yes' && (was === 'yes' || window.fbq)) { // withdrawn: drop Meta's cookies and reload so the script is gone
       for (const c of ['_fbp', '_fbc']) for (const d of ['', '; domain=' + location.hostname, '; domain=.' + location.hostname.replace(/^www\./, '')]) document.cookie = `${c}=; max-age=0; path=/${d}`;
@@ -951,7 +992,7 @@ function adsNotice() {
   });
   document.body.append(el);
 }
-if (!adsChoice()) adsNotice();
+if (!adsChoice()) adsNotice(); else if (adsChoice() === 'yes') adsUtm();
 document.addEventListener('click', e => { if (e.target.closest('[data-ads-choice]')) adsNotice(); });
 let pxAt; // last address reported; index.html already sent the PageView of the first load
 
@@ -963,7 +1004,7 @@ function route() {
   if (moved && page !== 'signin') {
     if (!first) px('PageView');
     const it = page === 'item' && ITEMS.find(x => x.slug === slug);
-    if (it) px('ViewContent', { content_ids: [slug], content_type: 'product', content_name: it.title });
+    if (it) px('ViewContent', { content_ids: [slug], content_type: 'product', content_name: it.title, content_category: it.kind });
   }
   if (page !== 'account' && page !== 'signin') lastRoute = location.hash || '#/';
   const nav = ['pricing', 'license', 'admin', 'privacy', 'terms', 'learn', 'why'].includes(page) ? page : page === 'account' || page === 'signin' ? '' : 'explore';

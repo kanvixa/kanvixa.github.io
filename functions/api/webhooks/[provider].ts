@@ -40,10 +40,11 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, params, 
   const outcome = await applyEvent(env, adapter, ev);
   if (outcome === 'busy') return fail(503, 'busy', 'This event is still being processed. Retry later.');
   const plan = productKind(ev.productId, adapter.lifetimeProducts(env), adapter.builderProducts?.(env) ?? []);
-  // Meta Purchase: only a paid event that granted access, and only when the account that opened the checkout has consent.
-  if (outcome === 'granted' && ev.kind === 'paid' && plan && ev.orderId && ev.clientRef) {
+  // Meta Purchase: only a paid event that granted access (pending, refused, refund and chargeback never get here). The
+  // outbox decides the rest: once per order, only with consent of the account that opened the checkout (clientRef).
+  if (outcome === 'granted' && ev.kind === 'paid' && plan && ev.orderId) {
     waitUntil(trackPurchase(env, { provider: ev.provider, orderId: ev.orderId, accountId: ev.clientRef, product: plan,
-      amountCents: ev.amountCents, currency: ev.currency ?? adapter.currency }));
+      amountCents: ev.amountCents, currency: ev.currency ?? adapter.currency, occurredAt: ev.occurredAt }));
   }
   await notifyAdmin(env, saleNotice(ev, outcome, plan));
   return json({ ok: true, outcome });

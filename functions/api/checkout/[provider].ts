@@ -2,7 +2,7 @@
 // Paying needs an account first: without a session the answer is the sign-in page, never the checkout.
 import { getUser } from '../../_lib/account.ts';
 import type { Env } from '../../_lib/env.ts';
-import { eventIdOf, trackCheckout } from '../../_lib/meta.ts';
+import { consentedUtm, eventIdOf, trackCheckout, withUtm } from '../../_lib/meta.ts';
 import { adapters } from '../../_lib/payments/index.ts';
 import { fail, redirect, siteUrl } from '../../_lib/util.ts';
 
@@ -15,10 +15,14 @@ export const onRequestGet: PagesFunction<Env> = async ctx => {
   const query = new URL(ctx.request.url).searchParams;
   const builder = query.get('plan') === 'builder';
   const buyer = { id: user.id, email: user.email, name: user.name };
-  const url = builder ? adapter.builderCheckout?.(ctx.env, buyer)?.url
+  const sub = builder ? adapter.builderCheckout?.(ctx.env, buyer) : null;
+  const url = builder ? sub?.url
     : adapter.hasCheckout(ctx.env) ? await adapter.checkoutUrl(ctx.env, buyer, siteUrl(ctx.env, ctx.request)) : null;
   if (!url) return fail(404, 'no_checkout', 'Checkout is not available yet.');
   // Meta InitiateCheckout, only for an account with consent; runs after the answer, so the redirect never waits for it.
-  ctx.waitUntil(trackCheckout(ctx.env, ctx.request, user.id, builder ? 'Builder' : 'Lifetime', eventIdOf(query.get('eid'))));
-  return redirect(url);
+  // Value and currency are the ones of the platform that takes the payment (see trackCheckout for international checkout).
+  ctx.waitUntil(trackCheckout(ctx.env, ctx.request, user.id, builder ? 'builder' : 'lifetime',
+    builder ? sub?.price ?? null : adapter.price(ctx.env), adapter.currency, eventIdOf(query.get('eid'))));
+  // Kiwify reads utm_source … utm_term as tracking parameters; they go only for an account with consent that has them stored.
+  return redirect(adapter.id === 'kiwify' ? withUtm(url, await consentedUtm(ctx.env, user.id)) : url);
 };
