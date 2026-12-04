@@ -449,7 +449,7 @@ function pricing() {
   const list = (config?.checkout || []).slice().sort((x, y) => (x.currency !== mine) - (y.currency !== mine));
   const via = c => c.currency === 'BRL' ? 'Pix or card, charged in BRL' : c.currency === 'USD' ? 'Card, charged in USD' : c.currency;
   const buy = me.plan === 'lifetime' ? '<button class="btn" type="button" disabled>You already have Lifetime</button>'
-    : list.length ? list.map(c => `<div class="buy"><a class="btn btn-solid" ${payHref(`/api/checkout/${encodeURIComponent(c.provider)}`)}>Get Lifetime</a>
+    : list.length ? list.map(c => `<div class="buy"><a class="btn btn-solid" ${payHref(`/api/checkout/${encodeURIComponent(c.provider)}`)} data-price="${esc(c.price || '')}" data-cur="${esc(c.currency || '')}">Get Lifetime</a>
         <small><span>${esc(via(c))}</span>${c.price ? ` <b>${esc(c.price)}</b>` : ''}${me.user ? '' : ` <span>${FIRST}</span>`}</small></div>`).join('')
     : '<button class="btn" type="button" disabled>Sales open soon</button>';
   // The amounts on the cards are the ones really charged: with a checkout configured, its price and currency (today BRL
@@ -460,7 +460,7 @@ function pricing() {
   const sub = !b ? '<button class="btn" type="button" disabled>Coming soon</button>'
     : me.plan === 'lifetime' ? '<button class="btn" type="button" disabled>Lifetime already includes every prompt</button>'
     : me.plan === 'builder' ? '<button class="btn" type="button" disabled>You already have Builder</button>'
-    : `<div class="buy"><a class="btn btn-solid" ${payHref(`/api/checkout/${encodeURIComponent(b.provider)}?plan=builder`)}>Subscribe to Builder</a>
+    : `<div class="buy"><a class="btn btn-solid" ${payHref(`/api/checkout/${encodeURIComponent(b.provider)}?plan=builder`)} data-price="${esc(b.price || '')}" data-cur="${esc(b.currency || '')}">Subscribe to Builder</a>
         <small><span>Monthly, charged in BRL. Renews automatically until you cancel.</span>${me.user ? '' : ` <span>${FIRST}</span>`}</small></div>`;
   main.innerHTML = `
   <section class="hero"><span class="eyebrow">Pricing</span><h1>Pay once to build. Subscribe to prompt.</h1>
@@ -487,7 +487,9 @@ function pricing() {
     // The same id goes to the pixel and, through ?eid=, to the server, so Meta counts the two reports as one event.
     const eid = crypto.randomUUID(), u = new URL(a.href);
     u.searchParams.set('eid', eid); a.href = u.href;
-    px('InitiateCheckout', { content_type: 'product', content_name: u.searchParams.get('plan') === 'builder' ? 'Builder' : 'Lifetime' }, { eventID: eid });
+    const builder = u.searchParams.get('plan') === 'builder', value = priceNumber(a.dataset.price), cur = /^[A-Z]{3}$/.test(a.dataset.cur || '') ? a.dataset.cur : 'BRL';
+    px('InitiateCheckout', { content_type: 'product', content_name: builder ? 'Builder' : 'Lifetime', content_ids: [builder ? 'builder' : 'lifetime'], num_items: 1,
+      ...(value && { value, currency: cur }) }, { eventID: eid });
   }));
 }
 
@@ -910,7 +912,9 @@ async function admin() {
 
 // Meta Pixel (loaded by index.html, storefront only). Every call is guarded: with the script blocked the site works the same.
 // No personal data in any event: no e-mail, no name, no account id.
-const px = (...a) => { if (window.fbq) window.fbq('track', ...a); }; // px(name, params, { eventID }) de-duplicates with the server
+const px = (...a) => { if (window.fbq) window.fbq('track', ...a); };
+// "R$ 1.497,00" or "$12" -> 1497 or 12; null when the text has no number (the same rule as priceNumber in functions/_lib/meta.ts)
+const priceNumber = s => { const m = String(s || '').match(/\d[\d.,]*/); if (!m) return null; let n = m[0].replace(/[.,]$/, ''); n = /[.,]\d{2}$/.test(n) ? n.slice(0, -3).replace(/[.,]/g, '') + '.' + n.slice(-2) : n.replace(/[.,]/g, ''); const v = Number(n); return v > 0 ? v : null; }; // px(name, params, { eventID }) de-duplicates with the server
 // The account carries the same choice (POST /api/ads/consent), because the server reports sign-up, checkout and purchase to Meta
 // only for accounts that accepted. Sent when signed in, once per choice and identifiers; never waited for, failures ignored.
 const adsCookie = n => document.cookie.match(new RegExp(`(?:^|; )${n}=([^;]*)`))?.[1];

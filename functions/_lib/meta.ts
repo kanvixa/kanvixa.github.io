@@ -111,11 +111,23 @@ export async function saveConsent(
 }
 
 /** GET /api/checkout: refreshes IP and User-Agent and sends InitiateCheckout, in one statement that matches only with consent. */
+/** "R$ 1.497,00" or "$12" -> 1497 or 12; null when the text has no number. The display price is the only price the site knows. */
+export function priceNumber(s: string | null | undefined): number | null {
+  const m = String(s ?? '').match(/\d[\d.,]*/);
+  if (!m) return null;
+  let n = m[0].replace(/[.,]$/, '');
+  n = /[.,]\d{2}$/.test(n) ? n.slice(0, -3).replace(/[.,]/g, '') + '.' + n.slice(-2) : n.replace(/[.,]/g, '');
+  const v = Number(n);
+  return v > 0 ? v : null;
+}
+
 export async function trackCheckout(env: Env, request: Request, userId: string, contentName: 'Lifetime' | 'Builder', eid: string | null): Promise<void> {
   try {
     const a = await env.DB.prepare(`UPDATE users SET ads_ip = ?, ads_ua = ? WHERE id = ? AND ads_consent = 1 RETURNING ${ADS_COLUMNS}`)
       .bind(ipOf(request), uaOf(request), userId).first<AdsAccount>();
-    if (a) await sendEvent(env, a, { name: 'InitiateCheckout', eventId: eid ?? crypto.randomUUID(), hash: '#/pricing', custom: { content_type: 'product', content_name: contentName } });
+    const value = priceNumber(contentName === 'Builder' ? env.PRICE_BUILDER_BRL : env.PRICE_LIFETIME_BRL);
+    if (a) await sendEvent(env, a, { name: 'InitiateCheckout', eventId: eid ?? crypto.randomUUID(), hash: '#/pricing', custom: { content_type: 'product', content_name: contentName, content_ids: [contentName.toLowerCase()], num_items: 1,
+        ...(value && { value, currency: 'BRL' }) } });
   } catch (e) {
     console.warn(`meta capi: InitiateCheckout failed, ${e instanceof Error ? e.name : 'error'}`);
   }
