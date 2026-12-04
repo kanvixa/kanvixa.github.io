@@ -479,6 +479,9 @@ function pricing() {
   <p class="why-more"><a href="#/why">See the full answer</a></p>
   ${FAQ}`;
   main.querySelectorAll('[data-pay]').forEach(a => a.onclick = () => saveNext('#/pricing'));
+  // Signed in, the button leaves for the payment provider through /api/checkout: tell the pixel just before.
+  main.querySelectorAll('a[href^="/api/checkout/"]').forEach(a => a.addEventListener('click', () =>
+    px('InitiateCheckout', { content_type: 'product', content_name: a.href.includes('plan=builder') ? 'Builder' : 'Lifetime' })));
 }
 
 // Lessons: short narrated videos on making an item yours. The list is public; a lesson opens when it is free or the account has Lifetime.
@@ -552,14 +555,15 @@ function license() {
   </div>`;
 }
 
-// Privacy and terms, in plain words. Every claim was checked against functions/ and migrations/ on 2026-12-01: when the code
+// Privacy and terms, in plain words. Every claim was checked against functions/ and migrations/ on 2026-12-01, and the Meta Pixel
+// (index.html and px() below) was added on 2026-12-04: when the code
 // changes what is kept, shared or promised, change the text and its date. Portuguese is in pt.js, one entry per paragraph
 // (no inline tags inside a sentence, or the entry stops matching); tools/accounts/test/legal.test.mjs keeps the two in step.
 const CONTACT = '<h2>Contact</h2><p><a href="mailto:support@ailibraryhub.com">support@ailibraryhub.com</a></p>';
 
 function privacy() {
   main.innerHTML = `
-  <section class="hero"><span class="eyebrow">Privacy</span><h1>What we keep, and why.</h1><p class="lede">Last updated: December 1, 2026.</p></section>
+  <section class="hero"><span class="eyebrow">Privacy</span><h1>What we keep, and why.</h1><p class="lede">Last updated: December 4, 2026.</p></section>
   <div class="prose">
     <h2>Who is responsible</h2>
     <p>AI Library Hub is run by an independent seller based in Brazil, who is the controller of the personal data described on this page.</p>
@@ -573,15 +577,21 @@ function privacy() {
       <li>Sign-in requests: for about two days we keep the e-mail address typed and a one-way hash of the network address, only to deliver the link and to limit repeated requests. We do not store IP addresses or browser details in readable form.</li>
     </ul>
     <h2>Cookies and browser storage</h2>
-    <p>We use only what the site needs to work: one cookie that keeps you signed in for up to 30 days and two short-lived cookies used during sign-in. Your preferences (language, theme and the page to return to after sign-in) are saved in your browser. There are no analytics, advertising or tracking cookies.</p>
+    <p>Our own cookies are only what the site needs to work: one cookie that keeps you signed in for up to 30 days and two short-lived cookies used during sign-in. Your preferences (language, theme and the page to return to after sign-in) are saved in your browser.</p>
+    <p>If you accept the notice shown on your first visit, the storefront pages (the catalog, the item pages, the lessons, the pricing and the other pages of this site) also load the Meta Pixel, a tool from Meta, the company behind Facebook and Instagram. Meta then sets cookies and similar identifiers in your browser so that we can measure visits and the results of our ads, and so that our ads can be shown to people who visited the site. If you decline, the pixel is never loaded and nothing is sent to Meta.</p>
+    <p>Through the pixel, Meta receives the address of the page you are on and of the page you came from, data about your browser and device, and your IP address, together with three events: a page was opened, an item was viewed and a buy button was clicked. We do not send Meta your e-mail, your name or your account ID. If you have a Facebook or Instagram account, Meta may link the visit to it, and it uses this data under its own privacy policy.</p>
+    <p>The pixel is not loaded inside the live demos, nor when you arrive through a sign-in link.</p>
+    <p>You can change your choice at any time with the button below: the site works the same without the pixel. You can also turn off ads based on your activity on other sites in the ad settings of your Facebook or Instagram account.</p>
+    <p><button type="button" class="btn" data-ads-choice>Change my choice</button></p>
     <p>Fonts are loaded from Google Fonts, and some live demos load code libraries from the jsDelivr CDN. Your browser contacts those services to download them, so they see your IP address.</p>
     <h2>Why we use it</h2>
     <ul>
       <li>To create your account, sign you in and give you access to what you bought (performance of our contract with you).</li>
       <li>To keep the sales records that tax and consumer law require (legal obligation).</li>
       <li>To detect shared accounts, to protect the site and its buyers against abuse and fraud, and to know which items are used (legitimate interest).</li>
+      <li>To measure visits and the results of our ads, and to show our ads to people who visited the site, through the Meta Pixel (only with your consent). You can withdraw it at any time under Cookies and browser storage.</li>
     </ul>
-    <p>We do not sell your data, we do not use it for advertising or profiling and we do not use it to train AI models. Data received from Google is used only to sign you in and identify your account.</p>
+    <p>We do not sell your data and we do not use it to train AI models. Your account and purchase data is not used for advertising or profiling: the only data used for advertising is what the Meta Pixel collects, described under Cookies and browser storage. Data received from Google is used only to sign you in and identify your account.</p>
     <h2>Who processes it for us</h2>
     <ul>
       <li>Cloudflare: hosting, database and file storage. As the host, it also processes technical data such as your IP address to deliver and protect the site.</li>
@@ -589,18 +599,20 @@ function privacy() {
       <li>Google: sign-in, only if you choose Continue with Google, and the fonts mentioned above.</li>
       <li>jsDelivr: delivers the code libraries used by some live demos.</li>
       <li>Kiwify: checkout, payment and refunds. If you are signed in when you click to buy, we pass your e-mail, name and account ID to the checkout so the purchase matches your account. Kiwify collects your payment details under its own privacy policy.</li>
+      <li>Meta: the Meta Pixel on the storefront pages, to measure visits and ads. It receives the page address, the browser data and the IP address described under Cookies and browser storage, and it also uses them for its own purposes, under its own privacy policy.</li>
     </ul>
-    <p>These companies may store and process data outside Brazil, including in the United States, because the site, the sign-in e-mail and the checkout run on their services. Each one receives only what it needs to do its part.</p>
+    <p>These companies may store and process data outside Brazil, including in the United States, because the site, the sign-in e-mail, the checkout and the measurement of visits and ads run on their services. Each one receives only what is described on this page.</p>
     <h2>How long we keep it</h2>
     <ul>
       <li>Sign-in links expire in 20 minutes. Their records are deleted about two days later, when a new sign-in request is processed.</li>
       <li>A session lasts up to 30 days, or until you sign out.</li>
       <li>Account data and the record of items used stay while your account exists. You can ask us to delete them at any time.</li>
       <li>Purchase records are kept for the period required by tax and consumer law, even after the account is deleted.</li>
+      <li>Meta Pixel: its cookies stay in your browser for up to about 90 days, or until you delete them. What Meta receives is kept by Meta under its own policy, and we only see totals in the ad reports.</li>
     </ul>
     <h2>Your rights</h2>
     <p>You can ask us to confirm whether we hold data about you, to see it, correct it, receive it in a portable format or delete it, to have unnecessary data anonymised or blocked, and to tell you who it was shared with. Brazilian law (LGPD, article 18) gives you these rights. If you are in the European Union, the GDPR gives you equivalent ones, including the right to restrict or object to a use.</p>
-    <p>None of the uses above depends on your consent. If that ever changes, you will be able to withdraw it at any time.</p>
+    <p>The Meta Pixel is the only use that depends on your consent: it stays off until you accept, and you can withdraw your consent at any time with the button under Cookies and browser storage. The other uses rest on the legal basis shown under Why we use it.</p>
     <p>Write to support@ailibraryhub.com from the e-mail of your account. We answer within 15 days, free of charge. You can change your name yourself on the Account page, and if you signed in with Google you can remove our access in your Google account settings.</p>
     <p>If you are not satisfied with our answer, you can complain to your data protection authority. In Brazil, that is the ANPD.</p>
     <p>As a small processing agent under ANPD Resolution 2/2022, we are not required to appoint a data protection officer and have not appointed one. The e-mail above is the channel for every request.</p>
@@ -885,9 +897,43 @@ async function admin() {
   };
 }
 
+// Meta Pixel (loaded by index.html, storefront only). Every call is guarded: with the script blocked the site works the same.
+// No personal data in any event: no e-mail, no name, no account id.
+const px = (...a) => { if (window.fbq) window.fbq('track', ...a); };
+// Consent: the pixel stays off until the visitor accepts this notice. The choice lives in localStorage (adsConsent = yes | no);
+// index.html loads the pixel on later visits only when it is yes. The privacy page has a button that asks again.
+const adsChoice = () => { try { return localStorage.getItem('adsConsent'); } catch { return 'no'; } };
+function adsNotice() {
+  if (document.getElementById('consent')) return;
+  const el = document.createElement('div'); el.id = 'consent'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Cookies');
+  el.innerHTML = `<p>We would like to use the Meta Pixel to measure visits and the results of our ads. It sets cookies and sends your visit to Meta only if you accept.</p>
+    <p class="consent-actions"><a href="#/privacy">Privacy Policy</a><button type="button" class="btn" data-ads="no">Decline</button><button type="button" class="btn" data-ads="yes">Accept</button></p>`;
+  el.addEventListener('click', e => {
+    const v = e.target.closest('[data-ads]')?.dataset.ads; if (!v) { if (e.target.closest('a')) el.dataset.keep = '1'; return; }
+    const was = adsChoice(); try { localStorage.setItem('adsConsent', v); } catch {}
+    el.remove();
+    if (v === 'yes') window.kxPixel?.();
+    else if (was === 'yes' || window.fbq) { // withdrawn: drop Meta's cookies and reload so the script is gone
+      for (const c of ['_fbp', '_fbc']) for (const d of ['', '; domain=' + location.hostname, '; domain=.' + location.hostname.replace(/^www\./, '')]) document.cookie = `${c}=; max-age=0; path=/${d}`;
+      location.reload();
+    }
+  });
+  document.body.append(el);
+}
+if (!adsChoice()) adsNotice();
+document.addEventListener('click', e => { if (e.target.closest('[data-ads-choice]')) adsNotice(); });
+let pxAt; // last address reported; index.html already sent the PageView of the first load
+
 function route() {
   clearInterval(timer);
   const [, page, slug] = location.hash.split('/');
+  // route() also runs again when the session answers late: count a page once per address, and never a sign-in link (token).
+  const moved = location.hash !== pxAt, first = pxAt === undefined; pxAt = location.hash;
+  if (moved && page !== 'signin') {
+    if (!first) px('PageView');
+    const it = page === 'item' && ITEMS.find(x => x.slug === slug);
+    if (it) px('ViewContent', { content_ids: [slug], content_type: 'product', content_name: it.title });
+  }
   if (page !== 'account' && page !== 'signin') lastRoute = location.hash || '#/';
   const nav = ['pricing', 'license', 'admin', 'privacy', 'terms', 'learn', 'why'].includes(page) ? page : page === 'account' || page === 'signin' ? '' : 'explore';
   document.querySelectorAll('[data-nav]').forEach(a => a.dataset.nav === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
