@@ -21,7 +21,8 @@ Every POST/PATCH except webhooks must carry an `Origin` header equal to the site
 | `POST /api/auth/logout` | Ends the session, clears the cookie, `{ ok: true }`. |
 | `GET /api/auth/google?next=#/route` | 302 to Google (state, nonce and PKCE in a 10-minute cookie). 503 `google_off` when not configured. |
 | `GET /api/auth/google/callback` | 302 to `/` + `next` (default `#/account`), or to `/#/account/google-error`. |
-| `GET /api/checkout/:provider` | Signed in: 302 to the platform checkout, e-mail and name prefilled. Signed out: 302 to `/#/account` (an account comes before paying). 404 `no_checkout` when not configured. |
+| `GET /api/checkout/:provider?eid=` | Signed in: 302 to the platform checkout, e-mail and name prefilled. `eid` (optional, letters, digits and `-`, 8 to 64) is the event id the pixel used for InitiateCheckout. Signed out: 302 to `/#/account` (an account comes before paying). 404 `no_checkout` when not configured. |
+| `POST /api/ads/consent` `{ consent, fbp?, fbc?, eid? }` | Signed in: stores the cookie-notice choice on the account, `{ ok: true }`. `consent: true` keeps `fbp`/`fbc` (Meta cookie values, `fb.<digit>.…`, up to 200 characters; anything else is dropped), the IP and the User-Agent; `consent: false` clears them. 401 `signin`, 400 `bad_request` when `consent` is not a boolean. See "Meta Conversions API". |
 | `GET /api/items/:slug/code` | `text/plain`, every file of the item with its path. 401 `signin`, 403 `no_access`, 404 `not_found`, 429 `daily_limit` (in the 7 days after a purchase: `EARLY_DAILY_ITEMS` other items already opened in the last 24 h). |
 | `GET /api/items/:slug/prompts/:tool` | `text/markdown`. `tool` = `claude-code` \| `cursor` \| `codex` \| `lovable`. Same errors. |
 | `GET /api/items/:slug/download` | `application/zip` (`<slug>.zip`). Same errors. |
@@ -68,6 +69,21 @@ adapter file plus one line in `payments/index.ts`.
 - Creem: header `creem-signature` = HMAC-SHA256 (hex) of the raw body with the webhook secret. Events used:
   `checkout.completed`, `refund.created`, `dispute.created`. Idempotency key = event `id`.
 
+## Meta Conversions API
+
+`_lib/meta.ts` sends three server events to `https://graph.facebook.com/v26.0/<pixel>/events`, and only for accounts with
+`users.ads_consent = 1` (set by `POST /api/ads/consent`; migration 0003). Each runs in `waitUntil`, with a 3-second limit;
+a missing token, an error answer or a timeout is one `meta capi: …` log line without personal data.
+
+| Event | When | `event_id` | `event_source_url` hash | `custom_data` |
+|---|---|---|---|---|
+| `CompleteRegistration` | First `consent: true` of an account created less than 24 h ago (`ads_reg_sent` 0 → 1) | `eid` of the body, or a new uuid | `#/account` | none |
+| `InitiateCheckout` | `GET /api/checkout/:provider` that redirects to a checkout (also refreshes `ads_ip`, `ads_ua`) | `eid` of the query, or a new uuid | `#/pricing` | `content_type: 'product'`, `content_name: 'Lifetime' \| 'Builder'` |
+| `Purchase` | Webhook outcome `granted`, first one of the order, account = the checkout's `clientRef` (Kiwify `sck`) | the order id | `#/account/welcome` | `value`, `currency`, `order_id`, `content_ids: ['lifetime' \| 'builder']`, `content_type: 'product'`, `content_name` |
+
+`user_data`: `em` and `external_id` (SHA-256 of the e-mail and of the account id), plus `fbp`, `fbc`, `client_ip_address`
+and `client_user_agent` when stored. `action_source: 'website'`. Refunds, chargebacks and duplicates send nothing.
+
 ## R2 layout (bucket `ailibraryhub-content`)
 
 `items/<slug>/code.txt`, `items/<slug>/prompts/<tool>.md`, `items/<slug>/<slug>.zip`. Built and uploaded from the
@@ -87,6 +103,8 @@ limit; the number is also written in the storefront text; e2e checks it with the
 Secrets: `ADMIN_EMAILS` (comma list), `RESEND_API_KEY`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`,
 `KIWIFY_WEBHOOK_TOKEN`, `KIWIFY_CLIENT_ID`, `KIWIFY_CLIENT_SECRET`, `KIWIFY_ACCOUNT_ID` (optional, to read a sale back
 when a webhook has no e-mail), `CREEM_WEBHOOK_SECRET`, `CREEM_API_KEY`, `HASH_SALT`.
+Meta Conversions API: secret `META_CAPI_TOKEN`; optional `META_PIXEL_ID` (unset = 1162487563306491), `META_TEST_EVENT_CODE`
+(while set, events go to Events Manager > Test events and do not count) and `META_CAPI_URL` (local test double).
 Local only: `DEV_LOGIN_LINKS=on`, `GOOGLE_AUTH_URL`, `GOOGLE_TOKEN_URL` (test doubles).
 
 ## Local run

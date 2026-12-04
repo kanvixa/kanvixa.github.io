@@ -263,10 +263,12 @@ dialog pre { margin: 0; padding: 16px; overflow: auto; min-height: 0; flex: 1; f
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 
-/* Consent notice for the Meta Pixel: a quiet bar at the bottom, both answers with the same weight */
-#consent { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60; max-width: 760px; margin-inline: auto; padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px;
+/* Consent notice for the Meta Pixel: a small card in the top right corner, under the header; on a phone it sits at the bottom,
+   where it does not cover the header. Both answers have the same weight. */
+#consent { position: fixed; top: 84px; right: 16px; z-index: 60; width: min(340px, calc(100vw - 24px)); padding: 14px 16px; display: grid; gap: 10px;
   border: 1px solid var(--line); border-radius: 14px; background: var(--bg); color: var(--ink); font-size: 14px; box-shadow: 0 12px 40px rgb(0 0 0 / .35); }
-#consent p { margin: 0; flex: 1 1 320px; }
-#consent .consent-actions { flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-#consent .consent-actions a { text-decoration: underline; text-underline-offset: 3px; color: var(--dim); padding: 10px 0; }
-#consent .btn { min-height: 44px; }
+#consent p { margin: 0; }
+#consent .consent-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+#consent .consent-actions a { flex: 1 0 100%; text-decoration: underline; text-underline-offset: 3px; color: var(--dim); padding: 2px 0 6px; }
+#consent .btn { min-height: 44px; flex: 1 1 0; justify-content: center; }
+@media (max-width: 640px) { #consent { top: auto; bottom: 12px; left: 12px; right: 12px; width: auto; } }

@@ -1,6 +1,7 @@
 // Payment platform callbacks. The signature is checked on the raw bytes before anything is read.
 import type { Env } from '../../_lib/env.ts';
 import { notifyAdmin, saleNotice } from '../../_lib/mail.ts';
+import { trackPurchase } from '../../_lib/meta.ts';
 import { applyEvent, productKind } from '../../_lib/payments/apply.ts';
 import { adapters } from '../../_lib/payments/index.ts';
 import { fail, json, nowIso, readBody } from '../../_lib/util.ts';
@@ -8,7 +9,7 @@ import { fail, json, nowIso, readBody } from '../../_lib/util.ts';
 const MAX_BYTES = 256_000;
 const REJECTED_LOG_PER_HOUR = 20; // enough to diagnose a wrong token, too few to fill the table
 
-export const onRequestPost: PagesFunction<Env> = async ({ request, env, params }) => {
+export const onRequestPost: PagesFunction<Env> = async ({ request, env, params, waitUntil }) => {
   const id = String(params.provider);
   const adapter = Object.hasOwn(adapters, id) ? adapters[id] : undefined;
   if (!adapter) return fail(404, 'unknown_provider', 'Unknown payment platform.');
@@ -38,6 +39,12 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, params }
   if (!ev) return fail(400, 'bad_payload', 'Event not recognized.');
   const outcome = await applyEvent(env, adapter, ev);
   if (outcome === 'busy') return fail(503, 'busy', 'This event is still being processed. Retry later.');
-  await notifyAdmin(env, saleNotice(ev, outcome, productKind(ev.productId, adapter.lifetimeProducts(env), adapter.builderProducts?.(env) ?? [])));
+  const plan = productKind(ev.productId, adapter.lifetimeProducts(env), adapter.builderProducts?.(env) ?? []);
+  // Meta Purchase: only a paid event that granted access, and only when the account that opened the checkout has consent.
+  if (outcome === 'granted' && ev.kind === 'paid' && plan && ev.orderId && ev.clientRef) {
+    waitUntil(trackPurchase(env, { provider: ev.provider, orderId: ev.orderId, accountId: ev.clientRef, product: plan,
+      amountCents: ev.amountCents, currency: ev.currency ?? adapter.currency }));
+  }
+  await notifyAdmin(env, saleNotice(ev, outcome, plan));
   return json({ ok: true, outcome });
 };

@@ -36,6 +36,14 @@ export interface Env {
   /** Paid items one account may open per day during the 7 days after its purchase. Default 10; 0 or off = no limit.
    *  The number 10 is written on the Pricing card, in the Terms and in ERR.daily_limit (app.js, pt.js): change them together. */
   EARLY_DAILY_ITEMS?: string;
+  /** Meta Conversions API (functions/_lib/meta.ts). Without the token no server event is sent. */
+  META_CAPI_TOKEN?: string;
+  /** Pixel that receives the events; unset = the storefront's pixel. */
+  META_PIXEL_ID?: string;
+  /** Another base address instead of https://graph.facebook.com (local test double). */
+  META_CAPI_URL?: string;
+  /** Code from Events Manager > Test events; while set, every event shows there and does not count. */
+  META_TEST_EVENT_CODE?: string;
 }
 
 /** "on", "1", "true" or "yes" (any case) switch a setting on; anything else, or nothing, is off. */
