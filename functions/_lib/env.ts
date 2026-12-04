@@ -16,6 +16,8 @@ export interface Env {
   GOOGLE_AUTH_URL?: string;
   GOOGLE_TOKEN_URL?: string;
   KIWIFY_WEBHOOK_TOKEN?: string;
+  /** Second webhook token, accepted next to the first only while the token is being rotated. */
+  KIWIFY_WEBHOOK_TOKEN_NEXT?: string;
   KIWIFY_CHECKOUT_URL?: string;
   KIWIFY_PRODUCT_LIFETIME?: string;
   KIWIFY_CLIENT_ID?: string;

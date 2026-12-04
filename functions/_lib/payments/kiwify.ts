@@ -45,11 +45,14 @@ export const kiwify: PaymentAdapter = {
   currency: 'BRL',
 
   async verify(raw, url, _headers, env) {
-    const token = env.KIWIFY_WEBHOOK_TOKEN;
-    if (!token) return 'unconfigured';
+    // Two names so the token can be rotated without losing a sale: during the switch both are accepted, then the old one is removed.
+    const tokens = [env.KIWIFY_WEBHOOK_TOKEN, env.KIWIFY_WEBHOOK_TOKEN_NEXT].filter((t): t is string => !!t);
+    if (!tokens.length) return 'unconfigured';
     const got = (url.searchParams.get('signature') ?? '').trim().toLowerCase();
     if (!/^[0-9a-f]{40}$/.test(got)) return 'bad';
-    return safeEqual(got, await hmacHex('SHA-1', token, raw)) ? 'ok' : 'bad';
+    let ok = false; // every token is checked, so the time taken does not tell which one matched
+    for (const t of tokens) if (safeEqual(got, await hmacHex('SHA-1', t, raw))) ok = true;
+    return ok ? 'ok' : 'bad';
   },
 
   parse(body) {
